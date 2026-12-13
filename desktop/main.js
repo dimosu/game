@@ -1,15 +1,18 @@
-// Quebrada Z para computador (Electron).
-// O app abre o jogo oficial (https://quebradaz.github.io/game/) numa janela própria, com Chromium embutido:
-// não precisa do Chrome nem de outro navegador, e cada merge na main chega no app igual chega no site.
-// O service worker do jogo guarda a última versão para abrir sem internet.
-// O app em si (esta casca) se atualiza pelo GitHub Releases do quebradaz/game (electron-updater).
-const { app, BrowserWindow, shell, session, dialog, Menu, nativeTheme } = require('electron');
+// Quebrada Z para computador (Electron): launcher + janela do jogo.
+//
+// O app abre o LAUNCHER (https://quebradaz.github.io/game/launcher/, no mesmo endereço do jogo, então a conta e o
+// cache são os mesmos): novidades, conta Google, aviso e download das atualizações e o botão JOGAR.
+// JOGAR abre o jogo oficial numa janela própria e esconde o launcher; ao fechar o jogo, o launcher volta.
+// Chromium embutido: não precisa do Chrome. Cada merge na main chega no app igual chega no site.
+// O app em si se atualiza pelo GitHub Releases do quebradaz/game (electron-updater), com aviso no launcher.
+const { app, BrowserWindow, shell, session, dialog, Menu, nativeTheme, ipcMain } = require('electron');
 const path = require('path');
 const login = require('./login');
 
 const DEV = !app.isPackaged;
 // QZ_GAME_URL (só fora do instalador) serve para testar com o jogo em http://localhost
 const GAME = (DEV && process.env.QZ_GAME_URL) || 'https://quebradaz.github.io/game/';
+const LAUNCHER = GAME + 'launcher/';
 const GAME_ORIGIN = new URL(GAME).origin;
 const SB_AUTH = 'https://wjjuuqvdttjuzsgqueuj.supabase.co/auth/v1/authorize';
 
@@ -27,17 +30,36 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
-let win = null;
+let launcher = null; // janela do launcher
+let game = null; // janela do jogo
 let pending = null; // login em andamento
+let updater = null;
+let lastUpd = null;
+let quitting = false;
 
+const alive = (w) => w && !w.isDestroyed();
 function isGame(u) {
   try { return new URL(u).origin === GAME_ORIGIN; } catch (e) { return false; }
+}
+function isLauncher(u) {
+  try { const x = new URL(u); return x.origin === GAME_ORIGIN && x.pathname === new URL(LAUNCHER).pathname; } catch (e) { return false; }
 }
 function host(u) {
   try { return new URL(u).hostname; } catch (e) { return ''; }
 }
 function openOutside(u) {
   if (/^https:\/\//i.test(u)) shell.openExternal(u);
+}
+function front(w) {
+  if (!alive(w)) return;
+  if (w.isMinimized()) w.restore();
+  w.show();
+  w.focus();
+}
+// carga completa (só trocar o #hash na mesma página não roda a leitura da volta do login)
+async function loadHard(w, url) {
+  await w.loadURL('about:blank').catch(() => {});
+  w.loadURL(url).catch(() => {});
 }
 
 // ---------------------------------------------------------------- login do Google pelo navegador
@@ -49,43 +71,18 @@ async function googleLogin() {
     const r = await l.done;
     if (pending === l) pending = null;
     if (r.error === 'cancelado') return;
-    if (!win || win.isDestroyed()) return;
-    if (win.isMinimized()) win.restore();
-    win.show();
-    win.focus();
-    // carga completa (só trocar o #hash na mesma página não roda a leitura da volta do login no jogo)
-    await win.loadURL('about:blank').catch(() => {});
-    win.loadURL(GAME + '#' + (r.hash || 'error=login&error_description=' + encodeURIComponent(r.error)));
+    const hash = '#' + (r.hash || 'error=login&error_description=' + encodeURIComponent(r.error));
+    // quem pediu o login recebe a conta: o jogo, se estiver aberto; senão o launcher
+    if (alive(game)) { front(game); loadHard(game, GAME + hash); }
+    else if (alive(launcher)) { front(launcher); loadHard(launcher, LAUNCHER + hash); }
   } catch (e) {
     pending = null;
     dialog.showErrorBox('Quebrada Z', 'Não deu para abrir o login: ' + (e && e.message));
   }
 }
 
-// ---------------------------------------------------------------- janela
-function createWindow() {
-  win = new BrowserWindow({
-    width: 1280,
-    height: 720,
-    minWidth: 800,
-    minHeight: 450,
-    show: false,
-    backgroundColor: '#0d0b14',
-    title: 'Quebrada Z',
-    icon: path.join(__dirname, 'assets', 'icon.png'),
-    autoHideMenuBar: true,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
-      sandbox: true,
-      nodeIntegration: false,
-      backgroundThrottling: false,
-      spellcheck: false,
-      devTools: DEV,
-    },
-  });
-  win.once('ready-to-show', () => { win.maximize(); win.show(); });
-
+// ---------------------------------------------------------------- regras comuns das duas janelas
+function guard(win, home) {
   const wc = win.webContents;
   wc.setUserAgent(wc.getUserAgent().replace(/Electron\/\S+\s?/, '') + ' QuebradaZDesktop/' + app.getVersion());
 
@@ -107,9 +104,8 @@ function createWindow() {
 
   // Sem internet e sem cópia guardada: tela própria com "tentar de novo".
   wc.on('did-fail-load', (e, code, desc, url, main) => {
-    if (!main || code === -3 /* ABORTED */) return;
-    if (url.startsWith('file:')) return;
-    win.loadFile(path.join(__dirname, 'offline.html'), { query: { u: url } });
+    if (!main || code === -3 /* ABORTED */ || url.startsWith('file:') || url === 'about:blank') return;
+    win.loadFile(path.join(__dirname, 'offline.html'), { query: { u: home } });
   });
 
   // Teclas: F11 tela cheia, F5 recarrega, Ctrl+Shift+I só no modo de desenvolvimento.
@@ -119,9 +115,76 @@ function createWindow() {
     else if (i.key === 'F5') { wc.reload(); e.preventDefault(); }
     else if (DEV && i.control && i.shift && i.key.toLowerCase() === 'i') { wc.toggleDevTools(); e.preventDefault(); }
   });
-
-  win.loadURL(GAME);
 }
+
+function newWindow(opts) {
+  return new BrowserWindow(Object.assign({
+    show: false,
+    backgroundColor: '#0d0b14',
+    title: 'Quebrada Z',
+    icon: path.join(__dirname, 'assets', 'icon.png'),
+    autoHideMenuBar: true,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+      backgroundThrottling: false,
+      spellcheck: false,
+      devTools: DEV,
+    },
+  }, opts));
+}
+
+// ---------------------------------------------------------------- launcher
+function createLauncher() {
+  launcher = newWindow({ width: 1280, height: 720, minWidth: 960, minHeight: 540, title: 'Quebrada Z · Launcher' });
+  launcher.once('ready-to-show', () => launcher.show());
+  guard(launcher, LAUNCHER);
+  launcher.on('close', () => { if (alive(game)) { quitting = true; game.close(); } });
+  launcher.on('closed', () => { launcher = null; });
+  launcher.loadURL(LAUNCHER);
+}
+
+// ---------------------------------------------------------------- jogo
+function openGame(o) {
+  if (alive(game)) return front(game);
+  game = newWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 450 });
+  game.once('ready-to-show', () => {
+    game.maximize();
+    if (o && o.fullscreen) game.setFullScreen(true);
+    game.show();
+    if (alive(launcher)) launcher.hide();
+  });
+  guard(game, GAME);
+  game.on('closed', () => {
+    game = null;
+    if (quitting || !alive(launcher)) return app.quit();
+    front(launcher);
+    launcher.webContents.send('qz:refresh');
+    if (lastUpd) launcher.webContents.send('qz:update', lastUpd);
+  });
+  game.loadURL(GAME);
+}
+
+// ---------------------------------------------------------------- pedidos do launcher
+function fromLauncher(e) {
+  return alive(launcher) && e.sender === launcher.webContents && isLauncher(e.senderFrame.url);
+}
+ipcMain.handle('qz:info', () => ({ version: app.getVersion(), dev: DEV }));
+ipcMain.handle('qz:login', (e) => { if (fromLauncher(e)) googleLogin(); });
+ipcMain.handle('qz:play', (e, o) => { if (fromLauncher(e)) openGame(o); });
+ipcMain.handle('qz:check-update', (e) => {
+  if (!fromLauncher(e)) return;
+  if (!updater) return sendUpd({ state: 'dev' });
+  if (lastUpd) sendUpd(lastUpd);
+  updater.checkForUpdates().catch(() => sendUpd({ state: 'error' }));
+});
+ipcMain.handle('qz:install-update', (e) => {
+  if (!fromLauncher(e) || !updater || !lastUpd || lastUpd.state !== 'downloaded') return;
+  quitting = true;
+  updater.quitAndInstall();
+});
 
 // ---------------------------------------------------------------- permissões e downloads
 function setupSession() {
@@ -135,43 +198,34 @@ function setupSession() {
   });
 }
 
-// ---------------------------------------------------------------- atualização do app
+// ---------------------------------------------------------------- atualização do launcher (app)
+function sendUpd(u) {
+  if (u.state === 'available' || u.state === 'progress' || u.state === 'downloaded') lastUpd = u;
+  if (alive(launcher)) launcher.webContents.send('qz:update', u);
+}
 function setupUpdates() {
   if (DEV) return;
-  let autoUpdater;
-  try { ({ autoUpdater } = require('electron-updater')); } catch (e) { return; }
-  autoUpdater.autoDownload = true;
-  autoUpdater.autoInstallOnAppQuit = true;
-  autoUpdater.on('update-downloaded', async (info) => {
-    const r = await dialog.showMessageBox(win, {
-      type: 'info',
-      buttons: ['Reiniciar agora', 'Depois'],
-      defaultId: 0,
-      cancelId: 1,
-      title: 'Quebrada Z',
-      message: 'Versão nova do app pronta (' + info.version + ').',
-      detail: 'Reinicie para usar. Se escolher depois, ela entra quando você fechar o jogo.',
-    });
-    if (r.response === 0) autoUpdater.quitAndInstall();
-  });
-  autoUpdater.on('error', () => {}); // sem internet ou sem release: segue jogando
-  const check = () => autoUpdater.checkForUpdates().catch(() => {});
-  check();
-  setInterval(check, 4 * 3600e3);
+  try { ({ autoUpdater: updater } = require('electron-updater')); } catch (e) { updater = null; return; }
+  updater.autoDownload = true;
+  updater.autoInstallOnAppQuit = true;
+  let ver = '';
+  updater.on('checking-for-update', () => { if (!lastUpd) sendUpd({ state: 'checking' }); });
+  updater.on('update-not-available', () => sendUpd({ state: 'none' }));
+  updater.on('update-available', (i) => { ver = i.version; sendUpd({ state: 'available', version: ver, percent: 0 }); });
+  updater.on('download-progress', (p) => sendUpd({ state: 'progress', version: ver, percent: p.percent }));
+  updater.on('update-downloaded', (i) => sendUpd({ state: 'downloaded', version: i.version }));
+  updater.on('error', () => { if (!lastUpd) sendUpd({ state: 'error' }); }); // sem internet ou sem release: segue jogando
+  setInterval(() => updater.checkForUpdates().catch(() => {}), 4 * 3600e3);
 }
 
-app.on('second-instance', () => {
-  if (!win) return;
-  if (win.isMinimized()) win.restore();
-  win.focus();
-});
+app.on('second-instance', () => front(alive(game) ? game : launcher));
 
 app.whenReady().then(() => {
   nativeTheme.themeSource = 'dark';
   Menu.setApplicationMenu(null);
   setupSession();
-  createWindow();
   setupUpdates();
+  createLauncher();
 });
 
 app.on('window-all-closed', () => {

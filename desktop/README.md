@@ -1,7 +1,13 @@
 # Quebrada Z para computador
 
-App Electron que abre o jogo oficial (`https://quebradaz.github.io/game/`) numa janela própria, com Chromium
-embutido: não precisa do Chrome. Conta, Z-Coin, co-op online e loja são os mesmos do site.
+App Electron com **launcher** (estilo Minecraft) e o jogo oficial numa janela própria, com Chromium embutido:
+não precisa do Chrome. Conta, Z-Coin, co-op online e loja são os mesmos do site.
+
+- **Launcher** (`launcher/` na raiz do repo, servido pelo Pages em `/game/launcher/`, mesmo endereço do jogo, então
+  divide a conta e o cache): fundo animado do menu, novidades (`launcher/news.json`), conta Google, versão do jogo
+  e do launcher, botão JOGAR. Se o jogo mudou, mostra as novidades da versão e **baixa antes de liberar o JOGAR**.
+  JOGAR abre o jogo numa janela própria e esconde o launcher; fechar o jogo traz o launcher de volta.
+- **Novidades**: edite `launcher/news.json` e faça merge na `main`. Não precisa de versão nova do app.
 
 - **Jogo atualiza sozinho**: cada merge na `main` chega no app igual chega no site (o service worker guarda a
   última versão para abrir sem internet).
