@@ -33,7 +33,7 @@
     ],
     "directories": {
       "output": "dist",
-      "buildResources": "build"
+      "buildResources": "assets"
     },
     "publish": [
       {
@@ -52,7 +52,7 @@
           ]
         }
       ],
-      "icon": "build/icon.png",
+      "icon": "assets/icon.png",
       "artifactName": "Quebrada-Z-Setup.${ext}"
     },
     "nsis": {
@@ -70,7 +70,7 @@
         "AppImage"
       ],
       "category": "Game",
-      "icon": "build/icon.png",
+      "icon": "assets/icon.png",
       "artifactName": "Quebrada-Z.${ext}"
     }
   },
