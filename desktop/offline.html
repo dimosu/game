@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Quebrada Z</title>
+<body style="margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d0b14;color:#fff;font:18px system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box">
+  <b style="font-size:32px;color:#ffd84a;letter-spacing:2px">QUEBRADA Z</b>
+  <p style="max-width:480px;line-height:1.4">Sem internet. Na primeira vez o jogo precisa baixar; depois ele abre mesmo sem conexão.</p>
+  <button id="b" style="font:bold 18px system-ui,sans-serif;padding:12px 28px;border:0;border-radius:8px;background:#7dff6a;color:#0d0b14;cursor:pointer">TENTAR DE NOVO</button>
+  <script>
+    var u = new URLSearchParams(location.search).get('u') || '';
+    if (!/^https:\/\/quebradaz\.github\.io\//.test(u)) u = 'https://quebradaz.github.io/game/';
+    document.getElementById('b').onclick = function () { location.href = u; };
+    setTimeout(function () { document.getElementById('b').focus(); }, 0);
+  </script>
+</body>
+</html>

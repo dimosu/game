@@ -1,0 +1,35 @@
+# Quebrada Z para computador
+
+App Electron que abre o jogo oficial (`https://quebradaz.github.io/game/`) numa janela própria, com Chromium
+embutido: não precisa do Chrome. Conta, Z-Coin, co-op online e loja são os mesmos do site.
+
+- **Jogo atualiza sozinho**: cada merge na `main` chega no app igual chega no site (o service worker guarda a
+  última versão para abrir sem internet).
+- **App atualiza sozinho**: `electron-updater` olha o GitHub Releases do `quebradaz/game` ao abrir e a cada 4 h,
+  baixa em segundo plano e pergunta se quer reiniciar (ou instala ao fechar).
+- **Login do Google**: o Google não deixa entrar dentro de janelas de app, então o botão abre o navegador do
+  computador e a conta volta para o app por `http://127.0.0.1:<porta>` (ver `login.js` e
+  `tools/patches/v29.30-desktop.js`).
+- **Pagamento**: o checkout da InfinitePay abre dentro da janela, igual ao site.
+- **Desempenho**: GPU sempre ligada, placa dedicada em notebook, sem freio quando a janela fica atrás de outra.
+- Teclas: F11 tela cheia, F5 recarregar.
+
+## Desenvolver
+
+```
+cd desktop
+npm ci
+npm test                                   # login pelo navegador
+QZ_GAME_URL=http://localhost:8377/ npm start   # com node tools/serve.js . 8377 na raiz
+npx electron-builder --publish never       # instalador em dist/ (Windows: .exe; Linux: .AppImage)
+```
+
+## Lançar versão nova do app
+
+1. Suba `version` em `desktop/package.json` (ex.: 1.0.1) e faça o merge na `main`.
+2. O workflow `desktop` monta Windows e Linux e cria um **rascunho** de release `v1.0.1` com os arquivos.
+3. Publique o rascunho no GitHub. Só então os apps instalados recebem a atualização.
+
+Link fixo para baixar: `https://github.com/quebradaz/game/releases/latest/download/Quebrada-Z-Setup.exe`.
+Sem certificado de assinatura, o Windows mostra "O Windows protegeu o computador" na primeira instalação
+(Mais informações → Executar assim mesmo). Mac não está incluído (precisa de conta Apple paga para assinar).
