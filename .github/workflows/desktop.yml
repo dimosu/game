@@ -1,0 +1,54 @@
+# App de computador do Quebrada Z (pasta desktop/).
+# - Pull request que mexe em desktop/: monta os instaladores e guarda como artefato do Actions (para testar).
+# - Merge na main que mexe em desktop/ (ou botão "Run workflow"): monta e sobe para um RASCUNHO de release
+#   v<versão do desktop/package.json>. Os jogadores só recebem a atualização quando o rascunho é publicado.
+# O jogo em si não depende disto: o app abre o site oficial, então cada merge do jogo já chega no app.
+name: desktop
+on:
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Montar (sem publicar)
+        if: github.event_name == 'pull_request'
+        run: npx electron-builder --publish never
+      - name: Montar e subir para o rascunho de release
+        if: github.event_name != 'pull_request'
+        run: npx electron-builder --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quebrada-z-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+            desktop/dist/latest*.yml
+          if-no-files-found: error
+          retention-days: 14

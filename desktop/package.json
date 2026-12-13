@@ -1,0 +1,78 @@
+{
+  "name": "quebrada-z-desktop",
+  "productName": "Quebrada Z",
+  "version": "1.0.0",
+  "description": "Quebrada Z para computador",
+  "author": "Quebrada Z",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/login.test.js",
+    "dist": "electron-builder --publish never",
+    "release": "electron-builder --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.quebradaz.game",
+    "productName": "Quebrada Z",
+    "copyright": "Quebrada Z. Todos os direitos reservados.",
+    "files": [
+      "main.js",
+      "preload.js",
+      "login.js",
+      "offline.html",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "quebradaz",
+        "repo": "game",
+        "releaseType": "draft"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Quebrada-Z-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Quebrada Z",
+      "language": "1046",
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "artifactName": "Quebrada-Z.${ext}"
+    }
+  },
+  "desktopName": "quebrada-z.desktop"
+}
