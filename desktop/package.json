@@ -25,6 +25,7 @@
     "productName": "Quebrada Z",
     "copyright": "Quebrada Z. Todos os direitos reservados.",
     "files": [
+      "assets/icon.png",
       "main.js",
       "preload.js",
       "login.js",
