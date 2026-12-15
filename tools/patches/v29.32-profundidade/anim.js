@@ -154,7 +154,28 @@ const ANIM = (() => {
     if (V.treme && !z.boss && ((z.at * 0.9 + V.ph) % 6) < 0.35) fr = (fr + n - 1) % n;
     return fr;
   }
+  // ---- corrida variada (v29.33): cada arrancada começa normal ou tática; correndo um tempo com fôlego vira
+  // arrancada; com pouca estamina o corpo cansa (passada curta, cabeça baixa). Com arma branca na mão: arrancada.
+  const CORRE = { arrancada: 1.6, cansado: 0.3, volta: 0.42 };
+  function corre(p) {
+    const ST = CONFIG.player.stamina, k = (p.sta == null ? ST.max : p.sta) / ST.max, t = S.t || 0;
+    if (!p.runIni || t - (p.runUlt || 0) > 0.3) {
+      p.runIni = t;
+      p.runBase = Math.random() < 0.5 ? "Run" : "Run4";
+      p.runCans = 0;
+    }
+    p.runUlt = t;
+    let me = 0;
+    try { me = p === S.player && typeof melEq === "function" && melEq(p); } catch (e) {}
+    if (me) return "Run2";
+    if (k < CORRE.cansado) p.runCans = 1;
+    else if (k > CORRE.volta) p.runCans = 0;
+    if (p.runCans) return "Run3";
+    if (t - p.runIni > CORRE.arrancada && k > 0.45) return "Run2";
+    return p.runBase;
+  }
   return {
+    corre, CORRE,
     REC, tilt, puxa, mao, item, cartucho, som, pose, prox, zvel, zfr, NV,
     get v() { return v; }, set v(x) { v = x | 0; }
   };

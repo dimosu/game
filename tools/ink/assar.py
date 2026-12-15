@@ -163,6 +163,7 @@ def main():
         if 's' in v: env['QZ_S'] = str(v['s'])
         if 'yaw' in v: env['QZ_YAW'] = str(v['yaw'])
         if 'cor' in v: env['QZ_COR'] = v['cor']
+        if 'pitch' in v: env['QZ_PITCH'] = str(v['pitch'])
         tarefas.append((v['id'], v['cena'], env))
     if sys.argv[1:]:
         tarefas = [t for t in tarefas if t[0] in sys.argv[1:] or t[1] in sys.argv[1:]]

@@ -209,13 +209,6 @@
   "yaw": -0.7
  },
  {
-  "id": "carro.p1",
-  "cena": "carro",
-  "cor": "vermelho",
-  "s": 1.05,
-  "yaw": 0
- },
- {
   "id": "cadeira.vermelho.lado",
   "cena": "cadeira",
   "cor": "vermelho",
@@ -282,5 +275,52 @@
   "id": "porta-aco.g",
   "cena": "porta-aco",
   "s": 1.13
+ },
+ {
+  "id": "moto.e",
+  "cena": "moto",
+  "yaw": 3.1416
+ },
+ {
+  "id": "moto.dest",
+  "cena": "moto",
+  "cor": "ferrugem"
+ },
+ {
+  "id": "moto-tombada.p1",
+  "cena": "moto-tombada",
+  "s": 1.05
+ },
+ {
+  "id": "moto-tombada.dest",
+  "cena": "moto-tombada",
+  "cor": "ferrugem"
+ },
+ {
+  "id": "carro-dest.azul",
+  "cena": "carro-dest",
+  "cor": "azul"
+ },
+ {
+  "id": "moto-velha.p1",
+  "cena": "moto",
+  "cor": "ferrugem",
+  "s": 1.05
+ },
+ {
+  "id": "carro.rua",
+  "cena": "carro",
+  "cor": "vermelho",
+  "s": 1.6,
+  "yaw": 0,
+  "pitch": 0
+ },
+ {
+  "id": "carro-dest.rua",
+  "cena": "carro-dest",
+  "cor": "azul",
+  "s": 1.6,
+  "yaw": 0,
+  "pitch": 0
  }
 ]

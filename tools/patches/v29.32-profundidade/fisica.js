@@ -33,13 +33,21 @@ const FIS = (() => {
       joga(z, f[0] * rr(0.85, 1.15), -f[1] * peso(z) * rr(0.85, 1.15));
       return;
     }
+    const q = forca(z, head, src, dir);
+    if (q) joga(z, q[0], q[1]);
+  }
+  // impulso do golpe que matou (tiro por arma, escopeta pela distância, arma branca, chute): [vx, vy] com sinal.
+  // Também usado pelo desmembramento (GIB), pra que as metades cortadas voem com o mesmo peso do ragdoll.
+  function forca(z, head, src, dir) {
+    const p = S.player;
+    let f = null;
     if (src === "gun") {
       f = ARMA[S.hitW] || [70, 30];
       if (S.hitW === "shotgun" && p) f = [f[0] * clamp(1.3 - Math.abs(z.x - p.x) / 200, 0.35, 1.2), f[1] * clamp(1.3 - Math.abs(z.x - p.x) / 200, 0.3, 1.2)];
       if (head) f = [f[0] * 1.2, f[1] * 1.2];
     } else if (src === "melee") f = S.chuteNow ? [230, 150] : MELEE[p && p.melee] || [120, 60];
-    if (!f) return;
-    joga(z, dir * f[0] * peso(z) * rr(0.85, 1.15), -f[1] * peso(z) * rr(0.85, 1.15));
+    if (!f) return null;
+    return [dir * f[0] * peso(z) * rr(0.85, 1.15), -f[1] * peso(z) * rr(0.85, 1.15)];
   }
   // morto: true = já cuidou da física
   function morto(z, dt) {
@@ -108,6 +116,7 @@ const FIS = (() => {
     const F = o.fx;
     if (!F || F.chao) return;
     if (F.cd > 0) F.cd -= dt;
+    if (F.armado > 0) F.armado -= dt;
     const hw = o.w / 2, e = F.e || (F.e = { x: 0, y: 0, vx: 0, vy: 0, w: o.w, h: o.h, onGround: false, plat: null, gy: o.y });
     e.x = o.x + hw; e.y = o.y; e.vx = F.vx; e.vy = F.vy; e.onGround = !F.ar; if (!e.plat) e.plat = platOf(e.x, e.y, 4);
     const vy0 = F.vy + GRAV * dt, x0 = e.x;
@@ -152,6 +161,7 @@ const FIS = (() => {
     }
     o.x = e.x - hw;
     o.y = e.y;
+    if (o.k === "gas" && bateZ(o, F, e)) return;
     // boliche: galão rolando rápido derruba zumbi
     if (Math.abs(F.vx) > 110 && F.cd <= 0) {
       for (const z of S.zs) {
@@ -191,6 +201,40 @@ const FIS = (() => {
       acorda(o, dd * (60 + 170 * k) * m, -(120 + 200 * k) * m, dd * (5 + 9 * k) * m);
     }
   }
+  // galão chutado (pedido do dono 15/12): voa de verdade na direção do zumbi mais perto à frente (arco calculado
+  // pra cair nele) e explode quando acerta um zumbi. Sem zumbi à frente, vai longe reto.
+  const CHUTE = { alcance: 420, voo: [0.28, 0.75], vxMax: 620, semAlvo: [430, 230], armado: 2.6 };
+  function lanca(o, f) {
+    const cx = o.x + o.w / 2, cy = o.y - o.h / 2;
+    let alvo = null, bd = 1e9;
+    for (const z of S.zs) {
+      if (z.state !== "in" || (z.x - cx) * f < 10 || Math.abs(z.x - cx) > CHUTE.alcance || Math.abs(z.y - o.y) > 90) continue;
+      const d = Math.abs(z.x - cx);
+      if (d < bd) { bd = d; alvo = z; }
+    }
+    const F = fx(o);
+    F.vx = 0; F.vy = 0; F.va = 0;
+    if (alvo) {
+      const dx = alvo.x + (alvo.vx || 0) * 0.2 - cx, dy = alvo.y - 30 * (alvo.sc || 1) - cy, t = clamp(Math.abs(dx) / 520, CHUTE.voo[0], CHUTE.voo[1]);
+      const vx = clamp(dx / t, -CHUTE.vxMax, CHUTE.vxMax), vy = (dy - 0.5 * GRAV * t * t) / t;
+      acorda(o, vx, Math.min(-90, vy), f * rr(12, 18));
+    } else acorda(o, f * rr(CHUTE.semAlvo[0] * 0.9, CHUTE.semAlvo[0] * 1.1), -rr(CHUTE.semAlvo[1] * 0.85, CHUTE.semAlvo[1] * 1.1), f * rr(12, 18));
+    F.armado = CHUTE.armado;
+    S.cam.shake = Math.max(S.cam.shake, 1.5);
+  }
+  // galão armado encostou num zumbi: explode na hora
+  function bateZ(o, F, e) {
+    if (!(F.armado > 0) || o.fuse > 0) return;
+    const hw = o.w / 2;
+    for (const z of S.zs) {
+      if (z.state !== "in" || Math.abs(z.x - e.x) > hw + 10 * (z.sc || 1) || e.y < z.y - 62 * (z.sc || 1) || e.y - o.h > z.y + 4) continue;
+      F.armado = 0;
+      o.hp = 0;
+      o.fuse = 0.001;
+      F.vx *= 0.2;
+      return true;
+    }
+  }
   // chute: galão, corpo e pedaço no alcance; true = acertou algo
   function chute(p) {
     if (!on() || !p) return false;
@@ -198,7 +242,7 @@ const FIS = (() => {
     let hit = false;
     if (pode()) for (const o of S.dynp) {
       if (!o.alive || (o.k !== "gas" && o.k !== "barrel") || !na(o.x + o.w / 2, o.y, o.w / 2)) continue;
-      if (o.k === "gas") acorda(o, f * rr(190, 240), -rr(110, 150), f * rr(9, 14));
+      if (o.k === "gas") lanca(o, f);
       else acorda(o, f * rr(95, 125), -10, f * rr(2.5, 3.5));
       SFX.clang();
       hit = true;
@@ -211,5 +255,5 @@ const FIS = (() => {
     if (typeof GIB !== "undefined" && GIB.empurra(p.x + f * K2.reach * 0.6, p.y - 6, K2.reach * 0.6, 200, f)) hit = true;
     return hit;
   }
-  return { morte, morto, drawZ, tiro, updDyn, boom, chute, get ultBoom() { return ultBoom; } };
+  return { CHUTE, lanca, forca, morte, morto, drawZ, tiro, updDyn, boom, chute, get ultBoom() { return ultBoom; } };
 })();
