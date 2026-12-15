@@ -202,9 +202,16 @@ const INK = (() => {
     if (!pode() || !R[id]) return false;
     if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
     if (id === "mesa-bar") mesas.push([cx, y]);
+    // v29.33: tampo de cada mesa (onde garrafa fica em pé): a garrafa do mapa sobe pra ele (PROF.fixMap)
+    if (TAMPO[id]) {
+      const L = INK.monta.inkMesas || (INK.monta.inkMesas = []), q = [Math.round(cx), y - TAMPO[id][0], TAMPO[id][1]];
+      if (!L.some((k) => k[0] === q[0] && k[1] === q[1])) L.push(q);
+    }
     desenha(c, id, Math.round(cx), y);
     return true;
   }
+  // tampo: [altura do pé da garrafa acima do chão, meia-largura útil] medido no atlas (mesa-bar: tampo nas linhas 6-14)
+  const TAMPO = { "mesa-bar": [22, 10], "mesa-baixa": [10, 12] };
   function cadeira(c, cx, y, col) {
     if (!pode()) return false;
     if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
@@ -212,7 +219,7 @@ const INK = (() => {
     if (!mesa) return troca(c, "cadeira." + cor_, cx, y); // sem mesa perto: de frente
     const id = "cadeira." + cor_ + ".lado";
     if (!R[id]) return false;
-    desenha(c, id, Math.round(cx), y, mesa[0] < cx); // o desenho olha pra direita; à direita da mesa vira
+    desenha(c, id, Math.round(cx), y, mesa[0] > cx); // o desenho (.lado) olha pra esquerda: à esquerda da mesa vira pra olhar pra ela
     return true;
   }
   // cor do jogo (hex) -> nome da rampa mais parecida
@@ -300,6 +307,7 @@ const INK = (() => {
     return true;
   }
   // sombra de contato: o prop assenta numa mancha escura um pouco maior que ele (oclusão), 4 linhas
+  const SEM_SOMBRA = /^(carro|moto)/;
   function sombraPe(c, cx, y, w) {
     const rows = [[0.96, 0.5], [1.06, 0.62], [1, 0.42], [0.82, 0.22]];
     for (let i = 0; i < rows.length; i++) {
@@ -315,7 +323,7 @@ const INK = (() => {
     const w = q[2], pe = PE[id];
     const dx = Math.round(cx - q[4]), dy = Math.round(y - q[5]);
     if (pe) sombraPe(c, flip ? dx + w - pe[0] : dx + pe[0], y, pe[1]);
-    else sombraPe(c, cx, y, w);
+    else if (!SEM_SOMBRA.test(id)) sombraPe(c, cx, y, w);
     if (flip) {
       c.save();
       c.translate(dx + w, dy);
@@ -346,7 +354,8 @@ const INK = (() => {
       if (!atras) for (const q2 of S.bots || []) if (q2 && !q2.dead && cobre(q2.x, q2.y)) { atras = true; break; }
       p.al = (p.al == null ? 1 : p.al) + ((atras ? 0.35 : 1) - (p.al == null ? 1 : p.al)) * 0.2;
       g2.globalAlpha = p.al;
-      sombraPe(g2, X, Y, w);
+      // v29.35: carro e moto sem a mancha de sombra embaixo (dono 15/12: ficava uma sombra transparente)
+      if (!SEM_SOMBRA.test(p.id)) sombraPe(g2, X, Y, w);
       g2.drawImage(im, q[0], q[1], w, h, Math.round(X - q[4]), Math.round(Y - q[5]), w, h);
     }
     g2.globalAlpha = 1;

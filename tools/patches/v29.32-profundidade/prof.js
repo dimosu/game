@@ -13,7 +13,8 @@
 // Cada mapa só liga quando foi revisado com o dono (PROF.ON). Os outros ficam como estavam.
 const PROF = (() => {
   const ON = { adega: 1 };
-  const CFG = { K: 0.7, KB: 0.1, VY: 210, KW: 0.06, PORTA: 56, pe: 0 };
+  const CFG = { K: 0.7, KB: 0.1, VY: 210, KW: 0, // v29.35: face da parede desligada (dono 15/12: a faixa escura ao lado da porta continuava; 0 = sem face)
+    PORTA: 56, pe: 0 };
   // ---- cor: OKLab e rampa que guarda o matiz (porta de makeRamps do pixelart-gaussiansplat) ----
   const toLin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   function oklab(r, g, b) {
@@ -265,6 +266,17 @@ const PROF = (() => {
       else o.gone = 1;
     }
     m.dynp = m.dynp.filter((o) => !o.gone);
+    // v29.33: garrafa perto de uma mesa Ink fica EM CIMA do tampo, centrada (antes ficava na altura da mesa velha,
+    // atravessando a mesa). Só cabe o que o tampo comporta
+    for (const o of m.dynp) {
+      if (o.k !== "bottles" || !m.inkMesas) continue;
+      const n = o.n || 3, w = n * 7 - 1, t = m.inkMesas.find((q) => o.x < q[0] + q[2] + 12 && o.x + w > q[0] - q[2] - 12 && Math.abs(o.y - q[1]) < 30);
+      if (!t) continue;
+      const cabe = Math.max(1, Math.floor((t[2] * 2 + 1) / 7));
+      if (n > cabe) { o.n = cabe; if (o.broken) o.broken.length = cabe; }
+      o.x = Math.round(t[0] - ((o.n || n) * 7 - 1) / 2);
+      o.y = t[1];
+    }
     // baú e banca do comerciante são desenhados na hora: não podem cair em cima de móvel do cenário
     const foot = (m.foot || []).map((f) => [f[0], f[1], G0]);
     const busy = (a, b, extra) => foot.concat(keep, extra || []).some((k) => a < k[1] + 4 && b > k[0] - 4 && Math.abs(k[2] - G0) < 100);
