@@ -16,10 +16,11 @@ const inkRects = JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, 
 const eventos = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'eventos.js'), 'utf8');
 const portas = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'portas.js'), 'utf8');
 const gore = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'gore.js'), 'utf8');
+const fisica = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'fisica.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -138,6 +139,16 @@ rep('const MAPS = LEVELS.map((L) => L.zones ? genLevelZ(L) : genLevel(L));', `(f
 const MAPS = LEVELS.map((L) => L.zones ? genLevelZ(L) : genLevel(L));`);
 // props conferidos de novo no começo da partida (as perks extras entram quando o mapa é montado)
 rep('function startGame() {\n  labEnd();', 'function startGame() {\n  labEnd();\n  try {\n    buildMap(S.mi);\n    PROF.fixMap(MAPS[S.mi]);\n  } catch (e) {\n    console.warn("prof fix", e);\n  }');
+// FIS: zumbi ragdoll (impulso do que matou, voa/desliza, inclina no ar), galão chutável com física, explosão e chute
+// empurram corpos, galões e pedaços do desmembramento
+rep('    killZ(z, head, src);\n    head ? SFX.head(pan)', '    killZ(z, head, src);\n    try {\n      FIS.morte(z, head, src, dirx, dmg);\n    } catch (e) {\n      console.warn("fis", e);\n    }\n    head ? SFX.head(pan)');
+rep('  if (z.state === "dead") {\n    z.deadT += dt;\n    z.vx *= 0.9;\n    phys(z, dt);\n    return;\n  }', '  if (z.state === "dead") {\n    z.deadT += dt;\n    if (!FIS.morto(z, dt)) {\n      z.vx *= 0.9;\n      phys(z, dt);\n    }\n    return;\n  }');
+rep('  } else drawZ0(c, z);\n}', '  } else if (z.rag && z.rag.a) FIS.drawZ(c, z, () => drawZ0(c, z));\n  else drawZ0(c, z);\n}');
+rep('  if (!tg.length) return;\n  SFX.punch();\n  S.cam.shake = Math.max(S.cam.shake, 3.5);\n  for (const z of tg) {', '  let fisK = false;\n  try {\n    fisK = FIS.chute(p);\n  } catch (e) {\n    console.warn("fis", e);\n  }\n  if (!tg.length) {\n    if (fisK) {\n      SFX.punch();\n      S.cam.shake = Math.max(S.cam.shake, 2);\n    }\n    return;\n  }\n  SFX.punch();\n  S.cam.shake = Math.max(S.cam.shake, 3.5);\n  for (const z of tg) {');
+rep('    hurtZ(z, K2.dmg, false, "melee", p.face, z.x - p.face * 4, z.y - z.h * 0.45);', '    S.chuteNow = 1;\n    try {\n      hurtZ(z, K2.dmg, false, "melee", p.face, z.x - p.face * 4, z.y - z.h * 0.45);\n    } finally {\n      S.chuteNow = 0;\n    }');
+rep('  if (o.k === "gas" || o.k === "barrel") {\n    o.hp -= dmg >= 999 ? 9 : 1;', '  if (o.k === "gas" || o.k === "barrel") {\n    try {\n      FIS.tiro(o, hx, dmg);\n    } catch (e) {}\n    o.hp -= dmg >= 999 ? 9 : 1;');
+rep('  for (const o of S.dynp) {\n    if (o.fuse > 0) {', '  for (const o of S.dynp) {\n    try {\n      FIS.updDyn(o, dt);\n    } catch (e) {\n      console.warn("fis", e);\n    }\n    if (o.fuse > 0) {');
+rep('    PORTA.boom(x, y, r);\n  } catch (e) {}\n', '    PORTA.boom(x, y, r);\n  } catch (e) {}\n  try {\n    FIS.boom(x, y, r);\n  } catch (e) {\n    console.warn("fis", e);\n  }\n');
 // versão e cache
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");

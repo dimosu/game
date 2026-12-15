@@ -239,7 +239,23 @@ const INK = (() => {
     const id = f(o), q = R[id];
     if (!q) return false;
     if (o.w !== q[2] - 2) dynFix([o]);
-    const cx = Math.round(o.x + o.w / 2);
+    const cx = Math.round(o.x + o.w / 2), F = o.fx;
+    // galão girando/rolando (física do FIS): gira em volta do centro e encosta no chão pela quina mais baixa
+    if (F && (F.a || F.ar)) {
+      const a = F.a, hw = q[2] / 2, hh = q[3] / 2, ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a)), cy = o.y - (ca * hh + sa * hw);
+      if (!F.ar) sombraPe(c, cx, Math.round(o.y), Math.round(ca * q[2] + sa * q[3]));
+      c.save();
+      c.translate(cx, Math.round(cy));
+      c.rotate(a);
+      c.drawImage(im, q[0], q[1], q[2], q[3], -Math.round(hw), -Math.round(hh), q[2], q[3]);
+      if (flash) {
+        c.globalCompositeOperation = "lighter";
+        c.globalAlpha = 0.55;
+        c.drawImage(im, q[0], q[1], q[2], q[3], -Math.round(hw), -Math.round(hh), q[2], q[3]);
+      }
+      c.restore();
+      return true;
+    }
     desenha(c, id, cx, Math.round(o.y));
     if (flash) {
       c.save();

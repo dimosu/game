@@ -192,7 +192,14 @@ const GIB = (() => {
       p.t += dt;
       if (!p.chao) {
         p.vy += 980 * dt;
+        const px0 = p.x;
         p.x += p.vx * dt;
+        // parede (porta fechada também): o pedaço bate e volta
+        for (const w2 of M().walls) {
+          if (w2.door && S.opened[w2.door]) continue;
+          if (p.y < w2.y1 || p.y > w2.y2) continue;
+          if ((px0 <= w2.x && p.x > w2.x) || (px0 >= w2.x && p.x < w2.x)) { p.x = px0; p.vx *= -0.35; p.va *= -0.5; }
+        }
         p.y += p.vy * dt;
         p.a += p.va * dt;
         // sangra enquanto voa
@@ -235,5 +242,22 @@ const GIB = (() => {
     }
     lista = lista.filter((p) => p.t < CFG.vida);
   }
-  return { CFG, morte, draw, semCabeca, get lista() { return lista; } };
+  // explosão, chute e galão rolando levantam os pedaços do chão de novo; dir 0 = pra longe do ponto. true = mexeu em algum
+  function empurra(x, y, r, forca, dir) {
+    if (de !== S) return false;
+    let n = 0;
+    for (const p of lista) {
+      const d = Math.hypot(p.x - x, p.y - y);
+      if (d > r || p.t > CFG.vida - 1) continue;
+      const k = 1 - d / r, dd = dir || Math.sign(p.x - x) || 1, m = p.mini ? 1.2 : 1;
+      p.chao = 0;
+      p.vx = dd * forca * (0.5 + 0.5 * k) * rr(0.7, 1.2) * m;
+      p.vy = -forca * (0.4 + 0.6 * k) * rr(0.6, 1) * m;
+      p.va = dd * rr(5, 14);
+      if (p.sang <= 0) p.sang = 0.15;
+      n++;
+    }
+    return n > 0;
+  }
+  return { CFG, morte, draw, semCabeca, empurra, get lista() { return lista; } };
 })();
