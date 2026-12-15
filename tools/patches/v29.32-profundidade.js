@@ -13,10 +13,11 @@ const rep = (a, b) => {
 const graf = fs.readFileSync(path.join(DIR, 'grafite.js'), 'utf8'), prof = fs.readFileSync(path.join(DIR, 'prof.js'), 'utf8');
 // props do Ink Studio: os retângulos do atlas (media/ink/props.json, gerado por tools/ink/assar.py) entram no código
 const inkRects = JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, '../../media/ink/props.json'), 'utf8')));
+const eventos = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'eventos.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -32,6 +33,20 @@ rep('  lootLights(all);\n', '  lootLights(all);\n  if (luzOn) LUZ.sol(all, m, ca
 rep('    lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);', '    if (luzOn) LUZ.glow(lx, GLOW, l, x, l.y, l.r, camX);\n    else lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);');
 rep('    tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);', '    if (luzOn) LUZ.glow(tx, tintGlow(l.c), l, x, l.y, r, camX);\n    else tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);');
 rep('  PROF.shadows(g);\n', '  PROF.shadows(g);\n  LUZ.raios(g, camX);\n');
+// acontecimentos raros no fundo (casa pegando fogo, tiroteio, fogos...), presos na camada mais perto da quebrada
+rep('  SCN.draw(g, L, m, camX);\n  if (!drawRoomBackdrops(', '  SCN.draw(g, L, m, camX);\n  EVT.draw(g, L, m, camX);\n  if (!drawRoomBackdrops(');
+// sons de longe (abafados, baixos): explosão, tiro, fogos, helicóptero
+rep('    thunder() {\n', `    longe(k, pan, atraso) {
+      const d = atraso || 0;
+      if (k === "boom") {
+        noise(2.4, 260, 35, 0.5, 0.42, "lowpass", pan, d);
+        tone("sine", 52, 26, 1.3, 0.3, pan, d);
+      } else if (k === "tiro") {
+        for (let i = 0; i < 3; i++) noise(0.05, 1500, 700, 1.4, 0.06, "bandpass", pan, d + i * 0.11);
+      } else if (k === "fogo") noise(0.25, 900, 200, 0.8, 0.12, "lowpass", pan, d);
+      else if (k === "heli") for (let i = 0; i < 6; i++) noise(0.05, 220, 120, 1, 0.035, "lowpass", pan, d + i * 0.09);
+    },
+    thunder() {\n`);
 // primeiro plano do Ink (sofá de costas etc.) depois dos personagens, antes da luz
 rep('  g.setTransform(1, 0, 0, 1, 0, 0);\n  lights(g, m, L, camX);', '  g.setTransform(1, 0, 0, 1, 0, oy);\n  INK.frente(g, camX);\n  g.setTransform(1, 0, 0, 1, 0, 0);\n  lights(g, m, L, camX);');
 console.log('ok v29.32');
