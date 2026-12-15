@@ -85,8 +85,8 @@ const TEMPO = (() => {
       g2.fillStyle = p === "noite" ? "rgb(10,8,24)" : "rgb(70,80,100)";
       g2.fillRect(0, 0, VW, G0);
       g2.globalAlpha = clamp(extra * 1.3, 0, 1);
-      FXV.tile(g2, cl, S.t * 4 * w + camX * 0.05 + 140, 18, 640);
-      FXV.tile(g2, cl, S.t * 6 * w + camX * 0.07 + 470, 44, 640);
+      FXV.tile(g2, cl, NUV.d * 2 + camX * 0.05 + 140, 18, 640);
+      FXV.tile(g2, cl, NUV.d * 2.6 + camX * 0.07 + 470, 44, 640);
       g2.globalAlpha = 1;
     }
     // leque de raios saindo do sol meio coberto (nuvem passando ou céu abrindo)
@@ -121,7 +121,7 @@ const TEMPO = (() => {
     const st = FXV.st, a = clamp(cov * 1.4, 0, 1) * clamp((1 - cov) * 2.5, 0, 1) * (1 - st.k) * 0.16;
     if (a < 0.01) return;
     const Z = m._rz || (m._rz = m.rooms.filter((r) => r.T && r.T.out).map((r) => ({ x0: r.x0, x1: r.x1, y1: G0 })));
-    const sp = somSpr(), W = sp.width, off = ((S.t * 9 * (AMB.wind || 1) - camX) % W + W) % W;
+    const sp = somSpr(), W = sp.width, off = ((NUV.d * 4 - camX) % W + W) % W;
     g2.globalAlpha = a;
     for (const z of Z) {
       const x0 = Math.max(0, z.x0 - camX), x1 = Math.min(VW, z.x1 - camX);

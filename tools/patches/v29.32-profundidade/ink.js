@@ -21,6 +21,46 @@ const INK = (() => {
     ESTOQUE: [["engradado.e", 0.04], ["tambor", 0.1], ["pneu", 0.95]],
     QUINTAL: [["pneu", 0.08], ["saco-lixo.e", 0.6], ["moto.dest", 0.8], ["planta", 0.96]]
   };
+  // v29.35: os outros mapas (chave "mapa:CÔMODO"), mesma regra da Adega: pouco, no canto certo, nada no caminho
+  Object.assign(SALAS, {
+    "lava:RUA": [["saco-lixo", 0.04], ["poste", 0.32], ["garrafas-chao", 0.5], ["moto", 0.82]],
+    "lava:PATIO": [["pneu", 0.05], ["saco-lixo.e", 0.6], ["tambor", 0.92]],
+    "lava:BOX DE LAVAGEM": [["pneu", 0.03], ["tambor.e", 0.96]],
+    "lava:RECEPCAO": [["planta", 0.03], ["samambaia", 0.95]],
+    "lava:DEPOSITO": [["engradado", 0.04], ["tambor", 0.12], ["caixa.amarelo", 0.9]],
+    "lava:CASA DOS FUNDOS": [["planta", 0.97]],
+    "lava:QUINTAL": [["pneu", 0.08], ["saco-lixo.e", 0.55], ["moto.dest", 0.84], ["planta", 0.97]],
+    "quadra:RUA DE CIMA": [["saco-lixo", 0.04], ["poste", 0.3], ["moto", 0.7], ["garrafas-chao.e", 0.92]],
+    "quadra:BARRACAS": [["engradado", 0.05], ["garrafas-chao", 0.5], ["saco-lixo.e", 0.94]],
+    "quadra:QUADRA": [["garrafas-chao.e", 0.04], ["saco-lixo", 0.97]],
+    "quadra:VESTIARIO": [["caixa.azul", 0.04], ["galao.e", 0.95]],
+    "quadra:SEDE": [["planta", 0.03], ["engradado.e", 0.96]],
+    "quadra:CAMPINHO": [["pneu", 0.06], ["poste", 0.4], ["moto-tombada.dest", 0.88]],
+    "laje:ENTRADA": [["saco-lixo", 0.04], ["poste", 0.35], ["moto", 0.78]],
+    "laje:RUA DO BAILE": [["engradado", 0.05], ["garrafas-chao", 0.45], ["poste", 0.62], ["saco-lixo.e", 0.95]],
+    "laje:PISTA DO BAILE": [["garrafas-chao.e", 0.04], ["engradado.e", 0.96]],
+    "laje:BAR DA TIA": [["engradado", 0.03], ["garrafas-chao", 0.9]],
+    "laje:CASA DA LAJE": [["planta", 0.04], ["samambaia", 0.95]],
+    "laje:VIELA": [["saco-lixo", 0.06], ["moto-tombada.dest", 0.5], ["garrafas-chao.e", 0.94]],
+    "cristo:ESTACAO DO TREM": [["saco-lixo", 0.05], ["poste", 0.4], ["garrafas-chao", 0.9]],
+    "cristo:TRILHA DA MATA": [["samambaia", 0.05], ["samambaia", 0.45], ["planta", 0.95]],
+    "cristo:MIRANTE": [["poste", 0.2], ["saco-lixo.e", 0.85]],
+    "cristo:PEDESTAL": [["samambaia", 0.04], ["garrafas-chao.e", 0.96]],
+    "cristo:CAPELA": [["planta", 0.03], ["samambaia", 0.97]],
+    "cristo:ESCADARIA": [["saco-lixo", 0.05], ["garrafas-chao", 0.9]],
+    "lapa:RUA DA LAPA": [["saco-lixo", 0.04], ["poste", 0.3], ["moto", 0.75], ["garrafas-chao.e", 0.95]],
+    "lapa:ARCOS DA LAPA": [["garrafas-chao", 0.15], ["poste", 0.5], ["moto-tombada.dest", 0.85]],
+    "lapa:ESCADARIA": [["saco-lixo.e", 0.06], ["garrafas-chao", 0.92]],
+    "lapa:BOTECO": [["engradado", 0.03], ["garrafas-chao", 0.94]],
+    "lapa:SOBRADO": [["planta", 0.04], ["samambaia", 0.95]],
+    "lapa:VIELA": [["saco-lixo", 0.05], ["moto.dest", 0.55], ["pneu", 0.95]],
+    "copa:HOTEL DA ORLA": [["planta", 0.03], ["samambaia", 0.97]],
+    "copa:CALCADAO": [["saco-lixo", 0.04], ["poste", 0.3], ["moto", 0.72], ["garrafas-chao.e", 0.95]],
+    "copa:ORLA": [["poste", 0.2], ["garrafas-chao", 0.6], ["saco-lixo.e", 0.95]],
+    "copa:QUADRA DE VOLEI": [["garrafas-chao.e", 0.05], ["saco-lixo", 0.95]],
+    "copa:PRAIA": [["garrafas-chao", 0.3], ["saco-lixo.e", 0.8]],
+    "copa:POSTO SALVA-VIDAS": [["galao", 0.05], ["pneu", 0.94]]
+  });
   // prop cujo pé não fica no meio do desenho (poste: o braço vai pro lado): [x do pé no desenho, largura da sombra]
   const PE = { poste: [6, 14] };
   const BASE = G0 - 1; // pé no chão, logo atrás da linha dos pés dos personagens (com G0 - 3 parecia flutuar)
@@ -35,8 +75,39 @@ const INK = (() => {
     ESTOQUE: [["pneu.p1", 0.3]],
     QUINTAL: [["saco-lixo.p1", 0.22], ["carro-dest.rua", 0.5], ["pneu.p1", 0.85]]
   };
+  Object.assign(FRENTE, {
+    "lava:RUA": [["moto-velha.p1", 0.15], ["garrafas-chao.p1", 0.62], ["saco-lixo.p1", 0.9]],
+    "lava:PATIO": [["pneu.p1", 0.3], ["garrafas-chao.p1", 0.75]],
+    "lava:BOX DE LAVAGEM": [["pneu.p1", 0.72]],
+    "lava:DEPOSITO": [["engradado.p1", 0.4]],
+    "lava:QUINTAL": [["saco-lixo.p1", 0.2], ["moto-tombada.p1", 0.7]],
+    "quadra:RUA DE CIMA": [["carro.rua", 0.2], ["garrafas-chao.p1", 0.7]],
+    "quadra:BARRACAS": [["saco-lixo.p1", 0.3], ["garrafas-chao.p1", 0.8]],
+    "quadra:CAMPINHO": [["pneu.p1", 0.25], ["carro-dest.rua", 0.6]],
+    "laje:ENTRADA": [["carro.rua", 0.2], ["saco-lixo.p1", 0.85]],
+    "laje:RUA DO BAILE": [["garrafas-chao.p1", 0.3], ["moto-velha.p1", 0.8]],
+    "laje:PISTA DO BAILE": [["garrafas-chao.p1", 0.5]],
+    "laje:VIELA": [["saco-lixo.p1", 0.3], ["pneu.p1", 0.8]],
+    "cristo:ESTACAO DO TREM": [["saco-lixo.p1", 0.25], ["garrafas-chao.p1", 0.7]],
+    "cristo:MIRANTE": [["moto-tombada.p1", 0.6]],
+    "cristo:ESCADARIA": [["garrafas-chao.p1", 0.5]],
+    "lapa:RUA DA LAPA": [["carro.rua", 0.2], ["garrafas-chao.p1", 0.65], ["saco-lixo.p1", 0.9]],
+    "lapa:ARCOS DA LAPA": [["moto-velha.p1", 0.35], ["garrafas-chao.p1", 0.7]],
+    "lapa:BOTECO": [["garrafas-chao.p1", 0.5]],
+    "lapa:VIELA": [["saco-lixo.p1", 0.4]],
+    "copa:CALCADAO": [["carro.rua", 0.2], ["saco-lixo.p1", 0.75]],
+    "copa:ORLA": [["moto-tombada.p1", 0.4], ["garrafas-chao.p1", 0.8]],
+    "copa:PRAIA": [["garrafas-chao.p1", 0.5]]
+  });
   // manchas de sangue velhas (quantas por cômodo, atrás e na frente)
   const SANGUE = { AVENIDA: [2, 1], PRACINHA: [1, 1], ADEGA: [1, 0], LOUNGE: [1, 0], ESTOQUE: [2, 1], QUINTAL: [2, 1] };
+  // outros mapas: rua/quintal [2, 1], dentro [1, 0] (daSala cai aqui pelo T.out quando o cômodo não tem linha própria)
+  const SANGUE_FORA = [2, 1], SANGUE_DENTRO = [1, 0];
+  // tabelas por cômodo: chave "mapa:CÔMODO"; sem mapa = Adega (nomes como QUINTAL e VIELA se repetem entre mapas)
+  const daSala = (T, m, r) => {
+    const n = r.T && r.T.name;
+    return T[m.id + ":" + n] || (m.id === "adega" ? T[n] : null);
+  };
   const linha = (id) => {
     // .rua: carro estacionado no meio da rua (pedido do dono 15/12), no meio do chão da frente
     if (/\.rua$/.test(id)) return Math.round((VH - G0) * 0.5);
@@ -70,9 +141,20 @@ const INK = (() => {
       L.inkMiss = 1;
       return;
     }
+    // cadeiras que esperaram a mesa: agora todas as mesas do mapa já foram desenhadas
+    if (m._cad) {
+      const ms = mesasDe === m ? mesas : [];
+      for (const [cx, y, cor_] of m._cad) {
+        const mesa = ms.find((q) => q[1] === y && Math.abs(q[0] - cx) < 50);
+        const prev = INK.monta;
+        INK.monta = m;
+        try { poeCadeira(mx, cx, y, cor_, mesa); } finally { INK.monta = prev; }
+      }
+      m._cad = null;
+    }
     const occ = ocupado(m), rng = RNG(m.seed * 31 + 5), postos = [];
     for (const r of m.rooms) {
-      const lista = SALAS[r.T && r.T.name] || [];
+      const lista = daSala(SALAS, m, r) || [];
       for (const [id, f] of lista) {
         const q = R[id];
         if (!q) continue;
@@ -128,9 +210,11 @@ const INK = (() => {
     for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
     for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
     if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);
+    // v29.36: carro e coisa grande do cenário (no chão de trás) não ganham prop na frente tapando (moto em cima do carro)
+    for (const f of m.foot || []) if (f[1] - f[0] > 90 || /car/i.test(f[2] || "")) occF.push([f[0] - 6, f[1] + 6]);
     const nDyn = occF.length, nD = m.dynp.filter((d) => d.y >= G0 - 2).length;
     for (const d of m.dynp) if (d.y >= G0 - 2) occF.push([d.x - 8, d.x + 30]); // galão/tambor explosivo sempre à vista
-    for (const r of m.rooms) for (const [id, f] of FRENTE[r.T && r.T.name] || []) {
+    for (const r of m.rooms) for (const [id, f] of daSala(FRENTE, m, r) || []) {
       const q = R[id], j = linha(id);
       if (!q) continue;
       // carro no meio da rua: o galão que estiver atrás dele muda de lugar (abaixo), então não conta como ocupado
@@ -158,7 +242,7 @@ const INK = (() => {
     // sangue velho: no chão de trás vai assado no cenário; no da frente entra na lista do primeiro plano
     const rs = RNG(m.seed * 17 + 3);
     for (const r of m.rooms) {
-      const [nt, nf] = SANGUE[r.T && r.T.name] || [0, 0];
+      const [nt, nf] = daSala(SANGUE, m, r) || (m.id === "adega" ? [0, 0] : r.T && r.T.out ? SANGUE_FORA : SANGUE_DENTRO);
       for (let i = 0; i < nt; i++) {
         const x = r.x0 + 30 + rs() * (r.x1 - r.x0 - 60), mc = mancha(rs, 0);
         mx.drawImage(mc, Math.round(x - mc.width / 2), G0 - mc.height + 1);
@@ -201,7 +285,7 @@ const INK = (() => {
   function troca(c, id, cx, y) {
     if (!pode() || !R[id]) return false;
     if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
-    if (id === "mesa-bar") mesas.push([cx, y]);
+    if (id === "mesa-bar" || id === "mesa-baixa" || id === "mesa-domino" || /^mesinha/.test(id)) mesas.push([cx, y]);
     // v29.33: tampo de cada mesa (onde garrafa fica em pé): a garrafa do mapa sobe pra ele (PROF.fixMap)
     if (TAMPO[id]) {
       const L = INK.monta.inkMesas || (INK.monta.inkMesas = []), q = [Math.round(cx), y - TAMPO[id][0], TAMPO[id][1]];
@@ -216,9 +300,18 @@ const INK = (() => {
     if (!pode()) return false;
     if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
     const cor_ = cor(col, ["vermelho", "azul", "branco", "amarelo", "verde"]), mesa = mesas.find((q) => q[1] === y && Math.abs(q[0] - cx) < 50);
+    // v29.36: mesa ainda não desenhada (o mapa desenhou a cadeira antes da mesa): espera o fim do mapa (assenta)
+    if (!mesa) {
+      if (!R["cadeira." + cor_]) return false;
+      (INK.monta._cad || (INK.monta._cad = [])).push([cx, y, cor_]);
+      return true;
+    }
+    return poeCadeira(c, cx, y, cor_, mesa);
+  }
+  function poeCadeira(c, cx, y, cor_, mesa) {
     if (!mesa) return troca(c, "cadeira." + cor_, cx, y); // sem mesa perto: de frente
     const id = "cadeira." + cor_ + ".lado";
-    if (!R[id]) return false;
+    if (!R[id]) return troca(c, "cadeira." + cor_, cx, y);
     desenha(c, id, Math.round(cx), y, mesa[0] > cx); // o desenho (.lado) olha pra esquerda: à esquerda da mesa vira pra olhar pra ela
     return true;
   }
@@ -360,5 +453,5 @@ const INK = (() => {
     }
     g2.globalAlpha = 1;
   }
-  return { R, assenta, desenha, frente, troca, cadeira, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
+  return { SALAS, FRENTE, SANGUE, daSala, R, assenta, desenha, frente, troca, cadeira, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
 })();
