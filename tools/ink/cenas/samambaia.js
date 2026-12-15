@@ -19,6 +19,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
       }
       S.tube(pts, t => 0.03 * (1 - t) + 0.006, 0, fo, { res: 0.009, bump: [0.008, 40] });
     }
+    QZ.sol(S);
     S.bake();
     return QZ.fim(B, 0.35);
   }

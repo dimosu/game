@@ -16,6 +16,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
     caixa(0, 0, am); caixa(0.03, 0.3, vr);
     for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++)
       S.lathe([0.03 - 0.18 + i * 0.12, 0.6, -0.12 + j * 0.12], 0.12, t => (t < 0.4 ? 0.035 : 0.018), vm, { res: 0.01 }); // gargalos
+    QZ.sol(S);
     S.bake();
     return QZ.fim(B, 0.4);
   }

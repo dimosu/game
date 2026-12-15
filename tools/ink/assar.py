@@ -22,7 +22,10 @@ CLI = os.path.join(AQUI, 'node_modules/@shapeshift-labs/ink-studio/cli/ink-studi
 SAIDA = os.path.join(RAIZ, 'media/ink')
 PREVIA = os.path.join(AQUI, 'previa')
 TINTA = (12, 10, 20)
-LUZ = (-0.45, 0.8, 0.4)
+LUZ = (-0.45, 0.8, 0.4)  # de cima, da esquerda, de frente (igual às luzes do cenário), na câmera padrão
+# matriz de vista da câmera padrão (yaw 0.32, pitch 0.22), coluna a coluna, como o Ink Studio grava em layers.json
+V0 = [0.9393727128473789, -0.06138884819739985, 0.3373578451359215, 0, 0, 0.9838436927881214, 0.17902957342582418, 0,
+      -0.34289780745545134, -0.16817549606892548, 0.9241959187121609, 0]
 import re
 _hx = lambda h: ((h >> 16) & 255, (h >> 8) & 255, h & 255)
 RAMPAS = [[_hx(int(h, 16)) for h in re.findall(r'0x([0-9a-fA-F]{6})', linha)]
@@ -63,10 +66,11 @@ def escolhe(lab, pal):
     return best
 
 
-def assar(cena, tmp):
-    out = os.path.join(tmp, cena)
-    subprocess.run(['node', CLI, 'export-layers', os.path.join(AQUI, 'cenas', cena + '.js'), '--w', '128', '--h', '128',
-                    '--px', '1', '--out', out], check=True, stdout=subprocess.DEVNULL)
+def assar(cena, tmp, env=None, nome=None):
+    out = os.path.join(tmp, nome or cena)
+    H = 128 if not env or float(env.get('QZ_S', 1)) <= 1 else int(128 * float(env['QZ_S']) + 8)
+    subprocess.run(['node', CLI, 'export-layers', os.path.join(AQUI, 'cenas', cena + '.js'), '--w', str(H), '--h', str(H),
+                    '--px', '1', '--out', out], check=True, stdout=subprocess.DEVNULL, env=dict(os.environ, **(env or {})))
     pega = lambda n: Image.open(glob.glob(os.path.join(out, '*', n, 'frame-000000.png'))[0])
     cor, nor = pega('color').convert('RGBA'), pega('normal').convert('RGBA')
     W, H = cor.size
@@ -83,10 +87,13 @@ def assar(cena, tmp):
             cores |= set(rampa)
     pal = [(c, oklab(c)) for c in sorted(cores)]
     pal_t = pal + [(TINTA, oklab(TINTA))]
-    L = LUZ
-    cam = json.load(open(os.path.join(out, 'layers.json')))['frames'][0]['camera']['view']
-    if cam[10] < 0:  # câmera de costas: a luz vem do lado de quem olha
-        L = (-L[0], L[1], -L[2])
+    # luz presa na câmera: a mesma direção de tela da câmera padrão (yaw 0.32), qualquer que seja o ângulo
+    V = json.load(open(os.path.join(out, 'layers.json')))['frames'][0]['camera']['view']
+    eixo = lambda M: ((M[0], M[4], M[8]), (M[1], M[5], M[9]), (M[2], M[6], M[10]))
+    r0, u0, f0 = eixo(V0)
+    lc = [sum(a * b for a, b in zip(e, LUZ)) for e in (r0, u0, f0)]
+    r1, u1, f1 = eixo(V)
+    L = tuple(r1[i] * lc[0] + u1[i] * lc[1] + f1[i] * lc[2] for i in range(3))
     ln = math.sqrt(sum(v * v for v in L))
     L = tuple(v / ln for v in L)
     novo = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -143,8 +150,20 @@ def assar(cena, tmp):
 
 
 def main():
-    nomes = sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(AQUI, 'cenas', '*.js'))
-                                   if not os.path.basename(f).startswith('_'))
+    # tarefas: cada cena com a câmera padrão + as variantes de tools/ink/variantes.json
+    # (id, cena, s = escala de perto da câmera, yaw = ângulo, cor = rampa trocada)
+    cenas = sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(AQUI, 'cenas', '*.js'))
+                   if not os.path.basename(f).startswith('_'))
+    tarefas = [(c, c, {}) for c in cenas]
+    for v in json.load(open(os.path.join(AQUI, 'variantes.json'))):
+        env = {}
+        if 's' in v: env['QZ_S'] = str(v['s'])
+        if 'yaw' in v: env['QZ_YAW'] = str(v['yaw'])
+        if 'cor' in v: env['QZ_COR'] = v['cor']
+        tarefas.append((v['id'], v['cena'], env))
+    if sys.argv[1:]:
+        tarefas = [t for t in tarefas if t[0] in sys.argv[1:] or t[1] in sys.argv[1:]]
+    nomes = [t[0] for t in tarefas]
     os.makedirs(SAIDA, exist_ok=True)
     os.makedirs(PREVIA, exist_ok=True)
     man_path = os.path.join(SAIDA, 'props.json')
@@ -154,8 +173,8 @@ def main():
         for k, (x, y, w, h, px, py) in json.load(open(man_path)).items():
             antigos[k] = (atlas_v.crop((x, y, x + w, y + h)), (px, py))
     with tempfile.TemporaryDirectory() as tmp:
-        for n in nomes:
-            img, piv = assar(n, tmp)
+        for n, cena, env in tarefas:
+            img, piv = assar(cena, tmp, env, n)
             antigos[n] = (img, piv)
             img.resize((img.width * 6, img.height * 6), Image.NEAREST).save(os.path.join(PREVIA, n + '.png'))
             print(f'{n}: {img.width}x{img.height} pivô {piv}')

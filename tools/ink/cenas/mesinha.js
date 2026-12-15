@@ -16,6 +16,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
     garrafa(-0.3, 0.05, 0.3, vv); garrafa(-0.18, -0.08, 0.34, vm); garrafa(0.28, -0.1, 0.28, vv);
     S.lathe([0.05, 0.43, 0.1], 0.1, t => 0.035 + t * 0.01, br, { res: 0.01 });          // copo americano
     S.lathe([0.25, 0.43, 0.12], 0.03, 0.07, met, { res: 0.01 });                        // cinzeiro
+    QZ.sol(S);
     S.bake();
     return QZ.fim(B, 0.35);
   }

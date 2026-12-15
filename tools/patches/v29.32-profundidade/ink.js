@@ -19,10 +19,23 @@ const INK = (() => {
     ESTOQUE: ["engradado", "tambor", "engradado", "galao"],
     QUINTAL: ["samambaia", "planta", "tambor"]
   };
-  const BASE = G0 - 3; // chão de trás: atrás dos pés dos personagens
+  const BASE = G0 - 1; // pé no chão, logo atrás da linha dos pés dos personagens (com G0 - 3 parecia flutuar)
   // primeiro plano: props no chão da FRENTE (entre a câmera e a ação), em fração da largura do cômodo e linha do piso.
   // Ficam translúcidos quando alguém passa atrás. É o que dá a sensação de ambiente em perspectiva.
-  const FRENTE = { LOUNGE: [["sofa-costas", 0.55, 20], ["planta", 0.08, 26]] };
+  // [variante, fração do cômodo]. A variante .p1/.p2 já vem do Ink na escala daquela linha do piso (sem esticar pixel).
+  const ESC = { p1: 1.25, p2: 1.45 };
+  const FRENTE = {
+    AVENIDA: [["galao.p2", 0.2], ["tambor.p1", 0.55], ["planta.p1", 0.85]],
+    PRACINHA: [["samambaia.p1", 0.15], ["mesinha.p2", 0.5], ["banqueta.p1", 0.8]],
+    ADEGA: [["engradado.p2", 0.3], ["galao.p1", 0.75]],
+    LOUNGE: [["sofa-costas.p1", 0.55], ["samambaia.p2", 0.08], ["mesinha.p1", 0.85]],
+    ESTOQUE: [["engradado.p1", 0.2], ["tambor.p1", 0.5], ["galao.p2", 0.8]],
+    QUINTAL: [["samambaia.p2", 0.25], ["planta.p2", 0.6], ["galao.p1", 0.9]]
+  };
+  const linha = (id) => {
+    const s = ESC[id.split(".")[1]] || 1;
+    return Math.round(((s - 1) / PROF.CFG.K) * (VH - G0) - 0.5);
+  };
   function ocupado(m) {
     const o = [], add = (a, b) => o.push([a, b]);
     for (const p of m.perks) if (p.y === G0) add(p.x - 16, p.x + 48);
@@ -67,7 +80,9 @@ const INK = (() => {
         }
         if (x == null) continue;
         occ.push([x - 4, x + w + 4]);
-        postos.push([id, x + q[4]]);
+        // varia o lado: metade olha pra esquerda (variante .e), se existir e couber no mesmo lugar
+        const ide = R[id + ".e"] && rng() < 0.5 && R[id + ".e"][2] <= w + 4 ? id + ".e" : id;
+        postos.push([ide, x + q[4]]);
       }
     }
     postos.sort((a, b) => R[a[0]][3] - R[b[0]][3]);
@@ -88,10 +103,10 @@ const INK = (() => {
     for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
     for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
     if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);
-    for (const r of m.rooms) for (const [id, f, j] of FRENTE[r.T && r.T.name] || []) {
-      const q = R[id];
+    for (const r of m.rooms) for (const [id, f] of FRENTE[r.T && r.T.name] || []) {
+      const q = R[id], j = linha(id);
       if (!q) continue;
-      const w = q[2] * 1.3, a0 = r.x0 + 20, a1 = r.x1 - 20 - w;
+      const w = q[2], a0 = r.x0 + 20, a1 = r.x1 - 20 - w;
       let best = null;
       for (let d = 0; d < a1 - a0 && best == null; d += 6) for (const sg of [1, -1]) {
         const c = a0 + (a1 - a0) * f + sg * d;
@@ -103,16 +118,21 @@ const INK = (() => {
     }
     for (const [id, cx] of postos) (m.foot = m.foot || []).push([cx - R[id][4], cx - R[id][4] + R[id][2]]);
   }
+  // sombra de contato: o prop assenta numa mancha escura um pouco maior que ele (oclusão), 4 linhas
+  function sombraPe(c, cx, y, w) {
+    const rows = [[0.96, 0.5], [1.06, 0.62], [1, 0.42], [0.82, 0.22]];
+    for (let i = 0; i < rows.length; i++) {
+      const ww = Math.round(w * rows[i][0]);
+      c.fillStyle = `rgba(6,4,12,${rows[i][1]})`;
+      c.fillRect(Math.round(cx - ww / 2), y - 1 + i, ww, 1);
+    }
+  }
   // sombra de contato (elipse de pixel, sem borrar) e o prop com o pé em y
   function desenha(c, id, cx, y, flip) {
     const q = R[id];
     if (!q || !ok) return;
-    const w = q[2], sw = Math.round(w * 0.92);
-    c.fillStyle = "rgba(6,4,12,0.55)";
-    c.fillRect(Math.round(cx - sw / 2) + 2, y, sw - 4, 1);
-    c.fillStyle = "rgba(6,4,12,0.35)";
-    c.fillRect(Math.round(cx - sw / 2), y + 1, sw, 1);
-    c.fillRect(Math.round(cx - sw / 2) + 3, y + 2, sw - 6, 1);
+    const w = q[2];
+    sombraPe(c, cx, y, w);
     const dx = Math.round(cx - q[4]), dy = Math.round(y - q[5]);
     if (flip) {
       c.save();
@@ -129,18 +149,18 @@ const INK = (() => {
     const FH = VH - G0;
     for (const p of m.inkFrente) {
       const q = R[p.id], z = (p.j + 0.5) / FH, s = 1 + PROF.CFG.K * z, X = VW / 2 + (p.x - camX - VW / 2) * s, Y = G0 + p.j;
-      const w = q[2] * s, h = q[3] * s;
+      const w = q[2], h = q[3];
       if (X + w / 2 < 0 || X - w / 2 > VW) continue;
-      // alguém atrás? fica translúcido para não esconder zumbi
-      const a = X - w / 2, b = X + w / 2, tela = (x) => VW / 2 + (x - camX - VW / 2);
-      let atras = S.player && !S.player.dead && tela(S.player.x) > a - 6 && tela(S.player.x) < b + 6;
-      if (!atras) for (const z2 of S.zs) if (z2.state !== "dead" && tela(z2.x) > a - 4 && tela(z2.x) < b + 4) { atras = true; break; }
-      p.al = (p.al == null ? 1 : p.al) + ((atras ? 0.38 : 1) - (p.al == null ? 1 : p.al)) * 0.18;
-      g2.globalAlpha = p.al * 0.5;
-      g2.fillStyle = "#06040c";
-      g2.fillRect(Math.round(a + 3), Math.round(Y), Math.round(w - 6), 2);
+      // alguém atrás (o desenho cobre o corpo dele na tela)? fica translúcido para mostrar o personagem
+      const a = X - w / 2, b = X + w / 2, top = Y - h, tela = (x) => VW / 2 + (x - camX - VW / 2);
+      const cobre = (x, y) => tela(x) > a - 4 && tela(x) < b + 4 && y > top + 6;
+      let atras = S.player && !S.player.dead && cobre(S.player.x, S.player.y);
+      if (!atras) for (const z2 of S.zs) if (z2.state !== "dead" && cobre(z2.x, z2.y)) { atras = true; break; }
+      if (!atras) for (const q2 of S.bots || []) if (q2 && !q2.dead && cobre(q2.x, q2.y)) { atras = true; break; }
+      p.al = (p.al == null ? 1 : p.al) + ((atras ? 0.35 : 1) - (p.al == null ? 1 : p.al)) * 0.2;
       g2.globalAlpha = p.al;
-      g2.drawImage(im, q[0], q[1], q[2], q[3], Math.round(X - q[4] * s), Math.round(Y - q[5] * s), Math.round(w), Math.round(h));
+      sombraPe(g2, X, Y, w);
+      g2.drawImage(im, q[0], q[1], w, h, Math.round(X - q[4]), Math.round(Y - q[5]), w, h);
     }
     g2.globalAlpha = 1;
   }

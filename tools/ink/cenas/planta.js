@@ -17,6 +17,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
       for (let i = 0; i <= 8; i++) { const t = i / 8; pts.push([x + inc * h * t * t, 0.28 + h * t, z]); }
       S.tube(pts, t => 0.035 * Math.sin(Math.PI * Math.min(1, 0.15 + t)) + 0.004, 0, fo, { res: 0.01 });
     }
+    QZ.sol(S);
     S.bake();
     return QZ.fim(B, 0.55);
   }

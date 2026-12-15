@@ -13,6 +13,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
     S.torus([0.05, 0.5, 0], 0.075, 0.02, red, { res: 0.008, ax: QZ.EM_PE });       // alça
     S.tube([[-0.12, 0.45, 0], [-0.17, 0.56, 0]], 0.03, 0.024, met, { res: 0.008 }); // bico
     S.ball([-0.172, 0.575, 0], 0.034, met, { res: 0.008 });                        // tampa
+    QZ.sol(S);
     S.bake();
     return QZ.fim(B, 0.3);
   }

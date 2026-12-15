@@ -1,0 +1,22 @@
+[
+  {"id": "galao.e", "cena": "galao", "yaw": -0.5},
+  {"id": "tambor.e", "cena": "tambor", "yaw": -0.4},
+  {"id": "engradado.e", "cena": "engradado", "yaw": -0.45},
+  {"id": "banqueta.e", "cena": "banqueta", "yaw": -0.6},
+  {"id": "mesinha.e", "cena": "mesinha", "yaw": -0.4},
+  {"id": "sofa.e", "cena": "sofa", "yaw": -0.35},
+
+  {"id": "samambaia.p1", "cena": "samambaia", "s": 1.25},
+  {"id": "samambaia.p2", "cena": "samambaia", "s": 1.45, "yaw": -0.6},
+  {"id": "planta.p1", "cena": "planta", "s": 1.25, "yaw": 0.9},
+  {"id": "planta.p2", "cena": "planta", "s": 1.45, "yaw": -0.3},
+  {"id": "galao.p1", "cena": "galao", "s": 1.25, "yaw": 1.1},
+  {"id": "galao.p2", "cena": "galao", "s": 1.45, "yaw": -0.9},
+  {"id": "tambor.p1", "cena": "tambor", "s": 1.25, "yaw": 0.7},
+  {"id": "engradado.p1", "cena": "engradado", "s": 1.25, "yaw": 0.8},
+  {"id": "engradado.p2", "cena": "engradado", "s": 1.45, "yaw": -1.0},
+  {"id": "banqueta.p1", "cena": "banqueta", "s": 1.25, "yaw": 2.4},
+  {"id": "mesinha.p1", "cena": "mesinha", "s": 1.25, "yaw": 2.9},
+  {"id": "mesinha.p2", "cena": "mesinha", "s": 1.45, "yaw": -2.6},
+  {"id": "sofa-costas.p1", "cena": "sofa-costas", "s": 1.25}
+]

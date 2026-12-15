@@ -1,10 +1,24 @@
 // Base comum das cenas do Quebrada Z no Ink Studio.
 // Toda cena usa a MESMA câmera e o MESMO tamanho de tela (128 px), então 1 unidade = 1 metro = ~40 px no jogo
 // em todos os props (escala igual entre eles). Paleta: escuros frios, luz quente (identidade do jogo).
+const ENV = process.env;
 const QZ = {
   H: 128,
+  // variantes (tools/ink/variantes.json passa por variável de ambiente): escala (perto da câmera = maior),
+  // ângulo da câmera e cor
+  S: +ENV.QZ_S || 1,
+  YAW: ENV.QZ_YAW !== undefined && ENV.QZ_YAW !== '' ? +ENV.QZ_YAW : null,
+  COR: ENV.QZ_COR || null,
+  yaw: (def) => (QZ.YAW !== null ? QZ.YAW : def === undefined || def === null ? 0.32 : def),
+  // sol que gira junto com a câmera: a luz vem sempre de cima/esquerda de quem olha (igual no jogo todo)
+  sol(S, def) {
+    const d = QZ.yaw(def) - 0.32, c = Math.cos(d), s = Math.sin(d), L = [-0.5, 0.8, 0.45];
+    const v = [L[0] * c + L[2] * s, L[1], -L[0] * s + L[2] * c], n = Math.hypot(v[0], v[1], v[2]);
+    S.sun = v.map((q) => q / n);
+  },
   dist: 5.1, // ~40 px por metro (zumbi de 1,8 m = ~75 px no jogo)
-  cam: (ty, yaw) => ({ target: [0, ty, 0], dist: QZ.dist, pitch: 0.22, yaw: yaw === undefined ? 0.32 : yaw }),
+  cam: (ty, yaw) => ({ target: [0, ty * QZ.S0(), 0], dist: QZ.dist / QZ.S, pitch: 0.22, yaw: QZ.yaw(yaw) }),
+  S0: () => 1,
   // yaw: de que lado a câmera olha (0.32 = de frente puxando pra direita; Math.PI + 0.32 = de costas)
   fim: (B, ty, o, yaw) => B.finish(Object.assign({ cam: QZ.cam(ty, yaw), detail: 14, dither: 0, radius: 2 }, o || {})),
   // rampas (escuro -> claro) em hex. Cada cena monta a paleta com as rampas que usa.

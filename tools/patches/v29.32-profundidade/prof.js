@@ -189,11 +189,13 @@ const PROF = (() => {
   function shadow(g2, x, y, w) {
     const gy = groundBelow(x, y - 2), up = Math.max(0, gy - y), k = Math.max(0.35, 1 - up / 90), W = Math.round(w * k);
     if (W < 4) return;
-    g2.fillStyle = `rgba(4,2,12,${(0.8 * k).toFixed(2)})`;
-    // a sombra fica um pouco à frente dos pés (no piso que vem pra câmera), senão o próprio pé a esconde
-    g2.fillRect(Math.round(x - W / 2 + 2), gy, W - 4, 1);
-    g2.fillRect(Math.round(x - W / 2), gy + 1, W, 1);
-    g2.fillRect(Math.round(x - W / 2 + 3), gy + 2, W - 6, 1);
+    // elipse de pixel em 5 linhas (pedido do dono: estava pequena): miolo escuro, borda mais clara
+    const a = 0.82 * k, rows = [[0.62, 0.55], [0.86, 1], [1, 1], [0.9, 0.75], [0.62, 0.4]];
+    for (let i = 0; i < rows.length; i++) {
+      const ww = Math.round(W * rows[i][0]);
+      g2.fillStyle = `rgba(4,2,12,${(a * rows[i][1]).toFixed(2)})`;
+      g2.fillRect(Math.round(x - ww / 2), gy - 1 + i, ww, 1);
+    }
   }
   function shadows(g2) {
     const m = MAPS[S.mi];
@@ -207,10 +209,10 @@ const PROF = (() => {
       if (p && !p.dead) LUZ.proj(g2, p.x, p.y, 62);
       for (const q of S.bots || []) if (q && q.x != null && !q.dead && vis(q.x)) LUZ.proj(g2, q.x, q.y, 62);
     }
-    for (const z of S.zs) if (z.state !== "dead" && z.state !== "out") shadow(g2, z.x, z.y, z.boss ? 40 : 24);
+    for (const z of S.zs) if (z.state !== "dead" && z.state !== "out") shadow(g2, z.x, z.y, z.boss ? 56 : 34);
     const p = S.player;
-    if (p && !p.dead) shadow(g2, p.x, p.y, 24);
-    for (const q of S.bots || []) if (q && q.x != null && !q.dead) shadow(g2, q.x, q.y, 24);
+    if (p && !p.dead) shadow(g2, p.x, p.y, 34);
+    for (const q of S.bots || []) if (q && q.x != null && !q.dead) shadow(g2, q.x, q.y, 34);
   }
   // ---- consertos do mapa (só nos mapas ligados) ----
   // garrafas e props não ficam por cima de máquina de perk, arma de parede nem saída de zumbi;

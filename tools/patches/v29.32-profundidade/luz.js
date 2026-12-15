@@ -188,13 +188,13 @@ const LUZ = (() => {
   function proj(g2, x, y, h) {
     const k = salaI(x);
     if (k < 0) return;
-    const s = salas[k], P = per(), baixo = y > UP + 4, w0 = h > 80 ? 26 : 16;
+    const s = salas[k], P = per(), baixo = y > UP + 4, w0 = h > 80 ? 36 : 24;
     g2.fillStyle = "#06040c";
     if (QUAL.tier < 2) {
       const [b1, b2] = fortes(k, x, y);
       for (const b of [b1, QUAL.tier > 0 ? null : b2]) {
         if (!b || b.w < 0.06) continue;
-        const dx = x - b.l.x, hl = Math.max(30, y - b.l.y), rows = Math.round(Math.min(24, Math.max(6, (h * 22) / hl))), slope = Math.max(-2.2, Math.min(2.2, (dx / hl) * 1.6));
+        const dx = x - b.l.x, hl = Math.max(30, y - b.l.y), rows = Math.round(Math.min(30, Math.max(9, (h * 30) / hl))), slope = Math.max(-2.2, Math.min(2.2, (dx / hl) * 1.6));
         chao(g2, x, y + 1, rows, slope, Math.min(0.8, b.w * 2.2 * CFG.sombra * (b === b1 ? 1 : 0.6)), w0);
       }
     }
