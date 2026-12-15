@@ -183,7 +183,7 @@ const INK = (() => {
     return true;
   }
   // cor do jogo (hex) -> nome da rampa mais parecida
-  const REF = { vermelho: [176, 36, 42], azul: [42, 90, 168], branco: [232, 228, 216], amarelo: [224, 168, 32], verde: [58, 154, 72], ferrugem: [106, 52, 24], roxo: [70, 34, 106], vinho: [108, 22, 52] };
+  const REF = { vermelho: [176, 36, 42], azul: [42, 90, 168], branco: [232, 228, 216], amarelo: [224, 168, 32], verde: [58, 154, 72], ferrugem: [106, 52, 24], roxo: [70, 34, 106], vinho: [108, 22, 52], madeira: [122, 74, 38], lata: [90, 90, 102] };
   function cor(hex, nomes) {
     const v = parseInt(String(hex || "#888").slice(1, 7), 16), r = v >> 16 & 255, g = v >> 8 & 255, b = v & 255;
     let best = nomes[0], bd = 1e9;

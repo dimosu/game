@@ -14,10 +14,11 @@ const graf = fs.readFileSync(path.join(DIR, 'grafite.js'), 'utf8'), prof = fs.re
 // props do Ink Studio: os retângulos do atlas (media/ink/props.json, gerado por tools/ink/assar.py) entram no código
 const inkRects = JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, '../../media/ink/props.json'), 'utf8')));
 const eventos = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'eventos.js'), 'utf8');
+const portas = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'portas.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -35,8 +36,24 @@ rep('    tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);', '    if (l
 rep('  PROF.shadows(g);\n', '  PROF.shadows(g);\n  LUZ.raios(g, camX);\n');
 // acontecimentos raros no fundo (casa pegando fogo, tiroteio, fogos...), presos na camada mais perto da quebrada
 rep('  SCN.draw(g, L, m, camX);\n  if (!drawRoomBackdrops(', '  SCN.draw(g, L, m, camX);\n  EVT.draw(g, L, m, camX);\n  if (!drawRoomBackdrops(');
+// portas e portões pagos com física (Ink) nos mapas em 2.5D
+rep('function drawDoor(g2, d, open) {\n', 'function drawDoor(g2, d, open) {\n  if (PORTA.draw(g2, d, open)) return;\n');
+rep('function explode(x, y, r, dmg, pd = 20) {\n', 'function explode(x, y, r, dmg, pd = 20) {\n  try {\n    PORTA.boom(x, y, r);\n  } catch (e) {}\n');
 // sons de longe (abafados, baixos): explosão, tiro, fogos, helicóptero
-rep('    thunder() {\n', `    longe(k, pan, atraso) {
+rep('    thunder() {\n', `    porta(k, pan) {
+      if (k === "range") {
+        tone("sawtooth", 170, 260, 0.45, 0.05, pan);
+        tone("sawtooth", 240, 150, 0.35, 0.04, pan, 0.4);
+      } else if (k === "bate") {
+        noise(0.12, 900, 300, 1, 0.3, "lowpass", pan);
+        tone("square", 120, 80, 0.08, 0.12, pan);
+      } else if (k === "corre") {
+        for (let i = 0; i < 9; i++) noise(0.06, 1400, 800, 2, 0.08, "bandpass", pan, i * 0.06);
+      } else if (k === "enrola") {
+        for (let i = 0; i < 12; i++) noise(0.04, 2200, 1500, 3, 0.07, "bandpass", pan, i * 0.045);
+      }
+    },
+    longe(k, pan, atraso) {
       const d = atraso || 0;
       if (k === "boom") {
         noise(2.4, 260, 35, 0.5, 0.42, "lowpass", pan, d);

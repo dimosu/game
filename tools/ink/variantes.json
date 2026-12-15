@@ -255,5 +255,32 @@
   "cena": "sofa",
   "cor": "roxo",
   "yaw": 1.5708
+ },
+ {
+  "id": "porta.g",
+  "cena": "porta",
+  "s": 1.1
+ },
+ {
+  "id": "porta.roxo.g",
+  "cena": "porta",
+  "cor": "roxo",
+  "s": 1.1
+ },
+ {
+  "id": "porta.lata.g",
+  "cena": "porta",
+  "cor": "lata",
+  "s": 1.1
+ },
+ {
+  "id": "portao.g",
+  "cena": "portao",
+  "s": 1.08
+ },
+ {
+  "id": "porta-aco.g",
+  "cena": "porta-aco",
+  "s": 1.13
  }
 ]
