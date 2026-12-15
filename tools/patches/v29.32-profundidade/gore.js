@@ -35,6 +35,60 @@ const GIB = (() => {
     const sc = z.sc || 1, ox = z.face < 0 ? z.x - (f2 - s.ax) * sc : z.x - s.ax * sc, oy = z.y - f2 * sc;
     return { cv, x, f2, hc, sc, ox, oy };
   }
+  // v29.33: separa o quadro em partes do corpo pelos pixels (cabeça pela caixa do ZHEAD; quadril a ~56% da altura;
+  // tronco = faixa da cintura subindo; o que sai dela acima do quadril é braço; abaixo, duas pernas pelo meio delas).
+  // Bordas com ruído de 1 px para o rasgo não sair reto. Devolve [{id, b:[x0,y0,x1,y1], dentro, cx}]
+  function anatomia(Q) {
+    const f2 = Q.f2, m = Q.m, [bx0, by0, bx1, by1] = Q.bb, H = by1 - by0, hc = Q.hc;
+    const ru = (X, Y) => ((((X * 73856093) ^ (Y * 19349663)) >>> 0) % 3) - 1;
+    const naCab = (X, Y) => hc && Math.abs(X - hc[0]) <= hc[2] / 2 + (ru(X, Y) > 0 ? 1 : 0) && Math.abs(Y - hc[1]) <= hc[3] / 2;
+    const deitado = (bx1 - bx0) > H * 1.25;
+    const lab = new Int8Array(f2 * f2).fill(-1);
+    if (deitado) {
+      // corpo no chão: corta no comprimento (cabeça, peito, quadril, pernas)
+      const L = bx1 - bx0;
+      for (let Y = by0; Y < by1; Y++) for (let X = bx0; X < bx1; X++) {
+        if (!m[Y * f2 + X]) continue;
+        if (naCab(X, Y)) { lab[Y * f2 + X] = 0; continue; }
+        const t = (X - bx0 + ru(X, Y)) / L;
+        lab[Y * f2 + X] = t < 0.36 ? 1 : t < 0.62 ? 2 : 4;
+      }
+    } else {
+      const yq = by0 + Math.round(H * 0.56);
+      // cintura: trecho opaco mais largo na linha um pouco acima do quadril
+      const yc = Math.max(by0, yq - 2);
+      let a0 = -1, a1 = -1, run0 = -1;
+      for (let X = bx0; X <= bx1; X++) {
+        const o = X < bx1 && m[yc * f2 + X];
+        if (o && run0 < 0) run0 = X;
+        if (!o && run0 >= 0) { if (X - run0 > a1 - a0) { a0 = run0; a1 = X; } run0 = -1; }
+      }
+      if (a0 < 0) { a0 = bx0; a1 = bx1; }
+      const t0 = a0 - 1, t1 = a1 + 1;
+      // meio das pernas: média dos pixels abaixo do quadril
+      let sx = 0, n = 0;
+      for (let Y = yq; Y < by1; Y++) for (let X = bx0; X < bx1; X++) if (m[Y * f2 + X]) { sx += X; n++; }
+      const ml = n ? sx / n : (a0 + a1) / 2;
+      for (let Y = by0; Y < by1; Y++) for (let X = bx0; X < bx1; X++) {
+        if (!m[Y * f2 + X]) continue;
+        const k = Y * f2 + X;
+        if (naCab(X, Y)) lab[k] = 0;
+        else if (Y < yq + ru(X, Y)) lab[k] = X < t0 + ru(Y, X) ? 2 : X > t1 + ru(Y, X) ? 3 : 1;
+        else lab[k] = X < ml + ru(X, Y) * 0.6 ? 4 : 5;
+      }
+    }
+    const NOME = ["cabeca", "tronco", "braco", "braco", "perna", "perna"], out = [];
+    for (let id = 0; id < 6; id++) {
+      let x0 = f2, y0 = f2, x1 = -1, y1 = -1, n = 0, sx = 0;
+      for (let Y = by0; Y < by1; Y++) for (let X = bx0; X < bx1; X++) if (lab[Y * f2 + X] === id) {
+        n++; sx += X;
+        if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+      }
+      if (n < 6) continue;
+      out.push({ id: NOME[id], b: [x0, y0, x1, y1], cx: sx / n, dentro: (X, Y) => lab[Y * f2 + X] === id });
+    }
+    return out;
+  }
   // recorta uma região do quadro (máscara por função), pinta de vermelho a borda do corte e cria o pedaço
   function pedaco(Q, x0, y0, x1, y1, dentro, z, vx, vy, va) {
     x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(Q.f2, x1 | 0); y1 = Math.min(Q.f2, y1 | 0);
@@ -136,19 +190,26 @@ const GIB = (() => {
       let F = null;
       try { F = FIS.forca(z, head, src, dir); } catch (e) {}
       if (!F) F = [dir * rr(80, 130), -rr(90, 140)];
-      pedaco(Q, bx0, by0, bx1, yc, null, z, F[0] * rr(1.05, 1.35) + dir * 30, Math.min(-120, F[1] * rr(1.1, 1.4) - 70), dir * rr(6, 11));
-      pedaco(Q, bx0, yc, bx1, by1, null, z, F[0] * rr(0.55, 0.8), Math.min(-40, F[1] * rr(0.45, 0.7)), dir * rr(2.5, 5));
+      // linha do corte irregular (rasgado), não reta
+      const ph = Math.random() * 9, ycX = (X) => yc + Math.round(Math.sin(X * 0.9 + ph) * 1.2 + ((X * 7 + 3) % 5 === 0 ? 1 : 0));
+      pedaco(Q, bx0, by0, bx1, yc + 3, (X, Y) => Y < ycX(X), z, F[0] * rr(1.05, 1.35) + dir * 30, Math.min(-120, F[1] * rr(1.1, 1.4) - 70), dir * rr(6, 11));
+      pedaco(Q, bx0, yc - 3, bx1, by1, (X, Y) => Y >= ycX(X), z, F[0] * rr(0.55, 0.8), Math.min(-40, F[1] * rr(0.45, 0.7)), dir * rr(2.5, 5));
       jorro(Q.ox + (bx0 + bx1) / 2 * Q.sc, Q.oy + yc * Q.sc, dir, 18);
       z.gib = 1;
       return;
     }
-    // explosão: cabeça + grade 2 x 3 no resto do corpo
-    const hc = Q.hc, naCab = (X, Y) => hc && Math.abs(X - hc[0]) <= hc[2] / 2 && Math.abs(Y - hc[1]) <= hc[3] / 2;
-    if (hc) pedaco(Q, hc[0] - hc[2] / 2, hc[1] - hc[3] / 2, hc[0] + hc[2] / 2 + 1, hc[1] + hc[3] / 2 + 1, null, z, rr(-80, 80), -rr(260, 360), rr(-14, 14));
-    const cw = (bx1 - bx0) / 2, ch = H / 3;
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
-      const x0 = bx0 + c * cw, y0 = by0 + r * ch, lado = c ? 1 : -1;
-      pedaco(Q, x0, y0, x0 + cw + 1, y0 + ch + 1, (X, Y) => !naCab(X, Y), z, lado * rr(60, 170) + rr(-30, 30), -rr(120, 320) * (1 - r * 0.2), lado * rr(4, 14));
+    // explosão (v29.33): desmonta pelo corpo de verdade (cabeça, tronco, braços, pernas), com bordas irregulares;
+    // antes era uma grade 2 x 3 de retângulos, que voava como quadrado
+    const P = anatomia(Q);
+    for (const pt of P) {
+      // a cabeça não voa inteira (virava um quadrado voando): estoura em lascas, osso e miolo
+      if (pt.id === "cabeca" && Q.hc) {
+        cabeca(z, Q, Q.ox + Q.hc[0] * Q.sc, Q.oy + Q.hc[1] * Q.sc, dir);
+        continue;
+      }
+      const lado = pt.cx < (bx0 + bx1) / 2 ? -1 : 1, sobe = pt.id === "cabeca" ? rr(260, 360) : pt.id === "tronco" ? rr(140, 240) : pt.id === "braco" ? rr(180, 300) : rr(90, 190);
+      const vx = pt.id === "cabeca" ? rr(-80, 80) : lado * (pt.id === "braco" ? rr(110, 200) : pt.id === "perna" ? rr(40, 120) : rr(20, 80)) + rr(-25, 25);
+      pedaco(Q, pt.b[0], pt.b[1], pt.b[2] + 1, pt.b[3] + 1, pt.dentro, z, vx, -sobe, lado * rr(4, 14));
     }
     jorro(z.x, z.y - H * 0.5 * Q.sc, 0, 30);
     z.gib = 1;
@@ -347,5 +408,5 @@ const GIB = (() => {
     }
     return n > 0;
   }
-  return { CFG, morte, draw, semCabeca, empurra, get lista() { return lista; } };
+  return { CFG, anatomia, quadro, mascara, morte, draw, semCabeca, empurra, get lista() { return lista; } };
 })();
