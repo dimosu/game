@@ -214,5 +214,46 @@
   "cor": "vermelho",
   "s": 1.05,
   "yaw": -0.15
+ },
+ {
+  "id": "cadeira.vermelho.lado",
+  "cena": "cadeira",
+  "cor": "vermelho",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.azul.lado",
+  "cena": "cadeira",
+  "cor": "azul",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.branco.lado",
+  "cena": "cadeira",
+  "cor": "branco",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.amarelo.lado",
+  "cena": "cadeira",
+  "cor": "amarelo",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.verde.lado",
+  "cena": "cadeira",
+  "cor": "verde",
+  "yaw": 1.5708
+ },
+ {
+  "id": "sofa.lado",
+  "cena": "sofa",
+  "yaw": 1.5708
+ },
+ {
+  "id": "sofa.roxo.lado",
+  "cena": "sofa",
+  "cor": "roxo",
+  "yaw": 1.5708
  }
 ]

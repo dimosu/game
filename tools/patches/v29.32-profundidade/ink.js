@@ -17,7 +17,7 @@ const INK = (() => {
     AVENIDA: [["saco-lixo", 0.04], ["garrafas-chao", 0.4], ["saco-lixo.e", 0.96]],
     PRACINHA: [["samambaia", 0.06], ["garrafas-chao.e", 0.55]],
     ADEGA: [["engradado", 0.03], ["garrafas-chao", 0.45]],
-    LOUNGE: [["samambaia", 0.04], ["planta", 0.97]],
+    LOUNGE: [["sofa.roxo.lado", 0.03], ["samambaia", 0.12], ["planta", 0.97]],
     ESTOQUE: [["engradado.e", 0.04], ["tambor", 0.1], ["pneu", 0.95]],
     QUINTAL: [["pneu", 0.08], ["saco-lixo.e", 0.6], ["planta", 0.96]]
   };
@@ -85,15 +85,16 @@ const INK = (() => {
         occ.push([x - 4, x + w + 4]);
         // varia o lado: metade olha pra esquerda (variante .e), se existir e couber no mesmo lugar
         const ide = R[id + ".e"] && rng() < 0.5 && R[id + ".e"][2] <= w + 4 ? id + ".e" : id;
-        postos.push([ide, x + q[4]]);
+        // prop de lado (sofá .lado) olha pra dentro do cômodo: na metade direita vira
+        postos.push([ide, x + q[4], /\.lado$/.test(id) && x + w / 2 > (r.x0 + r.x1) / 2]);
       }
     }
     postos.sort((a, b) => R[a[0]][3] - R[b[0]][3]);
-    for (const [id, cx] of postos) {
+    for (const [id, cx, flip] of postos) {
       try {
         LUZ.assada(mx, m, cx, BASE, R[id][3], Math.round(R[id][2] * 0.8));
       } catch (e) {}
-      desenha(mx, id, cx, BASE);
+      desenha(mx, id, cx, BASE, flip);
     }
     m.inkProps = postos;
     // primeiro plano (não cobre perk, arma de parede, baú, saída de zumbi nem porta)
@@ -162,9 +163,23 @@ const INK = (() => {
   }
   // ---- props do próprio mapa trocados pela versão Ink (quando o mapa já está em 2.5D) ----
   const pode = () => ok && INK.monta && PROF.ON[INK.monta.id];
+  // mesas desenhadas neste mapa (as cadeiras de plástico olham pra mesa mais perto, de lado, uma de frente pra outra)
+  let mesas = [], mesasDe = null;
   function troca(c, id, cx, y) {
     if (!pode() || !R[id]) return false;
+    if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
+    if (id === "mesa-bar") mesas.push([cx, y]);
     desenha(c, id, Math.round(cx), y);
+    return true;
+  }
+  function cadeira(c, cx, y, col) {
+    if (!pode()) return false;
+    if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
+    const cor_ = cor(col, ["vermelho", "azul", "branco", "amarelo", "verde"]), mesa = mesas.find((q) => q[1] === y && Math.abs(q[0] - cx) < 50);
+    if (!mesa) return troca(c, "cadeira." + cor_, cx, y); // sem mesa perto: de frente
+    const id = "cadeira." + cor_ + ".lado";
+    if (!R[id]) return false;
+    desenha(c, id, Math.round(cx), y, mesa[0] < cx); // o desenho olha pra direita; à direita da mesa vira
     return true;
   }
   // cor do jogo (hex) -> nome da rampa mais parecida
@@ -286,5 +301,5 @@ const INK = (() => {
     }
     g2.globalAlpha = 1;
   }
-  return { R, assenta, desenha, frente, troca, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
+  return { R, assenta, desenha, frente, troca, cadeira, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
 })();

@@ -4893,7 +4893,7 @@ function stove(c, x, yBase) {
   P.r(c, x + 15, yBase - 29, 4, 1, "#333");
 }
 function plasticChair(c, x, yBase, col = "#c0392b") {
-  if (INK.troca(c, "cadeira." + INK.cor(col, ["vermelho", "azul", "branco", "amarelo", "verde"]), x + 7, yBase)) return;
+  if (INK.cadeira(c, x + 7, yBase, col)) return;
   P.r(c, x, yBase - 28, 3, 13, col);
   P.r(c, x, yBase - 16, 14, 3, col);
   P.r(c, x, yBase - 16, 14, 1, shade(col, 0.2));
@@ -22046,7 +22046,7 @@ for (const m of MAPS) try { PROF.fixMap(m); } catch (e) { console.warn("prof fix
 // O atlas media/ink/props.png sai de `python3 tools/ink/assar.py`. Aqui eles são assentados no chão de trás de cada
 // cômodo (no canvas principal, então a luz do mapa já pega neles), sem cobrir perk, saída, escada, porta, baú ou banca.
 const INK = (() => {
-  const R = {"banqueta":[345,86,14,24,7,23],"banqueta.e":[392,86,14,24,7,23],"banqueta.p1":[258,86,14,26,7,25],"barril.amarelo":[235,53,20,31,10,30],"barril.azul":[151,53,20,31,10,30],"barril.ferrugem":[214,53,20,31,10,30],"barril.verde":[193,53,20,31,10,30],"barril.vermelho":[172,53,20,31,10,30],"botijao":[494,86,14,22,7,21],"cadeira":[88,53,19,31,9,30],"cadeira.amarelo":[316,53,19,31,9,30],"cadeira.azul":[276,53,19,31,9,30],"cadeira.branco":[296,53,19,31,9,30],"cadeira.verde":[336,53,19,31,9,30],"cadeira.vermelho":[256,53,19,31,9,30],"caixa":[235,117,19,17,9,16],"caixa-som":[97,86,24,28,12,27],"caixa.amarelo":[255,117,19,17,9,16],"caixa.azul":[295,117,19,17,9,16],"caixa.verde":[315,117,19,17,9,16],"caixa.vermelho":[275,117,19,17,9,16],"carrinho":[0,117,43,22,21,21],"carro":[0,0,114,52,57,51],"carro.p1":[115,0,118,51,59,50],"engradado":[302,86,20,25,10,24],"engradado.e":[323,86,21,25,10,24],"engradado.p1":[236,86,21,27,10,26],"engradado.p2":[39,86,21,29,10,28],"galao":[181,117,14,20,7,19],"galao.e":[196,117,14,20,7,19],"galao.p1":[118,117,12,22,6,21],"galao.p2":[479,86,14,23,7,22],"garrafas-chao":[335,117,25,12,12,11],"garrafas-chao.e":[361,117,11,12,5,11],"garrafas-chao.p1":[373,117,22,12,11,11],"luminaria":[396,117,12,10,6,9],"mesa-baixa":[360,86,31,24,15,23],"mesa-bar":[281,0,29,34,14,33],"mesa-domino":[122,86,43,28,21,27],"mesinha":[166,86,34,28,17,27],"mesinha.e":[201,86,34,27,17,26],"mesinha.p1":[61,86,35,29,17,28],"mesinha.p2":[0,86,38,30,19,29],"planta":[265,0,15,36,7,35],"planta.p1":[252,0,12,38,6,37],"planta.p2":[234,0,17,39,8,38],"pneu":[407,86,32,23,16,22],"pneu.p1":[273,86,28,26,14,25],"saco-lixo":[131,117,24,21,12,20],"saco-lixo.e":[211,117,23,19,11,18],"saco-lixo.p1":[156,117,24,21,12,20],"samambaia":[44,117,35,22,17,21],"samambaia.p1":[80,117,37,22,18,21],"samambaia.p2":[440,86,38,23,19,22],"sinuca":[356,53,59,30,29,29],"sofa":[311,0,60,33,30,32],"sofa-costas":[416,53,60,30,30,29],"sofa-costas.p1":[23,53,64,32,32,31],"sofa.e":[372,0,60,33,30,32],"sofa.roxo":[433,0,60,33,30,32],"tambor":[108,53,20,31,10,30],"tambor.e":[129,53,21,31,10,30],"tambor.p1":[0,53,22,32,11,31]}; // id: [x, y, w, h, pivôX, pivôY]
+  const R = {"banqueta":[460,84,14,24,7,23],"banqueta.e":[475,84,14,24,7,23],"banqueta.p1":[375,84,14,26,7,25],"barril.amarelo":[84,52,20,31,10,30],"barril.azul":[0,52,20,31,10,30],"barril.ferrugem":[63,52,20,31,10,30],"barril.verde":[42,52,20,31,10,30],"barril.vermelho":[21,52,20,31,10,30],"botijao":[163,114,14,22,7,21],"cadeira":[105,52,16,30,8,29],"cadeira.amarelo":[273,52,16,30,8,29],"cadeira.amarelo.lado":[422,52,17,30,8,29],"cadeira.azul":[239,52,16,30,8,29],"cadeira.azul.lado":[386,52,17,30,8,29],"cadeira.branco":[256,52,16,30,8,29],"cadeira.branco.lado":[404,52,17,30,8,29],"cadeira.verde":[290,52,16,30,8,29],"cadeira.verde.lado":[440,52,17,30,8,29],"cadeira.vermelho":[222,52,16,30,8,29],"cadeira.vermelho.lado":[368,52,17,30,8,29],"caixa":[369,114,18,16,9,15],"caixa-som":[36,84,22,27,11,26],"caixa.amarelo":[388,114,18,16,9,15],"caixa.azul":[426,114,18,16,9,15],"caixa.verde":[445,114,18,16,9,15],"caixa.vermelho":[407,114,18,16,9,15],"carrinho":[0,114,44,23,22,22],"carro":[119,0,114,48,57,47],"carro.p1":[0,0,118,51,59,50],"engradado":[419,84,18,25,9,24],"engradado.e":[438,84,21,25,10,24],"engradado.p1":[245,84,21,27,10,26],"engradado.p2":[458,52,21,29,10,28],"galao":[288,114,14,20,7,19],"galao.e":[330,114,14,20,7,19],"galao.p1":[215,114,12,22,6,21],"galao.p2":[148,114,14,23,7,22],"garrafas-chao":[464,114,27,12,13,11],"garrafas-chao.e":[492,114,11,12,5,11],"garrafas-chao.p1":[0,138,22,12,11,11],"luminaria":[23,138,12,10,6,9],"mesa-baixa":[45,114,30,23,15,22],"mesa-bar":[344,0,24,34,12,33],"mesa-domino":[330,84,44,26,22,25],"mesinha":[59,84,32,27,16,26],"mesinha.e":[210,84,34,27,17,26],"mesinha.p1":[0,84,35,29,17,28],"mesinha.p2":[183,52,38,30,19,29],"planta":[327,0,16,36,8,35],"planta.p1":[252,0,12,38,6,37],"planta.p2":[234,0,17,39,8,38],"pneu":[76,114,32,23,16,22],"pneu.p1":[390,84,28,26,14,25],"saco-lixo":[303,114,26,20,13,19],"saco-lixo.e":[345,114,23,19,11,18],"saco-lixo.p1":[263,114,24,21,12,20],"samambaia":[228,114,34,21,17,20],"samambaia.p1":[178,114,36,22,18,21],"samambaia.p2":[109,114,38,23,19,22],"sinuca":[92,84,56,27,28,26],"sofa":[122,52,60,30,30,29],"sofa-costas":[149,84,60,27,30,26],"sofa-costas.p1":[267,84,62,27,31,26],"sofa.e":[369,0,60,33,30,32],"sofa.lado":[265,0,30,37,15,36],"sofa.roxo":[307,52,60,30,30,29],"sofa.roxo.lado":[296,0,30,37,15,36],"tambor":[453,0,20,31,10,30],"tambor.e":[474,0,21,31,10,30],"tambor.p1":[430,0,22,32,11,31]}; // id: [x, y, w, h, pivôX, pivôY]
   const im = new Image();
   let ok = 0;
   im.onload = () => {
@@ -22061,7 +22061,7 @@ const INK = (() => {
     AVENIDA: [["saco-lixo", 0.04], ["garrafas-chao", 0.4], ["saco-lixo.e", 0.96]],
     PRACINHA: [["samambaia", 0.06], ["garrafas-chao.e", 0.55]],
     ADEGA: [["engradado", 0.03], ["garrafas-chao", 0.45]],
-    LOUNGE: [["samambaia", 0.04], ["planta", 0.97]],
+    LOUNGE: [["sofa.roxo.lado", 0.03], ["samambaia", 0.12], ["planta", 0.97]],
     ESTOQUE: [["engradado.e", 0.04], ["tambor", 0.1], ["pneu", 0.95]],
     QUINTAL: [["pneu", 0.08], ["saco-lixo.e", 0.6], ["planta", 0.96]]
   };
@@ -22129,15 +22129,16 @@ const INK = (() => {
         occ.push([x - 4, x + w + 4]);
         // varia o lado: metade olha pra esquerda (variante .e), se existir e couber no mesmo lugar
         const ide = R[id + ".e"] && rng() < 0.5 && R[id + ".e"][2] <= w + 4 ? id + ".e" : id;
-        postos.push([ide, x + q[4]]);
+        // prop de lado (sofá .lado) olha pra dentro do cômodo: na metade direita vira
+        postos.push([ide, x + q[4], /\.lado$/.test(id) && x + w / 2 > (r.x0 + r.x1) / 2]);
       }
     }
     postos.sort((a, b) => R[a[0]][3] - R[b[0]][3]);
-    for (const [id, cx] of postos) {
+    for (const [id, cx, flip] of postos) {
       try {
         LUZ.assada(mx, m, cx, BASE, R[id][3], Math.round(R[id][2] * 0.8));
       } catch (e) {}
-      desenha(mx, id, cx, BASE);
+      desenha(mx, id, cx, BASE, flip);
     }
     m.inkProps = postos;
     // primeiro plano (não cobre perk, arma de parede, baú, saída de zumbi nem porta)
@@ -22206,9 +22207,23 @@ const INK = (() => {
   }
   // ---- props do próprio mapa trocados pela versão Ink (quando o mapa já está em 2.5D) ----
   const pode = () => ok && INK.monta && PROF.ON[INK.monta.id];
+  // mesas desenhadas neste mapa (as cadeiras de plástico olham pra mesa mais perto, de lado, uma de frente pra outra)
+  let mesas = [], mesasDe = null;
   function troca(c, id, cx, y) {
     if (!pode() || !R[id]) return false;
+    if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
+    if (id === "mesa-bar") mesas.push([cx, y]);
     desenha(c, id, Math.round(cx), y);
+    return true;
+  }
+  function cadeira(c, cx, y, col) {
+    if (!pode()) return false;
+    if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
+    const cor_ = cor(col, ["vermelho", "azul", "branco", "amarelo", "verde"]), mesa = mesas.find((q) => q[1] === y && Math.abs(q[0] - cx) < 50);
+    if (!mesa) return troca(c, "cadeira." + cor_, cx, y); // sem mesa perto: de frente
+    const id = "cadeira." + cor_ + ".lado";
+    if (!R[id]) return false;
+    desenha(c, id, Math.round(cx), y, mesa[0] < cx); // o desenho olha pra direita; à direita da mesa vira
     return true;
   }
   // cor do jogo (hex) -> nome da rampa mais parecida
@@ -22330,7 +22345,7 @@ const INK = (() => {
     }
     g2.globalAlpha = 1;
   }
-  return { R, assenta, desenha, frente, troca, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
+  return { R, assenta, desenha, frente, troca, cadeira, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
 })();
 
 // ===== LUZ (v29.32): luz e sombra de verdade, barata (só retângulos e o mesmo brilho de sempre, recortado).

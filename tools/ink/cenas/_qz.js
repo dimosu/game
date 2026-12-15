@@ -9,7 +9,7 @@ const QZ = {
   S: +ENV.QZ_S || 1,
   YAW: ENV.QZ_YAW !== undefined && ENV.QZ_YAW !== '' ? +ENV.QZ_YAW : null,
   COR: ENV.QZ_COR || null,
-  yaw: (def) => (QZ.YAW !== null ? QZ.YAW : def === undefined || def === null ? 0.32 : def),
+  yaw: (def) => (QZ.YAW !== null ? QZ.YAW : def === undefined || def === null ? 0 : def),
   // sol que gira junto com a câmera: a luz vem sempre de cima/esquerda de quem olha (igual no jogo todo)
   sol(S, def) {
     const d = QZ.yaw(def) - 0.32, c = Math.cos(d), s = Math.sin(d), L = [-0.5, 0.8, 0.45];
@@ -19,7 +19,7 @@ const QZ = {
   dist: 6.8, // ~30 px por metro: personagem de 1,75 m tem ~65-70 px no jogo, prop nunca passa dele (pedido do dono)
   cam: (ty, yaw) => ({ target: [0, ty * QZ.S0(), 0], dist: QZ.dist * (+ENV.QZ_K || 1) / QZ.S, pitch: 0.22, yaw: QZ.yaw(yaw) }),
   S0: () => 1,
-  // yaw: de que lado a câmera olha (0.32 = de frente puxando pra direita; Math.PI + 0.32 = de costas)
+  // yaw: de que lado a câmera olha (0 = de frente, reto; pedido do dono 15/12. 0.32 = 3/4; Math.PI = de costas)
   fim: (B, ty, o, yaw) => B.finish(Object.assign({ cam: QZ.cam(ty, yaw), detail: 14, dither: 0, radius: 2 }, o || {})),
   // rampas (escuro -> claro) em hex. Cada cena monta a paleta com as rampas que usa.
   R: {

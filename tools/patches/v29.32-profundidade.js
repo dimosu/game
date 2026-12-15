@@ -57,7 +57,7 @@ rep('  m.main(mx, RNG(101 + mi), m);', '  PROF.cur = m.id;\n  const INKL = {};\n
 // props desenhados por código viram a versão Ink (mesmo lugar do mapa, tamanho do personagem) nos mapas já em 2.5D
 const troca = (cab, cod) => rep(cab + '\n', cab + '\n  if (' + cod + ') return;\n');
 troca('function poolTable(c, R, x, yb, w2 = 72) {', 'INK.troca(c, "sinuca", x + w2 / 2, yb)');
-troca('function plasticChair(c, x, yBase, col = "#c0392b") {', 'INK.troca(c, "cadeira." + INK.cor(col, ["vermelho", "azul", "branco", "amarelo", "verde"]), x + 7, yBase)');
+troca('function plasticChair(c, x, yBase, col = "#c0392b") {', 'INK.cadeira(c, x + 7, yBase, col)');
 troca('function plasticTable(c, x, yBase, col = "#e3e0d6") {', 'INK.troca(c, "mesa-bar", x + 15, yBase)');
 troca('function lowTable(c, x, yb, w2 = 34, col = "#2a2230") {', 'INK.troca(c, "mesa-baixa", x + w2 / 2, yb)');
 troca('function lSofa(c, x, yb, w2, col) {', 'INK.troca(c, INK.cor(col, ["vinho", "roxo"]) === "roxo" ? "sofa.roxo" : "sofa", x + w2 / 2, yb)');
