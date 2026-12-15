@@ -16,8 +16,8 @@ const QZ = {
     const v = [L[0] * c + L[2] * s, L[1], -L[0] * s + L[2] * c], n = Math.hypot(v[0], v[1], v[2]);
     S.sun = v.map((q) => q / n);
   },
-  dist: 5.1, // ~40 px por metro (zumbi de 1,8 m = ~75 px no jogo)
-  cam: (ty, yaw) => ({ target: [0, ty * QZ.S0(), 0], dist: QZ.dist / QZ.S, pitch: 0.22, yaw: QZ.yaw(yaw) }),
+  dist: 6.8, // ~30 px por metro: personagem de 1,75 m tem ~65-70 px no jogo, prop nunca passa dele (pedido do dono)
+  cam: (ty, yaw) => ({ target: [0, ty * QZ.S0(), 0], dist: QZ.dist * (+ENV.QZ_K || 1) / QZ.S, pitch: 0.22, yaw: QZ.yaw(yaw) }),
   S0: () => 1,
   // yaw: de que lado a câmera olha (0.32 = de frente puxando pra direita; Math.PI + 0.32 = de costas)
   fim: (B, ty, o, yaw) => B.finish(Object.assign({ cam: QZ.cam(ty, yaw), detail: 14, dither: 0, radius: 2 }, o || {})),
@@ -37,7 +37,14 @@ const QZ = {
     azul: [0x0a1430, 0x14306a, 0x2a5aa8, 0x5a90d8, 0xa0d0ff],
     couro: [0x0e0c10, 0x24202a, 0x3c3644, 0x5e5668],
     branco: [0x6a6670, 0xa8a4ac, 0xe8e4d8],
-    neon: [0xff3d8b, 0xffa0c8]
+    neon: [0xff3d8b, 0xffa0c8],
+    roxo: [0x120a1e, 0x2a1440, 0x46226a, 0x6a3a98, 0x9a6ac8],
+    feltro: [0x0a2414, 0x14401e, 0x1e5a2a, 0x2f7a3a, 0x4aa25a],
+    pedra: [0x2a2824, 0x4a4640, 0x7a766e, 0xa09a8e, 0xc8c2b4],
+    vidro: [0x1a2a3a, 0x3a5a7a, 0x7aa8c8, 0xc8e8f8],
+    luz: [0xffb056, 0xffe08a, 0xfff3c4, 0xffffff],
+    verde: [0x0a1e10, 0x14401e, 0x226a30, 0x3a9a48, 0x7ad07a],
+    ferrugem: [0x1a0c06, 0x3a1c0c, 0x6a3418, 0x9a5226, 0xc8783a]
   },
   // monta paleta e devolve {pal, m(nome)} com os índices de cada rampa
   pal(nomes) {

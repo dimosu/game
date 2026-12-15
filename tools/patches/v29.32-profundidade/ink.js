@@ -10,28 +10,31 @@ const INK = (() => {
     for (const k in LAYERS) if (LAYERS[k] && LAYERS[k].inkMiss) delete LAYERS[k];
   };
   im.src = "media/ink/props.png";
-  // o que cada cômodo ganha (nome do cômodo = ZONES[*].name), na ordem de prioridade
+  // Extras por cômodo, além dos props que o próprio mapa já desenha (esses viram Ink pelo INK.troca, no mesmo lugar).
+  // Pouca coisa e com sentido (pedido do dono): cada prop tem um canto preferido [id, fração do cômodo] e só anda
+  // dali para achar chão livre. Lixo, garrafa vazia e sangue são o normal do apocalipse; o resto fica onde uma cidade deixaria.
   const SALAS = {
-    AVENIDA: ["tambor", "planta", "tambor"],
-    PRACINHA: ["planta", "samambaia", "banqueta"],
-    ADEGA: ["engradado", "banqueta", "banqueta", "engradado", "galao"],
-    LOUNGE: ["sofa", "mesinha", "samambaia", "banqueta", "planta"],
-    ESTOQUE: ["engradado", "tambor", "engradado", "galao"],
-    QUINTAL: ["samambaia", "planta", "tambor"]
+    AVENIDA: [["saco-lixo", 0.04], ["garrafas-chao", 0.4], ["saco-lixo.e", 0.96]],
+    PRACINHA: [["samambaia", 0.06], ["garrafas-chao.e", 0.55]],
+    ADEGA: [["engradado", 0.03], ["garrafas-chao", 0.45]],
+    LOUNGE: [["samambaia", 0.04], ["planta", 0.97]],
+    ESTOQUE: [["engradado.e", 0.04], ["tambor", 0.1], ["pneu", 0.95]],
+    QUINTAL: [["pneu", 0.08], ["saco-lixo.e", 0.6], ["planta", 0.96]]
   };
   const BASE = G0 - 1; // pé no chão, logo atrás da linha dos pés dos personagens (com G0 - 3 parecia flutuar)
-  // primeiro plano: props no chão da FRENTE (entre a câmera e a ação), em fração da largura do cômodo e linha do piso.
-  // Ficam translúcidos quando alguém passa atrás. É o que dá a sensação de ambiente em perspectiva.
-  // [variante, fração do cômodo]. A variante .p1/.p2 já vem do Ink na escala daquela linha do piso (sem esticar pixel).
-  const ESC = { p1: 1.25, p2: 1.45 };
+  // primeiro plano: só o que é baixo (lixo, garrafa, pneu) e o que tem lugar certo (carro parado na rua, sofá de costas
+  // no lounge). Fica translúcido quando alguém passa atrás. [variante, fração do cômodo]
+  const ESC = { p1: 1.05, p2: 1.1 };
   const FRENTE = {
-    AVENIDA: [["galao.p2", 0.2], ["tambor.p1", 0.55], ["planta.p1", 0.85]],
-    PRACINHA: [["samambaia.p1", 0.15], ["mesinha.p2", 0.5], ["banqueta.p1", 0.8]],
-    ADEGA: [["engradado.p2", 0.3], ["galao.p1", 0.75]],
-    LOUNGE: [["sofa-costas.p1", 0.55], ["samambaia.p2", 0.08], ["mesinha.p1", 0.85]],
-    ESTOQUE: [["engradado.p1", 0.2], ["tambor.p1", 0.5], ["galao.p2", 0.8]],
-    QUINTAL: [["samambaia.p2", 0.25], ["planta.p2", 0.6], ["galao.p1", 0.9]]
+    AVENIDA: [["carro.p1", 0.12], ["garrafas-chao.p1", 0.62], ["saco-lixo.p1", 0.9]],
+    PRACINHA: [["garrafas-chao.p1", 0.7]],
+    ADEGA: [["garrafas-chao.p1", 0.55]],
+    LOUNGE: [["garrafas-chao.p1", 0.35]],
+    ESTOQUE: [["pneu.p1", 0.3]],
+    QUINTAL: [["saco-lixo.p1", 0.22], ["pneu.p1", 0.75]]
   };
+  // manchas de sangue velhas (quantas por cômodo, atrás e na frente)
+  const SANGUE = { AVENIDA: [2, 1], PRACINHA: [1, 1], ADEGA: [1, 0], LOUNGE: [1, 0], ESTOQUE: [2, 1], QUINTAL: [2, 1] };
   const linha = (id) => {
     const s = ESC[id.split(".")[1]] || 1;
     return Math.round(((s - 1) / PROF.CFG.K) * (VH - G0) - 0.5);
@@ -66,12 +69,12 @@ const INK = (() => {
     const occ = ocupado(m), rng = RNG(m.seed * 31 + 5), postos = [];
     for (const r of m.rooms) {
       const lista = SALAS[r.T && r.T.name] || [];
-      for (const id of lista) {
+      for (const [id, f] of lista) {
         const q = R[id];
         if (!q) continue;
         const w = q[2], a0 = r.x0 + 16, a1 = r.x1 - 16 - w;
         if (a1 <= a0) continue;
-        const ini = a0 + Math.floor(rng() * (a1 - a0));
+        const ini = Math.round(a0 + (a1 - a0) * f);
         let x = null;
         for (let d = 0; d <= a1 - a0 && x == null; d += 6) for (const sg of [1, -1]) {
           let c = ini + sg * d;
@@ -103,13 +106,14 @@ const INK = (() => {
     for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
     for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
     if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);
+    for (const d of m.dynp) if (d.y >= G0 - 2) occF.push([d.x - 8, d.x + 30]); // galão/tambor explosivo sempre à vista
     for (const r of m.rooms) for (const [id, f] of FRENTE[r.T && r.T.name] || []) {
       const q = R[id], j = linha(id);
       if (!q) continue;
       const w = q[2], a0 = r.x0 + 20, a1 = r.x1 - 20 - w;
       let best = null;
       for (let d = 0; d < a1 - a0 && best == null; d += 6) for (const sg of [1, -1]) {
-        const c = a0 + (a1 - a0) * f + sg * d;
+        const c = Math.round(a0 + (a1 - a0) * f + sg * d);
         if (c < a0 || c > a1) continue;
         if (!occF.some((k) => c < k[1] && c + w > k[0])) { best = c; break; }
       }
@@ -117,6 +121,119 @@ const INK = (() => {
       if (best != null) m.inkFrente.push({ id, x: best + w / 2, j });
     }
     for (const [id, cx] of postos) (m.foot = m.foot || []).push([cx - R[id][4], cx - R[id][4] + R[id][2]]);
+    // sangue velho: no chão de trás vai assado no cenário; no da frente entra na lista do primeiro plano
+    const rs = RNG(m.seed * 17 + 3);
+    for (const r of m.rooms) {
+      const [nt, nf] = SANGUE[r.T && r.T.name] || [0, 0];
+      for (let i = 0; i < nt; i++) {
+        const x = r.x0 + 30 + rs() * (r.x1 - r.x0 - 60), mc = mancha(rs, 0);
+        mx.drawImage(mc, Math.round(x - mc.width / 2), G0 - mc.height + 1);
+      }
+      for (let i = 0; i < nf; i++) {
+        const x = r.x0 + 30 + rs() * (r.x1 - r.x0 - 60);
+        m.inkFrente.push({ mancha: mancha(rs, 1), x, j: 3 + Math.floor(rs() * 22) });
+      }
+    }
+    m.inkFrente.sort((a, b) => a.j - b.j);
+  }
+  // mancha de sangue seca no chão (pixel, sem borrar): poça achatada pela perspectiva, às vezes com rastro arrastado
+  function mancha(rng, frente) {
+    const w = 14 + Math.floor(rng() * (frente ? 22 : 14)), h = frente ? 5 + Math.floor(rng() * 3) : 4;
+    const rastro = rng() < 0.4 ? 10 + Math.floor(rng() * 18) : 0, cv = document.createElement("canvas");
+    cv.width = w + rastro;
+    cv.height = h;
+    const c = cv.getContext("2d"), cols = ["#3a080c", "#52101a", "#6a1418"], cx = rastro ? rastro + w / 2 : w / 2;
+    for (let y = 0; y < h; y++) {
+      const t = (y + 0.5) / h * 2 - 1, half = Math.sqrt(1 - t * t) * w / 2;
+      for (let x = Math.round(cx - half); x < Math.round(cx + half); x++) {
+        if (rng() < 0.12) continue;
+        const borda = Math.abs(x - cx) > half - 2 || y === 0 || y === h - 1;
+        c.fillStyle = borda ? cols[0] : cols[1 + (rng() < 0.3 ? 1 : 0)];
+        c.fillRect(x, y, 1, 1);
+      }
+    }
+    if (rastro) for (let x = 0; x < rastro; x++) {
+      const yy = Math.floor(h / 2) + (rng() < 0.3 ? 1 : 0);
+      if (rng() < 0.25) continue;
+      c.fillStyle = x < rastro * 0.4 ? cols[0] : cols[1];
+      c.fillRect(x, yy, 1, 1 + (rng() < 0.4 ? 1 : 0));
+    }
+    return cv;
+  }
+  // ---- props do próprio mapa trocados pela versão Ink (quando o mapa já está em 2.5D) ----
+  const pode = () => ok && INK.monta && PROF.ON[INK.monta.id];
+  function troca(c, id, cx, y) {
+    if (!pode() || !R[id]) return false;
+    desenha(c, id, Math.round(cx), y);
+    return true;
+  }
+  // cor do jogo (hex) -> nome da rampa mais parecida
+  const REF = { vermelho: [176, 36, 42], azul: [42, 90, 168], branco: [232, 228, 216], amarelo: [224, 168, 32], verde: [58, 154, 72], ferrugem: [106, 52, 24], roxo: [70, 34, 106], vinho: [108, 22, 52] };
+  function cor(hex, nomes) {
+    const v = parseInt(String(hex || "#888").slice(1, 7), 16), r = v >> 16 & 255, g = v >> 8 & 255, b = v & 255;
+    let best = nomes[0], bd = 1e9;
+    for (const n of nomes) {
+      const q = REF[n], d = (q[0] - r) ** 2 + (q[1] - g) ** 2 + (q[2] - b) ** 2;
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  function lampada(c, x, yTop, len) {
+    if (!pode() || !R.luminaria) return false;
+    const q = R.luminaria;
+    c.fillStyle = "#141018";
+    c.fillRect(x, yTop, 1, len + 1);
+    c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(x - q[4]), yTop + len, q[2], q[3]);
+    return true;
+  }
+  function pilha(c, x, yb, cols, rows, pal) {
+    if (!pode() || !R["caixa.amarelo"]) return false;
+    for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
+      const col = pal[(i + r * 3 + (x >> 3)) % pal.length], id = "caixa." + cor(col, ["amarelo", "vermelho", "azul", "verde"]), q = R[id];
+      const cx = x + 8 + i * 15 + (r % 2 ? 2 : 0), y = yb - r * 10;
+      if (!r) sombraPe(c, cx, yb, q[2]);
+      c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(cx - q[4]), Math.round(y - q[5]), q[2], q[3]);
+    }
+    return true;
+  }
+  function caixas(c, cx, yb, n) {
+    if (!pode() || !R["caixa-som"]) return false;
+    const q = R["caixa-som"];
+    for (let k = 0; k < n; k++) {
+      if (!k) sombraPe(c, cx, yb, q[2]);
+      c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(cx - q[4]), Math.round(yb - k * (q[3] - 5) - q[5]), q[2], q[3]);
+    }
+    return true;
+  }
+  // galão e tambor explosivos: tamanho real (a hitbox acompanha) e arte Ink
+  const DYNK = { gas: () => "galao", barrel: (o) => "barril." + cor(o.col || "#c0262a", ["azul", "vermelho", "verde", "ferrugem", "amarelo"]) };
+  function dynFix(lista) {
+    const m = MAPS[S.mi];
+    if (!m || !PROF.ON[m.id] || !ok) return;
+    for (const o of lista) {
+      const f = DYNK[o.k];
+      if (!f || !R[f(o)]) continue;
+      const q = R[f(o)];
+      o.w = q[2] - 2;
+      o.h = q[3] - 2;
+    }
+  }
+  function dyn(c, o, flash) {
+    const m = MAPS[S.mi], f = DYNK[o.k];
+    if (!ok || !f || !PROF.ON[m.id]) return false;
+    const id = f(o), q = R[id];
+    if (!q) return false;
+    if (o.w !== q[2] - 2) dynFix([o]);
+    const cx = Math.round(o.x + o.w / 2);
+    desenha(c, id, cx, Math.round(o.y));
+    if (flash) {
+      c.save();
+      c.globalCompositeOperation = "lighter";
+      c.globalAlpha = 0.55;
+      c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(cx - q[4]), Math.round(o.y - q[5]), q[2], q[3]);
+      c.restore();
+    }
+    return true;
   }
   // sombra de contato: o prop assenta numa mancha escura um pouco maior que ele (oclusão), 4 linhas
   function sombraPe(c, cx, y, w) {
@@ -148,6 +265,11 @@ const INK = (() => {
     if (!ok || !m.inkFrente || !m.inkFrente.length || !PROF.ON[m.id]) return;
     const FH = VH - G0;
     for (const p of m.inkFrente) {
+      if (p.mancha) {
+        const X = VW / 2 + (p.x - camX - VW / 2) * (1 + PROF.CFG.K * (p.j + 0.5) / FH), cv = p.mancha;
+        if (X + cv.width > 0 && X - cv.width < VW) g2.drawImage(cv, Math.round(X - cv.width / 2), G0 + p.j);
+        continue;
+      }
       const q = R[p.id], z = (p.j + 0.5) / FH, s = 1 + PROF.CFG.K * z, X = VW / 2 + (p.x - camX - VW / 2) * s, Y = G0 + p.j;
       const w = q[2], h = q[3];
       if (X + w / 2 < 0 || X - w / 2 > VW) continue;
@@ -164,5 +286,5 @@ const INK = (() => {
     }
     g2.globalAlpha = 1;
   }
-  return { R, assenta, desenha, frente, get ok() { return ok; }, im };
+  return { R, assenta, desenha, frente, troca, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
 })();

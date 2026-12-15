@@ -38,7 +38,26 @@ console.log('ok v29.32');
 // consertos do mapa: poço da escada, props fora de perk/saída, saídas do tamanho do corpo
 rep('  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n}',
   '  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n  if (typeof PROF !== "undefined") PROF.well(c, col, gapA, gapB);\n}');
-rep('  m.main(mx, RNG(101 + mi), m);', '  PROF.cur = m.id;\n  const INKL = {};\n  m.main(mx, RNG(101 + mi), m);');
+rep('  m.main(mx, RNG(101 + mi), m);', '  PROF.cur = m.id;\n  const INKL = {};\n  INK.monta = m;\n  try {\n    m.main(mx, RNG(101 + mi), m);\n  } finally {\n    INK.monta = null;\n  }');
+// props desenhados por código viram a versão Ink (mesmo lugar do mapa, tamanho do personagem) nos mapas já em 2.5D
+const troca = (cab, cod) => rep(cab + '\n', cab + '\n  if (' + cod + ') return;\n');
+troca('function poolTable(c, R, x, yb, w2 = 72) {', 'INK.troca(c, "sinuca", x + w2 / 2, yb)');
+troca('function plasticChair(c, x, yBase, col = "#c0392b") {', 'INK.troca(c, "cadeira." + INK.cor(col, ["vermelho", "azul", "branco", "amarelo", "verde"]), x + 7, yBase)');
+troca('function plasticTable(c, x, yBase, col = "#e3e0d6") {', 'INK.troca(c, "mesa-bar", x + 15, yBase)');
+troca('function lowTable(c, x, yb, w2 = 34, col = "#2a2230") {', 'INK.troca(c, "mesa-baixa", x + w2 / 2, yb)');
+troca('function lSofa(c, x, yb, w2, col) {', 'INK.troca(c, INK.cor(col, ["vinho", "roxo"]) === "roxo" ? "sofa.roxo" : "sofa", x + w2 / 2, yb)');
+troca('function barStool(c, x, yb, col = "#c0262a") {', 'INK.troca(c, "banqueta", x + 5, yb)');
+troca('function hangingBulb(c, x, yTop, len) {', 'INK.lampada(c, x, yTop, len)');
+troca('function crateStack(c, R, x, yb, cols, rows, pal = ["#e8b32a", "#c0392b", "#2a7fc0", "#2f8a3a"]) {', 'INK.pilha(c, x, yb, cols, rows, pal)');
+troca('function speakerStack(c, x, yb, n2 = 2, w2 = 26) {', 'INK.caixas(c, x + w2 / 2, yb, n2)');
+troca('function speakerBox(c, x, y, w2, h) {', 'INK.troca(c, "caixa-som", x + w2 / 2, y + h)');
+troca('function dominoTable(c, R, x, yb) {', 'INK.troca(c, "mesa-domino", x + 16, yb)');
+troca('function botijao(c, x, yb) {', 'INK.troca(c, "botijao", x + 11, yb)');
+troca('function wheelbarrow(c, x, yb) {', 'INK.troca(c, "carrinho", x + 16, yb)');
+troca('function drum(c, x, yb, col = "#2e5a8a") {', 'INK.troca(c, "barril." + INK.cor(col, ["azul", "vermelho", "verde", "ferrugem", "amarelo"]), x + 7, yb)');
+// galão e tambor explosivos: tamanho real (hitbox junto) e arte Ink
+rep('tip: 0, lid: 1 });\n  });\n}', 'tip: 0, lid: 1 });\n  });\n  INK.dynFix(S.dynp);\n}');
+rep('    if (o.k !== "screen") {\n      const W = Math.ceil(o.w) + 24', '    if ((o.k === "gas" || o.k === "barrel") && INK.dyn(c, o, flash)) continue;\n    if (o.k !== "screen") {\n      const W = Math.ceil(o.w) + 24');
 rep('  ensurePerks(m);\n  try {\n    SCN.decay(', '  ensurePerks(m);\n  try {\n    PROF.fixMap(m);\n  } catch (e) {\n    console.warn("prof fix", e);\n  }\n  try {\n    INK.assenta(m, mx, INKL);\n  } catch (e) {\n    console.warn("ink", e);\n  }\n  try {\n    SCN.decay(');
 // saídas de zumbi do tamanho do corpo na Adega: a "porta SAIDA" era uma janela de 44 px a 24 px do chão;
 // agora é um vão do chão até a altura de uma porta (72 px). Janelas do andar de cima viram buraco de 66 px.

@@ -69,8 +69,11 @@ def escolhe(lab, pal):
 def assar(cena, tmp, env=None, nome=None):
     out = os.path.join(tmp, nome or cena)
     H = 128 if not env or float(env.get('QZ_S', 1)) <= 1 else int(128 * float(env['QZ_S']) + 8)
+    H = int(os.environ.get('QZ_TELA_' + (nome or cena).replace('-', '_').replace('.', '_'), H))
+    # a câmera do Ink enquadra pela tela: tela maior = tudo maior. QZ_K compensa, então só QZ_S muda a escala.
+    env = dict(env or {}, QZ_K=str(H / 128))
     subprocess.run(['node', CLI, 'export-layers', os.path.join(AQUI, 'cenas', cena + '.js'), '--w', str(H), '--h', str(H),
-                    '--px', '1', '--out', out], check=True, stdout=subprocess.DEVNULL, env=dict(os.environ, **(env or {})))
+                    '--px', '1', '--out', out], check=True, stdout=subprocess.DEVNULL, env=dict(os.environ, **env))
     pega = lambda n: Image.open(glob.glob(os.path.join(out, '*', n, 'frame-000000.png'))[0])
     cor, nor = pega('color').convert('RGBA'), pega('normal').convert('RGBA')
     W, H = cor.size
@@ -177,7 +180,7 @@ def main():
             img, piv = assar(cena, tmp, env, n)
             antigos[n] = (img, piv)
             img.resize((img.width * 6, img.height * 6), Image.NEAREST).save(os.path.join(PREVIA, n + '.png'))
-            print(f'{n}: {img.width}x{img.height} pivô {piv}')
+            print(f'{n}: {img.width}x{img.height} pivô {piv}  altura = {img.height / 68:.0%} do personagem (68 px)')
     # empacota em prateleiras, largura 512
     itens = sorted(antigos.items(), key=lambda kv: -kv[1][0].height)
     LW, x, y, alt, pos = 512, 0, 0, 0, {}
