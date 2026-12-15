@@ -19,10 +19,11 @@ const gore = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'gore.j
 const fisica = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'fisica.js'), 'utf8');
 const tempo = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'tempo.js'), 'utf8');
 const anim = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'anim.js'), 'utf8');
+const cartaz = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'cartaz.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n' + tempo + '\n' + anim + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n' + tempo + '\n' + anim + '\n' + cartaz + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -203,6 +204,35 @@ rep('  const wd = dir(pose.wa), off2 = pose.two ? [hand[0] - wd[0] * 4, hand[1] 
 // zumbis
 rep('  z.at += dt * zAnimFps(z);\n', '  z.at += dt * zAnimFps(z) * ANIM.zvel(z);\n');
 rep('  else fr = (z.at * (s.sub || 1) | 0) % s.n;\n  return [kk, fr, s];', '  else fr = ANIM.zfr(z, s);\n  return [kk, fr, s];');
+// v29.33: corrida com variações (arrancada, tática, cansada) e estamina que rende mais
+rep('const RIG_STAND = function(px, py, ta, nx, fx) {', `/* v29.33: variações de corrida. RUN2 = arrancada (passada longa, joelho alto, corpo bem pra frente),
+   RUN3 = cansado (passada curta, cabeça baixa, balança mais), RUN4 = tática (quadril baixo, joelho dobrado, arma na frente) */
+const RIG_RUN2 = { C: 72, B: 0.32, xc: 63, toe: 0.8, px: 60, py: 100, bob: 2, low: 0.17, lean: 0.42, leanB: 0.04, hd: -0.3,
+  keys: [[0, -1, 0, 0.8], [0.28, -1.7, 15, 2], [0.52, -0.4, 15, 1.1], [0.8, 0.9, 8, 0], [1, 1, 0, -0.3]] };
+const RIG_RUN3 = { C: 44, B: 0.44, xc: 63, toe: 0.45, px: 59, py: 102.5, bob: 3, low: 0.2, lean: 0.52, leanB: 0.08, hd: -0.65,
+  keys: [[0, -1, 0, 0.5], [0.35, -1.3, 7, 1.2], [0.6, -0.3, 7, 0.7], [0.85, 0.8, 4, 0], [1, 1, 0, -0.2]] };
+const RIG_RUN4 = { C: 58, B: 0.38, xc: 63, toe: 0.6, px: 60, py: 105, bob: 0.5, low: 0.17, lean: 0.16, leanB: 0.01, hd: 0.05,
+  keys: [[0, -1.1, 0, 0.6], [0.3, -1.6, 12, 1.6], [0.55, -0.4, 12, 1], [0.8, 0.9, 6, 0], [1, 1.1, 0, -0.2]] };
+const RIG_STAND = function(px, py, ta, nx, fx) {`);
+rep(`  Run: { n: 12, stride: RIG_RUN.C, aim: 1, cyc: 1, fn: function(i, n) {
+    return rigGait(i / n, RIG_RUN);
+  } },`, `  Run: { n: 12, stride: RIG_RUN.C, aim: 1, cyc: 1, fn: function(i, n) {
+    return rigGait(i / n, RIG_RUN);
+  } },
+  Run2: { n: 12, stride: RIG_RUN2.C, aim: 1, cyc: 1, fn: function(i, n) {
+    return rigGait(i / n, RIG_RUN2);
+  } },
+  Run3: { n: 12, stride: RIG_RUN3.C, aim: 1, cyc: 1, fn: function(i, n) {
+    return rigGait(i / n, RIG_RUN3);
+  } },
+  Run4: { n: 12, stride: RIG_RUN4.C, aim: 1, cyc: 1, fn: function(i, n) {
+    return rigGait(i / n, RIG_RUN4);
+  } },`);
+rep('    const a = p.running ? "Run" : "Walk", RA = RIG_ANIMS[a];\n    setAnim(a);', '    const a = p.running ? ANIM.corre(p) : "Walk", RA = RIG_ANIMS[a];\n    setAnim(a);');
+rep('  if (p.onGround && p.anim === "Run") {\n    const f2 = p.at | 0;', '  if (p.onGround && /^Run/.test(p.anim)) {\n    const f2 = p.at | 0;');
+rep('      const a = b.running ? "Run" : "Walk", RA = RIG_ANIMS[a];', '      const a = b.running ? ANIM.corre(b) : "Walk", RA = RIG_ANIMS[a];');
+rep('    runMult: 1.32,', '    runMult: 1.42,');
+rep('    stamina: { max: 100, drain: 24, regen: 22, delay: 0.6, minToRun: 18, kickCost: 8 }', '    stamina: { max: 100, drain: 11, regen: 28, delay: 0.45, minToRun: 12, kickCost: 8 }');
 // versão e cache
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");

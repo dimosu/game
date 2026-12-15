@@ -14,28 +14,32 @@ const INK = (() => {
   // Pouca coisa e com sentido (pedido do dono): cada prop tem um canto preferido [id, fração do cômodo] e só anda
   // dali para achar chão livre. Lixo, garrafa vazia e sangue são o normal do apocalipse; o resto fica onde uma cidade deixaria.
   const SALAS = {
-    AVENIDA: [["saco-lixo", 0.04], ["garrafas-chao", 0.4], ["saco-lixo.e", 0.96]],
-    PRACINHA: [["samambaia", 0.06], ["garrafas-chao.e", 0.55]],
+    AVENIDA: [["saco-lixo", 0.04], ["poste", 0.3], ["garrafas-chao", 0.4], ["moto", 0.75], ["saco-lixo.e", 0.96]],
+    PRACINHA: [["samambaia", 0.06], ["poste", 0.35], ["garrafas-chao.e", 0.55], ["moto-tombada.dest", 0.9]],
     ADEGA: [["engradado", 0.03], ["garrafas-chao", 0.45]],
     LOUNGE: [["sofa.roxo.lado", 0.03], ["samambaia", 0.12], ["planta", 0.97]],
     ESTOQUE: [["engradado.e", 0.04], ["tambor", 0.1], ["pneu", 0.95]],
-    QUINTAL: [["pneu", 0.08], ["saco-lixo.e", 0.6], ["planta", 0.96]]
+    QUINTAL: [["pneu", 0.08], ["saco-lixo.e", 0.6], ["moto.dest", 0.8], ["planta", 0.96]]
   };
+  // prop cujo pé não fica no meio do desenho (poste: o braço vai pro lado): [x do pé no desenho, largura da sombra]
+  const PE = { poste: [6, 14] };
   const BASE = G0 - 1; // pé no chão, logo atrás da linha dos pés dos personagens (com G0 - 3 parecia flutuar)
   // primeiro plano: só o que é baixo (lixo, garrafa, pneu) e o que tem lugar certo (carro parado na rua, sofá de costas
   // no lounge). Fica translúcido quando alguém passa atrás. [variante, fração do cômodo]
   const ESC = { p1: 1.05, p2: 1.1 };
   const FRENTE = {
-    AVENIDA: [["carro.p1", 0.12], ["garrafas-chao.p1", 0.62], ["saco-lixo.p1", 0.9]],
-    PRACINHA: [["garrafas-chao.p1", 0.7]],
+    AVENIDA: [["carro.rua", 0.12], ["moto-velha.p1", 0.45], ["garrafas-chao.p1", 0.62], ["saco-lixo.p1", 0.9]],
+    PRACINHA: [["moto-tombada.p1", 0.25], ["garrafas-chao.p1", 0.7]],
     ADEGA: [["garrafas-chao.p1", 0.55]],
     LOUNGE: [["garrafas-chao.p1", 0.35]],
     ESTOQUE: [["pneu.p1", 0.3]],
-    QUINTAL: [["saco-lixo.p1", 0.22], ["pneu.p1", 0.75]]
+    QUINTAL: [["saco-lixo.p1", 0.22], ["carro-dest.rua", 0.5], ["pneu.p1", 0.85]]
   };
   // manchas de sangue velhas (quantas por cômodo, atrás e na frente)
   const SANGUE = { AVENIDA: [2, 1], PRACINHA: [1, 1], ADEGA: [1, 0], LOUNGE: [1, 0], ESTOQUE: [2, 1], QUINTAL: [2, 1] };
   const linha = (id) => {
+    // .rua: carro estacionado no meio da rua (pedido do dono 15/12), no meio do chão da frente
+    if (/\.rua$/.test(id)) return Math.round((VH - G0) * 0.5);
     const s = ESC[id.split(".")[1]] || 1;
     return Math.round(((s - 1) / PROF.CFG.K) * (VH - G0) - 0.5);
   };
@@ -79,7 +83,11 @@ const INK = (() => {
         for (let d = 0; d <= a1 - a0 && x == null; d += 6) for (const sg of [1, -1]) {
           let c = ini + sg * d;
           if (c < a0 || c > a1) continue;
-          if (!occ.some((k) => c - 4 < k[1] && c + w + 4 > k[0])) { x = c; break; }
+          if (occ.some((k) => c - 4 < k[1] && c + w + 4 > k[0])) continue;
+          // poste: o pé tem que cair em parede lisa ou céu (não em cima de balanço, banca, placa desenhada no cenário)
+          if (PE[id] && !CARTAZ.lisa(mx, c + PE[id][0] - 5, G0 - 80, 10, 70, 1, 0.14)) continue;
+          x = c;
+          break;
         }
         if (x == null) continue;
         occ.push([x - 4, x + w + 4]);
@@ -90,9 +98,16 @@ const INK = (() => {
       }
     }
     postos.sort((a, b) => R[a[0]][3] - R[b[0]][3]);
+    // cartazes lambe-lambe na parede (antes dos props: o que está no chão fica na frente do papel)
+    try {
+      m.cartazes = CARTAZ.cola(mx, m);
+    } catch (e) {
+      console.warn("cartaz", e);
+    }
     for (const [id, cx, flip] of postos) {
+      const pe = PE[id];
       try {
-        LUZ.assada(mx, m, cx, BASE, R[id][3], Math.round(R[id][2] * 0.8));
+        LUZ.assada(mx, m, pe ? cx - R[id][4] + pe[0] : cx, BASE, R[id][3], pe ? pe[1] : Math.round(R[id][2] * 0.8));
       } catch (e) {}
       desenha(mx, id, cx, BASE, flip);
     }
@@ -113,19 +128,31 @@ const INK = (() => {
     for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
     for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
     if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);
+    const nDyn = occF.length, nD = m.dynp.filter((d) => d.y >= G0 - 2).length;
     for (const d of m.dynp) if (d.y >= G0 - 2) occF.push([d.x - 8, d.x + 30]); // galão/tambor explosivo sempre à vista
     for (const r of m.rooms) for (const [id, f] of FRENTE[r.T && r.T.name] || []) {
       const q = R[id], j = linha(id);
       if (!q) continue;
+      // carro no meio da rua: o galão que estiver atrás dele muda de lugar (abaixo), então não conta como ocupado
+      const rua = /\.rua$/.test(id), lista = rua ? occF.filter((k, i) => i < nDyn || i >= nDyn + nD) : occF;
       const w = q[2], a0 = r.x0 + 20, a1 = r.x1 - 20 - w;
       let best = null;
       for (let d = 0; d < a1 - a0 && best == null; d += 6) for (const sg of [1, -1]) {
         const c = Math.round(a0 + (a1 - a0) * f + sg * d);
         if (c < a0 || c > a1) continue;
-        if (!occF.some((k) => c < k[1] && c + w > k[0])) { best = c; break; }
+        if (!lista.some((k) => c < k[1] && c + w > k[0])) { best = c; break; }
       }
-      if (best != null) occF.push([best, best + w]);
-      if (best != null) m.inkFrente.push({ id, x: best + w / 2, j, w });
+      if (best == null) continue;
+      occF.push([best, best + w]);
+      m.inkFrente.push({ id, x: best + w / 2, j, w });
+      if (rua) for (const o of m.dynp) {
+        if (o.y < G0 - 2 || o.x + 30 <= best || o.x - 8 >= best + w) continue;
+        // galão atrás do carro: vai pro lado livre mais perto, no mesmo cômodo
+        for (let d = 0; d < 300; d += 4) {
+          const xs = [best - 32 - d, best + w + 10 + d].filter((x) => x > r.x0 + 12 && x + 24 < r.x1 - 12 && !occF.some((k, i) => (i < nDyn || i >= nDyn + nD) && x - 8 < k[1] && x + 30 > k[0]));
+          if (xs.length) { o.x = xs[0]; break; }
+        }
+      }
     }
     for (const [id, cx] of postos) (m.foot = m.foot || []).push([cx - R[id][4], cx - R[id][4] + R[id][2]]);
     // sangue velho: no chão de trás vai assado no cenário; no da frente entra na lista do primeiro plano
@@ -285,9 +312,10 @@ const INK = (() => {
   function desenha(c, id, cx, y, flip) {
     const q = R[id];
     if (!q || !ok) return;
-    const w = q[2];
-    sombraPe(c, cx, y, w);
+    const w = q[2], pe = PE[id];
     const dx = Math.round(cx - q[4]), dy = Math.round(y - q[5]);
+    if (pe) sombraPe(c, flip ? dx + w - pe[0] : dx + pe[0], y, pe[1]);
+    else sombraPe(c, cx, y, w);
     if (flip) {
       c.save();
       c.translate(dx + w, dy);

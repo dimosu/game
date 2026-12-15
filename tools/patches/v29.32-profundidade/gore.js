@@ -61,6 +61,35 @@ const GIB = (() => {
       const k = (j * w + i) * 4, c = SANG[(i + j) % 3];
       out[k] = parseInt(c.slice(1, 3), 16); out[k + 1] = parseInt(c.slice(3, 5), 16); out[k + 2] = parseInt(c.slice(5, 7), 16); out[k + 3] = 255;
     }
+    // v29.33: buraco fechado dentro do pedaço (vão entre braço e barriga, corte que deixou vazado) vira carne,
+    // e a borda do corte ganha uma segunda linha de entranhas por dentro
+    {
+      const fora = new Uint8Array(w * h), fila = [];
+      const vazio = (i, j) => !out[(j * w + i) * 4 + 3];
+      for (let i = 0; i < w; i++) for (const j of [0, h - 1]) if (vazio(i, j) && !fora[j * w + i]) { fora[j * w + i] = 1; fila.push(j * w + i); }
+      for (let j = 0; j < h; j++) for (const i of [0, w - 1]) if (vazio(i, j) && !fora[j * w + i]) { fora[j * w + i] = 1; fila.push(j * w + i); }
+      while (fila.length) {
+        const q = fila.pop(), i = q % w, j = (q / w) | 0;
+        for (const [a2, b2] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const I = i + a2, J = j + b2;
+          if (I < 0 || J < 0 || I >= w || J >= h) continue;
+          const k2 = J * w + I;
+          if (!fora[k2] && vazio(I, J)) { fora[k2] = 1; fila.push(k2); }
+        }
+      }
+      const pinta = (i, j, c) => { const k = (j * w + i) * 4; out[k] = parseInt(c.slice(1, 3), 16); out[k + 1] = parseInt(c.slice(3, 5), 16); out[k + 2] = parseInt(c.slice(5, 7), 16); out[k + 3] = 255; };
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (vazio(i, j) && !fora[j * w + i]) pinta(i, j, carneDe(i, j));
+      // segunda linha do corte: pixel aberto vizinho de um pixel de corte (já vermelho), pinta como entranha
+      const corte = [];
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        if (!has(i, j)) continue;
+        for (const [a2, b2] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!has(i + a2, j + b2) && origHas(x0 + i + a2, y0 + j + b2)) { corte.push([i, j]); break; }
+      }
+      for (const [i, j] of corte) for (const [a2, b2] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const I = i + a2, J = j + b2;
+        if (I >= 0 && J >= 0 && I < w && J < h && has(I, J) && Math.random() < 0.7) pinta(I, J, carneDe(I, J));
+      }
+    }
     const [cv, cx] = mkCanvas(w, h);
     cx.putImageData(new ImageData(out, w, h), 0, 0);
     const sc = Q.sc;
@@ -103,8 +132,12 @@ const GIB = (() => {
     }
     if (modo === "corte") {
       const yc = by0 + Math.round(H * rr(0.48, 0.6));
-      pedaco(Q, bx0, by0, bx1, yc, null, z, dir * rr(60, 140), -rr(140, 230), dir * rr(5, 10));
-      pedaco(Q, bx0, yc, bx1, by1, null, z, dir * rr(5, 25), -rr(10, 50), dir * rr(1, 3));
+      // as duas metades levam o impulso do golpe (o mesmo do ragdoll): a de cima voa mais, a de baixo tomba e desliza
+      let F = null;
+      try { F = FIS.forca(z, head, src, dir); } catch (e) {}
+      if (!F) F = [dir * rr(80, 130), -rr(90, 140)];
+      pedaco(Q, bx0, by0, bx1, yc, null, z, F[0] * rr(1.05, 1.35) + dir * 30, Math.min(-120, F[1] * rr(1.1, 1.4) - 70), dir * rr(6, 11));
+      pedaco(Q, bx0, yc, bx1, by1, null, z, F[0] * rr(0.55, 0.8), Math.min(-40, F[1] * rr(0.45, 0.7)), dir * rr(2.5, 5));
       jorro(Q.ox + (bx0 + bx1) / 2 * Q.sc, Q.oy + yc * Q.sc, dir, 18);
       z.gib = 1;
       return;
@@ -159,7 +192,18 @@ const GIB = (() => {
     x.drawImage(img, fr * f2, 0, f2, f2, 0, 0, f2, f2);
     if (q && q.length >= fr * 2 + 2) {
       const w = tam[0] + 2, h = tam[1] + 1, hx = q[fr * 2] + tam[0] / 2, hy = q[fr * 2 + 1] + tam[1] / 2;
-      x.clearRect(Math.round(hx - w / 2), Math.round(hy - h / 2) - 1, w, h);
+      const rx = Math.round(hx - w / 2), ry = Math.round(hy - h / 2) - 1, P = pescoco(x, kk, fr, rx, ry, w, h, f2);
+      if (P.meio) {
+        // v29.33: neste quadro (caindo de costas) a caixa da cabeça cai no meio do corpo: não abre buraco,
+        // só marca uma ferida (antes ficava um buraco vazio na barriga)
+        x.globalCompositeOperation = "source-atop";
+        for (const [i, j, c] of P.ferida) { x.fillStyle = c; x.fillRect(i, j, 1, 1); }
+        x.globalCompositeOperation = "source-over";
+        return desenhaSem(c, cv, z, s, f2, a, sc);
+      }
+      x.clearRect(rx, ry, w, h);
+      // o que ficou vazado no meio do corpo vira carne e sangue (pedido do dono 15/12)
+      for (const [i, j, c] of P.carne) { x.fillStyle = c; x.fillRect(i, j, 1, 1); }
       // toco do pescoço
       x.globalCompositeOperation = "source-atop";
       x.fillStyle = "#7a0606";
@@ -173,6 +217,9 @@ const GIB = (() => {
         if (Math.random() < 0.6 && typeof drop === "function") drop(wx, wy, rr(-30, 30) + z.face * 20, -rr(60, 160), Math.random() < 0.3 ? 2 : 1, DROPCOL[(Math.random() * 3) | 0], z.gy || G0, 0);
       }
     }
+    return desenhaSem(c, cv, z, s, f2, a, sc);
+  }
+  function desenhaSem(c, cv, z, s, f2, a, sc) {
     c.save();
     if (a < 1) c.globalAlpha = a;
     c.translate(Math.round(z.x), Math.round(z.y));
@@ -181,6 +228,47 @@ const GIB = (() => {
     c.drawImage(cv, 0, 0, f2, f2, -s.ax, -f2, f2, f2);
     c.restore();
     return true;
+  }
+  // entranhas: vermelho escuro, sangue vivo e um rosa de tripa, em pixel
+  const CARNE = ["#5a0610", "#7a0a12", "#a0141c", "#c83a4a", "#e07888"];
+  const carneDe = (i, j) => {
+    const h = ((i * 73856093) ^ (j * 19349663)) >>> 0, r = (h % 97) / 97;
+    return r < 0.1 ? CARNE[4] : r < 0.22 ? CARNE[3] : r < 0.55 ? CARNE[2] : r < 0.85 ? CARNE[1] : CARNE[0];
+  };
+  // por quadro (guardado): a caixa da cabeça está no topo do corpo (abre o pescoço) ou no meio (caindo de costas)?
+  // E quais pixels do buraco ficam por dentro do corpo (com corpo dos dois lados): esses viram carne.
+  const PESC = new Map();
+  function pescoco(x, kk, fr, rx, ry, w, h, f2) {
+    const k = kk + ":" + fr;
+    if (PESC.has(k)) return PESC.get(k);
+    const X0 = Math.max(0, rx - 3), Y0 = Math.max(0, ry - 3), W = Math.min(f2, rx + w + 3) - X0, H = Math.min(f2, ry + h + 3) - Y0;
+    const d = x.getImageData(X0, Y0, W, H).data, op = (i, j) => i >= X0 && j >= Y0 && i < X0 + W && j < Y0 + H && d[((j - Y0) * W + (i - X0)) * 4 + 3] > 40;
+    let acima = 0;
+    for (let i = rx; i < rx + w; i++) if (op(i, ry - 2) || op(i, ry - 3)) acima++;
+    // corpo dos dois lados da caixa em muitas linhas = caixa no meio do corpo (zumbi deitado)
+    let lados = 0;
+    for (let j = ry; j < ry + h; j++) {
+      let e = 0, dd = 0;
+      for (let i = rx - 3; i < rx; i++) if (op(i, j)) e = 1;
+      for (let i = rx + w; i < rx + w + 3; i++) if (op(i, j)) dd = 1;
+      if (e && dd) lados++;
+    }
+    const r = { meio: acima > w * 0.35 || lados > h * 0.4, carne: [], ferida: [] };
+    if (r.meio) {
+      // ferida pequena e irregular (3 a 5 px), não um bloco
+      const cx = Math.round(rx + w / 2), cy = Math.round(ry + h / 2);
+      for (const [i, j] of [[0, 0], [1, 0], [-1, 0], [0, 1], [1, 1], [0, -1], [2, 1], [-1, 1]]) if (op(cx + i, cy + j)) r.ferida.push([cx + i, cy + j, i === 0 && j === 0 ? CARNE[3] : carneDe(cx + i, cy + j)]);
+    } else {
+      for (let j = ry; j < ry + h; j++) {
+        let esq = -1, dir = -1;
+        for (let i = rx - 3; i < rx; i++) if (op(i, j)) esq = i;
+        for (let i = rx + w + 2; i >= rx + w; i--) if (op(i, j)) dir = i;
+        const baixo = op(rx + (w >> 1), ry + h) || op(rx + (w >> 1), ry + h + 1);
+        for (let i = rx; i < rx + w; i++) if (op(i, j) && ((esq >= 0 && dir >= 0) || (baixo && j >= ry + h - 3))) r.carne.push([i, j, carneDe(i, j)]);
+      }
+    }
+    PESC.set(k, r);
+    return r;
   }
   // física e desenho dos pedaços (depois dos corpos, antes dos vivos)
   function draw(g2) {
