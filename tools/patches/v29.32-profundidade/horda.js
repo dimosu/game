@@ -7,12 +7,15 @@
 // - quando o par anda pro mesmo lado, quem está ATRÁS segura (anda em bando); o da frente nunca é empurrado pra frente
 // - a correção tem limite de velocidade (desliza, não teleporta) e quem está na escada não é empurrado
 // - às vezes o par passa um na frente do outro (sorteio por par que muda a cada poucos segundos)
+// v29.38 (dono 15/12): zumbi rápido/feral não fica preso atrás de lento. Se um anda bem mais rápido que o
+// outro, ele atravessa: o par não colide e nem conta pro limite de 2 (é só passagem, não pilha).
 const HORDA = (() => {
   const CFG = {
     vel: 70, // px/s máximos de correção por zumbi
     passa: 0.45, // chance de um par (que pode) passar um na frente do outro em vez de seguir em bando
     troca: 3.5, // segundos até o par sortear de novo
-    junto: 0.55 // quanto do espaço mínimo o par em bando mantém (seguir colado, sem empilhar)
+    junto: 0.55, // quanto do espaço mínimo o par em bando mantém (seguir colado, sem empilhar)
+    rapido: 1.25 // quem anda esta vezes mais rápido que o outro atravessa ele
   };
   const ID = new WeakMap();
   let nId = 1;
@@ -25,6 +28,13 @@ const HORDA = (() => {
   // mesma pista: mesmo andar (altura do pé) ou mesma escada
   // (um na escada e outro no chão perto do pé/topo dela conta pela altura do pé)
   const pista = (a, b) => (naEscada(a) && naEscada(b) ? a.plat === b.plat : Math.abs(a.gy - b.gy) <= 6);
+  // velocidade de verdade (grito do berrador dá +45%)
+  const vel = (z) => (z.spd || 0) * (z.buff > 0 ? 1.45 : 1);
+  // o mais rápido do par está andando e é bem mais rápido: atravessa (não colide)
+  const atravessa = (a, b) => {
+    const va = vel(a), vb = vel(b), f = va >= vb ? a : b, lv = Math.min(va, vb), fv = Math.max(va, vb);
+    return !!f.vx && fv > lv * CFG.rapido;
+  };
   function passo(L, dt, i0, space) {
     const n = L.length;
     if (n < 2) return;
@@ -34,6 +44,7 @@ const HORDA = (() => {
       if (!pista(a, b)) continue;
       const d = b.x - a.x, min = (a.w + b.w) * space;
       if (Math.abs(d) >= min) continue;
+      if (atravessa(a, b)) continue;
       viz[i]++;
       viz[j]++;
       pares.push([i, j, d, min]);
@@ -74,5 +85,5 @@ const HORDA = (() => {
       z.x = Math.max(i0[0], Math.min(i0[1], z.x + dx));
     }
   }
-  return { CFG, passo };
+  return { CFG, passo, atravessa };
 })();
