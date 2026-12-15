@@ -202,5 +202,60 @@ const PROF = (() => {
     if (p && !p.dead) shadow(g2, p.x, p.y, 24);
     for (const q of S.bots || []) if (q && q.x != null && !q.dead) shadow(g2, q.x, q.y, 24);
   }
-  return { ON, CFG, build, floor, walls, shadows, oklab, makePick };
+  // ---- consertos do mapa (só nos mapas ligados) ----
+  // garrafas e props não ficam por cima de máquina de perk, arma de parede nem saída de zumbi;
+  // garrafas e props escuros do primeiro plano saem da frente das saídas e das máquinas
+  function fixMap(m) {
+    if (!ON[m.id]) return;
+    const keep = [];
+    for (const p of m.perks) keep.push([p.x - 14, p.x + 42, p.y]);
+    for (const b of m.buys) keep.push([b.cx - 6, b.cx + 70, b.y]);
+    for (const s of m.spawns) if (s.x > 0 && s.x < m.w) keep.push([s.x - 26, s.x + 26, s.y]);
+    const hit = (a, b, y) => keep.some((k) => a < k[1] && b > k[0] && Math.abs(k[2] - y) < 100);
+    for (const o of m.dynp) {
+      const w = o.k === "bottles" ? (o.n || 3) * 7 + 4 : 30, base = o.y >= G0 - 60 ? G0 : UP, r = m.rooms.find((q) => o.x >= q.x0 && o.x < q.x1);
+      if (!hit(o.x, o.x + w, base)) continue;
+      let best = null;
+      for (let d = 6; d < 260 && best == null; d += 6) for (const sg of [1, -1]) {
+        const x = o.x + sg * d;
+        if (r && (x < r.x0 + 8 || x + w > r.x1 - 8)) continue;
+        if (!hit(x, x + w, base)) { best = x; break; }
+      }
+      if (best != null) o.x = best;
+      else o.gone = 1;
+    }
+    m.dynp = m.dynp.filter((o) => !o.gone);
+    // baú e banca do comerciante são desenhados na hora: não podem cair em cima de móvel do cenário
+    const foot = (m.foot || []).map((f) => [f[0], f[1], G0]);
+    const busy = (a, b, extra) => foot.concat(keep, extra || []).some((k) => a < k[1] + 4 && b > k[0] - 4 && Math.abs(k[2] - G0) < 100);
+    const free = (x, w, r) => {
+      if (!busy(x, x + w)) return x;
+      for (let d = 6; d < 400; d += 6) for (const sg of [1, -1]) {
+        const q = x + sg * d;
+        if (r && (q < r.x0 + 10 || q + w > r.x1 - 10)) continue;
+        if (!busy(q, q + w)) return q;
+      }
+      return x;
+    };
+    if (m.box && m.box.y === G0) {
+      const r = m.rooms.find((q) => m.box.x >= q.x0 && m.box.x < q.x1);
+      m.box.x = free(m.box.x - 4, BOX_W + 8, r) + 4;
+    }
+    for (const r of m.rooms) if (r.stall != null) r.stall = free(r.stall - 10, 100, r) + 10;
+    m.front = (m.front || []).filter((f) => f.k !== "bottles" && !keep.some((k) => f.x > k[0] - 30 && f.x < k[1] + 30));
+  }
+  // vão da escada: o buraco na laje mostrava o fundo da cidade; agora é o poço da escada, escuro e com borda
+  let cur = null;
+  function well(c, col, a, b) {
+    if (!ON[cur]) return;
+    const w = b - a;
+    P.r(c, a, UP, w, 10, shade(col, -0.62));
+    P.r(c, a, UP, w, 1, shade(col, -0.25));
+    P.r(c, a, UP + 9, w, 1, shade(col, -0.8));
+    P.r(c, a, UP, 3, 10, shade(col, -0.35));
+    P.r(c, b - 3, UP, 3, 10, shade(col, -0.5));
+  }
+  return { ON, CFG, build, floor, walls, shadows, oklab, makePick, fixMap, well, set cur(v) { cur = v; } };
 })();
+// os mapas já foram gerados lá em cima (MAPS): conserta já, antes de qualquer prévia do menu
+for (const m of MAPS) try { PROF.fixMap(m); } catch (e) { console.warn("prof fix", e); }

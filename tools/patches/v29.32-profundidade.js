@@ -20,10 +20,34 @@ rep('  drawTiles(g, L.mainT, camX);\n  decalPump(S.mode !== "play");',
   '  drawTiles(g, L.mainT, camX);\n  if (L.prof) {\n    PROF.floor(g, L, camX, oy);\n    g.setTransform(1, 0, 0, 1, -camX, oy);\n    PROF.walls(g, L, camX);\n  }\n  decalPump(S.mode !== "play");');
 // sombras depois da luz (a luz soma cor e apagaria a sombra), só no piso à frente dos pés
 rep('  lights(g, m, L, camX);\n  drawCandles(g, camX);', '  lights(g, m, L, camX);\n  drawCandles(g, camX);\n  g.setTransform(1, 0, 0, 1, -camX, oy);\n  PROF.shadows(g);\n  g.setTransform(1, 0, 0, 1, 0, 0);');
-fs.writeFileSync(F, s);
 console.log('ok v29.32');
+// consertos do mapa: poço da escada, props fora de perk/saída, saídas do tamanho do corpo
+rep('  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n}',
+  '  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n  if (typeof PROF !== "undefined") PROF.well(c, col, gapA, gapB);\n}');
+rep('  m.main(mx, RNG(101 + mi), m);', '  PROF.cur = m.id;\n  m.main(mx, RNG(101 + mi), m);');
+rep('  ensurePerks(m);\n  try {\n    SCN.decay(', '  ensurePerks(m);\n  try {\n    PROF.fixMap(m);\n  } catch (e) {\n    console.warn("prof fix", e);\n  }\n  try {\n    SCN.decay(');
+// saídas de zumbi do tamanho do corpo na Adega: a "porta SAIDA" era uma janela de 44 px a 24 px do chão;
+// agora é um vão do chão até a altura de uma porta (72 px). Janelas do andar de cima viram buraco de 66 px.
+rep('const MAPS = LEVELS.map((L) => L.zones ? genLevelZ(L) : genLevel(L));', `(function () {
+  const L = LEVELS.find((l) => l.id === "adega");
+  for (const z of L && L.zones || []) for (const w of ZONES[z] && ZONES[z].wins || []) {
+    const lk = w.look || "hole";
+    if (lk === "door" || lk === "window" || lk === "ladder") {
+      w.kind = "buraco";
+      if (w.up) {
+        w.look = "gap";
+        w.h = Math.max(w.h || 0, 66);
+      } else {
+        w.look = "door";
+        w.h = 72;
+      }
+    } else if (!w.h || w.h < 66) w.h = w.up ? 66 : 72;
+  }
+})();
+const MAPS = LEVELS.map((L) => L.zones ? genLevelZ(L) : genLevel(L));`);
+// props conferidos de novo no começo da partida (as perks extras entram quando o mapa é montado)
+rep('function startGame() {\n  labEnd();', 'function startGame() {\n  labEnd();\n  try {\n    buildMap(S.mi);\n    PROF.fixMap(MAPS[S.mi]);\n  } catch (e) {\n    console.warn("prof fix", e);\n  }');
 // versão e cache
-s = fs.readFileSync(F, 'utf8');
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");
 fs.writeFileSync(F, s);

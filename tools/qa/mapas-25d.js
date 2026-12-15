@@ -4,6 +4,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const OUT = process.argv[2] || 'out', HTML = process.argv[3] || 'index.html';
 const ONLY = (process.argv[4] || '').split(',').filter(Boolean), PER = process.argv[5] || 'noite';
+// 6º argumento opcional: posições x separadas por vírgula (no lugar do começo + portas)
+const XS = (process.argv[6] || '').split(',').filter(Boolean).map(Number);
 fs.mkdirSync(OUT, { recursive: true });
 const html = fs.readFileSync(HTML), ROOT = path.dirname(path.resolve(HTML));
 const DEV = { pc: { width: 1366, height: 768 }, celular: { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 1 } };
@@ -37,7 +39,7 @@ const DEV = { pc: { width: 1366, height: 768 }, celular: { width: 844, height: 3
       await p.waitForTimeout(1500);
       // fotos: começo, meio e fim da área jogável (o jogador anda junto para a câmera seguir)
       // começo, uma porta à esquerda do centro e outra à direita (mostra a espessura das paredes dos dois lados)
-      const xs = await p.evaluate(() => { const m = MAPS[S.mi], d = m.doors, k = d.length >> 1; return [m.start[0], d[Math.max(0, k - 1)].x + 170, d[k].x - 170]; });
+      const xs = XS.length ? XS : await p.evaluate(() => { const m = MAPS[S.mi], d = m.doors, k = d.length >> 1; return [m.start[0], d[Math.max(0, k - 1)].x + 170, d[k].x - 170]; });
       await p.waitForTimeout(3500);
       for (let k = 0; k < xs.length; k++) {
         await p.evaluate((x) => { S.player.x = x; S.player.y = G0; S.zs.length = 0; S.cam.x = Math.max(0, x - VW / 2); }, xs[k]);
