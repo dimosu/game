@@ -2561,6 +2561,9 @@ body.stuOn #stuOpen{display:none}
       <label><span>Efeitos</span><input type="range" id="mxE" min="0" max="100" step="5"><b id="mxEv"></b></label>
       <label><span>Vozes dos zumbis</span><input type="range" id="mxV" min="0" max="100" step="5"><b id="mxVv"></b></label>
     </div>
+    <p style="margin:6px 0 8px">Desmembramento</p>
+    <div class="seg" id="desmSeg"><button data-v="off">Desligado</button><button data-v="on">Ligado</button></div>
+    <p class="segNote" id="desmNote"></p>
     <p style="margin:6px 0 8px">Intensidade do sangue</p>
     <div class="seg" id="goreSeg"><button data-v="off">Desligado</button><button data-v="normal">Normal</button><button data-v="max">Máximo</button></div>
     <p class="segNote" id="goreNote"></p>
@@ -2702,8 +2705,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.30';
-const QZ_NOTE='Quebrada Z agora tem app para computador: entra com o Google pelo navegador e volta direto pro jogo';
+const QZ_VERSION='29.32';
+const QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -4135,6 +4138,29 @@ const SFX = /* @__PURE__ */ (() => {
       tone("sawtooth", 220, 90, 0.25, 0.3);
       noise(0.2, 800, 300, 1, 0.3);
     },
+    porta(k, pan) {
+      if (k === "range") {
+        tone("sawtooth", 170, 260, 0.45, 0.05, pan);
+        tone("sawtooth", 240, 150, 0.35, 0.04, pan, 0.4);
+      } else if (k === "bate") {
+        noise(0.12, 900, 300, 1, 0.3, "lowpass", pan);
+        tone("square", 120, 80, 0.08, 0.12, pan);
+      } else if (k === "corre") {
+        for (let i = 0; i < 9; i++) noise(0.06, 1400, 800, 2, 0.08, "bandpass", pan, i * 0.06);
+      } else if (k === "enrola") {
+        for (let i = 0; i < 12; i++) noise(0.04, 2200, 1500, 3, 0.07, "bandpass", pan, i * 0.045);
+      }
+    },
+    longe(k, pan, atraso) {
+      const d = atraso || 0;
+      if (k === "boom") {
+        noise(2.4, 260, 35, 0.5, 0.42, "lowpass", pan, d);
+        tone("sine", 52, 26, 1.3, 0.3, pan, d);
+      } else if (k === "tiro") {
+        for (let i = 0; i < 3; i++) noise(0.05, 1500, 700, 1.4, 0.06, "bandpass", pan, d + i * 0.11);
+      } else if (k === "fogo") noise(0.25, 900, 200, 0.8, 0.12, "lowpass", pan, d);
+      else if (k === "heli") for (let i = 0; i < 6; i++) noise(0.05, 220, 120, 1, 0.035, "lowpass", pan, d + i * 0.09);
+    },
     thunder() {
       noise(1.8, 420, 45, 0.5, 0.9, "lowpass", void 0, 0.3);
       noise(0.3, 2600, 500, 1, 0.25, "bandpass", void 0, 0.05);
@@ -4795,6 +4821,7 @@ function shelfBottles(c, R, x, y, w2, rows, gap = 17) {
   }
 }
 function hangingBulb(c, x, yTop, len) {
+  if (INK.lampada(c, x, yTop, len)) return;
   P.r(c, x, yTop, 1, len, "#1a1a1a");
   P.r(c, x - 1, yTop + len, 3, 2, "#3a3a3a");
   P.r(c, x - 2, yTop + len + 2, 5, 4, "#fff3c4");
@@ -4882,6 +4909,7 @@ function stove(c, x, yBase) {
   P.r(c, x + 15, yBase - 29, 4, 1, "#333");
 }
 function plasticChair(c, x, yBase, col = "#c0392b") {
+  if (INK.cadeira(c, x + 7, yBase, col)) return;
   P.r(c, x, yBase - 28, 3, 13, col);
   P.r(c, x, yBase - 16, 14, 3, col);
   P.r(c, x, yBase - 16, 14, 1, shade(col, 0.2));
@@ -4890,6 +4918,7 @@ function plasticChair(c, x, yBase, col = "#c0392b") {
   P.r(c, x, yBase - 28, 3, 1, shade(col, 0.25));
 }
 function plasticTable(c, x, yBase, col = "#e3e0d6") {
+  if (INK.troca(c, "mesa-bar", x + 15, yBase)) return;
   P.r(c, x, yBase - 26, 30, 3, col);
   P.r(c, x + 2, yBase - 23, 26, 1, shade(col, -0.25));
   P.r(c, x + 4, yBase - 23, 2, 23, shade(col, -0.15));
@@ -5137,6 +5166,7 @@ function fluoro(c, x, y, w2 = 36) {
   P.r(c, x + w2 - 7, y - 6, 1, 6, "#222");
 }
 function speakerBox(c, x, y, w2, h) {
+  if (INK.troca(c, "caixa-som", x + w2 / 2, y + h)) return;
   P.r(c, x, y, w2, h, "#141418");
   P.r(c, x + 1, y + 1, w2 - 2, 1, "#2a2a30");
   const r = Math.min(w2, h) / 2 - 3 | 0;
@@ -5361,6 +5391,7 @@ function bench(c, x, yb, w2) {
   parkBench(c, x, yb, w2, "#8a5a32");
 }
 function drum(c, x, yb, col = "#2e5a8a") {
+  if (INK.troca(c, "barril." + INK.cor(col, ["azul", "vermelho", "verde", "ferrugem", "amarelo"]), x + 7, yb)) return;
   P.r(c, x, yb - 22, 14, 22, col);
   P.r(c, x, yb - 22, 14, 2, shade(col, 0.3));
   P.r(c, x, yb - 15, 14, 1, shade(col, -0.4));
@@ -6409,6 +6440,7 @@ function plaza(c, R, x, yb, w2 = 54) {
   parkBench(c, x, yb, w2 + 8, "#8a5a32");
 }
 function dominoTable(c, R, x, yb) {
+  if (INK.troca(c, "mesa-domino", x + 16, yb)) return;
   P.r(c, x + 12, yb - 22, 8, 22, "#7a766e");
   P.r(c, x + 12, yb - 22, 2, 22, "#a09a8e");
   P.r(c, x, yb - 26, 32, 5, O_);
@@ -6434,6 +6466,7 @@ function swing(c, R, x, yb, w2 = 56) {
   }
 }
 function poolTable(c, R, x, yb, w2 = 72) {
+  if (INK.troca(c, "sinuca", x + w2 / 2, yb)) return;
   P.r(c, x, yb - 26, w2, 6, O_);
   P.r(c, x + 1, yb - 25, w2 - 2, 4, "#2f7a3a");
   P.r(c, x + 1, yb - 25, w2 - 2, 1, "#4aa25a");
@@ -6456,6 +6489,7 @@ function freezer(c, R, x, yb, label = "GELADA") {
   P.r(c, x + 40, yb - 50, 2, 14, "#8a8f9c");
 }
 function crateStack(c, R, x, yb, cols, rows, pal = ["#e8b32a", "#c0392b", "#2a7fc0", "#2f8a3a"]) {
+  if (INK.pilha(c, x, yb, cols, rows, pal)) return;
   for (let r = 0; r < rows; r++) for (let i = 0; i < cols - (r % 2 && cols > 1 ? 0 : 0); i++) {
     const cx2 = x + i * 16 + (r % 2 ? 2 : 0), cy = yb - 10 - r * 10, col = pal[(i + r * 3 + (x >> 3)) % pal.length];
     P.r(c, cx2, cy, 15, 10, O_);
@@ -6547,6 +6581,7 @@ function dogHouse(c, x, yb) {
   for (let i = 0; i < 8; i++) P.r(c, x + 28 + i * 2, yb - 14 + i, 1, 1, "#9aa0a8");
 }
 function botijao(c, x, yb) {
+  if (INK.troca(c, "botijao", x + 11, yb)) return;
   const b = "#2a5aa0", l = "#5a8ad0", d = "#1a3a70";
   P.r(c, x + 2, yb - 26, 18, 23, O_);
   P.r(c, x + 4, yb - 28, 14, 2, O_);
@@ -6577,6 +6612,7 @@ function bricksPile(c, R, x, yb, w2 = 44) {
   for (let i = 0; i < 6; i++) P.r(c, x + R.i(-6, w2 + 4), yb - 2, R.i(2, 4), 2, R.p(["#8a3a22", "#7a766e", "#9a958a"]));
 }
 function wheelbarrow(c, x, yb) {
+  if (INK.troca(c, "carrinho", x + 16, yb)) return;
   P.r(c, x, yb - 22, 30, 3, O_);
   for (let j = 0; j < 10; j++) P.r(c, x + 2 + j, yb - 19 + j, 26 - j * 1.6, 1, j < 1 ? "#8a8f9c" : "#3a7a3a");
   P.circle(c, x + 30, yb - 6, 6, O_);
@@ -6621,6 +6657,7 @@ function ledStrip(c, x0, x1, y, cols) {
   }
 }
 function speakerStack(c, x, yb, n2 = 2, w2 = 26) {
+  if (INK.caixas(c, x + w2 / 2, yb, n2)) return;
   for (let k = 0; k < n2; k++) {
     const y = yb - (k + 1) * 30;
     P.r(c, x, y, w2, 30, O_);
@@ -6633,6 +6670,7 @@ function speakerStack(c, x, yb, n2 = 2, w2 = 26) {
   }
 }
 function lSofa(c, x, yb, w2, col) {
+  if (INK.troca(c, INK.cor(col, ["vinho", "roxo"]) === "roxo" ? "sofa.roxo" : "sofa", x + w2 / 2, yb)) return;
   P.r(c, x, yb - 24, w2, 10, O_);
   P.r(c, x + 1, yb - 23, w2 - 2, 8, shade(col, -0.15));
   P.r(c, x, yb - 15, w2, 10, O_);
@@ -6653,12 +6691,14 @@ function narguile(c, x, yb) {
   P.wire(c, x + 6, yb - 14, x + 20, yb - 6, 6, "#2a2a2a");
 }
 function lowTable(c, x, yb, w2 = 34, col = "#2a2230") {
+  if (INK.troca(c, "mesa-baixa", x + w2 / 2, yb)) return;
   P.r(c, x, yb - 12, w2, 3, O_);
   P.r(c, x + 1, yb - 11, w2 - 2, 1, shade(col, 0.4));
   P.r(c, x + 3, yb - 9, 2, 9, O_);
   P.r(c, x + w2 - 5, yb - 9, 2, 9, O_);
 }
 function barStool(c, x, yb, col = "#c0262a") {
+  if (INK.troca(c, "banqueta", x + 5, yb)) return;
   P.r(c, x, yb - 26, 10, 3, O_);
   P.r(c, x + 1, yb - 25, 8, 1, col);
   P.r(c, x + 4, yb - 23, 2, 21, "#8a8f9c");
@@ -6903,6 +6943,7 @@ function drawFront(g2, L, camX) {
   }
 }
 function drawDoor(g2, d, open) {
+  if (PORTA.draw(g2, d, open)) return;
   const x = d.x, st = d.style || "shutter";
   if (st === "shutter") {
     const w2 = 26, x0 = x - 13, h = G0 - DOORTOP;
@@ -7136,6 +7177,7 @@ function zoneSlab(c, R, x0, x1, col = "#8a857c", gapA, gapB) {
   if (x1 > gapB) slab(c, R, gapB, x1, UP, 10, col);
   P.r(c, gapA, UP, 2, 10, shade(col, -0.4));
   P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));
+  if (typeof PROF !== "undefined") PROF.well(c, col, gapA, gapB);
 }
 function passage(c, R, gx, a, b) {
   var _a, _b;
@@ -12168,6 +12210,22 @@ LEVELS.push({
     skyDraw: lapaSky
   });
 })();
+(function () {
+  const L = LEVELS.find((l) => l.id === "adega");
+  for (const z of L && L.zones || []) for (const w of ZONES[z] && ZONES[z].wins || []) {
+    const lk = w.look || "hole";
+    if (lk === "door" || lk === "window" || lk === "ladder") {
+      w.kind = "buraco";
+      if (w.up) {
+        w.look = "gap";
+        w.h = Math.max(w.h || 0, 66);
+      } else {
+        w.look = "door";
+        w.h = 72;
+      }
+    } else if (!w.h || w.h < 66) w.h = w.up ? 66 : 72;
+  }
+})();
 const MAPS = LEVELS.map((L) => L.zones ? genLevelZ(L) : genLevel(L));
 let FOOT = null;
 const FOOT_H = {
@@ -13054,6 +13112,28 @@ const RIG_ANIMS = {
       { px: 59, py: 100, ta: -0.32, n: { x: 86, y: 99, a: -1.2 }, f, smear: 2 },
       { px: 59, py: 100, ta: -0.22, n: { x: 79, y: 107, a: -0.3 }, f },
       { px: 60, py: 100, ta: -0.06, n: { x: 70, y: 119, a: 0.3 }, f }
+    ][i];
+  } },
+  /* v29.32: pisão de frente (meia altura) */
+  Kick2: { n: 5, phases: ["anticipation", "smear", "hit", "follow", "recover"], bounds: [0, 0.3, 0.42, 0.67, 0.8], fn: function(i) {
+    const f = { x: 56, y: RIG_GA, a: 0 };
+    return [
+      { px: 61, py: 100, ta: 0.08, n: { x: 70, y: 103, a: 1.2 }, f },
+      { px: 61, py: 100, ta: 0.02, n: { x: 78, y: 107, a: 0.9 }, f, smear: 1 },
+      { px: 61, py: 100, ta: -0.04, n: { x: 84, y: 111, a: 0.6 }, f, smear: 2 },
+      { px: 61, py: 100, ta: 0.0, n: { x: 79, y: 113, a: 0.5 }, f },
+      { px: 60, py: 100, ta: -0.04, n: { x: 70, y: 119, a: 0.3 }, f }
+    ][i];
+  } },
+  /* v29.32: chute baixo (canela), corpo inclinado pra frente */
+  Kick3: { n: 5, phases: ["anticipation", "smear", "hit", "follow", "recover"], bounds: [0, 0.3, 0.42, 0.67, 0.8], fn: function(i) {
+    const f = { x: 56, y: RIG_GA, a: 0 };
+    return [
+      { px: 61, py: 101, ta: 0.12, n: { x: 64, y: 112, a: 0.6 }, f },
+      { px: 60, py: 102, ta: 0.2, n: { x: 74, y: 116, a: 0.3 }, f, smear: 1 },
+      { px: 59, py: 103, ta: 0.26, n: { x: 84, y: 119, a: 0.1 }, f, smear: 2 },
+      { px: 60, py: 102, ta: 0.18, n: { x: 78, y: 120, a: 0.2 }, f },
+      { px: 61, py: 100, ta: 0.05, n: { x: 68, y: RIG_GA, a: 0.1 }, f }
     ][i];
   } },
   Melee: { n: 5, phases: ["anticipation", "smear", "hit", "follow", "recover"], fn: function(i) {
@@ -14629,10 +14709,27 @@ function buildMap(mi) {
   nearLayer(nx, RNG(11 + mi), nW, __spreadProps(__spreadValues({}, m), { mood: per === "noite" ? m.mood : PERIOD_MOOD[per] }));
   const [mc, mx] = mkCanvas(m.w, VH);
   FOOT = [];
-  m.main(mx, RNG(101 + mi), m);
+  PROF.cur = m.id;
+  const INKL = {};
+  INK.monta = m;
+  try {
+    m.main(mx, RNG(101 + mi), m);
+  } finally {
+    INK.monta = null;
+  }
   m.foot = FOOT;
   FOOT = null;
   ensurePerks(m);
+  try {
+    PROF.fixMap(m);
+  } catch (e) {
+    console.warn("prof fix", e);
+  }
+  try {
+    INK.assenta(m, mx, INKL);
+  } catch (e) {
+    console.warn("ink", e);
+  }
   try {
     SCN.decay(mx, m, RNG(404 + mi));
   } catch (e) {
@@ -14654,7 +14751,13 @@ function buildMap(mi) {
     lx2.fillStyle = `rgba(0,0,0,${(y < 200 ? 0.78 - y / 200 * 0.28 : 0.5 - (y - 200) / 160 * 0.32).toFixed(3)})`;
     lx2.fillRect(0, y, 1, 1);
   }
-  const L = { sky: sc, near: nc, mainT: tileSplit(mc), fgT: tileSplit(fc), decT: tileBlank(m.w, VH), front, skyLift: lc2, blink: [], period: per, candles, bd: null, bdArgs: [m, per, mi] };
+  const L0 = { prof: null };
+  try {
+    PROF.build(m, L0, mc, per);
+  } catch (e) {
+    console.warn("prof", e);
+  }
+  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc), fgT: tileSplit(fc), decT: tileBlank(m.w, VH), front, skyLift: lc2, blink: [], period: per, candles, bd: null, bdArgs: [m, per, mi] };
   mc.width = fc.width = 1;
   toBitmaps(L.mainT);
   toBitmaps(L.fgT);
@@ -14935,6 +15038,7 @@ function freeFloorSlots(m, room) {
   for (const p of m.perks) if (p.y === G0) occ.push([p.x - 8, p.x + 36]);
   for (const b of m.barricades) if (b.y === G0 && b.dir === 0) occ.push([b.x - 22, b.x + 22]);
   for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 158]);
+  for (const f of m.inkFrente || []) if (f.w) occ.push([f.x - f.w / 2 - 8, f.x + f.w / 2 + 8]);
   for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);
   for (const pl of m.plats) if (pl !== m.floor && !pl.st && pl.y > G0 - 60) occ.push([pl.x1 - 4, pl.x2 + 4]);
   for (const f2 of m.foot || []) occ.push([f2[0] - 4, f2[1] + 4]);
@@ -15873,7 +15977,7 @@ function bodyState(p) {
     if (p.dodgeDir && p.dodgeDir !== p.face) f = 5 - f;
   } else if (p.kickT > 0) {
     const ph = 1 - p.kickT / p.kickMax, B = RIG_ANIMS.Kick.bounds;
-    a = "Kick";
+    a = p.kickV && RIG_ANIMS["Kick" + (p.kickV + 1)] ? "Kick" + (p.kickV + 1) : "Kick";
     f = 4;
     while (f > 0 && ph < B[f]) f--;
   } else if (p.anim === "Hurt" && p.onGround) {
@@ -15943,7 +16047,7 @@ function gunPoints(p) {
   const w2 = curW(p), G = GUNS[w2.id], H = HOLD[WEAP[w2.id].kind] || HOLD.rifle;
   const ns = rigPt(p, RIG.ns[0], RIG.ns[1]), fs = rigPt(p, RIG.fs[0], RIG.fs[1]);
   const ph = relPhase(p);
-  const relTilt = p.relT > 0 ? Math.sin(Math.min(1, ph * 1.15) * Math.PI) * 0.6 : 0;
+  const relTilt = p.relT > 0 ? ANIM.tilt(p) : 0;
   const swp = p.swapT > 0 ? p.swapT / 0.35 * 1.1 : 0;
   let bt = 0, bd = 0;
   if (p.butT > 0) {
@@ -15963,7 +16067,7 @@ function gunPoints(p) {
   }
   const aimA = p.butT > 0 ? p.face > 0 ? 0 : Math.PI : p.aim;
   const a = aimA + p.face * (relTilt + swp + bt) - p.face * (p.recA || 0), c = Math.cos(a), s = Math.sin(a), fl = Math.cos(aimA) < 0 ? -1 : 1;
-  const ox = (ns[0] + fs[0]) / 2 - (p.akOff ? p.face * 5 : 0), oy = (ns[1] + fs[1]) / 2 + 2 + H.oy + (p.akOff ? 3 : 0), d = H.d - p.kick + bd;
+  const ox = (ns[0] + fs[0]) / 2 - (p.akOff ? p.face * 5 : 0), oy = (ns[1] + fs[1]) / 2 + 2 + H.oy + (p.akOff ? 3 : 0), d = H.d - p.kick + bd + ANIM.puxa(p);
   const gx = ox + c * d, gy = oy + s * d;
   const tr = (lx2, ly) => [gx + c * (lx2 - G.grip[0]) - s * (ly - G.grip[1]) * fl, gy + s * (lx2 - G.grip[0]) + c * (ly - G.grip[1]) * fl];
   return { a, fl, gx, gy, ns, fs, hand: [gx, gy], muz: tr(G.muz[0], G.muz[1]), fore: G.fore ? tr(G.fore[0], G.fore[1]) : tr(G.grip[0] + 1, G.grip[1] + 2), mag: tr(G.grip[0] + 4, G.grip[1] + 1), tr };
@@ -16237,6 +16341,7 @@ function reload() {
   p.relMax = p.relT;
   p.magDrop = 0;
   p.relSnd = 0;
+  p.relS2 = 0;
   SFX.reload();
 }
 function finishReload() {
@@ -16283,6 +16388,7 @@ function kick() {
     p.sta = Math.max(0, p.sta - PS.kickCost);
     p.staT = PS.delay;
   }
+  p.kickV = ((p.kickV | 0) + 1) % 3;
   p.kickT = p.kickMax = K2.time;
   p.kickHit = false;
   p.kickCd = K2.cd;
@@ -16329,12 +16435,29 @@ function kickHit(p) {
   const K2 = CONFIG.kick, foot = [p.x + p.face * 24, p.y - 30];
   const tg = S.zs.filter((z) => z.state === "in" && Math.abs(z.y - p.y) < 34 && (z.x - p.x) * p.face > -6 && (z.x - p.x) * p.face < K2.reach).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x)).slice(0, K2.cleave);
   for (let i = 0; i < 5; i++) S.parts.push({ x: foot[0], y: p.y - 2, vx: p.face * rnd(20, 90), vy: rnd(-40, -5), life: 0.35, max: 0.35, col: "#8a8378", sz: 1, g: 150, smoke: 1 });
-  if (!tg.length) return;
+  let fisK = false;
+  try {
+    fisK = FIS.chute(p);
+  } catch (e) {
+    console.warn("fis", e);
+  }
+  if (!tg.length) {
+    if (fisK) {
+      SFX.punch();
+      S.cam.shake = Math.max(S.cam.shake, 2);
+    }
+    return;
+  }
   SFX.punch();
   S.cam.shake = Math.max(S.cam.shake, 3.5);
   for (const z of tg) {
     z.block = 0;
-    hurtZ(z, K2.dmg, false, "melee", p.face, z.x - p.face * 4, z.y - z.h * 0.45);
+    S.chuteNow = 1;
+    try {
+      hurtZ(z, K2.dmg, false, "melee", p.face, z.x - p.face * 4, z.y - z.h * 0.45);
+    } finally {
+      S.chuteNow = 0;
+    }
     if (z.state !== "dead") { kickKnock(z, p.face); ONL.kickOut(z, p.face); }
     if (z.boss) continue;
     for (let i = 0; i < 4; i++) S.parts.push({ x: z.x - p.face * 6, y: z.y - z.h * 0.45, vx: p.face * rnd(40, 140), vy: rnd(-80, 10), life: 0.2, max: 0.2, col: pick(["#fff", "#f4f0e4"]), sz: 1, g: 0 });
@@ -16365,6 +16488,7 @@ function melee() {
   const p = S.player;
   if (p.melT > 0 || p.kickT > 0) return;
   const Mw = MELEE[p.melee];
+  p.melV = ANIM.prox(p.melee, p.melV);
   p.melT = p.melMax = Mw.time * (p.perks.corre ? 0.75 : 1);
   p.relT = 0;
   p.melHit = false;
@@ -16846,7 +16970,17 @@ function hurtZ(z, dmg, head, src, dirx = 0, hx = z.x, hy = z.y - 30) {
   }
   const pan = (z.x - S.cam.x) / VW * 2 - 1;
   if (z.hp <= 0) {
+    try {
+      GIB.morte(z, head, src, hx, hy, S.hitA, S.hitW, dmg);
+    } catch (e) {
+      console.warn("gib", e);
+    }
     killZ(z, head, src);
+    try {
+      FIS.morte(z, head, src, dirx, dmg);
+    } catch (e) {
+      console.warn("fis", e);
+    }
     head ? SFX.head(pan) : SFX.zdie(pan);
   } else {
     if (S.byBot) S.byBot.cash += CONFIG.pts.hit;
@@ -17026,6 +17160,14 @@ function hitStopReq(v) {
   S.hitStop = Math.max(S.hitStop || 0, v);
 }
 function explode(x, y, r, dmg, pd = 20) {
+  try {
+    PORTA.boom(x, y, r);
+  } catch (e) {}
+  try {
+    FIS.boom(x, y, r);
+  } catch (e) {
+    console.warn("fis", e);
+  }
   S.cam.shake = Math.max(S.cam.shake, 9);
   hitStopReq(0.05);
   SFX.explode((x - S.cam.x) / VW * 2 - 1, r < 60);
@@ -17067,6 +17209,7 @@ function initDynp() {
     const d = DYN[o.k];
     return __spreadProps(__spreadValues({}, o), { w: d.w(o), h: d.h, hp: d.hp, alive: true, fuse: 0, broken: o.k === "bottles" ? Array(o.n).fill(0) : null, lit: o.k === "trash" ? RNG(o.x | 0) : null, tip: 0, lid: 1 });
   });
+  INK.dynFix(S.dynp);
 }
 function glassBurst(x, y, col) {
   for (let i = 0; i < 9; i++) S.parts.push({ x, y, vx: rnd(-110, 110), vy: rnd(-170, -30), life: rnd(0.5, 1), max: 1, col: pick([col, "#e8f4ec", "#9ac8b0", shade(col, 0.3)]), sz: 1, g: 800, bounce: 1, fy: groundBelow(x, y) });
@@ -17113,6 +17256,9 @@ function dynHit(o, dmg, hx) {
     return;
   }
   if (o.k === "gas" || o.k === "barrel") {
+    try {
+      FIS.tiro(o, hx, dmg);
+    } catch (e) {}
     o.hp -= dmg >= 999 ? 9 : 1;
     const E = CONFIG.explosives;
     if (o.hp <= 0) {
@@ -17126,6 +17272,11 @@ function dynHit(o, dmg, hx) {
 }
 function updateDynp(dt) {
   for (const o of S.dynp) {
+    try {
+      FIS.updDyn(o, dt);
+    } catch (e) {
+      console.warn("fis", e);
+    }
     if (o.fuse > 0) {
       o.fuse -= dt;
       if (Math.random() < 0.7) S.parts.push({ x: o.x + o.w / 2 + rnd(-2, 2), y: o.y - o.h, vx: rnd(-20, 20), vy: rnd(-90, -40), life: 0.3, max: 0.3, col: pick(["#ffcf6b", "#ff9a2a"]), sz: 1, g: -50 });
@@ -17152,6 +17303,7 @@ function drawDynp(c) {
     if (o.gone) continue;
     if (o.x + 40 < S.cam.x || o.x - 40 > S.cam.x + VW) continue;
     const flash = o.fuse > 0 && (S.t * 20 | 0) % 2, key = "dyn|" + o.k + "|" + (o.col || "") + "|" + o.hp + "|" + o.lid + "|" + o.tip + "|" + o.alive + "|" + (o.broken ? o.broken.join("") : "") + "|" + (o.cols || "") + "|" + flash;
+    if ((o.k === "gas" || o.k === "barrel") && INK.dyn(c, o, flash)) continue;
     if (o.k !== "screen") {
       const W = Math.ceil(o.w) + 24, H = 58;
       c.drawImage(cached(key, W, H, (x) => drawDynp0(x, __spreadProps(__spreadValues({}, o), { x: 10, y: H - 2 }), flash)), Math.round(o.x) - 10, Math.round(o.y) - H + 2);
@@ -17731,7 +17883,7 @@ function zAttackAnim(z) {
 function updateZ(z, dt) {
   var _a, _b;
   const m = M(), p = zTarget(z);
-  z.at += dt * zAnimFps(z);
+  z.at += dt * zAnimFps(z) * ANIM.zvel(z);
   if (z.flashT > 0) z.flashT -= dt;
   if (z.buff > 0) z.buff -= dt;
   if (z.elite && z.state !== "dead" && z.hp < z.maxHp && S.t - (z.hitT || -9) > CONFIG.waves.elite.regenDelay) z.hp = Math.min(z.maxHp, z.hp + z.maxHp * CONFIG.waves.elite.regen * dt);
@@ -17739,8 +17891,10 @@ function updateZ(z, dt) {
   if (z.atkT > 0) z.atkT -= dt;
   if (z.state === "dead") {
     z.deadT += dt;
-    z.vx *= 0.9;
-    phys(z, dt);
+    if (!FIS.morto(z, dt)) {
+      z.vx *= 0.9;
+      phys(z, dt);
+    }
     return;
   }
   zBleedTick(z, dt);
@@ -20338,6 +20492,7 @@ function updatePlayer(dt) {
       p.relSnd = 1;
       SFX.reloadPart(k === "shotgun" ? "shell" : "magIn", pan);
     }
+    ANIM.som(p, pan);
     if (p.relSnd < 2 && ph > 0.86) {
       p.relSnd = 2;
       SFX.reloadPart(k === "shotgun" ? "pump" : k === "rocket" ? "magIn" : "rack", pan);
@@ -20346,7 +20501,7 @@ function updatePlayer(dt) {
   if (p.relT > 0 && !p.magDrop && relPhase(p) > 0.2) {
     p.magDrop = 1;
     const gp = gunPoints(p);
-    if (curW().id !== "rocket") S.parts.push({ x: gp.mag[0], y: gp.mag[1], vx: p.face * rnd(-20, 10), vy: rnd(-40, 0), life: 2, max: 2, col: "#2a2a30", sz: 2, g: 700, bounce: 1, fy: p.gy });
+    if (ANIM.cartucho(curW())) S.parts.push({ x: gp.mag[0], y: gp.mag[1], vx: p.face * rnd(-20, 10), vy: rnd(-40, 0), life: 2, max: 2, col: "#2a2a30", sz: 2, g: 700, bounce: 1, fy: p.gy });
   }
   const PC = CONFIG.player, ST = PC.stamina, me = melEq(p), wantRun = (I.touch ? !!I.runEdge && I.move !== 0 && !(I.aimMag > 0.2 && Math.cos(p.aim) * I.move < 0) : I.sprint && I.move !== 0) && (me || !I.fire) && p.melT <= 0 && p.relT <= 0 && p.kickT <= 0;
   if (p.exh && p.sta >= ST.minToRun) p.exh = 0;
@@ -21115,12 +21270,7 @@ function drawPlayer(c, p) {
     const k = Math.sin((1 - p.boltT / 0.55) * Math.PI), G0_ = GUNS[curW(p).id], bolt = gp.tr(G0_.grip[0] + 3, G0_.grip[1] - 3);
     sup = [lerp(sup[0], bolt[0], k), lerp(sup[1], bolt[1], k)];
   }
-  if (p.relT > 0) {
-    const ph = relPhase(p), belt = [p.x - p.face * 2, p.y - 30];
-    if (ph < 0.35) sup = [lerp(gp.fore[0], belt[0], ph / 0.35), lerp(gp.fore[1], belt[1], ph / 0.35)];
-    else if (ph < 0.7) sup = [lerp(belt[0], gp.mag[0], (ph - 0.35) / 0.35), lerp(belt[1], gp.mag[1], (ph - 0.35) / 0.35)];
-    else sup = [lerp(gp.mag[0], gp.fore[0], (ph - 0.7) / 0.3), lerp(gp.mag[1], gp.fore[1], (ph - 0.7) / 0.3)];
-  }
+  if (p.relT > 0) sup = ANIM.mao(p, gp);
   const farH = drawArm(c, gp.fs, sup, A, true);
   drawBody(c, p, key, fr);
   if (p.armor > 0) drawVest(c, p);
@@ -21134,7 +21284,7 @@ function drawPlayer(c, p) {
   c.rotate(gp.a);
   c.scale(1, gp.fl);
   c.drawImage(G.img, -G.grip[0], -G.grip[1]);
-  if (p.relT > 0 && relPhase(p) > 0.35 && relPhase(p) < 0.7 && curW(p).id !== "rocket") {
+  if (p.relT > 0 && relPhase(p) > 0.35 && relPhase(p) < 0.7 && ANIM.cartucho(curW(p)) && WEAP[curW(p).id].kind !== "sniper") {
     P.r(c, 2, 1, 3, 4, "#2a2a30");
   }
   c.restore();
@@ -21153,6 +21303,7 @@ function drawPlayer(c, p) {
     const relPct = relPhase(p);
     c.fillStyle = "rgba(255,216,74," + Math.min(1, relPct) + ")";
   }
+  if (!ak) ANIM.item(c, p, sup);
   drawHand(c, farH, A, true);
   const nearH = drawArm(c, gp.ns, gp.hand, A, false);
   drawHand(c, nearH, A, false);
@@ -21180,6 +21331,10 @@ function drawVest(c, p) {
 }
 const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 function meleePose(k, ph) {
+  {
+    const q = ANIM.pose(k, ph);
+    if (q) return q;
+  }
   const L = (a, b, t) => a + (b - a) * ease(t);
   if (k === "soco" || k === "faca") {
     const r = ph < 0.25 ? L(9, 5, ph / 0.25) : ph < 0.45 ? L(5, k === "faca" ? 21 : 20, (ph - 0.25) / 0.2) : L(k === "faca" ? 21 : 20, 9, (ph - 0.45) / 0.55);
@@ -21207,10 +21362,11 @@ function meleePose(k, ph) {
 function drawMeleePlayer(c, p) {
   const ch = CHARS[S.ci], A = ch.arm, k = p.melee, M_ = MELEE[k], ph = p.melT > 0 ? 1 - p.melT / p.melMax : 0, f2 = p.face;
   const ns = rigPt(p, RIG.ns[0], RIG.ns[1]), fs = rigPt(p, RIG.fs[0], RIG.fs[1]);
+  ANIM.v = p.melT > 0 ? p.melV | 0 : 0;
   const pose = meleePose(k, ph);
   const dir = (a) => [Math.cos(a) * f2, Math.sin(a)];
   const d = dir(pose.ad), hand = [ns[0] + d[0] * pose.r, ns[1] + d[1] * pose.r + 2];
-  const wd = dir(pose.wa), off2 = pose.two ? [hand[0] - wd[0] * 4, hand[1] - wd[1] * 4] : [fs[0] + f2 * 5, fs[1] + 3];
+  const wd = dir(pose.wa), off2 = pose.far ? [fs[0] + dir(pose.far.ad)[0] * pose.far.r, fs[1] + dir(pose.far.ad)[1] * pose.far.r + 2] : pose.two ? [hand[0] - wd[0] * 4, hand[1] - wd[1] * 4] : [fs[0] + f2 * 5, fs[1] + 3];
   const farH = drawArm(c, fs, off2, A, true);
   drawBody(c, p, bodyKey(p), bodyFrame(p));
   if (p.armor > 0) drawVest(c, p);
@@ -21280,7 +21436,8 @@ function drawZ(c, z) {
     c.clip();
     drawZ0(c, z);
     c.restore();
-  } else drawZ0(c, z);
+  } else if (z.rag && z.rag.a) FIS.drawZ(c, z, () => drawZ0(c, z));
+  else drawZ0(c, z);
 }
 // v29.5.1: animação e quadro que o zumbi mostra agora (o tiro usa o mesmo quadro que está desenhado)
 function zFrame(z) {
@@ -21291,10 +21448,11 @@ function zFrame(z) {
   else if (z.anim === "Dead") fr = Math.min(s.n - 1, z.at | 0);
   else if (z.anim === "Hurt") fr = Math.min(s.n - 1, z.at | 0);
   else if (z.anim === "Jump") fr = Math.min(s.n - 2, Math.max(2, z.at | 0));
-  else fr = (z.at * (s.sub || 1) | 0) % s.n;
+  else fr = ANIM.zfr(z, s);
   return [kk, fr, s];
 }
 function drawZ0(c, z) {
+  if (z.gib) return;
   const [kk, fr, s] = zFrame(z);
   const inWin = z.state === "out" && S.bars[z.bar] && S.bars[z.bar].dir === 0, a = (z.state === "dead" ? clamp((4.5 - z.deadT) / 1, 0, 1) : inWin ? 0.72 : 1) * (z.emerge > 0 ? clamp(1 - z.emerge / 0.8, 0, 1) * 0.9 + 0.05 : 1), sc = z.sc || 1;
   z._fk = kk;
@@ -21304,8 +21462,11 @@ function drawZ0(c, z) {
     c.fillStyle = "rgba(0,0,0,.35)";
     c.fillRect(Math.round(z.x - sw / 2), Math.round(z.gy) - 1, Math.round(sw), 2);
   }
-  drawAcc(c, z, kk, fr, true);
-  drawZimg(c, VIMG[(z.armor === 0 && ZARM[(ZV[z.v] || {}).acc] ? z.v + "~" : z.v) + ":" + kk] || IMG[kk], kk, fr, z.x, z.y, z.face, a, sc);
+  if (!z.semCab) drawAcc(c, z, kk, fr, true);
+  {
+    const im_ = VIMG[(z.armor === 0 && ZARM[(ZV[z.v] || {}).acc] ? z.v + "~" : z.v) + ":" + kk] || IMG[kk];
+    if (!GIB.semCabeca(c, im_, kk, fr, z, a, sc)) drawZimg(c, im_, kk, fr, z.x, z.y, z.face, a, sc);
+  }
   if (z.flashT > 0) {
     const wf = whiteFrame(kk, fr);
     if (wf) {
@@ -21319,7 +21480,7 @@ function drawZ0(c, z) {
       c.restore();
     }
   }
-  if (a > 0.5) drawAcc(c, z, kk, fr, false);
+  if (a > 0.5 && !z.semCab) drawAcc(c, z, kk, fr, false);
   if (z.wounds && z.wounds.length && z.state !== "dead" && CONFIG.gore !== "off" && a > 0.5) drawWounds(c, z, kk, fr, sc);
   if (z.block > 0) {
     const gx = z.x + z.face * 8, gy = z.y - z.h * 0.62;
@@ -21413,6 +21574,8 @@ function lights(c, m, L, camX) {
   const pc = periodCfg(), A = hex(S.period === "noite" || !S.period ? m.amb : PERIOD_MOOD[S.period].amb), dk = S.period && S.period !== "noite" ? pc.dark : Math.max(m.dark, pc.dark);
   lx.fillStyle = `rgba(${A[0]},${A[1]},${A[2]},${dk})`;
   lx.fillRect(0, 0, VW, VH);
+  const luzOn = LUZ.on();
+  if (luzOn) LUZ.amb(lx, m, camX, A, dk);
   lx.globalCompositeOperation = "destination-out";
   const all = [];
   if (m.ambZ) for (const a of m.ambZ) {
@@ -21422,7 +21585,7 @@ function lights(c, m, L, camX) {
   if (m.ambZ) try { zLift(m, camX); } catch (e) {}
   const lampK = periodCfg().lamps;
   for (const l of m.lights) {
-    let i = l.i * lampK;
+    let i = l.i * (luzOn ? LUZ.lampK(l, lampK) : lampK);
     if (l.fl === "tv") i *= 0.75 + Math.sin(S.t * 9) * 0.1 + Math.sin(S.t * 23) * 0.1;
     if (l.fl === "bulb") i *= 0.92 + Math.sin(S.t * 30) * 0.04 + (Math.random() < 0.01 ? -0.4 : 0);
     if (l.fl === "fluoro") i *= Math.random() < 8e-3 ? 0.3 : 1;
@@ -21442,13 +21605,15 @@ function lights(c, m, L, camX) {
   all.push(S.box.state !== "idle" ? { x: m.box.x + BOX_W / 2, y: m.box.y - 56, r: 84, c: "#9ff4ff", i: 0.8, neon: 1 } : { x: m.box.x + BOX_W / 2, y: m.box.y - 34, r: 38, c: "#ffd84a", i: 0.45, neon: 1 });
   for (const pw of S.pows) all.push({ x: pw.x, y: pw.y, r: 36, c: POWS[pw.k].c, i: 0.7, neon: 1 });
   lootLights(all);
+  if (luzOn) LUZ.sol(all, m, camX);
   for (let i = Math.max(0, S.dyn.length - 8); i < S.dyn.length; i++) all.push(S.dyn[i]);
   if (S.player && !S.player.dead) all.push({ x: S.player.x, y: S.player.y - 34, r: torchOn() ? 44 : 70 * (periodCfg().playerLight || 1), c: "#fff", i: S.period === "noite" ? 0.36 : 0.28 });
   for (const l of all) {
     const x = l.x - camX;
     if (x < -l.r || x > VW + l.r) continue;
     lx.globalAlpha = clamp(l.i, 0, 1);
-    lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);
+    if (luzOn) LUZ.glow(lx, GLOW, l, x, l.y, l.r, camX);
+    else lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);
   }
   lx.globalAlpha = 1;
   drawTorch(lx, camX);
@@ -21467,7 +21632,8 @@ function lights(c, m, L, camX) {
     if (x < -l.r || x > VW + l.r) continue;
     tx.globalAlpha = clamp((l.neon ? 0.32 : 0.16) * l.i, 0, 1);
     const r = l.r * (l.neon ? 0.9 : 0.8);
-    tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);
+    if (luzOn) LUZ.glow(tx, tintGlow(l.c), l, x, l.y, r, camX);
+    else tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);
     any = 1;
   }
   if (torchOn()) {
@@ -21511,6 +21677,2334 @@ function grafPut(c, R, x, y, w, h) {
   c.globalAlpha = 1;
   return g2[2];
 }
+// ===== GRAFGEN (v29.32): grafites refeitos em pixel art de verdade, no estilo do pixelart-gaussiansplat.
+// O atlas antigo era foto reduzida (chuvisco, cor lavada). Agora cada peça é desenhada aqui, pixel a pixel:
+// paleta pequena por peça (sombra puxa pro frio, luz pro quente), contorno "tinta" escuro da própria cor,
+// e um bloco 3D atrás das letras (profundidade, combina com o 2.5D dos mapas). Gera o mesmo formato do GRAF
+// ({ im, r: [[x, y, w, h]] }), então grafPut/grafPick e o cenário continuam iguais.
+const GRAFGEN = (() => {
+  // fonte 5x7 (linhas de cima pra baixo, 1 = tinta)
+  const F = {
+    A: "01110 10001 10001 11111 10001 10001 10001", B: "11110 10001 10001 11110 10001 10001 11110",
+    C: "01111 10000 10000 10000 10000 10000 01111", D: "11110 10001 10001 10001 10001 10001 11110",
+    E: "11111 10000 10000 11110 10000 10000 11111", F: "11111 10000 10000 11110 10000 10000 10000",
+    G: "01111 10000 10000 10011 10001 10001 01111", H: "10001 10001 10001 11111 10001 10001 10001",
+    I: "11111 00100 00100 00100 00100 00100 11111", J: "00111 00001 00001 00001 10001 10001 01110",
+    K: "10001 10010 10100 11000 10100 10010 10001", L: "10000 10000 10000 10000 10000 10000 11111",
+    M: "10001 11011 10101 10101 10001 10001 10001", N: "10001 11001 10101 10011 10001 10001 10001",
+    O: "01110 10001 10001 10001 10001 10001 01110", P: "11110 10001 10001 11110 10000 10000 10000",
+    Q: "01110 10001 10001 10001 10101 10010 01101", R: "11110 10001 10001 11110 10100 10010 10001",
+    S: "01111 10000 10000 01110 00001 00001 11110", T: "11111 00100 00100 00100 00100 00100 00100",
+    U: "10001 10001 10001 10001 10001 10001 01110", V: "10001 10001 10001 10001 10001 01010 00100",
+    W: "10001 10001 10001 10101 10101 11011 10001", X: "10001 10001 01010 00100 01010 10001 10001",
+    Y: "10001 10001 01010 00100 00100 00100 00100", Z: "11111 00001 00010 00100 01000 10000 11111",
+    0: "01110 10011 10101 10101 11001 10001 01110", 1: "00100 01100 00100 00100 00100 00100 01110",
+    2: "01110 10001 00001 00110 01000 10000 11111", 3: "11110 00001 00001 01110 00001 00001 11110",
+    "!": "00100 00100 00100 00100 00100 00000 00100", " ": "00000 00000 00000 00000 00000 00000 00000"
+  };
+  // símbolos 9x9
+  const SYM = {
+    sorriso: "001111100 010000010 101101101 100101001 101101101 100000001 101000101 010111010 001111100",
+    caveira: "001111100 011111110 111111111 110010011 110010011 111101111 011111110 001010100 001111100",
+    coroa: "000000000 100010001 110111011 111111111 111111111 101010101 111111111 111111111 000000000",
+    coracao: "011000110 111101111 111111111 111111111 111111111 011111110 001111100 000111000 000010000",
+    estrela: "000010000 000111000 000111000 111111111 011111110 001111100 011101110 011000110 110000011",
+    raio: "000011110 000111100 001111000 011111110 111111100 000111000 001110000 011100000 011000000"
+  };
+  const WORDS = ["ZN", "RJ", "PAZ", "FE", "VILA", "MORRO", "CRIA", "AXE", "BAILE", "QZ", "HELL", "LAJE", "VIVO", "FAVELA", "SALVE", "QUEBRADA", "021", "RESISTE", "SONHA", "VAI", "LAPA", "FUNK", "SAMBA", "TAMO JUNTO", "ZONA NORTE", "FE EM DEUS", "CRIA DA LAJE", "SO VITORIA"];
+  // tintas: [sombra, base, luz, brilho], sombra mais fria e luz mais quente (rampa de pixel artista)
+  const HUES = [330, 190, 95, 48, 22, 0, 275, 210, 160];
+  const hsl = (h, s, l) => {
+    h = (h % 360 + 360) % 360;
+    const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+    return [f(0), f(8), f(4)].map((v) => Math.round(v * 255));
+  };
+  const ramp = (h, chrome) => chrome ? [hsl(230, 0.12, 0.3), hsl(220, 0.08, 0.55), hsl(45, 0.1, 0.78), hsl(50, 0.3, 0.95)] : [hsl(h - 18, 0.62, 0.3), hsl(h, 0.78, 0.5), hsl(h + 12, 0.85, 0.7), hsl(h + 20, 0.9, 0.9)];
+  const ink = (c) => c.map((v, i) => Math.round(v * 0.22 + [10, 8, 22][i]));
+  // máscara = { w, h, a: Uint8Array }
+  const mk = (w, h) => ({ w, h, a: new Uint8Array(w * h) });
+  const get = (m, x, y) => x >= 0 && y >= 0 && x < m.w && y < m.h ? m.a[y * m.w + x] : 0;
+  function dil(m, r, round) {
+    const o = mk(m.w, m.h);
+    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+      let v = 0;
+      for (let dy = -r; dy <= r && !v; dy++) for (let dx = -r; dx <= r && !v; dx++) if ((!round || dx * dx + dy * dy <= r * r + 1) && get(m, x + dx, y + dy)) v = 1;
+      o.a[y * m.w + x] = v;
+    }
+    return o;
+  }
+  function text(word, sc, R, bounce, slant, gap = 0) {
+    const adv = 6 * sc + gap;
+    const lines = word.length > 7 && word.includes(" ") ? (() => { const p = word.split(" "), h = Math.ceil(p.length / 2); return [p.slice(0, h).join(" "), p.slice(h).join(" ")]; })() : [word];
+    const lw = Math.max(...lines.map((l) => l.length)) * adv + 4 * sc, lh = lines.length * 8 * sc + 6 * sc;
+    const PAD = 10, m = mk(lw + PAD * 2 + 14, lh + PAD * 2);
+    lines.forEach((ln, li) => {
+      const off = Math.round((lw - ln.length * adv) / 2);
+      [...ln].forEach((ch, k) => {
+        const g = (F[ch] || F[" "]).split(" "), by = bounce ? Math.round(R.r(-1, 1) * sc) : 0;
+        for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (g[y][x] === "1") for (let yy = 0; yy < sc; yy++) for (let xx = 0; xx < sc; xx++) {
+          const Y = PAD + li * 8 * sc + y * sc + yy + by, X = PAD + off + k * adv + x * sc + xx + Math.round(slant * (7 * sc - (y * sc + yy)));
+          if (X >= 0 && Y >= 0 && X < m.w && Y < m.h) m.a[Y * m.w + X] = 1;
+        }
+      });
+    });
+    return m;
+  }
+  function symbol(name, sc) {
+    const g = SYM[name].split(" "), PAD = 6, m = mk(9 * sc + PAD * 2 + 4, 9 * sc + PAD * 2 + 4);
+    for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) if (g[y][x] === "1") for (let yy = 0; yy < sc; yy++) for (let xx = 0; xx < sc; xx++) m.a[(PAD + y * sc + yy) * m.w + PAD + x * sc + xx] = 1;
+    return m;
+  }
+  // pinta uma peça: preenchimento em faixas da rampa, contorno claro, bloco 3D, contorno tinta, escorrido e brilho
+  function piece(fill, R, o) {
+    const P = ramp(o.hue, o.chrome), Q = ramp(o.hue2, false), W = fill.w, H = fill.h + 8;
+    const body = mk(W, H);
+    for (let i = 0; i < fill.a.length; i++) body.a[i] = fill.a[i];
+    const rim = o.rim ? dil(body, 1, true) : body;
+    const ext = mk(W, H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let k = 1; k <= o.depth; k++) if (get(rim, x - k, y - k)) { ext.a[y * W + x] = 1; break; }
+    // escorrido: algumas colunas da base pingam
+    const drip = mk(W, H);
+    if (o.drip) for (let x = 0; x < W; x++) {
+      if (R() > 0.07) continue;
+      let yb = -1;
+      for (let y = H - 1; y >= 0; y--) if (get(body, x, y)) { yb = y; break; }
+      if (yb < 0) continue;
+      const len = 2 + (R() * 5 | 0);
+      for (let k = 1; k <= len && yb + k < H; k++) drip.a[(yb + k) * W + x] = 1;
+    }
+    const all = mk(W, H);
+    for (let i = 0; i < all.a.length; i++) all.a[i] = rim.a[i] | ext.a[i] | drip.a[i];
+    const out = dil(all, 1, false);
+    // limites verticais do corpo (para as faixas)
+    let y0 = H, y1 = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (body.a[y * W + x]) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const img = new ImageData(W, H), d = img.data, ink0 = ink(o.chrome ? P[0] : Q[0]);
+    const put = (i, c) => { d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255; };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (body.a[i]) {
+        const t = (y - y0) / Math.max(1, y1 - y0);
+        // faixas duras (sem degradê): luz em cima, base no meio, sombra embaixo; quina de cima-esquerda brilha
+        let c = t < 0.28 ? P[2] : t < 0.72 ? P[1] : P[0];
+        if (!get(body, x - 1, y - 1) && t < 0.6) c = P[3];
+        put(i, c);
+      } else if (drip.a[i]) put(i, P[0]);
+      else if (rim.a[i]) put(i, o.chrome ? Q[1] : Q[3]);
+      else if (ext.a[i]) put(i, (x + y) % 2 && o.depth > 2 ? Q[0] : ink(Q[1]).map((v, k) => Math.min(255, v + [18, 14, 30][k])));
+      else if (out.a[i]) put(i, ink0);
+    }
+    // brilhos de spray: cruzinhas claras em cima do preenchimento
+    for (let k = 0; k < o.shine; k++) {
+      const x = 2 + (R() * (W - 4) | 0), y = y0 + (R() * Math.max(1, (y1 - y0) * 0.5) | 0);
+      if (!get(body, x, y)) continue;
+      for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) if (get(body, x + dx, y + dy)) put((y + dy) * W + x + dx, [255, 255, 240]);
+    }
+    return trim(img);
+  }
+  function trim(img) {
+    const { width: W, height: H, data: d } = img;
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const c = document.createElement("canvas");
+    c.width = x1 - x0 + 1;
+    c.height = y1 - y0 + 1;
+    c.getContext("2d").putImageData(img, -x0, -y0);
+    return c;
+  }
+  function build() {
+    const R = RNG(9032), parts = [];
+    const pickHue = () => HUES[R() * HUES.length | 0];
+    for (const w of WORDS) {
+      const short = w.length <= 4, long = w.length > 9;
+      // estilos: bolha (throw-up), bloco 3D, e tag inclinada
+      const st = short ? R.p(["bolha", "bloco"]) : long ? R.p(["bloco", "tag"]) : R.p(["bolha", "bloco", "tag"]);
+      let h1 = pickHue(), h2 = (h1 + 140 + R() * 80) % 360;
+      const chrome = st === "bolha" && R() < 0.3;
+      if (st === "tag") parts.push(piece(text(w, 2, R, 1, 0.3, 1), R, { hue: h1, hue2: h2, depth: 2, rim: 0, drip: 1, shine: 1 }));
+      else {
+        const sc = short ? 3 : 2;
+        let m = text(w, sc, R, st === "bolha", st === "bolha" ? 0 : 0.1, st === "bolha" ? sc + 1 : 0);
+        if (st === "bolha") m = dil(m, 1, true);
+        parts.push(piece(m, R, { hue: h1, hue2: h2, chrome, depth: st === "bloco" ? 3 : 2, rim: 1, drip: R() < 0.6, shine: 3 }));
+      }
+      // um segundo jeito das palavras curtas (mais variedade sem repetir igual)
+      if (w.length <= 5) parts.push(piece(text(w, 2, R, 1, 0, 1), R, { hue: pickHue(), hue2: pickHue(), depth: 2, rim: 1, drip: 1, shine: 2 }));
+    }
+    for (const s of Object.keys(SYM)) for (const sc of [2, 3]) {
+      const hue = { sorriso: 48, caveira: 210, coroa: 45, coracao: 350, estrela: 55, raio: 50 }[s];
+      parts.push(piece(symbol(s, sc), R, { hue, hue2: hue + 180, chrome: s === "caveira", depth: 2, rim: 1, drip: s !== "estrela", shine: 1 }));
+    }
+    // atlas em prateleiras de até 760 px
+    const AW = 760, r = [];
+    let x = 0, y = 0, rowH = 0;
+    for (const c of parts) {
+      if (x + c.width > AW) { x = 0; y += rowH + 1; rowH = 0; }
+      r.push([x, y, c.width, c.height]);
+      x += c.width + 1;
+      rowH = Math.max(rowH, c.height);
+    }
+    const at = document.createElement("canvas");
+    at.width = AW;
+    at.height = y + rowH;
+    const ax = at.getContext("2d");
+    parts.forEach((c, i) => ax.drawImage(c, r[i][0], r[i][1]));
+    at.complete = true;
+    return { im: at, r };
+  }
+  return { build };
+})();
+try {
+  const nv = GRAFGEN.build();
+  GRAF.im = nv.im;
+  GRAF.r = nv.r;
+  GRAF.use = GRAF.r.map(() => 0);
+} catch (e) {
+  console.warn("grafgen", e);
+}
+
+// ===== PROF (v29.32): profundidade 2.5D sem sair do pixel art.
+// Técnica adaptada do pixelart-gaussiansplat (cobanov): luz "assada" uma vez por pixel na hora de montar o mapa,
+// cor escolhida na paleta do próprio mapa em OKLab com multa por mudar de matiz (sombra puxa pro frio, luz pro
+// quente), contorno tinta e grade de pixel fixa na tela. O que dá a profundidade:
+//   1) chão em perspectiva: a faixa abaixo dos pés vira um piso que vem até a câmera. Cada linha cresce a partir do
+//      centro da tela (escala 1 no pé do personagem até 1+K na borda de baixo), então as juntas do piso convergem
+//      para o ponto de fuga e a parte da frente corre mais rápido que o fundo quando a câmera anda.
+//   2) espessura das paredes: as paredes entre cômodos ganham a face lateral que some para o fundo, virada para o
+//      centro da tela; ela muda de lado e de largura com a câmera.
+//   3) soleira das portas no chão: a parede continua no piso como uma faixa que também entra em perspectiva.
+//   4) sombra de contato embaixo de quem pisa no chão (jogador, parceiros e zumbis).
+//   5) quina escura (oclusão) onde a parede encontra o chão.
+// Cada mapa só liga quando foi revisado com o dono (PROF.ON). Os outros ficam como estavam.
+const PROF = (() => {
+  const ON = { adega: 1 };
+  const CFG = { K: 0.7, KB: 0.1, VY: 210 };
+  // ---- cor: OKLab e rampa que guarda o matiz (porta de makeRamps do pixelart-gaussiansplat) ----
+  const toLin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  function oklab(r, g, b) {
+    r = toLin(r); g = toLin(g); b = toLin(b);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  }
+  const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const hueDir = (L) => { const c = Math.hypot(L[1], L[2]), k = 1 / (c + 0.035); return [L[1] * k, L[2] * k]; };
+  function makePick(cols) {
+    const labs = cols.map((c) => oklab(c[0] / 255, c[1] / 255, c[2] / 255)), dirs = labs.map(hueDir), memo = new Map();
+    return function pick(t, base, pull = 0) {
+      const key = ((t[0] * 63 | 0) << 18 | (t[1] * 63 | 0) << 12 | (t[2] * 63 | 0) << 6) * 64 + ((base[0] * 15 | 0) << 8 | (base[1] * 15 | 0) << 4 | base[2] * 15 | 0) + pull * 0.5;
+      let r = memo.get(key);
+      if (r) return r;
+      const T = oklab(t[0], t[1], t[2]), B = oklab(base[0], base[1], base[2]), hb = hueDir(B);
+      const sat = smooth(0.025, 0.07, Math.hypot(B[1], B[2])), lit = smooth(0.06, 0.3, T[0]), pen = 0.12 * (1 - pull) * sat * lit;
+      let best = 0, bd = Infinity;
+      for (let i = 0; i < labs.length; i++) {
+        const L = labs[i], dl = T[0] - L[0], da = T[1] - L[1], db = T[2] - L[2], hx = dirs[i][0] - hb[0], hy = dirs[i][1] - hb[1];
+        const d = 1.4 * dl * dl + da * da + db * db + pen * (hx * hx + hy * hy) + 8 * (1 - sat) * (L[1] * L[1] + L[2] * L[2]);
+        if (d < bd) { bd = d; best = i; }
+      }
+      r = cols[best];
+      memo.set(key, r);
+      return r;
+    };
+  }
+  // paleta do mapa: as cores mais usadas do cenário (5 bits por canal), sem as quase iguais
+  function mapPalette(d, W, H) {
+    const cnt = new Map();
+    for (let y = 40; y < H; y += 2) for (let x = 0; x < W; x += 3) {
+      const i = (y * W + x) * 4;
+      if (d[i + 3] < 200) continue;
+      const k = d[i] >> 3 << 10 | d[i + 1] >> 3 << 5 | d[i + 2] >> 3;
+      cnt.set(k, (cnt.get(k) || 0) + 1);
+    }
+    const top = [...cnt.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => [(k >> 10 & 31) * 8 + 4, (k >> 5 & 31) * 8 + 4, (k & 31) * 8 + 4]), out = [];
+    for (const c of top) {
+      if (out.length >= 56) break;
+      if (out.every((o) => Math.abs(o[0] - c[0]) + Math.abs(o[1] - c[1]) + Math.abs(o[2] - c[2]) > 18)) out.push(c);
+    }
+    // escuros frios para a sombra (o "navy" da referência) e um claro quente para a luz
+    out.push([14, 14, 26], [24, 22, 40], [36, 32, 56], [255, 214, 150]);
+    return out;
+  }
+  const hx = (c) => { const v = parseInt(c.slice(1), 16); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255]; };
+  // mediana simples de uma lista de cores
+  function median(px) {
+    if (!px.length) return [0.45, 0.43, 0.4];
+    const ch = (k) => { const a = px.map((p) => p[k]).sort((x, y) => x - y); return a[a.length >> 1]; };
+    return [ch(0), ch(1), ch(2)];
+  }
+  // ---- montagem (uma vez por mapa e período) ----
+  function build(m, L, mc, per) {
+    if (!ON[m.id]) return;
+    const W = m.w, FH = VH - G0, t0 = performance.now();
+    const all = mc.getContext("2d").getImageData(0, 0, W, VH), d = all.data;
+    const pick = makePick(mapPalette(d, W, VH));
+    const at = (x, y) => { const i = (y * W + x) * 4; return [d[i] / 255, d[i + 1] / 255, d[i + 2] / 255, d[i + 3]]; };
+    // material do piso de cada cômodo: mediana da faixa de chão que já existe (WB..G0)
+    const mats = m.rooms.map((r) => {
+      const px = [];
+      for (let x = r.x0 + 2; x < r.x1 - 2; x += 2) for (let y = WB + 2; y < G0 - 1; y++) { const c = at(x, y); if (c[3] > 200) px.push(c); }
+      return { r, c: median(px), out: !!(r.T && r.T.out), dirt: r.T && r.T.ground === "dirt" };
+    });
+    const matAt = (x) => { let b = mats[0]; for (const q of mats) if (x >= q.r.x0 - 6) b = q; return b; };
+    // soleiras: onde tem parede/porta entre cômodos, o piso ganha uma faixa de pedra
+    const sills = m.slabs.filter((s) => s[1] + s[3] >= G0 - 2).map((s) => [s[0], s[0] + s[2]]);
+    const R = RNG(3232 + W), tileRnd = new Float32Array(W + 64);
+    for (let i = 0; i < tileRnd.length; i++) tileRnd[i] = R() - 0.5;
+    // bandas do piso em profundidade: mais apertadas no fundo, mais largas na frente (perspectiva no eixo y)
+    const band = (j) => Math.floor(4.2 * Math.pow(j / FH, 0.62));
+    const lightsF = (m.lights || []).filter((l) => l.y > 120);
+    const night = per === "noite", dk = night ? 1 : per === "tarde" ? 1.12 : 1.3;
+    const [fc, fx] = mkCanvas(W, FH), img = fx.createImageData(W, FH), o = img.data;
+    for (let j = 0; j < FH; j++) {
+      const z = (j + 0.5) / FH, bj = band(j), edgeRow = j > 0 && band(j - 1) !== bj;
+      for (let x = 0; x < W; x++) {
+        const M = matAt(x);
+        let base = M.c, joint = false, sill = false;
+        for (const s of sills) if (x >= s[0] && x < s[1]) { sill = true; if (x === s[0] || x === s[1] - 1) joint = true; }
+        if (sill) base = base.map((v) => Math.min(1, v * 1.25 + 0.04));
+        else if (!M.dirt) {
+          const tw = M.out ? 34 : 22, tx = Math.floor((x + (bj % 2) * (tw >> 1)) / tw);
+          joint = edgeRow || (x + (bj % 2) * (tw >> 1)) % tw === 0;
+          const v = tileRnd[(tx * 7 + bj * 13) % tileRnd.length] * (M.out ? 0.14 : 0.1);
+          base = base.map((c) => c * (1 + v));
+        } else {
+          const v = tileRnd[(x * 3 + j * 17) % tileRnd.length];
+          base = base.map((c) => c * (1 + v * 0.22));
+        }
+        if (joint) base = base.map((c) => c * 0.5);
+        // luz chapada (o dono não gostou do degradê de frente para trás): a profundidade vem das juntas e das sombras
+        let amb = dk, wr = 0, wg = 0, wb = 0;
+        for (const l of lightsF) {
+          const dx = (x - l.x) / (l.r * 1.3), dz = z * 1.1 + (G0 - l.y) / 260;
+          const w = l.i * Math.max(0, 1 - dx * dx - dz * dz) * (night ? 0.55 : 0.25);
+          if (w <= 0) continue;
+          const c = hx(l.c);
+          wr += c[0] * w; wg += c[1] * w; wb += c[2] * w;
+        }
+        const lit = Math.min(1, amb + (wr + wg + wb) / 3), tint = [0.86 + 0.18 * lit, 0.92 + 0.08 * lit, 1.1 - 0.17 * lit];
+        const tg = [0, 1, 2].map((k) => Math.min(1, base[k] * amb * tint[k] + [wr, wg, wb][k] * (base[k] * 0.85 + 0.1)));
+        const lum = 0.3 * wr + 0.59 * wg + 0.11 * wb, c = pick(tg, M.c, Math.min(1, Math.max(0, (lum - 0.12) / 0.5)));
+        const i = (j * W + x) * 4;
+        o[i] = c[0]; o[i + 1] = c[1]; o[i + 2] = c[2]; o[i + 3] = 255;
+      }
+    }
+    fx.putImageData(img, 0, 0);
+    // quina escura onde a parede encontra o chão (no cenário principal, 3 linhas)
+    const mx = mc.getContext("2d");
+    mx.fillStyle = "rgba(8,6,18,.38)";
+    mx.fillRect(0, WB, W, 1);
+    mx.fillStyle = "rgba(8,6,18,.2)";
+    mx.fillRect(0, WB + 1, W, 1);
+    // cor e rampa das paredes entre cômodos (face lateral): 4 tons da própria parede, do perto pro fundo
+    const walls = m.slabs.filter((s) => s[3] > 40).map((s) => {
+      const px = [];
+      for (let x = s[0]; x < s[0] + s[2]; x++) for (let y = s[1]; y < s[1] + s[3]; y += 3) { const c = at(Math.min(W - 1, x), Math.min(VH - 1, y)); if (c[3] > 200) px.push(c); }
+      const c = median(px), rampa = [1.05, 0.82, 0.62, 0.45].map((k, n) => { const lit = 1 - n / 3; return pick(c.map((v, q) => v * k * [0.86 + 0.18 * lit, 0.92 + 0.08 * lit, 1.1 - 0.17 * lit][q]), c, 0); });
+      const tinta = pick(c.map((v) => v * 0.2), c, 0);
+      return { x: s[0], y: s[1], w: s[2], h: s[3], id: s[4], rampa: rampa.map((q) => `rgb(${q[0]},${q[1]},${q[2]})`), tinta: `rgb(${tinta[0]},${tinta[1]},${tinta[2]})` };
+    });
+    L.prof = { T: tileSplit(fc), walls, FH };
+    fc.width = 1;
+    toBitmaps(L.prof.T);
+    if (DEV && DEV.on) console.log("PROF", m.id, Math.round(performance.now() - t0) + " ms");
+  }
+  // ---- desenho por quadro ----
+  // chão em perspectiva, em coordenadas de tela (antes das manchas e dos personagens)
+  function floor(g2, L, camX, oy) {
+    const P = L.prof;
+    if (!P) return;
+    const cx = VW / 2, step = QUAL.tier === 2 ? 2 : 1;
+    g2.setTransform(1, 0, 0, 1, 0, oy);
+    for (let j = 0; j < P.FH; j += step) {
+      const z = (j + 0.5) / P.FH, s = 1 + CFG.K * z, x0 = camX + cx - cx / s, x1 = x0 + VW / s;
+      for (const t of P.T) {
+        const a = Math.max(x0, t.x), b = Math.min(x1, t.x + t.w);
+        if (b <= a) continue;
+        const d0 = Math.round((a - x0) * s), d1 = Math.round((b - x0) * s);
+        if (d1 > d0) g2.drawImage(t.c, a - t.x, j, b - a, step, d0, G0 + j, d1 - d0, step);
+      }
+    }
+  }
+  // face lateral das paredes entre cômodos, em coordenadas do mundo (logo depois do cenário principal)
+  function walls(g2, L, camX) {
+    const P = L.prof;
+    if (!P) return;
+    const cx = camX + VW / 2, sb = 1 - CFG.KB, VY = CFG.VY;
+    for (const w of P.walls) {
+      if (w.x > camX + VW + 40 || w.x + w.w < camX - 40) continue;
+      if (w.id && S.opened[w.id]) continue;
+      const right = w.x > cx, ex = right ? w.x : w.x + w.w, bx = cx + (ex - cx) * sb, n = Math.round(Math.abs(bx - ex));
+      if (n < 1) continue;
+      const yb0 = VY + (w.y - VY) * sb, yb1 = VY + (w.y + w.h - VY) * sb;
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, X = right ? ex - 1 - i : ex + i;
+        const y0 = Math.round(w.y + (yb0 - w.y) * t), y1 = Math.round(w.y + w.h + (yb1 - w.y - w.h) * t);
+        g2.fillStyle = i === n - 1 ? w.tinta : w.rampa[Math.min(3, t * 4 | 0)];
+        g2.fillRect(X, y0, 1, y1 - y0);
+      }
+      // aresta de cima e de baixo da face em tinta (contorno da referência)
+      g2.fillStyle = w.tinta;
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, X = right ? ex - 1 - i : ex + i;
+        g2.fillRect(X, Math.round(w.y + (yb0 - w.y) * t), 1, 1);
+      }
+    }
+  }
+  // sombra de contato: elipse de pixel no chão, menor e mais clara quanto mais alto o corpo está
+  function shadow(g2, x, y, w) {
+    const gy = groundBelow(x, y - 2), up = Math.max(0, gy - y), k = Math.max(0.35, 1 - up / 90), W = Math.round(w * k);
+    if (W < 4) return;
+    // elipse de pixel em 5 linhas (pedido do dono: estava pequena): miolo escuro, borda mais clara
+    const a = 0.82 * k, rows = [[0.62, 0.55], [0.86, 1], [1, 1], [0.9, 0.75], [0.62, 0.4]];
+    for (let i = 0; i < rows.length; i++) {
+      const ww = Math.round(W * rows[i][0]);
+      g2.fillStyle = `rgba(4,2,12,${(a * rows[i][1]).toFixed(2)})`;
+      g2.fillRect(Math.round(x - ww / 2), gy - 1 + i, ww, 1);
+    }
+  }
+  function shadows(g2) {
+    const m = MAPS[S.mi];
+    if (!ON[m.id]) return;
+    // sombra projetada pela luz (LUZ) antes da de contato; só quem está na tela
+    if (typeof LUZ !== "undefined") {
+      LUZ.prep(m);
+      const cx = S.camX || 0, vis = (x) => x > cx - 80 && x < cx + VW + 80;
+      for (const z of S.zs) if (z.state !== "dead" && z.state !== "out" && vis(z.x)) LUZ.proj(g2, z.x, z.y, z.boss ? 96 : 66);
+      const p = S.player;
+      if (p && !p.dead) LUZ.proj(g2, p.x, p.y, 62);
+      for (const q of S.bots || []) if (q && q.x != null && !q.dead && vis(q.x)) LUZ.proj(g2, q.x, q.y, 62);
+    }
+    for (const z of S.zs) if (z.state !== "dead" && z.state !== "out") shadow(g2, z.x, z.y, z.boss ? 56 : 34);
+    const p = S.player;
+    if (p && !p.dead) shadow(g2, p.x, p.y, 34);
+    for (const q of S.bots || []) if (q && q.x != null && !q.dead) shadow(g2, q.x, q.y, 34);
+  }
+  // ---- consertos do mapa (só nos mapas ligados) ----
+  // garrafas e props não ficam por cima de máquina de perk, arma de parede nem saída de zumbi;
+  // garrafas e props escuros do primeiro plano saem da frente das saídas e das máquinas
+  function fixMap(m) {
+    if (!ON[m.id]) return;
+    const keep = [];
+    for (const p of m.perks) keep.push([p.x - 14, p.x + 42, p.y]);
+    for (const b of m.buys) keep.push([b.cx - 6, b.cx + 70, b.y]);
+    for (const s of m.spawns) if (s.x > 0 && s.x < m.w) keep.push([s.x - 26, s.x + 26, s.y]);
+    const hit = (a, b, y) => keep.some((k) => a < k[1] && b > k[0] && Math.abs(k[2] - y) < 100);
+    for (const o of m.dynp) {
+      const w = o.k === "bottles" ? (o.n || 3) * 7 + 4 : 30, base = o.y >= G0 - 60 ? G0 : UP, r = m.rooms.find((q) => o.x >= q.x0 && o.x < q.x1);
+      if (!hit(o.x, o.x + w, base)) continue;
+      let best = null;
+      for (let d = 6; d < 260 && best == null; d += 6) for (const sg of [1, -1]) {
+        const x = o.x + sg * d;
+        if (r && (x < r.x0 + 8 || x + w > r.x1 - 8)) continue;
+        if (!hit(x, x + w, base)) { best = x; break; }
+      }
+      if (best != null) o.x = best;
+      else o.gone = 1;
+    }
+    m.dynp = m.dynp.filter((o) => !o.gone);
+    // baú e banca do comerciante são desenhados na hora: não podem cair em cima de móvel do cenário
+    const foot = (m.foot || []).map((f) => [f[0], f[1], G0]);
+    const busy = (a, b, extra) => foot.concat(keep, extra || []).some((k) => a < k[1] + 4 && b > k[0] - 4 && Math.abs(k[2] - G0) < 100);
+    const free = (x, w, r) => {
+      if (!busy(x, x + w)) return x;
+      for (let d = 6; d < 400; d += 6) for (const sg of [1, -1]) {
+        const q = x + sg * d;
+        if (r && (q < r.x0 + 10 || q + w > r.x1 - 10)) continue;
+        if (!busy(q, q + w)) return q;
+      }
+      return x;
+    };
+    if (m.box && m.box.y === G0) {
+      const r = m.rooms.find((q) => m.box.x >= q.x0 && m.box.x < q.x1);
+      m.box.x = free(m.box.x - 4, BOX_W + 8, r) + 4;
+    }
+    for (const r of m.rooms) if (r.stall != null) r.stall = free(r.stall - 10, 100, r) + 10;
+    m.front = (m.front || []).filter((f) => f.k !== "bottles" && !keep.some((k) => f.x > k[0] - 30 && f.x < k[1] + 30));
+  }
+  // vão da escada: o buraco na laje mostrava o fundo da cidade; agora é o poço da escada, escuro e com borda
+  let cur = null;
+  function well(c, col, a, b) {
+    if (!ON[cur]) return;
+    const w = b - a;
+    P.r(c, a, UP, w, 10, shade(col, -0.62));
+    P.r(c, a, UP, w, 1, shade(col, -0.25));
+    P.r(c, a, UP + 9, w, 1, shade(col, -0.8));
+    P.r(c, a, UP, 3, 10, shade(col, -0.35));
+    P.r(c, b - 3, UP, 3, 10, shade(col, -0.5));
+  }
+  return { ON, CFG, build, floor, walls, shadows, oklab, makePick, fixMap, well, set cur(v) { cur = v; } };
+})();
+// os mapas já foram gerados lá em cima (MAPS): conserta já, antes de qualquer prévia do menu
+for (const m of MAPS) try { PROF.fixMap(m); } catch (e) { console.warn("prof fix", e); }
+
+// ===== INK (v29.32): props esculpidos no Ink Studio (tools/ink, MIT) e acabados no estilo pixelart-gaussiansplat.
+// O atlas media/ink/props.png sai de `python3 tools/ink/assar.py`. Aqui eles são assentados no chão de trás de cada
+// cômodo (no canvas principal, então a luz do mapa já pega neles), sem cobrir perk, saída, escada, porta, baú ou banca.
+const INK = (() => {
+  const R = {"banqueta":[250,157,14,24,7,23],"banqueta.e":[265,157,14,24,7,23],"banqueta.p1":[165,157,14,26,7,25],"barril.amarelo":[346,86,20,31,10,30],"barril.azul":[262,86,20,31,10,30],"barril.ferrugem":[325,86,20,31,10,30],"barril.verde":[304,86,20,31,10,30],"barril.vermelho":[283,86,20,31,10,30],"botijao":[443,157,14,22,7,21],"cadeira":[367,86,16,30,8,29],"cadeira.amarelo":[151,126,16,30,8,29],"cadeira.amarelo.lado":[300,126,17,30,8,29],"cadeira.azul":[117,126,16,30,8,29],"cadeira.azul.lado":[264,126,17,30,8,29],"cadeira.branco":[134,126,16,30,8,29],"cadeira.branco.lado":[282,126,17,30,8,29],"cadeira.verde":[168,126,16,30,8,29],"cadeira.verde.lado":[318,126,17,30,8,29],"cadeira.vermelho":[100,126,16,30,8,29],"cadeira.vermelho.lado":[246,126,17,30,8,29],"caixa":[141,185,18,16,9,15],"caixa-som":[394,126,22,27,11,26],"caixa.amarelo":[160,185,18,16,9,15],"caixa.azul":[198,185,18,16,9,15],"caixa.verde":[217,185,18,16,9,15],"caixa.vermelho":[179,185,18,16,9,15],"carrinho":[280,157,44,23,22,22],"carro":[383,0,114,48,57,47],"carro.p1":[262,0,120,50,60,49],"engradado":[209,157,18,25,9,24],"engradado.e":[228,157,21,25,10,24],"engradado.p1":[35,157,21,27,10,26],"engradado.p2":[336,126,21,29,10,28],"galao":[60,185,14,20,7,19],"galao.e":[102,185,14,20,7,19],"galao.p1":[495,157,12,22,6,21],"galao.p2":[428,157,14,23,7,22],"garrafas-chao":[236,185,27,12,13,11],"garrafas-chao.e":[264,185,11,12,5,11],"garrafas-chao.p1":[276,185,22,12,11,11],"luminaria":[299,185,12,10,6,9],"mesa-baixa":[325,157,30,23,15,22],"mesa-bar":[110,86,24,34,12,33],"mesa-domino":[120,157,44,26,22,25],"mesinha":[417,126,32,27,16,26],"mesinha.e":[0,157,34,27,17,26],"mesinha.p1":[358,126,35,29,17,28],"mesinha.p2":[61,126,38,30,19,29],"planta":[93,86,16,36,8,35],"planta.p1":[18,86,12,38,6,37],"planta.p2":[0,86,17,39,8,38],"pneu":[356,157,32,23,16,22],"pneu.p1":[180,157,28,26,14,25],"porta":[206,0,26,71,13,70],"porta-aco":[233,0,28,69,14,68],"porta-aco.g":[45,0,32,79,16,78],"porta.g":[119,0,28,78,14,77],"porta.lata.g":[177,0,28,78,14,77],"porta.roxo.g":[148,0,28,78,14,77],"portao":[78,0,40,78,20,77],"portao.g":[0,0,44,85,22,84],"saco-lixo":[75,185,26,20,13,19],"saco-lixo.e":[117,185,23,19,11,18],"saco-lixo.p1":[35,185,24,21,12,20],"samambaia":[0,185,34,21,17,20],"samambaia.p1":[458,157,36,22,18,21],"samambaia.p2":[389,157,38,23,19,22],"sinuca":[384,86,78,30,39,29],"sofa":[0,126,60,30,30,29],"sofa-costas":[450,126,60,27,30,26],"sofa-costas.p1":[57,157,62,27,31,26],"sofa.e":[135,86,60,33,30,32],"sofa.lado":[31,86,30,37,15,36],"sofa.roxo":[185,126,60,30,30,29],"sofa.roxo.lado":[62,86,30,37,15,36],"tambor":[219,86,20,31,10,30],"tambor.e":[240,86,21,31,10,30],"tambor.p1":[196,86,22,32,11,31]}; // id: [x, y, w, h, pivôX, pivôY]
+  const im = new Image();
+  let ok = 0;
+  im.onload = () => {
+    ok = 1;
+    for (const k in LAYERS) if (LAYERS[k] && LAYERS[k].inkMiss) delete LAYERS[k];
+  };
+  im.src = "media/ink/props.png";
+  // Extras por cômodo, além dos props que o próprio mapa já desenha (esses viram Ink pelo INK.troca, no mesmo lugar).
+  // Pouca coisa e com sentido (pedido do dono): cada prop tem um canto preferido [id, fração do cômodo] e só anda
+  // dali para achar chão livre. Lixo, garrafa vazia e sangue são o normal do apocalipse; o resto fica onde uma cidade deixaria.
+  const SALAS = {
+    AVENIDA: [["saco-lixo", 0.04], ["garrafas-chao", 0.4], ["saco-lixo.e", 0.96]],
+    PRACINHA: [["samambaia", 0.06], ["garrafas-chao.e", 0.55]],
+    ADEGA: [["engradado", 0.03], ["garrafas-chao", 0.45]],
+    LOUNGE: [["sofa.roxo.lado", 0.03], ["samambaia", 0.12], ["planta", 0.97]],
+    ESTOQUE: [["engradado.e", 0.04], ["tambor", 0.1], ["pneu", 0.95]],
+    QUINTAL: [["pneu", 0.08], ["saco-lixo.e", 0.6], ["planta", 0.96]]
+  };
+  const BASE = G0 - 1; // pé no chão, logo atrás da linha dos pés dos personagens (com G0 - 3 parecia flutuar)
+  // primeiro plano: só o que é baixo (lixo, garrafa, pneu) e o que tem lugar certo (carro parado na rua, sofá de costas
+  // no lounge). Fica translúcido quando alguém passa atrás. [variante, fração do cômodo]
+  const ESC = { p1: 1.05, p2: 1.1 };
+  const FRENTE = {
+    AVENIDA: [["carro.p1", 0.12], ["garrafas-chao.p1", 0.62], ["saco-lixo.p1", 0.9]],
+    PRACINHA: [["garrafas-chao.p1", 0.7]],
+    ADEGA: [["garrafas-chao.p1", 0.55]],
+    LOUNGE: [["garrafas-chao.p1", 0.35]],
+    ESTOQUE: [["pneu.p1", 0.3]],
+    QUINTAL: [["saco-lixo.p1", 0.22], ["pneu.p1", 0.75]]
+  };
+  // manchas de sangue velhas (quantas por cômodo, atrás e na frente)
+  const SANGUE = { AVENIDA: [2, 1], PRACINHA: [1, 1], ADEGA: [1, 0], LOUNGE: [1, 0], ESTOQUE: [2, 1], QUINTAL: [2, 1] };
+  const linha = (id) => {
+    const s = ESC[id.split(".")[1]] || 1;
+    return Math.round(((s - 1) / PROF.CFG.K) * (VH - G0) - 0.5);
+  };
+  function ocupado(m) {
+    const o = [], add = (a, b) => o.push([a, b]);
+    for (const p of m.perks) if (p.y === G0) add(p.x - 16, p.x + 48);
+    for (const b of m.buys) if (b.y === G0) add(b.cx - 30, b.cx + 74);
+    for (const s of m.spawns) if (s.y >= G0 - 4) add(s.x - 34, s.x + 34);
+    for (const op of m.openings) if (op.y + op.h > G0 - 8) add(op.x - 8, op.x + op.w + 8);
+    for (const d of m.doors) add(d.x - 36, d.x + 36);
+    for (const p of m.plats) if (p.st) add(Math.min(p.x1, p.x2) - 10, Math.max(p.x1, p.x2) + 10);
+    for (const r of m.rooms) {
+      if (r.stair) add(Math.min(r.stair.fx, r.stair.tx) - 12, Math.max(r.stair.fx, r.stair.tx) + 12);
+      if (r.stall != null) add(r.stall - 14, r.stall + 116);
+      add(r.x0 - 10, r.x0 + 14);
+      add(r.x1 - 14, r.x1 + 10);
+    }
+    for (const f of m.foot || []) add(f[0] - 4, f[1] + 4);
+    if (m.box && m.box.y === G0) add(m.box.x - 10, m.box.x + BOX_W + 10);
+    for (const d of m.dynp) if (d.y >= G0 - 2) add(d.x - 6, d.x + 40);
+    for (const w of m.walls) if (!w.door && w.y2 >= G0 - 10) add(w.x - 6, w.x + 6);
+    for (const f of m.front || []) add(f.x - 22, f.x + 22);
+    return o;
+  }
+  function assenta(m, mx, L) {
+    if (!PROF.ON[m.id]) return;
+    if (!ok) {
+      L.inkMiss = 1;
+      return;
+    }
+    const occ = ocupado(m), rng = RNG(m.seed * 31 + 5), postos = [];
+    for (const r of m.rooms) {
+      const lista = SALAS[r.T && r.T.name] || [];
+      for (const [id, f] of lista) {
+        const q = R[id];
+        if (!q) continue;
+        const w = q[2], a0 = r.x0 + 16, a1 = r.x1 - 16 - w;
+        if (a1 <= a0) continue;
+        const ini = Math.round(a0 + (a1 - a0) * f);
+        let x = null;
+        for (let d = 0; d <= a1 - a0 && x == null; d += 6) for (const sg of [1, -1]) {
+          let c = ini + sg * d;
+          if (c < a0 || c > a1) continue;
+          if (!occ.some((k) => c - 4 < k[1] && c + w + 4 > k[0])) { x = c; break; }
+        }
+        if (x == null) continue;
+        occ.push([x - 4, x + w + 4]);
+        // varia o lado: metade olha pra esquerda (variante .e), se existir e couber no mesmo lugar
+        const ide = R[id + ".e"] && rng() < 0.5 && R[id + ".e"][2] <= w + 4 ? id + ".e" : id;
+        // prop de lado (sofá .lado) olha pra dentro do cômodo: na metade direita vira
+        postos.push([ide, x + q[4], /\.lado$/.test(id) && x + w / 2 > (r.x0 + r.x1) / 2]);
+      }
+    }
+    postos.sort((a, b) => R[a[0]][3] - R[b[0]][3]);
+    for (const [id, cx, flip] of postos) {
+      try {
+        LUZ.assada(mx, m, cx, BASE, R[id][3], Math.round(R[id][2] * 0.8));
+      } catch (e) {}
+      desenha(mx, id, cx, BASE, flip);
+    }
+    m.inkProps = postos;
+    // primeiro plano (não cobre perk, arma de parede, baú, saída de zumbi nem porta)
+    m.inkFrente = [];
+    // no primeiro plano só importa não tapar o que o jogador precisa ver: perk, arma de parede, baú, saída e porta
+    const occF = [];
+    // perk (geladeira colorida), arma de parede e loja (barraca) ficam sempre livres na frente, com folga
+    for (const p of m.perks) if (p.y === G0) occF.push([p.x - 26, p.x + 54]);
+    for (const b of m.buys) if (b.y === G0) {
+      const G = GUNSPR[b.w], hw = G ? Math.round(G.w * (G.w > 28 ? 1 : 2) / 2) + 16 : 40;
+      occF.push([b.x - hw, b.x + hw], [b.cx - 24, b.cx + 70]);
+    }
+    for (const sp of m.stallSpots || []) occF.push([sp.x - 20, sp.x + 164]);
+    for (const n of m.npcs || []) if (n.y === G0) occF.push([n.x - 24, n.x + 24]);
+    for (const sp of m.spawns) if (sp.y >= G0 - 4) occF.push([sp.x - 30, sp.x + 30]);
+    for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
+    for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
+    if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);
+    for (const d of m.dynp) if (d.y >= G0 - 2) occF.push([d.x - 8, d.x + 30]); // galão/tambor explosivo sempre à vista
+    for (const r of m.rooms) for (const [id, f] of FRENTE[r.T && r.T.name] || []) {
+      const q = R[id], j = linha(id);
+      if (!q) continue;
+      const w = q[2], a0 = r.x0 + 20, a1 = r.x1 - 20 - w;
+      let best = null;
+      for (let d = 0; d < a1 - a0 && best == null; d += 6) for (const sg of [1, -1]) {
+        const c = Math.round(a0 + (a1 - a0) * f + sg * d);
+        if (c < a0 || c > a1) continue;
+        if (!occF.some((k) => c < k[1] && c + w > k[0])) { best = c; break; }
+      }
+      if (best != null) occF.push([best, best + w]);
+      if (best != null) m.inkFrente.push({ id, x: best + w / 2, j, w });
+    }
+    for (const [id, cx] of postos) (m.foot = m.foot || []).push([cx - R[id][4], cx - R[id][4] + R[id][2]]);
+    // sangue velho: no chão de trás vai assado no cenário; no da frente entra na lista do primeiro plano
+    const rs = RNG(m.seed * 17 + 3);
+    for (const r of m.rooms) {
+      const [nt, nf] = SANGUE[r.T && r.T.name] || [0, 0];
+      for (let i = 0; i < nt; i++) {
+        const x = r.x0 + 30 + rs() * (r.x1 - r.x0 - 60), mc = mancha(rs, 0);
+        mx.drawImage(mc, Math.round(x - mc.width / 2), G0 - mc.height + 1);
+      }
+      for (let i = 0; i < nf; i++) {
+        const x = r.x0 + 30 + rs() * (r.x1 - r.x0 - 60);
+        m.inkFrente.push({ mancha: mancha(rs, 1), x, j: 3 + Math.floor(rs() * 22) });
+      }
+    }
+    m.inkFrente.sort((a, b) => a.j - b.j);
+  }
+  // mancha de sangue seca no chão (pixel, sem borrar): poça achatada pela perspectiva, às vezes com rastro arrastado
+  function mancha(rng, frente) {
+    const w = 14 + Math.floor(rng() * (frente ? 22 : 14)), h = frente ? 5 + Math.floor(rng() * 3) : 4;
+    const rastro = rng() < 0.4 ? 10 + Math.floor(rng() * 18) : 0, cv = document.createElement("canvas");
+    cv.width = w + rastro;
+    cv.height = h;
+    const c = cv.getContext("2d"), cols = ["#3a080c", "#52101a", "#6a1418"], cx = rastro ? rastro + w / 2 : w / 2;
+    for (let y = 0; y < h; y++) {
+      const t = (y + 0.5) / h * 2 - 1, half = Math.sqrt(1 - t * t) * w / 2;
+      for (let x = Math.round(cx - half); x < Math.round(cx + half); x++) {
+        if (rng() < 0.12) continue;
+        const borda = Math.abs(x - cx) > half - 2 || y === 0 || y === h - 1;
+        c.fillStyle = borda ? cols[0] : cols[1 + (rng() < 0.3 ? 1 : 0)];
+        c.fillRect(x, y, 1, 1);
+      }
+    }
+    if (rastro) for (let x = 0; x < rastro; x++) {
+      const yy = Math.floor(h / 2) + (rng() < 0.3 ? 1 : 0);
+      if (rng() < 0.25) continue;
+      c.fillStyle = x < rastro * 0.4 ? cols[0] : cols[1];
+      c.fillRect(x, yy, 1, 1 + (rng() < 0.4 ? 1 : 0));
+    }
+    return cv;
+  }
+  // ---- props do próprio mapa trocados pela versão Ink (quando o mapa já está em 2.5D) ----
+  const pode = () => ok && INK.monta && PROF.ON[INK.monta.id];
+  // mesas desenhadas neste mapa (as cadeiras de plástico olham pra mesa mais perto, de lado, uma de frente pra outra)
+  let mesas = [], mesasDe = null;
+  function troca(c, id, cx, y) {
+    if (!pode() || !R[id]) return false;
+    if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
+    if (id === "mesa-bar") mesas.push([cx, y]);
+    desenha(c, id, Math.round(cx), y);
+    return true;
+  }
+  function cadeira(c, cx, y, col) {
+    if (!pode()) return false;
+    if (mesasDe !== INK.monta) { mesas = []; mesasDe = INK.monta; }
+    const cor_ = cor(col, ["vermelho", "azul", "branco", "amarelo", "verde"]), mesa = mesas.find((q) => q[1] === y && Math.abs(q[0] - cx) < 50);
+    if (!mesa) return troca(c, "cadeira." + cor_, cx, y); // sem mesa perto: de frente
+    const id = "cadeira." + cor_ + ".lado";
+    if (!R[id]) return false;
+    desenha(c, id, Math.round(cx), y, mesa[0] < cx); // o desenho olha pra direita; à direita da mesa vira
+    return true;
+  }
+  // cor do jogo (hex) -> nome da rampa mais parecida
+  const REF = { vermelho: [176, 36, 42], azul: [42, 90, 168], branco: [232, 228, 216], amarelo: [224, 168, 32], verde: [58, 154, 72], ferrugem: [106, 52, 24], roxo: [70, 34, 106], vinho: [108, 22, 52], madeira: [122, 74, 38], lata: [90, 90, 102] };
+  function cor(hex, nomes) {
+    const v = parseInt(String(hex || "#888").slice(1, 7), 16), r = v >> 16 & 255, g = v >> 8 & 255, b = v & 255;
+    let best = nomes[0], bd = 1e9;
+    for (const n of nomes) {
+      const q = REF[n], d = (q[0] - r) ** 2 + (q[1] - g) ** 2 + (q[2] - b) ** 2;
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  function lampada(c, x, yTop, len) {
+    if (!pode() || !R.luminaria) return false;
+    const q = R.luminaria;
+    c.fillStyle = "#141018";
+    c.fillRect(x, yTop, 1, len + 1);
+    c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(x - q[4]), yTop + len, q[2], q[3]);
+    return true;
+  }
+  function pilha(c, x, yb, cols, rows, pal) {
+    if (!pode() || !R["caixa.amarelo"]) return false;
+    for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
+      const col = pal[(i + r * 3 + (x >> 3)) % pal.length], id = "caixa." + cor(col, ["amarelo", "vermelho", "azul", "verde"]), q = R[id];
+      const cx = x + 8 + i * 15 + (r % 2 ? 2 : 0), y = yb - r * 10;
+      if (!r) sombraPe(c, cx, yb, q[2]);
+      c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(cx - q[4]), Math.round(y - q[5]), q[2], q[3]);
+    }
+    return true;
+  }
+  function caixas(c, cx, yb, n) {
+    if (!pode() || !R["caixa-som"]) return false;
+    const q = R["caixa-som"];
+    for (let k = 0; k < n; k++) {
+      if (!k) sombraPe(c, cx, yb, q[2]);
+      c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(cx - q[4]), Math.round(yb - k * (q[3] - 5) - q[5]), q[2], q[3]);
+    }
+    return true;
+  }
+  // galão e tambor explosivos: tamanho real (a hitbox acompanha) e arte Ink
+  const DYNK = { gas: () => "galao", barrel: (o) => "barril." + cor(o.col || "#c0262a", ["azul", "vermelho", "verde", "ferrugem", "amarelo"]) };
+  function dynFix(lista) {
+    const m = MAPS[S.mi];
+    if (!m || !PROF.ON[m.id] || !ok) return;
+    for (const o of lista) {
+      const f = DYNK[o.k];
+      if (!f || !R[f(o)]) continue;
+      const q = R[f(o)];
+      o.w = q[2] - 2;
+      o.h = q[3] - 2;
+    }
+  }
+  function dyn(c, o, flash) {
+    const m = MAPS[S.mi], f = DYNK[o.k];
+    if (!ok || !f || !PROF.ON[m.id]) return false;
+    const id = f(o), q = R[id];
+    if (!q) return false;
+    if (o.w !== q[2] - 2) dynFix([o]);
+    const cx = Math.round(o.x + o.w / 2), F = o.fx;
+    // galão girando/rolando (física do FIS): gira em volta do centro e encosta no chão pela quina mais baixa
+    if (F && (F.a || F.ar)) {
+      const a = F.a, hw = q[2] / 2, hh = q[3] / 2, ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a)), cy = o.y - (ca * hh + sa * hw);
+      if (!F.ar) sombraPe(c, cx, Math.round(o.y), Math.round(ca * q[2] + sa * q[3]));
+      c.save();
+      c.translate(cx, Math.round(cy));
+      c.rotate(a);
+      c.drawImage(im, q[0], q[1], q[2], q[3], -Math.round(hw), -Math.round(hh), q[2], q[3]);
+      if (flash) {
+        c.globalCompositeOperation = "lighter";
+        c.globalAlpha = 0.55;
+        c.drawImage(im, q[0], q[1], q[2], q[3], -Math.round(hw), -Math.round(hh), q[2], q[3]);
+      }
+      c.restore();
+      return true;
+    }
+    desenha(c, id, cx, Math.round(o.y));
+    if (flash) {
+      c.save();
+      c.globalCompositeOperation = "lighter";
+      c.globalAlpha = 0.55;
+      c.drawImage(im, q[0], q[1], q[2], q[3], Math.round(cx - q[4]), Math.round(o.y - q[5]), q[2], q[3]);
+      c.restore();
+    }
+    return true;
+  }
+  // sombra de contato: o prop assenta numa mancha escura um pouco maior que ele (oclusão), 4 linhas
+  function sombraPe(c, cx, y, w) {
+    const rows = [[0.96, 0.5], [1.06, 0.62], [1, 0.42], [0.82, 0.22]];
+    for (let i = 0; i < rows.length; i++) {
+      const ww = Math.round(w * rows[i][0]);
+      c.fillStyle = `rgba(6,4,12,${rows[i][1]})`;
+      c.fillRect(Math.round(cx - ww / 2), y - 1 + i, ww, 1);
+    }
+  }
+  // sombra de contato (elipse de pixel, sem borrar) e o prop com o pé em y
+  function desenha(c, id, cx, y, flip) {
+    const q = R[id];
+    if (!q || !ok) return;
+    const w = q[2];
+    sombraPe(c, cx, y, w);
+    const dx = Math.round(cx - q[4]), dy = Math.round(y - q[5]);
+    if (flip) {
+      c.save();
+      c.translate(dx + w, dy);
+      c.scale(-1, 1);
+      c.drawImage(im, q[0], q[1], w, q[3], 0, 0, w, q[3]);
+      c.restore();
+    } else c.drawImage(im, q[0], q[1], w, q[3], dx, dy, w, q[3]);
+  }
+  // desenha o primeiro plano (tela, depois dos personagens e antes da luz): escala igual à do piso naquela linha
+  function frente(g2, camX) {
+    const m = MAPS[S.mi];
+    if (!ok || !m.inkFrente || !m.inkFrente.length || !PROF.ON[m.id]) return;
+    const FH = VH - G0;
+    for (const p of m.inkFrente) {
+      if (p.mancha) {
+        const X = VW / 2 + (p.x - camX - VW / 2) * (1 + PROF.CFG.K * (p.j + 0.5) / FH), cv = p.mancha;
+        if (X + cv.width > 0 && X - cv.width < VW) g2.drawImage(cv, Math.round(X - cv.width / 2), G0 + p.j);
+        continue;
+      }
+      const q = R[p.id], z = (p.j + 0.5) / FH, s = 1 + PROF.CFG.K * z, X = VW / 2 + (p.x - camX - VW / 2) * s, Y = G0 + p.j;
+      const w = q[2], h = q[3];
+      if (X + w / 2 < 0 || X - w / 2 > VW) continue;
+      // alguém atrás (o desenho cobre o corpo dele na tela)? fica translúcido para mostrar o personagem
+      const a = X - w / 2, b = X + w / 2, top = Y - h, tela = (x) => VW / 2 + (x - camX - VW / 2);
+      const cobre = (x, y) => tela(x) > a - 4 && tela(x) < b + 4 && y > top + 6;
+      let atras = S.player && !S.player.dead && cobre(S.player.x, S.player.y);
+      if (!atras) for (const z2 of S.zs) if (z2.state !== "dead" && cobre(z2.x, z2.y)) { atras = true; break; }
+      if (!atras) for (const q2 of S.bots || []) if (q2 && !q2.dead && cobre(q2.x, q2.y)) { atras = true; break; }
+      p.al = (p.al == null ? 1 : p.al) + ((atras ? 0.35 : 1) - (p.al == null ? 1 : p.al)) * 0.2;
+      g2.globalAlpha = p.al;
+      sombraPe(g2, X, Y, w);
+      g2.drawImage(im, q[0], q[1], w, h, Math.round(X - q[4]), Math.round(Y - q[5]), w, h);
+    }
+    g2.globalAlpha = 1;
+  }
+  return { R, assenta, desenha, frente, troca, cadeira, cor, lampada, pilha, caixas, dynFix, dyn, monta: null, get ok() { return ok; }, im };
+})();
+
+// ===== LUZ (v29.32): luz e sombra de verdade, barata (só retângulos e o mesmo brilho de sempre, recortado).
+// 1. Parede segura luz: cada lâmpada fica presa no próprio cômodo (até a porta abrir) e a laje separa andar de cima e de baixo.
+// 2. Interior escuro de dia: lá fora é sol, dentro da adega a luz é das lâmpadas (que ficam acesas de dia).
+// 3. Sol entrando pelas aberturas: mancha de luz e feixe inclinado conforme a hora (alto de dia, baixo e laranja à tarde).
+// 4. Sombra projetada: cada personagem joga sombra no chão para o lado oposto da lâmpada mais forte (comprimento pela
+//    altura da lâmpada) e, ao ar livre, para o lado oposto do sol (curta de dia, comprida à tarde, fraca da lua à noite).
+// Só nos mapas ligados em PROF.ON. Qualidade baixa: sem feixe e sem sombra de lâmpada (fica a do sol).
+const LUZ = (() => {
+  const CFG = {
+    dentro: { dia: 0.48, tarde: 0.36, noite: 0 }, // escuro a mais dentro de casa
+    lampDentro: 0.9, // lâmpada de dentro acesa de dia
+    // sol: cor e força da luz que entra pelas aberturas, inclinação do feixe; sombra ao ar livre: linhas para a frente,
+    // deslocamento para o lado por linha e força
+    sol: { dia: { c: "#fff1d0", i: 0.75, r: 64, incl: 0.35, rows: 9, slope: 0.7, a: 0.72 }, tarde: { c: "#ffb056", i: 0.66, r: 76, incl: 0.95, rows: 15, slope: 2.8, a: 0.8 }, noite: { rows: 8, slope: 0.9, a: 0.34, incl: 0.5 } },
+    sombra: 0.95 // força da sombra de lâmpada
+  };
+  let mapa = null, salas = [], lamps = [];
+  // por onde o sol entra: janela e buraco para fora (porta entre cômodos, portão e vão de escada não)
+  const SOL_K = (o) => o.kind !== "escada" && o.kind !== "porta" && o.kind !== "portao";
+  const on = () => {
+    const m = MAPS[S.mi];
+    return !!(m && PROF.ON[m.id]);
+  };
+  const per = () => S.period || "noite";
+  function prep(m) {
+    if (mapa === m) return;
+    mapa = m;
+    salas = m.rooms.map((r) => ({ i: r.i, x0: r.x0, x1: r.x1, out: !!(r.T && r.T.out), up: r.up, topo: r.T && r.T.openAbove || 0 }));
+    lamps = salas.map(() => []);
+    for (const l of m.lights) {
+      const k = salaI(l.x);
+      if (k >= 0) lamps[k].push(l);
+    }
+  }
+  function salaI(x) {
+    for (let k = 0; k < salas.length; k++) if (x >= salas[k].x0 - 6 && x < salas[k].x1 + 6) return k;
+    return -1;
+  }
+  const aberta = (xw) => {
+    for (const d of mapa.doors) if (Math.abs(d.x - xw) < 16) return !!S.opened[d.id];
+    return false;
+  };
+  // retângulo (mundo) onde a luz pode chegar
+  function lim(l) {
+    const k = salaI(l.x);
+    if (k < 0) return null;
+    const r = salas[k];
+    let a = r.x0 - 6, b = r.x1 + 6, t = -1e9, u = 1e9;
+    if (k === 0 || aberta(r.x0 - 6)) a = -1e9;
+    if (k === salas.length - 1 || aberta(r.x1 + 6)) b = 1e9;
+    if (r.up && l.x >= r.up.x0 - 4 && l.x <= r.up.x1 + 4) {
+      if (l.y > UP + 4) t = UP + 9;
+      else u = UP + 1;
+    }
+    return [a, b, t, u];
+  }
+  // desenha um brilho (img quadrada) centrado em (x tela, y) com raio r, recortado pelo cômodo da luz l
+  function glow(c, img, l, x, y, r, camX) {
+    if (!mapa) return c.drawImage(img, x - r, y - r, r * 2, r * 2);
+    const L = lim(l);
+    const dx = x - r, dy = y - r, d = r * 2;
+    if (!L) return c.drawImage(img, dx, dy, d, d);
+    const x0 = Math.max(dx, L[0] - camX), x1 = Math.min(dx + d, L[1] - camX), y0 = Math.max(dy, L[2]), y1 = Math.min(dy + d, L[3]);
+    if (x1 - x0 < 1 || y1 - y0 < 1) return;
+    const s = img.width / d;
+    c.drawImage(img, (x0 - dx) * s, (y0 - dy) * s, (x1 - x0) * s, (y1 - y0) * s, x0, y0, x1 - x0, y1 - y0);
+  }
+  // intensidade da lâmpada: dentro de casa ela fica acesa de dia
+  function lampK(l, k) {
+    if (!on()) return k;
+    prep(MAPS[S.mi]);
+    const s = salas[salaI(l.x)];
+    return s && !s.out ? Math.max(k, CFG.lampDentro) : k;
+  }
+  // escuro a mais dentro de casa (vai no mapa de luz, antes de recortar as luzes)
+  function amb(c, m, camX, A, dk) {
+    if (!on()) return;
+    prep(m);
+    const e = CFG.dentro[per()] || 0;
+    if (e <= 0) return;
+    c.fillStyle = `rgba(${A[0]},${A[1]},${A[2]},${Math.min(0.92, e)})`;
+    for (const s of salas) {
+      if (s.out) continue;
+      const x0 = Math.max(0, s.x0 - 6 - camX), x1 = Math.min(VW, s.x1 + 6 - camX);
+      if (x1 > x0) c.fillRect(x0, s.topo, x1 - x0, VH - s.topo);
+    }
+  }
+  // o sol que entra pelas aberturas dos cômodos fechados
+  function sol(all, m, camX) {
+    if (!on()) return;
+    const P = per(), C = CFG.sol[P];
+    if (P === "noite" || !C) return;
+    const sv = TEMPO.sol(); // chuva, céu fechado e nuvem passando apagam o sol da janela
+    if (sv < 0.04) return;
+    for (const o of m.openings) {
+      if (!SOL_K(o)) continue;
+      const k = salaI(o.x + o.w / 2);
+      if (k < 0 || salas[k].out) continue;
+      const x = o.x + o.w / 2;
+      if (x - camX < -C.r || x - camX > VW + C.r) continue;
+      all.push({ x: x + C.incl * 18, y: o.y + o.h * 0.6, r: C.r, c: C.c, i: C.i * sv });
+      const piso = o.y < UP ? UP : G0;
+      all.push({ x: x + C.incl * Math.max(0, piso - o.y - o.h), y: piso - 6, r: C.r * 0.7, c: C.c, i: C.i * 0.55 * sv });
+    }
+  }
+  // feixes de sol (depois da luz, somando cor), em degraus de pixel
+  function raios(g2, camX) {
+    if (!on() || QUAL.tier >= 2) return;
+    const P = per(), C = CFG.sol[P];
+    if (P === "noite" || !C) return;
+    const m = mapa, sv = TEMPO.sol() * (1 + 0.6 * TEMPO.depois());
+    if (sv < 0.04) return;
+    g2.globalCompositeOperation = "lighter";
+    g2.fillStyle = C.c;
+    const tw = 0.5 + 0.5 * Math.sin(S.t * 0.7);
+    for (const o of m.openings) {
+      if (!SOL_K(o)) continue;
+      const k = salaI(o.x + o.w / 2);
+      if (k < 0 || salas[k].out) continue;
+      const s = salas[k];
+      if (o.x + o.w + C.incl * 200 < camX || o.x > camX + VW) continue;
+      const ytop = o.y + 2, ybot = Math.min(o.y < UP ? UP : G0, o.y + o.h + 150); // feixe de cima para na laje
+      // três faixas: borda fraca, miolo mais forte (degraus, sem degradê)
+      for (const [enc, al] of [[0, 0.07], [Math.max(2, o.w * 0.22), 0.07 + 0.03 * tw]]) {
+        g2.globalAlpha = Math.min(0.2, al * sv);
+        for (let y = ytop; y < ybot; y += 2) {
+          const off = (y - ytop) * C.incl, a = Math.max(s.x0, o.x + enc + off), b = Math.min(s.x1, o.x + o.w - enc + off);
+          if (b > a) g2.fillRect(Math.round(a), y, Math.round(b - a), 2);
+        }
+      }
+    }
+    // poeira no feixe
+    g2.globalAlpha = 0.5 * Math.min(1, sv);
+    for (const o of m.openings) {
+      if (!SOL_K(o) || o.x > camX + VW || o.x + o.w + 200 < camX) continue;
+      const k = salaI(o.x + o.w / 2);
+      if (k < 0 || salas[k].out) continue;
+      for (let j = 0; j < 5; j++) {
+        const f = (S.t * (0.04 + j * 0.013) + j * 0.37) % 1, y = o.y + 6 + f * (o.h + 60), x = o.x + 4 + ((j * 53) % Math.max(4, o.w - 8)) + (y - o.y) * C.incl + Math.sin(S.t + j) * 3;
+        g2.fillRect(Math.round(x), Math.round(y), 1, 1);
+      }
+    }
+    g2.globalAlpha = 1;
+    g2.globalCompositeOperation = "source-over";
+  }
+  // sombra no chão da frente: a lâmpada fica na parede do fundo, então a sombra vem para a frente (para baixo na tela)
+  // e escorrega para o lado oposto da luz. Linha a linha, cada vez mais estreita, força em 3 degraus (pixel, sem degradê).
+  function chao(g2, x, y, rows, slope, a, w0) {
+    if (rows < 2 || a < 0.03) return;
+    let band = -1;
+    for (let j = 0; j < rows; j++) {
+      const t = j / rows, b = t < 0.4 ? 0 : t < 0.75 ? 1 : 2;
+      if (b !== band) {
+        band = b;
+        g2.globalAlpha = a * [1, 0.6, 0.3][b];
+      }
+      const w = Math.max(3, Math.round(w0 * (1 - t * 0.55))), cx = x + slope * j;
+      g2.fillRect(Math.round(cx - w / 2), y + j, w, 1);
+    }
+  }
+  // as duas lâmpadas que mais pesam num ponto do chão (mesmo cômodo, mesmo andar)
+  function fortes(k, x, y) {
+    const s = salas[k], baixo = y > UP + 4, lk = periodCfg().lamps;
+    let b1 = null, b2 = null;
+    for (const l of lamps[k]) {
+      if (l.y > y - 12 || (s.up && baixo !== l.y > UP + 4 && l.x >= s.up.x0 && l.x <= s.up.x1)) continue;
+      const R = Math.max(120, l.r * 1.6), dx = Math.abs(x - l.x);
+      if (dx > R) continue;
+      const w = l.i * lampK(l, lk) * (1 - dx / R) * (l.neon ? 0.5 : 1);
+      if (!b1 || w > b1.w) { b2 = b1; b1 = { l, w }; } else if (!b2 || w > b2.w) b2 = { l, w };
+    }
+    return [b1, b2];
+  }
+  // sombra de um objeto parado, assada no cenário quando o mapa é montado (de graça no jogo)
+  function assada(c, m, x, y, h, w0) {
+    if (!PROF.ON[m.id]) return;
+    prep(m);
+    const k = salaI(x);
+    if (k < 0) return;
+    c.fillStyle = "#06040c";
+    const [b] = fortes(k, x, y);
+    if (b && b.w >= 0.06) {
+      const dx = x - b.l.x, hl = Math.max(30, y - b.l.y);
+      chao(c, x, y + 1, Math.round(Math.min(18, Math.max(4, (h * 22) / hl))), Math.max(-2.2, Math.min(2.2, (dx / hl) * 1.6)), Math.min(0.6, b.w * 1.8), w0);
+    }
+    const C = CFG.sol[per()];
+    if (salas[k].out && C) chao(c, x, y + 1, Math.round(C.rows * h / 62), C.slope, C.a * 0.8, w0);
+    c.globalAlpha = 1;
+  }
+  // sombra projetada de um personagem de altura h com o pé em (x, y)
+  function proj(g2, x, y, h) {
+    const k = salaI(x);
+    if (k < 0) return;
+    const s = salas[k], P = per(), baixo = y > UP + 4, w0 = h > 80 ? 36 : 24;
+    g2.fillStyle = "#06040c";
+    if (QUAL.tier < 2) {
+      const [b1, b2] = fortes(k, x, y);
+      for (const b of [b1, QUAL.tier > 0 ? null : b2]) {
+        if (!b || b.w < 0.06) continue;
+        const dx = x - b.l.x, hl = Math.max(30, y - b.l.y), rows = Math.round(Math.min(30, Math.max(9, (h * 30) / hl))), slope = Math.max(-2.2, Math.min(2.2, (dx / hl) * 1.6));
+        chao(g2, x, y + 1, rows, slope, Math.min(0.8, b.w * 2.2 * CFG.sombra * (b === b1 ? 1 : 0.6)), w0);
+      }
+    }
+    if (s.out || (!baixo && s.topo)) {
+      const C = CFG.sol[P];
+      if (C) chao(g2, x, y + 1, Math.round(C.rows * h / 62), C.slope, C.a, w0);
+    }
+    g2.globalAlpha = 1;
+  }
+  return { CFG, on, prep, lim, glow, lampK, amb, sol, raios, proj, assada };
+})();
+
+// ===== EVT (v29.32): acontecimentos raros no fundo da cidade, como se o apocalipse estivesse rolando em outra área.
+// Casa que explode e fica pegando fogo, tiroteio com traçantes no céu, explosão ao longe, fogos de aviso,
+// sinalizador e helicóptero com holofote. Aleatórios e espaçados (pedido do dono: nunca toda hora).
+// Nascem atrás das casas do fundo (andam com elas) e são desenhados em pixel, sem borrar.
+const EVT = (() => {
+  const CFG = {
+    primeiro: [25, 55], // segundos de partida até o primeiro
+    intervalo: [55, 150], // entre um e outro
+    max: 2, // ao mesmo tempo (o fogo de uma casa dura bastante)
+    pesos: { casa: 3, tiroteio: 3, explosao: 2, fogos: 2, sinalizador: 2, helicoptero: 1 }
+  };
+  let ev = [], prox = 0, ult = -1, sky = new WeakMap();
+  const rr = (a, b) => a + Math.random() * (b - a);
+  const on = (m) => PROF.ON[m.id] && (S.mode === "play" || S.mode === "over") && !fxReduced();
+  const leve = () => QUAL.tier >= 2;
+  // Presos no mundo, logo atrás das casas do próprio mapa: as chamas e a fumaça sobem por trás dos telhados,
+  // e quem volta ao lugar ainda vê a casa queimando.
+  const COL = mkCanvas(1, VH);
+  function topo(src, col) {
+    try {
+      COL[1].clearRect(0, 0, 1, VH);
+      COL[1].drawImage(src, col, 0, 1, VH, 0, 0, 1, VH);
+      const d = COL[1].getImageData(0, 0, 1, VH).data;
+      for (let i = 0; i < VH; i++) if (d[i * 4 + 3] > 200) return i;
+    } catch (e) {}
+    return VH;
+  }
+  // altura do telhado do próprio mapa na coluna x do mundo (o céu começa acima dele)
+  function ceu(L, wx) {
+    wx = Math.round(wx);
+    for (const t of L.mainT || []) if (wx >= t.x && wx < t.x + t.w) return topo(t.c, wx - t.x);
+    return 0;
+  }
+  // fumaça em pixel: discos pré-desenhados por raio e tom
+  const PUF = {};
+  function puf(r, tom) {
+    const k = r + "|" + tom;
+    if (PUF[k]) return PUF[k];
+    const t = mkCanvas(r * 2 + 2, r * 2 + 2), x = t[1];
+    x.fillStyle = tom;
+    for (let dy = -r; dy <= r; dy++) {
+      const w = Math.floor(Math.sqrt(r * r - dy * dy));
+      x.fillRect(r + 1 - w, r + 1 + dy, w * 2 + 1, 1);
+    }
+    return PUF[k] = t[0];
+  }
+  const FUMO = ["#1a161c", "#2a2428", "#3a3236", "#4a4246"], FUMO_N = ["#5a3e3a", "#5e4c52", "#6a5c64", "#7a6e78"];
+  function novo(L, camX) {
+    const tot = Object.values(CFG.pesos).reduce((a, b) => a + b, 0);
+    let r = Math.random() * tot, tipo = "casa";
+    for (const k in CFG.pesos) if ((r -= CFG.pesos[k]) < 0) { tipo = k; break; }
+    // procura uma coluna com céu aparecendo por cima das casas (dentro de casa não tem)
+    let x = null, y = 0;
+    for (let k = 0; k < 10 && x == null; k++) {
+      const wx = Math.round(camX + rr(VW * 0.1, VW * 0.9)), t = ceu(L, wx);
+      if (t > 36 && t < VH - 70) { x = wx; y = t; }
+    }
+    if (x == null) return false;
+    const l = { x0f: (cx) => Math.round(cx), x0: Math.round(camX) };
+    const e = { tipo, l, x, y: y + 4, t: 0, p: [], f: [], dur: 12, ok: 0 };
+    if (tipo === "casa") e.dur = rr(55, 90);
+    if (tipo === "explosao") e.dur = 22;
+    if (tipo === "tiroteio") {
+      e.dur = rr(7, 13);
+      e.x2 = e.x + Math.round(rr(60, 140)) * (Math.random() < 0.5 ? -1 : 1);
+      e.y2 = Math.max(30, Math.min(VH - 70, ceu(L, e.x2) + 3));
+      e.nx = 0.3;
+    }
+    if (tipo === "fogos") { e.dur = 9; e.nx = 0.2; e.n = 3 + (Math.random() * 4 | 0); }
+    if (tipo === "sinalizador") e.dur = 14;
+    if (tipo === "helicoptero") {
+      e.dur = 40;
+      e.dir = Math.random() < 0.5 ? 1 : -1;
+      e.x = l.x0 + (e.dir > 0 ? -30 : VW + 30);
+      e.hy = Math.round(rr(34, 70));
+    }
+    ev.push(e);
+    return true;
+  }
+  const pan = (X) => clamp(X / VW * 2 - 1, -1, 1) * 0.6;
+  function som(k, X, atraso) {
+    try {
+      if (SFX.longe) SFX.longe(k, pan(X), atraso || 0);
+    } catch (e) {}
+  }
+  function passo(e, dt, X0) {
+    e.t += dt;
+    const n = leve() ? 0.5 : 1;
+    if (e.tipo === "casa" || e.tipo === "explosao") {
+      if (!e.ok) {
+        e.ok = 1;
+        e.flash = 1;
+        som("boom", X0, rr(0.5, 1.2)); // o som chega depois da luz
+        for (let i = 0; i < 18 * n; i++) e.p.push({ x: e.x, y: e.y - 4, vx: rr(-70, 70), vy: rr(-150, -60), v: 1, c: Math.random() < 0.5 ? "#140e10" : "#3a2a22" });
+        for (let i = 0; i < 10 * n; i++) e.f.push({ x: e.x + rr(-6, 6), y: e.y - rr(2, 12), r: 3 + (Math.random() * 4 | 0), vy: rr(-14, -6), vx: rr(-6, 6), a: 0, life: rr(4, 8), k: 2 });
+      }
+      e.flash = Math.max(0, (e.flash || 0) - dt * 2.2);
+      // fogo e fumaça: a casa fica queimando, o fogo diminui no fim
+      const vivo = e.tipo === "casa" ? clamp((e.dur - e.t) / 15, 0, 1) : clamp(1 - e.t / 3, 0, 1);
+      e.fogo = vivo;
+      if (Math.random() < dt * (e.tipo === "casa" ? 3.2 : 1.5) * n * (0.3 + vivo)) {
+        const w = AMB.wind || 0.5;
+        e.f.push({ x: e.x + rr(-8, 8), y: e.y - 8, r: 3 + (Math.random() * 3 | 0), vy: rr(-16, -9), vx: w * rr(2, 6), a: 0, life: rr(7, 12), k: 0 });
+      }
+    } else if (e.tipo === "tiroteio") {
+      if (e.t > e.nx) {
+        // rajada de um dos dois lados, traçante cruzando baixo ou subindo pro céu
+        const de = Math.random() < 0.5, ox = de ? e.x : e.x2, oy = (de ? e.y : e.y2) - 3, alvo = de ? e.x2 : e.x;
+        const k = 3 + (Math.random() * 6 | 0), ceu = Math.random() < 0.6;
+        for (let i = 0; i < k; i++) {
+          const ang = ceu ? (alvo > ox ? rr(-1.3, -0.5) : rr(-2.6, -1.8)) : Math.atan2(-rr(30, 70), alvo - ox), sp = rr(260, 340);
+          e.p.push({ x: ox, y: oy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, v: 0.5, d: i * 0.09, c: Math.random() < 0.7 ? "#ffd27a" : "#ff6a4a", tr: 1, ox, oy });
+        }
+        som("tiro", ox - e.x + X0, rr(0.3, 0.7));
+        e.nx = e.t + rr(0.6, 1.8);
+      }
+    } else if (e.tipo === "fogos") {
+      if (e.t > e.nx && e.n > 0) {
+        e.n--;
+        e.p.push({ x: e.x + rr(-20, 20), y: e.y - 2, vx: rr(-10, 10), vy: rr(-105, -85), v: rr(1.6, 2), c: "#fff3c4", sobe: 1 });
+        e.nx = e.t + rr(0.4, 1.1);
+      }
+    } else if (e.tipo === "sinalizador") {
+      if (!e.ok) {
+        e.ok = 1;
+        e.p.push({ x: e.x, y: e.y - 2, vx: rr(-8, 8), vy: -110, v: 99, c: "#ff3a2a", flare: 1 });
+      }
+    } else if (e.tipo === "helicoptero") {
+      e.x += e.dir * 34 * dt;
+      if (Math.random() < dt * 0.5) som("heli", X0, 0);
+    }
+    // partículas (detritos, traçantes, fogos, sinalizador)
+    for (const p of e.p) {
+      if (p.d > 0) { p.d -= dt; continue; }
+      p.v -= dt;
+      if (p.flare) {
+        p.vy = Math.min(p.vy + 60 * dt, 9);
+        p.vx *= 1 - dt;
+        if (Math.random() < dt * 10) e.f.push({ x: p.x, y: p.y, r: 1, vy: -3, vx: (AMB.wind || 0.5) * 4, a: 0, life: 4, k: 1 });
+      } else if (!p.tr) p.vy += (p.sobe ? 45 : 160) * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.sobe && p.vy > -40 && !p.pop) {
+        p.pop = 1;
+        p.v = 0;
+        const cor = ["#ff4a6a", "#ffd84a", "#7aff8a", "#7ac8ff", "#fff3c4"][Math.random() * 5 | 0];
+        for (let i = 0; i < 14 * n; i++) {
+          const a = i / (14 * n) * 6.283;
+          e.p.push({ x: p.x, y: p.y, vx: Math.cos(a) * rr(34, 50), vy: Math.sin(a) * rr(34, 50), v: rr(0.8, 1.3), c: cor, faisca: 1 });
+        }
+        e.flash = 0.35;
+        e.fx = p.x;
+        e.fy = p.y;
+        som("fogo", 0, rr(0.6, 1));
+      }
+      if (p.faisca) { p.vx *= 1 - dt * 2; p.vy = p.vy * (1 - dt * 2) + 20 * dt; }
+    }
+    e.p = e.p.filter((p) => p.v > 0 || p.d > 0);
+    for (const f of e.f) {
+      f.a += dt;
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      f.vx += (AMB.wind || 0.5) * dt * 1.5;
+    }
+    e.f = e.f.filter((f) => f.a < f.life);
+    if (e.tipo === "casa" || e.tipo === "explosao") e.flash = Math.max(e.flash || 0, 0);
+    else if (e.flash) e.flash = Math.max(0, e.flash - dt * 2);
+  }
+  function desenha(g2, e, X0) {
+    const noite = (S.period || "noite") === "noite", tarde = S.period === "tarde";
+    // clarão no céu (aditivo)
+    if (e.flash > 0.01 || e.fogo > 0) {
+      g2.globalCompositeOperation = "lighter";
+      const r = 30 + 60 * (e.flash || 0) + 18 * (e.fogo || 0);
+      g2.globalAlpha = clamp((e.flash || 0) * (noite ? 0.9 : 0.5) + (e.fogo || 0) * (noite ? 0.35 : tarde ? 0.18 : 0.1) * (0.85 + 0.15 * Math.sin(S.t * 13)), 0, 1);
+      g2.drawImage(tintGlow(e.tipo === "fogos" ? "#fff0c0" : "#ff8a3a"), Math.round((e.fx != null ? e.fx : e.x) - e.l.x0 - r), Math.round((e.fy != null ? e.fy : e.y) - r), r * 2, r * 2);
+      g2.globalAlpha = 1;
+      g2.globalCompositeOperation = "source-over";
+    }
+    const X = (x) => Math.round(x - e.l.x0);
+    // fumaça (atrás do fogo)
+    for (const f of e.f) {
+      const k = f.a / f.life, r = Math.min(16, Math.round(f.r + k * (f.k === 1 ? 4 : 13)));
+      g2.globalAlpha = (f.k === 1 ? 0.35 : 0.85) * (1 - k * k);
+      const tom = f.k === 1 ? "#8a7a7e" : noite && k < 0.18 && e.fogo > 0 ? "#7a3a26" : (noite ? FUMO_N : FUMO)[Math.min(3, (k * 4) | 0)];
+      g2.drawImage(puf(r, tom), X(f.x) - r - 1, Math.round(f.y) - r - 1);
+    }
+    g2.globalAlpha = 1;
+    // bola de fogo e chamas
+    if (e.tipo === "casa" || e.tipo === "explosao") {
+      const b = clamp(1 - e.t / 0.7, 0, 1);
+      if (b > 0) {
+        const r = Math.round(6 + (1 - b) * 18);
+        g2.drawImage(puf(r, "#ff7a1a"), X(e.x) - r - 1, e.y - r - 4);
+        g2.drawImage(puf(Math.max(1, r - 4), "#ffd84a"), X(e.x) - Math.max(1, r - 4) - 1, e.y - Math.max(1, r - 4) - 4);
+      }
+      if (e.fogo > 0) {
+        const w = Math.round(18 * e.fogo) + 2;
+        for (let i = -w; i <= w; i += 2) {
+          const h = Math.round((4 + 7 * Math.abs(Math.sin(S.t * 9 + i * 1.7)) + (w - Math.abs(i)) * 0.8) * e.fogo);
+          if (h <= 0) continue;
+          g2.fillStyle = "#c8301a";
+          g2.fillRect(X(e.x) + i, e.y - h, 2, h);
+          g2.fillStyle = "#ff9a2a";
+          g2.fillRect(X(e.x) + i, e.y - Math.round(h * 0.6), 2, Math.round(h * 0.6));
+          if (h > 4) {
+            g2.fillStyle = "#ffe07a";
+            g2.fillRect(X(e.x) + i, e.y - Math.round(h * 0.3), 1, Math.round(h * 0.3));
+          }
+        }
+      }
+    }
+    if (e.tipo === "helicoptero") {
+      const hx = X(e.x), hy = e.hy;
+      g2.fillStyle = noite ? "#0a0810" : "#2a2a34";
+      g2.fillRect(hx - 8, hy, 14, 5);
+      g2.fillRect(hx - 6, hy - 1, 9, 1);
+      g2.fillRect(e.dir > 0 ? hx - 18 : hx + 6, hy + 1, 12, 2);
+      g2.fillRect(hx - 6, hy + 6, 11, 1);
+      g2.fillRect(hx - 13 + ((S.t * 30) | 0) % 3 * 3, hy - 3, 26, 1);
+      if ((S.t * 2 | 0) % 2) { g2.fillStyle = "#ff3a2a"; g2.fillRect(hx - 7 * e.dir, hy + 1, 1, 1); }
+      if (noite) {
+        // holofote varrendo os telhados
+        const ang = Math.sin(S.t * 0.7 + e.x * 0.01) * 0.35, bx = hx + Math.round(Math.tan(ang) * 70);
+        g2.globalCompositeOperation = "lighter";
+        g2.globalAlpha = 0.18;
+        g2.fillStyle = "#fff3c4";
+        g2.beginPath();
+        g2.moveTo(hx, hy + 4);
+        g2.lineTo(bx - 9, hy + 74);
+        g2.lineTo(bx + 9, hy + 74);
+        g2.fill();
+        g2.globalAlpha = 1;
+        g2.globalCompositeOperation = "source-over";
+      }
+    }
+    // partículas
+    for (const p of e.p) {
+      if (p.d > 0) continue;
+      const px = X(p.x), py = Math.round(p.y);
+      if (p.tr) {
+        // traçante: risco curto na direção do tiro + clarão da boca
+        const k = 1 / Math.hypot(p.vx, p.vy);
+        g2.globalCompositeOperation = "lighter";
+        g2.fillStyle = p.c;
+        for (let s = 0; s < 12; s++) {
+          g2.globalAlpha = 1 - s / 13;
+          g2.fillRect(Math.round(p.x - p.vx * k * s) - e.l.x0, Math.round(p.y - p.vy * k * s), s < 3 ? 2 : 1, s < 3 ? 2 : 1);
+        }
+        g2.globalAlpha = 1;
+        g2.globalCompositeOperation = "source-over";
+        if (p.v > 0.42) {
+          g2.fillStyle = "#fff3c4";
+          g2.fillRect(X(p.ox) - 1, Math.round(p.oy) - 1, 2, 2);
+        }
+      } else if (p.flare) {
+        g2.globalCompositeOperation = "lighter";
+        g2.globalAlpha = 0.45 + 0.1 * Math.sin(S.t * 20);
+        g2.drawImage(tintGlow("#ff3a2a"), px - 34, py - 34, 68, 68);
+        g2.globalAlpha = 1;
+        g2.globalCompositeOperation = "source-over";
+        g2.fillStyle = "#ffe0d0";
+        g2.fillRect(px, py, 2, 2);
+      } else if (p.faisca || p.sobe) {
+        // fogos: rastro do foguete e faíscas que brilham (aditivo), 2 px no começo
+        g2.globalCompositeOperation = "lighter";
+        g2.globalAlpha = p.faisca ? clamp(p.v * 1.2, 0, 1) : 1;
+        g2.fillStyle = p.c;
+        const sz = p.faisca && p.v > 0.7 ? 2 : 1;
+        g2.fillRect(px, py, sz, sz);
+        if (p.sobe) for (let s = 1; s < 5; s++) { g2.globalAlpha = 1 - s / 5; g2.fillRect(Math.round(px - p.vx * 0.012 * s), Math.round(py - p.vy * 0.012 * s), 1, 1); }
+        g2.globalAlpha = 1;
+        g2.globalCompositeOperation = "source-over";
+      } else {
+        g2.fillStyle = p.c;
+        g2.fillRect(px, py, 2, 2);
+      }
+    }
+  }
+  // chamado no render logo antes das casas do fundo (elas cobrem a base do fogo)
+  function draw(g2, L, m, camX) {
+    if (!on(m)) return;
+    const t = S.t;
+    if (ult < 0 || t < ult - 1) { ev = []; prox = t + rr(CFG.primeiro[0], CFG.primeiro[1]); }
+    const dt = clamp(t - (ult < 0 ? t : ult), 0, 0.1);
+    ult = t;
+    if (S.mode === "play" && t >= prox) {
+      // sem céu à vista (dentro de casa) tenta de novo daqui a pouco
+      prox = ev.length < CFG.max && !novo(L, camX) ? t + rr(6, 12) : t + rr(CFG.intervalo[0], CFG.intervalo[1]);
+    }
+    for (const e of ev) {
+      e.l.x0 = e.l.x0f(camX);
+      passo(e, dt, e.x - e.l.x0);
+      if (e.x - e.l.x0 > -120 && e.x - e.l.x0 < VW + 120) desenha(g2, e, 0);
+    }
+    ev = ev.filter((e) => e.t < e.dur || e.f.length || e.p.length);
+  }
+  // força um acontecimento (teste/QA): EVT.ja("casa")
+  function ja(tipo) {
+    const L = LAYERS[S.mi], w = CFG.pesos;
+    if (!L) return false;
+    CFG.pesos = { [tipo]: 1 };
+    const r = novo(L, S.camX || 0);
+    CFG.pesos = w;
+    prox = S.t + rr(CFG.intervalo[0], CFG.intervalo[1]);
+    return r;
+  }
+  const dbg = (X) => ceu(LAYERS[S.mi], (S.camX || 0) + X);
+  return { CFG, draw, ja, dbg, get lista() { return ev; } };
+})();
+
+// ===== PORTA (v29.32): portas e portões pagos com física nos mapas em 2.5D.
+// Jeito Terraria (pedido do dono 15/12): fechada, a porta é uma tábua fina vista de lado no vão; ao comprar ela abre
+// pra frente, virando a folha inteira (arte Ink do jogo) para o lado oposto de quem abriu, com mola e tranco.
+// Portão de ferro na rua: o mesmo, entre dois pilares com murinho dos dois lados (parece portão de verdade).
+// A porta de aço da adega continua enrolando pra cima.
+// Explosão perto balança a porta aberta e chacoalha a fechada.
+const PORTA = (() => {
+  const CFG = {
+    porta: { k: 150, amort: 13, fina: 5 }, // mola da abertura (passa um pouco do fim e volta), largura fechada
+    portao: { k: 110, amort: 11, fina: 5, muro: 46, alto: 30, pilar: 44 },
+    aco: { acel: 240, max: 150, quica: 0.25, sobra: 6 }
+  };
+  const ARTE = { door: "porta.g", gate: "portao.g", fence: "portao.g", shutter: "porta-aco.g" };
+  const on = (d) => INK.ok && PROF.ON[MAPS[S.mi] && MAPS[S.mi].id];
+  const fx = (d) => d.fx || (d.fx = { a: 0, v: 0, o: 0, t: -1, sac: 0, bateu: 0 });
+  // folha da porta com a placa (VIP/STAFF) já pintada, uma vez por porta
+  function folha(d) {
+    if (d.leaf) return d.leaf;
+    let id = ARTE[d.style || "shutter"] || "porta-aco.g";
+    if (id === "porta.g") {
+      const c = INK.cor(d.col || "#6b4426", ["madeira", "roxo", "lata"]);
+      if (c !== "madeira" && INK.R["porta." + c + ".g"]) id = "porta." + c + ".g";
+    }
+    const q = INK.R[id];
+    if (!q) return null;
+    const [cv, x] = mkCanvas(q[2], q[3]);
+    x.drawImage(INK.im, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]);
+    return d.leaf = cv;
+  }
+  function som(k, d) {
+    try {
+      if (SFX.porta) SFX.porta(k, clamp((d.x - S.cam.x) / VW * 2 - 1, -1, 1));
+    } catch (e) {}
+  }
+  // física (passo de tempo do próprio jogo)
+  function passo(d, f, open, dt) {
+    f.sac = Math.max(0, f.sac - dt);
+    if (!open) {
+      f.a = f.v = f.o = 0;
+      f.ini = f.fim = f.bateu = 0;
+      return;
+    }
+    const st = d.style || "shutter";
+    if (st === "door" || st === "gate" || st === "fence") {
+      const C = st === "door" ? CFG.porta : CFG.portao;
+      if (!f.ini) {
+        f.ini = 1;
+        // abre para o lado oposto de quem comprou (jogador mais perto)
+        const p = S.player, lf = folha(d), W = lf ? lf.width + 4 : 30;
+        f.lado = p && p.x > d.x ? -1 : 1;
+        if (livre(d.x, f.lado, W) < W && livre(d.x, -f.lado, W) >= W) f.lado = -f.lado; // nunca abre na frente de perk, arma, loja ou geladeira
+        f.v = 2;
+        som(st === "door" ? "range" : "corre", d);
+      }
+      f.v += ((1 - f.a) * C.k - f.v * C.amort) * dt;
+      f.a += f.v * dt;
+      if (f.a > 1.02 && f.v > 0 && !f.bateu) { f.bateu = 1; som("bate", d); S.cam.shake = Math.max(S.cam.shake, 1.2); }
+      if (f.a < 0) { f.a = 0; f.v = Math.abs(f.v) * 0.3; }
+    } else {
+      const C = CFG.aco, h = (folha(d) ? folha(d).height : 76) - C.sobra;
+      if (!f.ini) { f.ini = 1; som("enrola", d); }
+      if (!f.fim) f.v = Math.min(C.max, f.v + C.acel * dt);
+      f.o += f.v * dt;
+      if (f.o > h) {
+        f.o = h;
+        if (!f.fim) { f.fim = 1; som("bate", d); S.cam.shake = Math.max(S.cam.shake, 1.5); }
+        f.v = -Math.abs(f.v) * C.quica;
+      }
+      if (f.fim) { f.v += C.acel * dt; if (Math.abs(f.v) < 4 && f.o >= h - 0.5) f.v = 0; }
+    }
+  }
+  function draw(g2, d, open) {
+    if (!on(d)) return false;
+    const lf = folha(d);
+    if (!lf) return false;
+    const f = fx(d), t = S.t, dt = clamp(f.t < 0 ? 0 : t - f.t, 0, 0.05);
+    f.t = t;
+    passo(d, f, open, dt);
+    const st = d.style || "shutter", w = lf.width, h = lf.height, x0 = Math.round(d.x - w / 2), yb = G0;
+    const tr = f.sac > 0 ? Math.round(Math.sin(t * 60) * f.sac * 3) : 0; // chacoalhada de explosão
+    if (st === "door" || st === "gate" || st === "fence") {
+      const portao = st !== "door", C = portao ? CFG.portao : CFG.porta, cx = Math.round(d.x);
+      if (portao) muro(g2, cx, yb, w);
+      const a = clamp(f.a, 0, 1.12);
+      if (a < 0.04) fina(g2, lf, cx + tr, yb, h, C.fina, portao);
+      else {
+        // folha virando de frente: largura cresce da dobradiça (no vão) para o lado de abrir
+        const L = f.lado || 1, W = Math.max(C.fina, Math.round(w * a)), hx = cx + L * 2, x = L > 0 ? hx : hx - W;
+        sombraFolha(g2, x, yb, W);
+        g2.save();
+        if (L < 0) { g2.translate(x + W, 0); g2.scale(-1, 1); g2.drawImage(lf, 0, 0, w, h, 0, yb - h, W, h); }
+        else g2.drawImage(lf, 0, 0, w, h, x, yb - h, W, h);
+        g2.restore();
+        // enquanto gira, a folha fica mais escura (de lado pra luz)
+        if (a < 0.9) {
+          g2.globalAlpha = (0.9 - a) * 0.5;
+          g2.fillStyle = "#08060c";
+          g2.fillRect(x, yb - h, W, h);
+          g2.globalAlpha = 1;
+        }
+        // dobradiça
+        g2.fillStyle = "#14101a";
+        for (const yy of [0.18, 0.8]) g2.fillRect(hx - 1, Math.round(yb - h * yy) - 2, 2, 4);
+      }
+      if (d.sign) placa(g2, d.sign, cx + (f.lado || 1) * -1 * (14 + (d.sign.length * 5 + 5) / 2), yb - h + 22);
+      return true;
+    }
+    // porta de aço: enrola pra cima (mostra a parte de baixo da cortina subindo pra caixa)
+    const o = Math.round(f.o), vis = h - o;
+    if (vis > 0) g2.drawImage(lf, 0, o, w, vis, x0 + tr, yb - h, w, vis);
+    g2.fillStyle = "#24262c";
+    g2.fillRect(x0 - 2, yb - h - 6, w + 4, 7);
+    g2.fillStyle = "#6a6e76";
+    g2.fillRect(x0 - 2, yb - h - 6, w + 4, 1);
+    g2.fillStyle = "#14151a";
+    g2.fillRect(x0 - 2, yb - h, w + 4, 1);
+    g2.fillStyle = "#1e1c22";
+    g2.fillRect(x0 - 2, yb - h, 2, h);
+    g2.fillRect(x0 + w, yb - h, 2, h);
+    return true;
+  }
+  // porta fechada vista de lado (tábua fina), com as cores da própria folha
+  function fina(g2, lf, cx, yb, h, w, ferro) {
+    const q = lf._col || (lf._col = lf.getContext("2d").getImageData(lf.width >> 1, 0, 1, lf.height).data), x = cx - (w >> 1);
+    g2.fillStyle = "#0c0a10";
+    g2.fillRect(x - 1, yb - h - 1, w + 2, h + 1);
+    for (let y = 0; y < h; y++) {
+      const k = y * 4;
+      if (q[k + 3] < 20) continue;
+      g2.fillStyle = `rgb(${q[k]},${q[k + 1]},${q[k + 2]})`;
+      g2.fillRect(x, yb - h + y, w, 1);
+    }
+    g2.globalAlpha = 0.35;
+    g2.fillStyle = "#fff";
+    g2.fillRect(x, yb - h, 1, h);
+    g2.globalAlpha = 0.4;
+    g2.fillStyle = "#000";
+    g2.fillRect(x + w - 1, yb - h, 1, h);
+    g2.globalAlpha = 1;
+    if (ferro) {
+      g2.fillStyle = "#6a6e76";
+      for (let y = yb - h + 4; y < yb - 2; y += 9) g2.fillRect(x, y, w, 1);
+    } else {
+      g2.fillStyle = "#d8b04a";
+      g2.fillRect(x + w - 2, Math.round(yb - h * 0.48), 1, 2); // maçaneta
+    }
+  }
+  function sombraFolha(g2, x, yb, W) {
+    g2.fillStyle = "rgba(6,4,12,.45)";
+    g2.fillRect(x - 1, yb - 1, W + 2, 2);
+  }
+  // espaço livre (px) saindo do vão para o lado L até a primeira perk, arma de parede, loja ou geladeira do fiado
+  function livre(cx, L, max) {
+    const m = MAPS[S.mi], ocup = [];
+    for (const q of m.perks) if (q.y === G0) ocup.push([q.x - 4, q.x + 32]);
+    for (const b of m.buys) if (b.y === G0) ocup.push([b.x - 22, b.x + 22]);
+    for (const sp of m.stallSpots || []) ocup.push([sp.x - 6, sp.x + 150]);
+    if (m.box && m.box.y === G0) ocup.push([m.box.x - 4, m.box.x + BOX_W + 4]);
+    let d = max;
+    for (const [a, b] of ocup) {
+      if (L > 0 && b > cx && a < cx + 2 + max) d = Math.min(d, a - cx - 2);
+      if (L < 0 && a < cx && b > cx - 2 - max) d = Math.min(d, cx - 2 - b);
+    }
+    return Math.max(0, d);
+  }
+  // murinho com pilares dos dois lados do portão de ferro da rua
+  function muro(g2, cx, yb, w) {
+    const C = CFG.portao, R = RNG(cx | 0);
+    for (const L of [-1, 1]) {
+      const mw = Math.min(C.muro, livre(cx, L, C.muro + 10) - 6);
+      const x0 = L > 0 ? cx + 4 : cx - 4 - mw, xp = L > 0 ? cx + 3 : cx - 9;
+      // muro: reboco com tijolo aparecendo, faixa suja embaixo e chapéu em cima
+      if (mw < 10) { pilar(g2, xp, yb, C); continue; }
+      g2.fillStyle = "#151218";
+      g2.fillRect(x0 - 1, yb - C.alto - 1, mw + 2, C.alto + 1);
+      g2.fillStyle = "#8a8174";
+      g2.fillRect(x0, yb - C.alto, mw, C.alto);
+      g2.fillStyle = "#6e665c";
+      g2.fillRect(x0, yb - 6, mw, 6);
+      g2.fillStyle = "#a89f90";
+      g2.fillRect(x0 - 1, yb - C.alto - 3, mw + 2, 3);
+      g2.fillStyle = "#5e5850";
+      g2.fillRect(x0 - 1, yb - C.alto, mw + 2, 1);
+      for (let i = 0; i < 4; i++) {
+        const bx = x0 + 3 + ((R() * Math.max(1, mw - 14)) | 0), by = yb - C.alto + 4 + ((R() * (C.alto - 14)) | 0);
+        g2.fillStyle = "#8a4a32";
+        g2.fillRect(bx, by, 7, 3);
+        g2.fillRect(bx + 3, by + 4, 7, 3);
+        g2.fillStyle = "#6a3626";
+        g2.fillRect(bx, by + 3, 10, 1);
+      }
+      pilar(g2, xp, yb, C);
+    }
+  }
+  function pilar(g2, xp, yb, C) {
+    g2.fillStyle = "#151218";
+    g2.fillRect(xp - 1, yb - C.pilar - 1, 8, C.pilar + 1);
+    g2.fillStyle = "#9a9284";
+    g2.fillRect(xp, yb - C.pilar, 6, C.pilar);
+    g2.fillStyle = "#b8b0a0";
+    g2.fillRect(xp - 1, yb - C.pilar - 3, 8, 3);
+    g2.fillStyle = "#7a7266";
+    g2.fillRect(xp + 4, yb - C.pilar, 2, C.pilar);
+  }
+  // placa (VIP, STAFF) na parede ao lado da porta: não gira com a folha
+  function placa(g2, txt, cx, y) {
+    const w = txt.length * 5 + 5, x = Math.round(cx - w / 2);
+    g2.fillStyle = "#14101a";
+    g2.fillRect(x, y - 10, w, 10);
+    g2.fillStyle = "#e9e2cf";
+    g2.fillRect(x + 1, y - 9, w - 2, 8);
+    T(g2, txt, x + 3, y - 8, "#b22a20");
+  }
+  function batente(g2, x0, w, h, yb, col) {
+    g2.fillStyle = col;
+    g2.fillRect(x0 - 3, yb - h - 4, 3, h + 4);
+    g2.fillRect(x0 + w, yb - h - 4, 3, h + 4);
+    g2.fillRect(x0 - 3, yb - h - 4, w + 6, 4);
+    g2.fillStyle = shade(col, 0.35);
+    g2.fillRect(x0 - 3, yb - h - 4, w + 6, 1);
+    g2.fillRect(x0 - 3, yb - h - 4, 1, h + 4);
+  }
+  // explosão perto: porta aberta balança, fechada chacoalha
+  function boom(x, y, r) {
+    const m = MAPS[S.mi];
+    if (!m || !PROF.ON[m.id]) return;
+    for (const d of m.doors) {
+      const dx = d.x - x, dist = Math.abs(dx);
+      if (dist > r + 60 || Math.abs(y - (G0 - 38)) > 120) continue;
+      const f = fx(d), k = 1 - dist / (r + 60);
+      if (S.opened[d.id] && d.style !== "shutter") f.v -= 3 * k;
+      else f.sac = Math.max(f.sac, 0.35 * k);
+    }
+  }
+  return { CFG, draw, boom };
+})();
+
+// ===== GIB (v29.32): desmembramento, cabeça explodindo e sangue escorrendo na parede.
+// Os pedaços saem do PRÓPRIO quadro do zumbi naquele instante (mesma arte, mesma roupa), cortados em partes com a
+// borda do corte em vermelho, e voam com física (gravidade, giro, quique, sangrando até parar no chão).
+// - cabeça: tiro na cabeça que mata (todo tiro na cabeça é crítico) explode a cabeça; o corpo cai sem ela e jorra do pescoço
+// - corte: escopeta de perto, sniper, facão/taco/faca e às vezes rifle: tronco voa, pernas caem
+// - explosão: o corpo vira 5 a 8 pedaços
+// Opção no menu (Desmembramento: ligado/desligado), acima da intensidade do sangue. Sangue desligado = sem pedaços.
+const GIB = (() => {
+  const CFG = {
+    max: 48, // pedaços ao mesmo tempo
+    vida: 9, // segundos no chão antes de sumir
+    cabeca: { sniper: 1, shotgun: 1, rifle: 0.8, lmg: 0.7, pistol: 0.45, smg: 0.35, ray: 0.5, rocket: 1 },
+    corte: { shotgun: [0.65, 90], sniper: [0.5, 9e9], rifle: [0.12, 9e9], lmg: [0.15, 9e9] },
+    melee: { facao: 0.45, taco: 0.25, faca: 0.15 }
+  };
+  let lista = [], de = null, ult = -1;
+  const on = () => CONFIG.desmembra !== "off" && CONFIG.gore !== "off" && MAPS[S.mi] && PROF.ON[MAPS[S.mi].id];
+  const SANG = ["#8a0a0e", "#b01014", "#6a0608"];
+  // quadro atual do zumbi num canvas próprio, já virado pro lado que ele olha
+  function quadro(z) {
+    const [kk, fr, s] = zFrame(z), f2 = s.f, img = VIMG[(z.armor === 0 && ZARM[(ZV[z.v] || {}).acc] ? z.v + "~" : z.v) + ":" + kk] || IMG[kk];
+    if (!img) return null;
+    const [cv, x] = mkCanvas(f2, f2);
+    if (z.face < 0) { x.translate(f2, 0); x.scale(-1, 1); }
+    x.drawImage(img, fr * f2, 0, f2, f2, 0, 0, f2, f2);
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    // cabeça deste quadro (centro), em coordenadas do canvas já virado
+    const q = ZHEAD.q[kk], tam = ZHEAD.tam[z.type] || [14, 14];
+    let hc = null;
+    if (q && q.length >= fr * 2 + 2) {
+      const hx = q[fr * 2] + tam[0] / 2, hy = q[fr * 2 + 1] + tam[1] / 2; // q = canto de cima da cabeça
+      hc = [z.face < 0 ? f2 - hx : hx, hy, tam[0], tam[1]];
+    }
+    // canto do canvas no mundo (pé = z.x, z.y; âncora s.ax), escala do zumbi
+    const sc = z.sc || 1, ox = z.face < 0 ? z.x - (f2 - s.ax) * sc : z.x - s.ax * sc, oy = z.y - f2 * sc;
+    return { cv, x, f2, hc, sc, ox, oy };
+  }
+  // recorta uma região do quadro (máscara por função), pinta de vermelho a borda do corte e cria o pedaço
+  function pedaco(Q, x0, y0, x1, y1, dentro, z, vx, vy, va) {
+    x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(Q.f2, x1 | 0); y1 = Math.min(Q.f2, y1 | 0);
+    const w = x1 - x0, h = y1 - y0;
+    if (w < 2 || h < 2) return;
+    const src = Q.x.getImageData(x0, y0, w, h), d = src.data;
+    let n = 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const k = (j * w + i) * 4;
+      if (!d[k + 3]) continue;
+      if (dentro && !dentro(x0 + i, y0 + j)) { d[k + 3] = 0; continue; }
+      n++;
+    }
+    if (n < 6) return;
+    // borda do corte: pixel aberto cujo vizinho (dentro do quadro original) ficou de fora do pedaço
+    const out = new Uint8ClampedArray(d);
+    const has = (i, j) => i >= 0 && j >= 0 && i < w && j < h && d[(j * w + i) * 4 + 3] > 0;
+    const origHas = (X, Y) => X >= 0 && Y >= 0 && X < Q.f2 && Y < Q.f2 && Q.m[Y * Q.f2 + X];
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      if (!has(i, j)) continue;
+      let corte = false;
+      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!has(i + a, j + b) && origHas(x0 + i + a, y0 + j + b)) corte = true;
+      if (!corte) continue;
+      const k = (j * w + i) * 4, c = SANG[(i + j) % 3];
+      out[k] = parseInt(c.slice(1, 3), 16); out[k + 1] = parseInt(c.slice(3, 5), 16); out[k + 2] = parseInt(c.slice(5, 7), 16); out[k + 3] = 255;
+    }
+    const [cv, cx] = mkCanvas(w, h);
+    cx.putImageData(new ImageData(out, w, h), 0, 0);
+    const sc = Q.sc;
+    add({ cv, w: w * sc, h: h * sc, x: Q.ox + (x0 + w / 2) * sc, y: Q.oy + (y0 + h / 2) * sc, vx, vy, a: 0, va, fy: z.gy || G0, t: 0, chao: 0, sang: 1.2 + Math.random(), pinga: 0 });
+  }
+  function mascara(Q) {
+    const d = Q.x.getImageData(0, 0, Q.f2, Q.f2).data, m = new Uint8Array(Q.f2 * Q.f2);
+    let x0 = Q.f2, y0 = Q.f2, x1 = 0, y1 = 0;
+    for (let i = 0; i < m.length; i++) if (d[i * 4 + 3] > 0) {
+      m[i] = 1;
+      const X = i % Q.f2, Y = (i / Q.f2) | 0;
+      if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+    }
+    Q.m = m;
+    Q.bb = [x0, y0, x1 + 1, y1 + 1];
+  }
+  function add(p) {
+    if (de !== S) { lista = []; de = S; }
+    lista.push(p);
+    if (lista.length > CFG.max) lista.splice(0, lista.length - CFG.max);
+  }
+  const rr = (a, b) => a + Math.random() * (b - a);
+  // decide o que acontece na morte (chamado antes do killZ, com o quadro que está na tela)
+  function morte(z, head, src, hx, hy, ang, kind, dmg) {
+    if (!on() || z.boss || z.lab) return;
+    const p = S.player, dist = p ? Math.abs(z.x - p.x) : 999, dir = Math.cos(ang == null ? (z.x > (p ? p.x : 0) ? 0 : Math.PI) : ang) >= 0 ? 1 : -1;
+    let modo = null;
+    if (src === "boom") modo = "explode";
+    else if (head && src === "gun" && Math.random() < (CFG.cabeca[kind] || 0.4)) modo = "cabeca";
+    else if (src === "gun" && CFG.corte[kind] && dist < CFG.corte[kind][1] && Math.random() < CFG.corte[kind][0]) modo = "corte";
+    else if (src === "melee" && p && Math.random() < (CFG.melee[p.melee] || 0)) modo = "corte";
+    if (!modo) return;
+    const Q = quadro(z);
+    if (!Q) return;
+    mascara(Q);
+    const [bx0, by0, bx1, by1] = Q.bb, H = by1 - by0;
+    if (modo === "cabeca" && Q.hc) {
+      cabeca(z, Q, hx, hy, dir);
+      return;
+    }
+    if (modo === "corte") {
+      const yc = by0 + Math.round(H * rr(0.48, 0.6));
+      pedaco(Q, bx0, by0, bx1, yc, null, z, dir * rr(60, 140), -rr(140, 230), dir * rr(5, 10));
+      pedaco(Q, bx0, yc, bx1, by1, null, z, dir * rr(5, 25), -rr(10, 50), dir * rr(1, 3));
+      jorro(Q.ox + (bx0 + bx1) / 2 * Q.sc, Q.oy + yc * Q.sc, dir, 18);
+      z.gib = 1;
+      return;
+    }
+    // explosão: cabeça + grade 2 x 3 no resto do corpo
+    const hc = Q.hc, naCab = (X, Y) => hc && Math.abs(X - hc[0]) <= hc[2] / 2 && Math.abs(Y - hc[1]) <= hc[3] / 2;
+    if (hc) pedaco(Q, hc[0] - hc[2] / 2, hc[1] - hc[3] / 2, hc[0] + hc[2] / 2 + 1, hc[1] + hc[3] / 2 + 1, null, z, rr(-80, 80), -rr(260, 360), rr(-14, 14));
+    const cw = (bx1 - bx0) / 2, ch = H / 3;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+      const x0 = bx0 + c * cw, y0 = by0 + r * ch, lado = c ? 1 : -1;
+      pedaco(Q, x0, y0, x0 + cw + 1, y0 + ch + 1, (X, Y) => !naCab(X, Y), z, lado * rr(60, 170) + rr(-30, 30), -rr(120, 320) * (1 - r * 0.2), lado * rr(4, 14));
+    }
+    jorro(z.x, z.y - H * 0.5 * Q.sc, 0, 30);
+    z.gib = 1;
+  }
+  // cabeça explode: lascas da própria cabeça + osso e miolo, coroa de sangue, e o pescoço jorrando por um tempo
+  function cabeca(z, Q, hx, hy, dir) {
+    const [cx, cy, tw, th] = Q.hc, d = Q.x.getImageData(Math.max(0, cx - tw / 2 | 0), Math.max(0, cy - th / 2 | 0), tw, th).data;
+    for (let k = 0; k < 14; k++) {
+      const i = (Math.random() * tw) | 0, j = (Math.random() * th) | 0, o = (j * tw + i) * 4;
+      if (!d[o + 3]) continue;
+      const s = 1 + (Math.random() < 0.4 ? 1 : 0), [cv, x] = mkCanvas(s, s);
+      x.fillStyle = `rgb(${d[o]},${d[o + 1]},${d[o + 2]})`;
+      x.fillRect(0, 0, s, s);
+      add({ cv, w: s, h: s, x: Q.ox + cx * Q.sc, y: Q.oy + cy * Q.sc, vx: dir * rr(40, 200) + rr(-60, 60), vy: -rr(120, 300), a: 0, va: rr(-20, 20), fy: z.gy || G0, t: 0, chao: 0, sang: 0.3, pinga: 0, mini: 1 });
+    }
+    for (let k = 0; k < 8; k++) {
+      const [cv, x] = mkCanvas(2, 2);
+      x.fillStyle = k % 2 ? "#e8e0c8" : "#d86a7a";
+      x.fillRect(0, 0, 2, k % 3 ? 1 : 2);
+      add({ cv, w: 2, h: 2, x: hx, y: hy, vx: dir * rr(60, 220) + rr(-40, 40), vy: -rr(80, 260), a: 0, va: rr(-20, 20), fy: z.gy || G0, t: 0, chao: 0, sang: 0.2, pinga: 0, mini: 1 });
+    }
+    if (typeof spray === "function") {
+      spray(hx, hy, -Math.PI / 2, ["crown"], "L", false, { z });
+    }
+    if (typeof drops === "function") drops(hx, hy, -Math.PI / 2, 16, 1.1, z.gy || G0, [100, 300]);
+    S.cam.shake = Math.max(S.cam.shake, 2.5);
+    z.semCab = { cx, cy, tw, th, t: S.t };
+  }
+  function jorro(x, y, dir, n) {
+    if (typeof drops === "function") drops(x, y, dir ? (dir > 0 ? -0.5 : Math.PI + 0.5) : -Math.PI / 2, n, 1.2, G0, [80, 260]);
+    if (typeof spray === "function") spray(x, y, -Math.PI / 2 + dir * 0.4, ["burst"], "S", false, {});
+  }
+  // desenha o zumbi sem cabeça (pescoço cortado), em vez do quadro normal; true = já desenhou
+  let TMP = null;
+  function semCabeca(c, img, kk, fr, z, a, sc) {
+    if (!z.semCab) return false;
+    const s = SHEETS[kk], f2 = s.f, q = ZHEAD.q[kk], tam = ZHEAD.tam[z.type] || [14, 14];
+    if (!TMP || TMP[0].width < f2) TMP = mkCanvas(f2, f2);
+    const [cv, x] = TMP;
+    x.clearRect(0, 0, cv.width, cv.height);
+    x.drawImage(img, fr * f2, 0, f2, f2, 0, 0, f2, f2);
+    if (q && q.length >= fr * 2 + 2) {
+      const w = tam[0] + 2, h = tam[1] + 1, hx = q[fr * 2] + tam[0] / 2, hy = q[fr * 2 + 1] + tam[1] / 2;
+      x.clearRect(Math.round(hx - w / 2), Math.round(hy - h / 2) - 1, w, h);
+      // toco do pescoço
+      x.globalCompositeOperation = "source-atop";
+      x.fillStyle = "#7a0606";
+      x.fillRect(Math.round(hx - w / 2), Math.round(hy + h / 2) - 1, w, 2);
+      x.fillStyle = "#c00c0c";
+      x.fillRect(Math.round(hx - 2), Math.round(hy + h / 2) - 1, 4, 1);
+      x.globalCompositeOperation = "source-over";
+      // pescoço jorrando nos primeiros segundos
+      if (z.state !== "dead" || S.t - z.semCab.t < 1.6) {
+        const wx = z.x + z.face * (hx - s.ax) * sc, wy = z.y - (f2 - hy - h / 2) * sc;
+        if (Math.random() < 0.6 && typeof drop === "function") drop(wx, wy, rr(-30, 30) + z.face * 20, -rr(60, 160), Math.random() < 0.3 ? 2 : 1, DROPCOL[(Math.random() * 3) | 0], z.gy || G0, 0);
+      }
+    }
+    c.save();
+    if (a < 1) c.globalAlpha = a;
+    c.translate(Math.round(z.x), Math.round(z.y));
+    if (z.face < 0) c.scale(-1, 1);
+    if (sc !== 1) c.scale(sc, sc);
+    c.drawImage(cv, 0, 0, f2, f2, -s.ax, -f2, f2, f2);
+    c.restore();
+    return true;
+  }
+  // física e desenho dos pedaços (depois dos corpos, antes dos vivos)
+  function draw(g2) {
+    if (de !== S) { lista = []; de = S; }
+    if (!lista.length) { ult = S.t; return; }
+    const dt = clamp(S.t - (ult < 0 ? S.t : ult), 0, 0.05);
+    ult = S.t;
+    for (const p of lista) {
+      p.t += dt;
+      if (!p.chao) {
+        p.vy += 980 * dt;
+        const px0 = p.x;
+        p.x += p.vx * dt;
+        // parede (porta fechada também): o pedaço bate e volta
+        for (const w2 of M().walls) {
+          if (w2.door && S.opened[w2.door]) continue;
+          if (p.y < w2.y1 || p.y > w2.y2) continue;
+          if ((px0 <= w2.x && p.x > w2.x) || (px0 >= w2.x && p.x < w2.x)) { p.x = px0; p.vx *= -0.35; p.va *= -0.5; }
+        }
+        p.y += p.vy * dt;
+        p.a += p.va * dt;
+        // sangra enquanto voa
+        p.pinga -= dt;
+        if (p.sang > 0 && p.pinga <= 0 && typeof drop === "function") {
+          p.pinga = 0.035;
+          p.sang -= 0.035;
+          drop(p.x, p.y, p.vx * 0.15 + rr(-10, 10), p.vy * 0.15, 1, DROPCOL[(Math.random() * 3) | 0], p.fy, 0);
+        }
+        const r = Math.max(1, Math.min(p.w, p.h) / 2);
+        if (p.y + r >= p.fy) {
+          p.y = p.fy - r;
+          if (!p.bateu && !p.mini && typeof decal === "function") {
+            p.bateu = 1;
+            decal(p.x - p.w / 2, p.fy - 1, p.w, 1, DROPCOL[2]);
+            decal(p.x - 2, p.fy - 2, 4, 1, DROPCOL[0]);
+          }
+          if (Math.abs(p.vy) < 60) {
+            p.chao = 1;
+            // assenta deitado: pedaço comprido fica de lado (90 graus), largo fica reto; ninguém fica em pé
+            const alto = p.h > p.w * 1.15, base = alto ? Math.PI / 2 : 0, q = base + Math.round((p.a - base) / Math.PI) * Math.PI;
+            p.a = q;
+            p.y = p.fy - (alto ? p.w : p.h) / 2 + 1;
+          } else {
+            p.vy = -p.vy * 0.32;
+            p.vx *= 0.6;
+            p.va *= 0.5;
+          }
+        }
+      }
+      const al = clamp((CFG.vida - p.t) / 1, 0, 1);
+      if (al <= 0) continue;
+      if (p.x < S.camX - 60 || p.x > S.camX + VW + 60) continue;
+      g2.save();
+      g2.globalAlpha = al;
+      g2.translate(Math.round(p.x), Math.round(p.y));
+      if (p.a) g2.rotate(p.a);
+      g2.drawImage(p.cv, Math.round(-p.w / 2), Math.round(-p.h / 2), p.w, p.h);
+      g2.restore();
+    }
+    lista = lista.filter((p) => p.t < CFG.vida);
+  }
+  // explosão, chute e galão rolando levantam os pedaços do chão de novo; dir 0 = pra longe do ponto. true = mexeu em algum
+  function empurra(x, y, r, forca, dir) {
+    if (de !== S) return false;
+    let n = 0;
+    for (const p of lista) {
+      const d = Math.hypot(p.x - x, p.y - y);
+      if (d > r || p.t > CFG.vida - 1) continue;
+      const k = 1 - d / r, dd = dir || Math.sign(p.x - x) || 1, m = p.mini ? 1.2 : 1;
+      p.chao = 0;
+      p.vx = dd * forca * (0.5 + 0.5 * k) * rr(0.7, 1.2) * m;
+      p.vy = -forca * (0.4 + 0.6 * k) * rr(0.6, 1) * m;
+      p.va = dd * rr(5, 14);
+      if (p.sang <= 0) p.sang = 0.15;
+      n++;
+    }
+    return n > 0;
+  }
+  return { CFG, morte, draw, semCabeca, empurra, get lista() { return lista; } };
+})();
+
+// ===== FIS (v29.32): galão chutável e zumbi ragdoll.
+// - zumbi que morre leva o impulso do que matou (tiro, escopeta de perto, taco, chute, explosão): voa/desliza com peso,
+//   inclina no ar e a animação de queda continua (mais lenta no ar), assenta deitado e arrasta sangue no chão
+// - corpos e pedaços do desmembramento (GIB) também são empurrados por explosão e chute
+// - galão (e tambor) com física: chute arremessa o galão girando, que cai deitado e rola; tiro dá um tranco;
+//   explosão joga longe (e o que pegou fogo explode no ar). Galão rolando rápido derruba zumbi (boliche).
+// Só nos mapas já revisados (PROF.ON). No online os galões ficam parados (cada aparelho tem os seus).
+const FIS = (() => {
+  const on = () => MAPS[S.mi] && PROF.ON[MAPS[S.mi].id];
+  const rr = (a, b) => a + Math.random() * (b - a);
+  // impulso por arma ao matar: [empurra, sobe]
+  const ARMA = { pistol: [55, 20], smg: [50, 20], rifle: [85, 45], lmg: [95, 45], shotgun: [210, 170], sniper: [160, 110], ray: [120, 80] };
+  const MELEE = { taco: [175, 110], facao: [115, 60], faca: [60, 25] };
+  let ultBoom = null;
+  function peso(z) { return (z.ab === "brute" || z.v === "bruta" ? 0.45 : 1) / (z.sc || 1); }
+  function joga(z, vx, vy) {
+    z.vx = vx;
+    z.vy = Math.min(z.vy || 0, vy);
+    z.onGround = false;
+    z.rag = z.rag || { a: 0, va: 0 };
+    z.rag.va = Math.sign(vx) * Math.min(9, 2 + Math.abs(vx) / 40);
+    z.rag.ar = 1;
+  }
+  // chamado logo depois do killZ (que zera vx)
+  function morte(z, head, src, dirx, dmg) {
+    if (!on() || z.boss || z.lab || z.gib) return;
+    const p = S.player, dir = Math.sign(dirx) || (p && z.x < p.x ? -1 : 1);
+    let f = null;
+    if (src === "boom" && ultBoom && S.t - ultBoom.t < 0.1) {
+      const d = Math.hypot(z.x - ultBoom.x, z.y - z.h / 2 - ultBoom.y), k = clamp(1 - d / ultBoom.r, 0, 1), dd = Math.sign(z.x - ultBoom.x) || dir;
+      f = [dd * (140 + 260 * k), 160 + 260 * k];
+      f[0] *= peso(z);
+      joga(z, f[0] * rr(0.85, 1.15), -f[1] * peso(z) * rr(0.85, 1.15));
+      return;
+    }
+    if (src === "gun") {
+      f = ARMA[S.hitW] || [70, 30];
+      if (S.hitW === "shotgun" && p) f = [f[0] * clamp(1.3 - Math.abs(z.x - p.x) / 200, 0.35, 1.2), f[1] * clamp(1.3 - Math.abs(z.x - p.x) / 200, 0.3, 1.2)];
+      if (head) f = [f[0] * 1.2, f[1] * 1.2];
+    } else if (src === "melee") f = S.chuteNow ? [230, 150] : MELEE[p && p.melee] || [120, 60];
+    if (!f) return;
+    joga(z, dir * f[0] * peso(z) * rr(0.85, 1.15), -f[1] * peso(z) * rr(0.85, 1.15));
+  }
+  // morto: true = já cuidou da física
+  function morto(z, dt) {
+    const R = z.rag;
+    if (!R || z.gib) return false;
+    const ar0 = !z.onGround, vy0 = z.vy;
+    if (ar0) {
+      // no ar a queda continua, mais devagar (o corpo voa e só termina de cair no chão)
+      z.at -= dt * zAnimFps(z) * 0.65;
+      R.a = clamp(R.a + R.va * dt, -0.75, 0.75);
+    } else {
+      z.vx *= Math.exp(-7 * dt);
+      R.a *= Math.exp(-14 * dt);
+      if (Math.abs(R.a) < 0.01) R.a = 0;
+      // arrasta sangue no chão
+      if (Math.abs(z.vx) > 35 && CONFIG.gore !== "off" && typeof decal === "function" && Math.random() < dt * 30) decal(z.x - 1, (z.gy || z.y) - 1, 3, 1, DROPCOL[2], 0.8);
+    }
+    const x0 = z.x;
+    phys(z, dt);
+    if (Math.abs(z.x - x0) < Math.abs(z.vx * dt) * 0.5 && Math.abs(z.vx) > 30) z.vx *= -0.3; // bateu na parede
+    if (ar0 && z.onGround) {
+      R.ar = 0;
+      if (vy0 > 220) {
+        // quique do corpo
+        z.vy = -vy0 * 0.22;
+        z.onGround = false;
+        R.va *= -0.4;
+      }
+      for (let i = 0; i < 4; i++) S.parts.push({ x: z.x + rr(-8, 8), y: z.y - 1, vx: rr(-40, 40), vy: rr(-30, -5), life: 0.4, max: 0.4, col: "#8a8378", sz: 1, g: 120, smoke: 1 });
+      if (CONFIG.gore !== "off" && typeof decal === "function" && vy0 > 150) decal(z.x - 5, z.y - 1, 10, 1, DROPCOL[2], 0.9);
+    }
+    return true;
+  }
+  // corpo inclinado no ar
+  function drawZ(c, z, fn) {
+    const R = z.rag;
+    if (!R || !R.a || z.gib) return fn();
+    const cy = z.y - 18 * (z.sc || 1);
+    c.save();
+    c.translate(Math.round(z.x), Math.round(cy));
+    c.rotate(R.a);
+    c.translate(-Math.round(z.x), -Math.round(cy));
+    try { fn(); } finally { c.restore(); }
+  }
+  // ---------- galão e tambor ----------
+  const pode = () => on() && !(typeof ONL !== "undefined" && ONL.live && ONL.live());
+  function fx(o) {
+    return o.fx || (o.fx = { vx: 0, vy: 0, a: 0, va: 0, chao: 1, ar: 0, e: null, cd: 0 });
+  }
+  function acorda(o, vx, vy, va) {
+    const F = fx(o);
+    F.vx += vx;
+    F.vy = Math.min(F.vy, vy);
+    F.va += va;
+    F.chao = 0;
+    if (vy < -20) F.ar = 1;
+  }
+  function tiro(o, hx, dmg) {
+    if (!pode() || dmg >= 999 || !o.alive) return;
+    const dir = Math.sign(o.x + o.w / 2 - hx) || (S.player && S.player.x < o.x ? 1 : -1);
+    if (o.k === "gas") acorda(o, dir * rr(40, 70), -rr(60, 110), dir * rr(3, 7));
+    else acorda(o, dir * rr(10, 20), 0, dir * rr(0.8, 1.4));
+  }
+  function updDyn(o, dt) {
+    if (!pode() || !o.alive || (o.k !== "gas" && o.k !== "barrel")) return;
+    const F = o.fx;
+    if (!F || F.chao) return;
+    if (F.cd > 0) F.cd -= dt;
+    const hw = o.w / 2, e = F.e || (F.e = { x: 0, y: 0, vx: 0, vy: 0, w: o.w, h: o.h, onGround: false, plat: null, gy: o.y });
+    e.x = o.x + hw; e.y = o.y; e.vx = F.vx; e.vy = F.vy; e.onGround = !F.ar; if (!e.plat) e.plat = platOf(e.x, e.y, 4);
+    const vy0 = F.vy + GRAV * dt, x0 = e.x;
+    phys(e, dt);
+    if (Math.abs(e.x - x0) < Math.abs(F.vx * dt) * 0.5 && Math.abs(F.vx) > 20) { F.vx *= -0.35; F.va *= -0.5; SFX.clang(); }
+    else F.vx = e.vx;
+    F.vy = e.vy;
+    if (!e.onGround) {
+      F.ar = 1;
+      F.a += F.va * dt;
+    } else {
+      if (F.ar && vy0 > 140) {
+        // quica
+        F.vy = -vy0 * (o.k === "gas" ? 0.32 : 0.2);
+        F.va *= 0.6;
+        F.vx *= 0.8;
+        e.onGround = false;
+        if (vy0 > 220) SFX.clang();
+        for (let i = 0; i < 3; i++) S.parts.push({ x: e.x + rr(-6, 6), y: e.y - 1, vx: rr(-30, 30), vy: rr(-25, -5), life: 0.35, max: 0.35, col: "#8a8378", sz: 1, g: 120, smoke: 1 });
+      } else {
+        F.ar = 0;
+        F.vy = 0;
+        const Q = Math.PI / 2;
+        if (o.k === "gas") {
+          // galão tomba e rola de quina em quina; parando, assenta na face mais próxima
+          F.vx *= Math.exp(-3.6 * dt);
+          if (Math.abs(F.vx) > 28) F.a += F.vx * dt / (o.h * 0.45);
+          else { const alvo = Math.round(F.a / Q) * Q; F.a += (alvo - F.a) * Math.min(1, 12 * dt); }
+          F.va = 0;
+        } else {
+          // tambor pesado: desliza pouco e balança até parar em pé
+          F.vx *= Math.exp(-8 * dt);
+          F.va += (-70 * F.a - 7 * F.va) * dt;
+          F.a += F.va * dt;
+        }
+        if (Math.abs(F.vx) < 4 && Math.abs(F.va) < 0.2 && Math.abs(F.a - Math.round(F.a / Q) * Q) < 0.02) {
+          F.vx = 0; F.va = 0; F.a = o.k === "gas" ? Math.round(F.a / Q) * Q : 0; F.chao = 1;
+          F.a = ((F.a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          if (Math.abs(F.a - 2 * Math.PI) < 0.01) F.a = 0;
+        }
+      }
+    }
+    o.x = e.x - hw;
+    o.y = e.y;
+    // boliche: galão rolando rápido derruba zumbi
+    if (Math.abs(F.vx) > 110 && F.cd <= 0) {
+      for (const z of S.zs) {
+        if (z.state !== "in" || z.boss || Math.abs(z.x - e.x) > hw + 8 || Math.abs(z.y - e.y) > 22) continue;
+        z.kbv = Math.sign(F.vx) * Math.min(220, Math.abs(F.vx));
+        z.hurtT = 0.3;
+        z.anim = "Hurt";
+        z.at = 0;
+        z.atkT = Math.max(z.atkT || 0, 0.5);
+        F.vx *= -0.3;
+        F.cd = 0.3;
+        SFX.punch();
+        break;
+      }
+    }
+    if (Math.abs(F.vx) > 60 && typeof GIB !== "undefined") GIB.empurra(e.x, e.y - 4, hw + 4, Math.abs(F.vx) * 0.6, Math.sign(F.vx));
+  }
+  // ---------- explosão e chute ----------
+  function boom(x, y, r) {
+    if (!on()) return;
+    ultBoom = { x, y, r, t: S.t };
+    // corpos já caídos voam de novo
+    for (const z of S.zs) {
+      if (z.state !== "dead" || z.gib || z.boss || z.deadT > 3.8) continue;
+      const d = Math.hypot(z.x - x, z.y - 10 - y);
+      if (d > r * 1.4) continue;
+      const k = 1 - d / (r * 1.4), dd = Math.sign(z.x - x) || 1;
+      joga(z, dd * (120 + 220 * k) * peso(z), -(140 + 220 * k) * peso(z));
+    }
+    if (typeof GIB !== "undefined") GIB.empurra(x, y, r * 1.6, 320, 0);
+    if (!pode()) return;
+    for (const o of S.dynp) {
+      if (!o.alive || (o.k !== "gas" && o.k !== "barrel")) continue;
+      const cx = o.x + o.w / 2, d = Math.hypot(cx - x, o.y - o.h / 2 - y);
+      if (d > r * 2.2) continue;
+      const k = 1 - d / (r * 2.2), dd = Math.sign(cx - x) || 1, m = o.k === "gas" ? 1 : 0.55;
+      acorda(o, dd * (60 + 170 * k) * m, -(120 + 200 * k) * m, dd * (5 + 9 * k) * m);
+    }
+  }
+  // chute: galão, corpo e pedaço no alcance; true = acertou algo
+  function chute(p) {
+    if (!on() || !p) return false;
+    const K2 = CONFIG.kick, f = p.face, na = (x, y, extra) => Math.abs(y - p.y) < 26 && (x - p.x) * f > -6 && (x - p.x) * f < K2.reach + (extra || 0);
+    let hit = false;
+    if (pode()) for (const o of S.dynp) {
+      if (!o.alive || (o.k !== "gas" && o.k !== "barrel") || !na(o.x + o.w / 2, o.y, o.w / 2)) continue;
+      if (o.k === "gas") acorda(o, f * rr(190, 240), -rr(110, 150), f * rr(9, 14));
+      else acorda(o, f * rr(95, 125), -10, f * rr(2.5, 3.5));
+      SFX.clang();
+      hit = true;
+    }
+    for (const z of S.zs) {
+      if (z.state !== "dead" || z.gib || z.boss || z.deadT > 3.8 || !na(z.x, z.y)) continue;
+      joga(z, f * 170 * peso(z), -100 * peso(z));
+      hit = true;
+    }
+    if (typeof GIB !== "undefined" && GIB.empurra(p.x + f * K2.reach * 0.6, p.y - 6, K2.reach * 0.6, 200, f)) hit = true;
+    return hit;
+  }
+  return { morte, morto, drawZ, tiro, updDyn, boom, chute, get ultBoom() { return ultBoom; } };
+})();
+
+// ===== TEMPO (v29.32): clima mudando devagar e raios de sol.
+// - a chuva chega e vai embora devagar (~30 s em vez de 10): garoa, chuva, e o contrário
+// - antes de uma rodada de chuva o céu vai fechando (nuvens pesadas juntando, luz caindo); depois da chuva as nuvens
+//   demoram a abrir e o sol volta com raios fortes atravessando as nuvens por um tempo
+// - nuvens passando na frente do sol: os raios, o sol que entra pelas janelas (LUZ) e as sombras de nuvem no chão
+//   aumentam e diminuem sozinhos
+// - leque de raios saindo do sol quando ele está meio coberto
+// Só visual. Só nos mapas já revisados (PROF.ON); nos outros tudo fica como era.
+const TEMPO = (() => {
+  const CFG = {
+    chega: 30, // segundos para a chuva chegar/ir embora (era 10)
+    nuvemVel: 45, // segundos para o céu fechar/abrir
+    junta: 0.55, // quanto o céu fecha na rodada antes da chuva
+    depois: 60, // segundos de raios fortes depois que a chuva passa
+    leque: { dia: 0.085, tarde: 0.12, noite: 0 } // força do leque de raios saindo do sol
+  };
+  const on = () => MAPS[S.mi] && PROF.ON[MAPS[S.mi].id];
+  let cov = 0, fim = -99, eraChuva = false, de = null, sv = 1, pass = 0;
+  const molhado = (w) => w === "rain" || w === "storm";
+  function upd(dt, st) {
+    if (de !== S) {
+      de = S;
+      cov = molhado(st.wx) ? 1 : 0.1;
+      fim = -99;
+      eraChuva = molhado(st.wx);
+    }
+    const prox = st.plan ? st.plan[Math.min(st.rd + 1, st.plan.length - 1)] : null;
+    let alvo = molhado(st.wx) || molhado(st.next) ? 1 : st.wx === "sand" ? 0.7 : 0.12;
+    if (!molhado(st.wx) && molhado(prox) && !st.next) alvo = Math.max(alvo, CFG.junta);
+    // céu fecha um pouco mais rápido do que abre
+    cov += clamp(alvo - cov, -dt / (CFG.nuvemVel * 1.3), dt / CFG.nuvemVel);
+    const chove = molhado(st.wx) && st.k > 0.15;
+    if (eraChuva && !chove) fim = S.t;
+    eraChuva = chove;
+    // nuvem passando na frente do sol (0 = sol livre, 1 = coberto), ciclo de ~30-60 s
+    const n = Math.sin(S.t * 0.11) * 0.6 + Math.sin(S.t * 0.047 + 2) * 0.5 + Math.sin(S.t * 0.29 + 1) * 0.15;
+    pass = clamp(n * 1.2, 0, 1);
+    pass = pass * pass * (3 - 2 * pass);
+    sv = clamp(1 - Math.max(0, cov - 0.2) * 1.15 - pass * (0.2 + 0.35 * cov), 0, 1);
+  }
+  // segundos para a chuva chegar/ir (FXV.update)
+  const vel = () => (on() ? CFG.chega : 10);
+  // sol visível 0..1 (chuva, céu fechado e nuvem passando)
+  const sol = () => (on() ? sv : 1);
+  // depois da chuva: raios mais fortes por um tempo
+  function depois() {
+    const t = S.t - fim;
+    return t >= 0 && t < CFG.depois ? Math.sin(Math.PI * t / CFG.depois) : 0;
+  }
+  // multiplica os raios de luz a céu aberto do FXV (que já descontam a chuva)
+  const raio = () => (on() ? (0.35 + 0.65 * clamp(1 - pass * (0.3 + 0.7 * cov), 0, 1)) * (1 + 1.4 * depois()) : 1);
+  // céu: nuvens pesadas juntando antes da chuva e abrindo depois; leque de raios do sol
+  const C = {};
+  function lequeSpr(p) {
+    if (C[p]) return C[p];
+    const s = FXV.SKY[p], W = 560, H = 300, t = mkCanvas(W, H), x = t[1], R0 = RNG(5150 + p.length);
+    x.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI * (0.18 + 0.64 * (i + R0() * 0.6) / 9), w = 0.02 + R0() * 0.05, L = 220 + R0() * 80;
+      const gr = x.createRadialGradient(W / 2, 0, 4, W / 2, 0, L);
+      gr.addColorStop(0, `rgba(${s.ray},0.9)`);
+      gr.addColorStop(0.5, `rgba(${s.ray},0.35)`);
+      gr.addColorStop(1, `rgba(${s.ray},0)`);
+      x.fillStyle = gr;
+      x.beginPath();
+      x.moveTo(W / 2, 0);
+      x.lineTo(W / 2 + Math.cos(a - w) * L, Math.sin(a - w) * L);
+      x.lineTo(W / 2 + Math.cos(a + w) * L, Math.sin(a + w) * L);
+      x.fill();
+    }
+    // degraus de pixel: alfa em 4 níveis
+    const d = x.getImageData(0, 0, W, H);
+    for (let i = 3; i < d.data.length; i += 4) d.data[i] = Math.round(d.data[i] / 64) * 64;
+    x.putImageData(d, 0, 0);
+    return C[p] = t[0];
+  }
+  function ceu(g2, camX) {
+    if (!on() || !QFX.parallax()) return;
+    const st = FXV.st, p = S.period || "noite", heavy = molhado(st.wx) || st.wx === "sand";
+    // nuvens pesadas a mais quando o céu está fechando sem chover (ou abrindo depois)
+    const extra = heavy ? Math.max(0, cov - st.k) : cov - 0.12;
+    if (extra > 0.02) {
+      const cl = FXV.cloudSpr(p, 1), w = AMB.wind || 1;
+      g2.globalAlpha = clamp(extra, 0, 0.9) * 0.7;
+      g2.fillStyle = p === "noite" ? "rgb(10,8,24)" : "rgb(70,80,100)";
+      g2.fillRect(0, 0, VW, G0);
+      g2.globalAlpha = clamp(extra * 1.3, 0, 1);
+      FXV.tile(g2, cl, S.t * 4 * w + camX * 0.05 + 140, 18, 640);
+      FXV.tile(g2, cl, S.t * 6 * w + camX * 0.07 + 470, 44, 640);
+      g2.globalAlpha = 1;
+    }
+    // leque de raios saindo do sol meio coberto (nuvem passando ou céu abrindo)
+    const L = CFG.leque[p] || 0;
+    if (L && QFX.heavyLight()) {
+      const meio = 1 - Math.abs(sv - 0.55) / 0.55, a = L * clamp(meio * 1.2, 0, 1) * (1 + 0.8 * depois()) * (1 - st.k * 0.8);
+      if (a > 0.01) {
+        const s = FXV.SKY[p], sp = lequeSpr(p), sx = Math.round(VW * s.x - camX * 0.015);
+        g2.globalCompositeOperation = "lighter";
+        g2.globalAlpha = a;
+        g2.drawImage(sp, sx - sp.width / 2, s.y - 4);
+        g2.globalAlpha = 1;
+        g2.globalCompositeOperation = "source-over";
+      }
+    }
+  }
+  // sombras de nuvem passando no chão a céu aberto (de dia e à tarde)
+  function somSpr() {
+    if (C.som) return C.som;
+    const W = 420, t = mkCanvas(W, 1), x = t[1], R0 = RNG(818);
+    for (let i = 0; i < W; i++) {
+      const v = 0.5 + 0.5 * Math.sin(i / W * Math.PI * 2) * 0.7 + 0.15 * Math.sin(i / W * Math.PI * 6 + 1);
+      x.fillStyle = `rgba(14,16,34,${(Math.round(clamp(v, 0, 1) * 4) / 4).toFixed(2)})`;
+      x.fillRect(i, 0, 1, 1);
+    }
+    return C.som = t[0];
+  }
+  function sombras(g2, m, camX) {
+    if (!on() || !QFX.heavyLight()) return; // só na qualidade alta
+    const p = S.period || "noite";
+    if (p === "noite") return;
+    const st = FXV.st, a = clamp(cov * 1.4, 0, 1) * clamp((1 - cov) * 2.5, 0, 1) * (1 - st.k) * 0.16;
+    if (a < 0.01) return;
+    const Z = m._rz || (m._rz = m.rooms.filter((r) => r.T && r.T.out).map((r) => ({ x0: r.x0, x1: r.x1, y1: G0 })));
+    const sp = somSpr(), W = sp.width, off = ((S.t * 9 * (AMB.wind || 1) - camX) % W + W) % W;
+    g2.globalAlpha = a;
+    for (const z of Z) {
+      const x0 = Math.max(0, z.x0 - camX), x1 = Math.min(VW, z.x1 - camX);
+      if (x1 <= x0) continue;
+      for (let x = -W + off; x < VW; x += W) {
+        const a0 = Math.max(x0, x), a1 = Math.min(x1, x + W);
+        if (a1 > a0) g2.drawImage(sp, a0 - x, 0, a1 - a0, 1, a0, 100, a1 - a0, VH - 100);
+      }
+    }
+    g2.globalAlpha = 1;
+  }
+  return { CFG, upd, vel, sol, raio, ceu, sombras, depois, get cov() { return cov; }, get pass() { return pass; } };
+})();
+
+// ===== ANIM (v29.32): animações novas.
+// - recarga própria por tipo de arma: pistola (pente + puxa o ferrolho), submetralhadora/fuzil (pente, tapa, alavanca),
+//   escopeta (cartucho por cartucho + bombeia), sniper (abre ferrolho, pente, fecha), metralhadora (abre a tampa, troca a
+//   caixa de munição, fecha), lança-foguete (pega o foguete nas costas), arma de raio (troca a célula)
+// - 3 socos que alternam (direto, cruzado com a outra mão, gancho) e golpes alternados nas armas brancas
+//   (faca, taco, facão, katana, machado, vergalhão), cada uma com o seu jeito
+// - zumbis: cada um anda num ritmo, alguns mancam e alguns travam e tremem (o quadro desenhado é o mesmo do tiro)
+// Os 3 chutes ficam no RIG_ANIMS (Kick, Kick2, Kick3), escolhidos em bodyState por p.kickV.
+const ANIM = (() => {
+  // quadros-chave da recarga: [fase, onde está a mão de apoio, inclinação da arma (+ = cano pra baixo), tranco na arma]
+  const REC = {
+    pistol: [[0, "fore", 0], [0.18, "belt", 0.5], [0.4, "mag", 0.55], [0.5, "mag", 0.5], [0.62, "slide", 0.15], [0.74, "slideB", 0.1, 3], [0.86, "fore", 0], [1, "fore", 0]],
+    smg: [[0, "fore", 0], [0.12, "mag", 0.35], [0.3, "belt", 0.45], [0.52, "mag", 0.5], [0.58, "magUp", 0.42, 1.5], [0.7, "cock", 0.2], [0.8, "cockB", 0.15, 2.5], [0.92, "fore", 0.02], [1, "fore", 0]],
+    rifle: [[0, "fore", 0], [0.12, "mag", 0.35], [0.3, "belt", 0.45], [0.52, "mag", 0.5], [0.58, "magUp", 0.42, 1.5], [0.7, "cock", 0.2], [0.8, "cockB", 0.15, 2.5], [0.92, "fore", 0.02], [1, "fore", 0]],
+    sniper: [[0, "fore", 0], [0.12, "bolt", -0.05], [0.22, "boltB", -0.05, 2], [0.42, "belt", 0.25], [0.6, "mag", 0.3], [0.74, "boltB", 0], [0.84, "bolt", 0, 2], [1, "fore", 0]],
+    shotgun: [[0, "fore", 0], [0.1, "belt", -0.25], [0.22, "port", -0.3, 1], [0.34, "belt", -0.3], [0.46, "port", -0.3, 1], [0.58, "belt", -0.3], [0.7, "port", -0.3, 1], [0.8, "fore", -0.1], [0.88, "foreB", 0, 3], [0.96, "fore", 0], [1, "fore", 0]],
+    lmg: [[0, "fore", 0], [0.14, "top", 0.1], [0.24, "topUp", 0.1], [0.42, "belt", 0.15], [0.6, "mag", 0.18], [0.72, "topUp", 0.1], [0.8, "top", 0.08, 1.5], [0.9, "fore", 0], [1, "fore", 0]],
+    rocket: [[0, "fore", 0], [0.2, "back", -0.2], [0.45, "back2", -0.25], [0.7, "rear", -0.15, 2], [0.85, "fore", 0], [1, "fore", 0]],
+    ray: [[0, "fore", 0], [0.2, "belt", 0.3], [0.5, "rear", 0.25], [0.62, "rearIn", 0.2, 2], [0.85, "fore", 0], [1, "fore", 0]]
+  };
+  const ITEM = { shotgun: ["#c0262a", "#e8c25a"], ray: ["#7dff6a", "#2a5a2a"], lmg: ["#3a3a30", "#c9a24a"], rocket: null };
+  const kindOf = (p) => (WEAP[curW(p).id] || {}).kind || "rifle";
+  // onde fica cada ponto da arma (mundo), a partir de gunPoints
+  function ponto(nome, p, gp) {
+    const G = GUNS[curW(p).id], g0 = G.grip, mu = G.muz, f = p.face;
+    switch (nome) {
+      case "fore": return gp.fore;
+      case "foreB": { const c = Math.cos(gp.a), s = Math.sin(gp.a); return [gp.fore[0] - c * 6, gp.fore[1] - s * 6]; }
+      case "belt": return [p.x - f * 2, p.y - 30];
+      case "mag": return gp.mag;
+      case "magUp": return [gp.mag[0], gp.mag[1] - 2];
+      case "slide": return gp.tr(lerp(g0[0], mu[0], 0.75), mu[1] - 2);
+      case "slideB": return gp.tr(lerp(g0[0], mu[0], 0.35), mu[1] - 2);
+      case "cock": return gp.tr(g0[0] + 3, g0[1] - 4);
+      case "cockB": return gp.tr(g0[0] - 2, g0[1] - 4);
+      case "bolt": return gp.tr(g0[0] + 3, g0[1] - 3);
+      case "boltB": return gp.tr(g0[0] - 1, g0[1] - 4);
+      case "port": return gp.tr(g0[0] + 7, g0[1] + 2);
+      case "top": return gp.tr(g0[0] + 6, g0[1] - 5);
+      case "topUp": { const q = gp.tr(g0[0] + 6, g0[1] - 5); return [q[0], q[1] - 5]; }
+      case "back": return [p.x - f * 10, p.y - 58];
+      case "back2": return [p.x - f * 14, p.y - 64];
+      case "rear": return gp.tr(1, g0[1]);
+      case "rearIn": return gp.tr(4, g0[1]);
+    }
+    return gp.fore;
+  }
+  // segmento atual da recarga: [quadro anterior, próximo, u 0..1]
+  function seg(p) {
+    const K = REC[kindOf(p)] || REC.rifle, ph = relPhase(p);
+    let i = 0;
+    while (i < K.length - 2 && ph >= K[i + 1][0]) i++;
+    const a = K[i], b = K[i + 1], u = clamp((ph - a[0]) / Math.max(0.001, b[0] - a[0]), 0, 1);
+    return [a, b, u];
+  }
+  // inclinação da arma (no lugar do relTilt antigo)
+  function tilt(p) {
+    if (!(p.relT > 0)) return 0;
+    const [a, b, u] = seg(p);
+    return lerp(a[2], b[2], ease(u));
+  }
+  // tranco da arma (puxar ferrolho, bombear, encaixar)
+  function puxa(p) {
+    if (!(p.relT > 0)) return 0;
+    const [, b, u] = seg(p);
+    return b[3] ? -b[3] * Math.sin(Math.PI * u) : 0;
+  }
+  // mão de apoio durante a recarga
+  function mao(p, gp) {
+    const [a, b, u] = seg(p), A = ponto(a[1], p, gp), B = ponto(b[1], p, gp), e = ease(u);
+    return [lerp(A[0], B[0], e), lerp(A[1], B[1], e)];
+  }
+  // o que a mão leva (cartucho, pente, célula, caixa) quando sai do cinto
+  function item(c, p, sup) {
+    if (!(p.relT > 0)) return;
+    const k = kindOf(p), [a] = seg(p);
+    if (a[1] !== "belt" && !(k === "rocket" && a[1] === "back2")) return;
+    const x = Math.round(sup[0]), y = Math.round(sup[1]);
+    if (k === "rocket") { P.r(c, x - 2, y - 2, 5, 3, "#5a6a3a"); P.r(c, x + 3 * p.face, y - 1, 1, 1, "#c0262a"); return; }
+    const I = ITEM[k];
+    if (I) { P.r(c, x - 1, y - 1, 3, 2, I[0]); P.r(c, x + (p.face > 0 ? 2 : -2), y - 1, 1, 2, I[1]); return; }
+    P.r(c, x - 1, y - 2, 2, 4, "#2a2a30");
+  }
+  // pente caindo só nas armas de pente
+  const cartucho = (w) => { const k = (WEAP[w.id] || {}).kind; return k !== "shotgun" && k !== "rocket"; };
+  // sons extras: um cartucho por vez na escopeta
+  function som(p, pan) {
+    if (!(p.relT > 0) || kindOf(p) !== "shotgun") return;
+    const ph = relPhase(p);
+    p.relS2 = p.relS2 || 0;
+    for (const [n, t] of [[1, 0.22], [2, 0.46]]) if (p.relS2 < n && ph > t) { p.relS2 = n; SFX.reloadPart("shell", pan); }
+  }
+  // ---------- golpes alternados ----------
+  const NV = { soco: 3, faca: 3, taco: 2, facao: 2, katana: 2, machado: 2, lanca: 2, marreta: 1 };
+  let v = 0;
+  function pose(k, ph) {
+    if (!v) return null;
+    const L = (a, b, t) => a + (b - a) * ease(clamp(t, 0, 1));
+    if (k === "soco") {
+      if (v === 1) {
+        // cruzado: a mão de trás soca, a da frente fica na guarda
+        const r = ph < 0.25 ? L(6, 3, ph / 0.25) : ph < 0.45 ? L(3, 22, (ph - 0.25) / 0.2) : L(22, 7, (ph - 0.45) / 0.55);
+        return { ad: -0.55, r: 7, wa: 0, far: { ad: 0.05, r } };
+      }
+      // gancho de baixo pra cima
+      const ad = ph < 0.3 ? L(1.3, 1.5, ph / 0.3) : ph < 0.48 ? L(1.5, -0.9, (ph - 0.3) / 0.18) : L(-0.9, 0.3, (ph - 0.48) / 0.52);
+      const r = ph < 0.3 ? L(8, 7, ph / 0.3) : ph < 0.48 ? L(7, 15, (ph - 0.3) / 0.18) : L(15, 9, (ph - 0.48) / 0.52);
+      return { ad, r, wa: ad };
+    }
+    if (k === "faca") {
+      if (v === 1) {
+        const ad = ph < 0.28 ? L(-1.4, -1.6, ph / 0.28) : ph < 0.48 ? L(-1.6, 0.9, (ph - 0.28) / 0.2) : L(0.9, 0.3, (ph - 0.48) / 0.52);
+        return { ad, r: 14, wa: ad + 0.5 };
+      }
+      const ad = ph < 0.28 ? L(1.0, 1.2, ph / 0.28) : ph < 0.48 ? L(1.2, -1.0, (ph - 0.28) / 0.2) : L(-1.0, 0.2, (ph - 0.48) / 0.52);
+      return { ad, r: 14, wa: ad - 0.4 };
+    }
+    if (k === "taco") {
+      // tacada de lado (beisebol): de trás pra frente, terminando no alto
+      const ad = ph < 0.35 ? L(0.4, 2.7, ph / 0.35) : ph < 0.58 ? L(2.7, 0.05, (ph - 0.35) / 0.23) : L(0.05, -0.7, (ph - 0.58) / 0.42);
+      return { ad, r: 12, wa: ad + 0.6, two: 1 };
+    }
+    if (k === "facao") {
+      const ad = ph < 0.3 ? L(0.6, 1.4, ph / 0.3) : ph < 0.5 ? L(1.4, -1.3, (ph - 0.3) / 0.2) : L(-1.3, -0.6, (ph - 0.5) / 0.5);
+      return { ad, r: 14, wa: ad + 0.2 };
+    }
+    if (k === "katana") {
+      const ad = ph < 0.28 ? L(0.6, 1.5, ph / 0.28) : ph < 0.46 ? L(1.5, -1.7, (ph - 0.28) / 0.18) : L(-1.7, -0.9, (ph - 0.46) / 0.54);
+      return { ad, r: 15, wa: ad - 0.45, two: 1 };
+    }
+    if (k === "machado") {
+      const hp = 0.52, ad = ph < hp - 0.2 ? L(0.2, 2.5, ph / (hp - 0.2)) : ph < hp + 0.04 ? L(2.5, 0.3, (ph - hp + 0.2) / 0.24) : L(0.3, 0.6, (ph - hp - 0.04) / (1 - hp - 0.04));
+      return { ad, r: 11, wa: ad, two: 1 };
+    }
+    if (k === "lanca") {
+      const r = ph < 0.3 ? L(10, 4, ph / 0.3) : ph < 0.48 ? L(4, 24, (ph - 0.3) / 0.18) : L(24, 10, (ph - 0.48) / 0.52);
+      return { ad: 0.38, r, wa: 0.36, two: 1 };
+    }
+    return null;
+  }
+  const prox = (k, cur) => ((cur | 0) + 1) % (NV[k] || 1);
+  // ---------- zumbis: ritmo, mancar, tremer ----------
+  function zv(z) {
+    if (z.anv) return z.anv;
+    const h = ((z.slot | 0) * 2654435761 + (z.x | 0) * 40503 + (z.type || "").length * 977) >>> 0, r = (n) => ((h >>> n) & 1023) / 1023;
+    return z.anv = { rate: 0.86 + r(0) * 0.28, manca: r(10) < 0.25, treme: r(20) < 0.15, ph: r(5) * 7 };
+  }
+  const zvel = (z) => (z.state === "dead" || z.boss ? 1 : zv(z).rate);
+  function zfr(z, s) {
+    const n = s.n, V = zv(z);
+    let u = ((z.at * (s.sub || 1)) % n + n) % n / n;
+    if (V.manca && !z.boss && (z.anim === "Walk" || z.anim === "Run")) u = u < 0.6 ? u / 0.6 * 0.5 : 0.5 + (u - 0.6) / 0.4 * 0.5;
+    let fr = Math.min(n - 1, Math.floor(u * n));
+    if (V.treme && !z.boss && ((z.at * 0.9 + V.ph) % 6) < 0.35) fr = (fr + n - 1) % n;
+    return fr;
+  }
+  return {
+    REC, tilt, puxa, mao, item, cartucho, som, pose, prox, zvel, zfr, NV,
+    get v() { return v; }, set v(x) { v = x | 0; }
+  };
+})();
+
 // ===== SCN (v27.3): cenário de fundo por código. A quebrada em três camadas de parallax (morros com o Cristo,
 // morro de barracos, casas grandes com muro grafitado, postes, fios e bandeirinhas) no lugar dos fundos por sala,
 // mais reflexo de luz no chão, cone de luz das lâmpadas e névoa baixa. Guia: docs/VISUAL_STYLE.md
@@ -22490,7 +24984,13 @@ const FXV = (() => {
     st.gust = 0.5 + 0.5 * Math.sin(S.t * 0.7) * Math.sin(S.t * 0.23 + 1.3);
     // v29.14: rodada nova troca o clima (vale também para o convidado do online, que recebe S.round pela rede)
     if (S.round && S.round !== st.rd) round(S.round);
-    st.k += clamp(st.tk - st.k, -dt / 10, dt / 10);
+    {
+      const kv = TEMPO.vel();
+      st.k += clamp(st.tk - st.k, -dt / kv, dt / kv);
+    }
+    try {
+      TEMPO.upd(dt, st);
+    } catch (e) {}
     if (st.next && st.k <= 0.01) {
       st.wx = st.next;
       st.next = null;
@@ -22586,8 +25086,9 @@ const FXV = (() => {
       }
       g2.globalAlpha = 1;
     }
+    TEMPO.sombras(g2, m, camX);
     if (!QFX.heavyLight()) return;
-    const s = SKY[p], a = s.rayA * (1 - st.k * (wet() ? 0.75 : st.wx === "sand" ? 0.4 : 0)) * (0.8 + 0.2 * Math.sin(S.t * 0.5));
+    const s = SKY[p], a = s.rayA * (1 - st.k * (wet() ? 0.75 : st.wx === "sand" ? 0.4 : 0)) * (0.8 + 0.2 * Math.sin(S.t * 0.5)) * TEMPO.raio();
     if (a < 0.02) return;
     const Z = m.ambZ || m._rz || (m._rz = m.rooms.filter((r) => r.T && r.T.out).map((r) => ({ x0: r.x0, x1: r.x1, y1: G0 })));
     g2.save();
@@ -22691,7 +25192,7 @@ const FXV = (() => {
     g2.drawImage(vigSpr(), 0, 0);
     g2.globalAlpha = 1;
   }
-  return { st, SKY, reset, update, sky, ground, post, wet, round, set: (w) => { st.force = w || null; st.wx = w || "clear"; st.k = st.tk = st.wx === "clear" ? 0 : 1; st.next = null; AMB.wet = wet() ? 1 : 0; st.sand.length = 0; } };
+  return { st, SKY, cloudSpr, tile, reset, update, sky, ground, post, wet, round, set: (w) => { st.force = w || null; st.wx = w || "clear"; st.k = st.tk = st.wx === "clear" ? 0 : 1; st.next = null; AMB.wet = wet() ? 1 : 0; st.sand.length = 0; } };
 })();
 function render() {
   const m = M(), L = LAYERS[S.mi];
@@ -22706,10 +25207,17 @@ function render() {
     g.drawImage(sk, Math.round(clamp(camX * f2, 0, sk.width - VW)), 40, VW, VH, 0, 0, VW, VH);
   }
   FXV.sky(g, camX);
+  TEMPO.ceu(g, camX);
   SCN.draw(g, L, m, camX);
+  EVT.draw(g, L, m, camX);
   if (!drawRoomBackdrops(g, L, camX)) g.drawImage(L.near, Math.round(camX * NEARP), 0, VW, VH, 0, 0, VW, VH);
   g.setTransform(1, 0, 0, 1, -camX, oy);
   drawTiles(g, L.mainT, camX);
+  if (L.prof) {
+    PROF.floor(g, L, camX, oy);
+    g.setTransform(1, 0, 0, 1, -camX, oy);
+    PROF.walls(g, L, camX);
+  }
   decalPump(S.mode !== "play");
   if (S.decalN > 0) {
     decalFlush(L);
@@ -22727,6 +25235,7 @@ function render() {
   drawObstacles(g);
   drawSprays2(g, true);
   for (const z of S.zs) if (z.state === "dead") drawZ(g, z);
+  GIB.draw(g);
   for (const z of S.zs) if (z.state === "out") drawZ(g, z);
   for (const b of S.bars) drawBarricade(g, b);
   for (const z of S.zs) if (z.state !== "dead" && z.state !== "out") drawZ(g, z);
@@ -22767,12 +25276,16 @@ function render() {
     if (left < 5 && (S.t * (left < 2 ? 14 : 8) | 0) % 2) continue;
     drawPowIcon(g, pw.k, pw.x, pw.y, pw.t);
   }
+  g.setTransform(1, 0, 0, 1, 0, oy);
+  INK.frente(g, camX);
   g.setTransform(1, 0, 0, 1, 0, 0);
   lights(g, m, L, camX);
   drawCandles(g, camX);
   SCN.fx(g, m, camX);
   FXV.ground(g, m, camX);
   g.setTransform(1, 0, 0, 1, -camX, oy);
+  PROF.shadows(g);
+  LUZ.raios(g, camX);
   drawSprays2(g, false);
   drawDrops(g);
   drawBooms(g);
@@ -29329,6 +31842,12 @@ function showSim() {
 function startGame() {
   labEnd();
   try {
+    buildMap(S.mi);
+    PROF.fixMap(MAPS[S.mi]);
+  } catch (e) {
+    console.warn("prof fix", e);
+  }
+  try {
     TUT.start();
   } catch (e) {
   }
@@ -32722,6 +35241,20 @@ loadSprites(() => {
   requestAnimationFrame(loop);
 });
 CONFIG.gore = SAVE.d.gore || "normal";
+CONFIG.desmembra = SAVE.d.desmembra || "on";
+function setDesm(v) {
+  CONFIG.desmembra = v;
+  SAVE.d.desmembra = v;
+  SAVE.save();
+  for (const b of document.querySelectorAll("#desmSeg button")) b.classList.toggle("on", b.dataset.v === v);
+  const n = $("desmNote");
+  if (n) n.textContent = v === "on" ? "Tiro na cabeça pode explodir a cabeça; escopeta de perto, sniper, facão e explosão arrancam pedaços. Precisa do sangue ligado." : "Os zumbis morrem inteiros.";
+}
+for (const b of document.querySelectorAll("#desmSeg button")) b.onclick = () => {
+  setDesm(b.dataset.v);
+  SFX.swap();
+};
+setDesm(CONFIG.desmembra);
 const GORE_NOTES = { off: "Sem sangue: tiros soltam fa\xEDscas e os zumbis viram fuma\xE7a verde.", normal: "Padr\xE3o. Jatos da refer\xEAncia, gotas e marcas no cen\xE1rio.", max: "Mais gotas, mais marcas que ficam por mais tempo. Pode pesar em celular fraco." };
 function setGore(v) {
   CONFIG.gore = v;
