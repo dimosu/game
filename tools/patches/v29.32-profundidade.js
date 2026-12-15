@@ -265,6 +265,43 @@ rep(`    const L = ONL.guest() ? [] : S.zs.filter((z) => z.state === "in" && z.o
       }
     }`, `    const L = ONL.guest() ? [] : S.zs.filter((z) => z.state === "in" && z.onGround);
     HORDA.passo(L, dt, M().inner, CONFIG.crowd.space);`);
+// v29.36: nuvens lentas e sutis. Antes a posição era S.t * vel * vento: quando o vento ou a tempestade mudavam
+// (rodada adiantada troca o clima), a nuvem pulava e corria proporcional ao tempo de partida. Agora a distância é
+// acumulada quadro a quadro (NUV.d) com o vento suavizado, e as velocidades caíram
+rep(`    const w = (AMB.wind || 1) * (st.wx === "storm" ? 1 + 2 * K : 1);
+    if (QFX.parallax()) {`, `    const w = NUV.passo((AMB.wind || 1) * (st.wx === "storm" ? 1 + 0.6 * K : 1));
+    if (QFX.parallax()) {`);
+rep(`        tile(g2, cl, S.t * 3 * w + camX * 0.04 + 300, 34, 640);`, `        tile(g2, cl, NUV.d * 1.6 + camX * 0.04 + 300, 34, 640);`);
+rep(`        tile(g2, cl, S.t * 7 * w + camX * 0.08, 2, 640);`, `        tile(g2, cl, NUV.d * 3 + camX * 0.08, 2, 640);`);
+rep(`// ===== SCN (v27.3): cenário de fundo por código.`, `// v29.36: nuvem andando: distância acumulada (não salta quando o vento muda), vento suavizado em ~8 s
+const NUV = { d: 0, w: 1, t: -1, de: null,
+  passo(alvo) {
+    if (this.de !== S) { this.de = S; this.t = S.t; this.w = alvo; }
+    const dt = Math.max(0, Math.min(0.1, S.t - this.t));
+    this.t = S.t;
+    this.w += (alvo - this.w) * Math.min(1, dt / 8);
+    this.d += dt * this.w;
+    return this.w;
+  }
+};
+// ===== SCN (v27.3): cenário de fundo por código.`);
+// v29.36: móveis/objetos do cenário que não marcavam o pé (FOOT): os props Ink caíam em cima deles nos outros mapas
+// (moto na frente do carro com lona). Larguras medidas desenhando cada um num canvas vazio
+rep(`    car: [1, 2, () => 170]
+  };`, `    car: [1, 2, () => 170],
+    trashBags: [2, 3, () => 33, -2], burnedCar: [2, 3, () => 179], tireBurn: [2, 3, () => 82, -2], plantPot: [2, 3, () => 16, -1],
+    grill: [1, 2, () => 30], floorFan: [1, 2, () => 21], barberChair: [1, 2, () => 20], drum: [1, 2, () => 14], lowTable: [1, 2, (a) => a[3] || 34],
+    narguile: [1, 2, () => 19, 2], tarpCar: [1, 2, () => 118, 1], bambooGoal: [1, 2, () => 47]
+  };`);
+// v29.36: mesinha de bar da Lapa vira a mesa Ink, com as cadeiras de lado olhando pra ela
+rep(`  function lpTableSet(c, x, yb, col) {
+    P.r(c, x, yb - 26, 26, 3, O_);`, `  function lpTableSet(c, x, yb, col) {
+    if (INK.troca(c, "mesa-bar", x + 13, yb)) {
+      plasticChair(c, x - 14, yb, col);
+      plasticChair(c, x + 30, yb, col);
+      return;
+    }
+    P.r(c, x, yb - 26, 26, 3, O_);`);
 // versão e cache
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");

@@ -205,7 +205,7 @@ const CARTAZ = (() => {
       for (const b of r.wins || []) add(b.x - 22, b.x + 22);
     }
     for (const r of m.rooms) {
-      let n = POR[r.T && r.T.name] || 0;
+      let n = POR[m.id + ":" + (r.T && r.T.name)] != null ? POR[m.id + ":" + (r.T && r.T.name)] : m.id === "adega" ? POR[r.T && r.T.name] || 0 : r.T && r.T.out ? 1 : 0;
       if (!n) continue;
       const fora = !!(r.T && r.T.out);
       // todos os x possíveis do cômodo, de 4 em 4, em ordem sorteada; para cada um tenta 3 alturas

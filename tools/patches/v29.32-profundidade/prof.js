@@ -12,7 +12,8 @@
 //   5) quina escura (oclusão) onde a parede encontra o chão.
 // Cada mapa só liga quando foi revisado com o dono (PROF.ON). Os outros ficam como estavam.
 const PROF = (() => {
-  const ON = { adega: 1 };
+  // v29.35: todos os mapas no jeito novo (dono 15/12: "aplique todas as alterações da Adega em todos os outros mapas")
+  const ON = { adega: 1, lava: 1, quadra: 1, laje: 1, cristo: 1, lapa: 1, copa: 1 };
   const CFG = { K: 0.7, KB: 0.1, VY: 210, KW: 0, // v29.35: face da parede desligada (dono 15/12: a faixa escura ao lado da porta continuava; 0 = sem face)
     PORTA: 56, pe: 0 };
   // ---- cor: OKLab e rampa que guarda o matiz (porta de makeRamps do pixelart-gaussiansplat) ----
