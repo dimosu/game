@@ -1,0 +1,37 @@
+// Base comum das cenas do Quebrada Z no Ink Studio.
+// Toda cena usa a MESMA câmera e o MESMO tamanho de tela (128 px), então 1 unidade = 1 metro = ~40 px no jogo
+// em todos os props (escala igual entre eles). Paleta: escuros frios, luz quente (identidade do jogo).
+const QZ = {
+  H: 128,
+  dist: 5.1, // ~40 px por metro (zumbi de 1,8 m = ~75 px no jogo)
+  cam: (ty) => ({ target: [0, ty, 0], dist: QZ.dist, pitch: 0.22, yaw: 0.32 }),
+  fim: (B, ty, o) => B.finish(Object.assign({ cam: QZ.cam(ty), detail: 14, dither: 0, radius: 2 }, o || {})),
+  // rampas (escuro -> claro) em hex. Cada cena monta a paleta com as rampas que usa.
+  R: {
+    tinta: [0x0c0a14],
+    vermelho: [0x2a0a10, 0x6a1418, 0xb0242a, 0xe8463a, 0xff8a5a],
+    vinho: [0x1a0812, 0x3e0c22, 0x6c1634, 0x9c2a48, 0xc8506a],
+    metal: [0x1e1c26, 0x3a3640, 0x7a7680, 0xc8c4bc],
+    amarelo: [0x5a3a0a, 0xa86e10, 0xe0a820, 0xffd84a],
+    madeira: [0x24140c, 0x4a2a16, 0x7a4a26, 0xa8703a, 0xd09a5a],
+    vidroVerde: [0x0c2414, 0x1e4a26, 0x2e6b2f, 0x5aa04a, 0xb8f0a0],
+    vidroMarrom: [0x200c04, 0x4a200a, 0x7a4a12, 0xb87a2a],
+    folha: [0x0a1e12, 0x14361c, 0x24562a, 0x3e7e34, 0x7ab84a, 0xc8e070],
+    terra: [0x1e120c, 0x3a2418, 0x5a3a26],
+    lata: [0x2a2a34, 0x5a5a66, 0x9a9aa4, 0xdcdce0],
+    azul: [0x0a1430, 0x14306a, 0x2a5aa8, 0x5a90d8, 0xa0d0ff],
+    couro: [0x0e0c10, 0x24202a, 0x3c3644, 0x5e5668],
+    branco: [0x6a6670, 0xa8a4ac, 0xe8e4d8],
+    neon: [0xff3d8b, 0xffa0c8]
+  },
+  // monta paleta e devolve {pal, m(nome)} com os índices de cada rampa
+  pal(nomes) {
+    const pal = [0x0c0a14], idx = {};
+    for (const n of nomes) { idx[n] = []; for (const c of QZ.R[n]) { idx[n].push(pal.length); pal.push(c); } }
+    return { pal, m: (n, a, b) => ({ r: idx[n].slice(a || 0, b === undefined ? undefined : b) }) };
+  },
+  // eixos para pôr um anel (torus) de pé no plano x-y
+  EM_PE: [[1, 0, 0], [0, 0, 1], [0, 1, 0]],
+  DEITADO_X: [[0, 1, 0], [1, 0, 0], [0, 0, 1]]
+};
+module.exports = QZ;

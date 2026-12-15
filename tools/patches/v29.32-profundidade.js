@@ -11,10 +11,13 @@ const rep = (a, b) => {
   s = s.split(a).join(b);
 };
 const graf = fs.readFileSync(path.join(DIR, 'grafite.js'), 'utf8'), prof = fs.readFileSync(path.join(DIR, 'prof.js'), 'utf8');
+// props do Ink Studio: os retângulos do atlas (media/ink/props.json, gerado por tools/ink/assar.py) entram no código
+const inkRects = JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, '../../media/ink/props.json'), 'utf8')));
+const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
-rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, sky: sc, near: nc, mainT: tileSplit(mc),');
+rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
 rep('  drawTiles(g, L.mainT, camX);\n  decalPump(S.mode !== "play");',
   '  drawTiles(g, L.mainT, camX);\n  if (L.prof) {\n    PROF.floor(g, L, camX, oy);\n    g.setTransform(1, 0, 0, 1, -camX, oy);\n    PROF.walls(g, L, camX);\n  }\n  decalPump(S.mode !== "play");');
@@ -24,8 +27,8 @@ console.log('ok v29.32');
 // consertos do mapa: poço da escada, props fora de perk/saída, saídas do tamanho do corpo
 rep('  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n}',
   '  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n  if (typeof PROF !== "undefined") PROF.well(c, col, gapA, gapB);\n}');
-rep('  m.main(mx, RNG(101 + mi), m);', '  PROF.cur = m.id;\n  m.main(mx, RNG(101 + mi), m);');
-rep('  ensurePerks(m);\n  try {\n    SCN.decay(', '  ensurePerks(m);\n  try {\n    PROF.fixMap(m);\n  } catch (e) {\n    console.warn("prof fix", e);\n  }\n  try {\n    SCN.decay(');
+rep('  m.main(mx, RNG(101 + mi), m);', '  PROF.cur = m.id;\n  const INKL = {};\n  m.main(mx, RNG(101 + mi), m);');
+rep('  ensurePerks(m);\n  try {\n    SCN.decay(', '  ensurePerks(m);\n  try {\n    PROF.fixMap(m);\n  } catch (e) {\n    console.warn("prof fix", e);\n  }\n  try {\n    INK.assenta(m, mx, INKL);\n  } catch (e) {\n    console.warn("ink", e);\n  }\n  try {\n    SCN.decay(');
 // saídas de zumbi do tamanho do corpo na Adega: a "porta SAIDA" era uma janela de 44 px a 24 px do chão;
 // agora é um vão do chão até a altura de uma porta (72 px). Janelas do andar de cima viram buraco de 66 px.
 rep('const MAPS = LEVELS.map((L) => L.zones ? genLevelZ(L) : genLevel(L));', `(function () {

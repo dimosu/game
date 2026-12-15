@@ -41,3 +41,21 @@ O motor 2.5D é o módulo `PROF` (`tools/patches/v29.32-profundidade/prof.js`); 
 Grafite e arte de cenário nova são desenhadas por código, pixel a pixel, com rampa de 4 tons
 (sombra, base, luz, brilho), contorno tinta e bloco 3D atrás (profundidade). Não reduzir foto: foto reduzida
 vira chuvisco. Não copiar personagem ou marca conhecida.
+
+## Props 3D em pixel: Ink Studio + acabamento gaussiansplat
+
+Fábrica em `tools/ink/` (Ink Studio da Silicon Jungle, MIT, fixado num commit no `package.json`; roda só na CPU,
+sem placa de vídeo). Primeira vez: `cd tools/ink && npm install`.
+
+1. Cena nova em `tools/ink/cenas/<id>.js` (copie uma existente). Medidas em METROS; `require('./_qz')` dá a câmera
+   igual para todos (1 m = ~40 px, zumbi de 1,8 m = ~75 px) e as rampas de cor da identidade (escuro frio, luz quente).
+   Peças: `S.box(centro, meia-medida, mat, {rd})`, `S.ball`, `S.tube(pontos, r0, r1)`, `S.lathe(base, altura, raio|fn)`,
+   `S.torus(c, R, r, mat, {ax: QZ.EM_PE})`, buraco com `{neg: 1}`, peças que se fundem com `S.grp(k)`.
+2. `python3 tools/ink/assar.py [id ...]` faz: render em pixel nativo (`export-layers --px 1`) -> luz em paleta pela
+   normal (sombra fria, luz quente, cor escolhida de volta na rampa em OKLab sem trocar o matiz) -> linha onde a
+   profundidade salta -> contorno tinta seletivo -> corte, pivô no pé -> `media/ink/props.png` + `props.json`.
+   Prévias 6x em `tools/ink/previa/` (não vão para o jogo).
+3. No jogo: `INK` (patch `v29.32-profundidade/ink.js`) assenta os props no chão de trás de cada cômodo pela tabela
+   `SALAS`, longe de perk, saída, escada, porta, baú, banca e spawn, com sombra de contato. Só nos mapas em `PROF.ON`.
+   `INK.desenha(c, id, x, y, flip)` desenha um prop em qualquer lugar (física, objetos soltos).
+4. Reaplicar o patch (o patch lê `media/ink/props.json`) e conferir com `tools/qa/mapas-25d.js` de dia e de noite.

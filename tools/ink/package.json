@@ -1,0 +1,9 @@
+{
+  "name": "qz-ink",
+  "private": true,
+  "description": "Fábrica de arte do Quebrada Z: cenas do Ink Studio (siliconjungle, MIT) assadas em PNG de pixel art",
+  "scripts": { "assar": "node assar.js" },
+  "dependencies": {
+    "@shapeshift-labs/ink-studio": "github:siliconjungle/shapeshift-labs-ink-studio#508850a873306b981fa2159a014d49a29307da8d"
+  }
+}
