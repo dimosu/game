@@ -78,11 +78,17 @@ const PORTA = (() => {
     passo(d, f, open, dt);
     const st = d.style || "shutter", w = lf.width, h = lf.height, x0 = Math.round(d.x - w / 2), yb = G0;
     const tr = f.sac > 0 ? Math.round(Math.sin(t * 60) * f.sac * 3) : 0; // chacoalhada de explosão
+    // v29.36: fora da tela só a física anda (antes desenhava todas as portas do mapa a cada quadro)
+    const cam = S.camX || 0;
+    if (d.x < cam - 140 || d.x > cam + VW + 140) return true;
     if (st === "door" || st === "gate" || st === "fence") {
       const portao = st !== "door", C = portao ? CFG.portao : CFG.porta, cx = Math.round(d.x);
-      if (portao) muro(g2, cx, yb, w);
+      // muro e porta fechada (tábua fina) mudam pouco: desenho guardado por porta (era ~80 fillRect por quadro)
+      const R2 = (portao ? C.muro : 0) + 40, ox = cx - R2, oy = yb - h - 16, CW = R2 * 2, CH = h + 18, bx = MAPS[S.mi].box ? MAPS[S.mi].box.x : 0;
+      if (portao) g2.drawImage(camada(d, "m" + bx, ox, oy, CW, CH, (x) => muro(x, cx, yb, w)), ox, oy);
       const a = clamp(f.a, 0, 1.12);
-      if (a < 0.04) fina(g2, lf, cx + tr, yb, h, C.fina, portao);
+      if (a < 0.04 && !tr) g2.drawImage(camada(d, "f", ox, oy, CW, CH, (x) => fina(x, lf, cx, yb, h, C.fina, portao)), ox, oy);
+      else if (a < 0.04) fina(g2, lf, cx + tr, yb, h, C.fina, portao);
       else {
         // folha virando de frente: largura cresce da dobradiça (no vão) para o lado de abrir
         const L = f.lado || 1, W = Math.max(C.fina, Math.round(w * a)), hx = cx + L * 2, x = L > 0 ? hx : hx - W;
@@ -120,6 +126,16 @@ const PORTA = (() => {
     return true;
   }
   // porta fechada vista de lado (tábua fina), com as cores da própria folha
+  function camada(d, k, ox, oy, W, H, fn) {
+    const c = d._cc && d._cc.de === S.mi ? d._cc : (d._cc = { de: S.mi });
+    if (!c[k]) {
+      const [cv, x] = mkCanvas(W, H);
+      x.translate(-ox, -oy);
+      fn(x);
+      c[k] = cv;
+    }
+    return c[k];
+  }
   function fina(g2, lf, cx, yb, h, w, ferro) {
     const q = lf._col || (lf._col = lf.getContext("2d").getImageData(lf.width >> 1, 0, 1, lf.height).data), x = cx - (w >> 1);
     g2.fillStyle = "#0c0a10";
