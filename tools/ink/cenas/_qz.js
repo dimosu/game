@@ -17,7 +17,8 @@ const QZ = {
     S.sun = v.map((q) => q / n);
   },
   dist: 6.8, // ~30 px por metro: personagem de 1,75 m tem ~65-70 px no jogo, prop nunca passa dele (pedido do dono)
-  cam: (ty, yaw) => ({ target: [0, ty * QZ.S0(), 0], dist: QZ.dist * (+ENV.QZ_K || 1) / QZ.S, pitch: 0.22, yaw: QZ.yaw(yaw) }),
+  // QZ_PITCH=0: de lado puro, sem ver o teto (carros: pedido do dono 15/12, igual ao carro do cenário)
+  cam: (ty, yaw) => ({ target: [0, ty * QZ.S0(), 0], dist: QZ.dist * (+ENV.QZ_K || 1) / QZ.S, pitch: ENV.QZ_PITCH !== undefined && ENV.QZ_PITCH !== '' ? +ENV.QZ_PITCH : 0.22, yaw: QZ.yaw(yaw) }),
   S0: () => 1,
   // yaw: de que lado a câmera olha (0 = de frente, reto; pedido do dono 15/12. 0.32 = 3/4; Math.PI = de costas)
   fim: (B, ty, o, yaw) => B.finish(Object.assign({ cam: QZ.cam(ty, yaw), detail: 14, dither: 0, radius: 2 }, o || {})),

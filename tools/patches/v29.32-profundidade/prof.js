@@ -13,7 +13,7 @@
 // Cada mapa só liga quando foi revisado com o dono (PROF.ON). Os outros ficam como estavam.
 const PROF = (() => {
   const ON = { adega: 1 };
-  const CFG = { K: 0.7, KB: 0.1, VY: 210 };
+  const CFG = { K: 0.7, KB: 0.1, VY: 210, KW: 0.06, PORTA: 56, pe: 0 };
   // ---- cor: OKLab e rampa que guarda o matiz (porta de makeRamps do pixelart-gaussiansplat) ----
   const toLin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   function oklab(r, g, b) {
@@ -160,29 +160,26 @@ const PROF = (() => {
       }
     }
   }
-  // face lateral das paredes entre cômodos, em coordenadas do mundo (logo depois do cenário principal)
+  // face lateral das paredes entre cômodos, em coordenadas do mundo (logo depois do cenário principal).
+  // v29.33 (pedido do dono): a face fica PRESA na espessura da própria parede. Antes ela saía da parede para o meio
+  // da tela e cobria o bar, a perk e a placa do lado (um quadrado flutuando no vão da porta). Agora a parede vira em
+  // perspectiva só por cima dos próprios pixels: o lado que olha pro meio da tela fica claro e o fundo escurece.
   function walls(g2, L, camX) {
     const P = L.prof;
     if (!P) return;
-    const cx = camX + VW / 2, sb = 1 - CFG.KB, VY = CFG.VY;
+    const cx = camX + VW / 2;
     for (const w of P.walls) {
       if (w.x > camX + VW + 40 || w.x + w.w < camX - 40) continue;
       if (w.id && S.opened[w.id]) continue;
-      const right = w.x > cx, ex = right ? w.x : w.x + w.w, bx = cx + (ex - cx) * sb, n = Math.round(Math.abs(bx - ex));
+      const right = w.x > cx, ex = right ? w.x : w.x + w.w, n = Math.min(w.w, Math.round(Math.abs(ex - cx) * CFG.KW));
       if (n < 1) continue;
-      const yb0 = VY + (w.y - VY) * sb, yb1 = VY + (w.y + w.h - VY) * sb;
       for (let i = 0; i < n; i++) {
-        const t = (i + 0.5) / n, X = right ? ex - 1 - i : ex + i;
-        const y0 = Math.round(w.y + (yb0 - w.y) * t), y1 = Math.round(w.y + w.h + (yb1 - w.y - w.h) * t);
+        const t = (i + 0.5) / n, X = right ? ex + i : ex - 1 - i;
         g2.fillStyle = i === n - 1 ? w.tinta : w.rampa[Math.min(3, t * 4 | 0)];
-        g2.fillRect(X, y0, 1, y1 - y0);
+        g2.fillRect(X, w.y, 1, w.h);
       }
-      // aresta de cima e de baixo da face em tinta (contorno da referência)
       g2.fillStyle = w.tinta;
-      for (let i = 0; i < n; i++) {
-        const t = (i + 0.5) / n, X = right ? ex - 1 - i : ex + i;
-        g2.fillRect(X, Math.round(w.y + (yb0 - w.y) * t), 1, 1);
-      }
+      g2.fillRect(right ? ex : ex - n, w.y, n, 1);
     }
   }
   // sombra de contato: elipse de pixel no chão, menor e mais clara quanto mais alto o corpo está
@@ -209,6 +206,8 @@ const PROF = (() => {
       if (p && !p.dead) LUZ.proj(g2, p.x, p.y, 62);
       for (const q of S.bots || []) if (q && q.x != null && !q.dead && vis(q.x)) LUZ.proj(g2, q.x, q.y, 62);
     }
+    // v29.33: a mancha escura embaixo dos pés saiu (pedido do dono 15/12: "ficou ruim"). CFG.pe = 1 volta com ela.
+    if (!CFG.pe) return;
     for (const z of S.zs) if (z.state !== "dead" && z.state !== "out") shadow(g2, z.x, z.y, z.boss ? 56 : 34);
     const p = S.player;
     if (p && !p.dead) shadow(g2, p.x, p.y, 34);
@@ -217,8 +216,37 @@ const PROF = (() => {
   // ---- consertos do mapa (só nos mapas ligados) ----
   // garrafas e props não ficam por cima de máquina de perk, arma de parede nem saída de zumbi;
   // garrafas e props escuros do primeiro plano saem da frente das saídas e das máquinas
+  // perk e arma de parede longe das portas (pedido do dono 15/12): a folha abre pro lado e a porta de aço é larga,
+  // então nada que o jogador usa fica a menos de CFG.PORTA px do centro da porta. Anda só pra longe da porta, no
+  // mesmo cômodo, sem encostar em outra perk, arma, saída de zumbi, escada ou porta.
+  function longeDaPorta(m) {
+    if (m._portaOk) return;
+    m._portaOk = 1;
+    const D = CFG.PORTA, portas = m.doors.map((d) => d.x);
+    const bw = (b) => { try { return wallBoard(b.w).w; } catch (e) { return 64; } };
+    const itens = [];
+    for (const p of m.perks) if (p.y === G0) itens.push({ o: p, a: () => p.x - 2, b: () => p.x + 34, mv: (d) => { p.x += d; } });
+    for (const b of m.buys) if (b.y === G0) itens.push({ o: b, a: () => b.cx - 10, b: () => b.cx - 6 + bw(b), mv: (d) => { b.x += d; b.cx += d; } });
+    const outros = (it, a, b) => {
+      for (const q of itens) if (q !== it && a < q.b() + 6 && b > q.a() - 6) return true;
+      for (const sp of m.spawns) if (sp.y >= G0 - 4 && a < sp.x + 30 && b > sp.x - 30) return true;
+      for (const r of m.rooms) if (r.stair && a < Math.max(r.stair.fx, r.stair.tx) + 10 && b > Math.min(r.stair.fx, r.stair.tx) - 10) return true;
+      return portas.some((x) => a < x + D && b > x - D);
+    };
+    for (const it of itens) {
+      const a = it.a(), b = it.b(), perto = portas.find((x) => a < x + D && b > x - D);
+      if (perto == null) continue;
+      const r = m.rooms.find((q) => (a + b) / 2 >= q.x0 && (a + b) / 2 < q.x1), dir = (a + b) / 2 < perto ? -1 : 1;
+      for (let d = 4; d <= 200; d += 4) {
+        const A = a + dir * d, B = b + dir * d;
+        if (r && (dir < 0 ? A < r.x0 + 8 : B > r.x1 - 8)) break;
+        if (!outros(it, A, B)) { it.mv(dir * d); break; }
+      }
+    }
+  }
   function fixMap(m) {
     if (!ON[m.id]) return;
+    longeDaPorta(m);
     const keep = [];
     for (const p of m.perks) keep.push([p.x - 14, p.x + 42, p.y]);
     for (const b of m.buys) keep.push([b.cx - 6, b.cx + 70, b.y]);
