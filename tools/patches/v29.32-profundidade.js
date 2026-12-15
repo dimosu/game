@@ -20,10 +20,11 @@ const fisica = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'fisi
 const tempo = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'tempo.js'), 'utf8');
 const anim = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'anim.js'), 'utf8');
 const cartaz = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'cartaz.js'), 'utf8');
+const horda = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'horda.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n' + tempo + '\n' + anim + '\n' + cartaz + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n' + tempo + '\n' + anim + '\n' + cartaz + '\n' + horda + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -233,6 +234,37 @@ rep('  if (p.onGround && p.anim === "Run") {\n    const f2 = p.at | 0;', '  if (
 rep('      const a = b.running ? "Run" : "Walk", RA = RIG_ANIMS[a];', '      const a = b.running ? ANIM.corre(b) : "Walk", RA = RIG_ANIMS[a];');
 rep('    runMult: 1.32,', '    runMult: 1.42,');
 rep('    stamina: { max: 100, drain: 24, regen: 22, delay: 0.6, minToRun: 18, kickCost: 8 }', '    stamina: { max: 100, drain: 11, regen: 28, delay: 0.45, minToRun: 12, kickCost: 8 }');
+// v29.35: cano encostado na parede não atira do outro lado. Se a parede está entre o corpo e a boca do cano,
+// o tiro sai do ponto onde o cano entra na parede (bate nela na hora, com faísca)
+rep('  const gp = gunPoints(p), [mx, my] = gp.muz, pan = (mx - S.cam.x) / VW * 2 - 1;\n  p.recA = rec1;', `  const gp = gunPoints(p);
+  let [mx, my] = gp.muz;
+  {
+    const bx = p.x, by = gp.gy, ux = mx - bx, uy = my - by, L = Math.hypot(ux, uy);
+    if (L > 0.5) {
+      const t = wallT(bx, by, ux / L, uy / L);
+      if (t < L) {
+        const k = Math.max(0, t - 1) / L;
+        mx = bx + ux * k;
+        my = by + uy * k;
+      }
+    }
+  }
+  const pan = (mx - S.cam.x) / VW * 2 - 1;
+  p.recA = rec1;`);
+// v29.35: horda sem empurrão escada acima e no máximo 2 no mesmo espaço (HORDA, horda.js)
+rep(`    const L = ONL.guest() ? [] : S.zs.filter((z) => z.state === "in" && z.onGround);
+    const i0 = M().inner;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+      const a = L[i], b = L[j];
+      if (Math.abs(a.gy - b.gy) > 4) continue;
+      const d = b.x - a.x, min = (a.w + b.w) * CONFIG.crowd.space;
+      if (Math.abs(d) < min) {
+        const push = (min - Math.abs(d)) / 2 * (d >= 0 ? 1 : -1) || (Math.random() < 0.5 ? -0.5 : 0.5);
+        a.x = clamp(a.x - push, i0[0], i0[1]);
+        b.x = clamp(b.x + push, i0[0], i0[1]);
+      }
+    }`, `    const L = ONL.guest() ? [] : S.zs.filter((z) => z.state === "in" && z.onGround);
+    HORDA.passo(L, dt, M().inner, CONFIG.crowd.space);`);
 // versão e cache
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");
