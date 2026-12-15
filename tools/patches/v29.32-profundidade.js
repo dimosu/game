@@ -17,10 +17,11 @@ const eventos = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'eve
 const portas = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'portas.js'), 'utf8');
 const gore = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'gore.js'), 'utf8');
 const fisica = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'fisica.js'), 'utf8');
+const tempo = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'tempo.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n' + tempo + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -151,6 +152,13 @@ rep('  for (const o of S.dynp) {\n    if (o.fuse > 0) {', '  for (const o of S.d
 rep('    PORTA.boom(x, y, r);\n  } catch (e) {}\n', '    PORTA.boom(x, y, r);\n  } catch (e) {}\n  try {\n    FIS.boom(x, y, r);\n  } catch (e) {\n    console.warn("fis", e);\n  }\n');
 // geladeira do fiado (sorteada a cada partida) nunca cai atrás de um prop do primeiro plano
 rep('  for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 158]);\n  for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);', '  for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 158]);\n  for (const f of m.inkFrente || []) if (f.w) occ.push([f.x - f.w / 2 - 8, f.x + f.w / 2 + 8]);\n  for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);');
+// TEMPO: clima chega/vai devagar, céu fecha antes da chuva e abre depois, nuvem passando no sol, leque de raios,
+// sombra de nuvem no chão
+rep('  return { st, SKY, reset, update, sky,', '  return { st, SKY, cloudSpr, tile, reset, update, sky,');
+rep('    st.k += clamp(st.tk - st.k, -dt / 10, dt / 10);\n', '    {\n      const kv = TEMPO.vel();\n      st.k += clamp(st.tk - st.k, -dt / kv, dt / kv);\n    }\n    try {\n      TEMPO.upd(dt, st);\n    } catch (e) {}\n');
+rep('    const s = SKY[p], a = s.rayA * (1 - st.k * (wet() ? 0.75 : st.wx === "sand" ? 0.4 : 0)) * (0.8 + 0.2 * Math.sin(S.t * 0.5));', '    const s = SKY[p], a = s.rayA * (1 - st.k * (wet() ? 0.75 : st.wx === "sand" ? 0.4 : 0)) * (0.8 + 0.2 * Math.sin(S.t * 0.5)) * TEMPO.raio();');
+rep('    if (!QFX.heavyLight()) return;\n    const s = SKY[p], a', '    TEMPO.sombras(g2, m, camX);\n    if (!QFX.heavyLight()) return;\n    const s = SKY[p], a');
+rep('  FXV.sky(g, camX);\n  SCN.draw(g, L, m, camX);', '  FXV.sky(g, camX);\n  TEMPO.ceu(g, camX);\n  SCN.draw(g, L, m, camX);');
 // versão e cache
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");

@@ -90,15 +90,17 @@ const LUZ = (() => {
     if (!on()) return;
     const P = per(), C = CFG.sol[P];
     if (P === "noite" || !C) return;
+    const sv = TEMPO.sol(); // chuva, céu fechado e nuvem passando apagam o sol da janela
+    if (sv < 0.04) return;
     for (const o of m.openings) {
       if (!SOL_K(o)) continue;
       const k = salaI(o.x + o.w / 2);
       if (k < 0 || salas[k].out) continue;
       const x = o.x + o.w / 2;
       if (x - camX < -C.r || x - camX > VW + C.r) continue;
-      all.push({ x: x + C.incl * 18, y: o.y + o.h * 0.6, r: C.r, c: C.c, i: C.i });
+      all.push({ x: x + C.incl * 18, y: o.y + o.h * 0.6, r: C.r, c: C.c, i: C.i * sv });
       const piso = o.y < UP ? UP : G0;
-      all.push({ x: x + C.incl * Math.max(0, piso - o.y - o.h), y: piso - 6, r: C.r * 0.7, c: C.c, i: C.i * 0.55 });
+      all.push({ x: x + C.incl * Math.max(0, piso - o.y - o.h), y: piso - 6, r: C.r * 0.7, c: C.c, i: C.i * 0.55 * sv });
     }
   }
   // feixes de sol (depois da luz, somando cor), em degraus de pixel
@@ -106,7 +108,8 @@ const LUZ = (() => {
     if (!on() || QUAL.tier >= 2) return;
     const P = per(), C = CFG.sol[P];
     if (P === "noite" || !C) return;
-    const m = mapa;
+    const m = mapa, sv = TEMPO.sol() * (1 + 0.6 * TEMPO.depois());
+    if (sv < 0.04) return;
     g2.globalCompositeOperation = "lighter";
     g2.fillStyle = C.c;
     const tw = 0.5 + 0.5 * Math.sin(S.t * 0.7);
@@ -119,7 +122,7 @@ const LUZ = (() => {
       const ytop = o.y + 2, ybot = Math.min(o.y < UP ? UP : G0, o.y + o.h + 150); // feixe de cima para na laje
       // três faixas: borda fraca, miolo mais forte (degraus, sem degradê)
       for (const [enc, al] of [[0, 0.07], [Math.max(2, o.w * 0.22), 0.07 + 0.03 * tw]]) {
-        g2.globalAlpha = al;
+        g2.globalAlpha = Math.min(0.2, al * sv);
         for (let y = ytop; y < ybot; y += 2) {
           const off = (y - ytop) * C.incl, a = Math.max(s.x0, o.x + enc + off), b = Math.min(s.x1, o.x + o.w - enc + off);
           if (b > a) g2.fillRect(Math.round(a), y, Math.round(b - a), 2);
@@ -127,7 +130,7 @@ const LUZ = (() => {
       }
     }
     // poeira no feixe
-    g2.globalAlpha = 0.5;
+    g2.globalAlpha = 0.5 * Math.min(1, sv);
     for (const o of m.openings) {
       if (!SOL_K(o) || o.x > camX + VW || o.x + o.w + 200 < camX) continue;
       const k = salaI(o.x + o.w / 2);
