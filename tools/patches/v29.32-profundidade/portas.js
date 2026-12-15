@@ -1,12 +1,13 @@
 // ===== PORTA (v29.32): portas e portões pagos com física nos mapas em 2.5D.
-// Arte Ink (porta de madeira, portão de ferro de correr, porta de aço de enrolar), de frente.
-// Ao comprar: a porta gira na dobradiça vindo pra frente (mola com tranco no batente), o portão corre pra dentro
-// do muro com inércia e quica no fim, a porta de aço enrola subindo e dá um tranco lá em cima.
+// Jeito Terraria (pedido do dono 15/12): fechada, a porta é uma tábua fina vista de lado no vão; ao comprar ela abre
+// pra frente, virando a folha inteira (arte Ink do jogo) para o lado oposto de quem abriu, com mola e tranco.
+// Portão de ferro na rua: o mesmo, entre dois pilares com murinho dos dois lados (parece portão de verdade).
+// A porta de aço da adega continua enrolando pra cima.
 // Explosão perto balança a porta aberta e chacoalha a fechada.
 const PORTA = (() => {
   const CFG = {
-    porta: { alvo: 1.22, k: 26, amort: 3.2, lim: 1.36, quica: 0.35 },
-    portao: { acel: 260, max: 120, quica: 0.3 },
+    porta: { k: 150, amort: 13, fina: 5 }, // mola da abertura (passa um pouco do fim e volta), largura fechada
+    portao: { k: 110, amort: 11, fina: 5, muro: 46, alto: 30, pilar: 44 },
     aco: { acel: 240, max: 150, quica: 0.25, sobra: 6 }
   };
   const ARTE = { door: "porta.g", gate: "portao.g", fence: "portao.g", shutter: "porta-aco.g" };
@@ -36,32 +37,25 @@ const PORTA = (() => {
     f.sac = Math.max(0, f.sac - dt);
     if (!open) {
       f.a = f.v = f.o = 0;
-      f.ini = f.fim = 0;
+      f.ini = f.fim = f.bateu = 0;
       return;
     }
     const st = d.style || "shutter";
-    if (st === "door") {
-      const C = CFG.porta;
-      if (!f.ini) { f.ini = 1; f.v = 3.2; som("range", d); }
-      f.v += ((C.alvo - f.a) * C.k - f.v * C.amort) * dt;
+    if (st === "door" || st === "gate" || st === "fence") {
+      const C = st === "door" ? CFG.porta : CFG.portao;
+      if (!f.ini) {
+        f.ini = 1;
+        // abre para o lado oposto de quem comprou (jogador mais perto)
+        const p = S.player, lf = folha(d), W = lf ? lf.width + 4 : 30;
+        f.lado = p && p.x > d.x ? -1 : 1;
+        if (livre(d.x, f.lado, W) < W && livre(d.x, -f.lado, W) >= W) f.lado = -f.lado; // nunca abre na frente de perk, arma, loja ou geladeira
+        f.v = 2;
+        som(st === "door" ? "range" : "corre", d);
+      }
+      f.v += ((1 - f.a) * C.k - f.v * C.amort) * dt;
       f.a += f.v * dt;
-      if (f.a > C.lim) {
-        f.a = C.lim;
-        if (f.v > 0.6) { som("bate", d); S.cam.shake = Math.max(S.cam.shake, 1.5); }
-        f.v = -f.v * C.quica;
-      }
+      if (f.a > 1.02 && f.v > 0 && !f.bateu) { f.bateu = 1; som("bate", d); S.cam.shake = Math.max(S.cam.shake, 1.2); }
       if (f.a < 0) { f.a = 0; f.v = Math.abs(f.v) * 0.3; }
-    } else if (st === "gate" || st === "fence") {
-      const C = CFG.portao, w = folha(d) ? folha(d).width - 6 : 32;
-      if (!f.ini) { f.ini = 1; som("corre", d); }
-      if (!f.fim) f.v = Math.min(C.max, f.v + C.acel * dt);
-      f.o += f.v * dt;
-      if (f.o > w) {
-        f.o = w;
-        if (!f.fim) { f.fim = 1; som("bate", d); S.cam.shake = Math.max(S.cam.shake, 2); }
-        f.v = -Math.abs(f.v) * C.quica;
-      }
-      if (f.fim) { f.v += C.acel * 0.6 * dt; if (Math.abs(f.v) < 4 && f.o >= w - 0.5) f.v = 0; }
     } else {
       const C = CFG.aco, h = (folha(d) ? folha(d).height : 76) - C.sobra;
       if (!f.ini) { f.ini = 1; som("enrola", d); }
@@ -84,49 +78,31 @@ const PORTA = (() => {
     passo(d, f, open, dt);
     const st = d.style || "shutter", w = lf.width, h = lf.height, x0 = Math.round(d.x - w / 2), yb = G0;
     const tr = f.sac > 0 ? Math.round(Math.sin(t * 60) * f.sac * 3) : 0; // chacoalhada de explosão
-    if (st === "door") {
-      // vão escuro atrás e batente; a folha gira na dobradiça da esquerda vindo pra frente (coluna a coluna)
-      g2.fillStyle = "#07060a";
-      if (f.a > 0.01) g2.fillRect(x0 + 2, yb - h + 2, w - 4, h - 2);
-      const ca = Math.cos(f.a), sa = Math.sin(f.a);
-      if (f.a < 0.01) g2.drawImage(lf, x0 + tr, yb - h);
-      else for (let u = 0; u < w; u++) {
-        const k = 1 + (u / w) * sa * 0.16, X = Math.round(x0 + u * ca), hh = Math.round(h * k), Y = Math.round(yb + (u / w) * sa * 7);
-        g2.drawImage(lf, u, 0, 1, h, X, Y - hh, 1 + (ca > 0.5 ? 1 : 0), hh);
+    if (st === "door" || st === "gate" || st === "fence") {
+      const portao = st !== "door", C = portao ? CFG.portao : CFG.porta, cx = Math.round(d.x);
+      if (portao) muro(g2, cx, yb, w);
+      const a = clamp(f.a, 0, 1.12);
+      if (a < 0.04) fina(g2, lf, cx + tr, yb, h, C.fina, portao);
+      else {
+        // folha virando de frente: largura cresce da dobradiça (no vão) para o lado de abrir
+        const L = f.lado || 1, W = Math.max(C.fina, Math.round(w * a)), hx = cx + L * 2, x = L > 0 ? hx : hx - W;
+        sombraFolha(g2, x, yb, W);
+        g2.save();
+        if (L < 0) { g2.translate(x + W, 0); g2.scale(-1, 1); g2.drawImage(lf, 0, 0, w, h, 0, yb - h, W, h); }
+        else g2.drawImage(lf, 0, 0, w, h, x, yb - h, W, h);
+        g2.restore();
+        // enquanto gira, a folha fica mais escura (de lado pra luz)
+        if (a < 0.9) {
+          g2.globalAlpha = (0.9 - a) * 0.5;
+          g2.fillStyle = "#08060c";
+          g2.fillRect(x, yb - h, W, h);
+          g2.globalAlpha = 1;
+        }
+        // dobradiça
+        g2.fillStyle = "#14101a";
+        for (const yy of [0.18, 0.8]) g2.fillRect(hx - 1, Math.round(yb - h * yy) - 2, 2, 4);
       }
-      if (f.a > 0.01) {
-        // folha virando pra longe da luz: escurece; borda da espessura na ponta
-        g2.globalAlpha = clamp(sa * 0.38, 0, 0.4);
-        g2.fillStyle = "#08060c";
-        const xe = Math.round(x0 + w * ca);
-        g2.fillRect(x0, yb - h - 4, Math.max(1, xe - x0 + 1), h + 12);
-        g2.globalAlpha = 1;
-        const k = 1 + sa * 0.16, hh = Math.round(h * k), Y = Math.round(yb + sa * 7);
-        g2.fillStyle = "#1a120c";
-        g2.fillRect(xe, Y - hh, 2, hh);
-      }
-      batente(g2, x0, w, h, yb, "#2a1e16");
-      if (d.sign) placa(g2, d.sign, x0 + w + 5 + (d.sign.length * 5 + 5) / 2, yb - h + 22); // na parede, do lado da porta
-      return true;
-    }
-    if (st === "gate" || st === "fence") {
-      // corre pra dentro do muro da esquerda (recorte no vão), tremendo um pixel enquanto anda
-      const o = Math.round(f.o), bal = f.v > 20 ? ((t * 30) | 0) % 2 : 0;
-      g2.save();
-      g2.beginPath();
-      g2.rect(x0, yb - h - 6, w + 1, h + 8);
-      g2.clip();
-      g2.drawImage(lf, x0 - o + tr, yb - h - bal);
-      g2.restore();
-      // trilho e coluna
-      g2.fillStyle = "#1e1c22";
-      g2.fillRect(x0 - 3, yb - h - 4, 3, h + 4);
-      g2.fillRect(x0 + w, yb - h - 4, 3, h + 4);
-      g2.fillStyle = "#6a6e76";
-      g2.fillRect(x0 - 3, yb - h - 4, 1, h + 4);
-      g2.fillRect(x0 + w, yb - h - 4, 1, h + 4);
-      g2.fillStyle = "#2a2c32";
-      g2.fillRect(x0 - 3, yb - 1, w + 6, 2);
+      if (d.sign) placa(g2, d.sign, cx + (f.lado || 1) * -1 * (14 + (d.sign.length * 5 + 5) / 2), yb - h + 22);
       return true;
     }
     // porta de aço: enrola pra cima (mostra a parte de baixo da cortina subindo pra caixa)
@@ -142,6 +118,89 @@ const PORTA = (() => {
     g2.fillRect(x0 - 2, yb - h, 2, h);
     g2.fillRect(x0 + w, yb - h, 2, h);
     return true;
+  }
+  // porta fechada vista de lado (tábua fina), com as cores da própria folha
+  function fina(g2, lf, cx, yb, h, w, ferro) {
+    const q = lf._col || (lf._col = lf.getContext("2d").getImageData(lf.width >> 1, 0, 1, lf.height).data), x = cx - (w >> 1);
+    g2.fillStyle = "#0c0a10";
+    g2.fillRect(x - 1, yb - h - 1, w + 2, h + 1);
+    for (let y = 0; y < h; y++) {
+      const k = y * 4;
+      if (q[k + 3] < 20) continue;
+      g2.fillStyle = `rgb(${q[k]},${q[k + 1]},${q[k + 2]})`;
+      g2.fillRect(x, yb - h + y, w, 1);
+    }
+    g2.globalAlpha = 0.35;
+    g2.fillStyle = "#fff";
+    g2.fillRect(x, yb - h, 1, h);
+    g2.globalAlpha = 0.4;
+    g2.fillStyle = "#000";
+    g2.fillRect(x + w - 1, yb - h, 1, h);
+    g2.globalAlpha = 1;
+    if (ferro) {
+      g2.fillStyle = "#6a6e76";
+      for (let y = yb - h + 4; y < yb - 2; y += 9) g2.fillRect(x, y, w, 1);
+    } else {
+      g2.fillStyle = "#d8b04a";
+      g2.fillRect(x + w - 2, Math.round(yb - h * 0.48), 1, 2); // maçaneta
+    }
+  }
+  function sombraFolha(g2, x, yb, W) {
+    g2.fillStyle = "rgba(6,4,12,.45)";
+    g2.fillRect(x - 1, yb - 1, W + 2, 2);
+  }
+  // espaço livre (px) saindo do vão para o lado L até a primeira perk, arma de parede, loja ou geladeira do fiado
+  function livre(cx, L, max) {
+    const m = MAPS[S.mi], ocup = [];
+    for (const q of m.perks) if (q.y === G0) ocup.push([q.x - 4, q.x + 32]);
+    for (const b of m.buys) if (b.y === G0) ocup.push([b.x - 22, b.x + 22]);
+    for (const sp of m.stallSpots || []) ocup.push([sp.x - 6, sp.x + 150]);
+    if (m.box && m.box.y === G0) ocup.push([m.box.x - 4, m.box.x + BOX_W + 4]);
+    let d = max;
+    for (const [a, b] of ocup) {
+      if (L > 0 && b > cx && a < cx + 2 + max) d = Math.min(d, a - cx - 2);
+      if (L < 0 && a < cx && b > cx - 2 - max) d = Math.min(d, cx - 2 - b);
+    }
+    return Math.max(0, d);
+  }
+  // murinho com pilares dos dois lados do portão de ferro da rua
+  function muro(g2, cx, yb, w) {
+    const C = CFG.portao, R = RNG(cx | 0);
+    for (const L of [-1, 1]) {
+      const mw = Math.min(C.muro, livre(cx, L, C.muro + 10) - 6);
+      const x0 = L > 0 ? cx + 4 : cx - 4 - mw, xp = L > 0 ? cx + 3 : cx - 9;
+      // muro: reboco com tijolo aparecendo, faixa suja embaixo e chapéu em cima
+      if (mw < 10) { pilar(g2, xp, yb, C); continue; }
+      g2.fillStyle = "#151218";
+      g2.fillRect(x0 - 1, yb - C.alto - 1, mw + 2, C.alto + 1);
+      g2.fillStyle = "#8a8174";
+      g2.fillRect(x0, yb - C.alto, mw, C.alto);
+      g2.fillStyle = "#6e665c";
+      g2.fillRect(x0, yb - 6, mw, 6);
+      g2.fillStyle = "#a89f90";
+      g2.fillRect(x0 - 1, yb - C.alto - 3, mw + 2, 3);
+      g2.fillStyle = "#5e5850";
+      g2.fillRect(x0 - 1, yb - C.alto, mw + 2, 1);
+      for (let i = 0; i < 4; i++) {
+        const bx = x0 + 3 + ((R() * Math.max(1, mw - 14)) | 0), by = yb - C.alto + 4 + ((R() * (C.alto - 14)) | 0);
+        g2.fillStyle = "#8a4a32";
+        g2.fillRect(bx, by, 7, 3);
+        g2.fillRect(bx + 3, by + 4, 7, 3);
+        g2.fillStyle = "#6a3626";
+        g2.fillRect(bx, by + 3, 10, 1);
+      }
+      pilar(g2, xp, yb, C);
+    }
+  }
+  function pilar(g2, xp, yb, C) {
+    g2.fillStyle = "#151218";
+    g2.fillRect(xp - 1, yb - C.pilar - 1, 8, C.pilar + 1);
+    g2.fillStyle = "#9a9284";
+    g2.fillRect(xp, yb - C.pilar, 6, C.pilar);
+    g2.fillStyle = "#b8b0a0";
+    g2.fillRect(xp - 1, yb - C.pilar - 3, 8, 3);
+    g2.fillStyle = "#7a7266";
+    g2.fillRect(xp + 4, yb - C.pilar, 2, C.pilar);
   }
   // placa (VIP, STAFF) na parede ao lado da porta: não gira com a folha
   function placa(g2, txt, cx, y) {
@@ -169,7 +228,7 @@ const PORTA = (() => {
       const dx = d.x - x, dist = Math.abs(dx);
       if (dist > r + 60 || Math.abs(y - (G0 - 38)) > 120) continue;
       const f = fx(d), k = 1 - dist / (r + 60);
-      if (S.opened[d.id] && d.style === "door") f.v += (dx < 0 ? -1 : 1) * 4 * k;
+      if (S.opened[d.id] && d.style !== "shutter") f.v -= 3 * k;
       else f.sac = Math.max(f.sac, 0.35 * k);
     }
   }

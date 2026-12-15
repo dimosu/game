@@ -18,10 +18,11 @@ const portas = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'port
 const gore = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'gore.js'), 'utf8');
 const fisica = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'fisica.js'), 'utf8');
 const tempo = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'tempo.js'), 'utf8');
+const anim = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'anim.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n' + tempo + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n' + fisica + '\n' + tempo + '\n' + anim + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -159,6 +160,49 @@ rep('    st.k += clamp(st.tk - st.k, -dt / 10, dt / 10);\n', '    {\n      const
 rep('    const s = SKY[p], a = s.rayA * (1 - st.k * (wet() ? 0.75 : st.wx === "sand" ? 0.4 : 0)) * (0.8 + 0.2 * Math.sin(S.t * 0.5));', '    const s = SKY[p], a = s.rayA * (1 - st.k * (wet() ? 0.75 : st.wx === "sand" ? 0.4 : 0)) * (0.8 + 0.2 * Math.sin(S.t * 0.5)) * TEMPO.raio();');
 rep('    if (!QFX.heavyLight()) return;\n    const s = SKY[p], a', '    TEMPO.sombras(g2, m, camX);\n    if (!QFX.heavyLight()) return;\n    const s = SKY[p], a');
 rep('  FXV.sky(g, camX);\n  SCN.draw(g, L, m, camX);', '  FXV.sky(g, camX);\n  TEMPO.ceu(g, camX);\n  SCN.draw(g, L, m, camX);');
+// ANIM: recarga por arma, 3 chutes, 3 socos, golpes alternados nas armas brancas, zumbis com ritmo/manco/tremor
+rep('  p.magDrop = 0;\n  p.relSnd = 0;\n  SFX.reload();', '  p.magDrop = 0;\n  p.relSnd = 0;\n  p.relS2 = 0;\n  SFX.reload();');
+rep('  const relTilt = p.relT > 0 ? Math.sin(Math.min(1, ph * 1.15) * Math.PI) * 0.6 : 0;', '  const relTilt = p.relT > 0 ? ANIM.tilt(p) : 0;');
+rep('oy = (ns[1] + fs[1]) / 2 + 2 + H.oy + (p.akOff ? 3 : 0), d = H.d - p.kick + bd;', 'oy = (ns[1] + fs[1]) / 2 + 2 + H.oy + (p.akOff ? 3 : 0), d = H.d - p.kick + bd + ANIM.puxa(p);');
+rep('  if (p.relT > 0) {\n    const ph = relPhase(p), belt = [p.x - p.face * 2, p.y - 30];\n    if (ph < 0.35) sup = [lerp(gp.fore[0], belt[0], ph / 0.35), lerp(gp.fore[1], belt[1], ph / 0.35)];\n    else if (ph < 0.7) sup = [lerp(belt[0], gp.mag[0], (ph - 0.35) / 0.35), lerp(belt[1], gp.mag[1], (ph - 0.35) / 0.35)];\n    else sup = [lerp(gp.mag[0], gp.fore[0], (ph - 0.7) / 0.3), lerp(gp.mag[1], gp.fore[1], (ph - 0.7) / 0.3)];\n  }', '  if (p.relT > 0) sup = ANIM.mao(p, gp);');
+rep('  if (p.relT > 0 && relPhase(p) > 0.35 && relPhase(p) < 0.7 && curW(p).id !== "rocket") {\n    P.r(c, 2, 1, 3, 4, "#2a2a30");\n  }', '  if (p.relT > 0 && relPhase(p) > 0.35 && relPhase(p) < 0.7 && ANIM.cartucho(curW(p)) && WEAP[curW(p).id].kind !== "sniper") {\n    P.r(c, 2, 1, 3, 4, "#2a2a30");\n  }');
+rep('  drawHand(c, farH, A, true);\n  const nearH = drawArm(c, gp.ns, gp.hand, A, false);', '  if (!ak) ANIM.item(c, p, sup);\n  drawHand(c, farH, A, true);\n  const nearH = drawArm(c, gp.ns, gp.hand, A, false);');
+rep('    if (curW().id !== "rocket") S.parts.push({ x: gp.mag[0], y: gp.mag[1],', '    if (ANIM.cartucho(curW())) S.parts.push({ x: gp.mag[0], y: gp.mag[1],');
+rep('    if (p.relSnd < 2 && ph > 0.86) {', '    ANIM.som(p, pan);\n    if (p.relSnd < 2 && ph > 0.86) {');
+// chutes: 3 que alternam
+rep('  p.kickT = p.kickMax = K2.time;\n  p.kickHit = false;', '  p.kickV = ((p.kickV | 0) + 1) % 3;\n  p.kickT = p.kickMax = K2.time;\n  p.kickHit = false;');
+rep('    const ph = 1 - p.kickT / p.kickMax, B = RIG_ANIMS.Kick.bounds;\n    a = "Kick";', '    const ph = 1 - p.kickT / p.kickMax, B = RIG_ANIMS.Kick.bounds;\n    a = p.kickV && RIG_ANIMS["Kick" + (p.kickV + 1)] ? "Kick" + (p.kickV + 1) : "Kick";');
+rep('  Melee: { n: 5, phases: ["anticipation", "smear", "hit", "follow", "recover"], fn: function(i) {', `  /* v29.32: pisão de frente (meia altura) */
+  Kick2: { n: 5, phases: ["anticipation", "smear", "hit", "follow", "recover"], bounds: [0, 0.3, 0.42, 0.67, 0.8], fn: function(i) {
+    const f = { x: 56, y: RIG_GA, a: 0 };
+    return [
+      { px: 61, py: 100, ta: 0.08, n: { x: 70, y: 103, a: 1.2 }, f },
+      { px: 61, py: 100, ta: 0.02, n: { x: 78, y: 107, a: 0.9 }, f, smear: 1 },
+      { px: 61, py: 100, ta: -0.04, n: { x: 84, y: 111, a: 0.6 }, f, smear: 2 },
+      { px: 61, py: 100, ta: 0.0, n: { x: 79, y: 113, a: 0.5 }, f },
+      { px: 60, py: 100, ta: -0.04, n: { x: 70, y: 119, a: 0.3 }, f }
+    ][i];
+  } },
+  /* v29.32: chute baixo (canela), corpo inclinado pra frente */
+  Kick3: { n: 5, phases: ["anticipation", "smear", "hit", "follow", "recover"], bounds: [0, 0.3, 0.42, 0.67, 0.8], fn: function(i) {
+    const f = { x: 56, y: RIG_GA, a: 0 };
+    return [
+      { px: 61, py: 101, ta: 0.12, n: { x: 64, y: 112, a: 0.6 }, f },
+      { px: 60, py: 102, ta: 0.2, n: { x: 74, y: 116, a: 0.3 }, f, smear: 1 },
+      { px: 59, py: 103, ta: 0.26, n: { x: 84, y: 119, a: 0.1 }, f, smear: 2 },
+      { px: 60, py: 102, ta: 0.18, n: { x: 78, y: 120, a: 0.2 }, f },
+      { px: 61, py: 100, ta: 0.05, n: { x: 68, y: RIG_GA, a: 0.1 }, f }
+    ][i];
+  } },
+  Melee: { n: 5, phases: ["anticipation", "smear", "hit", "follow", "recover"], fn: function(i) {`);
+// golpes alternados
+rep('  const Mw = MELEE[p.melee];\n  p.melT = p.melMax = Mw.time * (p.perks.corre ? 0.75 : 1);', '  const Mw = MELEE[p.melee];\n  p.melV = ANIM.prox(p.melee, p.melV);\n  p.melT = p.melMax = Mw.time * (p.perks.corre ? 0.75 : 1);');
+rep('function meleePose(k, ph) {\n', 'function meleePose(k, ph) {\n  {\n    const q = ANIM.pose(k, ph);\n    if (q) return q;\n  }\n');
+rep('  const pose = meleePose(k, ph);\n  const dir = (a) => [Math.cos(a) * f2, Math.sin(a)];', '  ANIM.v = p.melT > 0 ? p.melV | 0 : 0;\n  const pose = meleePose(k, ph);\n  const dir = (a) => [Math.cos(a) * f2, Math.sin(a)];');
+rep('  const wd = dir(pose.wa), off2 = pose.two ? [hand[0] - wd[0] * 4, hand[1] - wd[1] * 4] : [fs[0] + f2 * 5, fs[1] + 3];', '  const wd = dir(pose.wa), off2 = pose.far ? [fs[0] + dir(pose.far.ad)[0] * pose.far.r, fs[1] + dir(pose.far.ad)[1] * pose.far.r + 2] : pose.two ? [hand[0] - wd[0] * 4, hand[1] - wd[1] * 4] : [fs[0] + f2 * 5, fs[1] + 3];');
+// zumbis
+rep('  z.at += dt * zAnimFps(z);\n', '  z.at += dt * zAnimFps(z) * ANIM.zvel(z);\n');
+rep('  else fr = (z.at * (s.sub || 1) | 0) % s.n;\n  return [kk, fr, s];', '  else fr = ANIM.zfr(z, s);\n  return [kk, fr, s];');
 // versão e cache
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");
