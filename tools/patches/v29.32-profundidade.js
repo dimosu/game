@@ -15,10 +15,11 @@ const graf = fs.readFileSync(path.join(DIR, 'grafite.js'), 'utf8'), prof = fs.re
 const inkRects = JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, '../../media/ink/props.json'), 'utf8')));
 const eventos = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'eventos.js'), 'utf8');
 const portas = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'portas.js'), 'utf8');
+const gore = fs.readFileSync(path.join(__dirname, 'v29.32-profundidade', 'gore.js'), 'utf8');
 const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n' + eventos + '\n' + portas + '\n' + gore + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
@@ -39,6 +40,31 @@ rep('  SCN.draw(g, L, m, camX);\n  if (!drawRoomBackdrops(', '  SCN.draw(g, L, m
 // portas e portões pagos com física (Ink) nos mapas em 2.5D
 rep('function drawDoor(g2, d, open) {\n', 'function drawDoor(g2, d, open) {\n  if (PORTA.draw(g2, d, open)) return;\n');
 rep('function explode(x, y, r, dmg, pd = 20) {\n', 'function explode(x, y, r, dmg, pd = 20) {\n  try {\n    PORTA.boom(x, y, r);\n  } catch (e) {}\n');
+// desmembramento e cabeça explodindo (GIB): decide na morte, com o quadro que está na tela
+rep('  if (z.hp <= 0) {\n    killZ(z, head, src);\n    head ? SFX.head(pan) : SFX.zdie(pan);', '  if (z.hp <= 0) {\n    try {\n      GIB.morte(z, head, src, hx, hy, S.hitA, S.hitW, dmg);\n    } catch (e) {\n      console.warn("gib", e);\n    }\n    killZ(z, head, src);\n    head ? SFX.head(pan) : SFX.zdie(pan);');
+rep('function drawZ0(c, z) {\n', 'function drawZ0(c, z) {\n  if (z.gib) return;\n');
+rep('  drawAcc(c, z, kk, fr, true);\n  drawZimg(c, VIMG[(z.armor === 0 && ZARM[(ZV[z.v] || {}).acc] ? z.v + "~" : z.v) + ":" + kk] || IMG[kk], kk, fr, z.x, z.y, z.face, a, sc);',
+  '  if (!z.semCab) drawAcc(c, z, kk, fr, true);\n  {\n    const im_ = VIMG[(z.armor === 0 && ZARM[(ZV[z.v] || {}).acc] ? z.v + "~" : z.v) + ":" + kk] || IMG[kk];\n    if (!GIB.semCabeca(c, im_, kk, fr, z, a, sc)) drawZimg(c, im_, kk, fr, z.x, z.y, z.face, a, sc);\n  }');
+rep('  if (a > 0.5) drawAcc(c, z, kk, fr, false);', '  if (a > 0.5 && !z.semCab) drawAcc(c, z, kk, fr, false);');
+rep('  for (const z of S.zs) if (z.state === "dead") drawZ(g, z);\n', '  for (const z of S.zs) if (z.state === "dead") drawZ(g, z);\n  GIB.draw(g);\n');
+// opção no menu, acima da intensidade do sangue
+rep('    <p style="margin:6px 0 8px">Intensidade do sangue</p>', '    <p style="margin:6px 0 8px">Desmembramento</p>\n    <div class="seg" id="desmSeg"><button data-v="off">Desligado</button><button data-v="on">Ligado</button></div>\n    <p class="segNote" id="desmNote"></p>\n    <p style="margin:6px 0 8px">Intensidade do sangue</p>');
+rep('CONFIG.gore = SAVE.d.gore || "normal";\n', `CONFIG.gore = SAVE.d.gore || "normal";
+CONFIG.desmembra = SAVE.d.desmembra || "on";
+function setDesm(v) {
+  CONFIG.desmembra = v;
+  SAVE.d.desmembra = v;
+  SAVE.save();
+  for (const b of document.querySelectorAll("#desmSeg button")) b.classList.toggle("on", b.dataset.v === v);
+  const n = $("desmNote");
+  if (n) n.textContent = v === "on" ? "Tiro na cabeça pode explodir a cabeça; escopeta de perto, sniper, facão e explosão arrancam pedaços. Precisa do sangue ligado." : "Os zumbis morrem inteiros.";
+}
+for (const b of document.querySelectorAll("#desmSeg button")) b.onclick = () => {
+  setDesm(b.dataset.v);
+  SFX.swap();
+};
+setDesm(CONFIG.desmembra);
+`);
 // sons de longe (abafados, baixos): explosão, tiro, fogos, helicóptero
 rep('    thunder() {\n', `    porta(k, pan) {
       if (k === "range") {
