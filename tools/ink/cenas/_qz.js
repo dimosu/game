@@ -4,8 +4,9 @@
 const QZ = {
   H: 128,
   dist: 5.1, // ~40 px por metro (zumbi de 1,8 m = ~75 px no jogo)
-  cam: (ty) => ({ target: [0, ty, 0], dist: QZ.dist, pitch: 0.22, yaw: 0.32 }),
-  fim: (B, ty, o) => B.finish(Object.assign({ cam: QZ.cam(ty), detail: 14, dither: 0, radius: 2 }, o || {})),
+  cam: (ty, yaw) => ({ target: [0, ty, 0], dist: QZ.dist, pitch: 0.22, yaw: yaw === undefined ? 0.32 : yaw }),
+  // yaw: de que lado a câmera olha (0.32 = de frente puxando pra direita; Math.PI + 0.32 = de costas)
+  fim: (B, ty, o, yaw) => B.finish(Object.assign({ cam: QZ.cam(ty, yaw), detail: 14, dither: 0, radius: 2 }, o || {})),
   // rampas (escuro -> claro) em hex. Cada cena monta a paleta com as rampas que usa.
   R: {
     tinta: [0x0c0a14],

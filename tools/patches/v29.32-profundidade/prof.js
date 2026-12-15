@@ -107,8 +107,8 @@ const PROF = (() => {
           base = base.map((c) => c * (1 + v * 0.22));
         }
         if (joint) base = base.map((c) => c * 0.5);
-        // luz: o fundo do piso recebe a luz do cômodo, a frente (perto da câmera) cai para a sombra fria
-        let amb = (1.0 - 0.38 * z) * dk, wr = 0, wg = 0, wb = 0;
+        // luz chapada (o dono não gostou do degradê de frente para trás): a profundidade vem das juntas e das sombras
+        let amb = dk, wr = 0, wg = 0, wb = 0;
         for (const l of lightsF) {
           const dx = (x - l.x) / (l.r * 1.3), dz = z * 1.1 + (G0 - l.y) / 260;
           const w = l.i * Math.max(0, 1 - dx * dx - dz * dz) * (night ? 0.55 : 0.25);

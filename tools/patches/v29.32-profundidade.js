@@ -32,6 +32,8 @@ rep('  lootLights(all);\n', '  lootLights(all);\n  if (luzOn) LUZ.sol(all, m, ca
 rep('    lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);', '    if (luzOn) LUZ.glow(lx, GLOW, l, x, l.y, l.r, camX);\n    else lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);');
 rep('    tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);', '    if (luzOn) LUZ.glow(tx, tintGlow(l.c), l, x, l.y, r, camX);\n    else tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);');
 rep('  PROF.shadows(g);\n', '  PROF.shadows(g);\n  LUZ.raios(g, camX);\n');
+// primeiro plano do Ink (sofá de costas etc.) depois dos personagens, antes da luz
+rep('  g.setTransform(1, 0, 0, 1, 0, 0);\n  lights(g, m, L, camX);', '  g.setTransform(1, 0, 0, 1, 0, oy);\n  INK.frente(g, camX);\n  g.setTransform(1, 0, 0, 1, 0, 0);\n  lights(g, m, L, camX);');
 console.log('ok v29.32');
 // consertos do mapa: poço da escada, props fora de perk/saída, saídas do tamanho do corpo
 rep('  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n}',

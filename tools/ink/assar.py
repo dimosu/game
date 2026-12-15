@@ -84,6 +84,9 @@ def assar(cena, tmp):
     pal = [(c, oklab(c)) for c in sorted(cores)]
     pal_t = pal + [(TINTA, oklab(TINTA))]
     L = LUZ
+    cam = json.load(open(os.path.join(out, 'layers.json')))['frames'][0]['camera']['view']
+    if cam[10] < 0:  # câmera de costas: a luz vem do lado de quem olha
+        L = (-L[0], L[1], -L[2])
     ln = math.sqrt(sum(v * v for v in L))
     L = tuple(v / ln for v in L)
     novo = Image.new('RGBA', (W, H), (0, 0, 0, 0))
