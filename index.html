@@ -15016,6 +15016,7 @@ function freeFloorSlots(m, room) {
   for (const p of m.perks) if (p.y === G0) occ.push([p.x - 8, p.x + 36]);
   for (const b of m.barricades) if (b.y === G0 && b.dir === 0) occ.push([b.x - 22, b.x + 22]);
   for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 158]);
+  for (const f of m.inkFrente || []) if (f.w) occ.push([f.x - f.w / 2 - 8, f.x + f.w / 2 + 8]);
   for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);
   for (const pl of m.plats) if (pl !== m.floor && !pl.st && pl.y > G0 - 60) occ.push([pl.x1 - 4, pl.x2 + 4]);
   for (const f2 of m.foot || []) occ.push([f2[0] - 4, f2[1] + 4]);
@@ -22113,7 +22114,7 @@ for (const m of MAPS) try { PROF.fixMap(m); } catch (e) { console.warn("prof fix
 // O atlas media/ink/props.png sai de `python3 tools/ink/assar.py`. Aqui eles são assentados no chão de trás de cada
 // cômodo (no canvas principal, então a luz do mapa já pega neles), sem cobrir perk, saída, escada, porta, baú ou banca.
 const INK = (() => {
-  const R = {"banqueta":[254,157,14,24,7,23],"banqueta.e":[269,157,14,24,7,23],"banqueta.p1":[124,157,14,26,7,25],"barril.amarelo":[219,86,20,31,10,30],"barril.azul":[240,86,20,31,10,30],"barril.ferrugem":[261,86,20,31,10,30],"barril.verde":[282,86,20,31,10,30],"barril.vermelho":[303,86,20,31,10,30],"botijao":[447,157,14,22,7,21],"cadeira":[367,86,16,30,8,29],"cadeira.amarelo":[384,86,16,30,8,29],"cadeira.amarelo.lado":[401,86,17,30,8,29],"cadeira.azul":[419,86,16,30,8,29],"cadeira.azul.lado":[436,86,17,30,8,29],"cadeira.branco":[454,86,16,30,8,29],"cadeira.branco.lado":[471,86,17,30,8,29],"cadeira.verde":[489,86,16,30,8,29],"cadeira.verde.lado":[0,126,17,30,8,29],"cadeira.vermelho":[18,126,16,30,8,29],"cadeira.vermelho.lado":[35,126,17,30,8,29],"caixa":[141,185,18,16,9,15],"caixa-som":[351,126,22,27,11,26],"caixa.amarelo":[160,185,18,16,9,15],"caixa.azul":[179,185,18,16,9,15],"caixa.verde":[198,185,18,16,9,15],"caixa.vermelho":[217,185,18,16,9,15],"carrinho":[284,157,44,23,22,22],"carro":[381,0,114,48,57,47],"carro.p1":[262,0,118,51,59,50],"engradado":[213,157,18,25,9,24],"engradado.e":[232,157,21,25,10,24],"engradado.p1":[374,126,21,27,10,26],"engradado.p2":[293,126,21,29,10,28],"galao":[60,185,14,20,7,19],"galao.e":[75,185,14,20,7,19],"galao.p1":[462,157,12,22,6,21],"galao.p2":[329,157,14,23,7,22],"garrafas-chao":[236,185,27,12,13,11],"garrafas-chao.e":[264,185,11,12,5,11],"garrafas-chao.p1":[276,185,22,12,11,11],"luminaria":[299,185,12,10,6,9],"mesa-baixa":[344,157,30,23,15,22],"mesa-bar":[110,86,24,34,12,33],"mesa-domino":[139,157,44,26,22,25],"mesinha":[396,126,32,27,16,26],"mesinha.e":[429,126,34,27,17,26],"mesinha.p1":[315,126,35,29,17,28],"mesinha.p2":[53,126,38,30,19,29],"planta":[93,86,16,36,8,35],"planta.p1":[18,86,12,38,6,37],"planta.p2":[0,86,17,39,8,38],"pneu":[375,157,32,23,16,22],"pneu.p1":[184,157,28,26,14,25],"porta":[206,0,26,71,13,70],"porta-aco":[233,0,28,69,14,68],"porta-aco.g":[45,0,32,79,16,78],"porta.g":[119,0,28,78,14,77],"porta.lata.g":[177,0,28,78,14,77],"porta.roxo.g":[148,0,28,78,14,77],"portao":[78,0,40,78,20,77],"portao.g":[0,0,44,85,22,84],"saco-lixo":[90,185,26,20,13,19],"saco-lixo.e":[117,185,23,19,11,18],"saco-lixo.p1":[0,185,24,21,12,20],"samambaia":[25,185,34,21,17,20],"samambaia.p1":[475,157,36,22,18,21],"samambaia.p2":[408,157,38,23,19,22],"sinuca":[92,126,78,30,39,29],"sofa":[171,126,60,30,30,29],"sofa-costas":[0,157,60,27,30,26],"sofa-costas.p1":[61,157,62,27,31,26],"sofa.e":[135,86,60,33,30,32],"sofa.lado":[31,86,30,37,15,36],"sofa.roxo":[232,126,60,30,30,29],"sofa.roxo.lado":[62,86,30,37,15,36],"tambor":[324,86,20,31,10,30],"tambor.e":[345,86,21,31,10,30],"tambor.p1":[196,86,22,32,11,31]}; // id: [x, y, w, h, pivôX, pivôY]
+  const R = {"banqueta":[250,157,14,24,7,23],"banqueta.e":[265,157,14,24,7,23],"banqueta.p1":[165,157,14,26,7,25],"barril.amarelo":[346,86,20,31,10,30],"barril.azul":[262,86,20,31,10,30],"barril.ferrugem":[325,86,20,31,10,30],"barril.verde":[304,86,20,31,10,30],"barril.vermelho":[283,86,20,31,10,30],"botijao":[443,157,14,22,7,21],"cadeira":[367,86,16,30,8,29],"cadeira.amarelo":[151,126,16,30,8,29],"cadeira.amarelo.lado":[300,126,17,30,8,29],"cadeira.azul":[117,126,16,30,8,29],"cadeira.azul.lado":[264,126,17,30,8,29],"cadeira.branco":[134,126,16,30,8,29],"cadeira.branco.lado":[282,126,17,30,8,29],"cadeira.verde":[168,126,16,30,8,29],"cadeira.verde.lado":[318,126,17,30,8,29],"cadeira.vermelho":[100,126,16,30,8,29],"cadeira.vermelho.lado":[246,126,17,30,8,29],"caixa":[141,185,18,16,9,15],"caixa-som":[394,126,22,27,11,26],"caixa.amarelo":[160,185,18,16,9,15],"caixa.azul":[198,185,18,16,9,15],"caixa.verde":[217,185,18,16,9,15],"caixa.vermelho":[179,185,18,16,9,15],"carrinho":[280,157,44,23,22,22],"carro":[383,0,114,48,57,47],"carro.p1":[262,0,120,50,60,49],"engradado":[209,157,18,25,9,24],"engradado.e":[228,157,21,25,10,24],"engradado.p1":[35,157,21,27,10,26],"engradado.p2":[336,126,21,29,10,28],"galao":[60,185,14,20,7,19],"galao.e":[102,185,14,20,7,19],"galao.p1":[495,157,12,22,6,21],"galao.p2":[428,157,14,23,7,22],"garrafas-chao":[236,185,27,12,13,11],"garrafas-chao.e":[264,185,11,12,5,11],"garrafas-chao.p1":[276,185,22,12,11,11],"luminaria":[299,185,12,10,6,9],"mesa-baixa":[325,157,30,23,15,22],"mesa-bar":[110,86,24,34,12,33],"mesa-domino":[120,157,44,26,22,25],"mesinha":[417,126,32,27,16,26],"mesinha.e":[0,157,34,27,17,26],"mesinha.p1":[358,126,35,29,17,28],"mesinha.p2":[61,126,38,30,19,29],"planta":[93,86,16,36,8,35],"planta.p1":[18,86,12,38,6,37],"planta.p2":[0,86,17,39,8,38],"pneu":[356,157,32,23,16,22],"pneu.p1":[180,157,28,26,14,25],"porta":[206,0,26,71,13,70],"porta-aco":[233,0,28,69,14,68],"porta-aco.g":[45,0,32,79,16,78],"porta.g":[119,0,28,78,14,77],"porta.lata.g":[177,0,28,78,14,77],"porta.roxo.g":[148,0,28,78,14,77],"portao":[78,0,40,78,20,77],"portao.g":[0,0,44,85,22,84],"saco-lixo":[75,185,26,20,13,19],"saco-lixo.e":[117,185,23,19,11,18],"saco-lixo.p1":[35,185,24,21,12,20],"samambaia":[0,185,34,21,17,20],"samambaia.p1":[458,157,36,22,18,21],"samambaia.p2":[389,157,38,23,19,22],"sinuca":[384,86,78,30,39,29],"sofa":[0,126,60,30,30,29],"sofa-costas":[450,126,60,27,30,26],"sofa-costas.p1":[57,157,62,27,31,26],"sofa.e":[135,86,60,33,30,32],"sofa.lado":[31,86,30,37,15,36],"sofa.roxo":[185,126,60,30,30,29],"sofa.roxo.lado":[62,86,30,37,15,36],"tambor":[219,86,20,31,10,30],"tambor.e":[240,86,21,31,10,30],"tambor.p1":[196,86,22,32,11,31]}; // id: [x, y, w, h, pivôX, pivôY]
   const im = new Image();
   let ok = 0;
   im.onload = () => {
@@ -22212,8 +22213,14 @@ const INK = (() => {
     m.inkFrente = [];
     // no primeiro plano só importa não tapar o que o jogador precisa ver: perk, arma de parede, baú, saída e porta
     const occF = [];
-    for (const p of m.perks) if (p.y === G0) occF.push([p.x - 10, p.x + 44]);
-    for (const b of m.buys) if (b.y === G0) occF.push([b.cx - 24, b.cx + 70]);
+    // perk (geladeira colorida), arma de parede e loja (barraca) ficam sempre livres na frente, com folga
+    for (const p of m.perks) if (p.y === G0) occF.push([p.x - 26, p.x + 54]);
+    for (const b of m.buys) if (b.y === G0) {
+      const G = GUNSPR[b.w], hw = G ? Math.round(G.w * (G.w > 28 ? 1 : 2) / 2) + 16 : 40;
+      occF.push([b.x - hw, b.x + hw], [b.cx - 24, b.cx + 70]);
+    }
+    for (const sp of m.stallSpots || []) occF.push([sp.x - 20, sp.x + 164]);
+    for (const n of m.npcs || []) if (n.y === G0) occF.push([n.x - 24, n.x + 24]);
     for (const sp of m.spawns) if (sp.y >= G0 - 4) occF.push([sp.x - 30, sp.x + 30]);
     for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
     for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
@@ -22230,7 +22237,7 @@ const INK = (() => {
         if (!occF.some((k) => c < k[1] && c + w > k[0])) { best = c; break; }
       }
       if (best != null) occF.push([best, best + w]);
-      if (best != null) m.inkFrente.push({ id, x: best + w / 2, j });
+      if (best != null) m.inkFrente.push({ id, x: best + w / 2, j, w });
     }
     for (const [id, cx] of postos) (m.foot = m.foot || []).push([cx - R[id][4], cx - R[id][4] + R[id][2]]);
     // sangue velho: no chão de trás vai assado no cenário; no da frente entra na lista do primeiro plano

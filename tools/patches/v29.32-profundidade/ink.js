@@ -101,8 +101,14 @@ const INK = (() => {
     m.inkFrente = [];
     // no primeiro plano só importa não tapar o que o jogador precisa ver: perk, arma de parede, baú, saída e porta
     const occF = [];
-    for (const p of m.perks) if (p.y === G0) occF.push([p.x - 10, p.x + 44]);
-    for (const b of m.buys) if (b.y === G0) occF.push([b.cx - 24, b.cx + 70]);
+    // perk (geladeira colorida), arma de parede e loja (barraca) ficam sempre livres na frente, com folga
+    for (const p of m.perks) if (p.y === G0) occF.push([p.x - 26, p.x + 54]);
+    for (const b of m.buys) if (b.y === G0) {
+      const G = GUNSPR[b.w], hw = G ? Math.round(G.w * (G.w > 28 ? 1 : 2) / 2) + 16 : 40;
+      occF.push([b.x - hw, b.x + hw], [b.cx - 24, b.cx + 70]);
+    }
+    for (const sp of m.stallSpots || []) occF.push([sp.x - 20, sp.x + 164]);
+    for (const n of m.npcs || []) if (n.y === G0) occF.push([n.x - 24, n.x + 24]);
     for (const sp of m.spawns) if (sp.y >= G0 - 4) occF.push([sp.x - 30, sp.x + 30]);
     for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
     for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
@@ -119,7 +125,7 @@ const INK = (() => {
         if (!occF.some((k) => c < k[1] && c + w > k[0])) { best = c; break; }
       }
       if (best != null) occF.push([best, best + w]);
-      if (best != null) m.inkFrente.push({ id, x: best + w / 2, j });
+      if (best != null) m.inkFrente.push({ id, x: best + w / 2, j, w });
     }
     for (const [id, cx] of postos) (m.foot = m.foot || []).push([cx - R[id][4], cx - R[id][4] + R[id][2]]);
     // sangue velho: no chão de trás vai assado no cenário; no da frente entra na lista do primeiro plano

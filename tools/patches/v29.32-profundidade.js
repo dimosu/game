@@ -149,6 +149,8 @@ rep('    hurtZ(z, K2.dmg, false, "melee", p.face, z.x - p.face * 4, z.y - z.h * 
 rep('  if (o.k === "gas" || o.k === "barrel") {\n    o.hp -= dmg >= 999 ? 9 : 1;', '  if (o.k === "gas" || o.k === "barrel") {\n    try {\n      FIS.tiro(o, hx, dmg);\n    } catch (e) {}\n    o.hp -= dmg >= 999 ? 9 : 1;');
 rep('  for (const o of S.dynp) {\n    if (o.fuse > 0) {', '  for (const o of S.dynp) {\n    try {\n      FIS.updDyn(o, dt);\n    } catch (e) {\n      console.warn("fis", e);\n    }\n    if (o.fuse > 0) {');
 rep('    PORTA.boom(x, y, r);\n  } catch (e) {}\n', '    PORTA.boom(x, y, r);\n  } catch (e) {}\n  try {\n    FIS.boom(x, y, r);\n  } catch (e) {\n    console.warn("fis", e);\n  }\n');
+// geladeira do fiado (sorteada a cada partida) nunca cai atrás de um prop do primeiro plano
+rep('  for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 158]);\n  for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);', '  for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 158]);\n  for (const f of m.inkFrente || []) if (f.w) occ.push([f.x - f.w / 2 - 8, f.x + f.w / 2 + 8]);\n  for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);');
 // versão e cache
 s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.32'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Adega em 2.5D: chão em perspectiva, paredes com espessura, sombras e grafites novos'");
