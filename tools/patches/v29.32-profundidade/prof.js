@@ -196,7 +196,17 @@ const PROF = (() => {
     g2.fillRect(Math.round(x - W / 2 + 3), gy + 2, W - 6, 1);
   }
   function shadows(g2) {
-    if (!ON[MAPS[S.mi].id]) return;
+    const m = MAPS[S.mi];
+    if (!ON[m.id]) return;
+    // sombra projetada pela luz (LUZ) antes da de contato; só quem está na tela
+    if (typeof LUZ !== "undefined") {
+      LUZ.prep(m);
+      const cx = S.camX || 0, vis = (x) => x > cx - 80 && x < cx + VW + 80;
+      for (const z of S.zs) if (z.state !== "dead" && z.state !== "out" && vis(z.x)) LUZ.proj(g2, z.x, z.y, z.boss ? 96 : 66);
+      const p = S.player;
+      if (p && !p.dead) LUZ.proj(g2, p.x, p.y, 62);
+      for (const q of S.bots || []) if (q && q.x != null && !q.dead && vis(q.x)) LUZ.proj(g2, q.x, q.y, 62);
+    }
     for (const z of S.zs) if (z.state !== "dead" && z.state !== "out") shadow(g2, z.x, z.y, z.boss ? 40 : 24);
     const p = S.player;
     if (p && !p.dead) shadow(g2, p.x, p.y, 24);

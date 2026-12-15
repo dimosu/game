@@ -13,16 +13,25 @@ const rep = (a, b) => {
 const graf = fs.readFileSync(path.join(DIR, 'grafite.js'), 'utf8'), prof = fs.readFileSync(path.join(DIR, 'prof.js'), 'utf8');
 // props do Ink Studio: os retângulos do atlas (media/ink/props.json, gerado por tools/ink/assar.py) entram no código
 const inkRects = JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, '../../media/ink/props.json'), 'utf8')));
+const luz = fs.readFileSync(path.join(DIR, 'luz.js'), 'utf8');
 const ink = fs.readFileSync(path.join(DIR, 'ink.js'), 'utf8').replace('__INK_RECTS__', inkRects);
 // grafites: gera o atlas novo logo depois das funções do GRAF
-rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n// ===== SCN (v27.3): cenário de fundo por código.');
+rep('// ===== SCN (v27.3): cenário de fundo por código.', graf + '\n' + prof + '\n' + ink + '\n' + luz + '\n// ===== SCN (v27.3): cenário de fundo por código.');
 // montagem: depois do cenário principal pronto (antes de virar blocos)
 rep('  const L = { sky: sc, near: nc, mainT: tileSplit(mc),', '  const L0 = { prof: null };\n  try {\n    PROF.build(m, L0, mc, per);\n  } catch (e) {\n    console.warn("prof", e);\n  }\n  const L = { prof: L0.prof, inkMiss: INKL.inkMiss, sky: sc, near: nc, mainT: tileSplit(mc),');
 // desenho: chão em perspectiva e paredes logo depois do cenário principal; sombras antes dos personagens
 rep('  drawTiles(g, L.mainT, camX);\n  decalPump(S.mode !== "play");',
   '  drawTiles(g, L.mainT, camX);\n  if (L.prof) {\n    PROF.floor(g, L, camX, oy);\n    g.setTransform(1, 0, 0, 1, -camX, oy);\n    PROF.walls(g, L, camX);\n  }\n  decalPump(S.mode !== "play");');
 // sombras depois da luz (a luz soma cor e apagaria a sombra), só no piso à frente dos pés
-rep('  lights(g, m, L, camX);\n  drawCandles(g, camX);', '  lights(g, m, L, camX);\n  drawCandles(g, camX);\n  g.setTransform(1, 0, 0, 1, -camX, oy);\n  PROF.shadows(g);\n  g.setTransform(1, 0, 0, 1, 0, 0);');
+// (e depois do reflexo do chão molhado, que copiava a tela por cima e lavava a sombra)
+rep('  FXV.ground(g, m, camX);\n  g.setTransform(1, 0, 0, 1, -camX, oy);\n', '  FXV.ground(g, m, camX);\n  g.setTransform(1, 0, 0, 1, -camX, oy);\n  PROF.shadows(g);\n');
+// LUZ: escuro de dentro de casa, lâmpada acesa de dia dentro, sol pelas aberturas, luz presa no cômodo
+rep('  lx.fillRect(0, 0, VW, VH);\n  lx.globalCompositeOperation = "destination-out";', '  lx.fillRect(0, 0, VW, VH);\n  const luzOn = LUZ.on();\n  if (luzOn) LUZ.amb(lx, m, camX, A, dk);\n  lx.globalCompositeOperation = "destination-out";');
+rep('    let i = l.i * lampK;', '    let i = l.i * (luzOn ? LUZ.lampK(l, lampK) : lampK);');
+rep('  lootLights(all);\n', '  lootLights(all);\n  if (luzOn) LUZ.sol(all, m, camX);\n');
+rep('    lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);', '    if (luzOn) LUZ.glow(lx, GLOW, l, x, l.y, l.r, camX);\n    else lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);');
+rep('    tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);', '    if (luzOn) LUZ.glow(tx, tintGlow(l.c), l, x, l.y, r, camX);\n    else tx.drawImage(tintGlow(l.c), x - r, l.y - r, r * 2, r * 2);');
+rep('  PROF.shadows(g);\n', '  PROF.shadows(g);\n  LUZ.raios(g, camX);\n');
 console.log('ok v29.32');
 // consertos do mapa: poço da escada, props fora de perk/saída, saídas do tamanho do corpo
 rep('  P.r(c, gapA, UP, 2, 10, shade(col, -0.4));\n  P.r(c, gapB - 2, UP, 2, 10, shade(col, -0.4));\n}',

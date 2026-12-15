@@ -68,7 +68,12 @@ const INK = (() => {
       }
     }
     postos.sort((a, b) => R[a[0]][3] - R[b[0]][3]);
-    for (const [id, cx] of postos) desenha(mx, id, cx, BASE);
+    for (const [id, cx] of postos) {
+      try {
+        LUZ.assada(mx, m, cx, BASE, R[id][3], Math.round(R[id][2] * 0.8));
+      } catch (e) {}
+      desenha(mx, id, cx, BASE);
+    }
     m.inkProps = postos;
     for (const [id, cx] of postos) (m.foot = m.foot || []).push([cx - R[id][4], cx - R[id][4] + R[id][2]]);
   }

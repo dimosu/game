@@ -43,6 +43,8 @@ const DEV = { pc: { width: 1366, height: 768 }, celular: { width: 844, height: 3
       await p.waitForTimeout(3500);
       for (let k = 0; k < xs.length; k++) {
         await p.evaluate((x) => { S.player.x = x; S.player.y = G0; S.zs.length = 0; S.cam.x = Math.max(0, x - VW / 2); }, xs[k]);
+        // QA_JS: código opcional rodado antes de cada foto (o retorno sai no console), para conferir estado
+        if (process.env.QA_JS) console.log(dn, id, xs[k], JSON.stringify(await p.evaluate(process.env.QA_JS)));
         await p.waitForTimeout(700);
         await p.screenshot({ path: `${OUT}/${dn}-${id}-${k + 1}.png` });
       }
