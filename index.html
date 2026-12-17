@@ -2239,6 +2239,54 @@ body.stuOn #stuOpen{display:none}
   .stuCanvasW{min-height:300px}
 }
 </style>
+<style id="gpImCss">
+/* ==== CONTROLE IMERSÃO v29.40: HUD com os botões do controle, ícones PlayStation/Xbox ==== */
+#gpHud{position:fixed;right:max(14px,var(--sar));bottom:calc(54px * var(--auto,1) + var(--sab,0px) + 12px);z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-family:var(--fy,monospace);color:#fff;text-shadow:2px 2px 0 #000;transition:opacity .35s}
+#gpHud.hidden{display:none}
+#gpHud .gr{display:flex;gap:4px;justify-content:flex-end}
+#gpHud .fc{display:grid;grid-template-columns:auto auto auto;grid-template-areas:". t ." "q . o" ". x .";gap:3px 4px;align-items:center;justify-items:center}
+#gpHud .fc [data-k=TRI]{grid-area:t}#gpHud .fc [data-k=SQ]{grid-area:q}#gpHud .fc [data-k=O]{grid-area:o}#gpHud .fc [data-k=X]{grid-area:x}
+.gk{display:inline-flex;align-items:center;gap:2px;background:rgba(10,8,12,.66);border:2px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.45);padding:2px 6px 2px 3px;font-size:10px;line-height:1;letter-spacing:.3px;white-space:nowrap;transition:opacity .3s,border-color .2s,transform .15s}
+.gk em{font-style:normal}
+.gk b{color:#ffd84a;margin-left:3px}
+.gk b:empty{display:none}
+.gk .gpB{margin-right:3px;min-width:18px;height:18px;font-size:11px}
+.gk.off{opacity:.32}
+.gk.cd .gpB{filter:grayscale(1) brightness(.6)}
+.gk.press{transform:translateY(2px) scale(.94);border-color:#fff}
+.gk.hot{opacity:1!important;border-color:#ffd84a;background:rgba(60,44,6,.82);animation:gkHot .8s steps(2) infinite}
+.gk.hot.red{border-color:#ff5a4a;background:rgba(70,10,8,.82)}
+.gk.hot.grn{border-color:#7dff6a;background:rgba(14,50,10,.82)}
+@keyframes gkHot{50%{box-shadow:0 0 12px rgba(255,216,74,.75),2px 2px 0 rgba(0,0,0,.45)}}
+#gpHud.gpDim .gk:not(.hot):not(.press){opacity:.2}
+#gpHud.gpDim .gk.press{opacity:.85}
+#gpHud .tip{font-size:11px;background:rgba(10,8,12,.8);border:2px solid #000;padding:3px 7px;color:#ffd84a}
+#gpHud .tip.no{display:none}
+/* selos nos pedaços do HUD que já existem */
+body.gpHudOn #nadeChip,body.gpHudOn #pauseBtn,body.gpHudOn #nokia,body.gpHudOn .slots{position:relative}
+body.gpHudOn #nadeChip::after,body.gpHudOn #pauseBtn::after,body.gpHudOn #nokia::after,body.gpHudOn .slots::after{position:absolute;top:-9px;right:-6px;z-index:3;font:800 9px/1 system-ui,sans-serif;color:#fff;background:#2a2630;border:2px solid #000;border-radius:4px;padding:2px 4px;pointer-events:none;text-shadow:none}
+body.gpHudOn #nadeChip::after{content:"L1"}
+body.gpHudOn #pauseBtn::after{content:"OPTIONS";right:-4px}
+body.gpHudOn #nokia::after{content:"TOUCHPAD";top:auto;bottom:-8px;right:4px}
+body.gpHudOn .slots::after{content:"△ TROCA";background:#38c890;color:#04140c;right:auto;left:50%;top:-13px;transform:translateX(-50%)}
+body.gpXb.gpHudOn #nadeChip::after{content:"LB"}
+body.gpXb.gpHudOn #pauseBtn::after{content:"MENU"}
+body.gpXb.gpHudOn #nokia::after{content:"SEGURA VIEW"}
+body.gpXb.gpHudOn .slots::after{content:"Y TROCA";background:#f2c230}
+body.gpHudOn #gpHint{display:none!important}
+/* Xbox: A verde, B vermelho, X azul, Y amarelo */
+body.gpXb .gpB.x{background:#3fae49}body.gpXb .gpB.o{background:#e8413c}body.gpXb .gpB.q{background:#3d7bff}body.gpXb .gpB.t{background:#f2c230;color:#1a1400}
+body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
+/* ajustes */
+#gpSet .seg button{min-width:0}
+#gpSet .gpTry{margin-top:8px}
+@media (max-height:520px){
+  #gpHud{gap:2px;bottom:calc(54px * var(--auto,1) + var(--sab,0px) + 6px)}
+  #gpHud .fc{gap:2px 3px}
+  .gk{font-size:8px;padding:1px 3px 1px 1px;border-width:1px}
+  .gk .gpB{min-width:14px;height:14px;font-size:8px;margin-right:2px;border-width:1px}
+}
+</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -2705,8 +2753,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.38';
-const QZ_NOTE='Zumbis rápidos e ferais agora passam na frente dos lentos em vez de ficarem presos atrás';
+const QZ_VERSION='29.40';
+const QZ_NOTE='Controle mais imersivo: cada tiro, explosão e golpe treme diferente, e os botões do controle aparecem na tela';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -39047,6 +39095,257 @@ document.addEventListener("visibilitychange", () => {
   setTimeout(() => { if (NET.logged) checkAdmin(); }, 2500);
   if (/[?&]estudio\b/.test(location.search)) setTimeout(open, 1500);
   window.STUDIO = { open, close, register, fetchCatalog, st, SL, palOf, toItem };
+})();
+</script>
+<script>
+/* ==== CONTROLE IMERSÃO v29.40: vibração por evento, HUD com os botões do controle, ícones PlayStation/Xbox ====
+   Fica por cima do controle da v29.22 (window.GPAD) sem mexer nele:
+   1) Vibração: cada coisa da partida tem a sua tremida (tiro por tipo de arma, dano pela força do golpe,
+      explosão pela distância, coração batendo com pouca vida, trovão, chefe, recarga, abate, cabeça...).
+      No Xbox (Chrome/Edge) o tiro também treme o gatilho R2. Força em AJUSTES > Controle.
+   2) HUD de botões: no canto direito, os botões do controle com o que cada um faz agora. Acende o que
+      importa na hora (recarrega com pouca bala, seringa com pouca vida, levantar parceiro, loja na compra)
+      e afunda quando aperta. "Quando precisa" deixa tudo apagadinho depois do começo e só acende o que importa.
+   3) Ícones: troca ✕○□△/L1/R1 por A B X Y/LB/RB quando o controle é de Xbox (ou pela escolha em AJUSTES).
+   4) Conserta: segurar □ levanta o parceiro caído no co-op (antes só pelo toque); no Xbox, segurar VIEW abre o Okia. */
+(function () {
+  const G = window.GPAD;
+  if (!G) return;
+  const B = { X: 0, O: 1, SQ: 2, TRI: 3, L1: 4, R1: 5, L2: 6, R2: 7, CREATE: 8, OPT: 9, L3: 10, R3: 11, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15 };
+  const KEY = 'qz_gp';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const OPT = Object.assign({ vib: 'media', hud: 'auto', ico: 'auto' }, saved);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(OPT)); } catch (e) {} };
+  const VIB = { off: 0, fraca: 0.45, media: 0.75, forte: 1 };
+  const CFG = { introT: 12000, beatLow: 0.3, beatCrit: 0.15 };
+  G.opt = OPT;
+  G.rumbleLog = [];
+
+  // ---------- qual controle ----------
+  function padNow() {
+    try { const ps = [...navigator.getGamepads()]; return ps.find((q) => q && q.index === G.lastPad) || ps.find(Boolean) || null; } catch (e) { return null; }
+  }
+  function styleOf(p) {
+    if (OPT.ico === 'ps' || OPT.ico === 'xb') return OPT.ico;
+    return p && /xbox|xinput|045e|x-box/i.test(p.id || '') ? 'xb' : 'ps';
+  }
+  const XB = { '✕': 'A', '○': 'B', '□': 'X', '△': 'Y', L1: 'LB', R1: 'RB', L2: 'LT', R2: 'RT', CREATE: 'VIEW', OPTIONS: 'MENU', TOUCHPAD: 'VIEW (SEGURA)', L: 'LS', R: 'RS' };
+  function relabel(st) {
+    for (const e of document.querySelectorAll('.gpB')) {
+      if (e.dataset.ps == null) e.dataset.ps = e.textContent;
+      const t = st === 'xb' ? XB[e.dataset.ps] || e.dataset.ps : e.dataset.ps;
+      if (e.textContent !== t) e.textContent = t;
+    }
+  }
+
+  // ---------- vibração ----------
+  const R = { until: 0, lvl: 0 };
+  function rumble(name, ms, strong, weak, o) {
+    o = o || {};
+    const k = VIB[OPT.vib] || 0;
+    if (!k || (!G.on && !o.force) || document.hidden) return false;
+    const now = performance.now(), lvl = Math.max(strong, weak);
+    if (!o.force && now < R.until && lvl < R.lvl * 0.8) return false; // não corta uma tremida mais forte no meio
+    const p = padNow();
+    if (!p) return false;
+    const d = Math.max(16, Math.min(1500, ms | 0));
+    R.until = now + d; R.lvl = lvl;
+    G.rumbleLog.unshift({ name, ms: d, strong: +(strong * k).toFixed(2), weak: +(weak * k).toFixed(2), t: Math.round(now) });
+    G.rumbleLog.length = Math.min(G.rumbleLog.length, 40);
+    try {
+      const va = p.vibrationActuator;
+      if (va && va.playEffect) {
+        const fx = va.effects || [va.type];
+        const tr = (o.lt || o.rt) && fx && fx.indexOf && fx.indexOf('trigger-rumble') >= 0;
+        const par = { startDelay: 0, duration: d, strongMagnitude: Math.min(1, strong * k), weakMagnitude: Math.min(1, weak * k) };
+        if (tr) { par.leftTrigger = Math.min(1, (o.lt || 0) * k); par.rightTrigger = Math.min(1, (o.rt || 0) * k); }
+        const r = va.playEffect(tr ? 'trigger-rumble' : 'dual-rumble', par);
+        r && r.catch && r.catch(() => {});
+      } else if (p.hapticActuators && p.hapticActuators[0] && p.hapticActuators[0].pulse) p.hapticActuators[0].pulse(Math.min(1, lvl * k), d);
+    } catch (e) {}
+    return true;
+  }
+  G.rumble = rumble;
+  // a tremida genérica da v29.22 (vibe) sai do controle: agora cada evento tem a sua. No celular sem controle segue igual.
+  window.vibe = function (ms) {
+    try { if (!G.on && S.input.touch && navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  };
+  // tiro: [ms, grave, agudo, gatilho R2]
+  const SHOT = { pistol: [45, 0.18, 0.5, 0.35], smg: [32, 0.16, 0.42, 0.25], rifle: [48, 0.36, 0.45, 0.45], lmg: [48, 0.42, 0.45, 0.5], shotgun: [130, 0.9, 0.5, 0.9], sniper: [160, 0.95, 0.6, 1], rocket: [220, 1, 0.4, 1], ray: [70, 0.05, 0.75, 0.3] };
+  const wrap = (o, k, after) => { const f = o && o[k]; if (typeof f !== 'function' || f.__gpw) return; const w = function () { const r = f.apply(this, arguments); try { after.apply(this, arguments); } catch (e) {} return r; }; w.__gpw = 1; o[k] = w; };
+  wrap(window, 'explode', (x, y, r) => {
+    const p = S.player; if (!p || !G.wasPlay) return;
+    const dist = Math.hypot(x - p.x, y - (p.y - 30)), f = Math.max(0, Math.min(1, 1 - dist / ((r || 60) * 3 + 260)));
+    if (f > 0.04) rumble('explosao', 180 + 320 * f, 0.35 + 0.65 * f, 0.25 + 0.5 * f);
+  });
+  if (typeof SFX !== 'undefined') {
+    wrap(SFX, 'thunder', () => { if (G.wasPlay) rumble('trovao', 420, 0.32, 0.06); });
+    wrap(SFX, 'bossGrowl', (pan, big) => { if (G.wasPlay) rumble('chefe', big ? 520 : 300, big ? 0.85 : 0.55, 0.15); });
+    wrap(SFX, 'buy', () => { if (G.on) rumble('compra', 70, 0.1, 0.55); });
+    wrap(SFX, 'deny', () => { if (G.on) rumble('nega', 50, 0.35, 0); });
+    wrap(SFX, 'power', () => { if (G.wasPlay) rumble('poder', 180, 0.3, 0.65); });
+    wrap(SFX, 'perk', () => { if (G.on) rumble('perk', 260, 0.45, 0.45); });
+    wrap(SFX, 'kaboom', () => { if (G.wasPlay) rumble('nuke', 900, 1, 0.8); });
+  }
+
+  // ---------- estado da partida a cada quadro (o que mudou vira tremida) ----------
+  const P = { on: false };
+  function track(now) {
+    const p = S.player;
+    if (!p) { P.on = false; return; }
+    const w = typeof curW === 'function' ? curW(p) : null;
+    const st = {
+      shotN: S.shotN | 0, hp: p.hp, down: p.down > 0, dead: !!p.dead, relT: p.relT || 0, mag: w ? w.mag : 0,
+      kills: S.stats ? S.stats.kills | 0 : 0, head: S.stats ? S.stats.head | 0 : 0, melT: p.melT || 0, kickT: p.kickT || 0, dodgeT: p.dodgeT || 0, round: S.round | 0, p
+    };
+    if (P.on && P.p === p) {
+      if (st.shotN > P.shotN && w) {
+        const W = WEAP[w.id] || {}, s = SHOT[W.kind] || SHOT.pistol;
+        rumble('tiro:' + (W.kind || '?'), s[0], s[1], s[2], { rt: s[3] });
+      }
+      if (st.dead && !P.dead) rumble('morreu', 900, 1, 1, { force: 0 });
+      else if (st.down && !P.down) rumble('caiu', 600, 1, 0.6);
+      else if (st.hp < P.hp - 0.5 && !st.dead) {
+        const f = Math.max(0.25, Math.min(1, (P.hp - st.hp) / (p.maxHp || 150) * 4));
+        rumble('dano', 90 + 170 * f, 0.55 + 0.45 * f, 0.4);
+      }
+      if (st.relT > 0 && P.relT <= 0) rumble('recarga', 26, 0.05, 0.28);
+      if (st.relT <= 0 && P.relT > 0 && st.mag > P.mag) rumble('pente', 45, 0.28, 0.5);
+      if (st.head > P.head) rumble('cabeca', 40, 0.12, 0.7);
+      else if (st.kills > P.kills) rumble('abate', 28, 0.22, 0.35);
+      if (st.melT > 0 && P.melT <= 0) rumble('golpe', 55, 0.4, 0.22);
+      if (st.kickT > 0 && P.kickT <= 0) rumble('chute', 80, 0.55, 0.25);
+      if (st.dodgeT > 0 && P.dodgeT <= 0) rumble('esquiva', 70, 0.12, 0.38);
+      if (st.round > P.round && st.round > 0) rumble('onda', 480, 0.32, 0.12);
+    }
+    // coração batendo com pouca vida: tum-tum, mais rápido quando está por um fio
+    const fr = p.maxHp ? p.hp / p.maxHp : 1;
+    if (!st.dead && !st.down && fr < CFG.beatLow && G.wasPlay) {
+      const per = fr < CFG.beatCrit ? 720 : 1050;
+      if (!P.beat || now >= P.beat) { P.beat = now + per; P.beat2 = now + 170; rumble('coracao', 70, 0.42, 0); }
+      if (P.beat2 && now >= P.beat2) { P.beat2 = 0; rumble('coracao', 60, 0.28, 0); }
+    } else P.beat = 0;
+    Object.assign(P, st, { on: true });
+  }
+
+  // ---------- HUD com os botões ----------
+  const gl = (k) => ({ X: '<i class="gpB x">✕</i>', O: '<i class="gpB o">○</i>', SQ: '<i class="gpB q">□</i>', TRI: '<i class="gpB t">△</i>' }[k] || '<i class="gpB r">' + k + '</i>');
+  const ENTRIES = [
+    ['sh', 'L2', 'GOLPE'], ['sh', 'L1', 'GRANADA'], ['sh', 'R1', 'RECARGA'], ['sh', 'R2', 'ATIRA'],
+    ['fc', 'TRI', 'TROCA'], ['fc', 'SQ', 'USA'], ['fc', 'O', 'ESQUIVA'], ['fc', 'X', 'PULA'],
+    ['dp', '↑', 'SERINGA'], ['dp', 'R3', 'CHUTE']
+  ];
+  const BTN = { L2: B.L2, L1: B.L1, R1: B.R1, R2: B.R2, TRI: B.TRI, SQ: B.SQ, O: B.O, X: B.X, '↑': B.UP, R3: B.R3 };
+  let hud = null;
+  const E = {};
+  function build() {
+    hud = document.createElement('div');
+    hud.id = 'gpHud'; hud.className = 'hidden';
+    hud.innerHTML = '<div class="tip no"></div><div class="gr sh"></div><div class="fc"></div><div class="gr dp"></div>';
+    for (const [g, k, t] of ENTRIES) {
+      const s = document.createElement('span');
+      s.className = 'gk'; s.dataset.k = k === '↑' ? 'UP' : k;
+      s.innerHTML = gl(k) + '<em>' + t + '</em><b></b>';
+      hud.querySelector('.' + g).appendChild(s);
+      E[k] = { el: s, em: s.querySelector('em'), b: s.querySelector('b'), last: '' };
+    }
+    document.body.appendChild(hud);
+  }
+  function set(k, label, num, cls) {
+    const e = E[k], key = label + '|' + num + '|' + cls;
+    if (e.last === key) return;
+    e.last = key;
+    e.em.textContent = label;
+    e.b.textContent = num == null ? '' : String(num);
+    e.el.className = 'gk' + (cls ? ' ' + cls : '');
+  }
+  function hudPaint(now, p, pad) {
+    const pl = S.player, buy = S.buyPhase && S.buyPhase.active;
+    const w = curW(pl), mel = typeof melEq === 'function' && melEq(pl);
+    let wm = 0;
+    try { wm = mel ? 0 : wst(w).mag; } catch (e) {}
+    const low = !mel && w && w.res > 0 && w.mag <= Math.max(1, Math.ceil(wm * 0.25));
+    const press = (n) => !!(pad && pad.buttons[n] && (pad.buttons[n].pressed || pad.buttons[n].value > 0.35));
+    const pr = (k, c) => (c || '') + (press(BTN[k]) ? ' press' : '');
+    set('R2', mel ? 'BATE' : 'ATIRA', null, pr('R2'));
+    set('R1', 'RECARGA', null, pr('R1', mel || !w || (w.res <= 0) ? 'off' : low ? 'hot' : ''));
+    const nn = pl.nades ? pl.nades[pl.nadeSel] | 0 : 0;
+    set('L1', pl.nadeSel === 'molotov' ? 'MOLOTOV' : 'GRANADA', nn, pr('L1', nn ? '' : 'off'));
+    set('L2', 'GOLPE', null, pr('L2', pl.melT > 0 ? 'cd' : ''));
+    set('TRI', buy ? 'LOJA' : 'TROCA', null, pr('TRI', buy ? 'hot' : ''));
+    const rev = S.revNear, act = !document.getElementById('bAct').classList.contains('hidden');
+    set('SQ', rev ? 'LEVANTA ' + (rev.name || '').toUpperCase().slice(0, 10) : act ? 'USA / COMPRA' : 'USA', null, pr('SQ', rev ? 'hot grn' : act ? 'hot' : ''));
+    set('O', 'ESQUIVA', null, pr('O', pl.dodgeCd > 0 ? 'cd' : ''));
+    set('X', 'PULA', null, pr('X'));
+    const fr = pl.maxHp ? pl.hp / pl.maxHp : 1;
+    set('↑', 'SERINGA', pl.syr | 0, pr('↑', !pl.syr ? 'off' : pl.syrCd > 0 ? 'cd' : fr < 0.4 ? 'hot grn' : ''));
+    set('R3', 'CHUTE', null, pr('R3', pl.kickCd > 0 ? 'cd' : ''));
+    const tip = buy ? gl('OPTIONS') + 'COMEÇA A ONDA' : '';
+    const te = hud.firstChild;
+    if (te.dataset.h !== tip) { te.dataset.h = tip; te.innerHTML = tip; te.classList.toggle('no', !tip); }
+    hud.classList.toggle('gpDim', OPT.hud === 'auto' && now > G.hudUntil && !buy);
+  }
+
+  // ---------- AJUSTES > Controle ----------
+  function settingsUI() {
+    if (document.getElementById('gpSet')) return;
+    const ref = document.getElementById('bHudEd');
+    if (!ref || !ref.parentElement) return;
+    const d = document.createElement('div');
+    d.id = 'gpSet';
+    const seg = (o, list) => '<div class="seg" data-o="' + o + '">' + list.map(([v, t]) => '<button data-v="' + v + '">' + t + '</button>').join('') + '</div>';
+    d.innerHTML = '<p style="margin:10px 0 6px">Controle (PS5, Xbox, PC)</p>' +
+      '<p style="margin:6px 0 6px;opacity:.85">Vibração</p>' + seg('vib', [['off', 'Desligada'], ['fraca', 'Fraca'], ['media', 'Média'], ['forte', 'Forte']]) +
+      '<p style="margin:8px 0 6px;opacity:.85">Botões do controle na tela</p>' + seg('hud', [['on', 'Sempre'], ['auto', 'Quando precisa'], ['off', 'Esconder']]) +
+      '<p style="margin:8px 0 6px;opacity:.85">Ícones dos botões</p>' + seg('ico', [['auto', 'Automático'], ['ps', 'PlayStation'], ['xb', 'Xbox']]) +
+      '<div class="row gpTry" style="justify-content:center"><button class="btn alt" id="gpTryB">Testar vibração</button></div><p class="segNote" id="gpSetNote"></p>';
+    ref.parentElement.parentElement.insertBefore(d, ref.parentElement);
+    const paintSeg = () => { for (const s of d.querySelectorAll('.seg')) for (const b of s.querySelectorAll('button')) b.classList.toggle('on', OPT[s.dataset.o] === b.dataset.v); };
+    for (const s of d.querySelectorAll('.seg')) for (const b of s.querySelectorAll('button')) b.onclick = () => {
+      OPT[s.dataset.o] = b.dataset.v; save(); paintSeg();
+      try { SFX.click && SFX.click(); } catch (e) {}
+      if (s.dataset.o === 'vib' && b.dataset.v !== 'off') rumble('teste', 220, 0.6, 0.6, { force: 1 });
+    };
+    d.querySelector('#gpTryB').onclick = () => {
+      const ok = rumble('teste', 160, 0.3, 0.7, { force: 1 });
+      if (ok) setTimeout(() => rumble('teste', 380, 1, 0.4, { force: 1 }), 260);
+      const n = document.getElementById('gpSetNote');
+      n.textContent = !padNow() ? 'Nenhum controle conectado. Liga o controle e aperta um botão.' : OPT.vib === 'off' ? 'A vibração está desligada.' : ok ? 'Tremeu? Se não tremeu, este navegador não deixa o site vibrar o controle.' : '';
+    };
+    paintSeg();
+  }
+
+  // ---------- laço ----------
+  G.hudUntil = 0;
+  let wasPlay = false, rT = 0, stLast = '', viewT = 0, viewDone = false, viewOk = false;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    try {
+      const pad = G.on ? padNow() : null, st = styleOf(pad || padNow());
+      document.body.classList.toggle('gpXb', st === 'xb');
+      if (st !== stLast || now - rT > 500) { rT = now; stLast = st; relabel(st); settingsUI(); }
+      const play = !!G.wasPlay && typeof S !== 'undefined' && !!S.player;
+      if (play && !wasPlay) G.hudUntil = now + CFG.introT;
+      wasPlay = play;
+      const showHud = play && G.on && OPT.hud !== 'off';
+      document.body.classList.toggle('gpHudOn', showHud);
+      if (showHud && !hud) build();
+      if (hud) hud.classList.toggle('hidden', !showHud);
+      if (play) {
+        track(now);
+        if (showHud) hudPaint(now, S.player, pad);
+        if (pad && S.revNear) S.input.rev = !!(pad.buttons[B.SQ] && pad.buttons[B.SQ].pressed);
+      } else P.on = false;
+      // Xbox não tem touchpad: segurar VIEW (que abre os perks ao apertar) abre o Okia
+      const v = pad && st === 'xb' && pad.buttons[B.CREATE] && pad.buttons[B.CREATE].pressed;
+      if (v) {
+        if (!viewT) { viewT = now; viewOk = play; }
+        else if (viewOk && !viewDone && now - viewT > 550) { viewDone = true; try { UI.perkMenu(false); UI.phoneOpen(); } catch (e) {} }
+      } else { viewT = 0; viewDone = false; viewOk = false; }
+    } catch (e) { if (!G._ie) { G._ie = 1; console.warn('gp imersão', e); } }
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
