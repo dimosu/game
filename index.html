@@ -96,7 +96,7 @@ body.playing #qzVer{display:none}
 .ntFoot{display:flex;gap:6px;padding-top:6px;border-top:1px solid #2e2838;flex:0 0 auto}
 .ntFoot button{flex:1;font:800 12px/1 var(--fs);padding:9px 6px;color:#bdb6cc;background:#221d2b;border:2px solid #000;box-shadow:inset 0 0 0 1px #3a3446;cursor:pointer}
 #ntPop{position:fixed;left:50%;top:calc(var(--sat) + 8px);z-index:46;width:max-content;max-width:min(440px,90vw);transform:translate(-50%,-140%);transition:transform .28s cubic-bezier(.2,.9,.3,1.2);display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;padding:6px 14px 6px 6px;background:#1d1826;border:2px solid #000;box-shadow:inset 0 0 0 1px #4a4458,inset 0 -3px 0 #ffd84a,4px 4px 0 rgba(0,0,0,.5);font-family:var(--fs);color:#f2ede2;cursor:pointer}
-#ntPop.in{transform:translate(-50%,0)}
+#ntPop.in{transform:translate(-50%,0)}@media (max-height:380px){#touch .tbtn.none .lb{opacity:0}}#ntPop:empty,#ntPop:not(.in){visibility:hidden}#ntPop.in{visibility:visible}
 #ntPop.nr2{box-shadow:inset 0 0 0 1px #4a4458,inset 0 -3px 0 #c46cff,0 0 18px rgba(196,108,255,.45),4px 4px 0 rgba(0,0,0,.5)}
 #ntPop.nr3{box-shadow:inset 0 0 0 1px #5a4a18,inset 0 -3px 0 #ffb82e,0 0 22px rgba(255,184,46,.5),4px 4px 0 rgba(0,0,0,.5)}
 #ntPop .ntIc{width:42px;height:42px}
@@ -2396,7 +2396,7 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
     <button id="bPlay" class="bigPlay yo">JOGAR</button>
     <div class="tRow"><button class="btn alt yo" id="bProfile">PERFIL</button><button class="btn alt yo" id="bRank">RANKING</button><button class="btn alt yo hidden" id="bFriends">AMIGOS<i class="fdBadge hidden" id="fdBadge">0</i></button><button class="btn alt yo hidden" id="bOnline">ONLINE</button><button class="btn alt yo ecoOn" id="bEco">PASSE</button><button class="btn alt yo" id="bChar">PERSONAGEM</button><button class="btn alt yo" id="bMShop">LOJA</button><button class="btn alt yo" id="bZc" aria-label="Comprar Z-Coin"><i class="ic zc"></i>Z-COIN</button><button class="btn alt yo" id="bSet">AJUSTES</button></div>
   </div>
-  <div class="tMarcus"><canvas id="tAvatar" width="40" height="40"></canvas><div class="tmTx"><b class="yo" id="tName">VOCÊ</b><span class="lvl yo">NIVEL <i id="tLvl">1</i></span><div class="xp"><i id="tXp"></i></div><p>Recorde: onda <b id="tBest">0</b> · Mortos: <b id="tKills2">0</b></p></div></div>
+  <div class="tMarcus"><canvas id="tAvatar" width="40" height="40"></canvas><div class="tmTx"><b class="yo" id="tName">VOCÊ</b><span class="lvl yo">NÍVEL <i id="tLvl">1</i></span><div class="xp"><i id="tXp"></i></div><p>Recorde: onda <b id="tBest">0</b> · Mortos: <b id="tKills2">0</b></p></div></div>
   <button id="bHelp" class="yo">AJUDA</button>
   <button id="bFeed" class="yo">FEEDBACK</button>
   <button id="ntBell" aria-label="Notificações"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000" d="M6 1h4v1h2v1h1v6h1v2h1v2H1v-2h1V9h1V3h1V2h2z"/><path fill="#ffd84a" d="M6 2h4v1h2v6h1v2h1v1H2v-1h1V9h1V3h2z"/><path fill="#fff4b8" d="M5 4h1v4H5z"/><path fill="#b8861a" d="M11 4h1v5h1v2h-2z"/><path fill="#000" d="M6 13h4v1H9v1H7v-1H6z"/><path fill="#ffd84a" d="M7 13h2v1H7z"/></svg><i class="hidden" id="ntBadge">0</i></button>
@@ -2429,7 +2429,7 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
 </div>
 
 <div id="roulette" class="screen shadeFull hidden">
-  <div class="rlWrap"><div class="rlHead">horario da partida</div><div class="rlCards" id="rlCards"></div><div class="rlRes" id="rlRes"></div></div>
+  <div class="rlWrap"><div class="rlHead">horário da partida</div><div class="rlCards" id="rlCards"></div><div class="rlRes" id="rlRes"></div></div>
 </div>
 
 <div id="login" class="screen shadeFull hidden">
@@ -2519,7 +2519,7 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
 <div id="profile" class="screen shadeFull hidden">
   <div class="panel wide">
     <h3 class="yo">PERFIL</h3>
-    <div class="pfTop"><canvas id="pfAvatar" width="64" height="64"></canvas><div class="pfTx"><b class="yo" id="pfName">VOCÊ</b><p id="pfTitle">Sobrevivente da quebrada</p><span class="lvl yo">NIVEL <i id="pfLvl">1</i></span><div class="xp big"><i id="pfXp"></i></div><p id="pfXpTx"></p></div></div>
+    <div class="pfTop"><canvas id="pfAvatar" width="64" height="64"></canvas><div class="pfTx"><b class="yo" id="pfName">VOCÊ</b><p id="pfTitle">Sobrevivente da quebrada</p><span class="lvl yo">NÍVEL <i id="pfLvl">1</i></span><div class="xp big"><i id="pfXp"></i></div><p id="pfXpTx"></p></div></div>
     <div class="lvRoadH">CAMINHO DO NÍVEL <small>cada nível libera algo</small></div>
     <div class="lvRoad" id="pfRoad"></div>
     <div class="stats" id="pfStats"></div>
@@ -2558,7 +2558,7 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
 <div id="how" class="screen shadeFull hidden">
   <div class="panel" id="help">
     <h3 class="yo">AJUDA</h3>
-    <div class="hlTabs" id="hlTabs"><button data-p="0" class="on">BOTOES</button><button data-p="1">ONDAS</button><button data-p="2">DICAS</button></div>
+    <div class="hlTabs" id="hlTabs"><button data-p="0" class="on">BOTÕES</button><button data-p="1">ONDAS</button><button data-p="2">DICAS</button></div>
     <div class="hlPage on" data-p="0"><div class="hlShot"><div class="hlImg" id="hlImg"><img id="hlShotImg" alt="Tela do jogo com os botões numerados"></div><div class="hlList" id="hlList"></div></div></div>
     <div class="hlPage" data-p="1"><div class="hlText">
       <div class="hlFlow"><span class="b">PAUSA</span><span>▶</span><span class="a">ONDA 1</span><span>▶</span><span class="b">PAUSA</span><span>▶</span><span class="a">ONDA 2 · mercador chega</span><span>▶</span><span class="b">PAUSA · loja abre</span></div>
@@ -2626,14 +2626,14 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
     <p style="margin:10px 0 6px">Resgatar código</p>
     <div class="row codeRow"><input id="codeIn" type="text" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite o código" aria-label="Código"><button class="btn alt" id="codeOk">Resgatar</button></div>
     <p class="segNote" id="codeMsg"></p>
-    <div class="credits"><b class="yo">CREDITOS</b>
+    <div class="credits"><b class="yo">CRÉDITOS</b>
       <p>Produção de áudio: <b>od1um</b></p>
       <p>Desenvolvimento e visuais: <b>Amplitude Lab</b></p></div>
     <div class="row" style="justify-content:center;margin-top:8px"><button class="btn yo" id="bSetOk">OK</button></div>
   </div>
 </div>
 <div id="sim" class="screen shadeFull hidden">
-  <div class="panel wide"><h3 class="yo">SIMULACAO</h3><p>Jogador médio, sem renderizar. Ajuste os valores no CONFIG e rode de novo.</p><div id="simOut" class="simOut"></div>
+  <div class="panel wide"><h3 class="yo">SIMULAÇÃO</h3><p>Jogador médio, sem renderizar. Ajuste os valores no CONFIG e rode de novo.</p><div id="simOut" class="simOut"></div>
   <div class="row" style="justify-content:center;margin-top:8px"><button class="btn alt yo" id="bSimRun">RODAR</button><button class="btn yo" id="bSimOk">VOLTAR</button></div></div>
 </div>
 <button id="devBtn" class="hidden" aria-label="Menu do modo de teste">DEV</button>
@@ -2694,7 +2694,7 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
     <div id="sumBox"><div class="sumH yo">RESUMO DA PARTIDA</div>
       <div class="sumG"><div class="sumC" id="sumCombat"></div><div class="sumC" id="sumLife"></div><div class="sumC" id="sumCash"></div>
         <div class="sumC sumR"><div class="sumK">ARMA FAVORITA</div><div id="sumFav"><canvas></canvas><b></b><small></small></div><div class="sumK">PERKS</div><div id="sumPerks"></div></div></div></div>
-    <div class="ovLvl"><span class="lvl yo">NIVEL <i id="ovLvl">1</i></span><div class="xp big"><i id="ovXp"></i></div><p id="ovXpTx"></p></div>
+    <div class="ovLvl"><span class="lvl yo">NÍVEL <i id="ovLvl">1</i></span><div class="xp big"><i id="ovXp"></i></div><p id="ovXpTx"></p></div>
     <div id="unlockMsg"></div>
     <div class="row" style="justify-content:center"><button class="btn yo" id="bAgain">DE NOVO</button><button class="btn alt yo" id="bMenu">MENU</button></div>
   </div>
@@ -2753,8 +2753,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.40';
-const QZ_NOTE='Controle mais imersivo: cada tiro, explosão e golpe treme diferente, e os botões do controle aparecem na tela';
+const QZ_VERSION='29.41';
+const QZ_NOTE='Jogo mais leve no celular e mais liso no PC: qualidade escolhida pelo aparelho, acentos nas placas e correções';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -3056,8 +3056,6 @@ function mkCanvas(w2, h) {
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 const FONT = {
   A: [14, 17, 17, 31, 17, 17, 17],
-  "\xC3": [13, 22, 14, 17, 31, 17, 17],
-  "\xDA": [2, 4, 17, 17, 17, 17, 14],
   B: [30, 17, 17, 30, 17, 17, 30],
   C: [14, 17, 16, 16, 16, 17, 14],
   D: [30, 17, 17, 17, 17, 17, 30],
@@ -3103,8 +3101,34 @@ const FONT = {
   " ": [0, 0, 0, 0, 0, 0, 0],
   "+": [0, 4, 4, 31, 4, 4, 0],
   "'": [4, 4, 8, 0, 0, 0, 0],
-  "&": [12, 18, 20, 8, 21, 18, 13]
+  "&": [12, 18, 20, 8, 21, 18, 13],
+  // v29.41: símbolos que faltavam (antes viravam espaço: "MIRANTE ->" saía "MIRANTE -")
+  "<": [2, 4, 8, 16, 8, 4, 2],
+  ">": [8, 4, 2, 1, 2, 4, 8],
+  ",": [0, 0, 0, 0, 12, 4, 8],
+  "(": [2, 4, 8, 8, 8, 4, 2],
+  ")": [8, 4, 2, 2, 2, 4, 8],
+  "%": [24, 25, 2, 4, 8, 19, 3],
+  "#": [10, 10, 31, 10, 31, 10, 10],
+  "=": [0, 0, 31, 0, 31, 0, 0],
+  "*": [0, 21, 14, 31, 14, 21, 0],
+  '"': [10, 10, 0, 0, 0, 0, 0],
+  "\u00b7": [0, 0, 0, 12, 12, 0, 0],
+  "\u00d7": [0, 17, 10, 4, 10, 17, 0]
 };
+// v29.41: letra acentuada = letra base + marca de 2 linhas acima (ou cedilha embaixo), na mesma largura de 6 px.
+// Assim textW (6 px por letra) continua certo e nada muda de lugar.
+const FONT_MARK = { "\u0301": [2, 4], "\u0300": [8, 4], "\u0302": [4, 10], "\u0303": [13, 22], "\u0308": [0, 10], "\u0327": [4, 8] };
+function FONT_ACC(ch) {
+  if (FONT_ACC.c[ch] !== undefined) return FONT_ACC.c[ch];
+  let r = null;
+  try {
+    const n = ch.normalize("NFD");
+    if (n.length === 2 && FONT[n[0]] && FONT_MARK[n[1]]) r = [n[0], FONT_MARK[n[1]], n[1] === "\u0327"];
+  } catch (e) {}
+  return FONT_ACC.c[ch] = r;
+}
+FONT_ACC.c = {};
 function textW(s, sc = 1) {
   return s.length * 6 * sc - sc;
 }
@@ -3114,7 +3138,16 @@ function pxText(x, ctx, s, X, Y, col, sc = 1, outline) {
     ctx.fillStyle = c;
     let cx2 = X + ox;
     for (const ch of s) {
-      const g2 = FONT[ch] || FONT[" "];
+      let g2 = FONT[ch];
+      if (!g2) {
+        const a = FONT_ACC(ch);
+        if (a) {
+          g2 = FONT[a[0]];
+          // marca: acima da letra (linhas -2 e -1) ou cedilha embaixo (linhas 7 e 8)
+          const y0 = a[2] ? 7 : -2;
+          for (let r = 0; r < 2; r++) for (let b = 0; b < 5; b++) if (a[1][r] & 16 >> b) ctx.fillRect(cx2 + b * sc, Y + oy + (y0 + r) * sc, sc, sc);
+        } else g2 = FONT[" "];
+      }
       for (let r = 0; r < 7; r++) for (let b = 0; b < 5; b++) if (g2[r] & 16 >> b) ctx.fillRect(cx2 + b * sc, Y + oy + r * sc, sc, sc);
       cx2 += 6 * sc;
     }
@@ -4692,12 +4725,12 @@ function stallTop(c, x, yb, t, open) {
 const PERKS = {
   jug: { name: "TUBA\xCDNA BLINDADA", short: "TUBA", price: 2500, col: "#d63a2f", glow: "#ff5a3c", icon: "T", desc: "+60% vida m\xE1xima (150 \u2192 240)", fx: "VIDA +60%" },
   speed: { name: "CAF\xC9 TURBO", short: "CAFE", price: 3e3, col: "#1fbf8f", glow: "#3dffc1", icon: "C", desc: "recarga 50% mais r\xE1pida", fx: "RECARGA -50%" },
-  tap: { name: "GUARAN\xC1 LIGEIRO", short: "GUAR", price: 2e3, col: "#f2b630", glow: "#ffd84a", icon: "G", desc: "+30% cad\xEAncia de tiro", fx: "CADENCIA +30%" },
+  tap: { name: "GUARAN\xC1 LIGEIRO", short: "GUAR", price: 2e3, col: "#f2b630", glow: "#ffd84a", icon: "G", desc: "+30% cad\xEAncia de tiro", fx: "CADÊNCIA +30%" },
   pedreiro: { name: "MATE DO PEDREIRO", short: "MATE", price: 1500, col: "#7a9a3a", glow: "#b8e05a", icon: "M", desc: "prega 2 t\xE1buas por vez, 40% mais r\xE1pido, e paga o dobro", fx: "TABUA 2X" },
   caldo: { name: "CALDO DE CANA", short: "CANA", price: 1800, col: "#c9a227", glow: "#ffe27a", icon: "V", desc: "vida volta 35% mais r\xE1pido e come\xE7a um pouco antes", fx: "REGEN +35%" },
   acai: { name: "A\xC7A\xCD DA MIRA", short: "ACAI", price: 2200, col: "#6a2a8a", glow: "#c070ff", icon: "A", desc: "+40% dano na cabe\xE7a e 40% menos espalhamento", fx: "CABECA +40%" },
   corre: { name: "ISOT\xD4NICO DO CORRE", short: "ISO", price: 1500, col: "#2a7fc0", glow: "#6ac8ff", icon: "I", desc: "+15% velocidade e melee 25% mais r\xE1pido", fx: "VELOC +15%" },
-  rodada: { name: "DUPLA RODADA", short: "RODA", price: 3500, col: "#c2307a", glow: "#ff6ab8", icon: "R", desc: "+25% de muni\xE7\xE3o m\xE1xima (pente e reserva)", fx: "MUNICAO +25%" },
+  rodada: { name: "DUPLA RODADA", short: "RODA", price: 3500, col: "#c2307a", glow: "#ff6ab8", icon: "R", desc: "+25% de muni\xE7\xE3o m\xE1xima (pente e reserva)", fx: "MUNIÇÃO +25%" },
   dupla: { name: "DOBRADINHA", short: "DOBR", price: 4e3, col: "#d8641e", glow: "#ffa060", icon: "D", desc: "duas armas de uma m\xE3o atirando juntas (pistolas, MAC-10, UZI), -15% dano em cada", fx: "2 ARMAS" }
 };
 function addPerk(k) {
@@ -7293,7 +7326,7 @@ ZONES.avenida = {
     P.r(c, lx2, top + 66, lw, 3, "#7a6a52");
     P.r(c, lx2 + 12, top + 72, lw - 24, 16, O_);
     P.r(c, lx2 + 13, top + 73, lw - 26, 14, "#1a4a8a");
-    T(c, "LOTERICA DA SORTE", lx2 + 20, top + 77, "#f2c230");
+    T(c, "LOTÉRICA DA SORTE", lx2 + 20, top + 77, "#f2c230");
     P.r(c, lx2 + 13, top + 73, lw - 26, 1, "#4a7aba");
     rollDoor(c, R, X + 120, top + 92, 80, WB - top - 92);
     P.r(c, X + 118, top + 90, 84, 3, "#3a3d44");
@@ -7369,7 +7402,7 @@ ZONES.adega = {
   spawn: 380,
   up: { x0: 430, x1: 760 },
   stair: { foot: 280, top: 430, n: 14 },
-  wins: [{ x: 690, look: "door", sign: "SAIDA" }, { x: 530, up: 1, look: "ladder", h: 44 }],
+  wins: [{ x: 690, look: "door", sign: "SAÍDA" }, { x: 530, up: 1, look: "ladder", h: 44 }],
   perks: [{ x: 700, up: 1 }],
   gun: { x: 584 },
   box: 496,
@@ -7448,7 +7481,7 @@ ZONES.lounge = {
   w: 680,
   up: { x0: 0, x1: 240 },
   stair: { foot: 390, top: 240, n: 14 },
-  wins: [{ x: 520, look: "door", sign: "SAIDA" }, { x: 150, up: 1, look: "window" }],
+  wins: [{ x: 520, look: "door", sign: "SAÍDA" }, { x: 150, up: 1, look: "window" }],
   perks: [{ x: 404 }, { x: 198, up: 1 }],
   gun: { x: 624, cy: 142 },
   plats: [[16, 136, 288], [576, 672, G0 - 16]],
@@ -7491,7 +7524,7 @@ ZONES.lounge = {
       const eq = Math.abs(Math.sin(i * 0.07) * 0.7 + Math.sin(i * 0.19 + 1) * 0.3) * vh * 0.8, on = vh - j < eq, col = on ? vh - j > eq - 8 ? "#ffffff" : j < vh * 0.4 ? "#ff3d8b" : "#b04aff" : (i + j) / 4 % 2 ? "#120c1c" : "#160e22";
       P.r(c, vx + i, vy + j, 3, 3, col);
     }
-    T(c, "BAILE DO MARCAO", vx + 36, vy + 6, "#3ee6ff", 1, "#0a1a2a");
+    T(c, "BAILE DO MARCÃO", vx + 36, vy + 6, "#3ee6ff", 1, "#0a1a2a");
     mirrorBall(c, X + 578, 150);
     poster2(c, R, X + 262, 150, 32, 44, "MC", ["#ff3d8b", "#3a0a2a", "#fff", "#ff8ab8"]);
     poster2(c, R, X + 300, 158, 28, 40, "DJ", ["#3ee6ff", "#0a2a4a", "#fff", "#9ae0ff"]);
@@ -8064,7 +8097,7 @@ ZONES.rualava = {
     pixo(c, R, X + 30, 232, 48, "#1a1a1a");
     lampPole(c, X + 270, 150, WB, 1);
     hangingWires(c, R, X + 150, X + 640, 154, 3);
-    totem(c, X + 330, WB, ["LAVA RAPIDO", "JUNINHO", "DESDE 98"]);
+    totem(c, X + 330, WB, ["LAVA RÁPIDO", "JUNINHO", "DESDE 98"]);
     priceBoard(c, X + 390, 232, [["SIMPLES", "30"], ["COMPLETA", "50"], ["CERA", "20"], ["MOTO", "15"]]);
     P.r(c, X + 436, 264, 3, WB - 264, "#5a6068");
     car(c, X + 400, G0, "#c9cdd4");
@@ -8212,7 +8245,7 @@ ZONES.recepcao = {
     P.r(c, X + 30, 286, 130, G0 - 286, O_);
     P.r(c, X + 31, 287, 128, 4, "#e8e4d8");
     P.r(c, X + 31, 291, 128, G0 - 292, "#1a5ab0");
-    T(c, "RECEPCAO", X + 70, 300, "#fff");
+    T(c, "RECEPÇÃO", X + 70, 300, "#fff");
     crt(c, X + 40, 286);
     P.r(c, X + 100, 278, 18, 8, O_);
     P.r(c, X + 101, 279, 16, 6, "#3a3a40");
@@ -8733,7 +8766,7 @@ ZONES.sede = {
     teamShield(c, X + 178, 104, ["#2a8a3a", "#f2c230", "#f2f2f2"]);
     trophyCase(c, R, X + 20, WB, 100, 110);
     for (let k = 0; k < 5; k++) frame(c, X + 480 + k * 26, 222, 22, 16, ["#c9c4b8", "#b8b0a0", "#c0b8a8", "#a8a090", "#d0c8b8"][k]);
-    T(c, "CAMPEOES 98", X + 492, 212, "#f2c230");
+    T(c, "CAMPEÕES 98", X + 492, 212, "#f2c230");
     longTable(c, X + 150, G0, 110);
     for (let k = 0; k < 3; k++) {
       woodChair(c, X + 150 + k * 36, G0, 1);
@@ -8878,7 +8911,7 @@ function paredao(c, R, x, yb, cols = 6, rows = 4) {
   const bw = 40, bh = 40, w2 = cols * bw, h = rows * bh, y = yb - h - 22;
   P.r(c, x - 6, y - 30, w2 + 12, h + 52, O_);
   P.r(c, x - 5, y - 29, w2 + 10, 26, "#141418");
-  T(c, "PAREDAO DA LAJE", x + w2 / 2 - 44, y - 21, "#ff3d8b", 1, "#3a0a1a");
+  T(c, "PAREDÃO DA LAJE", x + w2 / 2 - 44, y - 21, "#ff3d8b", 1, "#3a0a1a");
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
     const bx = x + i * bw, by = y + j * bh;
     P.r(c, bx, by, bw - 1, bh - 1, "#1a1a20");
@@ -10072,7 +10105,7 @@ ZONES.cr_estacao = {
     P.r(c, X + 230, 56, 180, 24, O_);
     P.r(c, X + 231, 57, 178, 22, "#2e4a3a");
     P.r(c, X + 233, 59, 174, 18, "#e8e0c8");
-    T(c, "ESTACAO DO TREM", X + 276, 61, "#2e4a3a");
+    T(c, "ESTAÇÃO DO TREM", X + 276, 61, "#2e4a3a");
     T(c, "ALT. 700 M", X + 290, 70, "#a8302a");
     bilheteria(c, R, X + 20, WB);
     clock(c, X + 540, 118);
@@ -10414,7 +10447,7 @@ ZONES.cr_escadaria = {
     T(c, "LEMBRANCAS", X + 504, 203, "#2a7a5a");
     globeLamp(c, X + 60, 142, G0 - 90);
     globeLamp(c, X + 330, 178, G0 - 60);
-    placa(c, X + 400, 232, 60, ["SAIDA", "DESCIDA ->"]);
+    placa(c, X + 400, 232, 60, ["SAÍDA", "DESCIDA ->"]);
     for (var f = X + 380; f < r.x1; f += R.i(40, 70)) fern(c, R, f, WB, p.leaf[2]);
   }
 };
@@ -16019,7 +16052,7 @@ function mprog(k, amt = 1, set) {
 }
 function mainMission() {
   const best = SAVE.d.best[M().id] || 0;
-  return S.round < 5 && best < 5 ? { t: "SOBREVIVA ATE O ROUND 5", goal: 5, sub: "LIBERA A PROXIMA QUEBRADA" } : { t: "BATA O RECORDE: ROUND " + Math.max(best, 5), goal: Math.max(best, 5) + 1, sub: "RECORDE ATUAL " + best };
+  return S.round < 5 && best < 5 ? { t: "SOBREVIVA ATÉ O ROUND 5", goal: 5, sub: "LIBERA A PRÓXIMA QUEBRADA" } : { t: "BATA O RECORDE: ROUND " + Math.max(best, 5), goal: Math.max(best, 5) + 1, sub: "RECORDE ATUAL " + best };
 }
 function addCash(v, silent, at) {
   const p = S.player;
@@ -17582,10 +17615,12 @@ function dtxt(z, word, col) {
   S.dtx.push({ z, x: z.x, y: z.y - zH(z) - 14, word, col, t: 0 });
 }
 function txtSpr(t, col, ol) {
-  return cached("t|" + t + "|" + col + "|" + (ol || ""), textW(t) + 4, 11, (x) => T(x, t, 2, 2, col, 1, ol));
+  const ac = /[^\x00-\x7f]/.test(t) ? 3 : 0;
+  return cached("t|" + t + "|" + col + "|" + (ol || ""), textW(t) + 4, 11 + ac * 2, (x) => T(x, t, 2, 2 + ac, col, 1, ol));
 }
 function drawTxt(c, t, x, y, col, ol) {
-  c.drawImage(txtSpr(t, col, ol), Math.round(x) - 2, Math.round(y) - 2);
+  const sp = txtSpr(t, col, ol);
+  c.drawImage(sp, Math.round(x) - 2, Math.round(y) - 2 - (sp.height > 11 ? 3 : 0));
 }
 function drawDtx(c) {
   for (const d of S.dtx) {
@@ -17596,7 +17631,7 @@ function drawDtx(c) {
     } else if (d.head) {
       const n2 = "" + Math.round(d.v), sp = txtSpr(n2, "#ffb12a", "#3b1200"), sc = d.t < 0.08 && !fxReduced() ? 3 : 2, w2 = sp.width * sc, h = sp.height * sc;
       c.drawImage(sp, Math.round(d.x - w2 / 2), Math.round(y - h + 8), w2, h);
-      drawTxt(c, "CRITICO", d.x - textW("CRITICO") / 2, y - h + 4, "#fff2a8", "#3b1200");
+      drawTxt(c, "CRÍTICO", d.x - textW("CRÍTICO") / 2, y - h + 4, "#fff2a8", "#3b1200");
     } else {
       const txt = "" + Math.round(d.v);
       drawTxt(c, txt, d.x - textW(txt) / 2, y, "#f4f0e4");
@@ -19001,7 +19036,7 @@ const COOP = (function () {
         const oy = a.bot ? a.idx * 12 + 12 : 0;
         drawTxt(g, t, a.x - textW(t) / 2, a.y - 52 - oy, a.rev > 0 ? "#7dff6a" : (S.t * 3 | 0) % 2 ? "#ff6a4a" : "#ffd84a", "#000");
         ring(g, a.x, a.y - 30, a.rev > 0 ? f : a.down / C().bleed, a.rev > 0 ? "#7dff6a" : "#ff6a4a");
-        if (a.bot && S.player && !(S.player.down > 0) && Math.abs(S.player.x - a.x) < 46 && Math.abs(S.player.y - a.y) < 40 && !(a.rev > 0) && !revBtn()) drawTxt(g, "SEGURE ACAO", a.x - textW("SEGURE ACAO") / 2, a.y - 64, "#fff", "#000");
+        if (a.bot && S.player && !(S.player.down > 0) && Math.abs(S.player.x - a.x) < 46 && Math.abs(S.player.y - a.y) < 40 && !(a.rev > 0) && !revBtn()) drawTxt(g, "SEGURE AÇÃO", a.x - textW("SEGURE AÇÃO") / 2, a.y - 64, "#fff", "#000");
         continue;
       }
       if (!a.bot) continue;
@@ -21787,7 +21822,7 @@ const GRAFGEN = (() => {
     estrela: "000010000 000111000 000111000 111111111 011111110 001111100 011101110 011000110 110000011",
     raio: "000011110 000111100 001111000 011111110 111111100 000111000 001110000 011100000 011000000"
   };
-  const WORDS = ["ZN", "RJ", "PAZ", "FE", "VILA", "MORRO", "CRIA", "AXE", "BAILE", "QZ", "HELL", "LAJE", "VIVO", "FAVELA", "SALVE", "QUEBRADA", "021", "RESISTE", "SONHA", "VAI", "LAPA", "FUNK", "SAMBA", "TAMO JUNTO", "ZONA NORTE", "FE EM DEUS", "CRIA DA LAJE", "SO VITORIA"];
+  const WORDS = ["ZN", "RJ", "PAZ", "FE", "VILA", "MORRO", "CRIA", "AXE", "BAILE", "QZ", "HELL", "LAJE", "VIVO", "FAVELA", "SALVE", "QUEBRADA", "021", "RESISTE", "SONHA", "VAI", "LAPA", "FUNK", "SAMBA", "TAMO JUNTO", "ZONA NORTE", "FÉ EM DEUS", "CRIA DA LAJE", "SÓ VITÓRIA"];
   // tintas: [sombra, base, luz, brilho], sombra mais fria e luz mais quente (rampa de pixel artista)
   const HUES = [330, 190, 95, 48, 22, 0, 275, 210, 160];
   const hsl = (h, s, l) => {
@@ -25886,19 +25921,19 @@ const FXV = (() => {
         C.rf = mkCanvas(VW, H);
         C.rfN = 99;
       }
-      // v29: copiar a tela é o passo caro; o reflexo ondulado aguenta 1-2 quadros de atraso sem ninguém notar
-      if (++C.rfN >= [1, 1, 2][QUAL.tier] || S.mode !== "play") {
-        C.rfN = 0;
-        const rx = C.rf[1];
-        rx.setTransform(1, 0, 0, -1, 0, H);
-        rx.drawImage(g2.canvas, 0, G0 - 3 - SH, VW, SH, 0, 0, VW, H);
-        rx.setTransform(1, 0, 0, 1, 0, 0);
+      // v29.41: a cópia da tela é feita no começo do próximo quadro (grab), do quadro que já foi pintado.
+      // Aqui só desenha as faixas, deslocadas pelo quanto a câmera andou desde a cópia.
+      C.rfWant = 1;
+      C.rfH = H;
+      C.rfSH = SH;
+      if (C.rfOk) {
+        const dx = (C.rfCam || 0) - camX;
+        for (let r = 0; r < H; r += stp) {
+          g2.globalAlpha = k * (1 - r / H * 0.8);
+          g2.drawImage(C.rf[0], 0, r, VW, stp, dx + Math.round(Math.sin(S.t * 2.6 + r * 0.9) * (1 + r * 0.06)), G0 + 2 + r, VW, stp);
+        }
+        g2.globalAlpha = 1;
       }
-      for (let r = 0; r < H; r += stp) {
-        g2.globalAlpha = k * (1 - r / H * 0.8);
-        g2.drawImage(C.rf[0], 0, r, VW, stp, Math.round(Math.sin(S.t * 2.6 + r * 0.9) * (1 + r * 0.06)), G0 + 2 + r, VW, stp);
-      }
-      g2.globalAlpha = 1;
     }
     TEMPO.sombras(g2, m, camX);
     if (!QFX.heavyLight()) return;
@@ -26006,12 +26041,28 @@ const FXV = (() => {
     g2.drawImage(vigSpr(), 0, 0);
     g2.globalAlpha = 1;
   }
-  return { st, SKY, cloudSpr, tile, reset, update, sky, ground, post, wet, round, set: (w) => { st.force = w || null; st.wx = w || "clear"; st.k = st.tk = st.wx === "clear" ? 0 : 1; st.next = null; AMB.wet = wet() ? 1 : 0; st.sand.length = 0; } };
+  function grab(g2, camPrev) {
+    if (!C.rfWant || !C.rf || !QFX.reflex()) {
+      C.rfOk = 0;
+      return;
+    }
+    C.rfWant = 0;
+    if (++C.rfN < [1, 1, 2][QUAL.tier] && C.rfOk) return;
+    C.rfN = 0;
+    const rx = C.rf[1], H = C.rfH, SH = C.rfSH;
+    rx.setTransform(1, 0, 0, -1, 0, H);
+    rx.drawImage(g2.canvas, 0, G0 - 3 - SH, VW, SH, 0, 0, VW, H);
+    rx.setTransform(1, 0, 0, 1, 0, 0);
+    C.rfCam = camPrev;
+    C.rfOk = 1;
+  }
+  return { st, SKY, cloudSpr, tile, reset, update, sky, ground, grab, post, wet, round, set: (w) => { st.force = w || null; st.wx = w || "clear"; st.k = st.tk = st.wx === "clear" ? 0 : 1; st.next = null; AMB.wet = wet() ? 1 : 0; st.sand.length = 0; } };
 })();
 function render() {
   const m = M(), L = LAYERS[S.mi];
   if (!L) return;
   const sh = fxReduced() ? 0 : S.cam.shake, camX = Math.round(S.cam.x + sh * 0.5 * Math.sin(S.t * 67.3) * Math.cos(S.t * 23.9)), oy = Math.round(sh * 0.4 * Math.sin(S.t * 53.1 + 1.7));
+  try { FXV.grab(g, S.camX); } catch (e) {}
   S.camX = camX;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = "#000";
@@ -26208,12 +26259,36 @@ function drawTracers(g2) {
   g2.imageSmoothingEnabled = false;
 }
 let last = 0, nextT = 0;
+// v29.41: VSY.iv = intervalo entre duas atualizações da tela (16,7 ms a 60 Hz, 8,3 a 120 Hz, 6,9 a 144 Hz).
+// O jogo roda a cada k atualizações, com k inteiro: em tela de 144 Hz são 72 quadros certinhos, em vez de
+// alternar quadro de 14 e de 21 ms (tranco). Quem joga a 30 (qualidade média, celular) fica em 30 exatos.
+const VSY = { iv: 16.7, prev: 0, k: 1 };
+function vsyncK(target) {
+  const r = target / VSY.iv;
+  return Math.max(1, Math.floor(r + 0.25));
+}
 function loop(ts) {
-  if (ts < nextT - 2) {
-    requestAnimationFrame(loop);
-    return;
+  const d = ts - VSY.prev;
+  VSY.prev = ts;
+  if (d > 3 && d < 40) VSY.iv = d < VSY.iv ? lerp(VSY.iv, d, 0.25) : lerp(VSY.iv, d, 0.01);
+  const want = 1e3 / ((QUAL.fps30 || QUAL.tier === 1) && S.mode === "play" ? 30 : FPSCAP.max());
+  VSY.k = vsyncK(want);
+  // no celular só vale o múltiplo da tela quando ele dá o alvo certinho (60 Hz, 120 Hz; 30 em 90 Hz).
+  // Em tela de 90 Hz pedindo 60 fica o jeito antigo: rodar 90 esquentaria o aparelho e 45 seria perda.
+  const exact = Math.abs(VSY.k * VSY.iv - want) < want * 0.1;
+  if (DEVP.kind === "pc" || exact) {
+    if (ts - last < (VSY.k - 0.5) * VSY.iv) {
+      requestAnimationFrame(loop);
+      return;
+    }
+    nextT = ts;
+  } else {
+    if (ts < nextT - 2) {
+      requestAnimationFrame(loop);
+      return;
+    }
+    nextT = Math.max(nextT + want, ts);
   }
-  nextT = Math.max(nextT + 1e3 / ((QUAL.fps30 || QUAL.tier === 1) && S.mode === "play" ? 30 : 60), ts);
   const rdt = (ts - last) / 1e3 || 0, dt = Math.min(0.033, rdt) * (S.slow ? 0.2 : 1);
   last = ts;
   if (S.mode === "play") fpsWatch(rdt);
@@ -27150,9 +27225,41 @@ function clearGore() {
   S.decalFade = 0;
 }
 const QUAL = { mode: "auto", tier: 0, parts: [1, 0.7, 0.4], amb: [1, 0.6, 0], drops: [1, 0.7, 0.45], alive: [24, 19, 14], tint: [1, 0, 0], fps30: 0 };
+// v29.41: perfil do aparelho. Junta memória, núcleos, placa de vídeo (nome do WebGL) e versão do Chrome.
+// fraco: Android com 3 GB ou menos, 4 núcleos ou menos, GPU de entrada (Mali-4xx/T7xx/G31/G51/G52/G57, Adreno 3xx-5xx/6[01]x,
+//        PowerVR, Unisoc/Spreadtrum) ou Chrome antigo (< 100). Começa na BAIXA.
+// medio: o resto dos Android e os iPhone. Começa na MÉDIA (30 quadros, sobe sozinho se sobrar).
+// forte: Android com 8 GB+, 8 núcleos e GPU de topo (Adreno 7xx, Mali-G7xx/G6[1-9]x/G7, Immortalis, Xclipse). Começa na ALTA.
+// pc:    computador (sem toque). Começa na ALTA; com GPU integrada antiga (Intel HD 2xxx-5xxx) começa na MÉDIA.
+const DEVP = (() => {
+  const ua = navigator.userAgent || "", and = /Android/i.test(ua), ios = /iPhone|iPad|iPod/.test(ua) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  const mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0, cv2 = +((ua.match(/Chrome\/(\d+)/) || [])[1] || 0);
+  let gpu = "";
+  try {
+    const c = document.createElement("canvas"), gl = c.getContext("webgl", { powerPreference: "low-power" }) || c.getContext("experimental-webgl");
+    if (gl) {
+      const e = gl.getExtension("WEBGL_debug_renderer_info");
+      gpu = String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER) || "");
+      const lose = gl.getExtension("WEBGL_lose_context");
+      lose && lose.loseContext();
+    }
+  } catch (e) {}
+  const lowGpu = /Mali-(4\d\d|T[67]\d\d|G31|G51|G52|G57)|Adreno \(TM\) ([3-5]\d\d|6[01]\d)|PowerVR|Spreadtrum|Unisoc|IMG/i.test(gpu);
+  const topGpu = /Adreno \(TM\) (7\d\d|8\d\d)|Mali-G(7\d|6[1-9]|7\d\d)|Immortalis|Xclipse|Apple GPU/i.test(gpu);
+  const oldPcGpu = /Intel.*HD Graphics ?([2-5]\d{3}|Family)?$|Intel\(R\) HD Graphics( [2-5]\d{3})?\b|GMA|SwiftShader|llvmpipe|Microsoft Basic Render/i.test(gpu);
+  const touch = "ontouchstart" in window || (navigator.maxTouchPoints | 0) > 0 || matchMedia("(pointer:coarse)").matches;
+  let kind;
+  if (!touch && !and && !ios) kind = "pc";
+  else if (ios) kind = "medio";
+  else if (mem && mem <= 3 || cores && cores <= 4 || lowGpu || cv2 && cv2 < 100) kind = "fraco";
+  else if (mem >= 8 && cores >= 8 && topGpu) kind = "forte";
+  else kind = "medio";
+  const tier = kind === "fraco" ? 2 : kind === "medio" ? 1 : kind === "pc" ? oldPcGpu ? 1 : 0 : 0;
+  const label = { fraco: "celular de entrada", medio: "celular intermediário", forte: "celular top", pc: oldPcGpu ? "computador (vídeo integrado antigo)" : "computador" }[kind];
+  return { kind, tier, gpu: gpu.slice(0, 80), mem, cores, chrome: cv2, label };
+})();
 function autoStartTier() {
-  const n2 = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4, and = /Android/i.test(navigator.userAgent);
-  return n2 <= 4 || mem <= 4 || and ? 1 : 0;
+  return DEVP.tier;
 }
 // v29: o que cada nível de qualidade desenha (0 alta, 1 média, 2 baixa)
 const QFX = { parallax: () => QUAL.tier === 0 || QUAL.tier === 1 && ONL.live(), heavyLight: () => QUAL.tier === 0, reflex: () => QUAL.tier <= 1 && !ONL.live() };
@@ -27192,6 +27299,14 @@ function maxAliveNow() {
   return Math.min(CONFIG.maxAlive + ad, QUAL.alive[QUAL.tier] + ad, (tierOf(S.round || 1).alive | 0) + ad);
 }
 const FPSW = { ema: 60, low: 0, high: 0, vlow: 0, work: 10 };
+// v29.41: teto de quadros. Celular: 60 (bateria e calor). PC: até 90 se a tela for mais rápida que 60 Hz,
+// a qualidade estiver na alta e o quadro custar menos de 6 ms; senão 60.
+const FPSCAP = {
+  max() {
+    if (TOUCH_DEV || DEVP.kind !== "pc") return 60;
+    return QUAL.tier === 0 && FPSW.work < 6 && VSY.iv < 15 ? 90 : 60;
+  }
+};
 function fpsWatch(rdt) {
   if (rdt <= 0 || rdt > 0.5) return;
   FPSW.ema = lerp(FPSW.ema, 1 / rdt, 0.06);
@@ -27241,7 +27356,7 @@ function fpsWatch(rdt) {
         FPSW.vlow = 0;
       }
     } else FPSW.vlow = 0;
-  } else if (FPSW.ema > 58) {
+  } else if (FPSW.ema > 57) {
     FPSW.high += rdt;
     FPSW.low = 0;
     FPSW.vlow = 0;
@@ -29713,7 +29828,7 @@ const UI = {
     if (!force && L.boss === key) return;
     L.boss = key;
     const c = $("bossCv");
-    drawBossBar(c.getContext("2d"), 240, 46, f2, z.ghost, S.round, z.phase, z.cap ? "CAPITAO CAVEIRA" : null, vf);
+    drawBossBar(c.getContext("2d"), 240, 46, f2, z.ghost, S.round, z.phase, z.cap ? "CAPITÃO CAVEIRA" : null, vf);
   },
   round(n2, sub) {
     const r = $("roundNum");
@@ -30201,7 +30316,7 @@ const UI = {
       px(a + 2, y + 2, Math.round((w2 - 4) * clamp(v, 0, 1)), 2);
     };
     for (let i = 0; i < 4; i++) px(4 + i * 3, 10 - i * 2, 2, i * 2 + 2);
-    T(x, ["MISSOES", "MAPA", "STATUS"][pg], W / 2 - textW(["MISSOES", "MAPA", "STATUS"][pg]) / 2, 3, ON);
+    T(x, ["MISSÕES", "MAPA", "STATUS"][pg], W / 2 - textW(["MISSÕES", "MAPA", "STATUS"][pg]) / 2, 3, ON);
     px(W - 26, 3, 18, 9);
     px(W - 25, 4, 16, 7, BG);
     px(W - 8, 5, 2, 5);
@@ -30210,14 +30325,14 @@ const UI = {
     px(0, 14, W, 1);
     if (pg === 0) {
       const mm = mainMission();
-      T(x, "MISSAO PRINCIPAL", 6, 20, ON);
+      T(x, "MISSÃO PRINCIPAL", 6, 20, ON);
       T(x, mm.t, 6, 32, ON);
       bar(6, 43, 250, S.round / mm.goal);
       T(x, S.round + "/" + mm.goal, 264, 42, ON);
       T(x, mm.sub, 6, 54, ON);
       T(x, "ROUND " + S.round + "   MORTOS " + S.stats.kills + "   NA CABECA " + S.stats.head, 6, 66, ON);
       px(0, 78, W, 1);
-      T(x, "MISSOES SECUNDARIAS", 6, 84, ON);
+      T(x, "MISSÕES SECUNDÁRIAS", 6, 84, ON);
       S.missions.forEach((q, i) => {
         const y = 98 + i * 40;
         T(x, (q.done ? "[OK] " : i + 1 + ". ") + q.t, 6, y, ON);
@@ -30227,7 +30342,7 @@ const UI = {
       });
     } else if (pg === 1) UI.mapDraw(x, W, H, px);
     else {
-      const st = S.stats, rows = [["ROUND", S.round], ["MORTOS", st.kills], ["NA CABECA", st.head], ["NO MELEE", st.melee], ["ESPECIAIS", st.special], ["PORTAS", st.doors], ["MISSOES", S.mDone], ["GRANA", "R$" + p.cash]];
+      const st = S.stats, rows = [["ROUND", S.round], ["MORTOS", st.kills], ["NA CABEÇA", st.head], ["NO MELEE", st.melee], ["ESPECIAIS", st.special], ["PORTAS", st.doors], ["MISSÕES", S.mDone], ["GRANA", "R$" + p.cash]];
       rows.forEach(([a, b], i) => {
         T(x, a, 6, 22 + i * 12, ON);
         T(x, String(b), 110, 22 + i * 12, ON);
@@ -30362,7 +30477,7 @@ const UI = {
       const a = 6 + r.x0 / m.w * (W - 12), b = 6 + r.x1 / m.w * (W - 12), open = !r.req || S.opened[r.req];
       px(a, oy, b - a - 1, 6, vis.includes(r) ? HI : open ? MID : "#22361a");
     });
-    T(x, "VOCE", 8, 18, "#fff");
+    T(x, "VOCÊ", 8, 18, "#fff");
     px(36, 19, 5, 5, "#fff");
     T(x, "ZUMBI", 50, 18, "#ff6a5a");
     T(x, "$ LOJA", 92, 18, "#3ec43a");
@@ -35973,7 +36088,7 @@ $("bHudEd2").onclick = () => HUDE.open("pause");
 addEventListener("resize", () => {
   if (!$("hudEdit").classList.contains("hidden")) requestAnimationFrame(() => HUDE.boxes());
 });
-const QUAL_NOTES = { auto: "Ajusta sozinho: come\xE7a no m\xE9dio em celulares modestos, baixa r\xE1pido se pesar e, no limite, trava em 30 fps est\xE1veis.", alta: "Tudo ligado: parallax, luzes coloridas, raios de sol, bloom, reflexo e todas as part\xEDculas.", media: "30 fps est\xE1veis, menos part\xEDculas, fundo sem parallax e luz simples; o reflexo do ch\xE3o fica. Bom para a maioria dos celulares.", baixa: "O mais leve: sem parallax, sem reflexo, luz simples e poucas part\xEDculas." };
+const QUAL_NOTES = { auto: "Ajusta sozinho pelo aparelho: celular de entrada come\xE7a na baixa, intermedi\xE1rio na m\xE9dia, top e computador na alta. Se pesar, baixa; se sobrar, sobe.", alta: "Tudo ligado: parallax, luzes coloridas, raios de sol, bloom, reflexo e todas as part\xEDculas.", media: "30 fps est\xE1veis, menos part\xEDculas, fundo sem parallax e luz simples; o reflexo do ch\xE3o fica. Bom para a maioria dos celulares.", baixa: "O mais leve: sem parallax, sem reflexo, luz simples e poucas part\xEDculas." };
 // v28.4: tamanho da interface (salvo no save)
 const UI_SIZES = { p: 0.85, m: 1, g: 1.2 };
 function uiSize(v) {
@@ -35991,7 +36106,7 @@ uiSize(SAVE.d.uiSize);
 function qualSync() {
   const m = QUAL.mode;
   for (const b of document.querySelectorAll("#qualSeg button")) b.classList.toggle("on", b.dataset.v === m);
-  $("qualNote").textContent = QUAL_NOTES[m];
+  $("qualNote").textContent = QUAL_NOTES[m] + (m === "auto" ? " Aparelho detectado: " + DEVP.label + "." : "");
 }
 for (const b of document.querySelectorAll("#qualSeg button")) b.onclick = () => {
   setQuality(b.dataset.v);
