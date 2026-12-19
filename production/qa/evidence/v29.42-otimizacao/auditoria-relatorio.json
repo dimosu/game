@@ -1,0 +1,282 @@
+{
+ "pc-fullhd": {
+  "errors": [],
+  "glyphs": {},
+  "cut": {},
+  "maps": [
+   {
+    "map": "adega",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.4,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "lava",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 1.3,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "quadra",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 1.4,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "laje",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.4,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "cristo",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.2,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "copa",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.5,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "lapa",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.3,
+    "tier": 1,
+    "zs": 4
+   }
+  ],
+  "aparelho": {
+   "perfil": "pc",
+   "nome": "computador (vídeo integrado antigo)",
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh",
+   "qualidade": 1,
+   "auto": "auto"
+  }
+ },
+ "pc-hd": {
+  "errors": [],
+  "glyphs": {},
+  "cut": {},
+  "maps": [
+   {
+    "map": "adega",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 1.3,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "lava",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 1,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "quadra",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.2,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "laje",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.3,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "cristo",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 1.1,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "copa",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.2,
+    "tier": 1,
+    "zs": 4
+   },
+   {
+    "map": "lapa",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 1.1,
+    "tier": 1,
+    "zs": 4
+   }
+  ],
+  "aparelho": {
+   "perfil": "pc",
+   "nome": "computador (vídeo integrado antigo)",
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh",
+   "qualidade": 1,
+   "auto": "auto"
+  }
+ },
+ "celular": {
+  "errors": [],
+  "glyphs": {},
+  "cut": {},
+  "maps": [
+   {
+    "map": "adega",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.7,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "lava",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.5,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "quadra",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.6,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "laje",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.7,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "cristo",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.6,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "copa",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.7,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "lapa",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 0.8,
+    "tier": 2,
+    "zs": 4
+   }
+  ],
+  "aparelho": {
+   "perfil": "fraco",
+   "nome": "celular de entrada",
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh",
+   "qualidade": 2,
+   "auto": "auto"
+  }
+ },
+ "celular-pequeno": {
+  "errors": [],
+  "glyphs": {},
+  "cut": {},
+  "maps": [
+   {
+    "map": "adega",
+    "fps": 59.7,
+    "p95ms": 16.8,
+    "work": 0.6,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "lava",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.6,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "quadra",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.6,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "laje",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.6,
+    "tier": 2,
+    "zs": 3
+   },
+   {
+    "map": "cristo",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.6,
+    "tier": 2,
+    "zs": 4
+   },
+   {
+    "map": "copa",
+    "fps": 60,
+    "p95ms": 16.8,
+    "work": 0.7,
+    "tier": 2,
+    "zs": 5
+   },
+   {
+    "map": "lapa",
+    "fps": 60,
+    "p95ms": 16.7,
+    "work": 0.5,
+    "tier": 2,
+    "zs": 4
+   }
+  ],
+  "aparelho": {
+   "perfil": "fraco",
+   "nome": "celular de entrada",
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh",
+   "qualidade": 2,
+   "auto": "auto"
+  }
+ }
+}
