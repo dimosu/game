@@ -175,6 +175,105 @@ def lista(a):
     return l
 
 
+# ---------- acessórios: peça tirada da diferença entre duas artes da folha ----------
+def _rec(n):
+    return Image.open(os.path.join(AQUI, 'folha', 'recortes', '%02d.png' % n)).convert('RGBA')
+
+
+def _encaixe(a, b, rng=14):
+    """(dx, dy) tal que o pixel (x, y) de b cai em (x+dx, y+dy) de a com o maior número de pixels iguais"""
+    A, B = a.load(), b.load()
+    melhor = (-1, 0, 0)
+    pts = [(x, y, B[x, y][:3]) for y in range(b.height) for x in range(b.width) if B[x, y][3] > 40]
+    for dy in range(-rng, rng + 1):
+        for dx in range(-rng, rng + 1):
+            m = 0
+            for x, y, c in pts:
+                X, Y = x + dx, y + dy
+                if 0 <= X < a.width and 0 <= Y < a.height and A[X, Y][3] > 40 and A[X, Y][:3] == c:
+                    m += 1
+            if m > melhor[0]:
+                melhor = (m, dx, dy)
+    return melhor[1], melhor[2]
+
+
+def _peca(var, base, so_fora=False):
+    """pixels de var que não estão em base (já encaixadas): imagem recortada + origem em coordenada de base"""
+    dx, dy = _encaixe(base, var)
+    B, V = base.load(), var.load()
+    px = []
+    for y in range(var.height):
+        for x in range(var.width):
+            c = V[x, y]
+            if c[3] <= 40:
+                continue
+            X, Y = x + dx, y + dy
+            dentro = 0 <= X < base.width and 0 <= Y < base.height and B[X, Y][3] > 40
+            if dentro and (so_fora or B[X, Y][:3] == c[:3]):
+                continue
+            px.append((X, Y, c))
+    if not px:
+        return None
+    x0, y0 = min(p[0] for p in px), min(p[1] for p in px)
+    x1, y1 = max(p[0] for p in px), max(p[1] for p in px)
+    im = Image.new('RGBA', (x1 - x0 + 1, y1 - y0 + 1), (0, 0, 0, 0))
+    for X, Y, c in px:
+        im.putpixel((X - x0, Y - y0), c)
+    return im, [x0, y0]
+
+
+def acessorios():
+    """{arma: {tipo: (img, origem [x,y] na arte padrão da arma, muz nova ou None)}}"""
+    out = {}
+    cfg = CFG.get('acessorios', {})
+    fonte = {}
+    for a, tps in cfg.items():
+        if a not in CFG['armas']:
+            continue
+        base_jogo = base(a)[0]
+        out[a] = {}
+        for tp, v in tps.items():
+            if isinstance(v, str):
+                continue
+            var, pb = _rec(v[0]), _rec(v[1])
+            r = _peca(var, pb)
+            if not r:
+                continue
+            im, o = r
+            if CFG['armas'][a]['folha'] != v[1]:  # base do par não é a arte do jogo: encaixa o par na arte do jogo
+                if tp == 'silenciador':
+                    # alinha pela boca do cano: a peça começa logo depois do cano da arte do jogo
+                    m = CFG['armas'][a]['muz']
+                    ys = [y for y in range(im.height) for x in range(im.width) if im.getpixel((x, y))[3] > 40]
+                    o = [m[0] + 1, m[1] - (min(ys) + max(ys)) // 2]
+                else:
+                    dx, dy = _encaixe(base_jogo, pb)
+                    o = [o[0] + dx, o[1] + dy]
+            fonte[(a, tp)] = (im, o)
+            out[a][tp] = (im, o)
+    # peças genéricas: mesma posição relativa à boca do cano da arma de onde saíram
+    for a, tps in cfg.items():
+        for tp, v in tps.items():
+            if not isinstance(v, str):
+                continue
+            src = v.split(':')[1]
+            im, o = fonte[(src, tp)]
+            ms, mt = CFG['armas'][src]['muz'], CFG['armas'][a]['muz']
+            # só a parte da peça que fica fora da arma de origem
+            out.setdefault(a, {})[tp] = (im, [mt[0] + o[0] - ms[0], mt[1] + o[1] - ms[1]])
+    # cano novo do silenciador
+    res = {}
+    for a, tps in out.items():
+        res[a] = {}
+        for tp, (im, o) in tps.items():
+            muz = None
+            if tp == 'silenciador':
+                m = CFG['armas'][a]['muz']
+                muz = [o[0] + im.width - 1, m[1]]
+            res[a][tp] = (im, o, muz)
+    return res
+
+
 def main():
     global FAIXA
     arg = lambda n, d: next((sys.argv[i + 1] for i, v in enumerate(sys.argv[:-1]) if v == n), d)
@@ -202,6 +301,13 @@ def main():
                     iguais.append(f'{a}.{sid} ({d}/{vis})')
             linha.append((sid, sk, tp, r, i1))
         linhas.append((a, linha))
+    ACC = acessorios()
+    acc_meta = {}
+    for a, tps in ACC.items():
+        acc_meta[a] = {}
+        for tp, (im, o, muz) in tps.items():
+            imgs[f'{a}.acc-{tp}'] = im
+            acc_meta[a][tp] = {'o': o, **({'muz': muz} if muz else {})}
     if iguais:
         print('AVISO: skins pouco diferentes do padrão:', ', '.join(iguais))
     # atlas em prateleiras
@@ -225,6 +331,7 @@ def main():
         'colecao': {a: [{'id': t, 'n': CFG['temas'][t]['n'], 'r': CFG['temas'][t]['r']} for t in ts] for a, ts in CFG['colecao'].items()},
         'kits': {k: {'n': v['n'], 'classe': v['classe']} for k, v in CFG['kits'].items()},
         'precos': CFG['precos'], 'arte': 'folha',
+        'acc': acc_meta, 'acc_tipos': CFG.get('acessorios_tipos', {}),
         # o estúdio de armas pinta por cima da arte padrão com estas rampas
         'rampas': CFG['rampas'],
         'tons': {'faixa': {g: [round(a, 4), round(b, 4)] for g, (a, b) in FAIXA.items()},
@@ -232,7 +339,7 @@ def main():
                  'segue': {a: v['segue'] for a, v in CFG['armas'].items() if 'segue' in v}},
     }
     json.dump({'q': q, 'pts': pts, 'meta': meta}, open(os.path.join(saida, 'armas.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
-    print('atlas', atlas.size, len(q) // 2, 'skins ->', saida)
+    print('atlas', atlas.size, len(q), 'recortes,', sum(len(v) for v in acc_meta.values()), 'acessórios ->', saida)
 
     # preços no servidor
     P = CFG['precos']
