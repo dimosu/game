@@ -1,0 +1,1763 @@
+{
+ "_leia": "Armas do Quebrada Z a partir da folha de pixel do dono (19/12). gerar.py monta media/armas/ e o SQL de preços. \"folha\": número do recorte em folha/recortes (ou \"extra\"). grip/fore/muz: mão de trás, mão da frente e boca do cano em pixel. Skins: unica por arma + 5 de coleção (temas) + kit da classe.",
+ "armas": {
+  "m4": {
+   "folha": 3,
+   "grip": [
+    16,
+    8
+   ],
+   "fore": [
+    29,
+    6
+   ],
+   "muz": [
+    45,
+    4
+   ]
+  },
+  "aug": {
+   "folha": 5,
+   "grip": [
+    28,
+    10
+   ],
+   "fore": [
+    40,
+    10
+   ],
+   "muz": [
+    48,
+    9
+   ]
+  },
+  "rifle": {
+   "folha": 9,
+   "grip": [
+    10,
+    6
+   ],
+   "fore": [
+    26,
+    4
+   ],
+   "muz": [
+    39,
+    2
+   ]
+  },
+  "scar": {
+   "folha": 12,
+   "grip": [
+    8,
+    9
+   ],
+   "fore": [
+    29,
+    10
+   ],
+   "muz": [
+    48,
+    4
+   ]
+  },
+  "smg": {
+   "folha": 15,
+   "grip": [
+    6,
+    7
+   ],
+   "muz": [
+    18,
+    3
+   ]
+  },
+  "uzi": {
+   "folha": 18,
+   "grip": [
+    3,
+    5
+   ],
+   "muz": [
+    17,
+    2
+   ]
+  },
+  "p90": {
+   "folha": 26,
+   "grip": [
+    7,
+    6
+   ],
+   "fore": [
+    17,
+    6
+   ],
+   "muz": [
+    24,
+    4
+   ]
+  },
+  "m60": {
+   "folha": 27,
+   "grip": [
+    15,
+    9
+   ],
+   "fore": [
+    40,
+    7
+   ],
+   "muz": [
+    65,
+    6
+   ]
+  },
+  "m249": {
+   "folha": 29,
+   "grip": [
+    27,
+    11
+   ],
+   "fore": [
+    42,
+    9
+   ],
+   "muz": [
+    67,
+    6
+   ]
+  },
+  "awp": {
+   "folha": 32,
+   "grip": [
+    17,
+    9
+   ],
+   "fore": [
+    38,
+    8
+   ],
+   "muz": [
+    73,
+    6
+   ]
+  },
+  "barrett": {
+   "folha": 33,
+   "grip": [
+    14,
+    8
+   ],
+   "fore": [
+    36,
+    7
+   ],
+   "muz": [
+    73,
+    6
+   ]
+  },
+  "spas": {
+   "folha": 36,
+   "grip": [
+    6,
+    5
+   ],
+   "fore": [
+    17,
+    6
+   ],
+   "muz": [
+    29,
+    2
+   ]
+  },
+  "shotgun": {
+   "folha": 40,
+   "grip": [
+    4,
+    5
+   ],
+   "fore": [
+    17,
+    5
+   ],
+   "muz": [
+    26,
+    2
+   ]
+  },
+  "rocket": {
+   "folha": 42,
+   "grip": [
+    19,
+    6
+   ],
+   "fore": [
+    12,
+    5
+   ],
+   "muz": [
+    50,
+    3
+   ]
+  },
+  "usp": {
+   "folha": 44,
+   "grip": [
+    3,
+    5
+   ],
+   "muz": [
+    21,
+    2
+   ]
+  },
+  "fiveseven": {
+   "folha": 46,
+   "grip": [
+    2,
+    5
+   ],
+   "muz": [
+    14,
+    4
+   ]
+  },
+  "pistol": {
+   "folha": 47,
+   "grip": [
+    3,
+    5
+   ],
+   "muz": [
+    20,
+    2
+   ]
+  },
+  "deagle": {
+   "folha": 51,
+   "grip": [
+    3,
+    5
+   ],
+   "muz": [
+    13,
+    2
+   ]
+  },
+  "frag": {
+   "folha": 53,
+   "grip": [
+    5,
+    8
+   ],
+   "muz": [
+    9,
+    8
+   ]
+  },
+  "glock": {
+   "folha": "extra",
+   "grip": [
+    4,
+    6
+   ],
+   "muz": [
+    15,
+    2
+   ],
+   "contorno": 0.03
+  },
+  "ray": {
+   "folha": "extra",
+   "grip": [
+    7,
+    7
+   ],
+   "muz": [
+    20,
+    2
+   ],
+   "segue": {
+    "detalhe": "corpo"
+   }
+  },
+  "g36": {
+   "folha": 6,
+   "grip": [
+    28,
+    9
+   ],
+   "fore": [
+    40,
+    9
+   ],
+   "muz": [
+    48,
+    8
+   ],
+   "nova": 1
+  },
+  "skorpion": {
+   "folha": 21,
+   "grip": [
+    4,
+    5
+   ],
+   "muz": [
+    17,
+    2
+   ],
+   "nova": 1
+  },
+  "mp5": {
+   "folha": 24,
+   "grip": [
+    4,
+    6
+   ],
+   "fore": [
+    15,
+    5
+   ],
+   "muz": [
+    20,
+    3
+   ],
+   "nova": 1
+  },
+  "pump": {
+   "folha": 37,
+   "grip": [
+    11,
+    4
+   ],
+   "fore": [
+    26,
+    4
+   ],
+   "muz": [
+    36,
+    1
+   ],
+   "nova": 1
+  },
+  "serrada": {
+   "folha": 38,
+   "grip": [
+    6,
+    4
+   ],
+   "fore": [
+    21,
+    4
+   ],
+   "muz": [
+    30,
+    1
+   ],
+   "nova": 1
+  },
+  "tatica": {
+   "folha": 39,
+   "grip": [
+    11,
+    6
+   ],
+   "fore": [
+    27,
+    5
+   ],
+   "muz": [
+    34,
+    2
+   ],
+   "nova": 1
+  },
+  "bazuca": {
+   "folha": 41,
+   "grip": [
+    28,
+    7
+   ],
+   "fore": [
+    38,
+    7
+   ],
+   "muz": [
+    55,
+    3
+   ],
+   "nova": 1
+  },
+  "uspb": {
+   "folha": 45,
+   "grip": [
+    3,
+    5
+   ],
+   "muz": [
+    13,
+    2
+   ],
+   "nova": 1
+  },
+  "quadrada": {
+   "folha": 48,
+   "grip": [
+    2,
+    5
+   ],
+   "muz": [
+    12,
+    1
+   ],
+   "nova": 1
+  }
+ },
+ "classes": {
+  "pistolas": {
+   "n": "PISTOLAS",
+   "armas": [
+    "pistol",
+    "quadrada",
+    "glock",
+    "uspb",
+    "usp",
+    "fiveseven",
+    "deagle"
+   ]
+  },
+  "smg": {
+   "n": "SUBMETRALHADORAS",
+   "armas": [
+    "smg",
+    "uzi",
+    "skorpion",
+    "mp5",
+    "p90"
+   ]
+  },
+  "escopetas": {
+   "n": "ESCOPETAS",
+   "armas": [
+    "shotgun",
+    "pump",
+    "serrada",
+    "tatica",
+    "spas"
+   ]
+  },
+  "fuzis": {
+   "n": "FUZIS",
+   "armas": [
+    "rifle",
+    "m4",
+    "g36",
+    "aug",
+    "scar"
+   ]
+  },
+  "precisao": {
+   "n": "PRECISÃO",
+   "armas": [
+    "awp",
+    "barrett"
+   ]
+  },
+  "pesadas": {
+   "n": "PESADAS E ESPECIAIS",
+   "armas": [
+    "m249",
+    "m60",
+    "rocket",
+    "bazuca",
+    "ray"
+   ]
+  }
+ },
+ "unicas": {
+  "pistol": {
+   "id": "benzido",
+   "n": "BENZIDO",
+   "r": 2,
+   "slots": {
+    "acento": "madeira",
+    "corpo": "cromo",
+    "detalhe": "ouro",
+    "fita": "branco"
+   }
+  },
+  "glock": {
+   "id": "pirulito",
+   "n": "PIRULITO",
+   "r": 1,
+   "slots": {
+    "corpo": "rosa",
+    "detalhe": "ciano",
+    "cabo": "polimero"
+   }
+  },
+  "usp": {
+   "id": "madrugada",
+   "n": "MADRUGADA",
+   "r": 1,
+   "slots": {
+    "corpo": "azul",
+    "cano": "polimero",
+    "detalhe": "gelo",
+    "acento": "couro"
+   }
+  },
+  "fiveseven": {
+   "id": "pipa",
+   "n": "PIPA",
+   "r": 1,
+   "slots": {
+    "corpo": "branco",
+    "acento": "azul"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "vermelho",
+     "amarelo",
+     "azul"
+    ]
+   }
+  },
+  "deagle": {
+   "id": "ostentacao",
+   "n": "OSTENTAÇÃO",
+   "r": 2,
+   "slots": {
+    "corpo": "cromo",
+    "cano": "ouro",
+    "acento": "ouro",
+    "detalhe": "rosa"
+   }
+  },
+  "smg": {
+   "id": "fita-crepe",
+   "n": "FITA CREPE",
+   "r": 0,
+   "slots": {
+    "corpo": "areia",
+    "acento": "areia"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "polimero"
+    ]
+   }
+  },
+  "uzi": {
+   "id": "feira",
+   "n": "FEIRA LIVRE",
+   "r": 0,
+   "slots": {
+    "acento": "madeira",
+    "corpo": "aco",
+    "fita": "vermelho",
+    "detalhe": "verde"
+   }
+  },
+  "p90": {
+   "id": "lima-limao",
+   "n": "LIMA LIMÃO",
+   "r": 1,
+   "slots": {
+    "corpo": "lima",
+    "acento": "polimero",
+    "mira": "lima"
+   }
+  },
+  "shotgun": {
+   "id": "grafite",
+   "n": "GRAFITE DA LAJE",
+   "r": 1,
+   "slots": {
+    "acento": "roxo"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "rosa",
+     "ciano",
+     "amarelo",
+     "lima"
+    ]
+   }
+  },
+  "spas": {
+   "id": "caveira",
+   "n": "CAVEIRA DE RUA",
+   "r": 1,
+   "slots": {
+    "corpo": "couro",
+    "detalhe": "branco",
+    "acento": "sangue"
+   }
+  },
+  "rifle": {
+   "id": "pente-duplo",
+   "n": "PENTE DUPLO DA LAJE",
+   "r": 1,
+   "slots": {
+    "acento": "amarelo",
+    "fita": "amarelo",
+    "detalhe": "lima"
+   }
+  },
+  "m4": {
+   "id": "ressaca",
+   "n": "RESSACA",
+   "r": 1,
+   "slots": {
+    "acento": "areia",
+    "corpo": "areia",
+    "detalhe": "ciano",
+    "mira": "rosa"
+   }
+  },
+  "aug": {
+   "id": "mata-atlantica",
+   "n": "MATA ATLÂNTICA",
+   "r": 1,
+   "slots": {
+    "acento": "mata"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "verde",
+     "terra",
+     "folha"
+    ]
+   }
+  },
+  "scar": {
+   "id": "trem-fantasma",
+   "n": "TREM FANTASMA",
+   "r": 1,
+   "slots": {
+    "acento": "couro",
+    "corpo": "polimero"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "sangue",
+     "vermelho"
+    ]
+   }
+  },
+  "awp": {
+   "id": "coruja",
+   "n": "CORUJA",
+   "r": 2,
+   "slots": {
+    "acento": "mata",
+    "mira": "amarelo",
+    "detalhe": "ouro"
+   }
+  },
+  "barrett": {
+   "id": "concreto",
+   "n": "CONCRETO",
+   "r": 1,
+   "slots": {
+    "acento": "pedra",
+    "corpo": "pedra"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "polimero"
+    ]
+   }
+  },
+  "m249": {
+   "id": "bloco",
+   "n": "BLOCO DE CARNAVAL",
+   "r": 2,
+   "slots": {
+    "acento": "roxo"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "rosa",
+     "amarelo",
+     "ciano",
+     "lima"
+    ]
+   }
+  },
+  "m60": {
+   "id": "ferro-velho",
+   "n": "FERRO-VELHO",
+   "r": 0,
+   "slots": {
+    "corpo": "ferrugem",
+    "acento": "ferrugem",
+    "cano": "metal"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "aco"
+    ]
+   }
+  },
+  "rocket": {
+   "id": "arraial",
+   "n": "ARRAIAL",
+   "r": 1,
+   "slots": {
+    "mata": "amarelo",
+    "acento": "madeira"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "mata"
+    ],
+    "cores": [
+     "vermelho",
+     "azul",
+     "verde"
+    ]
+   }
+  },
+  "ray": {
+   "id": "gato-net",
+   "n": "GATO NET",
+   "r": 2,
+   "slots": {
+    "acento": "ferrugem",
+    "mira": "lima",
+    "detalhe": "ciano"
+   }
+  },
+  "quadrada": {
+   "id": "chapa-quente",
+   "n": "CHAPA QUENTE",
+   "r": 1,
+   "slots": {
+    "corpo": "tijolo",
+    "acento": "amarelo"
+   }
+  },
+  "uspb": {
+   "id": "asfalto",
+   "n": "ASFALTO",
+   "r": 0,
+   "slots": {
+    "corpo": "pedra",
+    "acento": "polimero"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "amarelo"
+    ]
+   }
+  },
+  "skorpion": {
+   "id": "escorpiao",
+   "n": "ESCORPIÃO DO SERTÃO",
+   "r": 1,
+   "slots": {
+    "corpo": "areia",
+    "acento": "sangue"
+   }
+  },
+  "mp5": {
+   "id": "giroflex",
+   "n": "GIROFLEX",
+   "r": 1,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "azul"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "vermelho",
+     "azul"
+    ]
+   }
+  },
+  "pump": {
+   "id": "cacador",
+   "n": "CAÇADOR",
+   "r": 1,
+   "slots": {
+    "corpo": "mata",
+    "acento": "madeira"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "terra",
+     "folha"
+    ]
+   }
+  },
+  "serrada": {
+   "id": "faroeste",
+   "n": "FAROESTE",
+   "r": 2,
+   "slots": {
+    "corpo": "cromo",
+    "acento": "madeira",
+    "detalhe": "ouro"
+   }
+  },
+  "tatica": {
+   "id": "trovao",
+   "n": "TROVÃO",
+   "r": 1,
+   "slots": {
+    "corpo": "azul",
+    "acento": "polimero"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "amarelo"
+    ]
+   }
+  },
+  "g36": {
+   "id": "pantanal",
+   "n": "PANTANAL",
+   "r": 1,
+   "slots": {
+    "corpo": "mata",
+    "acento": "terra"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "verde",
+     "terra"
+    ]
+   }
+  },
+  "bazuca": {
+   "id": "foguetorio",
+   "n": "FOGUETÓRIO",
+   "r": 2,
+   "slots": {
+    "corpo": "vermelho",
+    "acento": "amarelo",
+    "mata": "amarelo"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "corpo",
+     "mata"
+    ],
+    "cores": [
+     "vermelho",
+     "amarelo",
+     "verde",
+     "azul"
+    ]
+   }
+  }
+ },
+ "temas": {
+  "blackout": {
+   "n": "BLACKOUT",
+   "r": 0,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "polimero",
+    "detalhe": "polimero",
+    "mira": "vermelho"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "couro"
+    ]
+   }
+  },
+  "arenosa": {
+   "n": "ARENOSA",
+   "r": 0,
+   "slots": {
+    "corpo": "areia",
+    "acento": "terra"
+   }
+  },
+  "mato-alto": {
+   "n": "MATO ALTO",
+   "r": 0,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "mata"
+   }
+  },
+  "cinza-de-obra": {
+   "n": "CINZA DE OBRA",
+   "r": 0,
+   "slots": {
+    "corpo": "aco",
+    "acento": "pedra"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "branco"
+    ]
+   }
+  },
+  "bandeirante": {
+   "n": "BANDEIRANTE",
+   "r": 0,
+   "slots": {
+    "corpo": "ferrugem",
+    "acento": "madeira"
+   }
+  },
+  "mare": {
+   "n": "MARÉ",
+   "r": 0,
+   "slots": {
+    "corpo": "azul",
+    "acento": "polimero"
+   }
+  },
+  "vinho": {
+   "n": "VINHO",
+   "r": 0,
+   "slots": {
+    "corpo": "vinho",
+    "acento": "polimero"
+   }
+  },
+  "oliva": {
+   "n": "OLIVA",
+   "r": 0,
+   "slots": {
+    "corpo": "mata",
+    "acento": "mata"
+   }
+  },
+  "camuflado-laje": {
+   "n": "CAMUFLADO DE LAJE",
+   "r": 1,
+   "slots": {
+    "corpo": "pedra",
+    "acento": "pedra"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "polimero",
+     "branco"
+    ]
+   }
+  },
+  "tigrada": {
+   "n": "TIGRADA",
+   "r": 1,
+   "slots": {
+    "corpo": "amarelo",
+    "acento": "polimero"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "polimero"
+    ]
+   }
+  },
+  "pipa-no-ceu": {
+   "n": "PIPA NO CÉU",
+   "r": 1,
+   "slots": {
+    "corpo": "branco",
+    "acento": "azul"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "vermelho",
+     "amarelo",
+     "azul"
+    ]
+   }
+  },
+  "picho": {
+   "n": "PICHO",
+   "r": 1,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "roxo"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "rosa",
+     "ciano",
+     "amarelo",
+     "lima"
+    ]
+   }
+  },
+  "geladao": {
+   "n": "GELADÃO",
+   "r": 1,
+   "slots": {
+    "corpo": "gelo",
+    "acento": "branco",
+    "detalhe": "ciano"
+   }
+  },
+  "enferrujada": {
+   "n": "ENFERRUJADA",
+   "r": 1,
+   "slots": {
+    "corpo": "ferrugem",
+    "acento": "ferrugem"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "aco"
+    ]
+   }
+  },
+  "baile-funk": {
+   "n": "BAILE FUNK",
+   "r": 1,
+   "slots": {
+    "corpo": "roxo",
+    "acento": "rosa",
+    "detalhe": "ciano",
+    "mira": "rosa"
+   }
+  },
+  "sangue-bom": {
+   "n": "SANGUE BOM",
+   "r": 1,
+   "slots": {
+    "corpo": "sangue",
+    "acento": "polimero"
+   }
+  },
+  "espelho": {
+   "n": "ESPELHO",
+   "r": 1,
+   "slots": {
+    "corpo": "cromo",
+    "acento": "polimero"
+   }
+  },
+  "limao": {
+   "n": "LIMÃO",
+   "r": 1,
+   "slots": {
+    "corpo": "lima",
+    "acento": "polimero",
+    "mira": "lima"
+   }
+  },
+  "banhada-a-ouro": {
+   "n": "BANHADA A OURO",
+   "r": 2,
+   "slots": {
+    "corpo": "ouro",
+    "acento": "polimero",
+    "detalhe": "rosa"
+   }
+  },
+  "sambodromo": {
+   "n": "SAMBÓDROMO",
+   "r": 2,
+   "slots": {
+    "corpo": "roxo",
+    "acento": "roxo"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "rosa",
+     "amarelo",
+     "ciano",
+     "lima"
+    ]
+   }
+  },
+  "arco-iris": {
+   "n": "ARCO-ÍRIS",
+   "r": 2,
+   "slots": {
+    "corpo": "branco",
+    "acento": "branco"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "vermelho",
+     "amarelo",
+     "verde",
+     "azul",
+     "roxo"
+    ]
+   }
+  },
+  "diamante-bruto": {
+   "n": "DIAMANTE BRUTO",
+   "r": 2,
+   "slots": {
+    "corpo": "gelo",
+    "acento": "cromo"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "branco",
+     "ciano"
+    ]
+   }
+  },
+  "brasa": {
+   "n": "BRASA",
+   "r": 2,
+   "slots": {
+    "corpo": "tijolo",
+    "acento": "polimero"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "amarelo",
+     "vermelho"
+    ]
+   }
+  },
+  "neon-da-madrugada": {
+   "n": "NEON DA MADRUGADA",
+   "r": 2,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "polimero",
+    "mira": "ciano"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "rosa",
+     "ciano"
+    ]
+   }
+  }
+ },
+ "colecao": {
+  "pistol": [
+   "blackout",
+   "arenosa",
+   "camuflado-laje",
+   "picho",
+   "arco-iris"
+  ],
+  "quadrada": [
+   "arenosa",
+   "bandeirante",
+   "tigrada",
+   "camuflado-laje",
+   "sambodromo"
+  ],
+  "glock": [
+   "mato-alto",
+   "oliva",
+   "pipa-no-ceu",
+   "sangue-bom",
+   "banhada-a-ouro"
+  ],
+  "uspb": [
+   "cinza-de-obra",
+   "mato-alto",
+   "picho",
+   "geladao",
+   "neon-da-madrugada"
+  ],
+  "usp": [
+   "bandeirante",
+   "mare",
+   "geladao",
+   "tigrada",
+   "brasa"
+  ],
+  "fiveseven": [
+   "mare",
+   "blackout",
+   "enferrujada",
+   "espelho",
+   "diamante-bruto"
+  ],
+  "deagle": [
+   "vinho",
+   "cinza-de-obra",
+   "baile-funk",
+   "enferrujada",
+   "arco-iris"
+  ],
+  "smg": [
+   "oliva",
+   "vinho",
+   "sangue-bom",
+   "pipa-no-ceu",
+   "sambodromo"
+  ],
+  "uzi": [
+   "blackout",
+   "arenosa",
+   "espelho",
+   "limao",
+   "banhada-a-ouro"
+  ],
+  "skorpion": [
+   "arenosa",
+   "bandeirante",
+   "limao",
+   "baile-funk",
+   "neon-da-madrugada"
+  ],
+  "mp5": [
+   "mato-alto",
+   "oliva",
+   "camuflado-laje",
+   "picho",
+   "brasa"
+  ],
+  "p90": [
+   "cinza-de-obra",
+   "mato-alto",
+   "tigrada",
+   "camuflado-laje",
+   "diamante-bruto"
+  ],
+  "shotgun": [
+   "bandeirante",
+   "mare",
+   "pipa-no-ceu",
+   "sangue-bom",
+   "arco-iris"
+  ],
+  "pump": [
+   "mare",
+   "blackout",
+   "picho",
+   "geladao",
+   "sambodromo"
+  ],
+  "serrada": [
+   "vinho",
+   "cinza-de-obra",
+   "geladao",
+   "tigrada",
+   "banhada-a-ouro"
+  ],
+  "tatica": [
+   "oliva",
+   "vinho",
+   "enferrujada",
+   "espelho",
+   "neon-da-madrugada"
+  ],
+  "spas": [
+   "blackout",
+   "arenosa",
+   "baile-funk",
+   "enferrujada",
+   "brasa"
+  ],
+  "rifle": [
+   "arenosa",
+   "bandeirante",
+   "sangue-bom",
+   "pipa-no-ceu",
+   "diamante-bruto"
+  ],
+  "m4": [
+   "mato-alto",
+   "oliva",
+   "espelho",
+   "limao",
+   "arco-iris"
+  ],
+  "g36": [
+   "cinza-de-obra",
+   "mato-alto",
+   "limao",
+   "baile-funk",
+   "sambodromo"
+  ],
+  "aug": [
+   "bandeirante",
+   "mare",
+   "camuflado-laje",
+   "picho",
+   "banhada-a-ouro"
+  ],
+  "scar": [
+   "mare",
+   "blackout",
+   "tigrada",
+   "camuflado-laje",
+   "neon-da-madrugada"
+  ],
+  "awp": [
+   "vinho",
+   "cinza-de-obra",
+   "pipa-no-ceu",
+   "sangue-bom",
+   "brasa"
+  ],
+  "barrett": [
+   "oliva",
+   "vinho",
+   "picho",
+   "geladao",
+   "diamante-bruto"
+  ],
+  "m249": [
+   "blackout",
+   "arenosa",
+   "geladao",
+   "tigrada",
+   "arco-iris"
+  ],
+  "m60": [
+   "arenosa",
+   "bandeirante",
+   "enferrujada",
+   "espelho",
+   "sambodromo"
+  ],
+  "rocket": [
+   "mato-alto",
+   "oliva",
+   "baile-funk",
+   "enferrujada",
+   "banhada-a-ouro"
+  ],
+  "bazuca": [
+   "cinza-de-obra",
+   "mato-alto",
+   "sangue-bom",
+   "pipa-no-ceu",
+   "neon-da-madrugada"
+  ],
+  "ray": [
+   "bandeirante",
+   "mare",
+   "espelho",
+   "limao",
+   "brasa"
+  ]
+ },
+ "kits": {
+  "ouro": {
+   "n": "OURO DO MORRO",
+   "classe": "pistolas",
+   "slots": {
+    "corpo": "ouro",
+    "acento": "polimero",
+    "cano": "ouro",
+    "detalhe": "rosa"
+   }
+  },
+  "camo": {
+   "n": "CAMUFLADO DA MATA",
+   "classe": "fuzis",
+   "slots": {
+    "corpo": "mata",
+    "acento": "mata"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "verde",
+     "terra"
+    ]
+   }
+  },
+  "neon": {
+   "n": "BAILE NEON",
+   "classe": "smg",
+   "slots": {
+    "corpo": "roxo",
+    "acento": "rosa",
+    "detalhe": "ciano",
+    "mira": "rosa"
+   }
+  },
+  "laje": {
+   "n": "GRAFITE DA LAJE",
+   "classe": "escopetas",
+   "slots": {
+    "acento": "couro"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "rosa",
+     "ciano",
+     "amarelo"
+    ]
+   }
+  },
+  "cromo": {
+   "n": "CROMADO",
+   "classe": "precisao",
+   "slots": {
+    "corpo": "cromo",
+    "acento": "polimero",
+    "cano": "cromo"
+   }
+  },
+  "sucata": {
+   "n": "FERRUGEM DE FERRO-VELHO",
+   "classe": "pesadas",
+   "slots": {
+    "corpo": "ferrugem",
+    "acento": "ferrugem"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "aco"
+    ]
+   }
+  }
+ },
+ "precos": {
+  "r": [
+   300,
+   600,
+   1200
+  ],
+  "kit_skin": 250,
+  "kit_desconto": 0.8
+ },
+ "rampas": {
+  "vermelho": [
+   "#2a0a10",
+   "#6a1418",
+   "#b0242a",
+   "#e8463a",
+   "#ff8a5a"
+  ],
+  "vinho": [
+   "#1a0812",
+   "#3e0c22",
+   "#6c1634",
+   "#9c2a48",
+   "#c8506a"
+  ],
+  "metal": [
+   "#1e1c26",
+   "#3a3640",
+   "#7a7680",
+   "#c8c4bc"
+  ],
+  "amarelo": [
+   "#5a3a0a",
+   "#a86e10",
+   "#e0a820",
+   "#ffd84a"
+  ],
+  "madeira": [
+   "#24140c",
+   "#4a2a16",
+   "#7a4a26",
+   "#a8703a",
+   "#d09a5a"
+  ],
+  "vidroVerde": [
+   "#0c2414",
+   "#1e4a26",
+   "#2e6b2f",
+   "#5aa04a",
+   "#b8f0a0"
+  ],
+  "vidroMarrom": [
+   "#200c04",
+   "#4a200a",
+   "#7a4a12",
+   "#b87a2a"
+  ],
+  "folha": [
+   "#0a1e12",
+   "#14361c",
+   "#24562a",
+   "#3e7e34",
+   "#7ab84a",
+   "#c8e070"
+  ],
+  "terra": [
+   "#1e120c",
+   "#3a2418",
+   "#5a3a26"
+  ],
+  "lata": [
+   "#2a2a34",
+   "#5a5a66",
+   "#9a9aa4",
+   "#dcdce0"
+  ],
+  "azul": [
+   "#0a1430",
+   "#14306a",
+   "#2a5aa8",
+   "#5a90d8",
+   "#a0d0ff"
+  ],
+  "couro": [
+   "#0e0c10",
+   "#24202a",
+   "#3c3644",
+   "#5e5668"
+  ],
+  "branco": [
+   "#6a6670",
+   "#a8a4ac",
+   "#e8e4d8"
+  ],
+  "roxo": [
+   "#120a1e",
+   "#2a1440",
+   "#46226a",
+   "#6a3a98",
+   "#9a6ac8"
+  ],
+  "feltro": [
+   "#0a2414",
+   "#14401e",
+   "#1e5a2a",
+   "#2f7a3a",
+   "#4aa25a"
+  ],
+  "pedra": [
+   "#2a2824",
+   "#4a4640",
+   "#7a766e",
+   "#a09a8e",
+   "#c8c2b4"
+  ],
+  "vidro": [
+   "#1a2a3a",
+   "#3a5a7a",
+   "#7aa8c8",
+   "#c8e8f8"
+  ],
+  "verde": [
+   "#0a1e10",
+   "#14401e",
+   "#226a30",
+   "#3a9a48",
+   "#7ad07a"
+  ],
+  "ferrugem": [
+   "#1a0c06",
+   "#3a1c0c",
+   "#6a3418",
+   "#9a5226",
+   "#c8783a"
+  ],
+  "polimero": [
+   "#131119",
+   "#25222d",
+   "#393542",
+   "#544f5d",
+   "#787283"
+  ],
+  "aco": [
+   "#26262e",
+   "#44444f",
+   "#6a6a7c",
+   "#9a9aaa",
+   "#d2d2dc"
+  ],
+  "areia": [
+   "#392b19",
+   "#695131",
+   "#997d51",
+   "#c7a977",
+   "#e7cf9f"
+  ],
+  "tijolo": [
+   "#39130d",
+   "#6d2919",
+   "#9f4327",
+   "#c76539",
+   "#e78f57"
+  ],
+  "ouro": [
+   "#492905",
+   "#89590d",
+   "#c78f19",
+   "#efbf39",
+   "#ffef89"
+  ],
+  "mata": [
+   "#19210f",
+   "#2d3919",
+   "#495929",
+   "#6d7d3f",
+   "#99a75f"
+  ],
+  "rosa": [
+   "#490929",
+   "#89134f",
+   "#cf297f",
+   "#ff59a7",
+   "#ffa7d7"
+  ],
+  "ciano": [
+   "#05393f",
+   "#096977",
+   "#13a7b7",
+   "#3fdfe7",
+   "#a7fff7"
+  ],
+  "cromo": [
+   "#292d37",
+   "#59616f",
+   "#97a1af",
+   "#cfd7df",
+   "#f7fbfe"
+  ],
+  "sangue": [
+   "#29050b",
+   "#510b17",
+   "#891323",
+   "#bf2539",
+   "#ef5969"
+  ],
+  "gelo": [
+   "#0f2339",
+   "#1d4969",
+   "#397fa7",
+   "#79bfdf",
+   "#c7efff"
+  ],
+  "lima": [
+   "#1f3305",
+   "#3f6909",
+   "#6fa713",
+   "#a7df3f",
+   "#dfffa7"
+  ]
+ }
+}
