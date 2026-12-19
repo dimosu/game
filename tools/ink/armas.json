@@ -32,6 +32,9 @@
     "cano": "polimero",
     "detalhe": "gelo",
     "acento": "couro"
+   },
+   "velha": {
+    "corpo": "azul"
    }
   },
   "fiveseven": {
@@ -144,6 +147,9 @@
     "acento": "ferrugem",
     "fita": "amarelo",
     "detalhe": "lima"
+   },
+   "velha": {
+    "acento": "amarelo"
    }
   },
   "m4": {
@@ -292,6 +298,9 @@
     "acento": "ferrugem",
     "mira": "lima",
     "detalhe": "amarelo"
+   },
+   "velha": {
+    "detalhe": "ciano"
    }
   }
  },
@@ -333,6 +342,10 @@
     "acento": "rosa",
     "detalhe": "ciano",
     "mira": "rosa"
+   },
+   "velha": {
+    "corpo": "roxo",
+    "acento": "rosa"
    }
   },
   "laje": {
