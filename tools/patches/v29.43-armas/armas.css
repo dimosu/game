@@ -66,3 +66,48 @@
 }
 @media (min-width:1000px) and (min-height:700px){#armScr{zoom:var(--auto,1)}}
 @media (prefers-reduced-motion:reduce){.arGun,.arShine.go{animation:none}}
+/* ---- estúdio de armas (só admin) ---- */
+#armScr .arEstB { margin-right: 8px; }
+#arEst { position: fixed; inset: 0; z-index: 9000; background: #17141c; color: #e8e4ee; display: flex; flex-direction: column; font-family: inherit; }
+#arEst.hidden { display: none; }
+#arEst .aeTop { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #221d29; border-bottom: 2px solid #ffcf3a; }
+#arEst .aeTop b { color: #ffcf3a; font-size: 20px; letter-spacing: 1px; }
+#arEst .aeMsg { flex: 1; font-size: 14px; }
+#arEst .aeBody { flex: 1; display: grid; grid-template-columns: 220px 1fr 330px; gap: 10px; padding: 10px; min-height: 0; }
+#arEst .aeCol { background: #201b27; border-radius: 6px; padding: 10px; overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+#arEst label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9b2c6; }
+#arEst select, #arEst input { background: #2c2635; color: #fff; border: 1px solid #4a4256; border-radius: 4px; padding: 6px; font: inherit; font-size: 14px; }
+#arEst .aeLista { display: flex; flex-direction: column; gap: 6px; }
+#arEst .aeIt { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; text-align: left; background: #2a2433; border: 1px solid #3a3346; color: #fff; border-radius: 4px; padding: 6px; cursor: pointer; }
+#arEst .aeIt.on { border-color: #ffcf3a; }
+#arEst .aeIt canvas { grid-row: span 2; image-rendering: pixelated; }
+#arEst .aeIt small { font-size: 10px; color: #a59db2; }
+#arEst .aeIt small.st-publicado { color: #9ad06a; }
+#arEst .aeIt small.st-fora { color: #ff9a5a; }
+#arEst .aeFerr { display: flex; flex-wrap: wrap; gap: 6px; }
+#arEst .aeFerr button, #arEst .aeEm button { background: #2c2635; color: #ddd; border: 1px solid #4a4256; border-radius: 4px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+#arEst .aeFerr button.on, #arEst .aeEm button.on { background: #ffcf3a; color: #1a1420; border-color: #ffcf3a; }
+#arEst .aeTela { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#25202c 0 25%, #1d1923 0 50%) 0 0 / 16px 16px; border-radius: 6px; }
+#arEst .aeCv { image-rendering: pixelated; cursor: crosshair; touch-action: none; outline: 1px dashed #4a4256; }
+#arEst .aeCores { display: flex; flex-wrap: wrap; gap: 2px; }
+#arEst .aeC { width: 16px; height: 16px; border: 1px solid #0006; padding: 0; cursor: pointer; }
+#arEst .aeC.on { outline: 2px solid #fff; z-index: 1; }
+#arEst .aePrev { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #a59db2; }
+#arEst .aePrev canvas { image-rendering: pixelated; background: #2a2433; padding: 4px; border-radius: 4px; }
+#arEst .aeSlot b, #arEst .aePad b { font-size: 12px; color: #ffcf3a; }
+#arEst .aeRampas { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+#arEst .aeR { width: 34px; height: 14px; border: 1px solid #0008; padding: 0; cursor: pointer; border-radius: 2px; }
+#arEst .aeR.on { outline: 2px solid #fff; }
+#arEst .aeR0 { height: 14px; font-size: 9px; padding: 0 4px; background: #3a3346; color: #ddd; border: 1px solid #0008; cursor: pointer; }
+#arEst .aeR0.on { outline: 2px solid #fff; }
+#arEst .aeEm { display: flex; gap: 6px; margin: 6px 0; }
+#arEst .aePadC small { font-size: 10px; color: #a59db2; }
+#arEst .aeSt { font-size: 11px; color: #a59db2; word-break: break-all; }
+#arEst .aeBts { display: flex; flex-wrap: wrap; gap: 6px; }
+#arEst .aeBts .btn { font-size: 12px; padding: 6px 10px; }
+#arEst .aeBts .btn:disabled { opacity: .4; }
+@media (max-height: 500px), (max-width: 900px) {
+  #arEst .aeBody { grid-template-columns: 150px 1fr 250px; gap: 6px; padding: 6px; }
+  #arEst .aeTop { padding: 6px 10px; } #arEst .aeTop b { font-size: 15px; }
+  #arEst .aeR { width: 22px; height: 11px; } #arEst .aeC { width: 12px; height: 12px; }
+}

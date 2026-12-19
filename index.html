@@ -2454,6 +2454,51 @@ body.stuOn #stuOpen{display:none}
 }
 @media (min-width:1000px) and (min-height:700px){#armScr{zoom:var(--auto,1)}}
 @media (prefers-reduced-motion:reduce){.arGun,.arShine.go{animation:none}}
+/* ---- estúdio de armas (só admin) ---- */
+#armScr .arEstB { margin-right: 8px; }
+#arEst { position: fixed; inset: 0; z-index: 9000; background: #17141c; color: #e8e4ee; display: flex; flex-direction: column; font-family: inherit; }
+#arEst.hidden { display: none; }
+#arEst .aeTop { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #221d29; border-bottom: 2px solid #ffcf3a; }
+#arEst .aeTop b { color: #ffcf3a; font-size: 20px; letter-spacing: 1px; }
+#arEst .aeMsg { flex: 1; font-size: 14px; }
+#arEst .aeBody { flex: 1; display: grid; grid-template-columns: 220px 1fr 330px; gap: 10px; padding: 10px; min-height: 0; }
+#arEst .aeCol { background: #201b27; border-radius: 6px; padding: 10px; overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+#arEst label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9b2c6; }
+#arEst select, #arEst input { background: #2c2635; color: #fff; border: 1px solid #4a4256; border-radius: 4px; padding: 6px; font: inherit; font-size: 14px; }
+#arEst .aeLista { display: flex; flex-direction: column; gap: 6px; }
+#arEst .aeIt { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; text-align: left; background: #2a2433; border: 1px solid #3a3346; color: #fff; border-radius: 4px; padding: 6px; cursor: pointer; }
+#arEst .aeIt.on { border-color: #ffcf3a; }
+#arEst .aeIt canvas { grid-row: span 2; image-rendering: pixelated; }
+#arEst .aeIt small { font-size: 10px; color: #a59db2; }
+#arEst .aeIt small.st-publicado { color: #9ad06a; }
+#arEst .aeIt small.st-fora { color: #ff9a5a; }
+#arEst .aeFerr { display: flex; flex-wrap: wrap; gap: 6px; }
+#arEst .aeFerr button, #arEst .aeEm button { background: #2c2635; color: #ddd; border: 1px solid #4a4256; border-radius: 4px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+#arEst .aeFerr button.on, #arEst .aeEm button.on { background: #ffcf3a; color: #1a1420; border-color: #ffcf3a; }
+#arEst .aeTela { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#25202c 0 25%, #1d1923 0 50%) 0 0 / 16px 16px; border-radius: 6px; }
+#arEst .aeCv { image-rendering: pixelated; cursor: crosshair; touch-action: none; outline: 1px dashed #4a4256; }
+#arEst .aeCores { display: flex; flex-wrap: wrap; gap: 2px; }
+#arEst .aeC { width: 16px; height: 16px; border: 1px solid #0006; padding: 0; cursor: pointer; }
+#arEst .aeC.on { outline: 2px solid #fff; z-index: 1; }
+#arEst .aePrev { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #a59db2; }
+#arEst .aePrev canvas { image-rendering: pixelated; background: #2a2433; padding: 4px; border-radius: 4px; }
+#arEst .aeSlot b, #arEst .aePad b { font-size: 12px; color: #ffcf3a; }
+#arEst .aeRampas { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+#arEst .aeR { width: 34px; height: 14px; border: 1px solid #0008; padding: 0; cursor: pointer; border-radius: 2px; }
+#arEst .aeR.on { outline: 2px solid #fff; }
+#arEst .aeR0 { height: 14px; font-size: 9px; padding: 0 4px; background: #3a3346; color: #ddd; border: 1px solid #0008; cursor: pointer; }
+#arEst .aeR0.on { outline: 2px solid #fff; }
+#arEst .aeEm { display: flex; gap: 6px; margin: 6px 0; }
+#arEst .aePadC small { font-size: 10px; color: #a59db2; }
+#arEst .aeSt { font-size: 11px; color: #a59db2; word-break: break-all; }
+#arEst .aeBts { display: flex; flex-wrap: wrap; gap: 6px; }
+#arEst .aeBts .btn { font-size: 12px; padding: 6px 10px; }
+#arEst .aeBts .btn:disabled { opacity: .4; }
+@media (max-height: 500px), (max-width: 900px) {
+  #arEst .aeBody { grid-template-columns: 150px 1fr 250px; gap: 6px; padding: 6px; }
+  #arEst .aeTop { padding: 6px 10px; } #arEst .aeTop b { font-size: 15px; }
+  #arEst .aeR { width: 22px; height: 11px; } #arEst .aeC { width: 12px; height: 12px; }
+}
 </style>
 </head>
 <body>
@@ -2922,7 +2967,7 @@ const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
 const QZ_VERSION='29.43';
-const QZ_NOTE='Armas com visual novo e ARMÁRIO no menu: skin única pra cada arma e kits por classe';
+const QZ_NOTE='9 armas novas, AK-74 e ARMÁRIO no menu: 6 skins pra cada arma e kits por classe';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -3601,6 +3646,15 @@ const SFX = /* @__PURE__ */ (() => {
     glock: "pistol9",
     usp: "supp",
     fiveseven: "snappy",
+    quadrada: "pistol9",
+    uspb: "pistol9",
+    skorpion: "smg",
+    mp5: "smg",
+    serrada: "shotgun",
+    pump: "shotgun",
+    tatica: "spas",
+    g36: "carbine",
+    bazuca: "rocket",
     deagle: "heavy",
     smg: "smg",
     uzi: "smg",
@@ -4621,22 +4675,31 @@ const GUNS = {
 };
 const WEAP = {
   pistol: { name: "OIT\xC3O .38", slot: "sec", cat: "secondary", price: 200, dmg: 52, rate: 0.26, mag: 6, res: 48, rel: 1.5, spread: 0.02, kind: "pistol", pellets: 1, pierce: 0, shake: 1 },
+  quadrada: {name: "QUADRADA",slot: "sec",cat: "secondary",price: 350,dmg: 44,rate: 0.2,mag: 15,res: 90,rel: 1.3,spread: 0.025,kind: "pistol",pellets: 1,pierce: 0,shake: 1},
   glock: { name: "GLOCK-18", slot: "sec", cat: "secondary", price: 500, dmg: 27, rate: 0.115, mag: 20, res: 140, rel: 1.3, spread: 0.05, kind: "pistol", pellets: 1, pierce: 0, shake: 1 },
+  uspb: {name: "USP",slot: "sec",cat: "secondary",price: 600,dmg: 58,rate: 0.2,mag: 12,res: 96,rel: 1.3,spread: 0.02,kind: "pistol",pellets: 1,pierce: 0,shake: 1},
   usp: { name: "USP-S", slot: "sec", cat: "secondary", price: 700, dmg: 62, rate: 0.22, mag: 12, res: 96, rel: 1.4, spread: 0.012, kind: "pistol", pellets: 1, pierce: 0, shake: 1 },
   fiveseven: { name: "FIVE-SEVEN", slot: "sec", cat: "secondary", price: 900, dmg: 46, rate: 0.16, mag: 20, res: 120, rel: 1.4, spread: 0.03, kind: "pistol", pellets: 1, pierce: 1, shake: 1 },
   deagle: { name: "DESERT EAGLE", slot: "sec", cat: "secondary", price: 1100, dmg: 128, rate: 0.38, mag: 7, res: 56, rel: 1.6, spread: 0.02, kind: "pistol", pellets: 1, pierce: 1, shake: 3 },
   smg: { name: "MAC-10", slot: "pri", cat: "primary", price: 1e3, dmg: 24, rate: 0.075, mag: 30, res: 210, rel: 1.7, spread: 0.08, kind: "smg", pellets: 1, pierce: 0, shake: 1 },
+  skorpion: {name: "SKORPION",slot: "pri",cat: "primary",price: 900,dmg: 22,rate: 0.06,mag: 20,res: 200,rel: 1.6,spread: 0.09,kind: "smg",pellets: 1,pierce: 0,shake: 1},
   uzi: { name: "UZI", slot: "pri", cat: "primary", price: 1250, dmg: 27, rate: 0.08, mag: 32, res: 224, rel: 1.8, spread: 0.07, kind: "smg", pellets: 1, pierce: 0, shake: 1 },
+  mp5: {name: "MP5",slot: "pri",cat: "primary",price: 1500,dmg: 30,rate: 0.075,mag: 30,res: 240,rel: 1.9,spread: 0.045,kind: "smg",pellets: 1,pierce: 0,shake: 1},
   shotgun: { name: "DOZE", slot: "pri", cat: "primary", price: 1100, dmg: 38, rate: 0.8, mag: 6, res: 42, rel: 2.3, spread: 0.16, kind: "shotgun", pellets: 8, pierce: 0, shake: 4, range: 260 },
+  serrada: {name: "SHOTGUN CANO SERRADO",slot: "pri",cat: "primary",price: 950,dmg: 46,rate: 0.5,mag: 2,res: 36,rel: 1.9,spread: 0.24,kind: "shotgun",pellets: 10,pierce: 0,shake: 5,range: 190},
   spas: { name: "SPAS-12", slot: "pri", cat: "primary", price: 1800, dmg: 30, rate: 0.52, mag: 8, res: 64, rel: 2.6, spread: 0.15, kind: "shotgun", pellets: 8, pierce: 0, shake: 4, range: 280 },
+  pump: {name: "SHOTGUN",slot: "pri",cat: "primary",price: 1300,dmg: 40,rate: 0.85,mag: 6,res: 42,rel: 2.4,spread: 0.14,kind: "shotgun",pellets: 8,pierce: 0,shake: 4,range: 280},
   p90: { name: "P90", slot: "pri", cat: "primary", price: 2e3, dmg: 27, rate: 0.066, mag: 50, res: 300, rel: 2.1, spread: 0.06, kind: "smg", pellets: 1, pierce: 0, shake: 1 },
-  rifle: { name: "AK-47", slot: "pri", cat: "primary", price: 2700, dmg: 60, rate: 0.11, mag: 30, res: 240, rel: 2.3, spread: 0.04, kind: "rifle", pellets: 1, pierce: 1, shake: 2 },
+  tatica: {name: "SHOTGUN TÁTICA",slot: "pri",cat: "primary",price: 2100,dmg: 32,rate: 0.42,mag: 8,res: 64,rel: 2.5,spread: 0.13,kind: "shotgun",pellets: 8,pierce: 0,shake: 4,range: 290},
+  rifle: { name: "AK-74", slot: "pri", cat: "primary", price: 2700, dmg: 60, rate: 0.11, mag: 30, res: 240, rel: 2.3, spread: 0.04, kind: "rifle", pellets: 1, pierce: 1, shake: 2 },
+  g36: {name: "G36",slot: "pri",cat: "primary",price: 3000,dmg: 54,rate: 0.095,mag: 30,res: 270,rel: 2.1,spread: 0.02,kind: "rifle",pellets: 1,pierce: 1,shake: 2},
   m4: { name: "M4A1", slot: "pri", cat: "primary", price: 3100, dmg: 50, rate: 0.09, mag: 30, res: 270, rel: 2, spread: 0.022, kind: "rifle", pellets: 1, pierce: 1, shake: 2 },
   aug: { name: "AUG", slot: "pri", cat: "primary", price: 3300, dmg: 60, rate: 0.104, mag: 30, res: 240, rel: 2.2, spread: 0.015, kind: "rifle", pellets: 1, pierce: 2, shake: 2 },
   scar: { name: "SCAR-H", slot: "pri", cat: "primary", price: 3600, dmg: 86, rate: 0.143, mag: 20, res: 200, rel: 2.4, spread: 0.03, kind: "rifle", pellets: 1, pierce: 2, shake: 3 },
   awp: { name: "AWP", slot: "pri", cat: "primary", price: 4750, dmg: 600, rate: 1.25, mag: 10, res: 50, rel: 3.2, spread: 2e-3, kind: "sniper", pellets: 1, pierce: 5, shake: 5 },
   m249: { name: "M249", slot: "pri", cat: "special", price: 5200, dmg: 56, rate: 0.075, mag: 100, res: 400, rel: 4.5, spread: 0.07, kind: "lmg", pellets: 1, pierce: 1, shake: 2 },
   rocket: { name: "RPG-7", slot: "pri", cat: "special", price: 5500, dmg: 700, rate: 0.9, mag: 1, res: 14, rel: 1.4, spread: 0.01, kind: "rocket", pellets: 1, proj: "rocket", shake: 6, splash: 1 },
+  bazuca: {name: "BAZUCA",slot: "pri",cat: "special",price: 6800,dmg: 900,rate: 1.2,mag: 1,res: 10,rel: 1.9,spread: 0.01,kind: "rocket",pellets: 1,proj: "rocket",shake: 7,splash: 1},
   m60: { name: "M60", slot: "pri", cat: "special", price: 5800, dmg: 80, rate: 0.1, mag: 100, res: 300, rel: 5, spread: 0.08, kind: "lmg", pellets: 1, pierce: 2, shake: 3 },
   barrett: { name: "BARRETT .50", slot: "pri", cat: "special", price: 6500, dmg: 640, rate: 1.05, mag: 5, res: 30, rel: 3.5, spread: 2e-3, kind: "sniper", pellets: 1, pierce: 8, shake: 7 },
   ray: { name: "GAMBIARRA", slot: "pri", cat: "box", price: 0, dmg: 380, rate: 0.3, mag: 20, res: 160, rel: 2, spread: 0, kind: "ray", pellets: 1, proj: "ray", shake: 2 }
@@ -18149,7 +18212,7 @@ function updateBox(dt) {
       b.state = "ready";
       b.t = 0;
       const own = S.player.ws.filter(Boolean).map((w2) => w2.id);
-      const pool = ["spas", "uzi", "p90", "rifle", "m4", "aug", "scar", "awp", "m249", "m60", "barrett", "rocket", "ray", "deagle", "fiveseven"].filter((x) => !own.includes(x));
+      const pool = ["spas", "uzi", "p90", "rifle", "m4", "aug", "scar", "awp", "m249", "m60", "barrett", "rocket", "ray", "deagle", "fiveseven", "g36", "mp5", "pump", "tatica", "bazuca"].filter((x) => !own.includes(x));
       b.w = pick(pool.length ? pool : ["rifle"]);
       b.rk = rollRank();
       if (b.rk !== "blue") {
@@ -27542,6 +27605,15 @@ const MF_KIND = {
   glock: "pistol",
   usp: "supp",
   fiveseven: "pistol",
+  quadrada: "pistol",
+  uspb: "pistol",
+  skorpion: "smg",
+  mp5: "smg",
+  serrada: "shotgun",
+  pump: "shotgun",
+  tatica: "shotgun",
+  g36: "rifle",
+  bazuca: "rocket",
   deagle: "magnum",
   smg: "smg",
   uzi: "smg",
@@ -40270,7 +40342,7 @@ document.addEventListener("visibilitychange", () => {
   const RAR = [["COMUM", "#9ad06a"], ["RARA", "#3ea6ff"], ["LEND\xC1RIA", "#ffcf3a"]];
   const KITC = "#ff7ab8";
 
-  const ARM = window.ARM = { ok: 0, q: null, pts: null, meta: null, im: null, cut: {} };
+  const ARM = window.ARM = { ok: 0, q: null, pts: null, meta: null, im: null, cut: {}, est: [] };
 
   // ---------- save: skins equipadas e compradas sem conta ----------
   const D = () => {
@@ -40289,7 +40361,7 @@ document.addEventListener("visibilitychange", () => {
   };
   ARM.eq = (arma) => {
     const s = D().weq[arma];
-    return s && ARM.q && ARM.q[arma + "." + s] && ARM.tem(arma, s) ? s : "padrao";
+    return s && ARM.q && (ARM.q[arma + "." + s] || ARM.cut[arma + "." + s]) && ARM.tem(arma, s) ? s : "padrao";
   };
 
   // ---------- catálogo ----------
@@ -40298,6 +40370,8 @@ document.addEventListener("visibilitychange", () => {
     const M = ARM.meta, P = M.precos, l = [{ id: "padrao", n: "PADR\xC3O", r: -1, preco: 0 }];
     const u = M.unicas[arma];
     if (u) l.push({ id: u.id, n: u.n, r: u.r, preco: P.r[u.r] || 600, unica: 1 });
+    for (const c of (M.colecao && M.colecao[arma]) || []) if (ARM.q[arma + "." + c.id]) l.push({ id: c.id, n: c.n, r: c.r, preco: P.r[c.r] || 600, col: 1 });
+    for (const e of ARM.est.filter((x) => x.arma === arma)) l.push({ id: e.skin, n: e.n, r: e.r, preco: e.preco, est: 1 });
     for (const k in M.kits) if (ARM.q[arma + ".kit-" + k]) l.push({ id: "kit-" + k, n: M.kits[k].n, r: -2, preco: P.kit_skin, kit: k });
     return l;
   };
@@ -40320,6 +40394,7 @@ document.addEventListener("visibilitychange", () => {
     x.drawImage(ARM.im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
     return ARM.cut[k] = c;
   }
+  ARM.corta = corta;
   ARM.img = (arma, skin, grande) => corta(arma + "." + (skin || "padrao") + (grande ? "@2" : "")) || corta(arma + ".padrao" + (grande ? "@2" : ""));
   ARM.aplicar = function () {
     if (!ARM.ok || typeof assetsReady !== "undefined" && !assetsReady) return;
@@ -40344,15 +40419,22 @@ document.addEventListener("visibilitychange", () => {
     try { for (const key of Array.from(SPRC.keys())) if (/^dk\|/.test(key)) SPRC.delete(key); } catch (e) {}
   };
   // a arte velha ainda é carregada pelo jogo (GUNSPR); assim que a nova chega, troca por cima
+  // armas novas da folha não têm GUNSPR: até o atlas chegar usam a arte de uma parecida (some assim que ele carrega)
+  const PARECE = { quadrada: "pistol", uspb: "usp", skorpion: "smg", mp5: "smg", serrada: "shotgun", pump: "shotgun", tatica: "spas", g36: "m4", bazuca: "rocket" };
+  function novas() {
+    for (const id in PARECE) if (!GUNS[id] && GUNS[PARECE[id]] && WEAP[id]) GUNS[id] = Object.assign({}, GUNS[PARECE[id]], { name: WEAP[id].name });
+  }
   try {
     const ig = initGuns;
-    initGuns = function () { ig.apply(this, arguments); ARM.aplicar(); };
+    initGuns = function () { ig.apply(this, arguments); novas(); ARM.aplicar(); };
   } catch (e) {}
+  try { if (GUNS.pistol) novas(); } catch (e) {}
   const im = new Image();
   im.onload = () => {
     ARM.im = im;
     fetch("media/armas/armas.json?v=" + V).then((r) => r.json()).then((j) => {
       ARM.q = j.q; ARM.pts = j.pts; ARM.meta = j.meta; ARM.ok = 1;
+      try { ARM.onLoad && ARM.onLoad(); } catch (e) { console.warn("armas: est\xFAdio", e); }
       ARM.aplicar();
     }).catch((e) => console.warn("armas v29.43: json", e));
   };
@@ -40377,6 +40459,9 @@ document.addEventListener("visibilitychange", () => {
       '<div class="arInfo"></div><div class="arAct"><button class="btn yo arGo"></button></div></div>' +
       '<div class="arSkins"><div class="arSH"><button class="arSeg on" data-k="0">SKINS</button><button class="arSeg" data-k="1">KITS</button></div><div class="arSL"></div></div></div>';
     document.body.append(R);
+    const eb = h("button", "btn alt yo arEstB hidden", "EST\xDADIO DE ARMAS");
+    eb.onclick = () => { sfx("swap"); ARM.estudio && ARM.estudio(ui.arma); };
+    R.querySelector(".arBack").before(eb);
     R.querySelector(".arBack").onclick = () => { sfx("swap"); fechar(); };
     R.querySelectorAll(".arSeg").forEach((b) => b.onclick = () => { ui.kits = +b.dataset.k; sfx("swap"); pinta(); });
     R.querySelector(".arGo").onclick = acao;
@@ -40395,6 +40480,7 @@ document.addEventListener("visibilitychange", () => {
     ui.on = 1;
     document.body.classList.add("armOn");
     pinta();
+    try { ARM.admin && ARM.admin().then((a) => R.querySelector(".arEstB").classList.toggle("hidden", !a)); } catch (e) {}
   }
   function fechar() {
     ui.on = 0;
@@ -40404,6 +40490,8 @@ document.addEventListener("visibilitychange", () => {
     UI.show(ui.from === "profile" ? "profile" : "title");
   }
   ARM.abrir = abrir;
+  ARM.repinta = () => { if (ui.on) pinta(); };
+  ARM.ui = ui;
 
   function pinta() {
     const M = ARM.meta;
@@ -40446,7 +40534,7 @@ document.addEventListener("visibilitychange", () => {
       const c = h("canvas");
       desenha(c, ARM.img(ui.arma, s.id, 1), 120, 34);
       const tx = h("div", "arST");
-      tx.append(h("b", "", s.n), h("small", "", s.r >= 0 ? RAR[s.r][0] + " \xB7 \xDANICA" : s.kit ? "KIT " + ARM.meta.kits[s.kit].n : "ARTE DE F\xC1BRICA"));
+      tx.append(h("b", "", s.n), h("small", "", s.r >= 0 ? RAR[s.r][0] + (s.unica ? " \xB7 \xDANICA" : s.est ? " \xB7 EST\xDADIO" : " \xB7 COLE\xC7\xC3O") : s.kit ? "KIT " + ARM.meta.kits[s.kit].n : "ARTE DE F\xC1BRICA"));
       const p = h("span", "arP" + (eq ? " eq" : tem ? " ok" : ""), eq ? "EQUIPADA" : tem ? "SUA" : s.preco.toLocaleString("pt-BR") + " moedas");
       b.append(c, tx, p);
       b.onclick = () => { ui.skin = s.id; sfx("swap"); skins(); palco(); };
@@ -40573,6 +40661,378 @@ document.addEventListener("visibilitychange", () => {
     const sh = UI.show.bind(UI);
     UI.show = function (id) { if (id !== "armScr" && R && ui.on) { ui.on = 0; document.body.classList.remove("armOn"); R.classList.add("hidden"); } return sh(id); };
   } catch (e) {}
+})();
+
+/* ==== ESTÚDIO DE ARMAS v29.43: admin lança skin de arma pelo jogo ====
+   Igual ao estúdio de roupa: só admin entra (o banco decide: studio_is_admin / crm_admins) e publica.
+   A skin é uma receita em cima da arte padrão da arma (folha do dono): rampa de cor por grupo de tom, padrão opcional
+   (camo, grafite, listras, confete) e pixels pintados à mão. Mesma conta de tom de tools/armas/gerar.py.
+   Banco: supabase/migrations/v29_43_estudio_armas.sql (arm_catalog, arm_studio_list/save/delete/give_me).
+   O catálogo publicado chega a todos e entra no ARMÁRIO com o selo ESTÚDIO; a compra é buy_look, como as outras. */
+(function () {
+  "use strict";
+  const ARM = window.ARM;
+  if (!ARM) return;
+  const $q = (r, s) => r.querySelector(s);
+  const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
+  const toast = (m, c) => { try { UI.toast(m, c || "#ffcf3a"); } catch (e) {} };
+  const CAT_LS = "qz_arm_cat";
+  const GRUPOS = [["corpo", "CORPO"], ["acento", "MADEIRA / CORONHA"], ["cabo", "MADEIRA VERMELHA"], ["mata", "FAIXA OLIVA"], ["detalhe", "DETALHE LARANJA"], ["mira", "MIRA / VIDRO"]];
+  const ERR = { SEM_ACESSO: "S\xF3 admin publica skin.", ID_INVALIDO: "Nome inv\xE1lido (use letras e n\xFAmeros).", PRECO_INVALIDO: "Ponha um pre\xE7o para publicar.",
+    SKIN_VAZIA: "Mude alguma cor antes de salvar.", JA_PUBLICADO: "Publicada n\xE3o apaga: tire de venda.", COR_INVALIDA: "Cor inv\xE1lida.", PADRAO_INVALIDO: "Padr\xE3o inv\xE1lido.", PINTURA_INVALIDA: "Pintura inv\xE1lida." };
+  const errMsg = (e) => { const m = String(e && (e.message || e.msg) || e || ""); for (const k in ERR) if (m.indexOf(k) >= 0) return ERR[k]; return "N\xE3o deu agora: " + m.slice(0, 60); };
+
+  // ---------- pintura (mesma conta de gerar.py) ----------
+  const hex = (s) => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  function h32() { let x = 2166136261; for (let i = 0; i < arguments.length; i++) x = Math.imul((x ^ arguments[i]) >>> 0, 16777619) >>> 0; return x; }
+  function ruido(x, y, esc, sem) {
+    const gx = x / esc, gy = y / esc, x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0;
+    const v = (i, j) => (h32(i, j, sem) % 1000) / 1000;
+    const a = v(x0, y0) * (1 - fx) + v(x0 + 1, y0) * fx, b = v(x0, y0 + 1) * (1 - fx) + v(x0 + 1, y0 + 1) * fx;
+    return a * (1 - fy) + b * fy;
+  }
+  function rgb2hls(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    if (mx === mn) return [0, l, 0];
+    const d = mx - mn, s = l <= 0.5 ? d / (mx + mn) : d / (2 - mx - mn);
+    let hh = mx === r ? (g - b) / d : mx === g ? 2 + (b - r) / d : 4 + (r - g) / d;
+    hh = (hh / 6) % 1;
+    if (hh < 0) hh += 1;
+    return [hh, l, s];
+  }
+  function grupo(r, g, b, ct) {
+    const [hh, l, s] = rgb2hls(r, g, b);
+    if (l < ct) return null;
+    if (s < 0.22 && (hh > 0.6 || s < 0.1)) return "corpo";
+    if (hh > 0.3 && hh < 0.6) return "mira";
+    if (hh > 0.12 && hh < 0.3 && s > 0.25) return "mata";
+    if (s > 0.75 && l > 0.5) return hh > 0.05 ? "detalhe" : "mira";
+    if (hh < 0.05 && s > 0.4) return "tijolo";
+    return "madeira";
+  }
+  const lum = (r, g, b) => (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  // receita -> canvas, por cima da arte padrão (esc 2 = a versão grande da loja/armário)
+  ARM.receita = function (arma, rc, esc) {
+    const M = ARM.meta, T = M.tons || {}, base = ARM.corta(arma + ".padrao" + (esc === 2 ? "@2" : ""));
+    if (!base) return null;
+    const c = document.createElement("canvas");
+    c.width = base.width; c.height = base.height;
+    const x = c.getContext("2d");
+    x.drawImage(base, 0, 0);
+    const id = x.getImageData(0, 0, c.width, c.height), d = id.data;
+    const sl = Object.assign({}, rc.slots || {}), sg = (T.segue || {})[arma] || {};
+    for (const k in sg) if (!sl[k] && sl[sg[k]]) sl[k] = sl[sg[k]];
+    const alvo = { corpo: sl.corpo, madeira: sl.acento || sl.cabo, tijolo: sl.cabo || sl.acento, mata: sl.mata || sl.acento, detalhe: sl.detalhe, mira: sl.mira };
+    const nome = { corpo: "corpo", madeira: "acento", tijolo: "acento", mata: "mata", detalhe: "detalhe", mira: "mira" };
+    const pad = rc.padrao, em = pad ? pad.em : [], ct = (T.contorno || {})[arma] || 0.09, F = T.faixa || {}, RA = M.rampas;
+    for (let yy = 0; yy < c.height; yy++) for (let xx = 0; xx < c.width; xx++) {
+      const o = (yy * c.width + xx) * 4;
+      if (d[o + 3] <= 40) continue;
+      const g = grupo(d[o], d[o + 1], d[o + 2], ct);
+      if (!g || !F[g]) continue;
+      let rampa = alvo[g];
+      const lo = ct >= 0.09 ? F[g][0] : 0, hi = F[g][1];
+      let t = (lum(d[o], d[o + 1], d[o + 2]) - lo) / Math.max(1e-6, hi - lo);
+      if (g === "detalhe") t = 0.55 + 0.45 * t;
+      if (pad && em.indexOf(nome[g]) >= 0) {
+        const xs = Math.floor(xx / esc), ys = Math.floor(yy / esc), cs = pad.cores;
+        let k = null;
+        if (pad.tipo === "camo") { const v = ruido(xs, ys, 3.2, 11); k = v < 0.42 ? null : cs[v < 0.62 ? 0 : 1 % cs.length]; }
+        else if (pad.tipo === "grafite") { if (ruido(xs, ys, 2.2, 5) > 0.6) k = cs[h32(xs / 3 | 0, ys / 3 | 0, 9) % cs.length]; }
+        else if (pad.tipo === "listras") { const i = Math.floor((xs + ys) / 2) % (cs.length + 1); k = i < cs.length ? cs[i] : null; }
+        else if (pad.tipo === "confete") { if (h32(xs, ys, 3) % 9 === 0) { k = cs[h32(xs, ys, 4) % cs.length]; t = 0.85; } }
+        rampa = k || rampa || (g === "corpo" ? "polimero" : null);
+      }
+      if (!rampa || !RA[rampa]) continue;
+      const R = RA[rampa], topo = R.length - (t > 0.92 ? 1 : 2), i = Math.min(R.length - 1, Math.max(0, Math.round(t * topo))), cc = hex(R[i]);
+      d[o] = cc[0]; d[o + 1] = cc[1]; d[o + 2] = cc[2];
+    }
+    // pixels pintados à mão (coordenada da arte 1x; "x" apaga)
+    for (const k in rc.px || {}) {
+      const p = k.split(","), v = rc.px[k];
+      for (let j = 0; j < esc; j++) for (let i = 0; i < esc; i++) {
+        const X = +p[0] * esc + i, Y = +p[1] * esc + j;
+        if (X >= c.width || Y >= c.height) continue;
+        const o = (Y * c.width + X) * 4;
+        if (v === "x") { d[o + 3] = 0; continue; }
+        const cc = hex(v);
+        d[o] = cc[0]; d[o + 1] = cc[1]; d[o + 2] = cc[2]; d[o + 3] = 255;
+      }
+    }
+    x.putImageData(id, 0, 0);
+    return c;
+  };
+
+  // ---------- catálogo publicado -> ARMÁRIO ----------
+  let catalogo = [];
+  function usa(lista, daRede) {
+    if (!Array.isArray(lista)) return;
+    catalogo = lista.filter((o) => o && /^wsk_[a-z0-9]+_e-/.test(o.id) && o.receita);
+    if (daRede) try { localStorage.setItem(CAT_LS, JSON.stringify(catalogo)); } catch (e) {}
+    monta();
+  }
+  function monta() {
+    if (!ARM.ok) return;
+    for (const k in ARM.cut) if (/\.e-/.test(k)) delete ARM.cut[k];
+    ARM.est = [];
+    for (const o of catalogo) {
+      if (!ARM.q[o.arma + ".padrao"]) continue;
+      const k = o.arma + "." + o.skin;
+      try {
+        ARM.cut[k] = ARM.receita(o.arma, o.receita, 1);
+        ARM.cut[k + "@2"] = ARM.receita(o.arma, o.receita, 2);
+      } catch (e) { continue; }
+      // à venda só se publicada; "fora" continua valendo pra quem já tem
+      ARM.est.push({ arma: o.arma, skin: o.skin, n: o.n, r: o.r | 0, preco: o.status === "publicado" ? o.preco | 0 : 0, fora: o.status !== "publicado" });
+    }
+    ARM.aplicar();
+    ARM.repinta && ARM.repinta();
+  }
+  try { catalogo = JSON.parse(localStorage.getItem(CAT_LS) || "[]"); } catch (e) {}
+  ARM.onLoad = monta;
+  function pub(fn) {
+    if (NET.logged) return NET.rpc(fn, {});
+    return fetch(NET.URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: NET.KEY, "Content-Type": "application/json" }, body: "{}" }).then((r) => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
+  }
+  const baixa = () => { try { pub("arm_catalog").then((l) => usa(l, true), () => {}); } catch (e) {} };
+  setTimeout(baixa, 1500);
+
+  // ---------- admin ----------
+  let admin = null;
+  ARM.admin = () => {
+    if (typeof NET === "undefined" || !NET.logged) return Promise.resolve(false);
+    if (admin !== null) return Promise.resolve(admin);
+    return NET.rpc("studio_is_admin", {}).then((v) => (admin = v === true), () => false);
+  };
+
+  // ---------- tela do estúdio ----------
+  const st = { arma: "rifle", id: null, slug: "", n: "", r: 1, preco: 600, status: "rascunho", slots: {}, padrao: null, px: {}, cor: "#efbf39", ferr: "pinta", lista: [], undo: [] };
+  let E = null, cv = null, zoom = 8, pin = 0;
+  function build() {
+    if (E) return;
+    E = h("div");
+    E.id = "arEst";
+    E.className = "hidden";
+    E.innerHTML =
+      '<div class="aeTop"><b>EST\xDADIO DE ARMAS</b><span class="aeMsg"></span><button class="btn alt yo aeFecha">VOLTAR AO ARM\xC1RIO</button></div>' +
+      '<div class="aeBody">' +
+      '<div class="aeCol aeEsq"><label>ARMA<select class="aeArma"></select></label><button class="btn yo aeNova">NOVA SKIN</button><div class="aeLista"></div></div>' +
+      '<div class="aeCol aeMeio"><div class="aeFerr"><button data-f="pinta" class="on">PINCEL</button><button data-f="apaga">BORRACHA</button><button data-f="volta">VOLTAR PIXEL</button><button class="aeDesf">DESFAZER</button><button class="aeLimpa">LIMPAR PINTURA</button></div>' +
+      '<div class="aeTela"><canvas class="aeCv"></canvas></div><div class="aeCores"></div>' +
+      '<div class="aePrev"><span>NA M\xC3O</span><canvas class="aeP1"></canvas><span>NA LOJA</span><canvas class="aeP2"></canvas><span>PADR\xC3O</span><canvas class="aeP0"></canvas></div></div>' +
+      '<div class="aeCol aeDir"><div class="aeSlots"></div>' +
+      '<div class="aePad"><b>PADR\xC3O</b><select class="aeTipo"><option value="">nenhum</option><option value="camo">camuflado</option><option value="grafite">grafite</option><option value="listras">listras</option><option value="confete">confete</option></select>' +
+      '<div class="aeEm"></div><div class="aePadC"></div></div>' +
+      '<div class="aeForm"><label>NOME<input class="aeNome" maxlength="30"></label>' +
+      '<label>RARIDADE<select class="aeRar"><option value="0">COMUM</option><option value="1">RARA</option><option value="2">LEND\xC1RIA</option></select></label>' +
+      '<label>PRE\xC7O (moedas)<input class="aePreco" type="number" min="0" max="100000" step="50"></label>' +
+      '<div class="aeSt"></div>' +
+      '<div class="aeBts"><button class="btn alt yo aeSalva">SALVAR RASCUNHO</button><button class="btn yo aePub">PUBLICAR</button>' +
+      '<button class="btn alt yo aeFora">TIRAR DE VENDA</button><button class="btn alt yo aeGanha">GANHAR PRA TESTAR</button><button class="btn alt yo aeApaga">APAGAR RASCUNHO</button></div></div></div></div>';
+    document.body.append(E);
+    cv = $q(E, ".aeCv");
+    $q(E, ".aeFecha").onclick = fecha;
+    $q(E, ".aeNova").onclick = () => { nova(st.arma); sfx("swap"); };
+    $q(E, ".aeArma").onchange = (e) => { nova(e.target.value); };
+    E.querySelectorAll(".aeFerr [data-f]").forEach((b) => b.onclick = () => { st.ferr = b.dataset.f; E.querySelectorAll(".aeFerr [data-f]").forEach((x) => x.classList.toggle("on", x === b)); });
+    $q(E, ".aeDesf").onclick = () => { const u = st.undo.pop(); if (u) { st.px = u; desenha(); } };
+    $q(E, ".aeLimpa").onclick = () => { guarda(); st.px = {}; desenha(); };
+    $q(E, ".aeTipo").onchange = (e) => { const t = e.target.value; st.padrao = t ? Object.assign({ em: ["corpo"], cores: ["rosa", "ciano"] }, st.padrao || {}, { tipo: t }) : null; lado(); desenha(); };
+    $q(E, ".aeNome").oninput = (e) => { st.n = e.target.value.toUpperCase(); if (!st.id) st.slug = slug(st.n); estado(); };
+    $q(E, ".aeRar").onchange = (e) => { st.r = +e.target.value; };
+    $q(E, ".aePreco").oninput = (e) => { st.preco = Math.max(0, e.target.value | 0); };
+    $q(E, ".aeSalva").onclick = () => salva("rascunho");
+    $q(E, ".aePub").onclick = () => salva("publicado");
+    $q(E, ".aeFora").onclick = () => salva("fora");
+    $q(E, ".aeGanha").onclick = ganha;
+    $q(E, ".aeApaga").onclick = apaga;
+    const ponto = (ev) => { const r = cv.getBoundingClientRect(); return [Math.floor((ev.clientX - r.left) / r.width * cv.width), Math.floor((ev.clientY - r.top) / r.height * cv.height)]; };
+    cv.addEventListener("pointerdown", (ev) => { ev.preventDefault(); guarda(); pin = 1; cv.setPointerCapture(ev.pointerId); risca(ponto(ev)); });
+    cv.addEventListener("pointermove", (ev) => { if (pin) risca(ponto(ev)); });
+    const solta = () => { pin = 0; };
+    cv.addEventListener("pointerup", solta);
+    cv.addEventListener("pointercancel", solta);
+    addEventListener("keydown", (e) => {
+      if (!E || E.classList.contains("hidden")) return;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fecha(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $q(E, ".aeDesf").click(); }
+    }, true);
+    addEventListener("resize", () => { if (E && !E.classList.contains("hidden")) desenha(); });
+  }
+  const slug = (n) => n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+  const guarda = () => { st.undo.push(Object.assign({}, st.px)); if (st.undo.length > 40) st.undo.shift(); };
+  function risca(p) {
+    const b = ARM.corta(st.arma + ".padrao");
+    if (!b || p[0] < 0 || p[1] < 0 || p[0] >= b.width || p[1] >= b.height) return;
+    const k = p[0] + "," + p[1];
+    if (st.ferr === "pinta") st.px[k] = st.cor;
+    else if (st.ferr === "apaga") st.px[k] = "x";
+    else delete st.px[k];
+    desenha();
+  }
+  const msg = (t, ruim) => { const m = $q(E, ".aeMsg"); m.textContent = t || ""; m.style.color = ruim ? "#ff6a5a" : "#9ad06a"; };
+  function nova(arma) {
+    Object.assign(st, { arma, id: null, slug: "", n: "", r: 1, preco: 600, status: "rascunho", slots: { corpo: "ouro" }, padrao: null, px: {}, undo: [] });
+    tudo();
+  }
+  function carrega(o) {
+    const rc = o.receita || {};
+    Object.assign(st, { arma: o.arma, id: o.id, slug: o.skin.replace(/^e-/, ""), n: o.n, r: o.r | 0, preco: o.preco | 0, status: o.status, slots: Object.assign({}, rc.slots), padrao: rc.padrao ? JSON.parse(JSON.stringify(rc.padrao)) : null, px: Object.assign({}, rc.px), undo: [] });
+    tudo();
+  }
+  const receita = () => { const r = { slots: st.slots }; if (st.padrao) r.padrao = st.padrao; if (Object.keys(st.px).length) r.px = st.px; return r; };
+  function tudo() {
+    const A = $q(E, ".aeArma");
+    A.innerHTML = "";
+    const M = ARM.meta;
+    for (const c in M.classes) {
+      const g = document.createElement("optgroup");
+      g.label = M.classes[c].n;
+      for (const a of M.classes[c].armas) if (ARM.q[a + ".padrao"]) { const op = h("option", "", (WEAP[a] || {}).name || a); op.value = a; g.append(op); }
+      A.append(g);
+    }
+    A.value = st.arma;
+    $q(E, ".aeNome").value = st.n;
+    $q(E, ".aeRar").value = st.r;
+    $q(E, ".aePreco").value = st.preco;
+    lado();
+    cores();
+    lista();
+    estado();
+    desenha();
+  }
+  function rampaSel(val, onpick, vazio) {
+    const w = h("div", "aeRampas");
+    const RA = ARM.meta.rampas;
+    if (vazio) { const b = h("button", "aeR0" + (!val ? " on" : ""), "ORIGINAL"); b.onclick = () => onpick(null); w.append(b); }
+    for (const n in RA) {
+      const b = h("button", "aeR" + (n === val ? " on" : ""));
+      b.title = n;
+      b.style.background = "linear-gradient(90deg," + RA[n].join(",") + ")";
+      b.onclick = () => onpick(n);
+      w.append(b);
+    }
+    return w;
+  }
+  function lado() {
+    const S = $q(E, ".aeSlots");
+    S.innerHTML = "";
+    for (const [k, n] of GRUPOS) {
+      const l = h("div", "aeSlot");
+      l.append(h("b", "", n), rampaSel(st.slots[k], (v) => { if (v) st.slots[k] = v; else delete st.slots[k]; lado(); desenha(); }, 1));
+      S.append(l);
+    }
+    $q(E, ".aeTipo").value = st.padrao ? st.padrao.tipo : "";
+    const Em = $q(E, ".aeEm"), PC = $q(E, ".aePadC");
+    Em.innerHTML = ""; PC.innerHTML = "";
+    if (!st.padrao) return;
+    for (const g of ["corpo", "acento", "mata"]) {
+      const b = h("button", st.padrao.em.indexOf(g) >= 0 ? "on" : "", g.toUpperCase());
+      b.onclick = () => { const e = st.padrao.em, i = e.indexOf(g); if (i >= 0) { if (e.length > 1) e.splice(i, 1); } else e.push(g); lado(); desenha(); };
+      Em.append(b);
+    }
+    PC.append(h("small", "", "cores do padr\xE3o (at\xE9 5): toque pra p\xF4r ou tirar"));
+    PC.append(rampaSel(null, (v) => { const c = st.padrao.cores, i = c.indexOf(v); if (i >= 0) { if (c.length > 1) c.splice(i, 1); } else if (c.length < 5) c.push(v); lado(); desenha(); }));
+    PC.querySelectorAll(".aeR").forEach((b) => b.classList.toggle("on", st.padrao.cores.indexOf(b.title) >= 0));
+  }
+  function cores() {
+    const C = $q(E, ".aeCores");
+    C.innerHTML = "";
+    const RA = ARM.meta.rampas;
+    for (const n in RA) for (const c of RA[n]) {
+      const b = h("button", "aeC" + (c === st.cor ? " on" : ""));
+      b.style.background = c;
+      b.title = n;
+      b.onclick = () => { st.cor = c; st.ferr = "pinta"; E.querySelectorAll(".aeFerr [data-f]").forEach((x) => x.classList.toggle("on", x.dataset.f === "pinta")); cores(); };
+      C.append(b);
+    }
+  }
+  function lista() {
+    const L = $q(E, ".aeLista");
+    L.innerHTML = "";
+    if (!st.lista.length) { L.append(h("small", "", "Nenhuma skin do est\xFAdio ainda.")); return; }
+    for (const o of st.lista) {
+      const b = h("button", "aeIt" + (o.id === st.id ? " on" : ""));
+      const c = h("canvas");
+      const im = ARM.receita(o.arma, o.receita || {}, 1);
+      if (im) { c.width = im.width; c.height = im.height; c.getContext("2d").drawImage(im, 0, 0); c.style.width = im.width * 2 + "px"; }
+      b.append(c, h("b", "", o.n), h("small", "st-" + o.status, ((WEAP[o.arma] || {}).name || o.arma) + " \xB7 " + o.status.toUpperCase()));
+      b.onclick = () => { carrega(o); sfx("swap"); };
+      L.append(b);
+    }
+  }
+  function estado() {
+    $q(E, ".aeSt").textContent = (st.id ? "id " + st.id : st.slug ? "vai virar wsk_" + st.arma + "_e-" + st.slug : "d\xEA um nome pra skin") + " \xB7 " + st.status.toUpperCase();
+    $q(E, ".aeFora").disabled = st.status !== "publicado";
+    $q(E, ".aeGanha").disabled = !st.id || st.status === "rascunho";
+    $q(E, ".aeApaga").disabled = !st.id || st.status !== "rascunho";
+  }
+  function poe(c, im, s) {
+    if (!im) { c.width = c.height = 1; return; }
+    c.width = im.width; c.height = im.height;
+    const x = c.getContext("2d");
+    x.imageSmoothingEnabled = false;
+    x.drawImage(im, 0, 0);
+    c.style.width = im.width * s + "px";
+    c.style.height = im.height * s + "px";
+  }
+  function desenha() {
+    const rc = receita(), im = ARM.receita(st.arma, rc, 1);
+    if (!im) return;
+    const tela = $q(E, ".aeTela").getBoundingClientRect();
+    zoom = Math.max(3, Math.min(16, Math.floor(Math.min((tela.width - 16) / im.width, (tela.height - 16) / im.height))));
+    poe(cv, im, zoom);
+    // grade leve por cima pra mirar o pixel
+    cv.style.backgroundSize = zoom + "px " + zoom + "px";
+    poe($q(E, ".aeP1"), im, 2);
+    poe($q(E, ".aeP2"), ARM.receita(st.arma, rc, 2), 2);
+    poe($q(E, ".aeP0"), ARM.corta(st.arma + ".padrao"), 2);
+  }
+  function carregaLista() {
+    return NET.rpc("arm_studio_list", {}).then((l) => { st.lista = Array.isArray(l) ? l : []; lista(); }, (e) => msg(errMsg(e), 1));
+  }
+  function salva(status) {
+    if (!st.slug) return msg("D\xEA um nome pra skin.", 1);
+    const p = { arma: st.arma, slug: st.slug, n: st.n, r: st.r, preco: st.preco, status, receita: receita() };
+    msg("salvando...");
+    NET.rpc("arm_studio_save", { p }).then((o) => {
+      st.id = o.id; st.status = o.status;
+      msg(status === "publicado" ? "Publicada: j\xE1 aparece no ARM\xC1RIO." : status === "fora" ? "Saiu de venda (quem tem continua usando)." : "Rascunho salvo.");
+      sfx("buy");
+      estado();
+      carregaLista();
+      baixa();
+    }, (e) => { sfx("deny"); msg(errMsg(e), 1); });
+  }
+  function ganha() {
+    NET.rpc("arm_studio_give_me", { p_id: st.id }).then((r) => {
+      try { ECO.items = Array.from(new Set((ECO.items || []).concat(r.items || []))); } catch (e) {}
+      msg("A skin \xE9 sua: equipe no ARM\xC1RIO pra testar.");
+      sfx("buy");
+    }, (e) => msg(errMsg(e), 1));
+  }
+  function apaga() {
+    NET.rpc("arm_studio_delete", { p_id: st.id }).then(() => { msg("Rascunho apagado."); nova(st.arma); carregaLista(); }, (e) => msg(errMsg(e), 1));
+  }
+  function abre(arma) {
+    ARM.admin().then((a) => {
+      if (!a) return toast("S\xD3 ADMIN ENTRA NO EST\xDADIO", "#ff5a5a");
+      build();
+      E.classList.remove("hidden");
+      document.body.classList.add("aeOn");
+      nova(arma && ARM.q[arma + ".padrao"] ? arma : st.arma);
+      msg("");
+      carregaLista();
+    });
+  }
+  function fecha() {
+    E.classList.add("hidden");
+    document.body.classList.remove("aeOn");
+    ARM.repinta && ARM.repinta();
+  }
+  ARM.estudio = abre;
 })();
 </script>
 </body>

@@ -16,7 +16,7 @@
   const RAR = [["COMUM", "#9ad06a"], ["RARA", "#3ea6ff"], ["LEND\xC1RIA", "#ffcf3a"]];
   const KITC = "#ff7ab8";
 
-  const ARM = window.ARM = { ok: 0, q: null, pts: null, meta: null, im: null, cut: {} };
+  const ARM = window.ARM = { ok: 0, q: null, pts: null, meta: null, im: null, cut: {}, est: [] };
 
   // ---------- save: skins equipadas e compradas sem conta ----------
   const D = () => {
@@ -35,7 +35,7 @@
   };
   ARM.eq = (arma) => {
     const s = D().weq[arma];
-    return s && ARM.q && ARM.q[arma + "." + s] && ARM.tem(arma, s) ? s : "padrao";
+    return s && ARM.q && (ARM.q[arma + "." + s] || ARM.cut[arma + "." + s]) && ARM.tem(arma, s) ? s : "padrao";
   };
 
   // ---------- catálogo ----------
@@ -44,6 +44,8 @@
     const M = ARM.meta, P = M.precos, l = [{ id: "padrao", n: "PADR\xC3O", r: -1, preco: 0 }];
     const u = M.unicas[arma];
     if (u) l.push({ id: u.id, n: u.n, r: u.r, preco: P.r[u.r] || 600, unica: 1 });
+    for (const c of (M.colecao && M.colecao[arma]) || []) if (ARM.q[arma + "." + c.id]) l.push({ id: c.id, n: c.n, r: c.r, preco: P.r[c.r] || 600, col: 1 });
+    for (const e of ARM.est.filter((x) => x.arma === arma)) l.push({ id: e.skin, n: e.n, r: e.r, preco: e.preco, est: 1 });
     for (const k in M.kits) if (ARM.q[arma + ".kit-" + k]) l.push({ id: "kit-" + k, n: M.kits[k].n, r: -2, preco: P.kit_skin, kit: k });
     return l;
   };
@@ -66,6 +68,7 @@
     x.drawImage(ARM.im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
     return ARM.cut[k] = c;
   }
+  ARM.corta = corta;
   ARM.img = (arma, skin, grande) => corta(arma + "." + (skin || "padrao") + (grande ? "@2" : "")) || corta(arma + ".padrao" + (grande ? "@2" : ""));
   ARM.aplicar = function () {
     if (!ARM.ok || typeof assetsReady !== "undefined" && !assetsReady) return;
@@ -90,15 +93,22 @@
     try { for (const key of Array.from(SPRC.keys())) if (/^dk\|/.test(key)) SPRC.delete(key); } catch (e) {}
   };
   // a arte velha ainda é carregada pelo jogo (GUNSPR); assim que a nova chega, troca por cima
+  // armas novas da folha não têm GUNSPR: até o atlas chegar usam a arte de uma parecida (some assim que ele carrega)
+  const PARECE = { quadrada: "pistol", uspb: "usp", skorpion: "smg", mp5: "smg", serrada: "shotgun", pump: "shotgun", tatica: "spas", g36: "m4", bazuca: "rocket" };
+  function novas() {
+    for (const id in PARECE) if (!GUNS[id] && GUNS[PARECE[id]] && WEAP[id]) GUNS[id] = Object.assign({}, GUNS[PARECE[id]], { name: WEAP[id].name });
+  }
   try {
     const ig = initGuns;
-    initGuns = function () { ig.apply(this, arguments); ARM.aplicar(); };
+    initGuns = function () { ig.apply(this, arguments); novas(); ARM.aplicar(); };
   } catch (e) {}
+  try { if (GUNS.pistol) novas(); } catch (e) {}
   const im = new Image();
   im.onload = () => {
     ARM.im = im;
     fetch("media/armas/armas.json?v=" + V).then((r) => r.json()).then((j) => {
       ARM.q = j.q; ARM.pts = j.pts; ARM.meta = j.meta; ARM.ok = 1;
+      try { ARM.onLoad && ARM.onLoad(); } catch (e) { console.warn("armas: est\xFAdio", e); }
       ARM.aplicar();
     }).catch((e) => console.warn("armas v29.43: json", e));
   };
@@ -123,6 +133,9 @@
       '<div class="arInfo"></div><div class="arAct"><button class="btn yo arGo"></button></div></div>' +
       '<div class="arSkins"><div class="arSH"><button class="arSeg on" data-k="0">SKINS</button><button class="arSeg" data-k="1">KITS</button></div><div class="arSL"></div></div></div>';
     document.body.append(R);
+    const eb = h("button", "btn alt yo arEstB hidden", "EST\xDADIO DE ARMAS");
+    eb.onclick = () => { sfx("swap"); ARM.estudio && ARM.estudio(ui.arma); };
+    R.querySelector(".arBack").before(eb);
     R.querySelector(".arBack").onclick = () => { sfx("swap"); fechar(); };
     R.querySelectorAll(".arSeg").forEach((b) => b.onclick = () => { ui.kits = +b.dataset.k; sfx("swap"); pinta(); });
     R.querySelector(".arGo").onclick = acao;
@@ -141,6 +154,7 @@
     ui.on = 1;
     document.body.classList.add("armOn");
     pinta();
+    try { ARM.admin && ARM.admin().then((a) => R.querySelector(".arEstB").classList.toggle("hidden", !a)); } catch (e) {}
   }
   function fechar() {
     ui.on = 0;
@@ -150,6 +164,8 @@
     UI.show(ui.from === "profile" ? "profile" : "title");
   }
   ARM.abrir = abrir;
+  ARM.repinta = () => { if (ui.on) pinta(); };
+  ARM.ui = ui;
 
   function pinta() {
     const M = ARM.meta;
@@ -192,7 +208,7 @@
       const c = h("canvas");
       desenha(c, ARM.img(ui.arma, s.id, 1), 120, 34);
       const tx = h("div", "arST");
-      tx.append(h("b", "", s.n), h("small", "", s.r >= 0 ? RAR[s.r][0] + " \xB7 \xDANICA" : s.kit ? "KIT " + ARM.meta.kits[s.kit].n : "ARTE DE F\xC1BRICA"));
+      tx.append(h("b", "", s.n), h("small", "", s.r >= 0 ? RAR[s.r][0] + (s.unica ? " \xB7 \xDANICA" : s.est ? " \xB7 EST\xDADIO" : " \xB7 COLE\xC7\xC3O") : s.kit ? "KIT " + ARM.meta.kits[s.kit].n : "ARTE DE F\xC1BRICA"));
       const p = h("span", "arP" + (eq ? " eq" : tem ? " ok" : ""), eq ? "EQUIPADA" : tem ? "SUA" : s.preco.toLocaleString("pt-BR") + " moedas");
       b.append(c, tx, p);
       b.onclick = () => { ui.skin = s.id; sfx("swap"); skins(); palco(); };

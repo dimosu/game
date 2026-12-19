@@ -66,7 +66,7 @@ def escolhe(lab, pal):
     return best
 
 
-def assar(cena, tmp, env=None, nome=None, contorno=True):
+def assar(cena, tmp, env=None, nome=None):
     out = os.path.join(tmp, nome or cena)
     H = 128 if not env or float(env.get('QZ_S', 1)) <= 1 else int(128 * float(env['QZ_S']) + 8)
     H = int(os.environ.get('QZ_TELA_' + (nome or cena).replace('-', '_').replace('.', '_'), H))
@@ -133,7 +133,7 @@ def assar(cena, tmp, env=None, nome=None, contorno=True):
         P[x, y] = escolhe((L0 - 0.13, a0 * 0.9, b0 * 0.9), pal_t) + (255,)
     # 3b. contorno de tinta por fora (cor vizinha bem escura, mesmo matiz)
     borda = {}
-    for y in (range(H) if contorno else ()):
+    for y in range(H):
         for x in range(W):
             if P[x, y][3]:
                 continue
