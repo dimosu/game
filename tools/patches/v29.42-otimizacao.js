@@ -1,4 +1,4 @@
-// v29.41: auditoria geral + otimização para celular Android e PC.
+// v29.42: auditoria geral + otimização para celular Android e PC.
 //  1. Reflexo do chão molhado: a cópia da tela sai do meio do quadro e vai para o começo do próximo (copia o quadro
 //     anterior, que o navegador já terminou de pintar). Ler a tela no meio do desenho obrigava o navegador a pintar tudo
 //     o que estava na fila ali mesmo; era metade do tempo do quadro na qualidade média.
@@ -10,7 +10,7 @@
 //     antes cada letra acentuada virava um buraco. Textos do jogo corrigidos com acento.
 //  5. Faixa vazia de notificação que aparecia no topo da tela (#ntPop) some de vez.
 //  6. Textos do menu sem acento corrigidos (NÍVEL, BOTÕES, CRÉDITOS, horário, SIMULAÇÃO).
-// Uso: node tools/patches/v29.41-otimizacao.js [index.html]
+// Uso: node tools/patches/v29.42-otimizacao.js [index.html]
 const fs = require('fs'), path = require('path');
 const F = process.argv[2] || 'index.html';
 let s = fs.readFileSync(F, 'utf8');
@@ -35,7 +35,7 @@ rep(`      // v29: copiar a tela é o passo caro; o reflexo ondulado aguenta 1-2
         g2.drawImage(C.rf[0], 0, r, VW, stp, Math.round(Math.sin(S.t * 2.6 + r * 0.9) * (1 + r * 0.06)), G0 + 2 + r, VW, stp);
       }
       g2.globalAlpha = 1;`,
-`      // v29.41: a cópia da tela é feita no começo do próximo quadro (grab), do quadro que já foi pintado.
+`      // v29.42: a cópia da tela é feita no começo do próximo quadro (grab), do quadro que já foi pintado.
       // Aqui só desenha as faixas, deslocadas pelo quanto a câmera andou desde a cópia.
       C.rfWant = 1;
       C.rfH = H;
@@ -85,7 +85,7 @@ function loop(ts) {
   }
   nextT = Math.max(nextT + 1e3 / ((QUAL.fps30 || QUAL.tier === 1) && S.mode === "play" ? 30 : 60), ts);`,
 `let last = 0, nextT = 0;
-// v29.41: VSY.iv = intervalo entre duas atualizações da tela (16,7 ms a 60 Hz, 8,3 a 120 Hz, 6,9 a 144 Hz).
+// v29.42: VSY.iv = intervalo entre duas atualizações da tela (16,7 ms a 60 Hz, 8,3 a 120 Hz, 6,9 a 144 Hz).
 // O jogo roda a cada k atualizações, com k inteiro: em tela de 144 Hz são 72 quadros certinhos, em vez de
 // alternar quadro de 14 e de 21 ms (tranco). Quem joga a 30 (qualidade média, celular) fica em 30 exatos.
 const VSY = { iv: 16.7, prev: 0, k: 1 };
@@ -118,7 +118,7 @@ function loop(ts) {
 // limite de quadros: 60 no celular; no PC acompanha a tela (até 90) quando a qualidade é alta e sobra tempo
 rep(`const FPSW = { ema: 60, low: 0, high: 0, vlow: 0, work: 10 };`,
 `const FPSW = { ema: 60, low: 0, high: 0, vlow: 0, work: 10 };
-// v29.41: teto de quadros. Celular: 60 (bateria e calor). PC: até 90 se a tela for mais rápida que 60 Hz,
+// v29.42: teto de quadros. Celular: 60 (bateria e calor). PC: até 90 se a tela for mais rápida que 60 Hz,
 // a qualidade estiver na alta e o quadro custar menos de 6 ms; senão 60.
 const FPSCAP = {
   max() {
@@ -134,7 +134,7 @@ rep(`function autoStartTier() {
   const n2 = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4, and = /Android/i.test(navigator.userAgent);
   return n2 <= 4 || mem <= 4 || and ? 1 : 0;
 }`,
-`// v29.41: perfil do aparelho. Junta memória, núcleos, placa de vídeo (nome do WebGL) e versão do Chrome.
+`// v29.42: perfil do aparelho. Junta memória, núcleos, placa de vídeo (nome do WebGL) e versão do Chrome.
 // fraco: Android com 3 GB ou menos, 4 núcleos ou menos, GPU de entrada (Mali-4xx/T7xx/G31/G51/G52/G57, Adreno 3xx-5xx/6[01]x,
 //        PowerVR, Unisoc/Spreadtrum) ou Chrome antigo (< 100). Começa na BAIXA.
 // medio: o resto dos Android e os iPhone. Começa na MÉDIA (30 quadros, sobe sozinho se sobrar).
@@ -187,7 +187,7 @@ rep(`  "\\xC3": [13, 22, 14, 17, 31, 17, 17],
 rep(`  "&": [12, 18, 20, 8, 21, 18, 13]
 };`,
 `  "&": [12, 18, 20, 8, 21, 18, 13],
-  // v29.41: símbolos que faltavam (antes viravam espaço: "MIRANTE ->" saía "MIRANTE -")
+  // v29.42: símbolos que faltavam (antes viravam espaço: "MIRANTE ->" saía "MIRANTE -")
   "<": [2, 4, 8, 16, 8, 4, 2],
   ">": [8, 4, 2, 1, 2, 4, 8],
   ",": [0, 0, 0, 0, 12, 4, 8],
@@ -201,7 +201,7 @@ rep(`  "&": [12, 18, 20, 8, 21, 18, 13]
   "\\u00b7": [0, 0, 0, 12, 12, 0, 0],
   "\\u00d7": [0, 17, 10, 4, 10, 17, 0]
 };
-// v29.41: letra acentuada = letra base + marca de 2 linhas acima (ou cedilha embaixo), na mesma largura de 6 px.
+// v29.42: letra acentuada = letra base + marca de 2 linhas acima (ou cedilha embaixo), na mesma largura de 6 px.
 // Assim textW (6 px por letra) continua certo e nada muda de lugar.
 const FONT_MARK = { "\\u0301": [2, 4], "\\u0300": [8, 4], "\\u0302": [4, 10], "\\u0303": [13, 22], "\\u0308": [0, 10], "\\u0327": [4, 8] };
 function FONT_ACC(ch) {
@@ -286,10 +286,10 @@ rep(`<h3 class="yo">SIMULACAO</h3>`, `<h3 class="yo">SIMULAÇÃO</h3>`);
 rep(`<div class="rlHead">horario da partida</div>`, `<div class="rlHead">horário da partida</div>`);
 
 // ---------- versão ----------
-s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.41'");
+s = s.replace(/QZ_VERSION\s*=\s*'[^']*'/, "QZ_VERSION='29.42'");
 s = s.replace(/QZ_NOTE='[^']*'/, "QZ_NOTE='Jogo mais leve no celular e mais liso no PC: qualidade escolhida pelo aparelho, acentos nas placas e correções'");
 if (bad) { console.error(bad + ' trechos não encontrados; nada gravado'); process.exit(1); }
 fs.writeFileSync(F, s);
 const sw = path.join(path.dirname(F), 'sw.js');
-if (fs.existsSync(sw)) fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const CACHE = "qz-v[^"]*"/, 'const CACHE = "qz-v29.41"'));
-console.log('v29.41 aplicada em ' + F);
+if (fs.existsSync(sw)) fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const CACHE = "qz-v[^"]*"/, 'const CACHE = "qz-v29.42"'));
+console.log('v29.42 aplicada em ' + F);

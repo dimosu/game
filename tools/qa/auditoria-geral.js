@@ -1,4 +1,4 @@
-// Auditoria geral do Quebrada Z (v29.41): roda o jogo em 4 telas (PC Full HD, PC HD, celular Android, celular pequeno),
+// Auditoria geral do Quebrada Z (v29.42): roda o jogo em 4 telas (PC Full HD, PC HD, celular Android, celular pequeno),
 // passa pelas telas do menu e joga um pouco em cada mapa. Junta num relatório só:
 //  - erros de página e de console (pageerror, console.error)
 //  - textos do canvas com letra que a fonte de pixel não tem (viram buraco na tela)
