@@ -11,7 +11,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
     const P = QZ.pal(rampas);
     const B = makeBuilder(seed, P.pal);
     const S = K.sculpt(makeSculpt(B));
-    const R = 0.0025, lim = [1e9, 1e9, -1e9, -1e9], pts = {};
+    const R = +(process.env.QZ_RES || 0.0025), lim = [1e9, 1e9, -1e9, -1e9], pts = {};
     const m = (slot) => P.m(skin[slot] || slot);
     const bb = (x0, y0, x1, y1) => { lim[0] = Math.min(lim[0], x0); lim[1] = Math.min(lim[1], y0); lim[2] = Math.max(lim[2], x1); lim[3] = Math.max(lim[3], y1); };
     const p3 = (p) => [p[0], p[1], p[2] || 0];

@@ -1,11 +1,11 @@
-// v29.42: remake visual das armas (fábrica Ink, tools/ink/armas.py -> media/armas/) + ARMÁRIO de skins no menu.
-// O código fica em tools/patches/v29.42-armas/{armas.css,armas.js}; este script só cola os dois no index.html.
-// Uso: node tools/patches/v29.42-armas.js index.html [versão-nova]
+// v29.43: remake visual das armas (fábrica Ink, tools/ink/armas.py -> media/armas/) + ARMÁRIO de skins no menu.
+// O código fica em tools/patches/v29.43-armas/{armas.css,armas.js}; este script só cola os dois no index.html.
+// Uso: node tools/patches/v29.43-armas.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.42';
+const F = process.argv[2], V = process.argv[3] || '29.43';
 let s = fs.readFileSync(F, 'utf8');
-if (s.includes('/* ==== ARMAS v29.42')) throw new Error('v29.42-armas já aplicado');
-const D = path.join(__dirname, 'v29.42-armas');
+if (s.includes('/* ==== ARMAS v29.43')) throw new Error('v29.43-armas já aplicado');
+const D = path.join(__dirname, 'v29.43-armas');
 const css = fs.readFileSync(path.join(D, 'armas.css'), 'utf8'), js = fs.readFileSync(path.join(D, 'armas.js'), 'utf8');
 const i0 = s.lastIndexOf('</head>');
 if (i0 < 0) throw new Error('</head>');

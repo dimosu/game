@@ -1,4 +1,4 @@
-/* ==== ARMAS v29.42: ARMÁRIO ==== */
+/* ==== ARMAS v29.43: ARMÁRIO ==== */
 #armScr{position:fixed;inset:0;z-index:30;display:grid;align-items:stretch;justify-content:stretch;grid-template-rows:auto auto 1fr;gap:8px;padding:calc(var(--sat) + 10px) max(12px,var(--sar)) calc(var(--sab) + 10px) max(12px,var(--sal));box-sizing:border-box;font-family:var(--fs);color:#f2ede2;background:#100d16;overflow:hidden}
 #armScr.hidden{display:none}
 .arBg{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(255,177,90,.12),transparent 60%),repeating-linear-gradient(90deg,#16121c 0 22px,#1b1622 22px 24px),#16121c}

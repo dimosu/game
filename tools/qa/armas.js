@@ -1,4 +1,4 @@
-// QA das armas v29.42: arte nova no lugar da velha (mão, loja do mercador), ARMÁRIO (classes, skins, kits, compra sem conta).
+// QA das armas v29.43: arte nova no lugar da velha (mão, loja do mercador), ARMÁRIO (classes, skins, kits, compra sem conta).
 // Uso: node tools/qa/armas.js <pasta-saida> [index.html]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');

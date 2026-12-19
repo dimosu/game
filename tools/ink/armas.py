@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fábrica de armas do Quebrada Z (v29.42): esculpe cada arma de tools/ink/cenas/_armas.js no Ink Studio,
+"""Fábrica de armas do Quebrada Z (v29.43): esculpe cada arma de tools/ink/cenas/_armas.js no Ink Studio,
 assa em pixel com o mesmo acabamento dos props (assar.py) e gera as skins de tools/ink/armas.json.
 
 Uso:  python3 tools/ink/armas.py [arma ...] [--skins padrao,unica,ouro,...] [--previa]
@@ -22,7 +22,7 @@ import assar as A  # noqa: E402
 
 SAIDA = os.path.join(RAIZ, 'media/armas')
 PREVIA = os.path.join(AQUI, 'previa-armas')
-PPM = 30.3  # pixels por metro com QZ_S = 1 (medido)
+PPM = 30.3 * 0.91  # pixels por metro com QZ_S = 1, já descontada a borda que a redução no bloco come (medido)
 QZ = json.loads(subprocess.run(['node', '-e', "const q=require('./cenas/_qz');console.log(JSON.stringify(q.R))"],
                                cwd=AQUI, capture_output=True, text=True, check=True).stdout)
 RAMPA = {n: [A._hx(c) for c in v] for n, v in QZ.items()}
@@ -123,9 +123,14 @@ def acabamento(img, skin, slots, esc):
                         cor = troca(cor, cores[h32(xs, ys, 4) % len(cores)], 0.85)
             # brilho na borda de cima: pixel com vazio ou tinta logo acima sobe um degrau
             acima = P[x, y - 1] if y > 0 else (0, 0, 0, 0)
-            if acima[3] == 0 or (acima[:3] in COR2 and COR2[acima[:3]][0] == 'tinta'):
+            abaixo = P[x, y + 1] if y + 1 < H else (0, 0, 0, 0)
+            vazio = lambda q: q[3] == 0 or (q[:3] in COR2 and COR2[q[:3]][0] == 'tinta')
+            if vazio(acima):
                 n2, i2 = COR2[cor]
                 cor = RAMPA[n2][min(len(RAMPA[n2]) - 1, i2 + 1)]
+            elif vazio(abaixo):  # sombra embaixo: a peça ganha volume sem contorno preto por fora
+                n2, i2 = COR2[cor]
+                cor = RAMPA[n2][max(0, i2 - 1)]
             if cor != c[:3]:
                 novo[(x, y)] = cor + (255,)
     for k, v in novo.items():
@@ -133,23 +138,57 @@ def acabamento(img, skin, slots, esc):
     return img
 
 
-def assa(arma, skin, esc, tmp, sn='x'):
+SS = 4  # supersample: esculpe em 4x e reduz no bloco, para as peças finas (cano, coronha) não engordarem
+
+
+def reduz(img, k, limiar=0.45):
+    """reduz k vezes por bloco: o pixel acende se o bloco estiver coberto acima do limiar e fica com a cor
+    mais comum do bloco (sem contar a linha de tinta, a não ser que ela seja tudo)"""
+    from collections import Counter
+    W, H = img.size
+    w, h = -(-W // k), -(-H // k)
+    P = img.load()
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    Q = out.load()
+    tinta = set(RAMPA.get('tinta', []))
+    for by in range(h):
+        for bx in range(w):
+            cn = Counter()
+            for y in range(by * k, min(H, by * k + k)):
+                for x in range(bx * k, min(W, bx * k + k)):
+                    c = P[x, y]
+                    if c[3]:
+                        cn[c[:3]] += 1
+            n = sum(cn.values())
+            if n < limiar * k * k:
+                continue
+            boa = [c for c, _ in cn.most_common() if c not in tinta]
+            Q[bx, by] = (boa[0] if boa else cn.most_common(1)[0][0]) + (255,)
+    bb = out.getbbox()
+    return out.crop(bb) if bb else out
+
+
+def assa(arma, skin, tmp, sn='x'):
+    """esculpe uma vez em 4x e devolve {1: (img, pts), 2: (img, pts)}"""
     d = DEFS[arma]
     larg = d['lim'][2] - d['lim'][0]
-    s = d['px'] * esc / (larg * PPM)
+    s = d['px'] * SS / (larg * PPM)
     slots = dict(BASE, acento=d['acento'])
     slots.update(skin.get('slots', {}))
     out = os.path.join(tmp, 'lim.json')
-    nome = f'arma_{arma}_{sn}_{esc}'.replace('-', '_')
-    env = {'QZ_RAD': os.environ.get('QZ_RAD', '1'), 'QZ_DET': os.environ.get('QZ_DET', '20'), 'QZ_S': f'{s:.4f}', 'QZ_ARMA': arma, 'QZ_SKIN': json.dumps(slots), 'QZ_OUT': out}
+    nome = f'arma_{arma}_{sn}'.replace('-', '_')
+    env = {'QZ_RES': os.environ.get('QZ_RES', '0.001'), 'QZ_RAD': os.environ.get('QZ_RAD', '1'), 'QZ_DET': os.environ.get('QZ_DET', '20'), 'QZ_S': f'{s:.4f}', 'QZ_ARMA': arma, 'QZ_SKIN': json.dumps(slots), 'QZ_OUT': out}
     os.environ['QZ_TELA_' + nome] = str(int(max(128, 128 * s + 8)))
-    img, _ = A.assar('_arma', tmp, env, nome)
-    img = acabamento(img, skin, slots, esc)
-    w, h = img.size
+    grande, _ = A.assar('_arma', tmp, env, nome, contorno=False)
+    res = {}
     lim = d['lim']
-    kx, ky = (w - 2) / (lim[2] - lim[0]), (h - 2) / (lim[3] - lim[1])
-    pts = {k: [round(1 + (x - lim[0]) * kx), round(1 + (lim[3] - y) * ky)] for k, (x, y) in d['pts'].items()}
-    return img, pts
+    for esc in (1, 2):
+        img = acabamento(reduz(grande, SS // esc), skin, slots, esc)
+        w, h = img.size
+        kx, ky = w / (lim[2] - lim[0]), h / (lim[3] - lim[1])
+        pts = {k: [min(w - 1, max(0, int((x - lim[0]) * kx))), min(h - 1, max(0, int((lim[3] - y) * ky)))] for k, (x, y) in d['pts'].items()}
+        res[esc] = (img, pts)
+    return res
 
 
 def main():
@@ -181,8 +220,9 @@ def main():
     folhas = {}
     with tempfile.TemporaryDirectory() as tmp:
         for a, n, sk in tarefas:
+            r = assa(a, sk, tmp, n)
             for esc in (1, 2):
-                img, p = assa(a, sk, esc, tmp, n)
+                img, p = r[esc]
                 k = f'{a}.{n}' + ('@2' if esc == 2 else '')
                 antigos[k] = img
                 if esc == 1:

@@ -1,9 +1,9 @@
-/* ==== ARMAS v29.42: remake visual + ARMÁRIO de skins ====
+/* ==== ARMAS v29.43: remake visual + ARMÁRIO de skins ====
    Arte nova das armas feita na fábrica de props (tools/ink/armas.py: Ink Studio esculpido em 3D e assado em pixel),
    num atlas só: media/armas/armas.png + armas.json ({q: recortes, pts: grip/fore/muz por skin, meta: classes, skins, preços}).
    - ARM.aplicar() troca a arte de GUNS (mão, loja do mercador, parede, chão, HUD) pela skin equipada de cada arma.
    - ARMÁRIO (botão no menu): classes de arma, skin única por arma e kits por classe. Comprar passa pelo servidor
-     (buy_look / buy_kit, as mesmas funções da loja de roupa: ver supabase/migrations/v29_42_armas.sql); sem conta,
+     (buy_look / buy_kit, as mesmas funções da loja de roupa: ver supabase/migrations/v29_43_armas.sql); sem conta,
      a compra fica no aparelho com as moedas dele, igual à loja de roupa offline.
    - A skin é só visual: não muda dano nem nada da arma. */
 (function () {
@@ -100,9 +100,9 @@
     fetch("media/armas/armas.json?v=" + V).then((r) => r.json()).then((j) => {
       ARM.q = j.q; ARM.pts = j.pts; ARM.meta = j.meta; ARM.ok = 1;
       ARM.aplicar();
-    }).catch((e) => console.warn("armas v29.42: json", e));
+    }).catch((e) => console.warn("armas v29.43: json", e));
   };
-  im.onerror = () => console.warn("armas v29.42: atlas não carregou");
+  im.onerror = () => console.warn("armas v29.43: atlas não carregou");
   im.src = "media/armas/armas.png?v=" + V;
 
   // ---------- ARMÁRIO ----------

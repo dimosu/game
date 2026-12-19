@@ -1,7 +1,7 @@
--- v29.42: skins de arma do ARMÁRIO (remake das armas). Só preços: a compra usa as funções que já existem
+-- v29.43: skins de arma do ARMÁRIO (remake das armas). Só preços: a compra usa as funções que já existem
 -- (buy_look para skin avulsa, buy_kit para kit com 20% de desconto sobre o que falta), então valem as mesmas
 -- regras da loja de roupa: saldo conferido no servidor, item repetido recusado, moedas descontadas no livro (wallet_add).
--- Os ids batem com o jogo: wsk_<arma>_<skin> e wkit_<kit> (tools/patches/v29.42-armas/armas.js, tools/ink/armas.json).
+-- Os ids batem com o jogo: wsk_<arma>_<skin> e wkit_<kit> (tools/patches/v29.43-armas/armas.js, tools/ink/armas.json).
 -- Pode rodar de novo: atualiza preço e reativa.
 
 insert into public.coin_prices (item_id, price, active) values
