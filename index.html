@@ -2385,6 +2385,76 @@ body.stuOn #stuOpen{display:none}
 }
 #stuScr .sdTop .stuBtn{flex:none;padding:8px 16px}
 </style>
+<style id="armCss">
+/* ==== ARMAS v29.42: ARMÁRIO ==== */
+#armScr{position:fixed;inset:0;z-index:30;display:grid;align-items:stretch;justify-content:stretch;grid-template-rows:auto auto 1fr;gap:8px;padding:calc(var(--sat) + 10px) max(12px,var(--sar)) calc(var(--sab) + 10px) max(12px,var(--sal));box-sizing:border-box;font-family:var(--fs);color:#f2ede2;background:#100d16;overflow:hidden}
+#armScr.hidden{display:none}
+.arBg{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(255,177,90,.12),transparent 60%),repeating-linear-gradient(90deg,#16121c 0 22px,#1b1622 22px 24px),#16121c}
+.arBg:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.35) 46px 50px)}
+.arTop{display:flex;align-items:center;gap:12px}
+.arTitle{font-size:26px;letter-spacing:2px;color:#ffb15a;text-shadow:0 3px 0 #000}
+.arSub{font-size:12px;color:#8a8494;font-weight:700;flex:1}
+.arCoins{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#1a1622;border:2px solid #000;box-shadow:inset 0 0 0 1px #4a4458;font-weight:800;color:#ffd84a}
+.arTabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.arTabs::-webkit-scrollbar{display:none}
+.arTab{flex:none;padding:8px 12px;background:#1a1622;border:2px solid #000;box-shadow:inset 0 0 0 1px #3a3446;color:#b8b0c4;font:800 12px/1 var(--fs);letter-spacing:1px;cursor:pointer}
+.arTab.on{background:#ffb15a;color:#1a1008;box-shadow:inset 0 -3px 0 #b8701e}
+.arBody{display:grid;grid-template-columns:minmax(190px,24%) 1fr minmax(240px,30%);gap:10px;min-height:0}
+.arList,.arSL{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.arW{position:relative;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:4px;padding:8px 6px 6px;background:#1a1622 radial-gradient(ellipse at 50% 55%,rgba(255,177,90,.1),transparent 65%);border:2px solid #000;box-shadow:inset 0 0 0 1px #3a3446;color:#d8d0e4;cursor:pointer;min-height:72px}
+.arW b{font-size:11px;letter-spacing:1px}
+.arW.on{box-shadow:inset 0 0 0 1px #ffd9a8,0 0 10px rgba(255,154,60,.45);border-color:#ff9a3c}
+.arW canvas,.arS canvas,.arGun,.arKG canvas{image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.arTag{position:absolute;right:4px;top:4px;font:800 9px/1 var(--fs);font-style:normal;color:#1a1008;background:#ff7ab8;padding:2px 4px}
+.arStage{position:relative;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px;min-height:0;padding:10px;background:#120f18;border:2px solid #000;box-shadow:inset 0 0 0 1px #3a3446,inset 0 -40px 60px rgba(0,0,0,.4)}
+.arName{display:flex;align-items:baseline;gap:10px}
+.arName b{font-size:22px;letter-spacing:1px}
+.arName span{font-size:13px;font-weight:800;letter-spacing:1px}
+.arShow{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden}
+.arSpot{position:absolute;left:10%;right:10%;bottom:8%;height:30%;background:radial-gradient(ellipse at 50% 50%,rgba(255,177,90,.28),transparent 70%)}
+.arGun{position:relative;animation:arFloat 3.2s ease-in-out infinite}
+@keyframes arFloat{50%{transform:translateY(-6px)}}
+.arShine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-100%)}
+.arShine.go{animation:arShine .9s ease-out}
+@keyframes arShine{to{transform:translateX(100%)}}
+.arInfo{display:flex;gap:16px;justify-content:center;font-size:12px;color:#8a8494;font-weight:700}
+.arInfo b{color:#e9e4d8}
+.arAct{display:flex;justify-content:center}
+.arGo{min-width:240px}
+.arGo.poor{opacity:.6}
+.arSH{display:flex;gap:6px}
+.arSeg{flex:1;padding:7px 0;background:#1a1622;border:2px solid #000;box-shadow:inset 0 0 0 1px #3a3446;color:#b8b0c4;font:800 12px/1 var(--fs);letter-spacing:1px;cursor:pointer}
+.arSeg.on{background:#2a2333;color:#ffb15a;box-shadow:inset 0 -3px 0 #ffb15a}
+.arSkins{display:grid;grid-template-rows:auto 1fr;gap:6px;min-height:0}
+.arS{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 8px;background:#1a1622;border:2px solid #000;box-shadow:inset 3px 0 0 var(--rc),inset 0 0 0 1px #3a3446;color:#e9e4d8;text-align:left;cursor:pointer}
+.arS canvas{grid-row:span 2}
+.arST b{display:block;font-size:12px;letter-spacing:1px}
+.arST small{font-size:10px;color:var(--rc);font-weight:800}
+.arP{grid-column:2;font-size:11px;font-weight:800;color:#ffd84a}
+.arP.ok{color:#7dff6a}.arP.eq{color:#7dd0ff}
+.arS.on{border-color:var(--rc);box-shadow:inset 3px 0 0 var(--rc),0 0 10px color-mix(in srgb,var(--rc) 45%,transparent)}
+.arS.lock canvas{opacity:.75}
+.arK{display:grid;gap:6px;padding:8px;background:#1a1622;border:2px solid #000;box-shadow:inset 3px 0 0 var(--rc),inset 0 0 0 1px #3a3446}
+.arK b{font-size:13px;letter-spacing:1px;color:var(--rc)}
+.arK small{font-size:10px;color:#8a8494;font-weight:700}
+.arKG{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.arKB s{opacity:.6}
+.arVazio{color:#8a8494;font-size:12px}
+.armIco{width:22px;height:15px}
+@media (max-height:500px){
+  #armScr{gap:5px}
+  .arTitle{font-size:18px}.arSub{display:none}
+  .arTab{padding:6px 9px;font-size:11px}
+  .arBody{grid-template-columns:minmax(140px,22%) 1fr minmax(200px,32%);gap:6px}
+  .arW{min-height:54px;padding:5px 4px 4px}
+  .arName b{font-size:16px}
+  .arStage{padding:6px}
+  .arGo{min-width:180px;padding-top:6px;padding-bottom:6px}
+  .arS{padding:4px 6px}
+}
+@media (min-width:1000px) and (min-height:700px){#armScr{zoom:var(--auto,1)}}
+@media (prefers-reduced-motion:reduce){.arGun,.arShine.go{animation:none}}
+</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -2851,8 +2921,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.41';
-const QZ_NOTE='Loja do dia: 10 peças de cada tipo que trocam toda meia-noite';
+const QZ_VERSION='29.42';
+const QZ_NOTE='Armas com visual novo e ARMÁRIO no menu: skin única pra cada arma e kits por classe';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -40064,6 +40134,330 @@ document.addEventListener("visibilitychange", () => {
   setTimeout(() => { if (NET.logged) checkAdmin(); }, 2500);
   if (/[?&]estudio\b/.test(location.search)) setTimeout(open, 1500);
   window.STUDIO = { open, close, register, fetchCatalog, st, SL, palOf, toItem, tab, SHOP, flat, genPalettes, ramp };
+})();
+</script>
+<script>
+/* ==== ARMAS v29.42: remake visual + ARMÁRIO de skins ====
+   Arte nova das armas feita na fábrica de props (tools/ink/armas.py: Ink Studio esculpido em 3D e assado em pixel),
+   num atlas só: media/armas/armas.png + armas.json ({q: recortes, pts: grip/fore/muz por skin, meta: classes, skins, preços}).
+   - ARM.aplicar() troca a arte de GUNS (mão, loja do mercador, parede, chão, HUD) pela skin equipada de cada arma.
+   - ARMÁRIO (botão no menu): classes de arma, skin única por arma e kits por classe. Comprar passa pelo servidor
+     (buy_look / buy_kit, as mesmas funções da loja de roupa: ver supabase/migrations/v29_42_armas.sql); sem conta,
+     a compra fica no aparelho com as moedas dele, igual à loja de roupa offline.
+   - A skin é só visual: não muda dano nem nada da arma. */
+(function () {
+  "use strict";
+  if (typeof GUNS === "undefined" || typeof WEAP === "undefined") return;
+  const $ = (id) => document.getElementById(id);
+  const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
+  const V = typeof QZ_VERSION !== "undefined" ? QZ_VERSION : "0";
+  const RAR = [["COMUM", "#9ad06a"], ["RARA", "#3ea6ff"], ["LEND\xC1RIA", "#ffcf3a"]];
+  const KITC = "#ff7ab8";
+
+  const ARM = window.ARM = { ok: 0, q: null, pts: null, meta: null, im: null, cut: {} };
+
+  // ---------- save: skins equipadas e compradas sem conta ----------
+  const D = () => {
+    const d = SAVE.d;
+    if (!d.weq || typeof d.weq !== "object") d.weq = {};
+    if (!Array.isArray(d.wsk)) d.wsk = [];
+    return d;
+  };
+  ARM.item = (arma, skin) => "wsk_" + arma + "_" + skin;
+  ARM.kitId = (k) => "wkit_" + k;
+  const srvItems = () => (typeof ECO !== "undefined" ? (ECO.items || []).concat(ECO.data && ECO.data.items || []) : []);
+  ARM.tem = (arma, skin) => {
+    if (!skin || skin === "padrao") return true;
+    const id = ARM.item(arma, skin);
+    return srvItems().indexOf(id) >= 0 || D().wsk.indexOf(id) >= 0;
+  };
+  ARM.eq = (arma) => {
+    const s = D().weq[arma];
+    return s && ARM.q && ARM.q[arma + "." + s] && ARM.tem(arma, s) ? s : "padrao";
+  };
+
+  // ---------- catálogo ----------
+  ARM.skins = (arma) => {
+    if (!ARM.meta) return [];
+    const M = ARM.meta, P = M.precos, l = [{ id: "padrao", n: "PADR\xC3O", r: -1, preco: 0 }];
+    const u = M.unicas[arma];
+    if (u) l.push({ id: u.id, n: u.n, r: u.r, preco: P.r[u.r] || 600, unica: 1 });
+    for (const k in M.kits) if (ARM.q[arma + ".kit-" + k]) l.push({ id: "kit-" + k, n: M.kits[k].n, r: -2, preco: P.kit_skin, kit: k });
+    return l;
+  };
+  ARM.kitPreco = (k) => {
+    const M = ARM.meta, armas = M.classes[M.kits[k].classe].armas.filter((a) => ARM.q[a + ".kit-" + k]);
+    const falta = armas.filter((a) => !ARM.tem(a, "kit-" + k));
+    return { armas, falta, cheio: armas.length * M.precos.kit_skin, preco: Math.round(falta.length * M.precos.kit_skin * M.precos.kit_desconto / 10) * 10 };
+  };
+
+  // ---------- arte: recorte do atlas ----------
+  function corta(k) {
+    if (ARM.cut[k]) return ARM.cut[k];
+    const r = ARM.q[k];
+    if (!r) return null;
+    const c = document.createElement("canvas");
+    c.width = r[2];
+    c.height = r[3];
+    const x = c.getContext("2d");
+    x.imageSmoothingEnabled = false;
+    x.drawImage(ARM.im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+    return ARM.cut[k] = c;
+  }
+  ARM.img = (arma, skin, grande) => corta(arma + "." + (skin || "padrao") + (grande ? "@2" : "")) || corta(arma + ".padrao" + (grande ? "@2" : ""));
+  ARM.aplicar = function () {
+    if (!ARM.ok || typeof assetsReady !== "undefined" && !assetsReady) return;
+    for (const id in GUNS) {
+      if (!ARM.q[id + ".padrao"]) continue;
+      const s = ARM.eq(id), k = id + "." + s, im = corta(k), pt = ARM.pts[k] || ARM.pts[id + ".padrao"], G = GUNS[id];
+      if (!im || !pt) continue;
+      G.img = im;
+      G.hd = corta(k + "@2");
+      G.w = im.width;
+      G.h = im.height;
+      G.grip = pt.grip;
+      G.muz = pt.muz || [im.width - 1, pt.grip[1]];
+      G.fore = pt.fore || null;
+      G.skin = s;
+      const d = im.getContext("2d").getImageData(0, 0, G.w, G.h).data, set = new Set();
+      for (let j = 0; j < G.h; j++) for (let i = 0; i < G.w; i++) if (d[(j * G.w + i) * 4 + 3] > 40) set.add(i + "," + j);
+      G.set = set;
+    }
+    try { if (GUNS.frag) ICONS.frag = GUNS.frag.img; } catch (e) {}
+    // sombras de akimbo e afins guardadas no cache de sprites com a arte velha
+    try { for (const key of Array.from(SPRC.keys())) if (/^dk\|/.test(key)) SPRC.delete(key); } catch (e) {}
+  };
+  // a arte velha ainda é carregada pelo jogo (GUNSPR); assim que a nova chega, troca por cima
+  try {
+    const ig = initGuns;
+    initGuns = function () { ig.apply(this, arguments); ARM.aplicar(); };
+  } catch (e) {}
+  const im = new Image();
+  im.onload = () => {
+    ARM.im = im;
+    fetch("media/armas/armas.json?v=" + V).then((r) => r.json()).then((j) => {
+      ARM.q = j.q; ARM.pts = j.pts; ARM.meta = j.meta; ARM.ok = 1;
+      ARM.aplicar();
+    }).catch((e) => console.warn("armas v29.42: json", e));
+  };
+  im.onerror = () => console.warn("armas v29.42: atlas não carregou");
+  im.src = "media/armas/armas.png?v=" + V;
+
+  // ---------- ARMÁRIO ----------
+  const ui = { on: 0, cls: "pistolas", arma: null, skin: null, kits: 0, from: "title" };
+  let R = null;
+  const ICO = '<svg class="qmIco armIco" viewBox="0 0 12 8" aria-hidden="true"><path fill="currentColor" d="M0 1h10v1h2v2H5v1H4v3H1V4H0zm6 3h2v1H6z"/></svg>';
+  function build() {
+    if (R) return;
+    R = h("div");
+    R.id = "armScr";
+    R.className = "screen hidden";
+    R.innerHTML =
+      '<div class="arBg"></div>' +
+      '<div class="arTop"><b class="arTitle">ARM\xC1RIO</b><span class="arSub">skins s\xF3 mudam o visual da arma</span><span class="arCoins"><i class="ic coin"></i><b></b></span><button class="btn alt yo arBack">VOLTAR</button></div>' +
+      '<div class="arTabs"></div>' +
+      '<div class="arBody"><div class="arList"></div>' +
+      '<div class="arStage"><div class="arName"><b></b><span></span></div><div class="arShow"><i class="arSpot"></i><canvas class="arGun"></canvas><i class="arShine"></i></div>' +
+      '<div class="arInfo"></div><div class="arAct"><button class="btn yo arGo"></button></div></div>' +
+      '<div class="arSkins"><div class="arSH"><button class="arSeg on" data-k="0">SKINS</button><button class="arSeg" data-k="1">KITS</button></div><div class="arSL"></div></div></div>';
+    document.body.append(R);
+    R.querySelector(".arBack").onclick = () => { sfx("swap"); fechar(); };
+    R.querySelectorAll(".arSeg").forEach((b) => b.onclick = () => { ui.kits = +b.dataset.k; sfx("swap"); pinta(); });
+    R.querySelector(".arGo").onclick = acao;
+    addEventListener("keydown", (e) => { if (ui.on && e.key === "Escape") { e.preventDefault(); fechar(); } });
+    addEventListener("resize", () => { if (ui.on) palco(); });
+  }
+  function abrir(from) {
+    if (!ARM.ok) { try { UI.toast("O ARM\xC1RIO AINDA EST\xC1 CARREGANDO", "#ffb15a"); } catch (e) {} return; }
+    build();
+    ui.from = from || "title";
+    const M = ARM.meta;
+    if (!ui.arma) ui.arma = M.classes[ui.cls].armas[0];
+    ui.skin = ARM.eq(ui.arma);
+    try { UI.show("armScr"); } catch (e) {}
+    R.classList.remove("hidden");
+    ui.on = 1;
+    document.body.classList.add("armOn");
+    pinta();
+  }
+  function fechar() {
+    ui.on = 0;
+    document.body.classList.remove("armOn");
+    R.classList.add("hidden");
+    ARM.aplicar();
+    UI.show(ui.from === "profile" ? "profile" : "title");
+  }
+  ARM.abrir = abrir;
+
+  function pinta() {
+    const M = ARM.meta;
+    R.querySelector(".arCoins b").textContent = (SAVE.d.coins | 0).toLocaleString("pt-BR");
+    // classes
+    const T = R.querySelector(".arTabs");
+    T.innerHTML = "";
+    for (const c in M.classes) {
+      const b = h("button", "arTab" + (c === ui.cls ? " on" : ""), M.classes[c].n);
+      b.onclick = () => { ui.cls = c; ui.arma = M.classes[c].armas[0]; ui.skin = ARM.eq(ui.arma); sfx("swap"); pinta(); };
+      T.append(b);
+    }
+    // armas da classe
+    const L = R.querySelector(".arList");
+    L.innerHTML = "";
+    for (const a of M.classes[ui.cls].armas) {
+      if (!ARM.q[a + ".padrao"]) continue;
+      const b = h("button", "arW" + (a === ui.arma ? " on" : ""));
+      const c = h("canvas");
+      desenha(c, ARM.img(a, ARM.eq(a), 1), 150, 46);
+      b.append(c, h("b", "", (WEAP[a] || {}).name || a));
+      const s = ARM.eq(a);
+      if (s !== "padrao") b.append(h("i", "arTag", nomeSkin(a, s)));
+      b.onclick = () => { ui.arma = a; ui.skin = ARM.eq(a); sfx("swap"); pinta(); };
+      L.append(b);
+    }
+    R.querySelectorAll(".arSeg").forEach((b) => b.classList.toggle("on", +b.dataset.k === ui.kits));
+    if (ui.kits) kits(); else skins();
+    palco();
+  }
+  const nomeSkin = (a, s) => (ARM.skins(a).find((x) => x.id === s) || {}).n || s;
+  function skins() {
+    const SL = R.querySelector(".arSL");
+    SL.innerHTML = "";
+    for (const s of ARM.skins(ui.arma)) {
+      const tem = ARM.tem(ui.arma, s.id), eq = ARM.eq(ui.arma) === s.id;
+      const b = h("button", "arS" + (s.id === ui.skin ? " on" : "") + (tem ? "" : " lock"));
+      const cor = s.r >= 0 ? RAR[s.r][1] : s.r === -2 ? KITC : "#6a6478";
+      b.style.setProperty("--rc", cor);
+      const c = h("canvas");
+      desenha(c, ARM.img(ui.arma, s.id, 1), 120, 34);
+      const tx = h("div", "arST");
+      tx.append(h("b", "", s.n), h("small", "", s.r >= 0 ? RAR[s.r][0] + " \xB7 \xDANICA" : s.kit ? "KIT " + ARM.meta.kits[s.kit].n : "ARTE DE F\xC1BRICA"));
+      const p = h("span", "arP" + (eq ? " eq" : tem ? " ok" : ""), eq ? "EQUIPADA" : tem ? "SUA" : s.preco.toLocaleString("pt-BR") + " moedas");
+      b.append(c, tx, p);
+      b.onclick = () => { ui.skin = s.id; sfx("swap"); skins(); palco(); };
+      SL.append(b);
+    }
+  }
+  function kits() {
+    const SL = R.querySelector(".arSL"), M = ARM.meta;
+    SL.innerHTML = "";
+    const ks = Object.keys(M.kits).filter((k) => M.kits[k].classe === ui.cls);
+    if (!ks.length) SL.append(h("p", "arVazio", "Sem kit para esta classe ainda."));
+    for (const k of ks) {
+      const kp = ARM.kitPreco(k), tudo = !kp.falta.length;
+      const b = h("div", "arK");
+      b.style.setProperty("--rc", KITC);
+      b.append(h("b", "", "KIT " + M.kits[k].n), h("small", "", kp.armas.length + " skins \xB7 " + M.classes[M.kits[k].classe].n));
+      const g = h("div", "arKG");
+      for (const a of kp.armas) { const c = h("canvas"); desenha(c, ARM.img(a, "kit-" + k, 0), 70, 22); g.append(c); }
+      b.append(g);
+      const bt = h("button", "btn yo arKB" + (tudo ? " alt" : ""));
+      bt.innerHTML = tudo ? "EQUIPAR O KIT" : (kp.preco < kp.cheio ? "<s>" + kp.cheio + "</s> " : "") + kp.preco.toLocaleString("pt-BR") + " moedas";
+      bt.onclick = () => tudo ? equiparKit(k) : comprarKit(k, bt);
+      b.append(bt);
+      SL.append(b);
+    }
+  }
+  function desenha(c, im, mw, mh, mx) {
+    if (!im) { c.width = c.height = 1; return; }
+    const s = Math.max(1, Math.min(mx || 4, Math.floor(mw / im.width), Math.floor(mh / im.height)));
+    c.width = im.width;
+    c.height = im.height;
+    const x = c.getContext("2d");
+    x.imageSmoothingEnabled = false;
+    x.drawImage(im, 0, 0);
+    c.style.width = im.width * s + "px";
+    c.style.height = im.height * s + "px";
+  }
+  function palco() {
+    if (!R) return;
+    const a = ui.arma, s = ui.skin, sk = ARM.skins(a).find((x) => x.id === s) || ARM.skins(a)[0];
+    const sh = R.querySelector(".arShow"), cv = R.querySelector(".arGun");
+    const im = ARM.img(a, s, 1), box = sh.getBoundingClientRect();
+    desenha(cv, im, Math.max(120, box.width * 0.86), Math.max(60, box.height * 0.8), 7);
+    // brilho passa de novo a cada troca
+    const sn = R.querySelector(".arShine");
+    sn.classList.remove("go");
+    void sn.offsetWidth;
+    sn.classList.add("go");
+    R.querySelector(".arName b").textContent = (WEAP[a] || {}).name || a;
+    R.querySelector(".arName span").textContent = sk.n;
+    R.querySelector(".arName span").style.color = sk.r >= 0 ? RAR[sk.r][1] : sk.r === -2 ? KITC : "#9a94a8";
+    const W = WEAP[a];
+    R.querySelector(".arInfo").innerHTML = W ? "<span>DANO <b>" + Math.round(W.dmg * W.pellets) + "</b></span><span>PENTE <b>" + W.mag + "</b></span><span>LOJA <b>R$" + W.price.toLocaleString("pt-BR") + "</b></span>" : "";
+    const go = R.querySelector(".arGo"), tem = ARM.tem(a, s), eq = ARM.eq(a) === s;
+    go.disabled = eq;
+    go.classList.toggle("alt", eq);
+    go.innerHTML = eq ? "EQUIPADA" : tem ? "EQUIPAR" : "COMPRAR \xB7 " + sk.preco.toLocaleString("pt-BR") + " moedas";
+    go.classList.toggle("poor", !tem && (SAVE.d.coins | 0) < sk.preco);
+  }
+  function equipa(a, s) {
+    D().weq[a] = s;
+    if (s === "padrao") delete D().weq[a];
+    SAVE.save();
+    ARM.aplicar();
+  }
+  function equiparKit(k) {
+    for (const a of ARM.kitPreco(k).armas) equipa(a, "kit-" + k);
+    sfx("buy");
+    try { UI.toast("KIT " + ARM.meta.kits[k].n + " EQUIPADO", KITC); } catch (e) {}
+    ui.skin = ARM.eq(ui.arma);
+    pinta();
+  }
+  const nega = (b, msg) => {
+    sfx("deny");
+    if (b) b.animate([{ transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], { duration: 160 });
+    if (msg) try { UI.toast(msg, "#ff5a5a"); } catch (e) {}
+  };
+  // compra: com conta o servidor confere o saldo e guarda a skin; sem conta fica no aparelho
+  function compra(fn, args, ids, preco, b, fim) {
+    const d = D();
+    if ((d.coins | 0) < preco) return nega(b, "MOEDAS INSUFICIENTES");
+    const ok = (coins) => {
+      if (coins != null) ECO.mirror(coins); else { d.coins -= preco; }
+      ids.forEach((id) => { if (d.wsk.indexOf(id) < 0) d.wsk.push(id); });
+      try { ECO.items = Array.from(new Set((ECO.items || []).concat(ids))); } catch (e) {}
+      SAVE.save();
+      sfx("buy");
+      fim();
+      pinta();
+    };
+    if (typeof ECO !== "undefined" && ECO.srvOn()) {
+      if (b) b.disabled = true;
+      NET.rpc(fn, args).then((r) => ok(r && r.coins), (e) => { if (b) b.disabled = false; nega(b, typeof ecoErr === "function" ? ecoErr(e) : "N\xC3O DEU PRA COMPRAR AGORA"); });
+    } else ok(null);
+  }
+  function acao() {
+    const a = ui.arma, s = ui.skin, sk = ARM.skins(a).find((x) => x.id === s);
+    if (!sk) return;
+    const b = R.querySelector(".arGo");
+    if (ARM.tem(a, s)) { equipa(a, s); sfx("buy"); return pinta(); }
+    const id = ARM.item(a, s);
+    compra("buy_look", { p_item: id }, [id], sk.preco, b, () => { equipa(a, s); try { UI.toast(sk.n + " \xC9 SUA", sk.r >= 0 ? RAR[sk.r][1] : KITC); } catch (e) {} });
+  }
+  function comprarKit(k, b) {
+    const kp = ARM.kitPreco(k), ids = kp.armas.map((a) => ARM.item(a, "kit-" + k));
+    compra("buy_kit", { p_kit: ARM.kitId(k) }, ids, kp.preco, b, () => { for (const a of kp.armas) equipa(a, "kit-" + k); try { UI.toast("KIT " + ARM.meta.kits[k].n + " \xC9 SEU", KITC); } catch (e) {} });
+  }
+
+  // ---------- botão no menu, do lado do PERSONAGEM ----------
+  function botao() {
+    if ($("bArm")) return;
+    const ch = $("bChar");
+    if (!ch) return;
+    const b = h("button", "btn alt yo");
+    b.id = "bArm";
+    b.innerHTML = ICO + "ARM\xC1RIO";
+    if (ch.querySelector(".qmTag")) b.insertAdjacentHTML("beforeend", '<i class="qmTag hidden"></i>');
+    b.onclick = () => { sfx("swap"); abrir("title"); };
+    ch.after(b);
+  }
+  botao();
+  // controle/ESC: UI.show de outras telas esconde o armário
+  try {
+    const sh = UI.show.bind(UI);
+    UI.show = function (id) { if (id !== "armScr" && R && ui.on) { ui.on = 0; document.body.classList.remove("armOn"); R.classList.add("hidden"); } return sh(id); };
+  } catch (e) {}
 })();
 </script>
 </body>

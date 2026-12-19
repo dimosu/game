@@ -1,0 +1,445 @@
+{
+ "_doc": "Skins das armas (v29.41). Cada skin troca rampas por slot (corpo, cano, acento, cabo, fita, mira, detalhe, bala) e pode pôr um padrão por cima (camo, grafite, listras, confete) nos slots de 'em'. 'padrao' é a arte base. A skin única de cada arma fica em 'unica'. 'classes' separa o armário; o kit só é assado nas armas da classe dele. Preço em moedas: única por raridade r (0 comum, 1 rara, 2 lendária), skin de kit avulsa kit_skin, kit = soma x kit_desconto (igual ao buy_kit do servidor).",
+ "padrao": {},
+ "unicas": {
+  "pistol": {
+   "id": "benzido",
+   "n": "BENZIDO",
+   "r": 2,
+   "slots": {
+    "acento": "madeira",
+    "corpo": "cromo",
+    "detalhe": "ouro",
+    "fita": "branco"
+   }
+  },
+  "glock": {
+   "id": "pirulito",
+   "n": "PIRULITO",
+   "r": 1,
+   "slots": {
+    "corpo": "rosa",
+    "detalhe": "ciano",
+    "cabo": "polimero"
+   }
+  },
+  "usp": {
+   "id": "madrugada",
+   "n": "MADRUGADA",
+   "r": 1,
+   "slots": {
+    "corpo": "couro",
+    "cano": "polimero",
+    "detalhe": "gelo",
+    "acento": "couro"
+   }
+  },
+  "fiveseven": {
+   "id": "pipa",
+   "n": "PIPA",
+   "r": 1,
+   "slots": {
+    "corpo": "branco",
+    "acento": "azul"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "vermelho",
+     "amarelo",
+     "azul"
+    ]
+   }
+  },
+  "deagle": {
+   "id": "ostentacao",
+   "n": "OSTENTAÇÃO",
+   "r": 2,
+   "slots": {
+    "corpo": "cromo",
+    "cano": "ouro",
+    "acento": "ouro",
+    "detalhe": "rosa"
+   }
+  },
+  "smg": {
+   "id": "fita-crepe",
+   "n": "FITA CREPE",
+   "r": 0,
+   "slots": {
+    "corpo": "areia",
+    "acento": "areia"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "polimero"
+    ]
+   }
+  },
+  "uzi": {
+   "id": "feira",
+   "n": "FEIRA LIVRE",
+   "r": 0,
+   "slots": {
+    "acento": "madeira",
+    "corpo": "aco",
+    "fita": "vermelho",
+    "detalhe": "verde"
+   }
+  },
+  "p90": {
+   "id": "lima-limao",
+   "n": "LIMA LIMÃO",
+   "r": 1,
+   "slots": {
+    "corpo": "lima",
+    "acento": "polimero",
+    "mira": "lima"
+   }
+  },
+  "shotgun": {
+   "id": "grafite",
+   "n": "GRAFITE DA LAJE",
+   "r": 1,
+   "slots": {
+    "acento": "roxo"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "rosa",
+     "ciano",
+     "amarelo",
+     "lima"
+    ]
+   }
+  },
+  "spas": {
+   "id": "caveira",
+   "n": "CAVEIRA DE RUA",
+   "r": 1,
+   "slots": {
+    "corpo": "couro",
+    "detalhe": "branco",
+    "acento": "sangue"
+   }
+  },
+  "rifle": {
+   "id": "pente-duplo",
+   "n": "PENTE DUPLO DA LAJE",
+   "r": 1,
+   "slots": {
+    "acento": "ferrugem",
+    "fita": "amarelo",
+    "detalhe": "lima"
+   }
+  },
+  "m4": {
+   "id": "ressaca",
+   "n": "RESSACA",
+   "r": 1,
+   "slots": {
+    "acento": "areia",
+    "corpo": "areia",
+    "detalhe": "ciano",
+    "mira": "rosa"
+   }
+  },
+  "aug": {
+   "id": "mata-atlantica",
+   "n": "MATA ATLÂNTICA",
+   "r": 1,
+   "slots": {
+    "acento": "mata"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "verde",
+     "terra",
+     "folha"
+    ]
+   }
+  },
+  "scar": {
+   "id": "trem-fantasma",
+   "n": "TREM FANTASMA",
+   "r": 1,
+   "slots": {
+    "acento": "couro",
+    "corpo": "polimero"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "sangue",
+     "vermelho"
+    ]
+   }
+  },
+  "awp": {
+   "id": "coruja",
+   "n": "CORUJA",
+   "r": 2,
+   "slots": {
+    "acento": "mata",
+    "mira": "amarelo",
+    "detalhe": "ouro"
+   }
+  },
+  "barrett": {
+   "id": "concreto",
+   "n": "CONCRETO",
+   "r": 1,
+   "slots": {
+    "acento": "pedra",
+    "corpo": "pedra"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "polimero"
+    ]
+   }
+  },
+  "m249": {
+   "id": "bloco",
+   "n": "BLOCO DE CARNAVAL",
+   "r": 2,
+   "slots": {
+    "acento": "roxo"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "rosa",
+     "amarelo",
+     "ciano",
+     "lima"
+    ]
+   }
+  },
+  "m60": {
+   "id": "ferro-velho",
+   "n": "FERRO-VELHO",
+   "r": 0,
+   "slots": {
+    "corpo": "ferrugem",
+    "acento": "ferrugem",
+    "cano": "metal"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "aco"
+    ]
+   }
+  },
+  "rocket": {
+   "id": "arraial",
+   "n": "ARRAIAL",
+   "r": 1,
+   "slots": {
+    "mata": "amarelo",
+    "acento": "madeira"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "mata"
+    ],
+    "cores": [
+     "vermelho",
+     "azul",
+     "verde"
+    ]
+   }
+  },
+  "ray": {
+   "id": "gato-net",
+   "n": "GATO NET",
+   "r": 2,
+   "slots": {
+    "acento": "ferrugem",
+    "mira": "lima",
+    "detalhe": "amarelo"
+   }
+  }
+ },
+ "kits": {
+  "ouro": {
+   "n": "OURO DO MORRO",
+   "classe": "pistolas",
+   "slots": {
+    "corpo": "ouro",
+    "acento": "polimero",
+    "cano": "ouro",
+    "detalhe": "rosa"
+   }
+  },
+  "camo": {
+   "n": "CAMUFLADO DA MATA",
+   "classe": "fuzis",
+   "slots": {
+    "corpo": "mata",
+    "acento": "mata"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "verde",
+     "terra"
+    ]
+   }
+  },
+  "neon": {
+   "n": "BAILE NEON",
+   "classe": "smg",
+   "slots": {
+    "corpo": "couro",
+    "acento": "rosa",
+    "detalhe": "ciano",
+    "mira": "rosa"
+   }
+  },
+  "laje": {
+   "n": "GRAFITE DA LAJE",
+   "classe": "escopetas",
+   "slots": {
+    "acento": "couro"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "acento",
+     "corpo"
+    ],
+    "cores": [
+     "rosa",
+     "ciano",
+     "amarelo"
+    ]
+   }
+  },
+  "cromo": {
+   "n": "CROMADO",
+   "classe": "precisao",
+   "slots": {
+    "corpo": "cromo",
+    "acento": "polimero",
+    "cano": "cromo"
+   }
+  },
+  "sucata": {
+   "n": "FERRUGEM DE FERRO-VELHO",
+   "classe": "pesadas",
+   "slots": {
+    "corpo": "ferrugem",
+    "acento": "ferrugem"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "aco"
+    ]
+   }
+  }
+ },
+ "classes": {
+  "pistolas": {
+   "n": "PISTOLAS",
+   "armas": [
+    "pistol",
+    "glock",
+    "usp",
+    "fiveseven",
+    "deagle"
+   ]
+  },
+  "smg": {
+   "n": "SUBMETRALHADORAS",
+   "armas": [
+    "smg",
+    "uzi",
+    "p90"
+   ]
+  },
+  "escopetas": {
+   "n": "ESCOPETAS",
+   "armas": [
+    "shotgun",
+    "spas"
+   ]
+  },
+  "fuzis": {
+   "n": "FUZIS",
+   "armas": [
+    "rifle",
+    "m4",
+    "aug",
+    "scar"
+   ]
+  },
+  "precisao": {
+   "n": "PRECISÃO",
+   "armas": [
+    "awp",
+    "barrett"
+   ]
+  },
+  "pesadas": {
+   "n": "PESADAS E ESPECIAIS",
+   "armas": [
+    "m249",
+    "m60",
+    "rocket",
+    "ray"
+   ]
+  }
+ },
+ "precos": {
+  "r": [
+   300,
+   600,
+   1200
+  ],
+  "kit_skin": 250,
+  "kit_desconto": 0.8
+ }
+}
