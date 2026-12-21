@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.49 — 2026-12-21 — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online
+- Quem: dono (thread "Limpar personagem da prévia do estúdio")
+- Status: ABERTO (PR #77, branch claude/project-thread-drkabp)
+- O que mudou: no ESTÚDIO o boneco da prévia veste só regata e bermuda, descalço (antes usava chapéu, óculos e roupa do jogador por cima do desenho). Na LOJA DA QUEBRADA: botão ARMÁRIO embaixo de SEU EQUIPAMENTO abre o armário por cima da loja (VOLTAR/ESC voltam pra loja; sozinho o relógio da pausa para; no online fecha junto com a loja; sem Estúdio de armas dentro da partida). Aba EVOLUIR: as armas que você tem sobem de cor pelo mesmo preço da mesa de upgrade (ARM.mesaPreco), sem a alta de 30% da loja nem lábia. Online: cada um manda as skins de arma equipadas (mensagem "wsk") e o parceiro aparece com as skins DELE (antes aparecia com as suas).
+- Arquivos principais: tools/patches/v29.45-armario-na-loja.js (nome antigo, roda depois do v29.44), eqBase/EQ_LIMPO no estúdio, tools/qa/armario-loja.js, checagem nova em tools/qa/multi.js
+- SQL: nenhum. (Fora do PR, 2026-12-21: com pedido do dono, o perfil Norduk ganhou todas as skins em items_owned, source 'admin'.)
+- Versão: QZ_VERSION 29.49, CACHE qz-v29.49
+- Pendências / cuidados: acessórios do parceiro ainda não vão pela rede. A VAI FALAR COM DEUS não tem skins, então aparece igual pros dois. ONL é const global (window.ONL é undefined).
+
 ### v29.48 — 2026-12-21 — VAI FALAR COM DEUS (metralhadora giratória)
 - Quem: amigo (Diego)
 - Status: NO AR (PR #82, merge e009c1e, 21/12 06:18)
