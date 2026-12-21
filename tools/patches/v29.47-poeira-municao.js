@@ -1,7 +1,9 @@
-// v29.47: POEIRA MÁGICA e munições especiais na LOJA DA QUEBRADA.
-// Poeira (EQUIPAMENTO, R$ 5.000, 2 min): +5% de velocidade, chute quase mata zumbi comum, recarga instantânea.
-// Aba MUNIÇÃO: bala explosiva, incendiária e venenosa (carga para qualquer arma) e bala perfurante de sniper
-// nível 1/2/3 (atravessa 2/3/5 inimigos sem perder dano).
+// v29.47: POEIRA MÁGICA e munição preparada na LOJA DA QUEBRADA.
+// Poeira (EQUIPAMENTO, R$ 5.000, 2 min): +5% de velocidade, chute quase mata zumbi comum, recarga instantânea
+// e todo tiro sai com a munição preparada que você tiver.
+// Aba MUNIÇÃO: bala explosiva (só escopeta), incendiária e venenosa em 3 níveis de cadência (1 a cada 10 / 1 a cada 5 /
+// intercala) e bala perfurante de sniper (atravessa 2/3/5 sem perder dano). Preparada tem estoque próprio e recarga
+// à parte, mais cara que a munição normal.
 // Código em tools/patches/v29.47-poeira-municao/municao.js. Roda depois da v29.46 (pet Ralph).
 // Uso: node tools/patches/v29.47-poeira-municao.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
@@ -38,7 +40,7 @@ s = s.slice(0, i) + '<script>\n' + js + '</script>\n' + s.slice(i);
 
 const m = s.match(/QZ_VERSION='([\d.]+)'/);
 s = s.split("QZ_VERSION='" + m[1] + "'").join("QZ_VERSION='" + V + "'");
-s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Na loja: POEIRA MÁGICA (2 min mais rápido, chute forte, recarga na hora) e aba MUNIÇÃO com bala explosiva, incendiária, venenosa e perfurante de sniper'");
+s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Na loja: POEIRA MÁGICA e aba MUNIÇÃO com bala explosiva de escopeta, incendiária, venenosa e perfurante de sniper, em 3 níveis'");
 fs.writeFileSync(F, s);
 const sw = path.join(path.dirname(F), 'sw.js');
 if (fs.existsSync(sw)) fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const CACHE = "qz-v[\d.]+";/, 'const CACHE = "qz-v' + V + '";'));
