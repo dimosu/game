@@ -27,7 +27,7 @@
 
 ### v29.47 — 2026-12-21 — poeira mágica e munições especiais
 - Quem: amigo (Diego)
-- Status: ABERTO (branch dimosu:claude/v29.47-poeira-municao; feito em cima da v29.46 / PR #80, que entra antes)
+- Status: ABERTO (PR #81, branch dimosu:claude/v29.47-poeira-municao; feito em cima da v29.46 / PR #80, que entra antes)
 - O que mudou: na LOJA DA QUEBRADA, **POEIRA MÁGICA** em EQUIPAMENTO (R$ 5.000, 2 min, comprar de novo renova): +5% de velocidade, chute tira 95% da vida máxima de zumbi comum (chefe: 3x o chute) e recarga instantânea em qualquer arma. Aba nova **MUNIÇÃO** (carga para qualquer arma de fogo, uma por vez): explosiva R$ 3.500 / 60 tiros (respingo de 35% do dano em quem está em volta, uma explosão por tiro), incendiária R$ 3.000 / 90 tiros (30% do dano por segundo por 3 s), venenosa R$ 2.500 / 90 tiros (15% por segundo por 5 s e 30% mais lento). **Bala perfurante** só de sniper, vale a partida: nível 1/2/3 (R$ 2.000/3.500/5.000) atravessa 2/3/5 inimigos sem perder dano (sem ela a sniper perde 40% a cada zumbi). HUD mostra o tempo da poeira e a carga de bala.
 - Arquivos principais: tools/patches/v29.47-poeira-municao.js + tools/patches/v29.47-poeira-municao/municao.js
 - SQL: nenhum (R$ da partida).
