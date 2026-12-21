@@ -1,0 +1,7 @@
+lcm50 A_passos: 2 arquivos em 50 s
+lcm50 B_zumbi_mordida: 2 arquivos em 63 s
+sde100 A_passos: 2 arquivos em 192 s
+sde100 B_zumbi_mordida: 2 arquivos em 196 s
+euler80 A_passos: 2 arquivos em 149 s
+euler80 B_zumbi_mordida: 2 arquivos em 155 s
+fim ab
