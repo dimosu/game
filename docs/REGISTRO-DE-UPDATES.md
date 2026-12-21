@@ -27,7 +27,7 @@
 
 ### v29.51 — 2026-12-21 — galão, tiro e aura do parceiro no multijogador
 - Quem: dono (thread "Corrigir galões, tiros e aura no multijogador")
-- Status: ABERTO (PR deste branch, claude/project-thread-xme9x8)
+- Status: ABERTO (PR #85, branch claude/project-thread-xme9x8), esperando ok do dono
 - O que mudou: no online o galão chutado voa, rola e para igual nos dois aparelhos (antes ficava parado no online). Quem chuta manda o estado do galão pra todos; o ANFITRIÃO manda nas explosões (tiro/explosão do convidado num galão vira pedido pro anfitrião, que acende o pavio e explode; o convidado só mostra, sem mandar dano em dobro, nem do fogo que sobra). Tiro do parceiro agora tem o clarão de verdade na boca do cano, rastro na cor da arma (roxa, dourada, diamante = laser azul), um rastro por chumbo da escopeta, cápsula e fumaça; RPG/bazuca/gambiarra do parceiro aparecem voando e explodem só no visual. Parceiro com item raro/lendário aparece com a aura roxa/dourada.
 - Arquivos principais: tools/patches/v29.51-multi-efeitos.js, QA tools/qa/multi-efeitos.js (13 checagens com 2 jogadores), prints em production/qa/evidence/multi-v29.51/
 - SQL: nenhum
