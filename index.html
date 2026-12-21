@@ -16014,7 +16014,7 @@ function updateRounds(dt) {
     return;
   }
   if (S.buyPhase.active) {
-    S.buyPhase.t += dt;
+    if (!(window.ARM && ARM.segura && ARM.segura())) S.buyPhase.t += dt;
     if (S.buyPhase.t >= S.buyPhase.duration) skipPause();
     return;
   }
@@ -19605,6 +19605,7 @@ const ONL = (function () {
       case "ping": send(from, { k: "pong", d: m.d }); break;
       case "pong": { const l = st.links[from]; if (l) l.rtt = Math.round(now() - m.d); paint(); break; }
       case "say": showSay(who, m.d); break;
+      case "wsk": try { window.ARM && ARM.netSkin && ARM.netSkin(who, m.d); } catch (e) {} break;
       case "rdy": pollSoon(); break;
       case "go": if (!isHost()) goMatch(m.d); break;
       case "S": if (guest()) applySnap(m.d); break;
@@ -20709,6 +20710,7 @@ const ONL = (function () {
     over, quit, backToLobby, guestRounds, tick, begin, drawSays, toastMenu, lobbyMsg,
     petSend: (d) => { if (live()) send(-1, { k: "pet", d }, true); },
     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
+    wskSend: (d) => { if (live()) send(-1, { k: "wsk", d }); },
     inLobby: () => !!st.id, seed: () => st.match ? st.seed : 0, myName: () => (SAVE.d && SAVE.d.name) || ""
   };
 })();
@@ -40043,7 +40045,10 @@ document.addEventListener("visibilitychange", () => {
     const it = toItem({ id: DRAFT, slot: st.slot, name: f.name || "Rascunho", rar: f.rar, origin: f.origin, price: 0, status: "rascunho", c: st.c, px: draftPx() });
     if (it) try { RIG_ITEMS[DRAFT] = LOOK.rigDef(it); } catch (e) { console.warn(e); }
   }
-  function eqBase() { try { return Object.assign({}, LOOK.eqItems(SAVE.d.eq, SAVE.d.look)); } catch (e) { return Object.assign({}, RIG_DEFAULT_EQ); } }
+  /* v29.45: o boneco da prévia não usa o visual do jogador (chapéu, óculos, roupa ficam por cima do desenho);
+     só roupa de baixo: regata e bermuda, descalço. */
+  const EQ_LIMPO = { chest: "regata", legs: "bermuda", feet: null, belt: null, face: null, hat: null, back: null, front: null };
+  function eqBase() { return Object.assign({}, EQ_LIMPO); }
   function eqFor() { const E = eqBase(); E[st.slot] = DRAFT; return E; }
   function lookFor() { const L = Object.assign({}, LOOK.rigLook(SAVE.d.look)); L.body = st.body; if (st.body && SAVE.d.look.body !== 1) L.hair = LOOK.BODIES[1].hair; if (!st.body && SAVE.d.look.body === 1) L.hair = 0; return L; }
   const OFF = mkCanvas(RIG_F, RIG_F);
@@ -40448,6 +40453,14 @@ document.addEventListener("visibilitychange", () => {
     // sombras de akimbo e afins guardadas no cache de sprites com a arte velha
     try { for (const key of Array.from(SPRC.keys())) if (/^dk\|/.test(key)) SPRC.delete(key); } catch (e) {}
   };
+  const GF = {};
+  ARM.gunFor = function (id, s) {
+    const k = id + "." + (s || "padrao"), G = GUNS[id];
+    if (GF[k]) return GF[k];
+    const im = ARM.ok && corta(k), pt = ARM.pts && (ARM.pts[k] || ARM.pts[id + ".padrao"]);
+    if (!G || !im || !pt) return null;
+    return (GF[k] = Object.assign({}, G, { img: im, hd: corta(k + "@2") || im, w: im.width, h: im.height, grip: pt.grip, muz: pt.muz || [im.width - 1, pt.grip[1]], fore: pt.fore || null, skin: s || "padrao" }));
+  };
   // a arte velha ainda é carregada pelo jogo (GUNSPR); assim que a nova chega, troca por cima
   // armas novas da folha não têm GUNSPR: até o atlas chegar usam a arte de uma parecida (some assim que ele carrega)
   const PARECE = { quadrada: "pistol", uspb: "usp", skorpion: "smg", mp5: "smg", serrada: "shotgun", pump: "shotgun", tatica: "spas", g36: "m4", bazuca: "rocket" };
@@ -40510,16 +40523,17 @@ document.addEventListener("visibilitychange", () => {
     ui.on = 1;
     document.body.classList.add("armOn");
     pinta();
-    try { ARM.admin && ARM.admin().then((a) => R.querySelector(".arEstB").classList.toggle("hidden", !a)); } catch (e) {}
+    try { ARM.admin && ARM.admin().then((a) => R.querySelector(".arEstB").classList.toggle("hidden", !a || ui.from === "shop")); } catch (e) {}
   }
   function fechar() {
     ui.on = 0;
     document.body.classList.remove("armOn");
     R.classList.add("hidden");
     ARM.aplicar();
-    UI.show(ui.from === "profile" ? "profile" : "title");
+    if (ui.from === "shop") { try { UI.shopRender(); } catch (e) {} } else UI.show(ui.from === "profile" ? "profile" : "title");
   }
   ARM.abrir = abrir;
+  ARM.fechar = () => { if (ui.on) fechar(); };
   ARM.repinta = () => { if (ui.on) pinta(); };
   ARM.ui = ui;
 
@@ -41255,6 +41269,139 @@ document.addEventListener("visibilitychange", () => {
       return w && w.rk === "diamond" ? "J\xE1 \xE9 diamante" : "Empunhe uma arma";
     };
   } catch (e) {}
+})();
+
+/* ==== v29.45: ARMÁRIO dentro da LOJA DA QUEBRADA ==== */
+(function () {
+  "use strict";
+  const ARM = window.ARM;
+  if (!ARM || !ARM.abrir || typeof UI === "undefined") return;
+  const naLoja = () => !!(ARM.ui && ARM.ui.on && ARM.ui.from === "shop");
+  const online = () => typeof ONL !== "undefined" && !!ONL.live && !!ONL.live();
+  ARM.segura = () => naLoja() && !online();
+  const st = document.createElement("style");
+  st.textContent = "#shop .shBtn.shArm{display:flex;flex:0 0 auto!important;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;min-height:0}" +
+    ".shArm .armIco{width:18px;height:12px}";
+  document.head.append(st);
+  const b = document.createElement("button");
+  b.className = "shBtn exit shArm";
+  b.id = "shArm";
+  b.innerHTML = '<svg class="armIco" viewBox="0 0 12 8" aria-hidden="true"><path fill="currentColor" d="M0 1h10v1h2v2H5v1H4v3H1V4H0zm6 3h2v1H6z"/></svg>ARM\xC1RIO';
+  b.onclick = () => { if (!S.shopOpen || UI.shutterBusy) return; try { SFX.swap(); } catch (e) {} ARM.abrir("shop"); };
+  const ld = document.querySelector("#shop .shLoad");
+  if (ld) ld.after(b);
+  // o armário fecha junto se a loja fechar (tempo acabou, ADIANTAR, sair)
+  for (const k of ["shopClose", "shopExit"]) {
+    const f0 = UI[k];
+    UI[k] = function () { if (naLoja()) ARM.fechar(); return f0.apply(this, arguments); };
+  }
+  // teclas: ESC volta pra loja; Enter/B/Tab não chegam na loja por baixo (o clique do botão em foco continua)
+  addEventListener("keydown", (e) => {
+    if (!naLoja()) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); ARM.fechar(); return; }
+    if (["Enter", "NumpadEnter", "KeyB", "Tab", "KeyP", "Space"].includes(e.code)) e.stopImmediatePropagation();
+  }, true);
+
+  // ---------- aba EVOLUIR: mesa de upgrade dentro da loja, mesmo preço ----------
+  if (ARM.mesaPreco && ARM.mesaProx && !SHOP_CATS.some((c) => c.k === "evo")) {
+    SHOP_CATS.push({ k: "evo", name: "EVOLUIR" });
+    const rkDe = (w) => w.rk || "blue";
+    const evoItens = () => {
+      const p = S.player, out = [];
+      for (const w of (p && p.ws) || []) {
+        if (!w || !WEAP[w.id] || out.some((x) => x.gid === w.id)) continue;
+        const rk = rkDe(w), nx = ARM.mesaProx(rk), W = WEAP[w.id];
+        const nome = W.name, de = (RANKS[rk] || RANKS.blue).n, para = nx ? RANKS[nx].n : "";
+        const desc = nx ? de + " → " + para + ": mais dano" + (RANKS[nx].mag ? ", pente maior" : "") + " e munição cheia. Mesmo preço da mesa de upgrade"
+          : "Já é DIAMANTE, o máximo. Na mesa de upgrade ela recarrega com munição diamante";
+        out.push({ t: "evo", id: "evo_" + w.id, gid: w.id, name: nx ? "EVOLUIR " + nome : nome, icon: w.id, desc, rk, nx });
+      }
+      return out;
+    };
+    const si0 = shopItems;
+    shopItems = function (cat) { return cat === "evo" ? evoItens() : si0.apply(this, arguments); };
+    const ss0 = shopState;
+    shopState = function (it) {
+      if (!it || it.t !== "evo") return ss0.apply(this, arguments);
+      const w = (S.player.ws || []).find((x) => x && x.id === it.gid), nx = w && ARM.mesaProx(rkDe(w));
+      return nx ? { price: ARM.mesaPreco(rkDe(w)), label: "EVOLUIR" } : { price: 0, label: "DIAMANTE", dis: 1 };
+    };
+    const sb0 = shopBuy;
+    shopBuy = function (it) {
+      if (!it || it.t !== "evo") return sb0.apply(this, arguments);
+      const p = S.player, w = (p.ws || []).find((x) => x && x.id === it.gid);
+      if (!w) return false;
+      const nx = ARM.mesaProx(rkDe(w));
+      if (!nx) { SFX.deny(); return false; }
+      const v = ARM.mesaPreco(rkDe(w));
+      if (p.cash < v) { SFX.deny(); UI.deny(v); return false; }
+      p.cash -= v;
+      S.stats.spent += v;
+      UI.pop(-v);
+      w.rk = nx;
+      const q = wst(w);
+      w.mag = q.mag;
+      w.res = q.res;
+      p.relT = 0;
+      try { SFX.power(); } catch (e) {}
+      UI.toast("UPGRADE! " + WEAP[w.id].name + " " + RANKS[nx].n, RANKS[nx].c);
+      p.lastBought = Math.max(0, p.ws.indexOf(w));
+      p.cur = p.lastBought;
+      UI.slots && UI.slots();
+      return true;
+    };
+    // cartão com a cor de destino e de onde -> pra onde
+    const sr0 = UI.shopRender;
+    UI.shopRender = function () {
+      const r = sr0.apply(this, arguments);
+      if (UI.shopTab === "evo") {
+        const its = shopItems("evo"), cards = document.querySelectorAll("#shGrid .shCard");
+        its.forEach((it, i) => {
+          const b = cards[i];
+          if (!b) return;
+          b.style.setProperty("--rk", RANKS[it.nx || it.rk].c);
+          const cf = b.querySelector(".cf");
+          if (cf) cf.insertAdjacentHTML("beforeend", it.nx ? '<i class="rk" style="color:' + RANKS[it.rk].c + '">' + RANKS[it.rk].n + '</i><i class="rk">→</i><i class="rk" style="color:' + RANKS[it.nx].c + '">' + RANKS[it.nx].n + "</i>" : '<em style="color:' + RANKS.diamond.c + '">MÁXIMO</em>');
+        });
+        if (!its.length) $("shGrid").innerHTML = '<p class="shDesc" style="padding:10px">Compre uma arma pra poder evoluir.</p>';
+      }
+      return r;
+    };
+  }
+
+  // ---------- online: minhas skins vão pro parceiro, as dele aparecem na mão dele ----------
+  ARM.net = {};
+  const okId = (v) => typeof v === "string" && /^[a-z0-9_.-]{1,48}$/.test(v);
+  ARM.netSkin = function (who, d) {
+    if (who == null || !d || typeof d !== "object") return;
+    const m = {};
+    let n = 0;
+    for (const id in d) { if (n++ > 80) break; if (okId(id) && okId(d[id]) && GUNS[id] && ARM.q && ARM.q[id + "." + d[id]]) m[id] = d[id]; }
+    ARM.net[who] = m;
+  };
+  const minhas = () => { const o = {}; try { for (const id in GUNS) { if (!ARM.q[id + ".padrao"]) continue; const s = ARM.eq(id); if (s && s !== "padrao") o[id] = s; } } catch (e) {} return o; };
+  let ult = "", ultT = 0, era = 0;
+  setInterval(() => {
+    const on = online();
+    if (!on) { if (era) { ARM.net = {}; ult = ""; } era = 0; return; }
+    era = 1;
+    if (!ARM.ok) return;
+    const o = minhas(), j = JSON.stringify(o), t = performance.now();
+    if (j === ult && t - ultT < 8000) return;
+    ult = j; ultT = t;
+    try { ONL.wskSend(o); } catch (e) {}
+  }, 1000);
+  const dp0 = drawPlayer;
+  drawPlayer = function (c, p) {
+    if (!p || !p.remote || !ARM.ok || !ARM.gunFor) return dp0.apply(this, arguments);
+    const sk = ARM.net[p.slot] || {}, bak = {};
+    for (const w of p.ws || []) {
+      if (!w || !w.id || bak[w.id] || !GUNS[w.id]) continue;
+      const g = ARM.gunFor(w.id, sk[w.id] || "padrao");
+      if (g) { bak[w.id] = GUNS[w.id]; GUNS[w.id] = g; }
+    }
+    try { return dp0.apply(this, arguments); } finally { for (const k in bak) GUNS[k] = bak[k]; }
+  };
 })();
 </script>
 <script>

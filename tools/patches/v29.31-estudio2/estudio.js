@@ -922,7 +922,10 @@
     const it = toItem({ id: DRAFT, slot: st.slot, name: f.name || "Rascunho", rar: f.rar, origin: f.origin, price: 0, status: "rascunho", c: st.c, px: draftPx() });
     if (it) try { RIG_ITEMS[DRAFT] = LOOK.rigDef(it); } catch (e) { console.warn(e); }
   }
-  function eqBase() { try { return Object.assign({}, LOOK.eqItems(SAVE.d.eq, SAVE.d.look)); } catch (e) { return Object.assign({}, RIG_DEFAULT_EQ); } }
+  /* v29.45: o boneco da prévia não usa o visual do jogador (chapéu, óculos, roupa ficam por cima do desenho);
+     só roupa de baixo: regata e bermuda, descalço. */
+  const EQ_LIMPO = { chest: "regata", legs: "bermuda", feet: null, belt: null, face: null, hat: null, back: null, front: null };
+  function eqBase() { return Object.assign({}, EQ_LIMPO); }
   function eqFor() { const E = eqBase(); E[st.slot] = DRAFT; return E; }
   function lookFor() { const L = Object.assign({}, LOOK.rigLook(SAVE.d.look)); L.body = st.body; if (st.body && SAVE.d.look.body !== 1) L.hair = LOOK.BODIES[1].hair; if (!st.body && SAVE.d.look.body === 1) L.hair = 0; return L; }
   const OFF = mkCanvas(RIG_F, RIG_F);
