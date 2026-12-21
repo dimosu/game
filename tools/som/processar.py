@@ -83,7 +83,7 @@ def trata(x, s):
         if s["cat"] in ("tiro",):
             bons = sorted(bons, key=lambda t: -t[2])[:1]
         else:
-            bons = sorted(bons, key=lambda t: -t[2])[:3]
+            bons = sorted(bons, key=lambda t: -t[2])[:6 if s["cat"] in ("passo", "zpasso") else 3]
         if not bons:
             on = int(np.argmax(np.abs(x) > np.abs(x).max() * 0.06)); bons = [(on, min(len(x), on + lim), 1)]
         return [acabamento(x[a:b], s) for a, b, _ in sorted(bons)]
