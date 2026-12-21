@@ -1,10 +1,27 @@
-/* ==== PET RALPH v29.46 ==== cachorro parceiro: segue você, late e morde zumbi perto.
-   Três skins (AJUSTES > Cachorro parceiro): caramelo, robô e turbo (pitbull). Só no solo e no co-op com bots:
-   no online fica desligado (o pet não vai pela rede). Folha: media/pet/pet-ralph-<skin>.png, quadro 48x32,
-   sola na linha 29, virado para a direita; linhas idle, walk, run, bark, bite. */
+/* ==== PET RALPH v29.46 ==== cachorro parceiro comprado na LOJA DA QUEBRADA (aba CACHORRO).
+   Segue você, late e morde zumbi perto. Três níveis, cada um mais caro que a arma mais forte (BAZUCA R$ 6.800):
+     caramelo R$ 7.500  -> mordida de 25% da vida de um zumbi da onda, a cada 1,6 s
+     robô     R$ 12.000 -> mordida de 50%, a cada 1,4 s
+     turbo    R$ 20.000 -> mata qualquer zumbi que não seja chefe com uma mordida, um a cada 2 s
+   Chefe: a mordida tira uma fração da vida máxima dele (0,5% / 0,75% / 1,5%), e o chefe continua
+   valendo as regras dele (imune, colete do Capitão).
+   Vale só para a partida em que foi comprado. Solo e co-op com bots; no online a aba aparece travada
+   (o pet não vai pela rede). Folha: media/pet/pet-ralph-<skin>.png, quadro 48x32, sola na linha 29,
+   virado para a direita; linhas idle, walk, run, bark, bite.
+   A loja é estendida embrulhando shopItems/shopState/shopBuy em tempo de execução (como a v29.45),
+   sem substituir texto no código da loja. */
 const PET = (() => {
+  const TIERS = {
+    caramelo: { n: 1, name: "RALPH CARAMELO", price: 7500, frac: 0.25, cd: 1.6, boss: 0.005,
+      desc: "vira-lata caramelo de coleira. segue você, late e morde zumbi: tira 25% da vida de um zumbi da onda a cada 1,6 s" },
+    robo: { n: 2, name: "RALPH ROBÔ", price: 12000, frac: 0.5, cd: 1.4, boss: 0.0075,
+      desc: "carcaça de metal e olho ciano. mordida de 50% da vida de um zumbi da onda a cada 1,4 s" },
+    // cd conta da mordida: + 0,14 s do bote = um abate a cada 2,0 s
+    turbo: { n: 3, name: "RALPH TURBO", price: 20000, kill: true, cd: 1.86, boss: 0.015,
+      desc: "pitbull de olho vermelho. mata qualquer zumbi comum numa mordida, um a cada 2 s. no chefe tira 1,5% da vida por mordida" }
+  };
+  const ORDER = ["caramelo", "robo", "turbo"];
   const K = {
-    skins: ["caramelo", "robo", "turbo"],
     fw: 48, fh: 32, sole: 29, cx: 24,
     // [linha da folha, quadros, quadros por segundo]
     rows: { idle: [0, 6, 6], walk: [1, 12, 14], run: [2, 12, 18], bark: [3, 5, 10], bite: [4, 6, 14] },
@@ -14,17 +31,11 @@ const PET = (() => {
     leash: 170,    // só caça zumbi até essa distância de você
     sense: 120,    // enxerga zumbi até aqui
     biteR: 20,     // alcance da mordida
-    biteCd: 1.6,
-    dmg: { caramelo: 20, robo: 25, turbo: 30 },
     barkCd: [2.5, 5],
     hopMax: 34     // degrau/escada: pula; andar diferente mais alto: some e aparece do seu lado
   };
   const IMG = {};
   let pet = null;
-  function skin() {
-    const v = SAVE.d.pet;
-    return v === void 0 || v === null ? "caramelo" : v;
-  }
   function img(s) {
     if (!IMG[s]) {
       const i = new Image();
@@ -40,13 +51,27 @@ const PET = (() => {
   function puff(x, y) {
     for (let i = 0; i < 8; i++) S.parts.push({ x: x + rnd(-8, 8), y: y - rnd(2, 14), vx: rnd(-40, 40), vy: rnd(-60, -10), life: 0.45, max: 0.45, col: "#d8d0c0", sz: 2, g: 40 });
   }
-  function reset(attract) {
+  // nova partida: sem cachorro até comprar
+  function reset() {
     pet = null;
-    const s = skin();
-    if (attract || s === "off" || K.skins.indexOf(s) < 0 || !S.player || online()) return;
+    S.petTier = null;
+  }
+  function spawn(s) {
     const p = S.player;
+    if (!p || online()) return;
     img(s);
-    pet = { s, x: p.x - K.back, y: p.y, face: 1, anim: "idle", at: 0, act: null, actT: 0, tgt: null, hit: false, cd: 1, barkT: rnd(K.barkCd[0], K.barkCd[1]), hop: null, lostT: 0 };
+    if (pet) {
+      pet.s = s;
+      puff(pet.x, pet.y);
+      return;
+    }
+    pet = { s, x: p.x - p.face * K.back, y: p.y, face: p.face, anim: "idle", at: 0, act: null, actT: 0, tgt: null, hit: false, cd: 1, barkT: 0.4, hop: null, lostT: 0 };
+    puff(pet.x, pet.y);
+  }
+  function buy(s) {
+    if (!TIERS[s]) return;
+    S.petTier = s;
+    spawn(s);
   }
   function pick(p) {
     let best = null, bd = K.sense;
@@ -57,6 +82,12 @@ const PET = (() => {
       if (d < bd) { bd = d; best = z; }
     }
     return best;
+  }
+  function biteDmg(z) {
+    const T = TIERS[pet.s];
+    if (z.boss) return Math.max(1, Math.round((z.maxHp || z.hp) * T.boss));
+    if (T.kill) return z.hp + 1;
+    return Math.max(1, Math.round(zHP(Math.max(1, S.round || 1)) * T.frac));
   }
   function start(kind, z) {
     pet.act = kind;
@@ -74,11 +105,11 @@ const PET = (() => {
     pet.actT += dt;
     if (pet.act === "bite" && !pet.hit && pet.actT >= 2 / R[2]) {
       pet.hit = true;
-      pet.cd = K.biteCd;
+      pet.cd = TIERS[pet.s].cd;
       const z = pet.tgt;
       SFX.play("pet_morde_" + pet.s, { pan: pan(pet.x), vol: 0.7, cat: "pet", max: 2 });
       if (z && z.state === "in" && z.hp > 0 && Math.abs(z.x - pet.x) < K.biteR + 10 && Math.abs(z.y - pet.y) < 16) {
-        hurtZ(z, K.dmg[pet.s] || 20, false, "pet", pet.face, z.x - pet.face * 6, z.y - 14);
+        hurtZ(z, biteDmg(z), false, "pet", pet.face, z.x - pet.face * 6, z.y - 14);
       }
     }
     if (pet.actT >= R[1] / R[2]) pet.act = null;
@@ -129,7 +160,7 @@ const PET = (() => {
       goal = z.x + side * (K.biteR - 6);
       run = true;
       if (close && pet.cd <= 0) { start("bite", z); return; }
-      if (pet.barkT <= 0) { start("bark", z); return; }
+      if (!close && pet.barkT <= 0) { start("bark", z); return; }  // colado no zumbi não late: espera a mordida
     }
     const dx = goal - pet.x, ad = Math.abs(dx);
     if (!close && (ad > K.slack || z && ad > 2)) {
@@ -156,25 +187,42 @@ const PET = (() => {
     c.drawImage(im, f * K.fw, R[0] * K.fh, K.fw, K.fh, -K.cx, 0, K.fw, K.fh);
     c.restore();
   }
-  // AJUSTES > Cachorro parceiro
-  const NOTES = {
-    off: "Sem cachorro na partida.",
-    caramelo: "Ralph, o vira-lata caramelo: segue você, late e morde zumbi que chega perto.",
-    robo: "Ralph robô: mesma lealdade, mordida mais forte.",
-    turbo: "Ralph turbo: pitbull de olho vermelho, a mordida mais forte."
-  };
-  function setPet(v) {
-    SAVE.d.pet = v;
-    SAVE.save();
-    for (const b of document.querySelectorAll("#petSeg button")) b.classList.toggle("on", b.dataset.v === v);
-    const n = $("petNote");
-    if (n) n.textContent = NOTES[v] || "";
-    if (S.mode === "play" || S.mode === "pause") reset(false);
+  // ---------- LOJA DA QUEBRADA > CACHORRO ----------
+  // ícone da loja: primeiro quadro parado de cada skin, recortado
+  for (const s of ORDER) {
+    const cv = document.createElement("canvas");
+    cv.width = 44;
+    cv.height = 30;
+    ICONS["pet_" + s] = cv;
+    const im = img(s);
+    const paint = () => { const x = cv.getContext("2d"); x.clearRect(0, 0, 44, 30); x.drawImage(im, 2, 1, 44, 30, 0, 0, 44, 30); };
+    if (im.complete && im.naturalWidth) paint(); else im.addEventListener("load", paint);
   }
-  for (const b of document.querySelectorAll("#petSeg button")) b.onclick = () => {
-    setPet(b.dataset.v);
-    SFX.swap();
-  };
-  setPet(skin());
-  return { reset, update, draw, setPet, get: () => pet, K };
+  function items() {
+    return ORDER.map((s) => ({ t: "pet", id: "pet_" + s, tier: s, name: TIERS[s].name, price: TIERS[s].price, icon: "pet_" + s, desc: TIERS[s].desc }));
+  }
+  function state(it, st) {
+    const cur = S.petTier ? TIERS[S.petTier].n : 0, n = TIERS[it.tier].n;
+    if (online()) return { price: st.price, label: "SÓ NO SOLO", dis: true };
+    if (cur === n) return { price: st.price, owned: 1, label: "NO TIME", dis: true };
+    if (cur > n) return { price: st.price, label: "JÁ TEM MELHOR", dis: true };
+    return { price: st.price, label: cur ? "TROCAR" : "COMPRAR" };
+  }
+  if (!SHOP_CATS.some((c) => c.k === "pet")) SHOP_CATS.push({ k: "pet", name: "CACHORRO" });
+  {
+    const si0 = shopItems;
+    shopItems = function (cat) { return cat === "pet" ? items() : si0.apply(this, arguments); };
+    const ss0 = shopState;
+    shopState = function (it) {
+      const st = ss0.apply(this, arguments);
+      return it && it.t === "pet" ? state(it, st) : st;
+    };
+    const sb0 = shopBuy;
+    shopBuy = function (it) {
+      const ok = sb0.apply(this, arguments);
+      if (ok && it && it.t === "pet") buy(it.tier);
+      return ok;
+    };
+  }
+  return { reset, update, draw, buy, items, get: () => pet, tiers: TIERS, K };
 })();

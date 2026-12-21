@@ -25,14 +25,14 @@
 
 ## Entradas (mais nova primeiro)
 
-### v29.46 — 2026-12-21 — Ralph, o cachorro parceiro
+### v29.46 — 2026-12-21 — Ralph, o cachorro parceiro (à venda na loja)
 - Quem: amigo (Diego)
 - Status: ABERTO (PR #80, branch dimosu:claude/v29.46-pet-ralph; feito em cima dos PRs #78 e #79, que precisam entrar antes)
-- O que mudou: o Ralph segue você na partida, late quando vê zumbi e morde quem chega perto (dano baixo: caramelo 20, robô 25, turbo 30, a cada 1,6 s; abate e grana contam como seus). Pula degrau e escada; em outro andar some numa fumacinha e reaparece do seu lado. Escolha em AJUSTES > Cachorro parceiro: Sem cachorro, Caramelo (padrão), Robô ou Turbo (pitbull de olho vermelho).
+- O que mudou: aba nova **CACHORRO** na LOJA DA QUEBRADA com três Ralphs, todos mais caros que a arma mais forte (BAZUCA R$ 6.800): **caramelo R$ 7.500** (mordida de 25% da vida de um zumbi da onda a cada 1,6 s), **robô R$ 12.000** (50% a cada 1,4 s) e **turbo R$ 20.000** (pitbull: mata qualquer zumbi que não seja chefe numa mordida, um a cada 2,0 s). No chefe a mordida tira 0,5% / 0,75% / 1,5% da vida máxima (o turbo sozinho levaria ~2 min para derrubar o Observador). Trocar por um melhor substitui o atual. O Ralph segue você, late, pula degrau e reaparece em outro andar. Vale só para a partida; abate e grana contam como seus.
 - Arquivos principais: tools/patches/v29.46-pet-ralph.js + tools/patches/v29.46-pet-ralph/pet.js; arte e sons em media/pet/ (pixel art 48x32 feita por código; parado, andar, correr, latir, morder).
-- SQL: nenhum. A escolha fica em SAVE.d.pet (igual sangue e desmembramento).
+- SQL: nenhum (R$ da partida, não é moeda do servidor).
 - Versão: QZ_VERSION 29.46, CACHE qz-v29.46 (a #77 ocupa a 29.45; se ela não entrar antes, renumerar).
-- Pendências / cuidados: no online o pet fica desligado (não vai pela rede). A mordida dá dano e grana: o dono decide se começa ligado (caramelo) ou em "Sem cachorro". Testado à mão no navegador (Adega, noite, solo, as 3 skins); sem script de QA em Playwright ainda.
+- Pendências / cuidados: a loja é estendida embrulhando shopItems/shopState/shopBuy em tempo de execução (mesmo jeito da #77), então não conflita no texto com a #77. No online a aba fica travada ("SÓ NO SOLO") e o pet não vai pela rede. Testado no navegador: compra desconta o valor, turbo mata 1 zumbi a cada 2,0 s, chefe leva 1,5% por mordida. Sem script de QA em Playwright ainda.
 
 ### 2026-12-21 — painel de updates da dupla (sem versão de jogo)
 - Quem: dono
