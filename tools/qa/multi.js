@@ -222,6 +222,11 @@ async function player(b, uid, size, mobile) {
   await A.evaluate(() => skipPause());
   await B.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
+  // v29.45: skin de arma de cada um chega no outro (mensagem "wsk") e o parceiro é desenhado com a dele
+  await A.evaluate(() => { SAVE.d.wsk = (SAVE.d.wsk || []).concat('wsk_rifle_pente-duplo'); SAVE.d.weq.rifle = 'pente-duplo'; ARM.aplicar(); });
+  await wait(2500);
+  const wk = await B.evaluate(() => ({ net: JSON.stringify(ARM.net[0] || null), minha: GUNS.rifle.skin }));
+  ok(/pente-duplo/.test(wk.net) && wk.minha !== 'pente-duplo', 'skin de arma do anfitrião chegou no convidado (' + wk.net + ', a do convidado segue ' + wk.minha + ')');
 
   // ------------------------------------------------ --stress: os dois jogam sozinhos (andam, atiram, chutam, esquivam) e conta quadros desenhados por segundo
   if (flags.includes('--stress')) {
