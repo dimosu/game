@@ -11,8 +11,9 @@
        põe fogo: 30% do dano do tiro por segundo durante 3 s
      BALA VENENOSA    (qualquer arma)     NV1 R$ 1.800 · NV2 R$ 2.800 · NV3 R$ 4.200
        veneno: 15% do dano por segundo durante 5 s e o zumbi fica 30% mais lento
-   BALA PERFURANTE (só sniper): o nível dita quantos inimigos a bala atravessa SEM perder dano, em todo tiro
-     NV1 R$ 2.000 -> 2 · NV2 R$ 3.500 -> 3 · NV3 R$ 5.000 -> 5 (sem ela a sniper perde 40% a cada zumbi)
+   BALA PERFURANTE (só sniper), mesma cadência; o tiro preparado atravessa SEM perder dano:
+     NV1 R$ 2.000 -> 1 a cada 10, atravessa 2 · NV2 R$ 3.500 -> 1 a cada 5, atravessa 3 ·
+     NV3 R$ 5.000 -> intercala, atravessa 5 (sem ela a sniper perde 40% a cada zumbi)
 
    MUNIÇÃO PREPARADA TEM ESTOQUE PRÓPRIO (40 de cada; perfurante 25). Cada tiro preparado gasta 1 da munição
    normal da arma E 1 do estoque preparado; recarregar uma não enche a outra. Recarregar a preparada custa
@@ -36,11 +37,11 @@ const AMMO = (() => {
   };
   const TYPES = ["boom", "fogo", "veneno"];
   // estado da partida
-  const R = { dustT: 0, lv: {}, left: {}, n: {}, now: {}, perf: 0, perfLeft: 0, perfOn: false, boomDmg: 0, boomShot: -1 };
+  const R = { dustT: 0, lv: {}, left: {}, n: {}, now: {}, perf: 0, perfLeft: 0, perfN: 0, perfOn: false, boomDmg: 0, boomShot: -1 };
   function reset() {
     R.dustT = 0;
     for (const t of TYPES) { R.lv[t] = 0; R.left[t] = 0; R.n[t] = 0; R.now[t] = false; }
-    R.perf = 0; R.perfLeft = 0; R.perfOn = false; R.boomShot = -1;
+    R.perf = 0; R.perfLeft = 0; R.perfN = 0; R.perfOn = false; R.boomShot = -1;
     if (S.player) S.player.poeiraT = 0;
   }
   reset();
@@ -68,7 +69,8 @@ const AMMO = (() => {
       if (R.left[t] <= 0) UI.toast("ACABOU A " + T.short + " \u00B7 RECARREGUE NA LOJA", "#c9c2b0");
     }
     if (R.now.boom) { R.boomDmg = wst(curW()).dmg * (W.pellets || 1) * CFG.boomFrac; R.boomShot = -1; }
-    if (W.kind === "sniper" && R.perf > 0 && R.perfLeft > 0) {
+    if (W.kind === "sniper" && R.perf > 0) R.perfN++;
+    if (W.kind === "sniper" && R.perf > 0 && R.perfLeft > 0 && (dust || R.perfN % CAD[R.perf] === 0)) {
       R.perfOn = true;
       R.perfLeft--;
       if (R.perfLeft <= 0) UI.toast("ACABOU A PERFURANTE \u00B7 RECARREGUE NA LOJA", "#c9c2b0");
@@ -217,7 +219,7 @@ const AMMO = (() => {
     for (let n = 1; n <= 3; n++) {
       const P = CFG.perf;
       out.push({ t: "mun", id: "ammo_perf" + n, typ: "perf", lv: n, name: P.name + " NV" + n, price: P.prices[n], icon: "ammo_perf" + n,
-        desc: "só sniper: todo tiro atravessa " + P.n[n] + " inimigos sem perder dano (sem ela a sniper perde 40% a cada zumbi). estoque " + P.stock + ", recarga R$ " + P.refill + " (à parte da munição normal)" });
+        desc: "só sniper: o tiro preparado atravessa " + P.n[n] + " inimigos sem perder dano (sem ela a sniper perde 40% a cada zumbi). cadência: " + cadTxt(n) + ". estoque " + P.stock + ", recarga R$ " + P.refill + " (à parte da munição normal). com a POEIRA MÁGICA, todo tiro sai preparado" });
     }
     return out;
   }
@@ -245,7 +247,7 @@ const AMMO = (() => {
       return;
     }
     const C = conf(it.typ), re = lvOf(it.typ) === it.lv;
-    if (it.typ === "perf") { R.perf = it.lv; R.perfLeft = C.stock; }
+    if (it.typ === "perf") { R.perf = it.lv; R.perfLeft = C.stock; if (!re) R.perfN = 0; }
     else { R.lv[it.typ] = it.lv; R.left[it.typ] = C.stock; if (!re) R.n[it.typ] = 0; }
     UI.toast((re ? "RECARREGOU " : "") + C.name + " NV" + it.lv + " x" + C.stock, it.typ === "perf" ? "#c9d1dc" : C.col);
   }
