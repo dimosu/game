@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.50 — 2026-12-21 — galão, tiro e aura do parceiro no multijogador
+- Quem: dono (thread "Corrigir galões, tiros e aura no multijogador")
+- Status: ABERTO (PR deste branch, claude/project-thread-xme9x8; vai em cima do PR #77/v29.49, que precisa entrar antes ou junto)
+- O que mudou: no online o galão chutado voa, rola e para igual nos dois aparelhos (antes ficava parado no online). Quem chuta manda o estado do galão pra todos; o ANFITRIÃO manda nas explosões (tiro/explosão do convidado num galão vira pedido pro anfitrião, que acende o pavio e explode; o convidado só mostra, sem mandar dano em dobro, nem do fogo que sobra). Tiro do parceiro agora tem o clarão de verdade na boca do cano, rastro na cor da arma (roxa, dourada, diamante = laser azul), um rastro por chumbo da escopeta, cápsula e fumaça; RPG/bazuca/gambiarra do parceiro aparecem voando e explodem só no visual. Parceiro com item raro/lendário aparece com a aura roxa/dourada.
+- Arquivos principais: tools/patches/v29.50-multi-efeitos.js, QA tools/qa/multi-efeitos.js (13 checagens com 2 jogadores), prints em production/qa/evidence/multi-v29.50/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.50, CACHE qz-v29.50
+- Pendências / cuidados: mensagem nova "dyn" no ONL (k = chute, h = pedido de tiro, f = pavio, x = explodiu, s = correção 3x/s dos galões rolando). Garrafas, lixeira e telas seguem cada aparelho com as suas. Munição especial (v29.47) do parceiro não muda o rastro. Não testado em dois aparelhos de verdade, só em duas janelas do Chromium com WebRTC.
+
 ### v29.49 — 2026-12-21 — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online
 - Quem: dono (thread "Limpar personagem da prévia do estúdio")
 - Status: ABERTO (PR #77, branch claude/project-thread-drkabp)
