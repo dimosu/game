@@ -1,0 +1,122 @@
+# Registro de updates do Quebrada Z
+
+> ## ⚠️ REGRA OBRIGATÓRIA (vale para TODO Claude e TODA pessoa que mexe neste repositório)
+>
+> 1. **Antes de começar qualquer trabalho:** `git fetch origin main`, trazer a main para a sua branch e **ler este arquivo inteiro**. Ele diz qual é a última versão no ar, o que mudou, que SQL já foi aplicado e o que está pendente.
+> 2. **Toda vez que lançar um update ou subir algo pronto** (abrir PR para publicar, mesclar na main, aplicar SQL, publicar app), **escreva uma entrada nova no topo da lista abaixo, NO MESMO PR, antes de mesclar.** Sem entrada aqui, o PR não está pronto. Nunca pode passar batido.
+> 3. Antes de abrir ou publicar o PR, puxe a main **de novo** e releia este arquivo: se alguém lançou uma versão enquanto você trabalhava, renumere a sua (QZ_VERSION, QZ_NOTE no `index.html` e CACHE no `sw.js`) e ajuste a sua entrada.
+> 4. Se o conflito for com trabalho de outra pessoa, **não sobrescreva**: pare e avise quem pediu o trabalho.
+> 5. Ao mesclar, atualize a entrada de "ABERTO" para "NO AR" com o hash do merge (pode ser no PR seguinte, mas não esqueça).
+
+## Modelo de entrada (copie e preencha)
+
+```
+### vXX.YY — AAAA-MM-DD — título curto
+- Quem: dono | amigo (nome do Claude/thread se quiser)
+- Status: ABERTO (PR #NN, branch tal) | NO AR (merge abc1234) | FECHADO sem publicar
+- O que mudou: 2 a 5 linhas, do jeito que o jogador percebe
+- Arquivos principais: tools/patches/vXX.YY-nome.js, ...
+- SQL: nenhum | supabase/migrations/vXX_YY_nome.sql — PENDENTE (quem aplica: dono) | APLICADO em AAAA-MM-DD
+- Versão: QZ_VERSION XX.YY, CACHE qz-vXX.YY
+- Pendências / cuidados para quem vem depois: ...
+```
+
+---
+
+## Entradas (mais nova primeiro)
+
+### v29.49 — 2026-12-21 — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online
+- Quem: dono (thread "Limpar personagem da prévia do estúdio")
+- Status: ABERTO (PR #77, branch claude/project-thread-drkabp)
+- O que mudou: no ESTÚDIO o boneco da prévia veste só regata e bermuda, descalço (antes usava chapéu, óculos e roupa do jogador por cima do desenho). Na LOJA DA QUEBRADA: botão ARMÁRIO embaixo de SEU EQUIPAMENTO abre o armário por cima da loja (VOLTAR/ESC voltam pra loja; sozinho o relógio da pausa para; no online fecha junto com a loja; sem Estúdio de armas dentro da partida). Aba EVOLUIR: as armas que você tem sobem de cor pelo mesmo preço da mesa de upgrade (ARM.mesaPreco), sem a alta de 30% da loja nem lábia. Online: cada um manda as skins de arma equipadas (mensagem "wsk") e o parceiro aparece com as skins DELE (antes aparecia com as suas).
+- Arquivos principais: tools/patches/v29.45-armario-na-loja.js (nome antigo, roda depois do v29.44), eqBase/EQ_LIMPO no estúdio, tools/qa/armario-loja.js, checagem nova em tools/qa/multi.js
+- SQL: nenhum. (Fora do PR, 2026-12-21: com pedido do dono, o perfil Norduk ganhou todas as skins em items_owned, source 'admin'.)
+- Versão: QZ_VERSION 29.49, CACHE qz-v29.49
+- Pendências / cuidados: acessórios do parceiro ainda não vão pela rede. A VAI FALAR COM DEUS não tem skins, então aparece igual pros dois. ONL é const global (window.ONL é undefined).
+
+### v29.48 — 2026-12-21 — VAI FALAR COM DEUS (metralhadora giratória)
+- Quem: amigo (Diego)
+- Status: ABERTO (PR #82, branch dimosu:claude/v29.48-vai-falar-com-deus; feito em cima da v29.47 / PR #81, que entra antes)
+- O que mudou: arma nova na LOJA DA QUEBRADA > ESPECIAIS, a mais cara do jogo: custa a carteira cheia (cashMax, hoje R$ 35.000) e só compra quem estiver com o dinheiro no máximo (senão o cartão mostra "SÓ COM R$35000"). Sem recarga: 750 balas num pente só, atira até acabar; a munição se recompra na loja por R$ 8.000 fixos (sem o aumento de 30% por recompra da loja, que passaria do teto da carteira na 5ª compra). Segurando o gatilho o cano gira 2 s e só então dispara (~28 tiros/s, dano 62, atravessa 1). Esquenta a cada tiro: a ponta do cano vai ficando vermelha, o vermelho sobe até o cano todo e sai fumaça; superaquece em ~5 s seguidos (140 tiros), trava, solta vapor e volta quando esfria. Sem coronhada com ela na mão. Sprite pixel art por código com o cano girando; sons realistas gerados no Stable Audio 3 local, tocados por WebAudio próprio (volume Geral x Efeitos do mixer): motor do cano em loop com o tom subindo nos 2 s de giro e descendo ao soltar, disparo em loop contínuo sem emenda, chiado de metal quente que cresce com o calor, motor parando quando superaquece ou acaba a munição (o cano desacelera mesmo com o gatilho apertado) e vapor no superaquecimento.
+- Arquivos principais: tools/patches/v29.48-vai-falar-com-deus.js + tools/patches/v29.48-vai-falar-com-deus/deus.js; sons em media/deus/
+- SQL: nenhum (R$ da partida).
+- Versão: QZ_VERSION 29.48, CACHE qz-v29.48
+- Pendências / cuidados: ganchos de texto no começo de fire() (gira/trava), na coronhada e no SFX.shot (o som dela é o loop próprio). Não está no atlas de armas do dono (o ARMÁRIO abre normal, sem skins para ela). Testado no navegador (Adega, solo): sem carteira cheia não compra; com R$ 35.000 compra e zera; primeiro tiro em 2,02 s; 141 tiros até superaquecer; trava e esfria; cano avermelha da ponta até o cano todo. Som e online não testados de ouvido/em sala real.
+
+### v29.47 — 2026-12-21 — poeira mágica e munição preparada
+- Quem: amigo (Diego)
+- Status: ABERTO (PR #81, branch dimosu:claude/v29.47-poeira-municao; feito em cima da v29.46 / PR #80, que entra antes)
+- O que mudou: na LOJA DA QUEBRADA, **POEIRA MÁGICA** em EQUIPAMENTO (R$ 5.000, 2 min, comprar de novo renova): +5% de velocidade, chute tira 95% da vida máxima de zumbi comum (chefe: 3x o chute), recarga instantânea e todo tiro sai com a munição preparada que tiver. Aba nova **MUNIÇÃO** com munição preparada em 3 níveis de cadência (NV1 = 1 tiro preparado a cada 10, NV2 = 1 a cada 5, NV3 = intercala): **explosiva** só de escopeta (R$ 2.500/4.000/6.000; estoura e acerta todo mundo em volta com 40% do dano total do tiro), **incendiária** em qualquer arma (R$ 2.000/3.200/4.800; 30% do dano/s por 3 s), **venenosa** em qualquer arma (R$ 1.800/2.800/4.200; 15%/s por 5 s e 30% mais lento). **Perfurante** só de sniper (R$ 2.000/3.500/5.000), mesma cadência: o tiro preparado atravessa 2/3/5 inimigos sem perder dano. A preparada tem **estoque próprio** (40; perfurante 25): cada tiro preparado gasta 1 da munição normal e 1 do estoque, e recarregar uma não enche a outra. Recarga da preparada é mais cara que a normal (R$ 600): explosiva R$ 1.800, incendiária R$ 1.500, venenosa R$ 1.200, perfurante R$ 1.500. HUD no topo mostra poeira, níveis e estoques.
+- Arquivos principais: tools/patches/v29.47-poeira-municao.js + tools/patches/v29.47-poeira-municao/municao.js
+- SQL: nenhum (R$ da partida).
+- Versão: QZ_VERSION 29.47, CACHE qz-v29.47
+- Pendências / cuidados: loja estendida por embrulho (mesmo jeito da #77 e da v29.46). Ganchos de texto: velocidade do jogador, kickHit, reload, fire (tiro, perfuração, acerto). A poeira é um saquinho de pó branco com brilho: num jogo para público jovem, o dono decide se o visual fica assim. Testado no navegador (Adega, solo): cadência 10/5/intercala certa, explosiva só na escopeta, com poeira todo tiro preparado, recarga R$ 1.800 enche o estoque sem mexer na normal, estoque zerado volta a tiro normal, perfurante na mesma cadência (NV3: tiro normal perde 40% por zumbi, o preparado atravessa 5 com dano cheio). Online não testado.
+
+### v29.46 — 2026-12-21 — Ralph, o cachorro parceiro (à venda na loja)
+- Quem: amigo (Diego)
+- Status: ABERTO (PR #80, branch dimosu:claude/v29.46-pet-ralph; feito em cima dos PRs #78 e #79, que precisam entrar antes)
+- O que mudou: aba nova **CACHORRO** na LOJA DA QUEBRADA com três Ralphs, todos mais caros que a arma mais forte (BAZUCA R$ 6.800): **caramelo R$ 7.500** (mordida de 25% da vida de um zumbi da onda a cada 1,6 s), **robô R$ 12.000** (50% a cada 1,4 s) e **turbo R$ 20.000** (pitbull: mata qualquer zumbi que não seja chefe numa mordida, um a cada 2,0 s). No chefe a mordida tira 0,5% / 0,75% / 1,5% da vida máxima (o turbo sozinho levaria ~2 min para derrubar o Observador). Ele também busca o que cai no chão (grana e power-ups; arma não): o caramelo só o que está perto de você (~90 px), o robô tudo que está na tela, e o turbo tudo da tela e ainda traz a MUNIÇÃO CHEIA que zumbi derruba, mas só com metade (soma metade da reserva de cada arma); caramelo e robô não pegam munição. Trocar por um melhor substitui o atual. Cada versão tem latido e rosnado próprios e realistas, gerados no Stable Audio 3 Medium local (caramelo: vira-lata médio; robô: cachorro robótico metálico; turbo: pitbull, ~3 semitons mais grave): rosna ao avistar zumbi, late depois e tem som de mordida. O Ralph segue você, late, pula degrau e reaparece em outro andar. Vale só para a partida; abate e grana contam como seus. **Funciona no online**: cada jogador compra o seu na loja da partida e todo mundo vê o Ralph dos outros (mensagem "pet" com posição e animação, ~10 por segundo; latido, rosnado e mordida dos outros tocam mais baixo). Mordida de convidado vai pelo caminho normal de dano até o anfitrião. No online, power-up pego pelo Ralph é dividido como o de qualquer jogador (munição do turbo enche para todos, regra do co-op); a "metade" vale só no solo.
+- Arquivos principais: tools/patches/v29.46-pet-ralph.js + tools/patches/v29.46-pet-ralph/pet.js; arte e sons em media/pet/ (pixel art 48x32 feita por código; parado, andar, correr, latir, morder).
+- SQL: nenhum (R$ da partida, não é moeda do servidor).
+- Versão: QZ_VERSION 29.46, CACHE qz-v29.46 (a #77 ocupa a 29.45; se ela não entrar antes, renumerar).
+- Pendências / cuidados: a loja é estendida embrulhando shopItems/shopState/shopBuy em tempo de execução (mesmo jeito da #77), então não conflita no texto com a #77. No online, os ganchos de rede (case "pet" e ONL.petSend) ficam em linhas diferentes das que a v29.45 usa. Online testado só por simulação (duas pontas de uma sala real não foram testadas). Testado no navegador: compra desconta o valor, turbo mata 1 zumbi a cada 2,0 s, chefe leva 1,5% por mordida; caramelo pegou a nota a 65 px e deixou a de 200 px, robô buscou as duas a 150 px, turbo levou a reserva de 0 para 24 de 48 e o robô não tocou na munição. Sem script de QA em Playwright ainda.
+
+### 2026-12-21 — painel de updates da dupla (sem versão de jogo)
+- Quem: dono
+- Status: ABERTO (PR do painel, branch claude/project-thread-0cxbk1)
+- O que mudou: página nova e separada do jogo em `painel/` (no ar: https://quebradaz.github.io/game/painel/). Mostra a versão no ar (lida do `sw.js` do site) e a hora do último deploy, cada PR com quem pediu (dono ou amigo, pela linha "Requested by" do PR), data e hora de abertura e de publicação (horário de Brasília), status NO AR / ABERTO / FECHADO, descrição, tamanho, quem mesclou e commits; filtros por status e por pessoa, busca, e uma aba com este registro. Não muda nada no jogo.
+- Arquivos principais: painel/index.html; prints em production/qa/evidence/painel-updates/
+- SQL: nenhum
+- Versão: não muda (jogo continua 29.44; CACHE do sw.js igual)
+- Cuidados: o painel lê a API pública do GitHub (60 consultas/hora por rede; guarda 3 min). Todo login que não seja `symbiozyy` aparece como Amigo. Para o update do amigo aparecer certo, o PR dele precisa ter a linha "Requested by" (o Claude dele já põe) ou ser aberto pela conta dele.
+
+### 2026-12-21 — guia de entrada do segundo programador (sem versão de jogo)
+- Quem: dono
+- Status: ABERTO (PR deste arquivo)
+- O que mudou: criados `docs/CONTEXTO-QUEBRADA-Z.md` e este registro; topo do `CLAUDE.md` aponta para os dois. Não muda nada no jogo.
+- SQL: nenhum
+- Versão: não muda (jogo continua 29.44)
+
+### PRs abertos em 21/12/2026 (ainda não estão no ar)
+- **#77 v29.45** — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online. Esperando ok do dono. Sem SQL.
+- **#66 desktop 1.1.0** — launcher do app de PC (novidades, conta, atualização). Esperando ok.
+- **#48** evoluir arma na loja + HUD (antigo, conflita; boa parte já entrou por outros PRs).
+- **#44** termos de uso/LGPD/aceite/baú 18+ (antigo, precisa renumerar e juntar com a main).
+- **#30** foto de perfil com roupa equipada (antigo).
+- Quem pegar qualquer um deles precisa juntar com a main e renumerar para a próxima versão livre.
+
+### v29.44 — 2026-12-19 — hub de armas
+- Status: NO AR (PR #76, merge 28f166b)
+- O que mudou: XP e nível por arma, acessórios da folha no ARMÁRIO (liberam por nível, equipados antes da partida), mesa de upgrade em degraus azul → roxa → dourada → diamante; arma da geladeira sai azul.
+- Arquivos: tools/patches/v29.44-hub-armas.js (+ pasta v29.44-hub-armas/), QA tools/qa/hub-armas.js
+- SQL: nenhum. Versão: QZ_VERSION 29.44, CACHE qz-v29.44
+
+### v29.43 — 2026-12-19 — armas da folha do dono
+- Status: NO AR (PR #74, merge 3d4fc1c)
+- O que mudou: arte da folha de pixel do dono vira o asset das armas, 9 armas novas, AK-74, 6 skins por arma, kits, Estúdio de armas (só admin).
+- Arquivos: tools/armas/ (armas.json + gerar.py), tools/patches/v29.43-armas.js, QA tools/qa/armas.js
+- SQL: v29_43_armas.sql e v29_43_estudio_armas.sql — APLICADOS 19/12
+
+### v29.42 — 2026-12-19 — otimização Android/PC
+- Status: NO AR (PR #75, merge dd429cb)
+- O que mudou: perfil por aparelho, ritmo de quadros pela tela (144 Hz), acentos na fonte de pixel, correções da auditoria.
+- SQL: nenhum
+
+### v29.41 — 2026-12-19 — estúdio v2 + loja do dia
+- Status: NO AR (PR #67, merge b29f625)
+- SQL: v29_31_loja_dia.sql — APLICADO
+
+### v29.40 — 2026-12-17 — controle imersivo
+- Status: NO AR (PR #73, merge 4640c78). Vibração por evento, HUD de botões, ícones Xbox. SQL: nenhum
+
+### v29.38 — 2026-12-16 — zumbi rápido atravessa os lentos
+- Status: NO AR (PR #72, merge 50c3750). SQL: nenhum
+
+### v29.37 / v29.35 / v29.33 / v29.32 — 2026-12-15 — mapas 2.5D
+- Status: NO AR (PRs #71, #70, #69, #68). Adega e depois os 7 mapas em 2.5D, gore, física, portas, zumbi que desmonta, tiro não atravessa parede. Skill `.claude/skills/mapa-25d`, QA tools/qa/mapas-25d.js. SQL: nenhum
+
+### v29.30 — 2026-12-13 — app de computador (Electron, pasta desktop/) — NO AR (PR #65, merge 74201f7)
+### v29.29 — 2026-12-13 — estúdio de pixel (só admin) — NO AR (PR #64), SQL v29_29_estudio.sql APLICADO
+
+### Antes da v29.29
+Todas as migrações em `supabase/migrations/` até a v29_21 já estão aplicadas. O histórico antigo está no `git log` e no `README.md`.

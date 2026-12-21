@@ -1,3 +1,19 @@
+# QUEBRADA Z — LEIA PRIMEIRO
+
+> **Este jogo é um `index.html` único (HTML5 + JS) com backend Supabase, publicado pelo GitHub Pages ao mesclar na `main`. NÃO é Godot.**
+> O resto deste arquivo é um template de estúdio (CCGS) que não foi configurado: onde ele contradizer os dois arquivos abaixo, valem os dois arquivos abaixo.
+>
+> ## ⚠️ OBRIGATÓRIO, SEM EXCEÇÃO
+> - **Antes de qualquer trabalho:** `git fetch origin main`, juntar na sua branch e ler `docs/REGISTRO-DE-UPDATES.md`.
+> - **Ao lançar um update ou subir algo pronto:** escrever a entrada nova no topo de `docs/REGISTRO-DE-UPDATES.md` **no mesmo PR, antes de mesclar**. Sem entrada, o PR não está pronto.
+> - Duas pessoas programam aqui. Nunca sobrescrever o trabalho da outra; renumerar a versão se a outra publicou antes.
+
+@docs/CONTEXTO-QUEBRADA-Z.md
+
+@docs/REGISTRO-DE-UPDATES.md
+
+---
+
 # Claude Code Game Studios -- Game Studio Agent Architecture
 
 Indie game development managed through 49 coordinated Claude Code subagents.
