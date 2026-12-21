@@ -1,5 +1,5 @@
 /* ==== PET RALPH v29.46 ==== cachorro parceiro comprado na LOJA DA QUEBRADA (aba CACHORRO).
-   Segue você, late e morde zumbi perto. Três níveis, cada um mais caro que a arma mais forte (BAZUCA R$ 6.800):
+   Segue você, rosna e late quando vê zumbi e morde quem chega perto. Cada versão tem latido e rosnado próprios. Três níveis, cada um mais caro que a arma mais forte (BAZUCA R$ 6.800):
      caramelo R$ 7.500  -> mordida de 25% da vida de um zumbi da onda, a cada 1,6 s
      robô     R$ 12.000 -> mordida de 50%, a cada 1,4 s
      turbo    R$ 20.000 -> mata qualquer zumbi que não seja chefe com uma mordida, um a cada 2 s
@@ -37,6 +37,7 @@ const PET = (() => {
     sense: 120,    // enxerga zumbi até aqui
     biteR: 20,     // alcance da mordida
     barkCd: [2.5, 5],
+    growlCd: [5, 8], // rosna quando avista zumbi, no máximo uma vez nesse intervalo
     hopMax: 34,    // degrau/escada: pula; andar diferente mais alto: some e aparece do seu lado
     fetchNear: 90, // caramelo: busca o que estiver até aqui de você
     grabR: 8       // encostou, pegou
@@ -72,7 +73,7 @@ const PET = (() => {
       puff(pet.x, pet.y);
       return;
     }
-    pet = { s, x: p.x - p.face * K.back, y: p.y, face: p.face, anim: "idle", at: 0, act: null, actT: 0, tgt: null, hit: false, cd: 1, barkT: 0.4, hop: null, lostT: 0 };
+    pet = { s, x: p.x - p.face * K.back, y: p.y, face: p.face, anim: "idle", at: 0, act: null, actT: 0, tgt: null, hit: false, cd: 1, barkT: 0.4, growlT: 0, hop: null, lostT: 0 };
     puff(pet.x, pet.y);
   }
   function buy(s) {
@@ -171,6 +172,7 @@ const PET = (() => {
     pet.at += dt;
     pet.cd -= dt;
     pet.barkT -= dt;
+    pet.growlT -= dt;
     // pulo entre degraus / reaparece em outro andar
     if (pet.hop) {
       const h = pet.hop;
@@ -218,6 +220,11 @@ const PET = (() => {
       goal = z.x + side * (K.biteR - 6);
       run = true;
       if (close && pet.cd <= 0) { start("bite", z); return; }
+      if (pet.growlT <= 0) {  // avistou: rosna antes de latir
+        pet.growlT = rnd(K.growlCd[0], K.growlCd[1]);
+        pet.barkT = Math.max(pet.barkT, 1.1);
+        SFX.play("pet_rosna_" + pet.s, { pan: pan(pet.x), vol: 0.6, cat: "pet", max: 2 });
+      }
       if (!close && pet.barkT <= 0) { start("bark", z); return; }  // colado no zumbi não late: espera a mordida
     }
     const dx = goal - pet.x, ad = Math.abs(dx);

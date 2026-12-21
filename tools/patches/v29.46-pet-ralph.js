@@ -15,6 +15,7 @@ const snd = {};
 for (const k of ['caramelo', 'robo', 'turbo']) {
   snd['pet_late_' + k] = 'media/pet/sfx-latido-' + k + '.mp3';
   snd['pet_morde_' + k] = 'media/pet/sfx-mordida-' + k + '.mp3';
+  snd['pet_rosna_' + k] = 'media/pet/sfx-rosnado-' + k + '.mp3';
 }
 rep('const POWSND = {', 'const POWSND = {' + JSON.stringify(snd).slice(1, -1) + ',');
 
