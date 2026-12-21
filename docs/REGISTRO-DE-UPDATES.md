@@ -27,7 +27,7 @@
 
 ### v29.51 — 2026-12-21 — galão, tiro e aura do parceiro no multijogador
 - Quem: dono (thread "Corrigir galões, tiros e aura no multijogador")
-- Status: ABERTO (PR #85, branch claude/project-thread-xme9x8), esperando ok do dono
+- Status: NO AR (PR #85, merge ffa9ef5, 21/12 09:46), publicado com ok do dono
 - O que mudou: no online o galão chutado voa, rola e para igual nos dois aparelhos (antes ficava parado no online). Quem chuta manda o estado do galão pra todos; o ANFITRIÃO manda nas explosões (tiro/explosão do convidado num galão vira pedido pro anfitrião, que acende o pavio e explode; o convidado só mostra, sem mandar dano em dobro, nem do fogo que sobra). Tiro do parceiro agora tem o clarão de verdade na boca do cano, rastro na cor da arma (roxa, dourada, diamante = laser azul), um rastro por chumbo da escopeta, cápsula e fumaça; RPG/bazuca/gambiarra do parceiro aparecem voando e explodem só no visual. Parceiro com item raro/lendário aparece com a aura roxa/dourada.
 - Arquivos principais: tools/patches/v29.51-multi-efeitos.js, QA tools/qa/multi-efeitos.js (13 checagens com 2 jogadores), prints em production/qa/evidence/multi-v29.51/
 - SQL: nenhum
@@ -36,7 +36,7 @@
 
 ### v29.50 — 2026-12-21 — compra em popup que sai do objeto, miniaturas iguais na loja e ROJÃO 12 TIROS
 - Quem: dono (thread "Refazer HUD de compra e ajustar loja")
-- Status: ABERTO (PR #84, branch claude/project-thread-vdufhy), publicado com ok do dono em 21/12 logo depois do #77.
+- Status: NO AR (PR #84, merge da23755, 21/12), publicado com ok do dono logo depois do #77.
 - O que mudou: o aviso de compra do topo (que cortava com "..." e não explicava o perk) virou um popup que nasce em cima do próprio objeto (máquina de bebida, arma da parede, porta, geladeira, mesa de upgrade, mercador, barricada, arma no chão), com bico apontando pra ele, texto inteiro (efeito completo do perk, números da arma, o que a mesa melhora), etiquetas, preço e "APERTE E" / "TOQUE AQUI PRA COMPRAR" / "FALTA R$ X". No celular tocar no popup compra, como antes. Na LOJA DA QUEBRADA as miniaturas das armas ficam todas encaixadas na mesma caixa (antes umas gigantes e outras minúsculas). Arma nova só da GELADEIRA: ROJÃO 12 TIROS (fogos coloridos que estouram em área); evolui na mesa/EVOLUIR como as outras e na dourada cada estouro solta 3 estrelinhas, na diamante 5.
 - Arquivos principais: tools/patches/v29.50-hud-compra.js + tools/patches/v29.50-hud-compra/{popup.js,popup.css,rojao.js}; QA tools/qa/hud-compra.js; prints production/qa/evidence/hud-compra-v29.50/
 - SQL: nenhum (R$ da partida).
