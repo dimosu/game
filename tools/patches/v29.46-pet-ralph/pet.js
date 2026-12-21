@@ -5,6 +5,11 @@
      turbo    R$ 20.000 -> mata qualquer zumbi que não seja chefe com uma mordida, um a cada 2 s
    Chefe: a mordida tira uma fração da vida máxima dele (0,5% / 0,75% / 1,5%), e o chefe continua
    valendo as regras dele (imune, colete do Capitão).
+   Ele também busca o que cai no chão (grana e power-ups; arma não, porque arma é escolha sua):
+     caramelo -> só o que está perto de você
+     robô     -> tudo que está na tela
+     turbo    -> tudo na tela e ainda traz a MUNIÇÃO CHEIA que zumbi derruba, mas só com metade
+                 (soma metade da reserva de cada arma; os outros dois não pegam munição)
    Vale só para a partida em que foi comprado. Solo e co-op com bots; no online a aba aparece travada
    (o pet não vai pela rede). Folha: media/pet/pet-ralph-<skin>.png, quadro 48x32, sola na linha 29,
    virado para a direita; linhas idle, walk, run, bark, bite.
@@ -12,13 +17,13 @@
    sem substituir texto no código da loja. */
 const PET = (() => {
   const TIERS = {
-    caramelo: { n: 1, name: "RALPH CARAMELO", price: 7500, frac: 0.25, cd: 1.6, boss: 0.005,
-      desc: "vira-lata caramelo de coleira. segue você, late e morde zumbi: tira 25% da vida de um zumbi da onda a cada 1,6 s" },
-    robo: { n: 2, name: "RALPH ROBÔ", price: 12000, frac: 0.5, cd: 1.4, boss: 0.0075,
-      desc: "carcaça de metal e olho ciano. mordida de 50% da vida de um zumbi da onda a cada 1,4 s" },
+    caramelo: { n: 1, name: "RALPH CARAMELO", price: 7500, frac: 0.25, cd: 1.6, boss: 0.005, fetch: "near",
+      desc: "vira-lata caramelo de coleira. segue você, late e morde zumbi: tira 25% da vida de um zumbi da onda a cada 1,6 s. busca a grana e os power-ups perto de você" },
+    robo: { n: 2, name: "RALPH ROBÔ", price: 12000, frac: 0.5, cd: 1.4, boss: 0.0075, fetch: "screen",
+      desc: "carcaça de metal e olho ciano. mordida de 50% da vida de um zumbi da onda a cada 1,4 s. busca a grana e os power-ups da tela toda" },
     // cd conta da mordida: + 0,14 s do bote = um abate a cada 2,0 s
-    turbo: { n: 3, name: "RALPH TURBO", price: 20000, kill: true, cd: 1.86, boss: 0.015,
-      desc: "pitbull de olho vermelho. mata qualquer zumbi comum numa mordida, um a cada 2 s. no chefe tira 1,5% da vida por mordida" }
+    turbo: { n: 3, name: "RALPH TURBO", price: 20000, kill: true, cd: 1.86, boss: 0.015, fetch: "screen", ammo: 0.5,
+      desc: "pitbull de olho vermelho. mata qualquer zumbi comum numa mordida, um a cada 2 s; no chefe tira 1,5% da vida. busca tudo da tela e traz a munição que cair (metade da reserva)" }
   };
   const ORDER = ["caramelo", "robo", "turbo"];
   const K = {
@@ -32,7 +37,9 @@ const PET = (() => {
     sense: 120,    // enxerga zumbi até aqui
     biteR: 20,     // alcance da mordida
     barkCd: [2.5, 5],
-    hopMax: 34     // degrau/escada: pula; andar diferente mais alto: some e aparece do seu lado
+    hopMax: 34,    // degrau/escada: pula; andar diferente mais alto: some e aparece do seu lado
+    fetchNear: 90, // caramelo: busca o que estiver até aqui de você
+    grabR: 8       // encostou, pegou
   };
   const IMG = {};
   let pet = null;
@@ -82,6 +89,49 @@ const PET = (() => {
       if (d < bd) { bd = d; best = z; }
     }
     return best;
+  }
+  // ---------- buscar o que caiu no chão ----------
+  function fetchTarget(p) {
+    const T = TIERS[pet.s];
+    if (!T.fetch) return null;
+    const x0 = S.cam.x + 4, x1 = S.cam.x + VW - 4;
+    const ok = (x, gy) => Math.abs(gy - pet.y) < 14 && (T.fetch === "near" ? Math.abs(x - p.x) < K.fetchNear : x > x0 && x < x1);
+    let best = null, bd = 1e9;
+    const consider = (kind, ref, x) => { const d = Math.abs(x - pet.x); if (d < bd) { bd = d; best = { kind, ref, x }; } };
+    if (S.cashD && !cashFull()) for (const d of S.cashD) if (d.rest && d.t > 0.3 && ok(d.x, d.gy)) consider("cash", d, d.x);
+    for (const pw of S.pows) {
+      if (pw.got || pw.k === "max" && !T.ammo || !POWS[pw.k]) continue;
+      if (ok(pw.x, pw.y + 30)) consider("pow", pw, pw.x);
+    }
+    return best;
+  }
+  function grab(f) {
+    const p = S.player;
+    if (f.kind === "cash") {
+      const d = f.ref, i = S.cashD ? S.cashD.indexOf(d) : -1;
+      if (i < 0) return;
+      S.cashD.splice(i, 1);
+      const got = gainCash(d.v);
+      if (got) {
+        S.earned = (S.earned || 0) + got;
+        ptsPop(d.x, d.y - 14, got, d.col || (got >= 100 ? "#ffd84a" : "#7dff6a"));
+        UI.pop(got);
+        SFX.coin(got >= 500);
+      }
+      return;
+    }
+    const pw = f.ref;
+    if (pw.got) return;
+    pw.got = 1;
+    if (pw.k === "max") {
+      // turbo traz a caixa de munição, mas só com metade: soma metade da reserva de cada arma
+      const T = TIERS[pet.s];
+      for (const w of p.ws) if (w) { const full = wst(w).res; w.res = Math.min(full, w.res + Math.ceil(full * T.ammo)); }
+      if (!SFX.play("pw_max", { vol: 1, var: 0 })) SFX.power();
+      UI.toast("RALPH TROUXE MEIA MUNI\u00C7\u00C3O", POWS.max.c);
+      return;
+    }
+    takePow(pw);
   }
   function biteDmg(z) {
     const T = TIERS[pet.s];
@@ -152,7 +202,15 @@ const PET = (() => {
     if (pet.act) { act(dt); return; }
     let goal = p.x - p.face * K.back, run = false;
     const z = !p.dead && !(p.down > 0) ? pick(p) : null;
-    let close = false;
+    let close = false, f = null;
+    if (!z && !p.dead && !(p.down > 0)) {
+      f = fetchTarget(p);
+      if (f) {
+        goal = f.x;
+        run = true;
+        if (Math.abs(f.x - pet.x) <= K.grabR) { grab(f); f = null; goal = p.x - p.face * K.back; run = false; }
+      }
+    }
     if (z) {
       // fica do lado em que já está (senão vira de um lado pro outro quando o zumbi passa por cima)
       const side = Math.sign(pet.x - z.x) || -pet.face;
@@ -163,7 +221,7 @@ const PET = (() => {
       if (!close && pet.barkT <= 0) { start("bark", z); return; }  // colado no zumbi não late: espera a mordida
     }
     const dx = goal - pet.x, ad = Math.abs(dx);
-    if (!close && (ad > K.slack || z && ad > 2)) {
+    if (!close && (ad > K.slack || (z || f) && ad > 2)) {
       const sp = run || ad > K.runAt ? K.run : K.walk;
       pet.x += Math.sign(dx) * Math.min(sp * dt, ad);
       pet.face = Math.sign(dx) || pet.face;
@@ -224,5 +282,5 @@ const PET = (() => {
       return ok;
     };
   }
-  return { reset, update, draw, buy, items, get: () => pet, tiers: TIERS, K };
+  return { reset, update, draw, buy, items, get: () => pet, tiers: TIERS, K, fetchTarget: (p) => pet && fetchTarget(p || S.player) };
 })();
