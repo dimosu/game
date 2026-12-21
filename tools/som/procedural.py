@@ -294,9 +294,6 @@ def _(i):
     y = np.zeros(int(1.0 * SR))
     place(y, thump(0.3, 70, 42, 0.06, 1.0), 0.0); place(y, thump(0.3, 62, 38, 0.07, 0.7), 0.22)
     return y
-@gen("zumbido", 1)
-def _(i):
-    t = T(3.5); return (np.sin(2 * np.pi * 6100 * t) * 0.5 + np.sin(2 * np.pi * 6150 * t) * 0.2) * env(len(t), 0.05, 1.0)
 @gen("cansado", 3)
 def _(i):
     y = np.zeros(int(2.5 * SR))

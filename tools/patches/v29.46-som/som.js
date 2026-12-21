@@ -2,15 +2,16 @@
    Banco de efeitos novo em media/sfx/ (gerado no ComfyUI, tratado por tools/som/processar.py; lista em tools/som/sons.json).
    - Passos do jogador por chão do cômodo (concreto, azulejo, madeira, terra, areia, metal, poça na chuva), pouso e roupa.
    - Passos de zumbi por tipo (arrasta, corre, pesado, cão, rasteja), com distância, lado e parede no meio (abafa).
-   - Tiros, recarga, cápsula, impactos, corpo caindo, desmonte, explosões, mordida, barricada e dano por tipo de zumbi.
+   - Impactos no corpo, corpo caindo, desmonte, explosões, mordida, barricada e dano por tipo de zumbi.
    - Perks: lata abrindo, gole e a assinatura de cada perk.
    - Espaço: eco de sala dentro de casa e de rua fora, troca suave; ambiente de fundo dia/noite/praia/interior e sons distantes.
-   - Corpo: coração com pouca vida, zumbido no ouvido perto de explosão (abafa o resto) e música abaixa no estouro.
+   - Corpo: coração com pouca vida, explosão perto abafa o resto por um instante e a música abaixa no estouro.
+   Armas (tiro, recarga, cápsula, troca, ricochete) continuam com o som de antes, a pedido do dono.
    Tudo cai no som antigo quando o arquivo ainda não carregou. As músicas não mudam. */
 (function () {
   if (typeof SFX === "undefined") return;
   const O = {}; // métodos originais
-  for (const k of ["shot", "reloadPart", "reload", "empty", "swap", "casing", "ric", "hit", "head", "zdie", "melee", "punch", "explode", "perk", "buy", "deny", "hurt", "glass", "nail"]) O[k] = SFX[k];
+  for (const k of ["hit", "head", "zdie", "melee", "punch", "explode", "perk", "buy", "deny", "hurt", "glass", "nail"]) O[k] = SFX[k];
   const SOM = (window.SOM = {
     on: 0, idx: null, buf: {}, pend: {}, last: {}, vc: {}, log: [],
     // volume por categoria (multiplica o barramento de efeitos / vozes do jogo)
@@ -31,7 +32,7 @@
   pre("cartucho", "cartucho");
   const catOf = (k) => CAT[k] || (k.indexOf("tiro_") === 0 ? "tiro" : k.indexOf("perk_") === 0 ? "perk" : k.indexOf("zdano_") === 0 || k.indexOf("zvoz_") === 0 ? "zvoz" : k.indexOf("amb_") === 0 ? "amb" : k.indexOf("longe_") === 0 ? "longe" : "imp");
   // o que carrega logo ao entrar na partida (o resto carrega no primeiro uso)
-  const LOGO = /^(passo_|pouso_|roupa|zpasso_|tiro_|rel_|cartucho|imp_|corpo_cai|desmonta|expl_|compra|nega|z_|coracao|zumbido|dor|cansado|perk_|pega_arma|troca_arma|soco|faca|taco|chute|zdano_)/;
+  const LOGO = /^(passo_|pouso_|roupa|zpasso_|imp_|corpo_cai|desmonta|expl_|compra|nega|z_|coracao|dor|cansado|perk_|soco|faca|taco|chute|zdano_)/;
   let ac = null, bus = null, rvRoom = null, rvStreet = null, rvRoomG = null, rvStreetG = null, rvIn = null, ambG = null, earLP = null, sfxIn = null, zIn = null;
 
   // ---------- carga ----------
@@ -130,18 +131,7 @@
 
   // ---------- trocas dos sons antigos (com o antigo de reserva) ----------
   const live = () => typeof S !== "undefined" && (S.mode === "play" || S.mode === "pause");
-  SFX.shot = function (id, pan) {
-    const k = "tiro_" + (SFX.prof ? SFX.prof(id) : "pistol9"), W = (typeof WEAP !== "undefined" && WEAP[id]) || {}, fast = (W.rate || 1) < 0.12;
-    if (play(k, { pan, cat: "tiro", max: fast ? 6 : 4, vol: fast ? 0.8 : 1, var: 0.04 })) return;
-    O.shot.call(SFX, id, pan);
-  };
-  const REL = { magOut: "rel_magOut", magIn: "rel_magIn", rack: "rel_rack", shell: "rel_shell", pump: "rel_pump" };
-  SFX.reloadPart = function (part, pan) { if (!play(REL[part] || "rel_" + part, { pan, cat: "rel", max: 3 })) O.reloadPart.call(SFX, part, pan); };
-  SFX.reload = function () { if (!play("rel_magOut", { cat: "rel", max: 3 })) O.reload.call(SFX); };
-  SFX.empty = function () { if (!play("rel_dry", { cat: "dry", max: 1, gap: 0.12 })) O.empty.call(SFX); };
-  SFX.swap = function () { if (!live() || !play("troca_arma", { cat: "ui", max: 1, gap: 0.08, vol: 0.8 })) O.swap.call(SFX); };
-  SFX.casing = function (pan) { if (!play("cartucho", { pan, cat: "casing", max: 3, gap: 0.06, var: 0.12 })) O.casing.call(SFX, pan); };
-  SFX.ric = function (pan) { if (!play(Math.random() < 0.6 ? "imp_parede" : "imp_metal", { pan, cat: "ric", max: 2, gap: 0.15, vol: 0.6 })) O.ric.call(SFX, pan); };
+  // armas (tiro, recarga, cápsula, troca, ricochete) ficam com o som de antes, a pedido do dono
   SFX.hit = function (pan) { if (!play("imp_carne", { pan, cat: "hit", max: 3, gap: 0.03, var: 0.1 })) O.hit.call(SFX, pan); };
   SFX.head = function (pan) {
     if (!play("imp_cabeca", { pan, cat: "head", max: 2, vol: 1 })) return O.head.call(SFX, pan);
@@ -155,7 +145,7 @@
   SFX.punch = function (pan) { if (!play(Math.random() < 0.5 ? "chute" : "soco", { pan, cat: "mel", max: 3 })) O.punch.call(SFX, pan); };
   SFX.glass = function (pan) { if (!play("vidro", { pan, cat: "glass", max: 2, gap: 0.1 })) O.glass.call(SFX, pan); };
   SFX.explode = function (pan, small) {
-    if (!play(small ? "expl_pequena" : "expl_grande", { pan, cat: "boom", max: 3, var: 0.06 })) O.explode.call(SFX, pan, small);
+    O.explode.call(SFX, pan, small); // o estouro é o de antes (arma); o novo é o que vem junto
     // perto do jogador: zumbido no ouvido e o mundo abafa um pouco; a música abaixa no estouro
     const near = pan == null ? 1 : 1 - Math.min(1, Math.abs(pan));
     if (SFX.duck) SFX.duck(small ? 0.7 : 0.45, small ? 1.2 : 2.4);
@@ -172,7 +162,7 @@
   SFX.tabua = function (pan) { if (!play("z_tabua", { pan, cat: "tabua", max: 2, gap: 0.1 })) SFX.plank(pan); play("z_barricada", { pan, cat: "bar", max: 2, vol: 0.8, delay: 0.05 }); };
   // perks: lata, gole e a assinatura do perk; "arma" = pegou arma do chão
   SFX.perk = function (id) {
-    if (id === "arma") { if (!play("pega_arma", { cat: "pick", max: 1 })) O.perk.call(SFX); return; }
+    if (id === "arma") return O.perk.call(SFX);
     if (!id || !play("perk_abre", { cat: "perk", max: 1 })) return O.perk.call(SFX);
     play("perk_gole", { cat: "perk2", max: 1, delay: 0.45 });
     if (!play("perk_" + id, { cat: "perk3", max: 1, delay: 1.25 })) O.perk.call(SFX);
@@ -190,7 +180,6 @@
       earLP.frequency.setValueAtTime(900, now + 0.05);
       earLP.frequency.setTargetAtTime(20000, now + 0.6, 0.9);
     } catch (e) {}
-    play("zumbido", { cat: "ear", max: 1, vol: 0.35 * k, rev: 0 });
   }
 
   // ---------- chão ----------
