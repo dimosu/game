@@ -36,7 +36,7 @@
 
 ### v29.48 — 2026-12-21 — VAI FALAR COM DEUS (metralhadora giratória)
 - Quem: amigo (Diego)
-- Status: ABERTO (PR #82, branch dimosu:claude/v29.48-vai-falar-com-deus; feito em cima da v29.47 / PR #81, que entra antes)
+- Status: NO AR (PR #82, merge e009c1e, 21/12 06:18)
 - O que mudou: arma nova na LOJA DA QUEBRADA > ESPECIAIS, a mais cara do jogo: custa a carteira cheia (cashMax, hoje R$ 35.000) e só compra quem estiver com o dinheiro no máximo (senão o cartão mostra "SÓ COM R$35000"). Sem recarga: 750 balas num pente só, atira até acabar; a munição se recompra na loja por R$ 8.000 fixos (sem o aumento de 30% por recompra da loja, que passaria do teto da carteira na 5ª compra). Segurando o gatilho o cano gira 2 s e só então dispara (~28 tiros/s, dano 62, atravessa 1). Esquenta a cada tiro: a ponta do cano vai ficando vermelha, o vermelho sobe até o cano todo e sai fumaça; superaquece em ~5 s seguidos (140 tiros), trava, solta vapor e volta quando esfria. Sem coronhada com ela na mão. Sprite pixel art por código com o cano girando; sons realistas gerados no Stable Audio 3 local, tocados por WebAudio próprio (volume Geral x Efeitos do mixer): motor do cano em loop com o tom subindo nos 2 s de giro e descendo ao soltar, disparo em loop contínuo sem emenda, chiado de metal quente que cresce com o calor, motor parando quando superaquece ou acaba a munição (o cano desacelera mesmo com o gatilho apertado) e vapor no superaquecimento.
 - Arquivos principais: tools/patches/v29.48-vai-falar-com-deus.js + tools/patches/v29.48-vai-falar-com-deus/deus.js; sons em media/deus/
 - SQL: nenhum (R$ da partida).
@@ -45,7 +45,7 @@
 
 ### v29.47 — 2026-12-21 — poeira mágica e munição preparada
 - Quem: amigo (Diego)
-- Status: ABERTO (PR #81, branch dimosu:claude/v29.47-poeira-municao; feito em cima da v29.46 / PR #80, que entra antes)
+- Status: NO AR (PR #81, merge ed0d317, 21/12 06:17)
 - O que mudou: na LOJA DA QUEBRADA, **POEIRA MÁGICA** em EQUIPAMENTO (R$ 5.000, 2 min, comprar de novo renova): +5% de velocidade, chute tira 95% da vida máxima de zumbi comum (chefe: 3x o chute), recarga instantânea e todo tiro sai com a munição preparada que tiver. Aba nova **MUNIÇÃO** com munição preparada em 3 níveis de cadência (NV1 = 1 tiro preparado a cada 10, NV2 = 1 a cada 5, NV3 = intercala): **explosiva** só de escopeta (R$ 2.500/4.000/6.000; estoura e acerta todo mundo em volta com 40% do dano total do tiro), **incendiária** em qualquer arma (R$ 2.000/3.200/4.800; 30% do dano/s por 3 s), **venenosa** em qualquer arma (R$ 1.800/2.800/4.200; 15%/s por 5 s e 30% mais lento). **Perfurante** só de sniper (R$ 2.000/3.500/5.000), mesma cadência: o tiro preparado atravessa 2/3/5 inimigos sem perder dano. A preparada tem **estoque próprio** (40; perfurante 25): cada tiro preparado gasta 1 da munição normal e 1 do estoque, e recarregar uma não enche a outra. Recarga da preparada é mais cara que a normal (R$ 600): explosiva R$ 1.800, incendiária R$ 1.500, venenosa R$ 1.200, perfurante R$ 1.500. HUD no topo mostra poeira, níveis e estoques.
 - Arquivos principais: tools/patches/v29.47-poeira-municao.js + tools/patches/v29.47-poeira-municao/municao.js
 - SQL: nenhum (R$ da partida).
@@ -54,7 +54,7 @@
 
 ### v29.46 — 2026-12-21 — Ralph, o cachorro parceiro (à venda na loja)
 - Quem: amigo (Diego)
-- Status: ABERTO (PR #80, branch dimosu:claude/v29.46-pet-ralph; feito em cima dos PRs #78 e #79, que precisam entrar antes)
+- Status: NO AR (PR #80, merge a741178, 21/12 06:17)
 - O que mudou: aba nova **CACHORRO** na LOJA DA QUEBRADA com três Ralphs, todos mais caros que a arma mais forte (BAZUCA R$ 6.800): **caramelo R$ 7.500** (mordida de 25% da vida de um zumbi da onda a cada 1,6 s), **robô R$ 12.000** (50% a cada 1,4 s) e **turbo R$ 20.000** (pitbull: mata qualquer zumbi que não seja chefe numa mordida, um a cada 2,0 s). No chefe a mordida tira 0,5% / 0,75% / 1,5% da vida máxima (o turbo sozinho levaria ~2 min para derrubar o Observador). Ele também busca o que cai no chão (grana e power-ups; arma não): o caramelo só o que está perto de você (~90 px), o robô tudo que está na tela, e o turbo tudo da tela e ainda traz a MUNIÇÃO CHEIA que zumbi derruba, mas só com metade (soma metade da reserva de cada arma); caramelo e robô não pegam munição. Trocar por um melhor substitui o atual. Cada versão tem latido e rosnado próprios e realistas, gerados no Stable Audio 3 Medium local (caramelo: vira-lata médio; robô: cachorro robótico metálico; turbo: pitbull, ~3 semitons mais grave): rosna ao avistar zumbi, late depois e tem som de mordida. O Ralph segue você, late, pula degrau e reaparece em outro andar. Vale só para a partida; abate e grana contam como seus. **Funciona no online**: cada jogador compra o seu na loja da partida e todo mundo vê o Ralph dos outros (mensagem "pet" com posição e animação, ~10 por segundo; latido, rosnado e mordida dos outros tocam mais baixo). Mordida de convidado vai pelo caminho normal de dano até o anfitrião. No online, power-up pego pelo Ralph é dividido como o de qualquer jogador (munição do turbo enche para todos, regra do co-op); a "metade" vale só no solo.
 - Arquivos principais: tools/patches/v29.46-pet-ralph.js + tools/patches/v29.46-pet-ralph/pet.js; arte e sons em media/pet/ (pixel art 48x32 feita por código; parado, andar, correr, latir, morder).
 - SQL: nenhum (R$ da partida, não é moeda do servidor).
@@ -63,7 +63,7 @@
 
 ### 2026-12-21 — painel de updates da dupla (sem versão de jogo)
 - Quem: dono
-- Status: ABERTO (PR do painel, branch claude/project-thread-0cxbk1)
+- Status: NO AR (PR #79, entrou junto com o merge do PR #80)
 - O que mudou: página nova e separada do jogo em `painel/` (no ar: https://quebradaz.github.io/game/painel/). Mostra a versão no ar (lida do `sw.js` do site) e a hora do último deploy, cada PR com quem pediu (dono ou amigo, pela linha "Requested by" do PR), data e hora de abertura e de publicação (horário de Brasília), status NO AR / ABERTO / FECHADO, descrição, tamanho, quem mesclou e commits; filtros por status e por pessoa, busca, e uma aba com este registro. Não muda nada no jogo.
 - Arquivos principais: painel/index.html; prints em production/qa/evidence/painel-updates/
 - SQL: nenhum
@@ -72,13 +72,13 @@
 
 ### 2026-12-21 — guia de entrada do segundo programador (sem versão de jogo)
 - Quem: dono
-- Status: ABERTO (PR deste arquivo)
+- Status: NO AR (PR #78, entrou junto com o merge do PR #80)
 - O que mudou: criados `docs/CONTEXTO-QUEBRADA-Z.md` e este registro; topo do `CLAUDE.md` aponta para os dois. Não muda nada no jogo.
 - SQL: nenhum
 - Versão: não muda (jogo continua 29.44)
 
-### PRs abertos em 21/12/2026 (ainda não estão no ar)
-- **#77 v29.45** — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online. Esperando ok do dono. Sem SQL.
+### PRs abertos em 21/12/2026 (ainda não estão no ar) — revisto às 06:20 depois da 29.48
+- **#77** (era v29.45) — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online. Esperando ok do dono. Sem SQL. **Agora conflita com a main e precisa virar v29.49** (a main foi para 29.48 com os PRs do amigo em 21/12).
 - **#66 desktop 1.1.0** — launcher do app de PC (novidades, conta, atualização). Esperando ok.
 - **#48** evoluir arma na loja + HUD (antigo, conflita; boa parte já entrou por outros PRs).
 - **#44** termos de uso/LGPD/aceite/baú 18+ (antigo, precisa renumerar e juntar com a main).
