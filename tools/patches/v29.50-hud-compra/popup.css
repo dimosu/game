@@ -1,0 +1,40 @@
+/* ==== HUD DE COMPRA v29.50: popup que sai do objeto ==== */
+#actPop{position:absolute;left:50%;top:120px;width:0;height:0;z-index:3;pointer-events:none}
+#actPop #bAct{position:absolute!important;left:0!important;top:auto!important;bottom:12px;transform:translateX(-50%)!important;
+  --ac:#ffb15a;--tx:0px;display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"ic tx" "ds ds" "ch ch" "ft ft";
+  width:max-content;max-width:min(300px,78vw);min-width:200px;padding:0;gap:0;overflow:visible!important;
+  background:linear-gradient(180deg,rgba(26,21,36,.97),rgba(12,10,18,.97));border:2px solid var(--ac)!important;border-radius:10px;
+  box-shadow:0 0 0 2px #000,0 0 18px color-mix(in srgb,var(--ac) 40%,transparent),0 8px 18px rgba(0,0,0,.55)!important;
+  color:#fff;text-align:left;pointer-events:auto;cursor:pointer;animation:none;filter:none;zoom:var(--auto,1);transform-origin:50% 100%}
+#actPop #bAct.hidden{display:none!important}
+#actPop #bAct.pop{animation:apIn .26s cubic-bezier(.2,1.5,.4,1)}
+@keyframes apIn{0%{opacity:0;scale:.55;translate:0 14px}100%{opacity:1;scale:1;translate:0 0}}
+#actPop #bAct.on{filter:brightness(1.15)}
+#actPop #bAct .ai{grid-area:ic;align-self:stretch;display:grid;place-items:center;min-width:52px;padding:6px 8px;border:0!important;border-right:1px solid color-mix(in srgb,var(--ac) 45%,transparent)!important;
+  background:color-mix(in srgb,var(--ac) 16%,transparent)!important;border-radius:8px 0 0 0;box-shadow:none!important}
+#actPop #bAct .at{grid-area:tx;padding:6px 10px 4px!important;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+#actPop #bAct .at small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10.5px!important;line-height:1.2;color:color-mix(in srgb,var(--ac) 70%,#fff)!important;letter-spacing:.6px}
+#actPop #bAct .at b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:16px!important;line-height:1.15;color:#fff}
+#actPop #bAct .adesc{grid-area:ds;display:block;padding:6px 10px 2px;font:600 12.5px/1.3 var(--fs);color:#e4dcef;white-space:normal;text-wrap:pretty}
+#actPop #bAct .achips{grid-area:ch;display:flex;flex-wrap:wrap;gap:4px;padding:5px 10px 2px}
+#actPop #bAct .achips i{font:800 10px/1 var(--fs);font-style:normal;letter-spacing:.4px;padding:3px 6px;border-radius:4px;color:#fff;
+  background:color-mix(in srgb,var(--ac) 22%,#14101c);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent)}
+#actPop #bAct .afoot{grid-area:ft;display:flex;align-items:center;gap:8px;margin-top:6px;padding:5px 6px 5px 10px;background:rgba(0,0,0,.42);border-top:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:0 0 8px 8px}
+#actPop #bAct .aprice{font:900 17px/1 var(--fs);color:#ffd84a;text-shadow:0 2px 0 #000}
+#actPop #bAct .aprice.poor{color:#ff6b5e}
+#actPop #bAct .astat{margin-left:auto;font:800 11px/1 var(--fs);letter-spacing:.5px;color:#fff;padding:5px 8px;border-radius:5px;background:color-mix(in srgb,var(--ac) 30%,#000);white-space:nowrap}
+#actPop #bAct .astat .no{color:#ff8a7e;font-weight:900}
+#actPop #bAct.poor .astat{background:rgba(120,20,20,.55)}
+#actPop #bAct .akey{font:900 11px/1 var(--fs);font-style:normal;display:inline-block;min-width:16px;padding:2px 4px;margin:0 2px;border-radius:4px;background:#fff;color:#1a0d00;text-align:center}
+#actPop #bAct .atail{position:absolute;left:calc(50% + var(--tx));bottom:-11px;width:0;height:0;translate:-50% 0;border:9px solid transparent;border-top:10px solid var(--ac);border-bottom:0;filter:drop-shadow(0 2px 0 #000)}
+#actPop #bAct.below .atail{display:none}
+#actPop #bAct .ap,#actPop #bAct>kbd{display:none!important}
+body.gpOn #actPop #bAct::after{display:none!important}
+#actPop #bAct.hold .at b::after{background:var(--ac)}
+#actPop.edit #bAct{bottom:auto;top:0}
+@media (max-height:500px){#actPop #bAct{max-width:min(250px,62vw);min-width:170px}#actPop #bAct .adesc{font-size:11px;padding-top:4px}#actPop #bAct .at b{font-size:14px!important}
+  #actPop #bAct .achips i{font-size:9px;padding:2px 5px}#actPop #bAct .aprice{font-size:15px}#actPop #bAct .astat{font-size:10px}}
+@media (prefers-reduced-motion:reduce){#actPop #bAct.pop{animation:none}}
+/* loja da partida: miniaturas no mesmo tamanho (a arte de cada arma tem tamanho diferente) */
+#shGrid .shCard .ci{overflow:hidden}
+#shGrid .shCard .ci canvas.fit{max-width:none!important;image-rendering:pixelated}
