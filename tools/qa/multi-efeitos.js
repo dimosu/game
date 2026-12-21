@@ -1,4 +1,4 @@
-// QA v29.50: galão chutado, tiro e aura do parceiro no multijogador (base: tools/qa/multi.js).
+// QA v29.51: galão chutado, tiro e aura do parceiro no multijogador (base: tools/qa/multi.js).
 // - RPCs da sala/convite/perfil imitam supabase/migrations/v29_11_coop_online.sql (as regras de verdade são testadas
 //   em tests/integration/coop/run.sh);
 // - Realtime falso (WebSocket do Phoenix) repassa o broadcast entre as páginas;
@@ -202,7 +202,7 @@ async function player(b, uid, size, mobile) {
   let bad = 0;
   const ok = (cond, msg) => { console.log((cond ? 'ok  ' : 'FALHOU ') + msg); if (!cond) bad++; };
   const A = await player(b, 'alfa', { width: 1366, height: 768 });
-  // v29.50: item lendário no convidado (pra ver a aura dele no anfitrião)
+  // v29.51: item lendário no convidado (pra ver a aura dele no anfitrião)
   const leg = await A.evaluate(() => { for (const id in LOOK.ITEMS) { const it = LOOK.ITEMS[id]; if (it.rar >= 4 && (it.slot === 'chest' || it.slot === 'head' || it.slot === 'back')) return [id, it.slot]; } for (const id in LOOK.ITEMS) if (LOOK.ITEMS[id].rar >= 4) return [id, LOOK.ITEMS[id].slot]; return null; });
   console.log('lendário', JSON.stringify(leg));
   if (leg) U.bravo.eq[leg[1]] = leg[0];

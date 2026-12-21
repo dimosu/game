@@ -1,4 +1,4 @@
-// v29.50: o que faltava aparecer no multijogador (pedido do dono 21/12).
+// v29.51: o que faltava aparecer no multijogador (pedido do dono 21/12).
 //   - GALÃO: no online o galão chutado voa e rola igual ao solo, nos dois aparelhos.
 //       * quem chuta manda o estado do galão (posição, velocidade, giro, armado) pra todo mundo (mensagem "dyn", "k");
 //       * o ANFITRIÃO manda nas explosões: tiro/explosão do convidado num galão vira pedido ("h") pro anfitrião,
@@ -9,8 +9,8 @@
 //     (roxa, dourada, diamante = laser azul), um rastro por chumbo na escopeta, cápsula caindo e fumaça;
 //     RPG/bazuca/gambiarra do parceiro mostram o foguete/raio voando e a explosão (só visual: o dano é de quem atirou).
 //   - AURA: o parceiro com item raro/lendário aparece com a aura roxa/dourada (e faíscas), igual a você.
-//   - Skins de arma do parceiro vêm da v29.49 (PR #77): cada um vê as skins que o outro escolheu.
-// Uso: node tools/patches/v29.50-multi-efeitos.js index.html sw.js
+//   - Skins de arma do parceiro vêm da v29.49 (PR #77, no ar): cada um vê as skins que o outro escolheu.
+// Uso: node tools/patches/v29.51-multi-efeitos.js index.html sw.js
 const fs = require('fs');
 const F = process.argv[2], SW = process.argv[3];
 let s = fs.readFileSync(F, 'utf8');
@@ -37,7 +37,7 @@ rep('    const c = { sheets: {}, img: {}, L, E, key: "bot:" + id, pending: Objec
 // ---------------------------------------------------------------- clarão de mais de um atirador
 rep('function drawMuzzle(g2, camX, oy) {\n  const f2 = S.mfl;\n  if (!f2) return;',
   'function drawMuzzle(g2, camX, oy) {\n  if (S.mfls) for (const f of S.mfls) drawMuzzle1(g2, camX, oy, f);\n  drawMuzzle1(g2, camX, oy, S.mfl);\n}\n' +
-  '// v29.50: um clarão (o seu fica em S.mfl; os dos parceiros em S.mfls)\nfunction drawMuzzle1(g2, camX, oy, f2) {\n  if (!f2) return;');
+  '// v29.51: um clarão (o seu fica em S.mfl; os dos parceiros em S.mfls)\nfunction drawMuzzle1(g2, camX, oy, f2) {\n  if (!f2) return;');
 rep('  if (S.mfl) {\n    S.mfl.t += dt;\n    if (S.mfl.t > 0.08) S.mfl = null;\n  }',
   '  if (S.mfl) {\n    S.mfl.t += dt;\n    if (S.mfl.t > 0.08) S.mfl = null;\n  }\n' +
   '  if (S.mfls && S.mfls.length) {\n    for (const f of S.mfls) f.t += dt;\n    S.mfls = S.mfls.filter((f) => f.t <= 0.08);\n  }');
@@ -59,7 +59,7 @@ rep(`  function shotFx(b, sh) {
     let mx = b.x + b.face * 16, my = b.y - 40, hand = null;
     try { const gp = gunPoints(b); if (gp && gp.muz) { mx = gp.muz[0]; my = gp.muz[1]; hand = gp.hand; } } catch (e) {}
     const cw = (b.ws && b.ws[1]) || {}, rk = cw.id === id ? cw.rk : "white";
-    // v29.50: clarão de verdade (o mesmo do seu tiro), sem apagar o seu
+    // v29.51: clarão de verdade (o mesmo do seu tiro), sem apagar o seu
     try {
       const mine = S.mfl;
       muzzleFlash(id, w.kind, mx, my, a);
@@ -97,7 +97,7 @@ rep('  const p = S.player, pr2 = r * E.playerFrac;\n  if (p && !p.dead) {',
 
 // ---------------------------------------------------------------- galão pela rede
 rep('// Só nos mapas já revisados (PROF.ON). No online os galões ficam parados (cada aparelho tem os seus).',
-  '// Só nos mapas já revisados (PROF.ON). No online (v29.50) o galão voa igual: quem chuta manda o estado, o anfitrião manda nas explosões.');
+  '// Só nos mapas já revisados (PROF.ON). No online (v29.51) o galão voa igual: quem chuta manda o estado, o anfitrião manda nas explosões.');
 rep('  const pode = () => on() && !(typeof ONL !== "undefined" && ONL.live && ONL.live());',
   '  const pode = () => on();\n  const conv = () => ' + HAS + 'guest && ONL.guest();');
 // no convidado quem decide se o galão armado pegou no zumbi (e o boliche) é o anfitrião
@@ -129,7 +129,7 @@ rep('      if (p && !p.dead && Math.abs(p.x - f2.x) < f2.w / 2 && Math.abs(p.y -
 rep('      case "wsk": try { window.ARM && ARM.netSkin && ARM.netSkin(who, m.d); } catch (e) {} break;\n',
   '      case "wsk": try { window.ARM && ARM.netSkin && ARM.netSkin(who, m.d); } catch (e) {} break;\n      case "dyn": try { dynIn(m.d, who); } catch (e) { console.warn("dyn", e); } break;\n');
 rep('  // ---------- eventos (confiáveis) ----------\n',
-`  // ---------- v29.50: galão e tambor pela rede ----------
+`  // ---------- v29.51: galão e tambor pela rede ----------
   const DYK = (o) => o && (o.k === "gas" || o.k === "barrel");
   const dIdx = (o) => S.dynp.indexOf(o);
   const dAt = (i, k) => { const o = S.dynp && S.dynp[i]; return o && (!k || o.k === k) ? o : null; };
@@ -224,12 +224,12 @@ rep('      // sem notícia de um convidado: avisa; muito tempo: tira da partida\
   '      try { dynSync(); } catch (e) {}\n      // sem notícia de um convidado: avisa; muito tempo: tira da partida\n');
 
 // versão
-s = s.replace(/const QZ_VERSION='[^']*';/, "const QZ_VERSION='29.50';");
+s = s.replace(/const QZ_VERSION='[^']*';/, "const QZ_VERSION='29.51';");
 s = s.replace(/const QZ_NOTE='[^']*';/, "const QZ_NOTE='Multijogador: galão chutado voa nos dois aparelhos, tiro com clarão e cor da arma do parceiro, aura do parceiro';");
 fs.writeFileSync(F, s);
 if (SW) {
   let w = fs.readFileSync(SW, 'utf8');
-  w = w.replace(/const CACHE = "qz-v[^"]*";/, 'const CACHE = "qz-v29.50";');
+  w = w.replace(/const CACHE = "qz-v[^"]*";/, 'const CACHE = "qz-v29.51";');
   fs.writeFileSync(SW, w);
 }
-console.log('ok v29.50 multi efeitos');
+console.log('ok v29.51 multi efeitos');
