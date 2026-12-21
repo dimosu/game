@@ -19,6 +19,30 @@ def grava(x, f, kbps):
 
 FATIA = ("passo", "zpasso", "rel", "cartucho", "imp", "tiro", "zgolpe", "ui")
 
+def sem_assobio(x):
+    """tira assobio/tom fixo que o gerador às vezes deixa: no espectro, pico estreito que dura vários quadros
+    vira o nível dos vizinhos. Golpes (largos) passam intactos."""
+    n, h = 1024, 256
+    if len(x) < n * 2: return x
+    w = np.hanning(n); pad = np.concatenate([x, np.zeros(n)])
+    fr = [pad[i:i + n] * w for i in range(0, len(x), h)]
+    X = np.fft.rfft(np.array(fr), axis=1); M = np.abs(X)
+    from numpy.lib.stride_tricks import sliding_window_view as sw
+    k = 12; Mp = np.pad(M, ((0, 0), (k, k)), mode="edge")
+    viz = np.median(sw(Mp, 2 * k + 1, axis=1), axis=2)
+    pico = M > 5 * viz + 1e-6
+    # só o que persiste: pico no mesmo bin em 6+ quadros seguidos (~35 ms)
+    run = np.zeros_like(pico, dtype=np.int16); dura = np.zeros_like(pico)
+    for t in range(len(pico)): run[t] = (run[t - 1] + 1) * pico[t] if t else pico[t]
+    for t in range(len(pico) - 1, -1, -1):
+        if t < len(pico) - 1: run[t] = np.where(pico[t], np.maximum(run[t], run[t + 1]), 0)
+    dura = run >= 6
+    G = np.where(dura, viz / (M + 1e-9), 1.0)
+    Y = np.fft.irfft(X * G, n, axis=1) * w
+    y = np.zeros(len(x) + n); ws = np.zeros(len(x) + n)
+    for j, i in enumerate(range(0, len(x), h)): y[i:i + n] += Y[j]; ws[i:i + n] += w * w
+    return (y / np.maximum(ws, 1e-3))[:len(x)]
+
 def eventos(x):
     """acha os golpes (transientes) no clipe: o gerador costuma pôr vários passos/tiros num arquivo só"""
     h = int(0.005 * SR)
@@ -86,7 +110,9 @@ for s in LISTA.values():
     for i in range(s["n"]):
         f = next((os.path.join(B, f"{s['key']}_{i}{e}") for B in BRUTO_DA[s["key"]] for e in (".flac", ".wav", ".mp3") if os.path.exists(os.path.join(B, f"{s['key']}_{i}{e}"))), None)
         if not f: continue
-        for x in trata(ler(f), s):
+        x0 = ler(f)
+        if not f.endswith(".wav"): x0 = sem_assobio(x0)  # .wav = procedural (sem assobio); o resto veio de gerador
+        for x in trata(x0, s):
             if idx.get(s["key"], 0) >= MAXV: break
             grava(x, os.path.join(SAI, f"{s['key']}_{idx.get(s['key'], 0)}.mp3"), 96 if s["cat"] == "amb" else 64)
             idx[s["key"]] = idx.get(s["key"], 0) + 1
