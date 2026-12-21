@@ -27,7 +27,7 @@
 
 ### v29.48 — 2026-12-21 — VAI FALAR COM DEUS (metralhadora giratória)
 - Quem: amigo (Diego)
-- Status: ABERTO (branch dimosu:claude/v29.48-vai-falar-com-deus; feito em cima da v29.47 / PR #81, que entra antes)
+- Status: ABERTO (PR #82, branch dimosu:claude/v29.48-vai-falar-com-deus; feito em cima da v29.47 / PR #81, que entra antes)
 - O que mudou: arma nova na LOJA DA QUEBRADA > ESPECIAIS, a mais cara do jogo: custa a carteira cheia (cashMax, hoje R$ 35.000) e só compra quem estiver com o dinheiro no máximo (senão o cartão mostra "SÓ COM R$35000"). Sem recarga: 750 balas num pente só, atira até acabar (munição se recompra na loja). Segurando o gatilho o cano gira 2 s e só então dispara (~28 tiros/s, dano 62, atravessa 1). Esquenta a cada tiro: a ponta do cano vai ficando vermelha, o vermelho sobe até o cano todo e sai fumaça; superaquece em ~5 s seguidos (140 tiros), trava, solta vapor e volta quando esfria. Sem coronhada com ela na mão. Sprite pixel art por código com o cano girando; sons realistas (girar, disparar em loop, parar, vapor) gerados no Stable Audio 3 local.
 - Arquivos principais: tools/patches/v29.48-vai-falar-com-deus.js + tools/patches/v29.48-vai-falar-com-deus/deus.js; sons em media/deus/
 - SQL: nenhum (R$ da partida).
