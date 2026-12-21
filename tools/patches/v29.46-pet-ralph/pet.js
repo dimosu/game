@@ -10,8 +10,11 @@
      robô     -> tudo que está na tela
      turbo    -> tudo na tela e ainda traz a MUNIÇÃO CHEIA que zumbi derruba, mas só com metade
                  (soma metade da reserva de cada arma; os outros dois não pegam munição)
-   Vale só para a partida em que foi comprado. Solo e co-op com bots; no online a aba aparece travada
-   (o pet não vai pela rede). Folha: media/pet/pet-ralph-<skin>.png, quadro 48x32, sola na linha 29,
+   Vale só para a partida em que foi comprado. Funciona no solo, com bots e no online: cada jogador compra e
+   simula o próprio Ralph; a posição/animação vai pela rede (mensagem "pet", ~10 por segundo) e os outros
+   desenham. Mordida de convidado passa pelo caminho normal de dano (hurtZ -> ONL.hitOut -> anfitrião).
+   No online o power-up é dividido como o de qualquer jogador (ONL.powTake): munição do turbo vale a regra
+   do co-op (enche para todos); a "metade" é só no solo. Folha: media/pet/pet-ralph-<skin>.png, quadro 48x32, sola na linha 29,
    virado para a direita; linhas idle, walk, run, bark, bite.
    A loja é estendida embrulhando shopItems/shopState/shopBuy em tempo de execução (como a v29.45),
    sem substituir texto no código da loja. */
@@ -63,10 +66,11 @@ const PET = (() => {
   function reset() {
     pet = null;
     S.petTier = null;
+    for (const k in REM) delete REM[k];
   }
   function spawn(s) {
     const p = S.player;
-    if (!p || online()) return;
+    if (!p) return;
     img(s);
     if (pet) {
       pet.s = s;
@@ -124,6 +128,10 @@ const PET = (() => {
     const pw = f.ref;
     if (pw.got) return;
     pw.got = 1;
+    if (online()) {  // no online o power-up é dividido: mesmo caminho de quando o jogador encosta
+      if (ONL.powTake(pw)) takePow(pw);
+      return;
+    }
     if (pw.k === "max") {
       // turbo traz a caixa de munição, mas só com metade: soma metade da reserva de cada arma
       const T = TIERS[pet.s];
@@ -166,9 +174,11 @@ const PET = (() => {
     if (pet.actT >= R[1] / R[2]) pet.act = null;
   }
   function update(dt) {
+    tickRemote(dt);
     if (!pet) return;
     const p = S.player;
-    if (!p || online()) { pet = null; return; }
+    if (!p) { pet = null; return; }
+    netOut(dt);
     pet.at += dt;
     pet.cd -= dt;
     pet.barkT -= dt;
@@ -224,6 +234,7 @@ const PET = (() => {
         pet.growlT = rnd(K.growlCd[0], K.growlCd[1]);
         pet.barkT = Math.max(pet.barkT, 1.1);
         SFX.play("pet_rosna_" + pet.s, { pan: pan(pet.x), vol: 0.6, cat: "pet", max: 2 });
+        pet.gN = (pet.gN || 0) + 1;
       }
       if (!close && pet.barkT <= 0) { start("bark", z); return; }  // colado no zumbi não late: espera a mordida
     }
@@ -240,7 +251,21 @@ const PET = (() => {
     const m = M();
     pet.x = clamp(pet.x, 8, m.w - 8);
   }
+  function drawOne(c, s, x, y, face, row, f) {
+    const im = img(s);
+    if (!im.complete || !im.naturalWidth) return;
+    c.save();
+    c.translate(Math.round(x), Math.round(y) - K.sole);
+    if (face < 0) c.scale(-1, 1);
+    c.drawImage(im, f * K.fw, row * K.fh, K.fw, K.fh, -K.cx, 0, K.fw, K.fh);
+    c.restore();
+  }
   function draw(c) {
+    for (const k in REM) {
+      const r = REM[k];
+      if (S.t - r.t > 1.5) { delete REM[k]; continue; }
+      drawOne(c, r.s, r.x, r.y, r.face, r.row, r.f);
+    }
     if (!pet) return;
     const im = IMG[pet.s];
     if (!im || !im.complete || !im.naturalWidth) return;
@@ -252,6 +277,45 @@ const PET = (() => {
     c.drawImage(im, f * K.fw, R[0] * K.fh, K.fw, K.fh, -K.cx, 0, K.fw, K.fh);
     c.restore();
   }
+  // ---------- online: manda o meu Ralph, recebe e desenha o dos outros ----------
+  const ANIMS = ["idle", "walk", "run", "bark", "bite"];
+  const REM = {};
+  let netT = 0;
+  function frameOf() {
+    const R = K.rows[pet.act || pet.anim];
+    return pet.act ? Math.min(R[1] - 1, Math.floor(pet.actT * R[2])) : Math.floor(pet.at * R[2]) % R[1];
+  }
+  function netOut(dt) {
+    if (!online() || !ONL.petSend) return;
+    netT -= dt;
+    if (netT > 0) return;
+    netT = 0.1;
+    ONL.petSend([ORDER.indexOf(pet.s), Math.round(pet.x), Math.round(pet.y), pet.face < 0 ? -1 : 1, ANIMS.indexOf(pet.act || pet.anim), frameOf(), pet.gN || 0]);
+  }
+  function netIn(who, d) {
+    if (!d || !online()) return;
+    const s = ORDER[d[0]], a = ANIMS[d[4]] || "idle";
+    if (!s) return;
+    const r = REM[who] || (REM[who] = { x: d[1], y: d[2], a: "idle", gN: d[6] || 0 });
+    // sons do Ralph dos outros, mais baixos
+    const v = { pan: pan(d[1]), vol: 0.35, cat: "pet", max: 3 };
+    if (a !== r.a && a === "bark") SFX.play("pet_late_" + s, v);
+    if (a !== r.a && a === "bite") SFX.play("pet_morde_" + s, v);
+    if ((d[6] || 0) > r.gN) SFX.play("pet_rosna_" + s, v);
+    r.s = s; r.face = d[3]; r.a = a; r.row = K.rows[a][0]; r.f = Math.min(d[5] | 0, K.rows[a][1] - 1); r.gN = d[6] || 0;
+    r.tx = d[1]; r.ty = d[2]; r.t = S.t;
+    if (Math.abs(r.x - r.tx) > 120 || Math.abs(r.y - r.ty) > 40) { r.x = r.tx; r.y = r.ty; }
+  }
+  function tickRemote(dt) {
+    for (const k in REM) {
+      const r = REM[k];
+      if (r.tx == null) continue;
+      const q = Math.min(1, dt * 12);
+      r.x += (r.tx - r.x) * q;
+      r.y += (r.ty - r.y) * q;
+    }
+  }
+
   // ---------- LOJA DA QUEBRADA > CACHORRO ----------
   // ícone da loja: primeiro quadro parado de cada skin, recortado
   for (const s of ORDER) {
@@ -268,7 +332,6 @@ const PET = (() => {
   }
   function state(it, st) {
     const cur = S.petTier ? TIERS[S.petTier].n : 0, n = TIERS[it.tier].n;
-    if (online()) return { price: st.price, label: "SÓ NO SOLO", dis: true };
     if (cur === n) return { price: st.price, owned: 1, label: "NO TIME", dis: true };
     if (cur > n) return { price: st.price, label: "JÁ TEM MELHOR", dis: true };
     return { price: st.price, label: cur ? "TROCAR" : "COMPRAR" };
@@ -289,5 +352,5 @@ const PET = (() => {
       return ok;
     };
   }
-  return { reset, update, draw, buy, items, get: () => pet, tiers: TIERS, K, fetchTarget: (p) => pet && fetchTarget(p || S.player) };
+  return { reset, update, draw, buy, items, netIn, remote: REM, get: () => pet, tiers: TIERS, K, fetchTarget: (p) => pet && fetchTarget(p || S.player) };
 })();
