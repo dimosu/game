@@ -1,4 +1,4 @@
-// QA do som v29.46: banco media/sfx carrega, passos por chão (andar/correr), passos de zumbi, perk, compra, explosão, coração.
+// QA do som v29.50: banco media/sfx carrega, passos por chão (andar/correr), passos de zumbi, perk, compra, coração.
 // Uso: node tools/qa/som.js [pasta-saida] [index.html]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
