@@ -2515,6 +2515,7 @@ body.stuOn #stuOpen{display:none}
 #armScr .arA .arST small { display: block; font-size: 10px; color: #a59db2; }
 #armScr .arInfo span:first-child b { color: #ffcf3a; }
 </style>
+<style id="qzBuffsCss">#qzBuffs{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);display:none;gap:10px;z-index:30;pointer-events:none;font:12px Pixelzone,monospace;letter-spacing:1px}#qzBuffs b{background:rgba(13,11,20,.78);border:1px solid #2d2a3c;padding:2px 7px;text-shadow:1px 1px 0 #000}</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -2981,8 +2982,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.44';
-const QZ_NOTE='Armas sobem de nível matando e liberam acessórios no ARMÁRIO; mesa de upgrade evolui azul, roxa, dourada e diamante';
+const QZ_VERSION='29.48';
+const QZ_NOTE='Chegou a VAI FALAR COM DEUS: metralhadora giratória na loja (ESPECIAIS), só com a carteira cheia. Gira, dispara sem recarregar e esquenta';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -3616,7 +3617,7 @@ const ZSND = {"comum.respirar":["media/a/1c23dee3332c.mp3","media/a/c9575fd401ad
 // v26.4: sons dos power-ups (surgir, aviso, sumir, pegar cada um, fim do efeito)
 // v29.14: clique dos botões de menu (audio/ui-clique.mp3)
 const UISND = {"uiclick":"media/a/14eee26efc9f.mp3"};
-const POWSND = {"pw_spawn":"media/a/5ad35dd43700.mp3","pw_tick":"media/a/f591ea487199.mp3","pw_vanish":"media/a/99c259482a05.mp3","pw_max":"media/a/8822bb0de74e.mp3","pw_insta":"media/a/c3ac75c73e0c.mp3","pw_dbl":"media/a/cbd089c4a578.mp3","pw_nuke":"media/a/c61d184178da.mp3","pw_end":"media/a/797efcd8c972.mp3"};
+const POWSND = {"deus_vapor":"media/deus/sfx-deus-vapor.mp3","deus_para":"media/deus/sfx-deus-para.mp3","pet_late_caramelo":"media/pet/sfx-latido-caramelo.mp3","pet_morde_caramelo":"media/pet/sfx-mordida-caramelo.mp3","pet_rosna_caramelo":"media/pet/sfx-rosnado-caramelo.mp3","pet_late_robo":"media/pet/sfx-latido-robo.mp3","pet_morde_robo":"media/pet/sfx-mordida-robo.mp3","pet_rosna_robo":"media/pet/sfx-rosnado-robo.mp3","pet_late_turbo":"media/pet/sfx-latido-turbo.mp3","pet_morde_turbo":"media/pet/sfx-mordida-turbo.mp3","pet_rosna_turbo":"media/pet/sfx-rosnado-turbo.mp3","pw_spawn":"media/a/5ad35dd43700.mp3","pw_tick":"media/a/f591ea487199.mp3","pw_vanish":"media/a/99c259482a05.mp3","pw_max":"media/a/8822bb0de74e.mp3","pw_insta":"media/a/c3ac75c73e0c.mp3","pw_dbl":"media/a/cbd089c4a578.mp3","pw_nuke":"media/a/c61d184178da.mp3","pw_end":"media/a/797efcd8c972.mp3"};
 const ZV_SND = { ze: "comum", ze2: "comum", ze3: "comum", torcedor: "comum", vovo: "vovo", pedreiro: "pedreiro", rastejante: "rastejante", civil: "civil", pixador: "pixador", corredor: "corredor", botijao: "botijao", selvagem: "selvagem", bombeiro: "bombeiro", motoboy: "motoqueiro", hazmat: "hazmat", bruta: "bruta", brutao: "brutao", grita: "grita", grita2: "grita", cuspidor: "cuspidor", cao: "cao", mutante: "mutante", choque: "choque", gari: "comum", observador: "observador", cap1: "capitao", cap2: "capitao" };
 function zSnd(z) {
   return ZV_SND[z.v] || (z.cap ? "capitao" : z.boss ? "observador" : z.ab === "brute" ? "brutao" : "comum");
@@ -15512,6 +15513,9 @@ function resetWorld(attract) {
   S.secondUsed = false;
   S.player = attract ? null : newPlayer();
   COOP.reset(attract);
+  if (typeof DEUS !== "undefined") DEUS.reset();
+  if (typeof AMMO !== "undefined") AMMO.reset();
+  if (typeof PET !== "undefined") PET.reset();
   S.stall = null;
   S.cam.x = clamp((attract ? m.w / 2 : m.start[0]) - VW / 2, 0, Math.max(0, m.w - VW));
   if (attract) {
@@ -16563,8 +16567,9 @@ function fire() {
     return;
   }
   const w2 = curW(), W = WEAP[w2.id], st = wst(w2), dm = p.akOff || akimbo(p) ? CONFIG.dupla.dmgMul : 1;
+  if (w2.id === "deus" && typeof DEUS !== "undefined" && DEUS.gate(p)) return;
   if (p.fireT > 0 || p.relT > 0 || p.melT > 0 || p.swapT > 0 || p.butT > 0 || p.kickT > 0) return;
-  if (!p.akOff && buttTarget(p)) {
+  if (!p.akOff && w2.id !== "deus" && buttTarget(p)) {
     p.butT = p.butMax = 0.36;
     p.butHit = false;
     p.fireT = 0.4;
@@ -16611,7 +16616,8 @@ function fire() {
   const pan = (mx - S.cam.x) / VW * 2 - 1;
   p.recA = rec1;
   zDodge(p, gp.a, mx, my);
-  SFX.shot(w2.id, pan);
+  if (typeof AMMO !== "undefined") AMMO.shot(p, W);
+  if (w2.id === "deus" && typeof DEUS !== "undefined") DEUS.shot(p); else SFX.shot(w2.id, pan);
   muzzleFlash(w2.id, W.kind, mx, my, gp.a);
   p.flashT = 0.05;
   if (W.kind !== "rocket" && W.kind !== "ray") S.parts.push({ x: gp.hand[0], y: gp.hand[1] - 2, vx: -p.face * rnd(40, 80), vy: -rnd(80, 140), life: 1.2, max: 1.2, col: W.kind === "shotgun" ? "#c0262a" : "#d4a634", sz: W.kind === "shotgun" || W.kind === "sniper" ? 2 : 1, g: 700, bounce: 1, fy: p.y, tink: 1 });
@@ -16633,7 +16639,7 @@ function fire() {
       if (t < end) hits.push([t, z, th, hb]);
     }
     hits.sort((a2, b) => a2[0] - b[0]);
-    let pierce = st.pierce, mul = 1, stop = end;
+    let pierce = typeof AMMO !== "undefined" ? AMMO.pierce(st.pierce, W) : st.pierce, mul = 1, stop = end, hitN = 0;
     for (const [t, z, th, hb] of hits) {
       const head = th < Infinity && zHeadFirst(z, mx, my, dx, dy, t, th, hb), ht = head ? th : t, hy = my + dy * ht;
       let dmg = st.dmg * dm * mul * (head ? critMul(W.kind) * (p.perks.acai ? CONFIG.crit.acai : 1) : 1);
@@ -16644,8 +16650,9 @@ function fire() {
       S.dmgRk = void 0;
       S.hitA = void 0;
       stop = t;
+      if (typeof AMMO !== "undefined") AMMO.hit(z, dmg, mx + dx * ht, hy);
       if (pierce-- <= 0) break;
-      mul *= 0.6;
+      mul *= typeof AMMO !== "undefined" ? AMMO.fall(W, ++hitN) : 0.6;
     }
     for (const o of S.dynp) {
       if (!o.alive) continue;
@@ -16704,6 +16711,7 @@ function reload() {
   const need = w2.mag < W.mag && w2.res > 0, needO = o && o.mag < wst(o).mag && o.res > 0;
   if (p.relT > 0 || !(need || needO) || p.melT > 0) return;
   p.relT = W.rel * (p.perks.speed ? 0.5 : 1) * CHARS[S.ci].rel * (1 - CONFIG.meta.up.recarga.fx * metaLvl("recarga"));
+  if (typeof AMMO !== "undefined" && AMMO.dustOn(p)) p.relT = 0.01;
   p.relMax = p.relT;
   p.magDrop = 0;
   p.relSnd = 0;
@@ -16820,7 +16828,7 @@ function kickHit(p) {
     z.block = 0;
     S.chuteNow = 1;
     try {
-      hurtZ(z, K2.dmg, false, "melee", p.face, z.x - p.face * 4, z.y - z.h * 0.45);
+      hurtZ(z, typeof AMMO !== "undefined" ? AMMO.kickDmg(z, K2.dmg, p) : K2.dmg, false, "melee", p.face, z.x - p.face * 4, z.y - z.h * 0.45);
     } finally {
       S.chuteNow = 0;
     }
@@ -19601,6 +19609,7 @@ const ONL = (function () {
       case "go": if (!isHost()) goMatch(m.d); break;
       case "S": if (guest()) applySnap(m.d); break;
       case "P": if (host()) applyPeer(from, m.d); break;
+      case "pet": try { if (typeof PET !== "undefined") PET.netIn(who, m.d); } catch (e) {} break;
       case "E": for (const e of m.d || []) onEv(e, who); break;
     }
   }
@@ -20698,6 +20707,7 @@ const ONL = (function () {
     kickOut, rttOf, hazTick, netStats: () => ({ tx: st.tx || 0, rx: st.rx || 0, txN: st.txN || 0 }),
     puppets, tickRemote, zNew, zTick, hitOut, killOut, hurtRemote, revOut, barFix, round, cleared, paused, skipOk, anyUp, keepWatching, camP,
     over, quit, backToLobby, guestRounds, tick, begin, drawSays, toastMenu, lobbyMsg,
+    petSend: (d) => { if (live()) send(-1, { k: "pet", d }, true); },
     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
     inLobby: () => !!st.id, seed: () => st.match ? st.seed : 0, myName: () => (SAVE.d && SAVE.d.name) || ""
   };
@@ -20897,7 +20907,7 @@ function updatePlayer(dt) {
   p.running = running;
   p.face = Math.cos(p.aim) >= 0 ? 1 : -1;
   const mv = I.touch ? Math.abs(I.move) > 0.22 ? Math.sign(I.move) * Math.min(1, Math.abs(I.move) * 1.3) : 0 : I.move;
-  const target = mv * ch.speed * (running ? PC.runMult : 1) * (p.perks.corre ? 1.15 : 1) * (me ? CONFIG.melee.walkMult : 1) * (p.melT > 0 ? 0.4 : 1) * (p.kickT > 0 ? 0.35 : 1);
+  const target = mv * ch.speed * (running ? PC.runMult : 1) * (p.perks.corre ? 1.15 : 1) * (p.poeiraT > 0 ? 1.05 : 1) * (me ? CONFIG.melee.walkMult : 1) * (p.melT > 0 ? 0.4 : 1) * (p.kickT > 0 ? 0.35 : 1);
   p.vx = lerp(p.vx, target, Math.min(1, dt * (p.onGround ? 16 : 7)));
   if (p.dodgeT > 0) {
     p.dodgeT -= dt;
@@ -21359,6 +21369,9 @@ function update(dt) {
   if (S.mode === "play" || S.mode === "pause" && ONL.live()) {
     updatePlayer(dt);
     COOP.update(dt);
+    if (typeof DEUS !== "undefined") DEUS.update(dt);
+    if (typeof AMMO !== "undefined") AMMO.update(dt);
+    if (typeof PET !== "undefined") PET.update(dt);
     if (ONL.guest()) ONL.guestRounds(dt);
     else if (!S.player.dead || ONL.anyUp()) updateRounds(dt);
     updateBox(dt);
@@ -26353,6 +26366,7 @@ function render() {
   for (const b of S.bars) drawBarricade(g, b);
   for (const z of S.zs) if (z.state !== "dead" && z.state !== "out") drawZ(g, z);
   drawBossFx(g);
+  if (typeof PET !== "undefined") PET.draw(g);
   COOP.draw(g);
   if (S.player) drawPlayer(g, S.player);
   COOP.drawTags(g);
@@ -41241,6 +41255,865 @@ document.addEventListener("visibilitychange", () => {
       return w && w.rk === "diamond" ? "J\xE1 \xE9 diamante" : "Empunhe uma arma";
     };
   } catch (e) {}
+})();
+</script>
+<script>
+/* ==== PET RALPH v29.46 ==== cachorro parceiro comprado na LOJA DA QUEBRADA (aba CACHORRO).
+   Segue você, rosna e late quando vê zumbi e morde quem chega perto. Cada versão tem latido e rosnado próprios. Três níveis, cada um mais caro que a arma mais forte (BAZUCA R$ 6.800):
+     caramelo R$ 7.500  -> mordida de 25% da vida de um zumbi da onda, a cada 1,6 s
+     robô     R$ 12.000 -> mordida de 50%, a cada 1,4 s
+     turbo    R$ 20.000 -> mata qualquer zumbi que não seja chefe com uma mordida, um a cada 2 s
+   Chefe: a mordida tira uma fração da vida máxima dele (0,5% / 0,75% / 1,5%), e o chefe continua
+   valendo as regras dele (imune, colete do Capitão).
+   Ele também busca o que cai no chão (grana e power-ups; arma não, porque arma é escolha sua):
+     caramelo -> só o que está perto de você
+     robô     -> tudo que está na tela
+     turbo    -> tudo na tela e ainda traz a MUNIÇÃO CHEIA que zumbi derruba, mas só com metade
+                 (soma metade da reserva de cada arma; os outros dois não pegam munição)
+   Vale só para a partida em que foi comprado. Funciona no solo, com bots e no online: cada jogador compra e
+   simula o próprio Ralph; a posição/animação vai pela rede (mensagem "pet", ~10 por segundo) e os outros
+   desenham. Mordida de convidado passa pelo caminho normal de dano (hurtZ -> ONL.hitOut -> anfitrião).
+   No online o power-up é dividido como o de qualquer jogador (ONL.powTake): munição do turbo vale a regra
+   do co-op (enche para todos); a "metade" é só no solo. Folha: media/pet/pet-ralph-<skin>.png, quadro 48x32, sola na linha 29,
+   virado para a direita; linhas idle, walk, run, bark, bite.
+   A loja é estendida embrulhando shopItems/shopState/shopBuy em tempo de execução (como a v29.45),
+   sem substituir texto no código da loja. */
+const PET = (() => {
+  const TIERS = {
+    caramelo: { n: 1, name: "RALPH CARAMELO", price: 7500, frac: 0.25, cd: 1.6, boss: 0.005, fetch: "near",
+      desc: "vira-lata caramelo de coleira. segue você, late e morde zumbi: tira 25% da vida de um zumbi da onda a cada 1,6 s. busca a grana e os power-ups perto de você" },
+    robo: { n: 2, name: "RALPH ROBÔ", price: 12000, frac: 0.5, cd: 1.4, boss: 0.0075, fetch: "screen",
+      desc: "carcaça de metal e olho ciano. mordida de 50% da vida de um zumbi da onda a cada 1,4 s. busca a grana e os power-ups da tela toda" },
+    // cd conta da mordida: + 0,14 s do bote = um abate a cada 2,0 s
+    turbo: { n: 3, name: "RALPH TURBO", price: 20000, kill: true, cd: 1.86, boss: 0.015, fetch: "screen", ammo: 0.5,
+      desc: "pitbull de olho vermelho. mata qualquer zumbi comum numa mordida, um a cada 2 s; no chefe tira 1,5% da vida. busca tudo da tela e traz a munição que cair (metade da reserva)" }
+  };
+  const ORDER = ["caramelo", "robo", "turbo"];
+  const K = {
+    fw: 48, fh: 32, sole: 29, cx: 24,
+    // [linha da folha, quadros, quadros por segundo]
+    rows: { idle: [0, 6, 6], walk: [1, 12, 14], run: [2, 12, 18], bark: [3, 5, 10], bite: [4, 6, 14] },
+    back: 26,      // distância atrás de você
+    slack: 10,     // folga antes de andar
+    walk: 100, run: 175, runAt: 70,
+    leash: 170,    // só caça zumbi até essa distância de você
+    sense: 120,    // enxerga zumbi até aqui
+    biteR: 20,     // alcance da mordida
+    barkCd: [2.5, 5],
+    growlCd: [5, 8], // rosna quando avista zumbi, no máximo uma vez nesse intervalo
+    hopMax: 34,    // degrau/escada: pula; andar diferente mais alto: some e aparece do seu lado
+    fetchNear: 90, // caramelo: busca o que estiver até aqui de você
+    grabR: 8       // encostou, pegou
+  };
+  const IMG = {};
+  let pet = null;
+  function img(s) {
+    if (!IMG[s]) {
+      const i = new Image();
+      i.src = "media/pet/pet-ralph-" + s + ".png";
+      IMG[s] = i;
+    }
+    return IMG[s];
+  }
+  function online() {
+    try { return !!(ONL && ONL.live && ONL.live()); } catch (e) { return false; }
+  }
+  function pan(x) { return clamp((x - S.cam.x) / VW * 2 - 1, -1, 1); }
+  function puff(x, y) {
+    for (let i = 0; i < 8; i++) S.parts.push({ x: x + rnd(-8, 8), y: y - rnd(2, 14), vx: rnd(-40, 40), vy: rnd(-60, -10), life: 0.45, max: 0.45, col: "#d8d0c0", sz: 2, g: 40 });
+  }
+  // nova partida: sem cachorro até comprar
+  function reset() {
+    pet = null;
+    S.petTier = null;
+    for (const k in REM) delete REM[k];
+  }
+  function spawn(s) {
+    const p = S.player;
+    if (!p) return;
+    img(s);
+    if (pet) {
+      pet.s = s;
+      puff(pet.x, pet.y);
+      return;
+    }
+    pet = { s, x: p.x - p.face * K.back, y: p.y, face: p.face, anim: "idle", at: 0, act: null, actT: 0, tgt: null, hit: false, cd: 1, barkT: 0.4, growlT: 0, hop: null, lostT: 0 };
+    puff(pet.x, pet.y);
+  }
+  function buy(s) {
+    if (!TIERS[s]) return;
+    S.petTier = s;
+    spawn(s);
+  }
+  function pick(p) {
+    let best = null, bd = K.sense;
+    for (const z of S.zs) {
+      if (z.state !== "in" || z.hp <= 0) continue;
+      if (Math.abs(z.y - pet.y) > 16 || Math.abs(z.x - p.x) > K.leash) continue;
+      const d = Math.abs(z.x - pet.x);
+      if (d < bd) { bd = d; best = z; }
+    }
+    return best;
+  }
+  // ---------- buscar o que caiu no chão ----------
+  function fetchTarget(p) {
+    const T = TIERS[pet.s];
+    if (!T.fetch) return null;
+    const x0 = S.cam.x + 4, x1 = S.cam.x + VW - 4;
+    const ok = (x, gy) => Math.abs(gy - pet.y) < 14 && (T.fetch === "near" ? Math.abs(x - p.x) < K.fetchNear : x > x0 && x < x1);
+    let best = null, bd = 1e9;
+    const consider = (kind, ref, x) => { const d = Math.abs(x - pet.x); if (d < bd) { bd = d; best = { kind, ref, x }; } };
+    if (S.cashD && !cashFull()) for (const d of S.cashD) if (d.rest && d.t > 0.3 && ok(d.x, d.gy)) consider("cash", d, d.x);
+    for (const pw of S.pows) {
+      if (pw.got || pw.k === "max" && !T.ammo || !POWS[pw.k]) continue;
+      if (ok(pw.x, pw.y + 30)) consider("pow", pw, pw.x);
+    }
+    return best;
+  }
+  function grab(f) {
+    const p = S.player;
+    if (f.kind === "cash") {
+      const d = f.ref, i = S.cashD ? S.cashD.indexOf(d) : -1;
+      if (i < 0) return;
+      S.cashD.splice(i, 1);
+      const got = gainCash(d.v);
+      if (got) {
+        S.earned = (S.earned || 0) + got;
+        ptsPop(d.x, d.y - 14, got, d.col || (got >= 100 ? "#ffd84a" : "#7dff6a"));
+        UI.pop(got);
+        SFX.coin(got >= 500);
+      }
+      return;
+    }
+    const pw = f.ref;
+    if (pw.got) return;
+    pw.got = 1;
+    if (online()) {  // no online o power-up é dividido: mesmo caminho de quando o jogador encosta
+      if (ONL.powTake(pw)) takePow(pw);
+      return;
+    }
+    if (pw.k === "max") {
+      // turbo traz a caixa de munição, mas só com metade: soma metade da reserva de cada arma
+      const T = TIERS[pet.s];
+      for (const w of p.ws) if (w) { const full = wst(w).res; w.res = Math.min(full, w.res + Math.ceil(full * T.ammo)); }
+      if (!SFX.play("pw_max", { vol: 1, var: 0 })) SFX.power();
+      UI.toast("RALPH TROUXE MEIA MUNI\u00C7\u00C3O", POWS.max.c);
+      return;
+    }
+    takePow(pw);
+  }
+  function biteDmg(z) {
+    const T = TIERS[pet.s];
+    if (z.boss) return Math.max(1, Math.round((z.maxHp || z.hp) * T.boss));
+    if (T.kill) return z.hp + 1;
+    return Math.max(1, Math.round(zHP(Math.max(1, S.round || 1)) * T.frac));
+  }
+  function start(kind, z) {
+    pet.act = kind;
+    pet.actT = 0;
+    pet.tgt = z || null;
+    pet.hit = false;
+    if (z) pet.face = Math.sign(z.x - pet.x) || pet.face;
+    if (kind === "bark") {
+      pet.barkT = rnd(K.barkCd[0], K.barkCd[1]);
+      SFX.play("pet_late_" + pet.s, { pan: pan(pet.x), vol: 0.55, cat: "pet", max: 2 });
+    }
+  }
+  function act(dt) {
+    const R = K.rows[pet.act];
+    pet.actT += dt;
+    if (pet.act === "bite" && !pet.hit && pet.actT >= 2 / R[2]) {
+      pet.hit = true;
+      pet.cd = TIERS[pet.s].cd;
+      const z = pet.tgt;
+      SFX.play("pet_morde_" + pet.s, { pan: pan(pet.x), vol: 0.7, cat: "pet", max: 2 });
+      if (z && z.state === "in" && z.hp > 0 && Math.abs(z.x - pet.x) < K.biteR + 10 && Math.abs(z.y - pet.y) < 16) {
+        hurtZ(z, biteDmg(z), false, "pet", pet.face, z.x - pet.face * 6, z.y - 14);
+      }
+    }
+    if (pet.actT >= R[1] / R[2]) pet.act = null;
+  }
+  function update(dt) {
+    tickRemote(dt);
+    if (!pet) return;
+    const p = S.player;
+    if (!p) { pet = null; return; }
+    netOut(dt);
+    pet.at += dt;
+    pet.cd -= dt;
+    pet.barkT -= dt;
+    pet.growlT -= dt;
+    // pulo entre degraus / reaparece em outro andar
+    if (pet.hop) {
+      const h = pet.hop;
+      h.t += dt;
+      const k = Math.min(1, h.t / h.d);
+      pet.x = lerp(h.x0, h.x1, k);
+      pet.y = lerp(h.y0, h.y1, k) - Math.sin(k * Math.PI) * 16;
+      pet.anim = "run";
+      if (k >= 1) { pet.y = h.y1; pet.hop = null; }
+      return;
+    }
+    if (p.onGround && Math.abs(p.y - pet.y) > 2) {
+      const dy = p.y - pet.y;
+      if (Math.abs(dy) <= K.hopMax && Math.abs(p.x - pet.x) < 90) {
+        pet.act = null;
+        pet.hop = { t: 0, d: 0.3, x0: pet.x, y0: pet.y, x1: p.x - p.face * K.back * 0.6, y1: p.y };
+        return;
+      }
+      pet.lostT += dt;
+      if (pet.lostT > 0.8) {
+        puff(pet.x, pet.y);
+        pet.x = p.x - p.face * K.back;
+        pet.y = p.y;
+        pet.act = null;
+        pet.lostT = 0;
+        puff(pet.x, pet.y);
+      }
+    } else pet.lostT = 0;
+    if (pet.act) { act(dt); return; }
+    let goal = p.x - p.face * K.back, run = false;
+    const z = !p.dead && !(p.down > 0) ? pick(p) : null;
+    let close = false, f = null;
+    if (!z && !p.dead && !(p.down > 0)) {
+      f = fetchTarget(p);
+      if (f) {
+        goal = f.x;
+        run = true;
+        if (Math.abs(f.x - pet.x) <= K.grabR) { grab(f); f = null; goal = p.x - p.face * K.back; run = false; }
+      }
+    }
+    if (z) {
+      // fica do lado em que já está (senão vira de um lado pro outro quando o zumbi passa por cima)
+      const side = Math.sign(pet.x - z.x) || -pet.face;
+      close = Math.abs(z.x - pet.x) <= K.biteR;
+      goal = z.x + side * (K.biteR - 6);
+      run = true;
+      if (close && pet.cd <= 0) { start("bite", z); return; }
+      if (pet.growlT <= 0) {  // avistou: rosna antes de latir
+        pet.growlT = rnd(K.growlCd[0], K.growlCd[1]);
+        pet.barkT = Math.max(pet.barkT, 1.1);
+        SFX.play("pet_rosna_" + pet.s, { pan: pan(pet.x), vol: 0.6, cat: "pet", max: 2 });
+        pet.gN = (pet.gN || 0) + 1;
+      }
+      if (!close && pet.barkT <= 0) { start("bark", z); return; }  // colado no zumbi não late: espera a mordida
+    }
+    const dx = goal - pet.x, ad = Math.abs(dx);
+    if (!close && (ad > K.slack || (z || f) && ad > 2)) {
+      const sp = run || ad > K.runAt ? K.run : K.walk;
+      pet.x += Math.sign(dx) * Math.min(sp * dt, ad);
+      pet.face = Math.sign(dx) || pet.face;
+      pet.anim = sp === K.run ? "run" : "walk";
+    } else {
+      pet.anim = "idle";
+      pet.face = z ? Math.sign(z.x - pet.x) || pet.face : p.face;
+    }
+    const m = M();
+    pet.x = clamp(pet.x, 8, m.w - 8);
+  }
+  function drawOne(c, s, x, y, face, row, f) {
+    const im = img(s);
+    if (!im.complete || !im.naturalWidth) return;
+    c.save();
+    c.translate(Math.round(x), Math.round(y) - K.sole);
+    if (face < 0) c.scale(-1, 1);
+    c.drawImage(im, f * K.fw, row * K.fh, K.fw, K.fh, -K.cx, 0, K.fw, K.fh);
+    c.restore();
+  }
+  function draw(c) {
+    for (const k in REM) {
+      const r = REM[k];
+      if (S.t - r.t > 1.5) { delete REM[k]; continue; }
+      drawOne(c, r.s, r.x, r.y, r.face, r.row, r.f);
+    }
+    if (!pet) return;
+    const im = IMG[pet.s];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    const R = K.rows[pet.act || pet.anim];
+    const f = pet.act ? Math.min(R[1] - 1, Math.floor(pet.actT * R[2])) : Math.floor(pet.at * R[2]) % R[1];
+    c.save();
+    c.translate(Math.round(pet.x), Math.round(pet.y) - K.sole);
+    if (pet.face < 0) c.scale(-1, 1);
+    c.drawImage(im, f * K.fw, R[0] * K.fh, K.fw, K.fh, -K.cx, 0, K.fw, K.fh);
+    c.restore();
+  }
+  // ---------- online: manda o meu Ralph, recebe e desenha o dos outros ----------
+  const ANIMS = ["idle", "walk", "run", "bark", "bite"];
+  const REM = {};
+  let netT = 0;
+  function frameOf() {
+    const R = K.rows[pet.act || pet.anim];
+    return pet.act ? Math.min(R[1] - 1, Math.floor(pet.actT * R[2])) : Math.floor(pet.at * R[2]) % R[1];
+  }
+  function netOut(dt) {
+    if (!online() || !ONL.petSend) return;
+    netT -= dt;
+    if (netT > 0) return;
+    netT = 0.1;
+    ONL.petSend([ORDER.indexOf(pet.s), Math.round(pet.x), Math.round(pet.y), pet.face < 0 ? -1 : 1, ANIMS.indexOf(pet.act || pet.anim), frameOf(), pet.gN || 0]);
+  }
+  function netIn(who, d) {
+    if (!d || !online()) return;
+    const s = ORDER[d[0]], a = ANIMS[d[4]] || "idle";
+    if (!s) return;
+    const r = REM[who] || (REM[who] = { x: d[1], y: d[2], a: "idle", gN: d[6] || 0 });
+    // sons do Ralph dos outros, mais baixos
+    const v = { pan: pan(d[1]), vol: 0.35, cat: "pet", max: 3 };
+    if (a !== r.a && a === "bark") SFX.play("pet_late_" + s, v);
+    if (a !== r.a && a === "bite") SFX.play("pet_morde_" + s, v);
+    if ((d[6] || 0) > r.gN) SFX.play("pet_rosna_" + s, v);
+    r.s = s; r.face = d[3]; r.a = a; r.row = K.rows[a][0]; r.f = Math.min(d[5] | 0, K.rows[a][1] - 1); r.gN = d[6] || 0;
+    r.tx = d[1]; r.ty = d[2]; r.t = S.t;
+    if (Math.abs(r.x - r.tx) > 120 || Math.abs(r.y - r.ty) > 40) { r.x = r.tx; r.y = r.ty; }
+  }
+  function tickRemote(dt) {
+    for (const k in REM) {
+      const r = REM[k];
+      if (r.tx == null) continue;
+      const q = Math.min(1, dt * 12);
+      r.x += (r.tx - r.x) * q;
+      r.y += (r.ty - r.y) * q;
+    }
+  }
+
+  // ---------- LOJA DA QUEBRADA > CACHORRO ----------
+  // ícone da loja: primeiro quadro parado de cada skin, recortado
+  for (const s of ORDER) {
+    const cv = document.createElement("canvas");
+    cv.width = 44;
+    cv.height = 30;
+    ICONS["pet_" + s] = cv;
+    const im = img(s);
+    const paint = () => { const x = cv.getContext("2d"); x.clearRect(0, 0, 44, 30); x.drawImage(im, 2, 1, 44, 30, 0, 0, 44, 30); };
+    if (im.complete && im.naturalWidth) paint(); else im.addEventListener("load", paint);
+  }
+  function items() {
+    return ORDER.map((s) => ({ t: "pet", id: "pet_" + s, tier: s, name: TIERS[s].name, price: TIERS[s].price, icon: "pet_" + s, desc: TIERS[s].desc }));
+  }
+  function state(it, st) {
+    const cur = S.petTier ? TIERS[S.petTier].n : 0, n = TIERS[it.tier].n;
+    if (cur === n) return { price: st.price, owned: 1, label: "NO TIME", dis: true };
+    if (cur > n) return { price: st.price, label: "JÁ TEM MELHOR", dis: true };
+    return { price: st.price, label: cur ? "TROCAR" : "COMPRAR" };
+  }
+  if (!SHOP_CATS.some((c) => c.k === "pet")) SHOP_CATS.push({ k: "pet", name: "CACHORRO" });
+  {
+    const si0 = shopItems;
+    shopItems = function (cat) { return cat === "pet" ? items() : si0.apply(this, arguments); };
+    const ss0 = shopState;
+    shopState = function (it) {
+      const st = ss0.apply(this, arguments);
+      return it && it.t === "pet" ? state(it, st) : st;
+    };
+    const sb0 = shopBuy;
+    shopBuy = function (it) {
+      const ok = sb0.apply(this, arguments);
+      if (ok && it && it.t === "pet") buy(it.tier);
+      return ok;
+    };
+  }
+  return { reset, update, draw, buy, items, netIn, remote: REM, get: () => pet, tiers: TIERS, K, fetchTarget: (p) => pet && fetchTarget(p || S.player) };
+})();
+</script>
+<script>
+/* ==== POEIRA E MUNICAO v29.47 ==== itens novos na LOJA DA QUEBRADA.
+   EQUIPAMENTO > POEIRA MÁGICA (R$ 5.000): por 2 minutos você anda 5% mais rápido, o chute quase mata zumbi
+   comum (95% da vida máxima; no chefe, 3x o chute normal), a recarga de qualquer arma fica instantânea e
+   TODO tiro sai com a munição preparada que você tiver. Comprar de novo renova os 2 minutos.
+
+   Aba MUNIÇÃO — munição preparada por nível. O nível dita a cadência:
+     nível 1 -> 1 tiro preparado a cada 10 · nível 2 -> 1 a cada 5 · nível 3 -> intercala (um sim, um não)
+     BALA EXPLOSIVA   (só escopeta)       NV1 R$ 2.500 · NV2 R$ 4.000 · NV3 R$ 6.000
+       o tiro preparado estoura no acerto e acerta todo mundo em volta (40% do dano total do tiro, raio 30)
+     BALA INCENDIÁRIA (qualquer arma)     NV1 R$ 2.000 · NV2 R$ 3.200 · NV3 R$ 4.800
+       põe fogo: 30% do dano do tiro por segundo durante 3 s
+     BALA VENENOSA    (qualquer arma)     NV1 R$ 1.800 · NV2 R$ 2.800 · NV3 R$ 4.200
+       veneno: 15% do dano por segundo durante 5 s e o zumbi fica 30% mais lento
+   BALA PERFURANTE (só sniper), mesma cadência; o tiro preparado atravessa SEM perder dano:
+     NV1 R$ 2.000 -> 1 a cada 10, atravessa 2 · NV2 R$ 3.500 -> 1 a cada 5, atravessa 3 ·
+     NV3 R$ 5.000 -> intercala, atravessa 5 (sem ela a sniper perde 40% a cada zumbi)
+
+   MUNIÇÃO PREPARADA TEM ESTOQUE PRÓPRIO (40 de cada; perfurante 25). Cada tiro preparado gasta 1 da munição
+   normal da arma E 1 do estoque preparado; recarregar uma não enche a outra. Recarregar a preparada custa
+   mais que a normal (MUNIÇÃO CHEIA é R$ 600): explosiva R$ 1.800, incendiária R$ 1.500, venenosa R$ 1.200,
+   perfurante R$ 1.500. Acabou o estoque: o tiro sai normal até recarregar.
+   A loja é estendida embrulhando shopItems/shopState/shopBuy (como a v29.45 e a v29.46). */
+const AMMO = (() => {
+  const CAD = [0, 10, 5, 2];  // cadência por nível
+  const CFG = {
+    dust: { price: 5000, time: 120, speed: 1.05, kickFrac: 0.95, kickBoss: 3 },
+    types: {
+      boom: { name: "BALA EXPLOSIVA", short: "EXPLOSIVA", col: "#ff8a1e", gun: "shotgun", prices: [0, 2500, 4000, 6000], stock: 40, refill: 1800,
+        what: "só escopeta: o tiro preparado estoura e acerta todo mundo em volta (40% do dano total do tiro)" },
+      fogo: { name: "BALA INCENDI\u00C1RIA", short: "INCENDI\u00C1RIA", col: "#ff5a1e", gun: null, prices: [0, 2000, 3200, 4800], stock: 40, refill: 1500, dot: 0.3, time: 3,
+        what: "qualquer arma: o tiro preparado põe fogo, 30% do dano por segundo durante 3 s" },
+      veneno: { name: "BALA VENENOSA", short: "VENENOSA", col: "#6ad83a", gun: null, prices: [0, 1800, 2800, 4200], stock: 40, refill: 1200, dot: 0.15, time: 5, slow: 0.7,
+        what: "qualquer arma: o tiro preparado envenena, 15% do dano por segundo durante 5 s, e deixa o zumbi 30% mais lento" }
+    },
+    boomR: 30, boomFrac: 0.4,
+    perf: { name: "BALA PERFURANTE", prices: [0, 2000, 3500, 5000], n: [0, 2, 3, 5], stock: 25, refill: 1500 }
+  };
+  const TYPES = ["boom", "fogo", "veneno"];
+  // estado da partida
+  const R = { dustT: 0, lv: {}, left: {}, n: {}, now: {}, perf: 0, perfLeft: 0, perfN: 0, perfOn: false, boomDmg: 0, boomShot: -1 };
+  function reset() {
+    R.dustT = 0;
+    for (const t of TYPES) { R.lv[t] = 0; R.left[t] = 0; R.n[t] = 0; R.now[t] = false; }
+    R.perf = 0; R.perfLeft = 0; R.perfN = 0; R.perfOn = false; R.boomShot = -1;
+    if (S.player) S.player.poeiraT = 0;
+  }
+  reset();
+  const dustOn = (p) => !!p && p === S.player && R.dustT > 0;
+
+  // ---------- poeira mágica ----------
+  function kickDmg(z, base, p) {
+    if (!dustOn(p)) return base;
+    if (z.boss) return base * CFG.dust.kickBoss;
+    return Math.max(base, (z.maxHp || z.hp) * CFG.dust.kickFrac);
+  }
+  // ---------- tiro: decide o que ESTE tiro leva ----------
+  function shot(p, W) {
+    for (const t of TYPES) R.now[t] = false;
+    R.perfOn = false;
+    if (p !== S.player || W.proj || W.kind === "ray") return;
+    const dust = dustOn(p);
+    for (const t of TYPES) {
+      const T = CFG.types[t], lv = R.lv[t];
+      if (!lv || T.gun && W.kind !== T.gun) continue;
+      R.n[t]++;
+      if (R.left[t] <= 0 || !(dust || R.n[t] % CAD[lv] === 0)) continue;
+      R.now[t] = true;
+      R.left[t]--;
+      if (R.left[t] <= 0) UI.toast("ACABOU A " + T.short + " \u00B7 RECARREGUE NA LOJA", "#c9c2b0");
+    }
+    if (R.now.boom) { R.boomDmg = wst(curW()).dmg * (W.pellets || 1) * CFG.boomFrac; R.boomShot = -1; }
+    if (W.kind === "sniper" && R.perf > 0) R.perfN++;
+    if (W.kind === "sniper" && R.perf > 0 && R.perfLeft > 0 && (dust || R.perfN % CAD[R.perf] === 0)) {
+      R.perfOn = true;
+      R.perfLeft--;
+      if (R.perfLeft <= 0) UI.toast("ACABOU A PERFURANTE \u00B7 RECARREGUE NA LOJA", "#c9c2b0");
+    }
+  }
+  function pierce(base, W) {
+    return R.perfOn && W.kind === "sniper" ? Math.max(base, CFG.perf.n[R.perf] - 1) : base;
+  }
+  function fall(W, n) {
+    return R.perfOn && W.kind === "sniper" && n < CFG.perf.n[R.perf] ? 1 : 0.6;
+  }
+  function boom(x, y) {
+    const r = CFG.boomR;
+    for (const o of S.zs) {
+      if (o.state === "dead" || o.hp <= 0) continue;
+      const cy = o.y - (o.h || 50) * 0.5;
+      if (Math.abs(o.x - x) < r + 8 && Math.abs(cy - y) < r + 20) hurtZ(o, R.boomDmg, false, "boom", Math.sign(o.x - x) || 1, o.x, cy);
+    }
+    for (let i = 0; i < 18; i++) S.parts.push({ x, y, vx: rnd(-150, 150), vy: rnd(-170, 30), life: 0.4, max: 0.4, col: pick(["#ffe08a", "#ff8a1e", "#ff4a1e", "#fff"]), sz: 2, g: 300 });
+    S.cam.shake = Math.max(S.cam.shake, 3);
+    try { SFX.explode(clamp((x - S.cam.x) / VW * 2 - 1, -1, 1), true); } catch (e) {}
+  }
+  function dot(z, t, dmg) {
+    const T = CFG.types[t], key = t === "fogo" ? "qzFogo" : "qzVeneno";
+    const d = z[key] || (z[key] = { acc: 0, tick: 0.5, pt: 0 });
+    d.t = T.time;
+    d.dps = Math.max(d.dps || 0, dmg * T.dot);
+    if (t === "veneno" && !d.slow) { d.slow = 1; d.spd0 = z.spd; z.spd *= T.slow; }
+  }
+  function hit(z, dmg, x, y) {
+    if (R.now.boom && R.boomShot !== S.shotN) {  // uma explosão por tiro, no primeiro chumbo que acerta
+      R.boomShot = S.shotN;
+      boom(x, y);
+    }
+    if (z.state === "dead" || z.hp <= 0) return;
+    if (R.now.fogo) dot(z, "fogo", dmg);
+    if (R.now.veneno) dot(z, "veneno", dmg);
+  }
+  function tickDots(dt) {
+    for (const z of S.zs) {
+      for (const key of ["qzFogo", "qzVeneno"]) {
+        const d = z[key];
+        if (!d) continue;
+        if (z.state === "dead" || z.hp <= 0 || d.t <= 0) {
+          if (d.slow && z.state !== "dead") z.spd = d.spd0;
+          z[key] = null;
+          continue;
+        }
+        const fire = key === "qzFogo";
+        d.t -= dt;
+        d.acc += d.dps * dt;
+        d.pt -= dt;
+        if (d.pt <= 0) {
+          d.pt = 0.08;
+          S.parts.push({ x: z.x + rnd(-6, 6), y: z.y - rnd(8, (z.h || 50) * 0.8), vx: rnd(-10, 10), vy: rnd(-60, -20), life: 0.5, max: 0.5,
+            col: fire ? pick(["#ffe08a", "#ff8a1e", "#ff4a1e"]) : pick(["#6ad83a", "#a8f070", "#3a8a1e"]), sz: fire ? 2 : 1, g: -20 });
+        }
+        d.tick -= dt;
+        if (d.tick <= 0 && d.acc >= 1) {  // agrupa o dano em pulsos de 0,5 s
+          d.tick = 0.5;
+          const v = d.acc;
+          d.acc = 0;
+          hurtZ(z, v, false, fire ? "fire" : "poison", 0, z.x, z.y - 30);
+        }
+      }
+    }
+  }
+  // ---------- tempo, brilho e HUD ----------
+  let hud = null, hudT = 0;
+  function update(dt) {
+    const p = S.player;
+    if (R.dustT > 0) {
+      R.dustT = Math.max(0, R.dustT - dt);
+      if (p) p.poeiraT = R.dustT;
+      if (p && !p.dead && Math.random() < dt * 14) S.parts.push({ x: p.x + rnd(-10, 10), y: p.y - rnd(6, 58), vx: rnd(-15, 15), vy: rnd(-40, -10), life: 0.6, max: 0.6, col: pick(["#ffffff", "#f4f0ff", "#c8e8ff"]), sz: 1, g: -10 });
+      if (R.dustT <= 0) UI.toast("A POEIRA M\u00C1GICA PASSOU", "#c9c2b0");
+    }
+    tickDots(dt);
+    hudT -= dt;
+    if (hudT <= 0) { hudT = 0.25; paintHud(); }
+  }
+  function paintHud() {
+    if (!hud) {
+      hud = document.createElement("div");
+      hud.id = "qzBuffs";
+      document.body.appendChild(hud);
+    }
+    const on = S.mode === "play" || S.mode === "pause";
+    const parts = [];
+    if (on && R.dustT > 0) { const s = Math.ceil(R.dustT); parts.push('<b style="color:#fff">POEIRA ' + Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) + "</b>"); }
+    for (const t of TYPES) if (on && R.lv[t]) {
+      const T = CFG.types[t];
+      parts.push('<b style="color:' + (R.left[t] > 0 ? T.col : "#7a7486") + '">' + T.short + " NV" + R.lv[t] + " x" + R.left[t] + "</b>");
+    }
+    if (on && R.perf) parts.push('<b style="color:' + (R.perfLeft > 0 ? "#c9d1dc" : "#7a7486") + '">PERFURANTE NV' + R.perf + " x" + R.perfLeft + "</b>");
+    hud.innerHTML = parts.join("");
+    hud.style.display = parts.length ? "flex" : "none";
+  }
+  // ---------- ícones (pixel art) ----------
+  function icon(id, draw, w, h) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const x = c.getContext("2d");
+    const px = (a, b, cw, ch, col) => { x.fillStyle = col; x.fillRect(a, b, cw, ch); };
+    draw(px);
+    ICONS[id] = c;
+  }
+  // saquinho branco amarrado, com brilho
+  icon("poeira", (px) => {
+    const O = "#050403";
+    px(7, 1, 4, 2, O); px(8, 2, 2, 1, "#d8c27a");
+    px(6, 3, 6, 2, O); px(7, 3, 4, 2, "#e8e4dc");
+    px(4, 5, 10, 9, O); px(5, 5, 8, 8, "#f4f0ea"); px(5, 11, 8, 2, "#d6d0c4"); px(11, 6, 1, 5, "#ffffff");
+    px(6, 4, 6, 1, "#c8a24a");
+    px(1, 2, 1, 1, "#c8e8ff"); px(0, 3, 3, 1, "#ffffff"); px(1, 4, 1, 1, "#c8e8ff");
+    px(15, 8, 1, 1, "#c8e8ff"); px(14, 9, 3, 1, "#ffffff"); px(15, 10, 1, 1, "#c8e8ff");
+    px(3, 14, 1, 1, "#ffffff"); px(13, 1, 1, 1, "#ffffff");
+  }, 17, 15);
+  function bullet(id, tip, band, dots) {
+    icon(id, (px) => {
+      const O = "#050403";
+      for (let i = 0; i < 3; i++) {
+        const y = 1 + i * 5;
+        px(1, y, 15, 4, O);
+        px(2, y + 1, 8, 2, "#c9a227"); px(2, y + 1, 8, 1, "#ffe08a");
+        px(10, y + 1, 4, 2, band); px(14, y + 1, 1, 2, tip); px(15, y + 2, 1, 1, tip);
+      }
+      for (let i = 0; i < dots; i++) px(18, 3 + i * 4, 2, 2, "#ffe08a");
+    }, 21, 16);
+  }
+  const TIP = { boom: ["#ff4a1e", "#ff8a1e"], fogo: ["#ffe08a", "#ff5a1e"], veneno: ["#a8f070", "#3a8a1e"] };
+  for (let n = 1; n <= 3; n++) {
+    for (const t of TYPES) bullet("ammo_" + t + n, TIP[t][0], TIP[t][1], n);
+    bullet("ammo_perf" + n, "#ffffff", "#9aa5b0", n);
+  }
+
+  // ---------- loja ----------
+  const cadTxt = (lv) => lv === 3 ? "intercala (um tiro sim, um não)" : "1 tiro a cada " + CAD[lv];
+  function itemsMun() {
+    const out = [];
+    for (const t of TYPES) for (let n = 1; n <= 3; n++) {
+      const T = CFG.types[t];
+      out.push({ t: "mun", id: "ammo_" + t + n, typ: t, lv: n, name: T.name + " NV" + n, price: T.prices[n], icon: "ammo_" + t + n,
+        desc: T.what + ". cadência: " + cadTxt(n) + ". estoque " + T.stock + ", recarga R$ " + T.refill + " (à parte da munição normal). com a POEIRA MÁGICA, todo tiro sai preparado" });
+    }
+    for (let n = 1; n <= 3; n++) {
+      const P = CFG.perf;
+      out.push({ t: "mun", id: "ammo_perf" + n, typ: "perf", lv: n, name: P.name + " NV" + n, price: P.prices[n], icon: "ammo_perf" + n,
+        desc: "só sniper: o tiro preparado atravessa " + P.n[n] + " inimigos sem perder dano (sem ela a sniper perde 40% a cada zumbi). cadência: " + cadTxt(n) + ". estoque " + P.stock + ", recarga R$ " + P.refill + " (à parte da munição normal). com a POEIRA MÁGICA, todo tiro sai preparado" });
+    }
+    return out;
+  }
+  const DUST = { t: "dust", id: "poeira", name: "POEIRA M\u00C1GICA", price: CFG.dust.price, icon: "poeira",
+    desc: "saquinho de poeira mágica: por 2 minutos anda 5% mais rápido, o chute quase mata zumbi comum, qualquer arma recarrega na hora e todo tiro sai com a sua munição preparada" };
+  const lvOf = (t) => t === "perf" ? R.perf : R.lv[t];
+  const leftOf = (t) => t === "perf" ? R.perfLeft : R.left[t];
+  const conf = (t) => t === "perf" ? CFG.perf : CFG.types[t];
+  function state(it, st) {
+    if (it.t === "dust") return { price: st.price, owned: R.dustT > 0 ? 1 : 0, label: R.dustT > 0 ? "RENOVAR" : "COMPRAR" };
+    const C = conf(it.typ), cur = lvOf(it.typ);
+    if (cur === it.lv) {  // já tem este nível: o cartão vira a recarga da preparada (mais cara que a normal)
+      const left = leftOf(it.typ);
+      return left >= C.stock ? { price: C.refill, owned: 1, count: left, label: "CHEIA", dis: true }
+        : { price: C.refill, owned: 1, count: left, label: "RECARREGAR" };
+    }
+    if (cur > it.lv) return { price: st.price, label: "J\u00C1 TEM MELHOR", dis: true };
+    return { price: st.price, label: cur ? "MELHORAR" : "COMPRAR" };
+  }
+  function buy(it) {
+    if (it.t === "dust") {
+      R.dustT = CFG.dust.time;
+      if (S.player) S.player.poeiraT = R.dustT;
+      UI.toast("POEIRA M\u00C1GICA: 2 MINUTOS", "#ffffff");
+      return;
+    }
+    const C = conf(it.typ), re = lvOf(it.typ) === it.lv;
+    if (it.typ === "perf") { R.perf = it.lv; R.perfLeft = C.stock; if (!re) R.perfN = 0; }
+    else { R.lv[it.typ] = it.lv; R.left[it.typ] = C.stock; if (!re) R.n[it.typ] = 0; }
+    UI.toast((re ? "RECARREGOU " : "") + C.name + " NV" + it.lv + " x" + C.stock, it.typ === "perf" ? "#c9d1dc" : C.col);
+  }
+  if (!SHOP_CATS.some((c) => c.k === "mun")) SHOP_CATS.push({ k: "mun", name: "MUNI\u00C7\u00C3O" });
+  {
+    const si0 = shopItems;
+    shopItems = function (cat) {
+      if (cat === "mun") return itemsMun();
+      const L = si0.apply(this, arguments);
+      return cat === "gear" ? L.concat([DUST]) : L;
+    };
+    const ss0 = shopState;
+    shopState = function (it) {
+      const st = ss0.apply(this, arguments);
+      return it && (it.t === "dust" || it.t === "mun") ? state(it, st) : st;
+    };
+    const sb0 = shopBuy;
+    shopBuy = function (it) {
+      const ok = sb0.apply(this, arguments);
+      if (ok && it && (it.t === "dust" || it.t === "mun")) buy(it);
+      return ok;
+    };
+  }
+  return { reset, update, shot, pierce, fall, hit, kickDmg, dustOn, cfg: CFG, st: R };
+})();
+</script>
+<script>
+/* ==== VAI FALAR COM DEUS v29.48 ==== super metralhadora giratória (aba ESPECIAIS da LOJA DA QUEBRADA).
+   - A arma mais cara do jogo: custa a carteira cheia (cashMax(), hoje R$ 35.000). Só compra quem estiver com o
+     dinheiro no máximo.
+   - Sem recarga: 750 balas num pente só; atira até acabar. A munição se recompra na loja por R$ 8.000 fixos
+     (não sobe a cada compra, para nunca passar do teto da carteira).
+   - Segura o gatilho: o cano gira 2 s (acelerando) e só então começa a disparar (~28 tiros/s).
+   - Esquenta a cada tiro: a ponta do cano vai ficando vermelha, o vermelho sobe até o cano inteiro e sai fumaça.
+     Superaqueceu (cerca de 5 s seguidos): trava, solta vapor e só volta quando esfriar.
+   - Sprite desenhado por código (pixel art 46x15, contorno #050403) num canvas que é redesenhado a cada quadro
+     com o giro e o calor; sons do Stable Audio 3 em media/deus/: motor do cano em loop (o tom sobe e desce com
+     o giro), disparo em loop contínuo (WebAudio, sem emenda), chiado de metal quente que cresce com o calor,
+     motor parando (superaquecimento ou munição acabou) e vapor do superaquecimento. */
+const DEUS = (() => {
+  const ID = "deus";
+  // ammo: recarga das 750 balas com preço fixo (a loja sobe 30% a cada recompra e passaria do teto da carteira)
+  const CFG = { ammo: 8000, spinUp: 2, spinDown: 1.4, heatShot: 1 / 140, cool: 0.22, coolLock: 0.3, unlock: 0.2, loopVol: 0.85, motorVol: 0.3, heatVol: 0.4 };
+  WEAP[ID] = { name: "VAI FALAR COM DEUS", slot: "pri", cat: "special", price: 35000, dmg: 62, rate: 0.035, mag: 750, res: 0, rel: 0.1,
+    spread: 0.075, kind: "lmg", pellets: 1, pierce: 1, shake: 2 };
+
+  // ---------- sprite ----------
+  const W = 46, H = 15, BX0 = 25, BX1 = 43;  // corpo do cano
+  const cv = document.createElement("canvas"), cv2 = document.createElement("canvas");
+  cv.width = W; cv.height = H; cv2.width = W * 2; cv2.height = H * 2;
+  const g1 = cv.getContext("2d"), g2 = cv2.getContext("2d");
+  const set = new Set();
+  function px(x, y, w, h, col) {
+    g1.fillStyle = col; g1.fillRect(x, y, w, h);
+    g2.fillStyle = col; g2.fillRect(x * 2, y * 2, w * 2, h * 2);
+  }
+  const mix = (a, b, t) => {
+    const p = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const A = p(a), B = p(b);
+    return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")";
+  };
+  function paint(phase, heat) {
+    g1.clearRect(0, 0, W, H); g2.clearRect(0, 0, W * 2, H * 2);
+    const O = "#050403", M = "#3a3f4a", ML = "#5d6478", MD = "#23262f", ST = "#9aa5b0", SL = "#c9d1dc", SD = "#2a2e36";
+    // alça de cima
+    px(8, 0, 11, 3, O); px(9, 1, 9, 1, ML); px(10, 1, 7, 1, ML);
+    // empunhadura traseira (alça em D)
+    px(0, 4, 5, 8, O); px(1, 5, 1, 6, MD); px(2, 5, 2, 1, M); px(2, 10, 2, 1, M);
+    // corpo / motor
+    px(4, 3, 18, 8, O); px(5, 4, 16, 6, M); px(5, 4, 16, 1, ML); px(5, 9, 16, 1, MD);
+    px(7, 6, 1, 1, SL); px(12, 6, 1, 1, SL); px(17, 6, 1, 1, SL);
+    // caixa de munição e cinta
+    px(9, 10, 10, 5, O); px(10, 11, 8, 3, "#4a5a2a"); px(10, 11, 8, 1, "#6a7a3a"); px(13, 12, 2, 1, "#c9a227");
+    // colar na frente do corpo
+    px(21, 2, 4, 10, O); px(22, 3, 2, 8, SD); px(22, 3, 2, 1, ST);
+    // feixe de canos (cilindro) com 3 tubos visíveis que "rolam" com o giro
+    px(BX0, 3, BX1 - BX0 + 2, 8, O);
+    const rows = [4, 5, 6, 7, 8, 9];
+    const L = Math.round(heat * (BX1 - BX0 + 1));
+    for (let x = BX0; x <= BX1; x++) {
+      const hot = x >= BX1 + 1 - L;
+      const k = hot ? (x - (BX1 + 1 - L)) / Math.max(1, L) : 0;  // 0 = começo do vermelho, 1 = ponta
+      for (let i = 0; i < rows.length; i++) {
+        const on = (i + phase) % 3 === 0;  // o brilho dos tubos "rola" conforme gira
+        let col = on ? ST : i % 3 === 1 ? M : SD;
+        if (hot) col = on ? mix("#8e1611", heat > 0.95 ? "#ffe08a" : "#ff5a1e", 0.35 + k * 0.65) : mix("#4a0c08", "#c0262a", 0.2 + k * 0.8);
+        px(x, rows[i], 1, 1, col);
+      }
+    }
+    // anéis de fixação com o parafuso que roda
+    for (const rx of [31, 38]) {
+      const hot = rx >= BX1 + 1 - L;
+      px(rx, 3, 1, 8, hot ? (heat > 0.95 ? "#ff8a3c" : "#c0262a") : SL);
+      px(rx, 4 + (phase * 2) % 6, 1, 1, O);
+    }
+    // boca
+    px(BX1 + 1, 3, 2, 8, O); px(BX1 + 1, 4, 1, 6, heat > 0.8 ? "#ff5a1e" : SD);
+    px(BX1 + 1, 5 + phase % 3, 1, 1, "#050403");
+  }
+  paint(0, 0);
+  {
+    const d = g1.getImageData(0, 0, W, H).data;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (d[(j * W + i) * 4 + 3] > 40) set.add(i + "," + j);
+  }
+  GUNS[ID] = { img: cv, hd: cv2, w: W, h: H, grip: [12, 10], fore: [28, 10], muz: [45, 6], set, name: WEAP[ID].name };
+
+  // ---------- som: duas camadas em loop (motor e disparo) ----------
+  // Cada arquivo tem o mesmo trecho de 2 s três vezes, emendado sem costura; o loop toca só a cópia do meio
+  // (loopStart/loopEnd), assim o silêncio que o mp3 põe no começo e no fim nunca entra. Contexto de áudio próprio,
+  // volume = Geral x Efeitos do mixer dos AJUSTES.
+  //  - motor: toca enquanto o cano gira; o tom (playbackRate) e o volume seguem a velocidade do giro, então ele
+  //    sobe nos 2 s de aceleração, fica por baixo dos tiros e desce quando solta o gatilho.
+  //  - disparo: liga junto com o primeiro tiro e corta quando para de atirar.
+  //  - calor: chiado de metal quente que cresce com o calor do cano (a partir de 25%) e some quando esfria.
+  //  Superaquecer ou acabar a munição faz o motor desacelerar mesmo com o gatilho apertado, com o som de parada.
+  const AU = { ac: null, layers: {} };
+  function mixVol() {
+    const m = (SAVE.d && SAVE.d.mix) || {};
+    return ((m.g == null ? 100 : m.g) / 100) * ((m.e == null ? 100 : m.e) / 100);
+  }
+  function audioInit() {
+    if (AU.ac || typeof AudioContext === "undefined" && typeof webkitAudioContext === "undefined") return;
+    AU.ac = new (window.AudioContext || window.webkitAudioContext)();
+    for (const k of ["motor", "tiro", "calor"]) {
+      const g = AU.ac.createGain();
+      g.gain.value = 0;
+      if (k === "calor") {  // tira o excesso de agudo do chiado
+        const f = AU.ac.createBiquadFilter();
+        f.type = "lowpass";
+        f.frequency.value = 6500;
+        g.connect(f);
+        f.connect(AU.ac.destination);
+      } else g.connect(AU.ac.destination);
+      const L = AU.layers[k] = { buf: null, src: null, gain: g };
+      fetch("media/deus/sfx-deus-" + k + "-loop.mp3").then((r) => r.arrayBuffer())
+        .then((ab) => AU.ac.decodeAudioData(ab, (b) => { L.buf = b; }, () => {})).catch(() => {});
+    }
+  }
+  // liga/desliga uma camada e ajusta volume e tom (rate)
+  function layer(k, on, vol, rate) {
+    const L = AU.layers[k];
+    if (!L || !L.buf) return;
+    const ac = AU.ac, now = ac.currentTime;
+    if (on) {
+      if (ac.state === "suspended") ac.resume();
+      if (!L.src) {
+        const s = ac.createBufferSource(), d = L.buf.duration / 3;
+        s.buffer = L.buf;
+        s.loop = true;
+        s.loopStart = d;
+        s.loopEnd = 2 * d;
+        s.connect(L.gain);
+        s.start(now, d);
+        L.src = s;
+      }
+      if (rate) L.src.playbackRate.setTargetAtTime(rate, now, 0.04);
+      L.gain.gain.setTargetAtTime(vol * mixVol(), now, k === "tiro" ? 0.015 : 0.05);
+    } else if (L.src) {
+      const s = L.src;
+      L.src = null;
+      L.gain.gain.setTargetAtTime(0, now, 0.03);
+      try { s.stop(now + 0.25); } catch (e) {}
+    }
+  }
+  function sound() {
+    if (!AU.ac) return;
+    const play = S.mode === "play", k = R.spin / CFG.spinUp;  // 0 parado .. 1 rodando no máximo
+    layer("motor", play && R.spin > 0.02, CFG.motorVol * Math.min(1, k * 1.6), 0.45 + 0.55 * k);
+    layer("tiro", play && S.t - R.lastShot < 0.1, CFG.loopVol);
+    const h = (R.heat - 0.25) / 0.75;
+    layer("calor", play && h > 0, CFG.heatVol * Math.min(1, h));
+  }
+  // pausa, menu ou fim de partida: corta os loops mesmo sem passar pelo update da partida
+  setInterval(() => { if (S.mode !== "play") { layer("motor", false); layer("tiro", false); layer("calor", false); } }, 120);
+
+  // ---------- giro, tiro e calor ----------
+  const R = { spin: 0, rot: 0, heat: 0, lock: false, held: -9, lastShot: -9, wasHeld: false, clickT: -9, smokeT: 0, ph: -1, hv: -1 };
+  function reset() { R.spin = 0; R.rot = 0; R.heat = 0; R.lock = false; R.held = -9; R.lastShot = -9; R.wasHeld = false; R.empty = false; try { layer("motor", false); layer("tiro", false); layer("calor", false); } catch (e) {} }
+  const mine = (p) => !!p && p === S.player && curW(p) && curW(p).id === ID;
+  const pan = (x) => clamp((x - S.cam.x) / VW * 2 - 1, -1, 1);
+  // chamado no começo de fire(): true = ainda não atira (girando ou travada)
+  function gate(p) {
+    R.held = S.t;
+    audioInit();  // o primeiro toque no gatilho já prepara o áudio (o navegador exige um gesto)
+    if (R.lock) {
+      if (S.t - R.clickT > 0.7) { R.clickT = S.t; SFX.empty(); }
+      return true;
+    }
+    return R.spin < CFG.spinUp;
+  }
+  // um tiro saiu
+  function shot(p) {
+    R.lastShot = S.t;
+    R.heat = Math.min(1, R.heat + CFG.heatShot);
+    if (R.heat >= 1 && !R.lock) {
+      R.lock = true;
+      UI.toast("SUPERAQUECEU! ESPERA ESFRIAR", "#ff5a1e");
+      SFX.play("deus_vapor", { pan: pan(p.x), vol: 0.9, cat: "deus_v", max: 1 });
+      SFX.play("deus_para", { pan: pan(p.x), vol: 0.8, cat: "deus_p", max: 1 });  // motor parando
+    }
+  }
+  function update(dt) {
+    const p = S.player;
+    const held = mine(p) && !p.dead && S.t - R.held < 0.1;
+    const firing = S.t - R.lastShot < 0.1;
+    // giro
+    // sem munição: o motor para mesmo com o gatilho apertado (com o som de parada uma vez)
+    const empty = mine(p) && curW(p).mag <= 0;
+    if (empty && held && !R.empty && R.spin > 1) SFX.play("deus_para", { pan: pan(p.x), vol: 0.8, cat: "deus_p", max: 1 });
+    R.empty = empty && held;
+    if (held && !R.lock && !empty) R.spin = Math.min(CFG.spinUp, R.spin + dt);
+    else R.spin = Math.max(0, R.spin - dt * CFG.spinUp / CFG.spinDown);
+    R.wasHeld = held && !R.lock;
+    R.rot += dt * 26 * (R.spin / CFG.spinUp) * (R.spin / CFG.spinUp);
+    // motor (tom segue o giro) e disparo contínuo
+    sound();
+    // calor
+    if (!firing) R.heat = Math.max(0, R.heat - dt * (R.lock ? CFG.coolLock : CFG.cool));
+    if (R.lock && R.heat <= CFG.unlock) { R.lock = false; UI.toast("VAI FALAR COM DEUS ESFRIOU", "#c9d1dc"); }
+    // fumaça da ponta
+    if (mine(p) && (R.heat > 0.55 || R.lock)) {
+      R.smokeT -= dt;
+      if (R.smokeT <= 0) {
+        R.smokeT = R.lock ? 0.03 : 0.12 / R.heat;
+        try {
+          const gp = gunPoints(p);
+          S.parts.push({ x: gp.muz[0] + rnd(-1, 1), y: gp.muz[1] + rnd(-1, 1), vx: rnd(-8, 8) + p.face * 6, vy: rnd(-40, -18), life: 0.9, max: 0.9, col: pick(["#9a9488", "#b8b2a6", "#d8d2c6"]), sz: R.lock ? 2 : 1, g: -25, smoke: 1 });
+        } catch (e) {}
+      }
+    }
+    // redesenha o sprite só quando muda o quadro do giro ou o calor
+    const ph = Math.floor(R.rot) % 6, hv = Math.round(R.heat * 40);
+    if (ph !== R.ph || hv !== R.hv) { R.ph = ph; R.hv = hv; paint(ph, R.heat); }
+  }
+  // ---------- loja: preço = carteira cheia ----------
+  {
+    const ss0 = shopState;
+    shopState = function (it) {
+      const st = ss0.apply(this, arguments);
+      if (!it || it.id !== ID) return st;
+      if (st.owned) { st.price = CFG.ammo; return st; }
+      const max = cashMax(), p = S.player;
+      st.price = max;
+      if (!p || p.cash < max) { st.label = "S\u00D3 COM R$" + max; st.dis = true; }
+      return st;
+    };
+  }
+  return { reset, update, gate, shot, st: R, cfg: CFG, paint, audio: AU };
 })();
 </script>
 </body>
