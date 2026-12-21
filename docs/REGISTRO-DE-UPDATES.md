@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-21 — painel de updates da dupla (sem versão de jogo)
+- Quem: dono
+- Status: ABERTO (PR do painel, branch claude/project-thread-0cxbk1)
+- O que mudou: página nova e separada do jogo em `painel/` (no ar: https://quebradaz.github.io/game/painel/). Mostra a versão no ar (lida do `sw.js` do site) e a hora do último deploy, cada PR com quem pediu (dono ou amigo, pela linha "Requested by" do PR), data e hora de abertura e de publicação (horário de Brasília), status NO AR / ABERTO / FECHADO, descrição, tamanho, quem mesclou e commits; filtros por status e por pessoa, busca, e uma aba com este registro. Não muda nada no jogo.
+- Arquivos principais: painel/index.html; prints em production/qa/evidence/painel-updates/
+- SQL: nenhum
+- Versão: não muda (jogo continua 29.44; CACHE do sw.js igual)
+- Cuidados: o painel lê a API pública do GitHub (60 consultas/hora por rede; guarda 3 min). Todo login que não seja `symbiozyy` aparece como Amigo. Para o update do amigo aparecer certo, o PR dele precisa ter a linha "Requested by" (o Claude dele já põe) ou ser aberto pela conta dele.
+
 ### 2026-12-21 — guia de entrada do segundo programador (sem versão de jogo)
 - Quem: dono
 - Status: ABERTO (PR deste arquivo)
