@@ -27,7 +27,7 @@
 
 ### v29.52 — 2026-12-21 — som novo: passos por chão, zumbis, perks e ambiente
 - Quem: dono (thread "Reformular sons e imersão sonora")
-- Status: ABERTO (PR #NN, branch claude/project-thread-kgkeht)
+- Status: ABERTO (PR #87, branch claude/project-thread-kgkeht), esperando ok do dono
 - O que mudou: banco de efeitos novo (299 sons em media/sfx/, gerados no ComfyUI do PC do dono com Stable Audio 3 e tratados). Passos do jogador mudam com o chão do cômodo (concreto, azulejo, madeira, terra, areia, metal, poça na chuva), com pouso e roupa ao correr. Zumbis têm passos por tipo (arrasta, corre, brutão que treme a tela, cão, rastejante) com distância, lado e parede no meio abafando, e todos gemem ao levar tiro (antes só bruta/brutão). Tiro na carne/cabeça, corpo caindo, mordida, socos na barricada e tábua arrancada novos. Perk comprado: lata abrindo, gole e som próprio de cada um. Eco de sala dentro de casa e de rua fora, ambiente de fundo (dia, noite, praia, interior) e sons distantes (cão, sirene, moto, fogos, helicóptero), coração com pouca vida, respiração cansada, música abaixa no estouro de explosão. **Armas (tiro, recarga, cápsula, troca, ricochete) e explosão continuam com o som de antes, a pedido do dono. Músicas não mudam.**
 - Arquivos principais: tools/patches/v29.52-som.js + tools/patches/v29.52-som/som.js (window.SOM); tools/som/ (sons.py -> sons.json, comfy_gerar.py, processar.py, procedural.py); media/sfx/; QA tools/qa/som.js; prints production/qa/evidence/som-v29.52/
 - SQL: nenhum
