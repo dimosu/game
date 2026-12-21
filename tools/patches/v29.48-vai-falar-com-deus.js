@@ -14,7 +14,7 @@ const D = 'typeof DEUS !== "undefined"';
 
 // sons (mesmo carregamento e volume dos efeitos)
 const snd = {};
-for (const k of ['gira', 'tiro', 'para', 'vapor']) snd['deus_' + k] = 'media/deus/sfx-deus-' + k + '.mp3';
+for (const k of ['gira', 'para', 'vapor']) snd['deus_' + k] = 'media/deus/sfx-deus-' + k + '.mp3';
 rep('const POWSND = {', 'const POWSND = {' + JSON.stringify(snd).slice(1, -1) + ',');
 // gatilho: gira antes de atirar / travada quando superaquece; sem coronhada com ela na mão
 rep('  const w2 = curW(), W = WEAP[w2.id], st = wst(w2), dm = p.akOff || akimbo(p) ? CONFIG.dupla.dmgMul : 1;\n',

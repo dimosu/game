@@ -7,11 +7,12 @@
    - Esquenta a cada tiro: a ponta do cano vai ficando vermelha, o vermelho sobe até o cano inteiro e sai fumaça.
      Superaqueceu (cerca de 5 s seguidos): trava, solta vapor e só volta quando esfriar.
    - Sprite desenhado por código (pixel art 46x15, contorno #050403) num canvas que é redesenhado a cada quadro
-     com o giro e o calor; sons do Stable Audio 3 (girar, disparar, parar, vapor) em media/deus/. */
+     com o giro e o calor; sons do Stable Audio 3 em media/deus/: girar (2 s, casa com a espera), disparo em loop
+     contínuo (WebAudio, sem emenda), parar e vapor. */
 const DEUS = (() => {
   const ID = "deus";
   // ammo: recarga das 750 balas com preço fixo (a loja sobe 30% a cada recompra e passaria do teto da carteira)
-  const CFG = { ammo: 8000, spinUp: 2, spinDown: 1.4, heatShot: 1 / 140, cool: 0.22, coolLock: 0.3, unlock: 0.2, loopEvery: 0.42 };
+  const CFG = { ammo: 8000, spinUp: 2, spinDown: 1.4, heatShot: 1 / 140, cool: 0.22, coolLock: 0.3, unlock: 0.2, loopVol: 0.85 };
   WEAP[ID] = { name: "VAI FALAR COM DEUS", slot: "pri", cat: "special", price: 35000, dmg: 62, rate: 0.035, mag: 750, res: 0, rel: 0.1,
     spread: 0.075, kind: "lmg", pellets: 1, pierce: 1, shake: 2 };
 
@@ -75,14 +76,59 @@ const DEUS = (() => {
   }
   GUNS[ID] = { img: cv, hd: cv2, w: W, h: H, grip: [12, 10], fore: [28, 10], muz: [45, 6], set, name: WEAP[ID].name };
 
+  // ---------- som contínuo do disparo ----------
+  // O arquivo tem o mesmo trecho de ~2 s três vezes seguidas, emendado sem costura; o loop toca só a cópia do meio
+  // (loopStart/loopEnd), assim o silêncio que o mp3 põe no começo e no fim nunca entra. Contexto de áudio próprio,
+  // volume = Geral x Efeitos do mixer dos AJUSTES.
+  const LOOP = { ac: null, buf: null, src: null, gain: null, ok: false, want: false };
+  function mixVol() {
+    const m = (SAVE.d && SAVE.d.mix) || {};
+    return ((m.g == null ? 100 : m.g) / 100) * ((m.e == null ? 100 : m.e) / 100);
+  }
+  function loopInit() {
+    if (LOOP.ac || typeof AudioContext === "undefined" && typeof webkitAudioContext === "undefined") return;
+    LOOP.ac = new (window.AudioContext || window.webkitAudioContext)();
+    LOOP.gain = LOOP.ac.createGain();
+    LOOP.gain.gain.value = 0;
+    LOOP.gain.connect(LOOP.ac.destination);
+    fetch("media/deus/sfx-deus-tiro-loop.mp3").then((r) => r.arrayBuffer()).then((ab) => LOOP.ac.decodeAudioData(ab, (b) => { LOOP.buf = b; LOOP.ok = true; }, () => {})).catch(() => {});
+  }
+  function loopSet(on) {
+    if (on) loopInit();
+    if (!LOOP.ok) return;
+    const ac = LOOP.ac, now = ac.currentTime;
+    if (on && !LOOP.src) {
+      if (ac.state === "suspended") ac.resume();
+      const s = ac.createBufferSource(), L = LOOP.buf.duration / 3;
+      s.buffer = LOOP.buf;
+      s.loop = true;
+      s.loopStart = L;
+      s.loopEnd = 2 * L;
+      s.connect(LOOP.gain);
+      s.start(now, L);
+      LOOP.src = s;
+      LOOP.gain.gain.cancelScheduledValues(now);
+      LOOP.gain.gain.setTargetAtTime(CFG.loopVol * mixVol(), now, 0.015);
+    } else if (!on && LOOP.src) {
+      const s = LOOP.src;
+      LOOP.src = null;
+      LOOP.gain.gain.cancelScheduledValues(now);
+      LOOP.gain.gain.setTargetAtTime(0, now, 0.03);
+      try { s.stop(now + 0.2); } catch (e) {}
+    }
+  }
+  // pausa, menu ou fim de partida: corta o loop mesmo sem passar pelo update da partida
+  setInterval(() => { if (LOOP.src && (S.mode !== "play" || S.t - R.lastShot > 0.15)) loopSet(false); }, 120);
+
   // ---------- giro, tiro e calor ----------
-  const R = { spin: 0, rot: 0, heat: 0, lock: false, held: -9, lastShot: -9, loopT: 0, wasHeld: false, clickT: -9, smokeT: 0, ph: -1, hv: -1 };
-  function reset() { R.spin = 0; R.rot = 0; R.heat = 0; R.lock = false; R.held = -9; R.lastShot = -9; R.wasHeld = false; }
+  const R = { spin: 0, rot: 0, heat: 0, lock: false, held: -9, lastShot: -9, wasHeld: false, clickT: -9, smokeT: 0, ph: -1, hv: -1 };
+  function reset() { R.spin = 0; R.rot = 0; R.heat = 0; R.lock = false; R.held = -9; R.lastShot = -9; R.wasHeld = false; try { loopSet(false); } catch (e) {} }
   const mine = (p) => !!p && p === S.player && curW(p) && curW(p).id === ID;
   const pan = (x) => clamp((x - S.cam.x) / VW * 2 - 1, -1, 1);
   // chamado no começo de fire(): true = ainda não atira (girando ou travada)
   function gate(p) {
     R.held = S.t;
+    loopInit();  // o primeiro toque no gatilho já prepara o áudio (o navegador exige um gesto)
     if (R.lock) {
       if (S.t - R.clickT > 0.7) { R.clickT = S.t; SFX.empty(); }
       return true;
@@ -114,10 +160,7 @@ const DEUS = (() => {
     R.wasHeld = held && !R.lock;
     R.rot += dt * 26 * (R.spin / CFG.spinUp) * (R.spin / CFG.spinUp);
     // som contínuo dos disparos
-    if (firing) {
-      R.loopT -= dt;
-      if (R.loopT <= 0) { R.loopT = CFG.loopEvery; SFX.play("deus_tiro", { pan: pan(p.x), vol: 0.75, cat: "deus_t", max: 2 }); }
-    } else R.loopT = 0;
+    loopSet(firing && S.mode === "play");
     // calor
     if (!firing) R.heat = Math.max(0, R.heat - dt * (R.lock ? CFG.coolLock : CFG.cool));
     if (R.lock && R.heat <= CFG.unlock) { R.lock = false; UI.toast("VAI FALAR COM DEUS ESFRIOU", "#c9d1dc"); }
@@ -149,5 +192,5 @@ const DEUS = (() => {
       return st;
     };
   }
-  return { reset, update, gate, shot, st: R, cfg: CFG, paint };
+  return { reset, update, gate, shot, st: R, cfg: CFG, paint, loop: LOOP };
 })();
