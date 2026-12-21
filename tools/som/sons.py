@@ -1,4 +1,4 @@
-# Lista de sons do Quebrada Z v29.50 (fonte da verdade). Gera sons.json.
+# Lista de sons do Quebrada Z v29.52 (fonte da verdade). Gera sons.json.
 # key -> n variantes, segundos gerados, corte máximo, categoria (volume alvo), prompt (inglês, Stable Audio Open).
 import json
 NEG = "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum"

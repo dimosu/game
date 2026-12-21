@@ -1,4 +1,4 @@
-/* ==== SOM v29.50: imersão sonora ====
+/* ==== SOM v29.52: imersão sonora ====
    Banco de efeitos novo em media/sfx/ (gerado no ComfyUI, tratado por tools/som/processar.py; lista em tools/som/sons.json).
    - Passos do jogador por chão do cômodo (concreto, azulejo, madeira, terra, areia, metal, poça na chuva), pouso e roupa.
    - Passos de zumbi por tipo (arrasta, corre, pesado, cão, rasteja), com distância, lado e parede no meio (abafa).

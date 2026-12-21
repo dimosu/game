@@ -1,5 +1,5 @@
-// QA do som v29.50: banco media/sfx carrega, passos por chão (andar/correr), passos de zumbi, perk, compra, coração.
-// Uso: node tools/qa/som.js [pasta-saida] [index.html]
+// QA do som v29.52: banco media/sfx carrega, passos por chão (andar/correr), passos de zumbi, perk, compra, coração.
+// Uso: node tools/qa/som.js [pasta-saida] [index.html] [celular]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const OUT = process.argv[2] || 'out', HTML = process.argv[3] || 'index.html', ROOT = path.dirname(path.resolve(HTML)), html = fs.readFileSync(HTML);
@@ -7,7 +7,8 @@ fs.mkdirSync(OUT, { recursive: true });
 let bad = 0; const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++; };
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
+  const cel = process.argv[4] === 'celular';
+  const ctx = await b.newContext(cel ? { ...require('playwright').devices['Pixel 7 landscape'] } : { viewport: { width: 1366, height: 768 } });
   await ctx.addInitScript(() => { try { const d = JSON.parse(localStorage.getItem('qz_save') || '{}'); Object.assign(d, { created: 1, matches: 5, level: 10, tut: 1 }); localStorage.setItem('qz_save', JSON.stringify(d)); } catch (e) {} try { navigator.serviceWorker && (navigator.serviceWorker.register = () => Promise.reject()); } catch (e) {} });
   await ctx.route('http://localhost/**', (r) => { const u = new URL(r.request().url()); if (u.pathname === '/' ) return r.fulfill({ body: html, contentType: 'text/html' }); const f = path.join(ROOT, decodeURIComponent(u.pathname)); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
   const p = await ctx.newPage();
@@ -31,12 +32,12 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); i
   const r = await p.evaluate(() => ({ log: SOM.log.join(' '), chao: SOM.chao(S.player), err: SOM.err, amb: SOM.has('amb_noite') }));
   console.log(r.log);
   ok(/passo_/.test(r.log), 'jogador faz passos (' + r.chao + ')');
-  ok(/roupa/.test(r.log), 'correr faz barulho de roupa');
+  if (!cel) ok(/roupa/.test(r.log), 'correr faz barulho de roupa');
   ok(/zpasso_/.test(r.log), 'zumbis fazem passos');
   ok(/coracao/.test(r.log), 'coração com pouca vida');
   ok(/compra/.test(r.log), 'som de compra');
   ok(!r.err, 'sem erro no laço do som');
-  await p.screenshot({ path: OUT + '/partida.png' });
+  await p.screenshot({ path: OUT + (cel ? '/celular-partida.png' : '/pc-partida.png') });
   await b.close();
   console.log(bad ? bad + ' FALHAS' : 'tudo ok');
   process.exit(bad ? 1 : 0);

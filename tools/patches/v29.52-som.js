@@ -1,16 +1,16 @@
-// v29.50: imersão sonora. Banco de efeitos novo (media/sfx/), passos por chão, passos de zumbi, eco de sala/rua,
+// v29.52: imersão sonora. Banco de efeitos novo (media/sfx/), passos por chão, passos de zumbi, eco de sala/rua,
 // ambiente, perks com assinatura própria, dano por tipo de zumbi, zumbido de explosão. Músicas não mudam.
-// Código em tools/patches/v29.50-som/som.js. Lista dos sons: tools/som/sons.json (tools/som/sons.py).
-// Uso: node tools/patches/v29.50-som.js index.html [versão-nova]
+// Código em tools/patches/v29.52-som/som.js. Lista dos sons: tools/som/sons.json (tools/som/sons.py).
+// Uso: node tools/patches/v29.52-som.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.50';
+const F = process.argv[2], V = process.argv[3] || '29.52';
 let s = fs.readFileSync(F, 'utf8');
-if (s.includes('/* ==== SOM v29.50')) throw new Error('v29.50 já aplicado');
+if (s.includes('/* ==== SOM v29.52')) throw new Error('v29.52 já aplicado');
 const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('esperava 1 ocorrência (' + n + '): ' + a.slice(0, 70)); s = s.replace(a, b); };
 // SFX: expõe contexto, barramentos, perfil de tiro da arma e o "abaixa a música"
 rep('    toggle(v) {\n      enabled = v;\n    },',
   '    toggle(v) {\n      enabled = v;\n    },\n' +
-  '    // v29.50: o módulo SOM usa o mesmo contexto e os mesmos barramentos (volumes de efeitos/vozes valem para ele)\n' +
+  '    // v29.52: o módulo SOM usa o mesmo contexto e os mesmos barramentos (volumes de efeitos/vozes valem para ele)\n' +
   '    get ctx() {\n      return ac;\n    },\n' +
   '    get buses() {\n      return { fx: fxG, z: zG, master };\n    },\n' +
   '    prof(id) {\n      const k = WSND[id] || "pistol9";\n      return PROF[k] || k === "rocket" || k === "ray" ? k : "pistol9";\n    },\n' +
@@ -29,7 +29,7 @@ rep('    SFX.zs(zSnd(z), "dano", clamp((z.x - S.cam.x) / VW * 2 - 1, -1, 1), Mat
   '  } else if (z.hp > 0 && SFX.zdano && S.t - (z.danoT || -9) > 0.9 && Math.random() < 0.55) {\n' +
   '    z.danoT = S.t;\n' +
   '    SFX.zdano(zSnd(z), clamp((z.x - S.cam.x) / VW * 2 - 1, -1, 1), Math.max(0.3, zNear(z)));\n  }');
-const js = fs.readFileSync(path.join(__dirname, 'v29.50-som', 'som.js'), 'utf8');
+const js = fs.readFileSync(path.join(__dirname, 'v29.52-som', 'som.js'), 'utf8');
 const i = s.lastIndexOf('</body>');
 s = s.slice(0, i) + '<script>\n' + js + '</script>\n' + s.slice(i);
 const m = s.match(/QZ_VERSION='([\d.]+)'/);

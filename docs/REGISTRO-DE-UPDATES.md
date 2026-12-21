@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.52 — 2026-12-21 — som novo: passos por chão, zumbis, perks e ambiente
+- Quem: dono (thread "Reformular sons e imersão sonora")
+- Status: ABERTO (PR #NN, branch claude/project-thread-kgkeht)
+- O que mudou: banco de efeitos novo (299 sons em media/sfx/, gerados no ComfyUI do PC do dono com Stable Audio 3 e tratados). Passos do jogador mudam com o chão do cômodo (concreto, azulejo, madeira, terra, areia, metal, poça na chuva), com pouso e roupa ao correr. Zumbis têm passos por tipo (arrasta, corre, brutão que treme a tela, cão, rastejante) com distância, lado e parede no meio abafando, e todos gemem ao levar tiro (antes só bruta/brutão). Tiro na carne/cabeça, corpo caindo, mordida, socos na barricada e tábua arrancada novos. Perk comprado: lata abrindo, gole e som próprio de cada um. Eco de sala dentro de casa e de rua fora, ambiente de fundo (dia, noite, praia, interior) e sons distantes (cão, sirene, moto, fogos, helicóptero), coração com pouca vida, respiração cansada, música abaixa no estouro de explosão. **Armas (tiro, recarga, cápsula, troca, ricochete) e explosão continuam com o som de antes, a pedido do dono. Músicas não mudam.**
+- Arquivos principais: tools/patches/v29.52-som.js + tools/patches/v29.52-som/som.js (window.SOM); tools/som/ (sons.py -> sons.json, comfy_gerar.py, processar.py, procedural.py); media/sfx/; QA tools/qa/som.js; prints production/qa/evidence/som-v29.52/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.52, CACHE qz-v29.52
+- Pendências / cuidados: SFX ganhou ctx/buses/prof(id)/duck(v,s); o módulo troca métodos do SFX em tempo de execução (hit, head, zdie, melee, punch, glass, buy, deny, hurt, nail, perk, explode só soma o abafar) e cria SFX.tabua e SFX.zdano; textos: SFX.perk(it.pk.id) na compra de perk, SFX.perk("arma") ao pegar arma, SFX.tabua na barricada, gemido de dano. Chão por tema do cômodo na tabela CHAO do som.js. Para gerar de novo: ComfyUI separado em E:\ComfyUI-QZ (porta 8189, torch cu126 para a GTX 1060), `python comfy_gerar.py --saida bruto2` (euler/80/cfg 5) e `python3 tools/som/processar.py <bruto> media/sfx`. Os brutos ficam fora do repo (zip nos arquivos do projeto). tools/qa/musica-clima.js já falha em 2 checagens de clima na main (não é desta versão). Não testado de ouvido em celular de verdade.
+
 ### v29.51 — 2026-12-21 — galão, tiro e aura do parceiro no multijogador
 - Quem: dono (thread "Corrigir galões, tiros e aura no multijogador")
 - Status: NO AR (PR #85, merge ffa9ef5, 21/12 09:46), publicado com ok do dono
