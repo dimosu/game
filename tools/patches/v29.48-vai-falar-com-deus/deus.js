@@ -7,12 +7,13 @@
    - Esquenta a cada tiro: a ponta do cano vai ficando vermelha, o vermelho sobe até o cano inteiro e sai fumaça.
      Superaqueceu (cerca de 5 s seguidos): trava, solta vapor e só volta quando esfriar.
    - Sprite desenhado por código (pixel art 46x15, contorno #050403) num canvas que é redesenhado a cada quadro
-     com o giro e o calor; sons do Stable Audio 3 em media/deus/: girar (2 s, casa com a espera), disparo em loop
-     contínuo (WebAudio, sem emenda), parar e vapor. */
+     com o giro e o calor; sons do Stable Audio 3 em media/deus/: motor do cano em loop (o tom sobe e desce com
+     o giro), disparo em loop contínuo (WebAudio, sem emenda), chiado de metal quente que cresce com o calor,
+     motor parando (superaquecimento ou munição acabou) e vapor do superaquecimento. */
 const DEUS = (() => {
   const ID = "deus";
   // ammo: recarga das 750 balas com preço fixo (a loja sobe 30% a cada recompra e passaria do teto da carteira)
-  const CFG = { ammo: 8000, spinUp: 2, spinDown: 1.4, heatShot: 1 / 140, cool: 0.22, coolLock: 0.3, unlock: 0.2, loopVol: 0.85 };
+  const CFG = { ammo: 8000, spinUp: 2, spinDown: 1.4, heatShot: 1 / 140, cool: 0.22, coolLock: 0.3, unlock: 0.2, loopVol: 0.85, motorVol: 0.3, heatVol: 0.4 };
   WEAP[ID] = { name: "VAI FALAR COM DEUS", slot: "pri", cat: "special", price: 35000, dmg: 62, rate: 0.035, mag: 750, res: 0, rel: 0.1,
     spread: 0.075, kind: "lmg", pellets: 1, pierce: 1, shake: 2 };
 
@@ -76,59 +77,84 @@ const DEUS = (() => {
   }
   GUNS[ID] = { img: cv, hd: cv2, w: W, h: H, grip: [12, 10], fore: [28, 10], muz: [45, 6], set, name: WEAP[ID].name };
 
-  // ---------- som contínuo do disparo ----------
-  // O arquivo tem o mesmo trecho de ~2 s três vezes seguidas, emendado sem costura; o loop toca só a cópia do meio
+  // ---------- som: duas camadas em loop (motor e disparo) ----------
+  // Cada arquivo tem o mesmo trecho de 2 s três vezes, emendado sem costura; o loop toca só a cópia do meio
   // (loopStart/loopEnd), assim o silêncio que o mp3 põe no começo e no fim nunca entra. Contexto de áudio próprio,
   // volume = Geral x Efeitos do mixer dos AJUSTES.
-  const LOOP = { ac: null, buf: null, src: null, gain: null, ok: false, want: false };
+  //  - motor: toca enquanto o cano gira; o tom (playbackRate) e o volume seguem a velocidade do giro, então ele
+  //    sobe nos 2 s de aceleração, fica por baixo dos tiros e desce quando solta o gatilho.
+  //  - disparo: liga junto com o primeiro tiro e corta quando para de atirar.
+  //  - calor: chiado de metal quente que cresce com o calor do cano (a partir de 25%) e some quando esfria.
+  //  Superaquecer ou acabar a munição faz o motor desacelerar mesmo com o gatilho apertado, com o som de parada.
+  const AU = { ac: null, layers: {} };
   function mixVol() {
     const m = (SAVE.d && SAVE.d.mix) || {};
     return ((m.g == null ? 100 : m.g) / 100) * ((m.e == null ? 100 : m.e) / 100);
   }
-  function loopInit() {
-    if (LOOP.ac || typeof AudioContext === "undefined" && typeof webkitAudioContext === "undefined") return;
-    LOOP.ac = new (window.AudioContext || window.webkitAudioContext)();
-    LOOP.gain = LOOP.ac.createGain();
-    LOOP.gain.gain.value = 0;
-    LOOP.gain.connect(LOOP.ac.destination);
-    fetch("media/deus/sfx-deus-tiro-loop.mp3").then((r) => r.arrayBuffer()).then((ab) => LOOP.ac.decodeAudioData(ab, (b) => { LOOP.buf = b; LOOP.ok = true; }, () => {})).catch(() => {});
-  }
-  function loopSet(on) {
-    if (on) loopInit();
-    if (!LOOP.ok) return;
-    const ac = LOOP.ac, now = ac.currentTime;
-    if (on && !LOOP.src) {
-      if (ac.state === "suspended") ac.resume();
-      const s = ac.createBufferSource(), L = LOOP.buf.duration / 3;
-      s.buffer = LOOP.buf;
-      s.loop = true;
-      s.loopStart = L;
-      s.loopEnd = 2 * L;
-      s.connect(LOOP.gain);
-      s.start(now, L);
-      LOOP.src = s;
-      LOOP.gain.gain.cancelScheduledValues(now);
-      LOOP.gain.gain.setTargetAtTime(CFG.loopVol * mixVol(), now, 0.015);
-    } else if (!on && LOOP.src) {
-      const s = LOOP.src;
-      LOOP.src = null;
-      LOOP.gain.gain.cancelScheduledValues(now);
-      LOOP.gain.gain.setTargetAtTime(0, now, 0.03);
-      try { s.stop(now + 0.2); } catch (e) {}
+  function audioInit() {
+    if (AU.ac || typeof AudioContext === "undefined" && typeof webkitAudioContext === "undefined") return;
+    AU.ac = new (window.AudioContext || window.webkitAudioContext)();
+    for (const k of ["motor", "tiro", "calor"]) {
+      const g = AU.ac.createGain();
+      g.gain.value = 0;
+      if (k === "calor") {  // tira o excesso de agudo do chiado
+        const f = AU.ac.createBiquadFilter();
+        f.type = "lowpass";
+        f.frequency.value = 6500;
+        g.connect(f);
+        f.connect(AU.ac.destination);
+      } else g.connect(AU.ac.destination);
+      const L = AU.layers[k] = { buf: null, src: null, gain: g };
+      fetch("media/deus/sfx-deus-" + k + "-loop.mp3").then((r) => r.arrayBuffer())
+        .then((ab) => AU.ac.decodeAudioData(ab, (b) => { L.buf = b; }, () => {})).catch(() => {});
     }
   }
-  // pausa, menu ou fim de partida: corta o loop mesmo sem passar pelo update da partida
-  setInterval(() => { if (LOOP.src && (S.mode !== "play" || S.t - R.lastShot > 0.15)) loopSet(false); }, 120);
+  // liga/desliga uma camada e ajusta volume e tom (rate)
+  function layer(k, on, vol, rate) {
+    const L = AU.layers[k];
+    if (!L || !L.buf) return;
+    const ac = AU.ac, now = ac.currentTime;
+    if (on) {
+      if (ac.state === "suspended") ac.resume();
+      if (!L.src) {
+        const s = ac.createBufferSource(), d = L.buf.duration / 3;
+        s.buffer = L.buf;
+        s.loop = true;
+        s.loopStart = d;
+        s.loopEnd = 2 * d;
+        s.connect(L.gain);
+        s.start(now, d);
+        L.src = s;
+      }
+      if (rate) L.src.playbackRate.setTargetAtTime(rate, now, 0.04);
+      L.gain.gain.setTargetAtTime(vol * mixVol(), now, k === "tiro" ? 0.015 : 0.05);
+    } else if (L.src) {
+      const s = L.src;
+      L.src = null;
+      L.gain.gain.setTargetAtTime(0, now, 0.03);
+      try { s.stop(now + 0.25); } catch (e) {}
+    }
+  }
+  function sound() {
+    if (!AU.ac) return;
+    const play = S.mode === "play", k = R.spin / CFG.spinUp;  // 0 parado .. 1 rodando no máximo
+    layer("motor", play && R.spin > 0.02, CFG.motorVol * Math.min(1, k * 1.6), 0.45 + 0.55 * k);
+    layer("tiro", play && S.t - R.lastShot < 0.1, CFG.loopVol);
+    const h = (R.heat - 0.25) / 0.75;
+    layer("calor", play && h > 0, CFG.heatVol * Math.min(1, h));
+  }
+  // pausa, menu ou fim de partida: corta os loops mesmo sem passar pelo update da partida
+  setInterval(() => { if (S.mode !== "play") { layer("motor", false); layer("tiro", false); layer("calor", false); } }, 120);
 
   // ---------- giro, tiro e calor ----------
   const R = { spin: 0, rot: 0, heat: 0, lock: false, held: -9, lastShot: -9, wasHeld: false, clickT: -9, smokeT: 0, ph: -1, hv: -1 };
-  function reset() { R.spin = 0; R.rot = 0; R.heat = 0; R.lock = false; R.held = -9; R.lastShot = -9; R.wasHeld = false; try { loopSet(false); } catch (e) {} }
+  function reset() { R.spin = 0; R.rot = 0; R.heat = 0; R.lock = false; R.held = -9; R.lastShot = -9; R.wasHeld = false; R.empty = false; try { layer("motor", false); layer("tiro", false); layer("calor", false); } catch (e) {} }
   const mine = (p) => !!p && p === S.player && curW(p) && curW(p).id === ID;
   const pan = (x) => clamp((x - S.cam.x) / VW * 2 - 1, -1, 1);
   // chamado no começo de fire(): true = ainda não atira (girando ou travada)
   function gate(p) {
     R.held = S.t;
-    loopInit();  // o primeiro toque no gatilho já prepara o áudio (o navegador exige um gesto)
+    audioInit();  // o primeiro toque no gatilho já prepara o áudio (o navegador exige um gesto)
     if (R.lock) {
       if (S.t - R.clickT > 0.7) { R.clickT = S.t; SFX.empty(); }
       return true;
@@ -143,6 +169,7 @@ const DEUS = (() => {
       R.lock = true;
       UI.toast("SUPERAQUECEU! ESPERA ESFRIAR", "#ff5a1e");
       SFX.play("deus_vapor", { pan: pan(p.x), vol: 0.9, cat: "deus_v", max: 1 });
+      SFX.play("deus_para", { pan: pan(p.x), vol: 0.8, cat: "deus_p", max: 1 });  // motor parando
     }
   }
   function update(dt) {
@@ -150,17 +177,16 @@ const DEUS = (() => {
     const held = mine(p) && !p.dead && S.t - R.held < 0.1;
     const firing = S.t - R.lastShot < 0.1;
     // giro
-    if (held && !R.lock) {
-      if (!R.wasHeld && R.spin < 0.2) SFX.play("deus_gira", { pan: pan(p.x), vol: 0.85, cat: "deus_g", max: 1 });
-      R.spin = Math.min(CFG.spinUp, R.spin + dt);
-    } else {
-      if (R.wasHeld && R.spin > 0.6) SFX.play("deus_para", { pan: p ? pan(p.x) : 0, vol: 0.8, cat: "deus_g", max: 1 });
-      R.spin = Math.max(0, R.spin - dt * CFG.spinUp / CFG.spinDown);
-    }
+    // sem munição: o motor para mesmo com o gatilho apertado (com o som de parada uma vez)
+    const empty = mine(p) && curW(p).mag <= 0;
+    if (empty && held && !R.empty && R.spin > 1) SFX.play("deus_para", { pan: pan(p.x), vol: 0.8, cat: "deus_p", max: 1 });
+    R.empty = empty && held;
+    if (held && !R.lock && !empty) R.spin = Math.min(CFG.spinUp, R.spin + dt);
+    else R.spin = Math.max(0, R.spin - dt * CFG.spinUp / CFG.spinDown);
     R.wasHeld = held && !R.lock;
     R.rot += dt * 26 * (R.spin / CFG.spinUp) * (R.spin / CFG.spinUp);
-    // som contínuo dos disparos
-    loopSet(firing && S.mode === "play");
+    // motor (tom segue o giro) e disparo contínuo
+    sound();
     // calor
     if (!firing) R.heat = Math.max(0, R.heat - dt * (R.lock ? CFG.coolLock : CFG.cool));
     if (R.lock && R.heat <= CFG.unlock) { R.lock = false; UI.toast("VAI FALAR COM DEUS ESFRIOU", "#c9d1dc"); }
@@ -192,5 +218,5 @@ const DEUS = (() => {
       return st;
     };
   }
-  return { reset, update, gate, shot, st: R, cfg: CFG, paint, loop: LOOP };
+  return { reset, update, gate, shot, st: R, cfg: CFG, paint, audio: AU };
 })();
