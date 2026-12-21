@@ -1,0 +1,77 @@
+# Registro de updates do Quebrada Z
+
+> ## ⚠️ REGRA OBRIGATÓRIA (vale para TODO Claude e TODA pessoa que mexe neste repositório)
+>
+> 1. **Antes de começar qualquer trabalho:** `git fetch origin main`, trazer a main para a sua branch e **ler este arquivo inteiro**. Ele diz qual é a última versão no ar, o que mudou, que SQL já foi aplicado e o que está pendente.
+> 2. **Toda vez que lançar um update ou subir algo pronto** (abrir PR para publicar, mesclar na main, aplicar SQL, publicar app), **escreva uma entrada nova no topo da lista abaixo, NO MESMO PR, antes de mesclar.** Sem entrada aqui, o PR não está pronto. Nunca pode passar batido.
+> 3. Antes de abrir ou publicar o PR, puxe a main **de novo** e releia este arquivo: se alguém lançou uma versão enquanto você trabalhava, renumere a sua (QZ_VERSION, QZ_NOTE no `index.html` e CACHE no `sw.js`) e ajuste a sua entrada.
+> 4. Se o conflito for com trabalho de outra pessoa, **não sobrescreva**: pare e avise quem pediu o trabalho.
+> 5. Ao mesclar, atualize a entrada de "ABERTO" para "NO AR" com o hash do merge (pode ser no PR seguinte, mas não esqueça).
+
+## Modelo de entrada (copie e preencha)
+
+```
+### vXX.YY — AAAA-MM-DD — título curto
+- Quem: dono | amigo (nome do Claude/thread se quiser)
+- Status: ABERTO (PR #NN, branch tal) | NO AR (merge abc1234) | FECHADO sem publicar
+- O que mudou: 2 a 5 linhas, do jeito que o jogador percebe
+- Arquivos principais: tools/patches/vXX.YY-nome.js, ...
+- SQL: nenhum | supabase/migrations/vXX_YY_nome.sql — PENDENTE (quem aplica: dono) | APLICADO em AAAA-MM-DD
+- Versão: QZ_VERSION XX.YY, CACHE qz-vXX.YY
+- Pendências / cuidados para quem vem depois: ...
+```
+
+---
+
+## Entradas (mais nova primeiro)
+
+### 2026-12-21 — guia de entrada do segundo programador (sem versão de jogo)
+- Quem: dono
+- Status: ABERTO (PR deste arquivo)
+- O que mudou: criados `docs/CONTEXTO-QUEBRADA-Z.md` e este registro; topo do `CLAUDE.md` aponta para os dois. Não muda nada no jogo.
+- SQL: nenhum
+- Versão: não muda (jogo continua 29.44)
+
+### PRs abertos em 21/12/2026 (ainda não estão no ar)
+- **#77 v29.45** — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online. Esperando ok do dono. Sem SQL.
+- **#66 desktop 1.1.0** — launcher do app de PC (novidades, conta, atualização). Esperando ok.
+- **#48** evoluir arma na loja + HUD (antigo, conflita; boa parte já entrou por outros PRs).
+- **#44** termos de uso/LGPD/aceite/baú 18+ (antigo, precisa renumerar e juntar com a main).
+- **#30** foto de perfil com roupa equipada (antigo).
+- Quem pegar qualquer um deles precisa juntar com a main e renumerar para a próxima versão livre.
+
+### v29.44 — 2026-12-19 — hub de armas
+- Status: NO AR (PR #76, merge 28f166b)
+- O que mudou: XP e nível por arma, acessórios da folha no ARMÁRIO (liberam por nível, equipados antes da partida), mesa de upgrade em degraus azul → roxa → dourada → diamante; arma da geladeira sai azul.
+- Arquivos: tools/patches/v29.44-hub-armas.js (+ pasta v29.44-hub-armas/), QA tools/qa/hub-armas.js
+- SQL: nenhum. Versão: QZ_VERSION 29.44, CACHE qz-v29.44
+
+### v29.43 — 2026-12-19 — armas da folha do dono
+- Status: NO AR (PR #74, merge 3d4fc1c)
+- O que mudou: arte da folha de pixel do dono vira o asset das armas, 9 armas novas, AK-74, 6 skins por arma, kits, Estúdio de armas (só admin).
+- Arquivos: tools/armas/ (armas.json + gerar.py), tools/patches/v29.43-armas.js, QA tools/qa/armas.js
+- SQL: v29_43_armas.sql e v29_43_estudio_armas.sql — APLICADOS 19/12
+
+### v29.42 — 2026-12-19 — otimização Android/PC
+- Status: NO AR (PR #75, merge dd429cb)
+- O que mudou: perfil por aparelho, ritmo de quadros pela tela (144 Hz), acentos na fonte de pixel, correções da auditoria.
+- SQL: nenhum
+
+### v29.41 — 2026-12-19 — estúdio v2 + loja do dia
+- Status: NO AR (PR #67, merge b29f625)
+- SQL: v29_31_loja_dia.sql — APLICADO
+
+### v29.40 — 2026-12-17 — controle imersivo
+- Status: NO AR (PR #73, merge 4640c78). Vibração por evento, HUD de botões, ícones Xbox. SQL: nenhum
+
+### v29.38 — 2026-12-16 — zumbi rápido atravessa os lentos
+- Status: NO AR (PR #72, merge 50c3750). SQL: nenhum
+
+### v29.37 / v29.35 / v29.33 / v29.32 — 2026-12-15 — mapas 2.5D
+- Status: NO AR (PRs #71, #70, #69, #68). Adega e depois os 7 mapas em 2.5D, gore, física, portas, zumbi que desmonta, tiro não atravessa parede. Skill `.claude/skills/mapa-25d`, QA tools/qa/mapas-25d.js. SQL: nenhum
+
+### v29.30 — 2026-12-13 — app de computador (Electron, pasta desktop/) — NO AR (PR #65, merge 74201f7)
+### v29.29 — 2026-12-13 — estúdio de pixel (só admin) — NO AR (PR #64), SQL v29_29_estudio.sql APLICADO
+
+### Antes da v29.29
+Todas as migrações em `supabase/migrations/` até a v29_21 já estão aplicadas. O histórico antigo está no `git log` e no `README.md`.
