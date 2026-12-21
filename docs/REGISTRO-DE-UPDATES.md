@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.46 — 2026-12-21 — Ralph, o cachorro parceiro
+- Quem: amigo (Diego)
+- Status: ABERTO (branch claude/v29.46-pet-ralph; feito em cima dos PRs #78 e #79, que precisam entrar antes)
+- O que mudou: o Ralph segue você na partida, late quando vê zumbi e morde quem chega perto (dano baixo: caramelo 20, robô 25, turbo 30, a cada 1,6 s; abate e grana contam como seus). Pula degrau e escada; em outro andar some numa fumacinha e reaparece do seu lado. Escolha em AJUSTES > Cachorro parceiro: Sem cachorro, Caramelo (padrão), Robô ou Turbo (pitbull de olho vermelho).
+- Arquivos principais: tools/patches/v29.46-pet-ralph.js + tools/patches/v29.46-pet-ralph/pet.js; arte e sons em media/pet/ (pixel art 48x32 feita por código; parado, andar, correr, latir, morder).
+- SQL: nenhum. A escolha fica em SAVE.d.pet (igual sangue e desmembramento).
+- Versão: QZ_VERSION 29.46, CACHE qz-v29.46 (a #77 ocupa a 29.45; se ela não entrar antes, renumerar).
+- Pendências / cuidados: no online o pet fica desligado (não vai pela rede). A mordida dá dano e grana: o dono decide se começa ligado (caramelo) ou em "Sem cachorro". Testado à mão no navegador (Adega, noite, solo, as 3 skins); sem script de QA em Playwright ainda.
+
 ### 2026-12-21 — painel de updates da dupla (sem versão de jogo)
 - Quem: dono
 - Status: ABERTO (PR do painel, branch claude/project-thread-0cxbk1)
