@@ -31,7 +31,7 @@
   pre("cartucho", "cartucho");
   const catOf = (k) => CAT[k] || (k.indexOf("tiro_") === 0 ? "tiro" : k.indexOf("perk_") === 0 ? "perk" : k.indexOf("zdano_") === 0 || k.indexOf("zvoz_") === 0 ? "zvoz" : k.indexOf("amb_") === 0 ? "amb" : k.indexOf("longe_") === 0 ? "longe" : "imp");
   // o que carrega logo ao entrar na partida (o resto carrega no primeiro uso)
-  const LOGO = /^(passo_|pouso_|roupa|zpasso_|tiro_|rel_|cartucho|imp_|corpo_cai|expl_|compra|nega|z_mordida|z_barricada|coracao)/;
+  const LOGO = /^(passo_|pouso_|roupa|zpasso_|tiro_|rel_|cartucho|imp_|corpo_cai|desmonta|expl_|compra|nega|z_|coracao|zumbido|dor|cansado|perk_|pega_arma|troca_arma|soco|faca|taco|chute|zdano_)/;
   let ac = null, bus = null, rvRoom = null, rvStreet = null, rvRoomG = null, rvStreetG = null, rvIn = null, ambG = null, earLP = null, sfxIn = null, zIn = null;
 
   // ---------- carga ----------
@@ -248,7 +248,7 @@
     if (z.run) return "corre";
     return "arrasta";
   }
-  const ZSTRIDE = { cao: 30, rasteja: 40, pesado: 60, corre: 44, arrasta: 30 };
+  const ZSTRIDE = { cao: 30, rasteja: 40, pesado: 60, corre: 44, arrasta: 34 };
   function stepZombies(dt) {
     const p = S.player, cx = S.cam.x + VW / 2;
     if (!p) return;
