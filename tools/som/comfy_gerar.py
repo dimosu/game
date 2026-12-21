@@ -1,16 +1,16 @@
 # Gera os sons do Quebrada Z no ComfyUI local (Stable Audio 3 Medium, grafo do template oficial), pela API HTTP.
 # Só biblioteca padrão do Python. Uso: python comfy_gerar.py [--url http://127.0.0.1:8189] [--saida bruto] [--so chave1,chave2]
-# Modelos: checkpoints/stable_audio_3_medium_base.safetensors e text_encoders/t5gemma_b_b_ul2.safetensors (troque com --ckpt/--t5;
+# Padrão v2 (teste A/B 21/12): euler/simple/80 passos/cfg 5, bem menos chiado que lcm/50. Modelos: checkpoints/stable_audio_3_medium_base.safetensors e text_encoders/t5gemma_b_b_ul2.safetensors (troque com --ckpt/--t5;
 # para Stable Audio Open 1.0 use --ckpt stable-audio-open-1.0.safetensors --t5 t5-base.safetensors --sampler dpmpp_3m_sde_gpu --sched exponential). Arquivos saem em <saida>/<chave>_<n>.flac; os que já existem são pulados.
 import json, os, sys, time, uuid, argparse, urllib.request, urllib.parse
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://127.0.0.1:8189")
 ap.add_argument("--saida", default="bruto")
 ap.add_argument("--so", default="")
-ap.add_argument("--passos", type=int, default=50)
-ap.add_argument("--sampler", default="lcm")
+ap.add_argument("--passos", type=int, default=80)
+ap.add_argument("--sampler", default="euler")
 ap.add_argument("--sched", default="simple")
-ap.add_argument("--cfg", type=float, default=7.0)
+ap.add_argument("--cfg", type=float, default=5.0)
 ap.add_argument("--lote", type=int, default=4)
 ap.add_argument("--ckpt", default="stable_audio_3_medium_base.safetensors")
 ap.add_argument("--t5", default="t5gemma_b_b_ul2.safetensors")

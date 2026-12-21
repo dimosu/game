@@ -109,5 +109,18 @@ for k, d in [("longe_cao", "dog barking far away in the night, two barks, distan
              ("longe_heli", "helicopter flying far away, distant rotor")]:
     add(k, 2, 5.0, 5.0, "longe", d + ", field recording")
 
+# v2 (21/12, depois do teste A/B): clipes de 6 s com vários golpes separados, no estilo de biblioteca profissional;
+# o processar.py recorta cada golpe (um clipe rende até 12 variações). Sampler euler, 80 passos, cfg 5.
+GOLPE = ("passo", "zpasso", "imp", "zgolpe")
+import re
+for s_ in S:
+    p = re.sub(r",? ?(one step only|single step|isolated|one shot only|dry)", "", s_["prompt"]).replace("single ", "").strip(", ")
+    if s_["cat"] in GOLPE or s_["key"] == "dor":
+        s_.update(n=2, sec=6.0, prompt="Professional foley sound effects library recording: a series of distinct separate sounds, " + p + ", spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording")
+    elif s_["cat"] in ("amb", "longe"):
+        s_["prompt"] = "Professional field recording: " + p + ", wide stereo, realistic, high fidelity 48kHz recording"
+    else:
+        s_["prompt"] = "Professional sound effects library recording: " + p + ", close-up, realistic, high fidelity 48kHz recording"
+    s_["neg"] = s_["neg"] + ", electronic, lo-fi, noise"
 json.dump(S, open("sons.json", "w"), ensure_ascii=False, indent=1)
 print(len(S), "sons,", sum(s["n"] for s in S), "arquivos,", round(sum(s["n"] * s["sec"] for s in S)), "s gerados")
