@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.50 — 2026-12-21 — compra em popup que sai do objeto, miniaturas iguais na loja e ROJÃO 12 TIROS
+- Quem: dono (thread "Refazer HUD de compra e ajustar loja")
+- Status: ABERTO (PR deste branch, claude/project-thread-vdufhy). Inclui o PR #77 (v29.49) já juntado com a main v29.48: mesclar o #77 antes ou fechar o #77 junto com este.
+- O que mudou: o aviso de compra do topo (que cortava com "..." e não explicava o perk) virou um popup que nasce em cima do próprio objeto (máquina de bebida, arma da parede, porta, geladeira, mesa de upgrade, mercador, barricada, arma no chão), com bico apontando pra ele, texto inteiro (efeito completo do perk, números da arma, o que a mesa melhora), etiquetas, preço e "APERTE E" / "TOQUE AQUI PRA COMPRAR" / "FALTA R$ X". No celular tocar no popup compra, como antes. Na LOJA DA QUEBRADA as miniaturas das armas ficam todas encaixadas na mesma caixa (antes umas gigantes e outras minúsculas). Arma nova só da GELADEIRA: ROJÃO 12 TIROS (fogos coloridos que estouram em área); evolui na mesa/EVOLUIR como as outras e na dourada cada estouro solta 3 estrelinhas, na diamante 5.
+- Arquivos principais: tools/patches/v29.50-hud-compra.js + tools/patches/v29.50-hud-compra/{popup.js,popup.css,rojao.js}; QA tools/qa/hud-compra.js; prints production/qa/evidence/hud-compra-v29.50/
+- SQL: nenhum (R$ da partida).
+- Versão: QZ_VERSION 29.50, CACHE qz-v29.50
+- Pendências / cuidados: o #bAct saiu de dentro do #topC (agora fica em #actPop, posicionado em cima do objeto a cada quadro); o editor de HUD não move mais o aviso. Rojão desenhado por código (não está no atlas: sem skins no ARMÁRIO). Ganchos em tempo de execução: fire(), updateProjs() e explode() embrulhados; texto só no pool da geladeira, WSND, MF_KIND e no desenho dos projéteis. Online não testado em sala real.
+
 ### v29.48 — 2026-12-21 — VAI FALAR COM DEUS (metralhadora giratória)
 - Quem: amigo (Diego)
 - Status: NO AR (PR #82, merge e009c1e, 21/12 06:18)
