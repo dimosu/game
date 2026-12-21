@@ -9,12 +9,13 @@ SR = 44100
 LISTA = {s["key"]: s for s in json.load(open(os.path.join(AQUI, "sons.json"), encoding="utf-8"))}
 PICO = {"amb": -14, "longe": -8}  # o resto vai a -1 dBFS de pico; o jogo dá o volume de cada categoria
 
-def ler(f):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-af", "highpass=f=35", "-f", "f32le", "-"], capture_output=True, check=True)
-    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+def ler(f, ch=1):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", str(ch), "-ar", str(SR), "-af", "highpass=f=35", "-f", "f32le", "-"], capture_output=True, check=True)
+    x = np.frombuffer(r.stdout, dtype=np.float32).copy()
+    return x if ch == 1 else x.reshape(-1, ch)
 
 def grava(x, f, kbps):
-    p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", f"{kbps}k", f],
+    p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(x.shape[1] if x.ndim == 2 else 1), "-i", "-", "-c:a", "libmp3lame", "-b:a", f"{kbps}k", f],
                        input=x.astype(np.float32).tobytes(), check=True)
 
 FATIA = ("passo", "zpasso", "rel", "cartucho", "imp", "tiro", "zgolpe", "ui")
@@ -110,6 +111,14 @@ for s in LISTA.values():
     for i in range(s["n"]):
         f = next((os.path.join(B, f"{s['key']}_{i}{e}") for B in BRUTO_DA[s["key"]] for e in (".flac", ".wav", ".mp3") if os.path.exists(os.path.join(B, f"{s['key']}_{i}{e}"))), None)
         if not f: continue
+        if s["cat"] == "amb":  # ambiente fica estéreo (largura), o resto é mono (o jogo põe no lado certo)
+            st = ler(f, 2)
+            L = trata(st[:, 0].copy(), s)[0]; R = trata(st[:, 1].copy(), s)[0]
+            m = max(np.abs(L).max(), np.abs(R).max()) or 1
+            x = np.stack([L, R], 1) / m * 10 ** (PICO["amb"] / 20)
+            grava(x, os.path.join(SAI, f"{s['key']}_{idx.get(s['key'], 0)}.mp3"), 128)
+            idx[s["key"]] = idx.get(s["key"], 0) + 1
+            continue
         x0 = ler(f)
         if not f.endswith(".wav"): x0 = sem_assobio(x0)  # .wav = procedural (sem assobio); o resto veio de gerador
         for x in trata(x0, s):
