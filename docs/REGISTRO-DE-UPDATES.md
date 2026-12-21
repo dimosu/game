@@ -25,9 +25,18 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.50 — 2026-12-21 — compra em popup que sai do objeto, miniaturas iguais na loja e ROJÃO 12 TIROS
+- Quem: dono (thread "Refazer HUD de compra e ajustar loja")
+- Status: ABERTO (PR #84, branch claude/project-thread-vdufhy), publicado com ok do dono em 21/12 logo depois do #77.
+- O que mudou: o aviso de compra do topo (que cortava com "..." e não explicava o perk) virou um popup que nasce em cima do próprio objeto (máquina de bebida, arma da parede, porta, geladeira, mesa de upgrade, mercador, barricada, arma no chão), com bico apontando pra ele, texto inteiro (efeito completo do perk, números da arma, o que a mesa melhora), etiquetas, preço e "APERTE E" / "TOQUE AQUI PRA COMPRAR" / "FALTA R$ X". No celular tocar no popup compra, como antes. Na LOJA DA QUEBRADA as miniaturas das armas ficam todas encaixadas na mesma caixa (antes umas gigantes e outras minúsculas). Arma nova só da GELADEIRA: ROJÃO 12 TIROS (fogos coloridos que estouram em área); evolui na mesa/EVOLUIR como as outras e na dourada cada estouro solta 3 estrelinhas, na diamante 5.
+- Arquivos principais: tools/patches/v29.50-hud-compra.js + tools/patches/v29.50-hud-compra/{popup.js,popup.css,rojao.js}; QA tools/qa/hud-compra.js; prints production/qa/evidence/hud-compra-v29.50/
+- SQL: nenhum (R$ da partida).
+- Versão: QZ_VERSION 29.50, CACHE qz-v29.50
+- Pendências / cuidados: o #bAct saiu de dentro do #topC (agora fica em #actPop, posicionado em cima do objeto a cada quadro); o editor de HUD não move mais o aviso. Rojão desenhado por código (não está no atlas: sem skins no ARMÁRIO). Ganchos em tempo de execução: fire(), updateProjs() e explode() embrulhados; texto só no pool da geladeira, WSND, MF_KIND e no desenho dos projéteis. Online não testado em sala real.
+
 ### v29.49 — 2026-12-21 — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online
 - Quem: dono (thread "Limpar personagem da prévia do estúdio")
-- Status: ABERTO (PR #77, branch claude/project-thread-drkabp)
+- Status: NO AR (PR #77, merge b6dc6ac, 21/12 09:31)
 - O que mudou: no ESTÚDIO o boneco da prévia veste só regata e bermuda, descalço (antes usava chapéu, óculos e roupa do jogador por cima do desenho). Na LOJA DA QUEBRADA: botão ARMÁRIO embaixo de SEU EQUIPAMENTO abre o armário por cima da loja (VOLTAR/ESC voltam pra loja; sozinho o relógio da pausa para; no online fecha junto com a loja; sem Estúdio de armas dentro da partida). Aba EVOLUIR: as armas que você tem sobem de cor pelo mesmo preço da mesa de upgrade (ARM.mesaPreco), sem a alta de 30% da loja nem lábia. Online: cada um manda as skins de arma equipadas (mensagem "wsk") e o parceiro aparece com as skins DELE (antes aparecia com as suas).
 - Arquivos principais: tools/patches/v29.45-armario-na-loja.js (nome antigo, roda depois do v29.44), eqBase/EQ_LIMPO no estúdio, tools/qa/armario-loja.js, checagem nova em tools/qa/multi.js
 - SQL: nenhum. (Fora do PR, 2026-12-21: com pedido do dono, o perfil Norduk ganhou todas as skins em items_owned, source 'admin'.)

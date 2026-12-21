@@ -2516,6 +2516,48 @@ body.stuOn #stuOpen{display:none}
 #armScr .arInfo span:first-child b { color: #ffcf3a; }
 </style>
 <style id="qzBuffsCss">#qzBuffs{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);display:none;gap:10px;z-index:30;pointer-events:none;font:12px Pixelzone,monospace;letter-spacing:1px}#qzBuffs b{background:rgba(13,11,20,.78);border:1px solid #2d2a3c;padding:2px 7px;text-shadow:1px 1px 0 #000}</style>
+<style id="hudCompraCss">
+/* ==== HUD DE COMPRA v29.50: popup que sai do objeto ==== */
+#actPop{position:absolute;left:50%;top:120px;width:0;height:0;z-index:3;pointer-events:none}
+#actPop #bAct{position:absolute!important;left:0!important;top:auto!important;bottom:12px;transform:translateX(-50%)!important;
+  --ac:#ffb15a;--tx:0px;display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"ic tx" "ds ds" "ch ch" "ft ft";
+  width:max-content;max-width:min(300px,78vw);min-width:200px;padding:0;gap:0;overflow:visible!important;
+  background:linear-gradient(180deg,rgba(26,21,36,.97),rgba(12,10,18,.97));border:2px solid var(--ac)!important;border-radius:10px;
+  box-shadow:0 0 0 2px #000,0 0 18px color-mix(in srgb,var(--ac) 40%,transparent),0 8px 18px rgba(0,0,0,.55)!important;
+  color:#fff;text-align:left;pointer-events:auto;cursor:pointer;animation:none;filter:none;zoom:var(--auto,1);transform-origin:50% 100%}
+#actPop #bAct.hidden{display:none!important}
+#actPop #bAct.pop{animation:apIn .26s cubic-bezier(.2,1.5,.4,1)}
+@keyframes apIn{0%{opacity:0;scale:.55;translate:0 14px}100%{opacity:1;scale:1;translate:0 0}}
+#actPop #bAct.on{filter:brightness(1.15)}
+#actPop #bAct .ai{grid-area:ic;align-self:stretch;display:grid;place-items:center;min-width:52px;padding:6px 8px;border:0!important;border-right:1px solid color-mix(in srgb,var(--ac) 45%,transparent)!important;
+  background:color-mix(in srgb,var(--ac) 16%,transparent)!important;border-radius:8px 0 0 0;box-shadow:none!important}
+#actPop #bAct .at{grid-area:tx;padding:6px 10px 4px!important;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+#actPop #bAct .at small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10.5px!important;line-height:1.2;color:color-mix(in srgb,var(--ac) 70%,#fff)!important;letter-spacing:.6px}
+#actPop #bAct .at b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:16px!important;line-height:1.15;color:#fff}
+#actPop #bAct .adesc{grid-area:ds;display:block;padding:6px 10px 2px;font:600 12.5px/1.3 var(--fs);color:#e4dcef;white-space:normal;text-wrap:pretty}
+#actPop #bAct .achips{grid-area:ch;display:flex;flex-wrap:wrap;gap:4px;padding:5px 10px 2px}
+#actPop #bAct .achips i{font:800 10px/1 var(--fs);font-style:normal;letter-spacing:.4px;padding:3px 6px;border-radius:4px;color:#fff;
+  background:color-mix(in srgb,var(--ac) 22%,#14101c);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent)}
+#actPop #bAct .afoot{grid-area:ft;display:flex;align-items:center;gap:8px;margin-top:6px;padding:5px 6px 5px 10px;background:rgba(0,0,0,.42);border-top:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:0 0 8px 8px}
+#actPop #bAct .aprice{font:900 17px/1 var(--fs);color:#ffd84a;text-shadow:0 2px 0 #000}
+#actPop #bAct .aprice.poor{color:#ff6b5e}
+#actPop #bAct .astat{margin-left:auto;font:800 11px/1 var(--fs);letter-spacing:.5px;color:#fff;padding:5px 8px;border-radius:5px;background:color-mix(in srgb,var(--ac) 30%,#000);white-space:nowrap}
+#actPop #bAct .astat .no{color:#ff8a7e;font-weight:900}
+#actPop #bAct.poor .astat{background:rgba(120,20,20,.55)}
+#actPop #bAct .akey{font:900 11px/1 var(--fs);font-style:normal;display:inline-block;min-width:16px;padding:2px 4px;margin:0 2px;border-radius:4px;background:#fff;color:#1a0d00;text-align:center}
+#actPop #bAct .atail{position:absolute;left:calc(50% + var(--tx));bottom:-11px;width:0;height:0;translate:-50% 0;border:9px solid transparent;border-top:10px solid var(--ac);border-bottom:0;filter:drop-shadow(0 2px 0 #000)}
+#actPop #bAct.below .atail{display:none}
+#actPop #bAct .ap,#actPop #bAct>kbd{display:none!important}
+body.gpOn #actPop #bAct::after{display:none!important}
+#actPop #bAct.hold .at b::after{background:var(--ac)}
+#actPop.edit #bAct{bottom:auto;top:0}
+@media (max-height:500px){#actPop #bAct{max-width:min(250px,62vw);min-width:170px}#actPop #bAct .adesc{font-size:11px;padding-top:4px}#actPop #bAct .at b{font-size:14px!important}
+  #actPop #bAct .achips i{font-size:9px;padding:2px 5px}#actPop #bAct .aprice{font-size:15px}#actPop #bAct .astat{font-size:10px}}
+@media (prefers-reduced-motion:reduce){#actPop #bAct.pop{animation:none}}
+/* loja da partida: miniaturas no mesmo tamanho (a arte de cada arma tem tamanho diferente) */
+#shGrid .shCard .ci{overflow:hidden}
+#shGrid .shCard .ci canvas.fit{max-width:none!important;image-rendering:pixelated}
+</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -2982,8 +3024,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.49';
-const QZ_NOTE='ARMÁRIO e EVOLUIR dentro da loja da partida; parceiro do online aparece com as skins de arma dele';
+const QZ_VERSION='29.50';
+const QZ_NOTE='Compra nova: o aviso sai da máquina, da arma e da porta e explica tudo; ROJÃO 12 TIROS na geladeira';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -3671,6 +3713,7 @@ const SFX = /* @__PURE__ */ (() => {
     tatica: "spas",
     g36: "carbine",
     bazuca: "rocket",
+    rojao: "rocket",
     deagle: "heavy",
     smg: "smg",
     uzi: "smg",
@@ -18236,7 +18279,7 @@ function updateBox(dt) {
       b.state = "ready";
       b.t = 0;
       const own = S.player.ws.filter(Boolean).map((w2) => w2.id);
-      const pool = ["spas", "uzi", "p90", "rifle", "m4", "aug", "scar", "awp", "m249", "m60", "barrett", "rocket", "ray", "deagle", "fiveseven", "g36", "mp5", "pump", "tatica", "bazuca"].filter((x) => !own.includes(x));
+      const pool = ["spas", "uzi", "p90", "rifle", "m4", "aug", "scar", "awp", "m249", "m60", "barrett", "rocket", "ray", "deagle", "fiveseven", "g36", "mp5", "pump", "tatica", "bazuca", "rojao", "rojao"].filter((x) => !own.includes(x));
       b.w = pick(pool.length ? pool : ["rifle"]);
       b.rk = "blue";
       if (b.rk !== "blue") {
@@ -26373,7 +26416,9 @@ function render() {
   if (S.player) drawPlayer(g, S.player);
   COOP.drawTags(g);
   ONL.drawSays(g);
+  if (window.ROJAO) ROJAO.draw(g);
   for (const q of S.projs) {
+    if (q.k === "fogo") continue;
     if (q.k === "rocket") {
       g.save();
       g.translate(q.x, q.y);
@@ -27646,6 +27691,7 @@ const MF_KIND = {
   tatica: "shotgun",
   g36: "rifle",
   bazuca: "rocket",
+  rojao: "rocket",
   deagle: "magnum",
   smg: "smg",
   uzi: "smg",
@@ -42261,6 +42307,367 @@ const DEUS = (() => {
     }
     try { return dp0.apply(this, arguments); } finally { for (const k in bak) GUNS[k] = bak[k]; }
   };
+})();
+</script>
+<script>
+/* ==== ROJÃO 12 TIROS v29.50 ==== arma da GELADEIRA (não está na loja nem na parede).
+   - 12 rojões por pente (14 na roxa, 16 na dourada/diamante), saem em leque rápido, sobem um pouco
+     balançando e estouram em fogos coloridos que machucam quem está em volta (dano em área menor que o RPG,
+     sem tremedeira nem clarão de tela a cada tiro).
+   - Evolui igual às outras (mesa de upgrade e aba EVOLUIR da loja): azul -> roxa -> dourada -> diamante.
+     Além do dano e do pente: na DOURADA cada estouro solta 3 estrelinhas que estouram de novo; na DIAMANTE, 5.
+   - Sprite desenhado por código (pixel art 40x14, contorno #050403): feixe de 12 canudos de papel vermelho
+     com faixa branca e estrela dourada, coronha e cabo de madeira, pavio na traseira. */
+const ROJAO = (() => {
+  const ID = "rojao";
+  const CFG = { r: 46, sub: 30, subFrac: 0.4, speed: 330, wob: 26, life: 1.5, self: 8 };
+  WEAP[ID] = { name: "ROJÃO 12 TIROS", slot: "pri", cat: "box", price: 0, dmg: 260, rate: 0.17, mag: 12, res: 48, rel: 3.2,
+    spread: 0.06, kind: "rocket", pellets: 1, proj: "fogo", shake: 2, splash: 1 };
+  // ---------- sprite ----------
+  const W = 40, H = 14;
+  const cv = document.createElement("canvas"), cv2 = document.createElement("canvas");
+  cv.width = W; cv.height = H; cv2.width = W * 2; cv2.height = H * 2;
+  const g1 = cv.getContext("2d"), g2 = cv2.getContext("2d");
+  const px = (x, y, w, h, c) => { g1.fillStyle = c; g1.fillRect(x, y, w, h); g2.fillStyle = c; g2.fillRect(x * 2, y * 2, w * 2, h * 2); };
+  {
+    const O = "#050403", R = "#c0262a", RL = "#e8473a", RD = "#7a1418", WH = "#f2ede2", WD = "#b8b0a0", GO = "#ffcf3a", GD = "#b08a1a";
+    const WO = "#8a5a2a", WL = "#b07a3a", WK = "#5a3a1a", ME = "#5d6478", ML = "#9aa5b0";
+    // coronha de madeira
+    px(0, 4, 13, 5, O); px(1, 5, 11, 3, WO); px(1, 5, 11, 1, WL); px(1, 7, 11, 1, WK); px(0, 4, 2, 5, O); px(1, 5, 1, 3, "#2a1a10");
+    // pavio enrolado saindo da traseira
+    px(9, 1, 1, 3, "#d8c070"); px(10, 0, 2, 1, "#d8c070"); px(12, 1, 1, 1, "#ffcf3a");
+    // feixe de canudos (3 fileiras de 4 = 12 tiros)
+    px(12, 0, 27, 12, O);
+    for (const [y0, base, lit, dark] of [[1, R, RL, RD], [4, R, RL, RD], [8, R, RL, RD]]) {
+      px(13, y0, 25, 3, base); px(13, y0, 25, 1, lit); px(13, y0 + 2, 25, 1, dark);
+    }
+    px(13, 7, 25, 1, O);
+    // faixas de papel branco e etiqueta com estrela
+    for (const x of [17, 31]) { px(x, 1, 2, 10, WH); px(x + 1, 1, 1, 10, WD); }
+    px(22, 3, 6, 6, GD); px(23, 4, 4, 4, GO); px(24, 3, 2, 6, GO); px(22, 5, 6, 2, GO); px(24, 5, 2, 2, "#fff6c0");
+    // anel de metal traseiro e boca com os 12 furos
+    px(13, 1, 1, 10, ME); px(14, 1, 1, 10, ML);
+    px(38, 0, 2, 12, O); for (const y of [2, 5, 9]) px(39, y, 1, 1, "#3a2420");
+    // cabo e gatilho
+    px(15, 11, 5, 3, O); px(16, 11, 3, 2, WO); px(16, 11, 3, 1, WL); px(20, 11, 1, 2, O);
+  }
+  const set = new Set();
+  {
+    const d = g1.getImageData(0, 0, W, H).data;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (d[(j * W + i) * 4 + 3] > 40) set.add(i + "," + j);
+  }
+  const reg = () => { GUNS[ID] = { img: cv, hd: cv2, w: W, h: H, grip: [17, 12], fore: [27, 11], muz: [39, 5], set, name: WEAP[ID].name }; };
+  reg();
+  if (typeof initGuns === "function") { const ig = initGuns; initGuns = function () { const r = ig.apply(this, arguments); reg(); return r; }; }
+
+  // ---------- projétil e estouro ----------
+  const CORES = ["#ff3d8b", "#3ee6ff", "#7dff6a", "#ffcf3a", "#c070ff", "#ff7a2a"];
+  const pick2 = (a) => a[(Math.random() * a.length) | 0];
+  function estouro(x, y, dmg, col, r, rk, sub) {
+    // fogos: anel de faíscas na cor do rojão + branco, luz colorida, som de estouro curto
+    const n = sub ? 12 : 22;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.2, v = (sub ? 90 : 150) + Math.random() * 60;
+      S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: 0.55 + Math.random() * 0.3, max: 0.85, col: i % 3 ? col : "#fff", sz: 1, g: 160 });
+    }
+    S.dyn.push({ x, y, r: r * 2.2, c: col, i: 1, life: 0.25 });
+    try { SFX.explode((x - S.cam.x) / VW * 2 - 1, true); } catch (e) {}
+    S.cam.shake = Math.max(S.cam.shake, sub ? 1 : 2.5);
+    S.dmgRk = rk;
+    for (const z of S.zs) {
+      if (z.state === "dead") continue;
+      const d = Math.hypot(z.x - x, z.y - z.h / 2 - y);
+      if (d < r) hurtZ(z, dmg * (1 - (d / r) * (1 - CONFIG.explosives.edge)), false, "boom", Math.sign(z.x - x) || 1);
+    }
+    S.dmgRk = void 0;
+    for (const o of S.dynp) if (o.alive && Math.hypot(o.x - x, o.y - o.h / 2 - y) < r * 0.7 + o.w / 2) dynHit(o, 1, x);
+    const p = S.player;
+    if (!sub && p && !p.dead && Math.hypot(p.x - x, p.y - 30 - y) < r * 0.45) hurtPlayer(CFG.self, (Math.sign(p.x - x) || 1) * 90);
+    // evolução: dourada solta 3 estrelinhas, diamante 5
+    const ns = sub ? 0 : rk === "diamond" ? 5 : rk === "gold" ? 3 : 0;
+    for (let i = 0; i < ns; i++) S.fogoSub.push({ x, y, vx: (Math.random() - 0.5) * 220, vy: -80 - Math.random() * 120, t: 0.3 + Math.random() * 0.25, dmg: dmg * CFG.subFrac, col: pick2(CORES), rk });
+  }
+  function update(dt) {
+    if (!S.fogoSub) S.fogoSub = [];
+    for (const q of S.projs) {
+      if (q.k !== "fogo") continue;
+      if (!q.col) { q.col = pick2(CORES); q.ph = Math.random() * 6; q.dmgF = q.dmg; q.dmg = 0; q.k = "fogo"; }
+      q.ph += dt * 14;
+      q.vy += (Math.sin(q.ph) * CFG.wob - 40) * dt; // balança e sobe de leve
+      S.parts.push({ x: q.x, y: q.y, vx: -q.vx * 0.05 + (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20, life: 0.35, max: 0.35, col: Math.random() < 0.5 ? q.col : "#ffe08a", sz: 1, g: 60 });
+    }
+    for (const s of S.fogoSub) {
+      s.t -= dt; s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      S.parts.push({ x: s.x, y: s.y, vx: 0, vy: 0, life: 0.2, max: 0.2, col: s.col, sz: 1, g: 0 });
+      if (s.t <= 0) { s.dead = 1; estouro(s.x, s.y, s.dmg, s.col, CFG.sub, s.rk, 1); }
+    }
+    S.fogoSub = S.fogoSub.filter((s) => !s.dead);
+  }
+  // updateProjs trata qualquer projétil que não é "rocket" como raio de plasma; o rojão vira "rocket" só na hora de
+  // andar/bater (gravidade e rastro de lá), e o estouro de RPG é trocado pelo de fogos
+  if (typeof updateProjs === "function") {
+    const up0 = updateProjs;
+    updateProjs = function (dt) {
+      update(dt);
+      const meus = S.projs.filter((q) => q.k === "fogo");
+      for (const q of meus) { q.k = "rocket"; q.fogo = 1; q.dmg = 0; }
+      const ex0 = explode;
+      explode = function (x, y, r, dmg, pd) {
+        const q = meus.find((m) => m.dead && !m.boomed && Math.abs(m.x - x) < 0.01 && Math.abs(m.y - y) < 0.01);
+        if (q) { q.boomed = 1; return estouro(x, y, q.dmgF, q.col, CFG.r, q.rk, 0); }
+        return ex0.apply(this, arguments);
+      };
+      try { up0.apply(this, arguments); } finally { explode = ex0; for (const q of meus) if (!q.dead) q.k = "fogo"; }
+    };
+  }
+  // o tiro sai com a velocidade do rojão (o jogo usa 640 pra qualquer projétil que não é "rocket")
+  if (typeof fire === "function") {
+    const f0 = fire;
+    fire = function () {
+      const n0 = S.projs.length, r = f0.apply(this, arguments);
+      for (let i = n0; i < S.projs.length; i++) {
+        const q = S.projs[i];
+        if (q.k !== "fogo") continue;
+        const a = Math.atan2(q.vy, q.vx);
+        q.vx = Math.cos(a) * CFG.speed; q.vy = Math.sin(a) * CFG.speed; q.life = CFG.life;
+      }
+      return r;
+    };
+  }
+  // desenho do rojão em voo: varinha + cabeça colorida brilhando
+  function draw(g) {
+    for (const q of S.projs) {
+      if (q.k !== "fogo" || !q.col) continue;
+      g.save(); g.translate(q.x, q.y); g.rotate(Math.atan2(q.vy, q.vx));
+      P.r(g, -9, 0, 7, 1, "#c9a46a"); P.r(g, -3, -1, 5, 3, "#c0262a"); P.r(g, 2, -1, 2, 3, q.col); P.r(g, 3, 0, 1, 1, "#fff");
+      g.restore();
+    }
+    for (const s of S.fogoSub || []) { P.r(g, s.x - 1, s.y - 1, 2, 2, s.col); }
+  }
+  return { ID, CFG, draw, estouro };
+})();
+window.ROJAO = ROJAO;
+
+/* ==== HUD DE COMPRA v29.50 ====
+   O aviso de compra deixa de ser uma faixa cortada com "..." no topo da tela e vira um POPUP que sai do próprio objeto:
+   da máquina de bebida, da arma na parede, da porta, da geladeira, da mesa de upgrade, do mercador, da barricada.
+   - O cartão nasce em cima do objeto (com um bico apontando pra ele) e acompanha a câmera.
+   - Mostra o texto inteiro: nome, o que faz (efeito completo do perk, números da arma, o que a porta libera...),
+     etiquetas curtas (VIDA +60%, 2 ARMAS...), o preço e uma linha de situação: "APERTE E", "TOQUE AQUI PRA COMPRAR",
+     "FALTA R$ 300", "JÁ TEM".
+   - Continua sendo o mesmo botão #bAct: no celular tocar no popup compra/usa, como antes.
+   - Cor da borda = cor do objeto (cor da bebida, cor da raridade da arma, laranja nas portas, azul na geladeira).
+   - Editor de HUD: enquanto edita, o popup fica parado no topo (o editor mexe só no bloco do topo). */
+const BUYPOP = (() => {
+  const b = document.getElementById("bAct"), hud = document.getElementById("hud"), cv = document.getElementById("game");
+  if (!b || !hud || !cv) return null;
+  // casca: âncora sem tamanho, posicionada em px no espaço do HUD; o cartão fica dentro, centrado e por cima dela
+  const anc = document.createElement("div");
+  anc.id = "actPop";
+  hud.append(anc);
+  anc.append(b);
+  b.insertAdjacentHTML("beforeend",
+    '<span class="adesc"></span><span class="achips"></span>' +
+    '<span class="afoot"><span class="aprice"></span><span class="astat"></span></span><span class="atail"></span>');
+  const $d = b.querySelector(".adesc"), $c = b.querySelector(".achips"), $p = b.querySelector(".aprice"), $s = b.querySelector(".astat");
+  const fmt = (v) => "R$ " + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const pct = (a) => (a >= 1 ? "+" : "") + Math.round((a - 1) * 100) + "%";
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- texto de cada tipo de objeto ----------
+  function rankDelta(de, para) {
+    const A = RANKS[de || "blue"], B = RANKS[para];
+    const out = ["DANO " + pct(B.dmg / A.dmg)];
+    if ((B.mag || 1) > (A.mag || 1)) out.push("PENTE " + pct((B.mag || 1) / (A.mag || 1)));
+    if ((B.rel || 1) < (A.rel || 1)) out.push("RECARGA " + pct((B.rel || 1) / (A.rel || 1)));
+    if ((B.pierce || 0) > (A.pierce || 0)) out.push("ATRAVESSA +" + ((B.pierce || 0) - (A.pierce || 0)));
+    return out;
+  }
+  function gunChips(id, rk) {
+    const W = WEAP[id], st = wst({ id, rk: rk || "white" });
+    const out = ["DANO " + Math.round(st.dmg) + (W.pellets > 1 ? " x" + W.pellets : ""), "PENTE " + st.mag, Math.round(60 / st.rate) + " TIROS/MIN"];
+    if (W.splash || W.proj === "rocket" || W.proj === "fogo") out.push("EXPLODE");
+    if (st.pierce) out.push("ATRAVESSA " + st.pierce);
+    return out;
+  }
+  const KIND = { pistol: "PISTOLA", smg: "SUBMETRALHADORA", shotgun: "ESCOPETA", rifle: "FUZIL", sniper: "PRECISÃO", lmg: "METRALHADORA PESADA", rocket: "LANÇADOR", ray: "ARMA ESTRANHA" };
+  function extra(it, ai) {
+    const p = S.player, k = it.k, o = { desc: "", chips: [], acc: "#ffb15a", own: 0, tip: "" };
+    if (k === "perk") {
+      const P = PERKS[it.pk.id], n = Object.keys(PERKS).filter((x) => p.perks[x]).length;
+      o.desc = "Efeito: " + P.desc + ". Vale até você cair.";
+      o.chips = [P.fx, "BEBIDAS " + n + "/" + Object.keys(PERKS).length];
+      o.acc = P.glow || P.col;
+      o.top = "MÁQUINA DE BEBIDA";
+    } else if (k === "buy") {
+      const id = it.b.w, own = owns(id), W = WEAP[id];
+      if (own) {
+        o.desc = "Você já tem essa. Compra só a munição: enche o pente e a reserva.";
+        o.chips = ["MUNIÇÃO CHEIA"];
+      } else {
+        const sl = W.slot === "sec" ? 0 : 1, r = p.ws[sl];
+        o.desc = (KIND[W.kind] || "ARMA") + " da parede, sai BRANCA. " + (r && r.id !== id ? "Troca pela " + WEAP[r.id].name + " que está na mão." : "Evolui na mesa de upgrade.");
+        o.chips = gunChips(id, "white");
+      }
+      o.acc = RANKS.white.c;
+      o.top = own ? "MUNIÇÃO DA PAREDE" : "ARMA DA PAREDE";
+    } else if (k === "door") {
+      o.desc = "Paga uma vez e a passagem fica aberta pro resto da partida. Mais espaço, mais janelas de zumbi.";
+      o.acc = "#ffb15a";
+    } else if (k === "box") {
+      if (S.box.state === "ready") {
+        o.desc = "Saiu da geladeira! Pega antes de sumir (" + Math.max(0, Math.ceil(9 - S.box.t)) + " s).";
+        o.chips = gunChips(S.box.w, S.box.rk);
+        o.acc = RANKS[S.box.rk || "blue"].c;
+      } else {
+        o.desc = "Sorteia uma arma pesada que a loja não vende: ROJÃO 12 TIROS, GAMBIARRA, RPG-7, BAZUCA, M60... Sai AZUL e evolui na mesa.";
+        o.chips = ["SORTEIO", "SAI AZUL"];
+        o.acc = "#3ea6ff";
+      }
+    } else if (k === "pap") {
+      const w = typeof curW === "function" ? curW() : null;
+      if (w && ai.rk && /^EVOLUIR/.test(ai.main || "")) {
+        o.desc = "Sua " + WEAP[w.id].name + " sobe de " + RANKS[w.rk || "blue"].n + " pra " + RANKS[ai.rk].n + " e volta com a munição cheia.";
+        o.chips = rankDelta(w.rk, ai.rk);
+        o.acc = RANKS[ai.rk].c;
+      } else if (ai.rk === "diamond") {
+        o.desc = "Arma diamante já está no máximo: aqui ela recarrega com munição diamante.";
+        o.acc = RANKS.diamond.c;
+      } else {
+        o.desc = "Empunhe uma arma pra evoluir: azul → roxa → dourada → diamante. Cada degrau dá mais dano.";
+        o.acc = "#ffcf3a";
+      }
+    } else if (k === "shop") {
+      o.desc = S.buyPhase.active ? "Armas, munição, colete, granadas e EVOLUIR. Só abre na pausa entre as ondas." : "O mercador só abre na pausa entre as ondas.";
+      o.acc = "#7dff6a";
+    } else if (k === "bar") {
+      o.desc = "Segure pra pregar tábua na janela. Cada tábua segura os zumbis e paga R$ 10 (até o limite da janela).";
+      o.acc = "#c9a46a";
+    } else if (k === "revive") {
+      o.desc = "Segure perto do parceiro até a barra encher pra ele voltar pra briga.";
+      o.acc = "#7dff6a";
+    } else if (k === "item") {
+      const g = it.sel;
+      o.desc = "Arma no chão. " + (ai.top || "");
+      o.chips = gunChips(g.id, g.rk);
+      o.acc = RANKS[g.rk || "white"].c;
+    }
+    return o;
+  }
+
+  // ---------- onde fica o objeto (ponto de cima dele, em coordenadas do mundo) ----------
+  function anchor(it) {
+    const p = S.player, m = M(), k = it.k;
+    try {
+      if (k === "perk") return [it.pk.x + 14, it.pk.y - 96];
+      if (k === "buy") return [it.b.x, (it.b.cy != null ? it.b.cy : it.b.y - 60) - 9];
+      if (k === "door") return [it.d.x, it.d.y - (G0 - DOORTOP) - 10];
+      if (k === "box") return [m.box.x + BOX_W / 2, m.box.y - BOX_H - 6];
+      if (k === "pap") return [papX() + 28, G0 - 58];
+      if (k === "shop") return [S.stall.x + 40, G0 - 96];
+      if (k === "bar") return [it.b.x + (it.b.dir ? it.b.dir * 12 : 0), it.b.y - (it.b.h || 44) - 6];
+      if (k === "revive") return [it.b.x, it.b.y - 62];
+      if (k === "item") return [it.sel.x, it.sel.y - 16];
+    } catch (e) {}
+    return [p.x, p.y - 72];
+  }
+
+  // ---------- desenho ----------
+  let lastK = "", pos = null, fresh = 1, lastIt = null;
+  function keyLabel() {
+    const bd = document.body;
+    if (bd.classList.contains("gpOn")) return bd.classList.contains("gpXb") ? "X" : "□";
+    return "E";
+  }
+  function render(it, ai) {
+    const p = S.player, o = extra(it, ai), price = typeof ai.price === "number" ? ai.price : null;
+    const touch = !!S.input.touch, poor = price != null && p.cash < price;
+    let stat;
+    if (ai.hold) stat = touch ? "SEGURE AQUI" : 'SEGURE <i class="akey">' + keyLabel() + "</i>";
+    else if (poor) stat = '<b class="no">FALTA ' + fmt(price - p.cash) + "</b>";
+    else if (price != null) stat = touch ? "TOQUE AQUI PRA COMPRAR" : 'APERTE <i class="akey">' + keyLabel() + "</i> PRA COMPRAR";
+    else stat = touch ? "TOQUE AQUI" : 'APERTE <i class="akey">' + keyLabel() + "</i>";
+    const key = [it.k, ai.main, ai.top, price, poor, stat, o.desc, o.chips.join("|")].join("~");
+    b.style.setProperty("--ac", o.acc);
+    if (key === lastK) return;
+    lastK = key;
+    if (o.top) b.querySelector("small").textContent = o.top;
+    $d.textContent = o.desc;
+    $d.style.display = o.desc ? "" : "none";
+    $c.innerHTML = o.chips.map((t) => "<i>" + esc(t) + "</i>").join("");
+    $c.style.display = o.chips.length ? "" : "none";
+    $p.innerHTML = price != null ? (price ? fmt(price) : "GRÁTIS") : ai.price ? esc(ai.price) : "";
+    $p.style.display = $p.innerHTML ? "" : "none";
+    $p.classList.toggle("poor", poor);
+    $s.innerHTML = stat;
+    b.classList.toggle("poor", poor);
+  }
+  // mundo -> px dentro do HUD (vale com a tela girada do ROTL e com o deslocamento vertical do VIEW)
+  function toHud(wx, wy) {
+    const rc = typeof rectL === "function" ? rectL(cv) : cv.getBoundingClientRect(), rh = typeof rectL === "function" ? rectL(hud) : hud.getBoundingClientRect();
+    const cx = S.camX != null ? S.camX : S.cam.x;
+    return [rc.left - rh.left + (wx - cx) * rc.width / VW, rc.top - rh.top + wy * rc.height / VH, rh.width, rh.height];
+  }
+  function tick() {
+    requestAnimationFrame(tick);
+    if (b.classList.contains("hidden") || !S.player || S.mode !== "play") { lastIt = null; fresh = 1; return; }
+    if (document.body.classList.contains("hudEditing")) { anc.classList.add("edit"); anc.style.left = "50%"; anc.style.top = "86px"; return; }
+    anc.classList.remove("edit");
+    const it = S.near;
+    if (!it) return;
+    let ai = null;
+    try { ai = actInfo(it); } catch (e) {}
+    if (!ai) return;
+    try { render(it, ai); } catch (e) {}
+    const [wx, wy] = anchor(it);
+    const [x, y, W] = toHud(wx, wy);
+    // muda de objeto: o popup nasce de novo em cima dele (animação de saída da máquina)
+    const same = lastIt && lastIt.k === it.k && (lastIt.pk || lastIt.b || lastIt.d || lastIt.sel) === (it.pk || it.b || it.d || it.sel);
+    if (!same) { fresh = 1; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+    lastIt = it;
+    if (fresh || !pos) pos = [x, y];
+    else { pos[0] += (x - pos[0]) * 0.35; pos[1] += (y - pos[1]) * 0.35; }
+    fresh = 0;
+    // não deixa o cartão sair da tela: segura dentro e o bico continua apontando pro objeto
+    const bw = b.offsetWidth * (parseFloat(getComputedStyle(b).zoom) || 1), bh = b.offsetHeight * (parseFloat(getComputedStyle(b).zoom) || 1);
+    const m = 8, cx = Math.max(m + bw / 2, Math.min(W - m - bw / 2, pos[0]));
+    const z0 = parseFloat(getComputedStyle(b).zoom) || 1, cy = Math.max(bh + 14 * z0 + m, pos[1]);
+    anc.style.left = Math.round(cx) + "px";
+    anc.style.top = Math.round(cy) + "px";
+    const z = parseFloat(getComputedStyle(b).zoom) || 1;
+    b.style.setProperty("--tx", Math.round(Math.max(-bw / 2 + 14, Math.min(bw / 2 - 14, pos[0] - cx)) / z) + "px");
+    b.classList.toggle("below", cy > pos[1] + 2);
+  }
+  requestAnimationFrame(tick);
+  return { extra, anchor, toHud, el: b, anc };
+})();
+window.BUYPOP = BUYPOP;
+
+/* ==== LOJA DA PARTIDA v29.50: miniaturas no mesmo tamanho ====
+   Antes cada arma era desenhada em escala inteira da arte dela (x3), então a MAC-10 ficava minúscula e as escopetas
+   gigantes. Agora cada miniatura é encaixada na mesma caixa do cartão: ocupa até 80% da largura e 70% da altura,
+   o que bater primeiro, sempre com pixel nítido. */
+(function () {
+  if (typeof UI === "undefined" || !UI.shopRender) return;
+  function encaixa() {
+    for (const c of document.querySelectorAll("#shGrid .shCard .ci canvas")) {
+      const box = c.parentElement, bw = box.clientWidth, bh = box.clientHeight;
+      if (!bw || !bh || c.width < 2) continue;
+      const k = Math.min(bw * 0.8 / c.width, bh * 0.7 / c.height);
+      c.classList.add("fit");
+      c.style.setProperty("width", Math.round(c.width * k) + "px", "important");
+      c.style.setProperty("height", Math.round(c.height * k) + "px", "important");
+    }
+  }
+  const r0 = UI.shopRender;
+  UI.shopRender = function () {
+    const r = r0.apply(this, arguments);
+    encaixa();
+    requestAnimationFrame(encaixa);
+    return r;
+  };
+  addEventListener("resize", () => { if (S.shopOpen) requestAnimationFrame(encaixa); });
+  UI.shopFit = encaixa;
 })();
 </script>
 </body>
