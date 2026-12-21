@@ -1,7 +1,8 @@
 /* ==== VAI FALAR COM DEUS v29.48 ==== super metralhadora giratória (aba ESPECIAIS da LOJA DA QUEBRADA).
    - A arma mais cara do jogo: custa a carteira cheia (cashMax(), hoje R$ 35.000). Só compra quem estiver com o
      dinheiro no máximo.
-   - Sem recarga: 750 balas num pente só; atira até acabar (recompra a munição na loja como qualquer arma).
+   - Sem recarga: 750 balas num pente só; atira até acabar. A munição se recompra na loja por R$ 8.000 fixos
+     (não sobe a cada compra, para nunca passar do teto da carteira).
    - Segura o gatilho: o cano gira 2 s (acelerando) e só então começa a disparar (~28 tiros/s).
    - Esquenta a cada tiro: a ponta do cano vai ficando vermelha, o vermelho sobe até o cano inteiro e sai fumaça.
      Superaqueceu (cerca de 5 s seguidos): trava, solta vapor e só volta quando esfriar.
@@ -9,7 +10,8 @@
      com o giro e o calor; sons do Stable Audio 3 (girar, disparar, parar, vapor) em media/deus/. */
 const DEUS = (() => {
   const ID = "deus";
-  const CFG = { spinUp: 2, spinDown: 1.4, heatShot: 1 / 140, cool: 0.22, coolLock: 0.3, unlock: 0.2, loopEvery: 0.42 };
+  // ammo: recarga das 750 balas com preço fixo (a loja sobe 30% a cada recompra e passaria do teto da carteira)
+  const CFG = { ammo: 8000, spinUp: 2, spinDown: 1.4, heatShot: 1 / 140, cool: 0.22, coolLock: 0.3, unlock: 0.2, loopEvery: 0.42 };
   WEAP[ID] = { name: "VAI FALAR COM DEUS", slot: "pri", cat: "special", price: 35000, dmg: 62, rate: 0.035, mag: 750, res: 0, rel: 0.1,
     spread: 0.075, kind: "lmg", pellets: 1, pierce: 1, shake: 2 };
 
@@ -139,7 +141,8 @@ const DEUS = (() => {
     const ss0 = shopState;
     shopState = function (it) {
       const st = ss0.apply(this, arguments);
-      if (!it || it.id !== ID || st.owned) return st;
+      if (!it || it.id !== ID) return st;
+      if (st.owned) { st.price = CFG.ammo; return st; }
       const max = cashMax(), p = S.player;
       st.price = max;
       if (!p || p.cash < max) { st.label = "S\u00D3 COM R$" + max; st.dis = true; }
