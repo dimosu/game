@@ -27,7 +27,7 @@
 
 ### v29.56 — 2026-12-22 — criador de mapas: seis novidades e mínimo de todo mapa
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: ABERTO (PR #NN, branch claude/project-thread-5sib10), esperando ok do dono
+- Status: ABERTO (PR #92, branch claude/project-thread-5sib10), esperando ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só admin): 1) botão VÁRIAS (ou Shift) escolhe várias peças e move, copia e apaga juntas; 2) LED, neon e luzinhas piscam, trocam de cor, correm ou seguem a música (no máximo 2,6 vezes por segundo, por segurança); 3) ZUMBIS E CHEFES do mapa: quais vêm, quantos, vida, velocidade, onda do primeiro chefe, intervalo e última onda; 4) interruptor, botão e alavanca que apagam a luz do cômodo ou do mapa, ou abrem uma porta trancada (que não se compra); 5) peças que o jogador empurra, chuta ou quebra (soco, tiro, explosão); 6) clima fixo, neblina e som de fundo por cômodo.
 - **Mínimo de todo mapa (decisão do dono): 3 lugares de loja e todos os 9 perks.** O editor mostra FALTA PÔR e tem o botão PÔR O QUE FALTA; dá para testar sem, mas `tools/mapas/validar.js` não aprova.
 - Os 7 mapas da campanha não mudam.
