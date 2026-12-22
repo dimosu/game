@@ -2339,6 +2339,102 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
 .sdBanner b{font-family:var(--fy);font-weight:normal;font-size:20px;letter-spacing:.06em;color:#ffd84a;text-shadow:2px 2px 0 #000}
 .sdBanner span{font-size:13px;color:#e8dcc4}
 .sdBanner em{font-style:normal;color:#ffd84a;letter-spacing:.06em}
+/* ==== CRIADOR DE MAPAS v29.53 ==== */
+#mzScr{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#0c0a11;color:#f3ead8;font-family:var(--fz);user-select:none;-webkit-user-select:none;
+  padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);--line:#2c2636;--hi:#ffd84a;--go:#8be04e;--bad:#e0283a}
+#mzScr.hidden{display:none}
+#mzScr button,#mzScr input,#mzScr select,#mzScr textarea,#mzTeste button,#mzFim button{font-family:var(--fz);color:inherit}
+#mzScr button,#mzTeste button,#mzFim button{cursor:pointer;background:#1c1824;border:2px solid #2c2636;padding:6px 10px;font-size:14px;letter-spacing:.04em;line-height:1.1;white-space:nowrap}
+#mzScr button:hover{border-color:#5a5068}
+#mzScr button:focus-visible{outline:2px solid var(--hi)}
+#mzScr button:disabled{opacity:.35;cursor:default}
+#mzScr button.on{background:#d9c99b;color:#0b0910;border-color:#d9c99b}
+#mzScr button.go,#mzFim button.go{background:#2c5a1c;border-color:var(--go,#8be04e);color:#eaffdc}
+#mzScr button.bad{border-color:#7a1c28;color:#ff9a9a}
+.mzTop{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#15121c;border-bottom:2px solid var(--line)}
+#mzScr .mzX{font-size:20px;padding:2px 11px}
+#mzScr .mzNome{background:none;border-color:transparent;font-size:20px;color:var(--hi);max-width:280px;overflow:hidden;text-overflow:ellipsis}
+#mzMsg{flex:1;min-width:0;font-size:14px;color:#cfc6b4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mzMsg.bad{color:#ff8a8a}
+#mzErrB.ok{color:#8be04e}#mzErrB.avi{color:#ffb45a}
+#mzScr #mzErrB.bad{background:#4a0e18;border-color:var(--bad);color:#ffd0d0}
+.mzCorpo{flex:1;display:flex;min-height:0}
+.mzPal{width:264px;display:flex;flex-direction:column;border-right:2px solid var(--line);background:#121019}
+#mzAbas{display:flex;flex-wrap:wrap;gap:4px;padding:8px}
+#mzScr #mzAbas button{padding:4px 7px;font-size:13px}
+#mzLista{flex:1;overflow-y:auto;padding:0 8px 12px;overscroll-behavior:contain}
+#mzLista h4,.mzJan h4{margin:10px 0 5px;font-weight:400;font-size:13px;letter-spacing:.06em;color:var(--hi)}
+.mzGrade{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#mzScr .mzPeca{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;white-space:normal;background:#1c1824;touch-action:pan-y}
+.mzPeca canvas{width:100%;height:auto;max-width:96px;pointer-events:none}
+.mzPeca.larga canvas{max-width:none}
+.mzPeca span{font-size:12px;line-height:1.05;text-align:center;letter-spacing:0}
+.mzNota{margin:6px 0;font-size:13px;line-height:1.25;color:#a79db4}
+.mzOk{color:#8be04e;font-size:14px;line-height:1.3}.mzRuim{color:#ff8a8a}
+.mzMeio{flex:1;display:flex;flex-direction:column;min-width:0}
+.mzTela{flex:1;position:relative;min-height:0;overflow:hidden}
+#mzCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.mzZoom{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+#mzAba{display:none}
+#mzFita{display:flex;gap:5px;padding:7px 8px;overflow-x:auto;background:#15121c;border-top:2px solid var(--line)}
+#mzScr #mzFita button{flex:none;font-size:13px}
+#mzScr #mzFita .ini:not(.on){border-color:#8be04e}
+#mzScr #mzFita .mais{border-style:dashed;color:var(--hi)}
+.mzDir{width:252px;display:flex;flex-direction:column;border-left:2px solid var(--line);background:#121019}
+#mzPAbas{display:flex;gap:4px;padding:8px;flex-wrap:wrap}
+#mzScr #mzPAbas button{padding:4px 7px;font-size:13px}
+#mzProp{flex:1;overflow-y:auto;padding:0 10px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+#mzProp h3{margin:2px 0;font-weight:400;font-size:18px;color:var(--hi)}
+#mzProp .mzNota{margin:0}
+.mzCampo{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:8px;font-size:14px}
+.mzCampo input[type=text],.mzCampo input[type=number],.mzCampo select,.mzJan textarea{width:100%;box-sizing:border-box;min-width:0;background:#0c0a11;border:2px solid var(--line);padding:5px 6px;font-size:14px;user-select:text;-webkit-user-select:text}
+.mzCampo select option{background:#15121c;color:#f3ead8}
+.mzCampo input[type=color]{width:100%;height:28px;background:#0c0a11;border:2px solid var(--line);padding:2px}
+.mzRegua{display:flex;align-items:center;gap:6px;min-width:0}.mzRegua input{flex:1;width:0;min-width:0;accent-color:#ffd84a}.mzRegua b{font-weight:400;min-width:30px;text-align:right}
+.mzLinha{display:flex;flex-wrap:wrap;gap:6px}
+#mzScr .mzErro{white-space:normal;text-align:left;line-height:1.25;border-left-width:5px}
+#mzScr .mzErro.erro{border-color:#7a1c28;border-left-color:var(--bad)}#mzScr .mzErro.aviso{border-left-color:#ff9a3a}
+#mzJ{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,4,8,.72)}
+.mzJan{width:min(620px,94vw);max-height:88vh;overflow-y:auto;background:#15121c;border:2px solid #5a5068;padding:12px 14px;display:flex;flex-direction:column;gap:9px;font-size:15px;box-sizing:border-box}
+.mzJan p{margin:0;line-height:1.3}.mzJan textarea{height:90px}
+.mzJanT{display:flex;justify-content:space-between;align-items:center}.mzJanT b{font-weight:400;font-size:20px;color:var(--hi)}
+.mzMapa{display:flex;align-items:center;gap:6px;border:2px solid var(--line);padding:6px 8px}.mzMapa.on{border-color:var(--hi)}
+.mzMapa div{flex:1;min-width:0}.mzMapa b{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis}.mzMapa small{font-size:12px;color:#a79db4}
+/* botão no menu */
+#mzOpen{position:absolute;left:12px;bottom:88px;z-index:5;font-family:var(--fz);font-size:15px;letter-spacing:.08em;padding:8px 12px;cursor:pointer;background:#1c1824;color:#8be04e;border:2px solid #8be04e;box-shadow:3px 3px 0 #000}
+body.mzOn #mzOpen{display:none}
+/* durante o teste */
+#mzTeste{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 4px);transform:translateX(-50%);z-index:45;display:flex;gap:4px;opacity:.9}
+#mzTeste button{font-size:13px;padding:5px 9px;background:rgba(21,18,28,.92);color:#f3ead8}
+#mzTeste button.on{background:#2c5a1c;border-color:#8be04e}
+#mzTeste .ex{display:none}#mzTeste.aberto .ex{display:block}
+#mzFim{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(5,4,8,.8);font-family:var(--fz);color:#f3ead8}
+.mzFimC{text-align:center;background:#15121c;border:2px solid #5a5068;padding:20px 28px}
+.mzFimC h2{margin:0 0 6px;font-weight:400;font-size:30px;color:#ffd84a}.mzFimC p{margin:4px 0;font-size:16px}.mzFimO{color:#a79db4}
+.mzFimB{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.mzChipT{flex-basis:100%;width:100%;color:#a79db4;letter-spacing:.06em;margin-top:4px}
+.lbChip.mzChip:not(.sel):not(.lock){border-color:#8be04e}
+/* celular deitado */
+@media (max-height:600px),(max-width:980px){
+  .mzTop{padding:3px 6px;gap:4px}
+  #mzScr button{padding:5px 7px;font-size:12px}
+  #mzScr .mzNome{font-size:14px;max-width:120px}
+  #mzMsg{font-size:12px;position:absolute;left:176px;top:44px;z-index:4;max-width:60vw;background:rgba(12,10,17,.88);padding:3px 8px;white-space:normal;pointer-events:none}
+  #mzMsg:empty{display:none}
+  #mzErrB{margin-left:auto}
+  .mzPal{width:168px}
+  #mzAbas{padding:4px;gap:3px;flex-wrap:nowrap;overflow-x:auto;flex:none}
+  #mzScr #mzAbas button{flex:none}
+  .mzPeca span{font-size:11px}
+  #mzFita{padding:3px 5px}
+  .mzCorpo{position:relative}
+  .mzDir{display:none;position:absolute;right:0;top:0;bottom:0;width:224px;z-index:3;box-shadow:-6px 0 0 rgba(0,0,0,.4)}
+  #mzScr.comProp .mzDir{display:flex}
+  #mzScr.comProp .mzZoom{right:232px}
+  #mzAba{display:block}
+  .mzCampo{grid-template-columns:76px 1fr;font-size:13px}
+  #mzOpen{font-size:12px;padding:6px 8px;bottom:78px}
+}
 /* botão no menu (só admin) */
 #stuOpen{position:absolute;left:12px;bottom:44px;z-index:5;font-family:var(--fz);font-size:15px;letter-spacing:.08em;padding:8px 12px;cursor:pointer;
   background:#1c1824;color:var(--hi,#ffd84a);border:2px solid #ffd84a;box-shadow:3px 3px 0 #000}
@@ -3024,8 +3120,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.52';
-const QZ_NOTE='Som novo: passos por chão, zumbis com passos e gemidos próprios, armas, perks, eco de sala e rua e ambiente';
+const QZ_VERSION='29.53';
+const QZ_NOTE='Criador de mapas (protótipo) e sala online com mapa feito nele';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -14725,6 +14821,7 @@ const ROOM_BD = {
 };
 const MAP_BD = { adega: "favela", lava: "favela", quadra: "favela", laje: "baile", cristo: "mata", copa: "none", lapa: "lapa" };
 function roomBdKind(m, r) {
+  if (r.T && r.T.bd) return r.T.bd;
   const n = r.T && r.T.name || r.t || "";
   return ROOM_BD[m.id + ":" + n] || ROOM_BD[n] || MAP_BD[m.id] || "favela";
 }
@@ -15486,7 +15583,8 @@ function rollMatch() {
     }
     S.stallOrder = o;
   }
-  if (m.zoned) {
+  if (m.boxFixo) S.boxRoom = m.boxSala;
+  else if (m.zoned) {
     const rooms = m.rooms.map((r) => r.i).filter((i) => freeFloorSlots(m, i).length);
     let tries = 0;
     while (tries++ < 20) {
@@ -16188,6 +16286,11 @@ function pickStall(n2) {
     const pr2 = roomIdx(m, S.player ? S.player.x : m.start[0]), c = m.rooms.filter((r) => r.i !== S.stall.room && Math.abs(r.i - pr2) <= 3), open = c.filter((r) => !r.req || S.opened[r.req]), closed = c.filter((r) => r.req && !S.opened[r.req]);
     pool = (n2 >= C.closedFrom && closed.length && R() < C.closedChance ? closed : open.length ? open : c).map((r) => r.i);
   }
+  if (m.criador && m.lojaSalas.length) {
+    const L = m.lojaSalas.filter((i) => !S.stall || i !== S.stall.room), ab = L.filter((i) => !m.rooms[i].req || S.opened[m.rooms[i].req]);
+    if (ab.length) pool = ab;
+    else if (L.length) pool = L;
+  }
   for (let i = pool.length - 1; i > 0; i--) {
     const j = R.i(0, i);
     [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -16196,7 +16299,7 @@ function pickStall(n2) {
   for (const wide of [1, 0]) for (const [gd, P_] of [[C.gateDist, pool], [C.gateDist * 0.6, pool], [C.gateDist * 0.6, all], [60, pool], [60, all], [0, pool], [0, all]]) for (const ri of P_) {
     const xs = stallSlots(m, ri, gd, wide);
     if (xs.length) {
-      const pref = m.rooms[ri].stall != null ? xs.filter((x) => Math.abs(x - m.rooms[ri].x0 - m.rooms[ri].stall) < 40) : [];
+      const pref = m.rooms[ri].stall != null ? xs.filter((x) => Math.abs(x - (m.criador ? 0 : m.rooms[ri].x0) - m.rooms[ri].stall) < (m.criador ? 9 : 40)) : [];
       const L = pref.length ? pref : xs;
       return { room: ri, x: L[R.i(0, L.length - 1)], open: 0, target: 0, pw: wide };
     }
@@ -19690,6 +19793,8 @@ const ONL = (function () {
       case "wsk": try { window.ARM && ARM.netSkin && ARM.netSkin(who, m.d); } catch (e) {} break;
       case "dyn": try { dynIn(m.d, who); } catch (e) { console.warn("dyn", e); } break;
       case "rdy": pollSoon(); break;
+      case "map": if (!isHost() && m.src == null && from === 0) cmRecebe(m.d); break;
+      case "mapq": if (isHost() && st.cm) send(from, { k: "map", d: st.cm }); break;
       case "go": if (!isHost()) goMatch(m.d); break;
       case "S": if (guest()) applySnap(m.d); break;
       case "P": if (host()) applyPeer(from, m.d); break;
@@ -19698,6 +19803,24 @@ const ONL = (function () {
     }
   }
 
+  // ================================================================ mapa do criador (v29.53)
+  // o servidor só guarda o nome "cm_<resumo do conteúdo>"; o mapa em si vai do anfitrião para os outros pela conexão da sala
+  const cmE = (id) => /^cm_/.test(id || "");
+  const cmTem = (id) => !!st.cm && st.cmId === id;
+  function cmRecebe(d) {
+    try { st.cm = MAPA.limpa(d); st.cmId = MAPA.idSala(st.cm); st.bgFor = ""; paint(); } catch (e) { console.warn("mapa online", e); }
+  }
+  function cmPede() {
+    if (isHost() || now() < (st.cmT || 0)) return;
+    st.cmT = now() + 1200;
+    send(0, { k: "mapq" });
+  }
+  function setCM(j) {
+    if (!isHost() || !st.id) return;
+    const l = MAPA.limpa(j);
+    st.cm = l; st.cmId = MAPA.idSala(l); st.bgFor = "";
+    NET.rpc("lobby_update", { p_lobby: st.id, p_map: st.cmId, p_camp: 9 }).then(() => { send(-1, { k: "map", d: l }); send(-1, { k: "rdy" }); refresh(); }, (e) => lobbyMsg(err(e)));
+  }
   // ================================================================ sala
   function pollSoon() { st.pollT = Math.min(st.pollT, now() + 120); }
   function enter(L, quiet) {
@@ -19740,6 +19863,8 @@ const ONL = (function () {
     if (st.rt) st.rt.close();
     st.rt = null;
     st.L = null; st.id = null; st.me = -1; st.open = false; st.match = 0; st.role = null;
+    st.cm = null; st.cmId = "";
+    if (S.mode === "menu") try { MAPA.saiu(); } catch (e) {}
   }
   function create() {
     if (!NET.logged) return toastMenu("Entre com sua conta para jogar online.");
@@ -19795,13 +19920,23 @@ const ONL = (function () {
   // contagem da rádio e roleta do horário (a mesma semente em todos os aparelhos)
   function goMatch(d) {
     if (!d || (st.started[st.id] || 0) >= d.gen) return;
+    // mapa do criador que ainda não chegou: pede ao anfitrião e tenta de novo por até 12 s
+    if (cmE(d.map) && !cmTem(d.map)) {
+      if (st.cmEsp === d.gen && !d.vez) return;
+      st.cmEsp = d.gen;
+      cmPede();
+      const vez = (d.vez || 0) + 1, id = st.id;
+      if (vez > 40) { st.started[st.id] = d.gen; return toastMenu("O mapa do anfitrião não chegou. Tenta entrar de novo na sala."); }
+      setTimeout(() => { if (st.id === id) goMatch(Object.assign({}, d, { vez })); }, 300);
+      return;
+    }
     st.started[st.id] = d.gen;
-    const mi = MAPS.findIndex((m) => m.id === d.map);
-    if (mi < 0) return toastMenu("Esse mapa não existe nesta versão do jogo. Atualiza o jogo.");
+    const mi = cmE(d.map) ? MAPA.online(st.cm) : MAPS.findIndex((m) => m.id === d.map);
+    if (mi < 0) return toastMenu(cmE(d.map) ? "Esse mapa do criador tem erro e não abre." : "Esse mapa não existe nesta versão do jogo. Atualiza o jogo.");
     st.seed = d.seed;
     st.role = isHost() ? "host" : "guest";
     st.members = (st.L ? st.L.members : []).slice();
-    curCamp = d.camp | 0;
+    curCamp = cmE(d.map) ? 0 : d.camp | 0;
     S.mi = mi;
     countdown(() => {
       st.match = d.gen;
@@ -19886,7 +20021,18 @@ const ONL = (function () {
   function paintMap() {
     const L = st.L;
     if (!L) return;
-    const mi = MAPS.findIndex((m) => m.id === L.map), m = MAPS[mi];
+    const cm = cmE(L.map);
+    if (cm && !cmTem(L.map)) {
+      cmPede();
+      $("lbCamp").textContent = "MAPA DO CRIADOR";
+      $("lbMap").textContent = "BAIXANDO...";
+      $("lbLore").textContent = "O mapa está vindo do anfitrião.";
+      return;
+    }
+    let mi = -1;
+    if (!cm) mi = MAPS.findIndex((m) => m.id === L.map);
+    else if (S.mode === "menu") try { mi = MAPA.previa(st.cm); } catch (e) {}
+    const m = MAPS[mi];
     if (!m) return;
     if (st.bgFor !== L.map) {
       st.bgFor = L.map;
@@ -19895,9 +20041,9 @@ const ONL = (function () {
       $("lbBg").style.backgroundImage = url ? "url(" + url + ")" : "";
     }
     const C = CAMPAIGNS[L.camp] || CAMPAIGNS[0];
-    $("lbCamp").textContent = C.name;
+    $("lbCamp").textContent = cm ? "MAPA DO CRIADOR" : C.name;
     $("lbMap").textContent = m.name;
-    $("lbLore").textContent = (COOP.LORE && COOP.LORE[m.id]) || m.sub || "";
+    $("lbLore").textContent = cm ? (m.sub ? m.sub + " · " : "") + "Não dá moeda, XP nem recorde." : (COOP.LORE && COOP.LORE[m.id]) || m.sub || "";
   }
   function paint() {
     const scr = $("lobbyScr");
@@ -19966,10 +20112,11 @@ const ONL = (function () {
       b.textContent = m.name;
       b.disabled = !ok;
       b.title = ok ? m.sub || "" : "Você ainda não liberou essa fase";
-      b.onclick = () => setMap(i, L.camp);
+      b.onclick = () => setMap(i, cmE(L.map) ? 0 : L.camp);
       mb.append(b);
     });
     curCamp = c0;
+    try { MAPA.chips(mb, cmE(L.map) ? st.cm : null, setCM); } catch (e) {}
   }
   let fon = [], fonT = 0;
   function paintFriends() {
@@ -20891,7 +21038,7 @@ const ONL = (function () {
   }
 
   return {
-    T, SAY, st, live, guest, host, isHost, create, join, leave, invite, answer, setReady, setMap, start, say, paint, refresh, ping, banner,
+    T, SAY, st, live, guest, host, isHost, create, join, leave, invite, answer, setReady, setMap, setCM, start, say, paint, refresh, ping, banner,
     kickOut, rttOf, hazTick, netStats: () => ({ tx: st.tx || 0, rx: st.rx || 0, txN: st.txN || 0 }),
     puppets, tickRemote, zNew, zTick, hitOut, killOut, hurtRemote, revOut, barFix, round, cleared, paused, skipOk, anyUp, keepWatching, camP,
     over, quit, backToLobby, guestRounds, tick, begin, drawSays, toastMenu, lobbyMsg,
@@ -22502,13 +22649,14 @@ const PROF = (() => {
     if (!ON[m.id]) return;
     const W = m.w, FH = VH - G0, t0 = performance.now();
     const all = mc.getContext("2d").getImageData(0, 0, W, VH), d = all.data;
-    const pick = makePick(mapPalette(d, W, VH));
+    const pisoC = m.rooms.filter((r) => r.T && r.T.piso).flatMap((r) => [0.35, 0.5, 0.7, 0.85, 1, 1.2].map((k) => hx(r.T.piso).map((v) => Math.min(255, Math.round(v * 255 * k)))));
+    const pick = makePick(mapPalette(d, W, VH).concat(pisoC));
     const at = (x, y) => { const i = (y * W + x) * 4; return [d[i] / 255, d[i + 1] / 255, d[i + 2] / 255, d[i + 3]]; };
     // material do piso de cada cômodo: mediana da faixa de chão que já existe (WB..G0)
     const mats = m.rooms.map((r) => {
       const px = [];
       for (let x = r.x0 + 2; x < r.x1 - 2; x += 2) for (let y = WB + 2; y < G0 - 1; y++) { const c = at(x, y); if (c[3] > 200) px.push(c); }
-      return { r, c: median(px), out: !!(r.T && r.T.out), dirt: r.T && r.T.ground === "dirt" };
+      return { r, c: r.T && r.T.piso ? hx(r.T.piso) : median(px), out: !!(r.T && r.T.out), dirt: r.T && r.T.ground === "dirt" };
     });
     const matAt = (x) => { let b = mats[0]; for (const q of mats) if (x >= q.r.x0 - 6) b = q; return b; };
     // soleiras: onde tem parede/porta entre cômodos, o piso ganha uma faixa de pedra
@@ -22848,8 +22996,8 @@ const INK = (() => {
   const SANGUE_FORA = [2, 1], SANGUE_DENTRO = [1, 0];
   // tabelas por cômodo: chave "mapa:CÔMODO"; sem mapa = Adega (nomes como QUINTAL e VIELA se repetem entre mapas)
   const daSala = (T, m, r) => {
-    const n = r.T && r.T.name;
-    return T[m.id + ":" + n] || (m.id === "adega" ? T[n] : null);
+    const n = r.T && (r.T.nomeBase != null ? r.T.nomeBase : r.T.name), de = r.T && r.T.mapaBase || m.id;
+    return T[de + ":" + n] || (de === "adega" ? T[n] : null);
   };
   const linha = (id) => {
     // .rua: carro estacionado no meio da rua (pedido do dono 15/12), no meio do chão da frente
@@ -30045,7 +30193,7 @@ const NET = (() => {
     startRun(map) {
       st.run = null;
       st.t0 = performance.now();
-      if (DEV.on || !ses || !st.profile) return;
+      if (DEV.on || MAPA_ON || !ses || !st.profile) return;
       rpc("start_run", { p_map: map }).then((id) => st.run = id, () => {
       });
     },
@@ -30068,6 +30216,8 @@ const NET = (() => {
   };
 })();
 NET.fromHash();
+// v29.53: partida num mapa do criador (teste ou online) não grava save nem conta no servidor
+var MAPA_ON = 0;
 const SAVE = (() => {
   let d = { best: {}, unlockAll: false, coins: 0, kills: 0, bestWave: 0, matches: 0, xp: 0, level: 1, up: {}, skin: "padrao", skins: ["padrao"], ts: 0 };
   const DEF = JSON.stringify(d);
@@ -30082,7 +30232,7 @@ const SAVE = (() => {
       return status;
     },
     save() {
-      if (DEV.on) return;
+      if (DEV.on || MAPA_ON) return;
       d.ts = Date.now();
       try {
         localStorage.setItem("qz_save", JSON.stringify(d));
@@ -30094,7 +30244,7 @@ const SAVE = (() => {
       }
     },
     push() {
-      if (!ref || DEV.on) return;
+      if (!ref || DEV.on || MAPA_ON) return;
       ref.set({ v: JSON.stringify(d), ts: d.ts || Date.now() }).then(() => {
         status = "nuvem";
       }).catch(() => {
@@ -31795,7 +31945,7 @@ function showProfile() {
     paint([["partidas", x.matches], ["vitórias", x.wins], ["abates", x.kills], ["mortes", x.deaths], ["chefes", x.bosses], ["recorde", x.best_wave], ["precisão", acc], ["tempo", Math.round(x.play_seconds / 60) + " min"], ["moedas", D.coins]]);
   }).catch(() => {
   });
-  $("pfMaps").innerHTML = MAPS.map((m, i) => `<div><span>${m.name}</span><b>${unlocked(i) ? D.best[m.id] ? "onda " + D.best[m.id] : "\u2014" : "bloqueado"}</b></div>`).join("");
+  $("pfMaps").innerHTML = MAPS.map((m, i) => m.criador ? "" : `<div><span>${m.name}</span><b>${unlocked(i) ? D.best[m.id] ? "onda " + D.best[m.id] : "\u2014" : "bloqueado"}</b></div>`).join("");
   UI.show("profile");
 }
 // =====================================================================
@@ -33311,6 +33461,11 @@ function toMenu() {
   $("touch").classList.add("hidden");
   resetWorld(true);
   UI.show("title");
+  try {
+    MAPA.saiu();
+  } catch (e) {
+    console.warn("mapa", e);
+  }
 }
 $("bPlay").onclick = () => {
   SFX.init();
@@ -43164,6 +43319,1558 @@ window.BUYPOP = BUYPOP;
     try { tick(dt); } catch (e) { SOM.err = String(e && e.message || e); }
   }
   requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ==== MAPA v29.53: criador de mapas (núcleo) ====
+   Um mapa do criador é um JSON pequeno (formato abaixo). Este módulo limpa o JSON (nada que vem de arquivo ou da rede é
+   usado sem passar por MAPA.limpa), transforma em mapa do jogo pelo mesmo genLevelZ dos mapas da campanha, confere se dá
+   para jogar (MAPA.confere) e abre a partida de teste. A tela do editor fica em editor.js.
+   Formato: { qzmapa:1, id, nome, sub, semente, visual, periodo, pontas:[esq,dir], inicio, portas:[{tipo,cor,placa,preco}],
+     salas:[{ base:"adega"|"", nome, w, fora, parede:{tipo,cor,rodape,r1,r2}, chao:{tipo,cor,cor2}, fundo, andar:{lado,larg}|null, itens:[{k,x,...}] }] }
+   x de todo item é o CENTRO dele, medido da parede esquerda do cômodo. y é o pé (chão) ou o topo (coisa de parede). */
+const MAPA = window.MAPA = (() => {
+  const VERSAO = 1, ID = "criador", LIM = { salas: 12, itens: 70, wMin: 320, wMax: 1000 };
+  const PULO = 66; // altura que o jogador alcança num pulo (o teto físico é 74)
+  const ANDARLIVRE = 150; // comprimento da escada do 2º andar
+  const cor1 = (v, d) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : d;
+  const num = (v, a, b, d) => { v = +v; return isFinite(v) ? Math.round(clamp(v, a, b)) : d; };
+  const txt = (v, n, d = "") => typeof v === "string" ? v.replace(/[<>&"'`\\\u0000-\u001f]/g, "").slice(0, n) : d;
+  const um = (v, L, d) => L.indexOf(v) >= 0 ? v : d;
+  const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+  /** Nome do mapa na sala online: muda quando o mapa muda, então o convidado sabe se tem a versão certa. */
+  const idSala = (j) => "cm_" + hash(JSON.stringify(j)).toString(36);
+  const novoId = () => "m" + Date.now().toString(36) + (Math.random() * 1296 | 0).toString(36);
+
+  // ---------------------------------------------------------------- listas do que dá para escolher
+  const VIS = LEVELS.map((L) => ({ id: L.id, nome: L.name }));
+  const SCN_DE = { lapa: "centro", copa: "praia", cristo: "mata" };
+  const FUNDOS = [["favela", "Favela"], ["praca", "Praça"], ["cidade", "Cidade"], ["quintal", "Quintal"], ["quadra", "Quadra"], ["baile", "Baile"], ["mata", "Mata"], ["baia", "Baía"], ["predios", "Prédios"], ["lapa", "Lapa"], ["arcos", "Arcos"]];
+  const CHAO_D = [["concrete", "Concreto"], ["tile", "Azulejo"], ["checker", "Xadrez"], ["wood", "Madeira"]];
+  const CHAO_F = [["wave", "Calçadão"], ["concrete", "Cimento"], ["asphalt", "Asfalto"], ["dirt", "Terra"], ["court", "Quadra"], ["cp_sand", "Areia"], ["lp_cobble", "Paralelepípedo"], ["cr_trilha", "Trilha"], ["cr_pedra", "Pedra"]];
+  const PAREDE_D = [["reboco", "Reboco"], ["tijolo", "Tijolo"]];
+  const PAREDE_F = [["nada", "Céu aberto"], ["muro", "Muro"], ["tijolo", "Parede de tijolo"], ["grade", "Alambrado"], ["casas", "Casinhas"]];
+  const PORTAS = [["shutter", "Porta de aço"], ["door", "Porta de madeira"], ["gate", "Portão de grade"]];
+  const SAIDAS = [["hole", "Buraco na parede"], ["door", "Porta arrombada"], ["window", "Janela quebrada"], ["shutter", "Porta de aço rasgada"], ["gap", "Vão"]];
+  const FRENTES = [["bush", "Moita"], ["grassTall", "Mato alto"], ["rail", "Grade"], ["hydrant", "Hidrante"], ["cone", "Cone"], ["crates", "Engradados"], ["chair", "Cadeira"], ["bike", "Bicicleta"], ["pole", "Poste"], ["speaker", "Caixa de som"], ["tires", "Pneus"], ["barrier", "Barreira"], ["wires", "Fios"], ["plant", "Planta"]];
+  const EXPL = [["gas", "Galão"], ["barrel", "Barril"], ["trash", "Lixeira"], ["bottles", "Garrafas"], ["screen", "Tela"]];
+  const PLATS = [["laje", "Laje"], ["andaime", "Andaime"], ["caixote", "Caixotes"], ["madeira", "Tábua"]];
+  const chaves = (L) => L.map((q) => q[0]);
+  // som do passo: o módulo de som olha r.t (nome do cômodo); cada chão usa o nome de um cômodo que já tem aquele passo
+  const PASSO = { concrete: "estoque", tile: "adega", checker: "adega", wood: "lounge", dirt: "quintal", cr_trilha: "cr_trilha", cp_sand: "cp_praia" };
+  // cor do piso em profundidade (a faixa que vem até a câmera)
+  const PISO = { wave: "#8f8a82", concrete: "#8a857c", asphalt: "#45454c", dirt: "#7a5636", court: "#3f7a58", cp_sand: "#d2b982", lp_cobble: "#6a6462", cr_trilha: "#6a5238", cr_pedra: "#7f796f" };
+  const misto = (a, b) => "#" + [1, 3, 5].map((i) => (parseInt(a.substr(i, 2), 16) + parseInt(b.substr(i, 2), 16) >> 1).toString(16).padStart(2, "0")).join("");
+  const armas = () => Object.keys(WEAP).filter((k) => (WALL_PRICE[k] || WEAP[k].price > 0) && GUNSPR[k] && GUNS[k] && !/^(deus|pistol)$/.test(k));
+  const precoArma = (k) => WALL_PRICE[k] || WEAP[k] && WEAP[k].price || 1000;
+
+  // ---------------------------------------------------------------- cômodos prontos (os dos 7 mapas)
+  const PRONTOS = {};
+  LEVELS.forEach((L) => (L.zones || []).forEach((z) => { if (ZONES[z] && !PRONTOS[z]) PRONTOS[z] = { z, mapa: L.id, mapaNome: L.name, nome: ZONES[z].name, w: ZONES[z].w, fora: ZONES[z].out ? 1 : 0 }; }));
+  // o que o cômodo pronto já traz (perk, arma, saída...) vira item solto: dá para mexer, apagar e somar
+  function itensDe(z) {
+    const T = ZONES[z], o = [];
+    for (const w of T.wins || []) o.push({ k: "saida", t: w.look || "hole", x: w.x, up: w.up ? 1 : 0, h: w.h || 0, placa: w.sign || "", kind: w.kind || "" });
+    for (const q of T.open || []) o.push({ k: "teto", t: q.k === "roof" ? "roof" : "alley", x: q.x, up: q.up ? 1 : 0 });
+    for (const p of T.perks || []) o.push({ k: "perk", t: "", x: p.x + 14, up: p.up ? 1 : 0 });
+    if (T.gun) o.push({ k: "arma", t: "", x: T.gun.x, up: T.gun.up ? 1 : 0, cy: T.gun.cy || 0 });
+    if (T.stall != null) o.push({ k: "loja", x: T.stall + 42 });
+    for (const d of T.dyn || []) o.push({ k: "expl", t: d.k, x: d.x + (d.k === "bottles" ? (d.n || 3) * 3.5 : d.k === "barrel" ? 15 : 10), y: d.y == null ? G0 : d.y, n: d.n || 0, cor: d.col || "", cores: d.cols || null });
+    for (const f of T.front || []) if (FRONT[f.k] && FRENTES.some((q) => q[0] === f.k)) o.push({ k: "frente", t: f.k, x: f.x });
+    return o;
+  }
+
+  // ---------------------------------------------------------------- móveis e enfeites
+  // fn(c, R, x, y, it): chão = y é o pé; parede = y é o topo. alt/larg são só para itens que esticam.
+  const O = {};
+  const def = (cat, id, nome, fn, o) => { O[id] = Object.assign({ id, cat, nome, fn }, o); };
+  const ink = (id) => (c, R, x, y, it) => { const q = INK.R[id]; if (q && INK.ok) INK.desenha(c, id, x + q[4], y); };
+  // --- bar e baile
+  def("bar", "balcao", "Balcão", (c, R, x, y, it) => {
+    P.r(c, x, y - 38, it.w, 38, O_); P.r(c, x + 1, y - 37, it.w - 2, 4, "#6b4426"); P.r(c, x + 1, y - 37, it.w - 2, 1, "#9a6a3a");
+    P.tiles(c, R, x + 2, y - 32, it.w - 4, 31, "#f1efe6", it.cor, 6);
+  }, { w: 140, wm: [60, 240], cor: "#c0392b", topo: 38 });
+  def("bar", "geladeira-cerveja", "Freezer de cerveja", (c, R, x, y) => freezer(c, R, x, y), { sorte: 1 });
+  def("bar", "sinuca", "Mesa de sinuca", (c, R, x, y) => poolTable(c, R, x, y, 72), { topo: 26 });
+  def("bar", "mesa-bar", "Mesa de bar", ink("mesa-bar"));
+  def("bar", "cadeira", "Cadeira de plástico", (c, R, x, y, it) => ink("cadeira." + INK.cor(it.cor, ["vermelho", "azul", "branco", "amarelo", "verde"]) + ".lado")(c, R, x, y), { cor: "#c0262a", vira: 1 });
+  def("bar", "banqueta", "Banqueta", ink("banqueta"));
+  def("bar", "engradados", "Engradados", (c, R, x, y) => crateStack(c, R, x, y, 3, 3), { sorte: 1 });
+  def("bar", "jukebox", "Jukebox", (c, R, x, y) => jukebox(c, x, y));
+  def("bar", "mesa-baixa", "Mesa baixa", (c, R, x, y) => lowTable(c, x, y));
+  def("bar", "narguile", "Narguilé", (c, R, x, y) => narguile(c, x, y));
+  def("bar", "sofa-l", "Sofá do lounge", (c, R, x, y, it) => lSofa(c, x, y, it.w, it.cor), { w: 84, wm: [60, 140], cor: "#5a1a4a" });
+  def("bar", "caixas-som", "Caixas de som", (c, R, x, y) => speakerStack(c, x, y, 2, 26));
+  def("bar", "paredao", "Paredão", (c, R, x, y) => paredao(c, R, x, y, 5, 3));
+  def("bar", "globo", "Globo espelhado", (c, R, x, y) => mirrorBall(c, x + 12, y + 10), { parede: 1 });
+  def("bar", "garrafas-prat", "Prateleira de garrafas", (c, R, x, y, it) => shelfBottles(c, R, x, y, it.w, 3), { parede: 1, w: 90, wm: [40, 200], sorte: 1 });
+  def("bar", "neon", "Letreiro neon", (c, R, x, y, it) => neonSign(c, x, y, it.txt, it.cor, shade(it.cor, -0.6)), { parede: 1, txt: "ABERTO 24H", cor: "#ff3d8b", brilho: 1 });
+  def("bar", "lousa", "Lousa de preços", (c, R, x, y, it) => chalkMenu(c, x, y, 66, 32, [it.txt]), { parede: 1, txt: "CERVA 8" });
+  def("bar", "led", "Fita de LED", (c, R, x, y, it) => ledStrip(c, x, x + it.w, y, [it.cor]), { parede: 1, w: 160, wm: [40, 600], cor: "#3ee6ff" });
+  // --- casa
+  def("casa", "sofa", "Sofá", (c, R, x, y, it) => sofa(c, x + 3, y, it.cor), { cor: "#2b4a6b" });
+  def("casa", "tv", "Rack com TV", (c, R, x, y) => tvRack(c, x, y));
+  def("casa", "cama", "Cama", (c, R, x, y) => bed(c, x, y));
+  def("casa", "guarda-roupa", "Guarda-roupa", (c, R, x, y) => wardrobe(c, x, y));
+  def("casa", "mesa-cozinha", "Mesa de cozinha", (c, R, x, y) => kitchenTable(c, x, y));
+  def("casa", "cadeira-madeira", "Cadeira de madeira", (c, R, x, y) => woodChair(c, x, y, 1), { vira: 1 });
+  def("casa", "geladeira-casa", "Geladeira velha", (c, R, x, y) => fridge(c, x, y));
+  def("casa", "fogao", "Fogão", (c, R, x, y) => stove(c, x, y));
+  def("casa", "pia", "Pia", (c, R, x, y) => sinkCab(c, x, y));
+  def("casa", "maquina-lavar", "Máquina de lavar", (c, R, x, y) => washer(c, x, y));
+  def("casa", "tanque", "Tanque", (c, R, x, y) => tanque(c, x, y));
+  def("casa", "ventilador", "Ventilador", (c, R, x, y) => floorFan(c, x, y));
+  def("casa", "botijao", "Botijão", (c, R, x, y) => botijao(c, x, y));
+  def("casa", "garrafao", "Garrafão de água", (c, R, x, y) => garrafao(c, x, y));
+  def("casa", "vaso", "Vaso de planta", (c, R, x, y) => plantPot(c, R, x + 2, y));
+  def("casa", "tapete", "Tapete", (c, R, x, y, it) => rug(c, x, x + it.w, it.cor), { w: 80, wm: [40, 200], cor: "#8a2a3a", soChao: 1 });
+  def("casa", "janela", "Janela", (c, R, x, y) => windowGrid(c, R, x + 4, y, 40, 40, "#14204a", true), { parede: 1 });
+  def("casa", "quadro", "Quadro", (c, R, x, y, it) => frame(c, x, y, 24, 18, it.cor), { parede: 1, cor: "#5a8ad0" });
+  def("casa", "relogio", "Relógio", (c, R, x, y) => clock(c, x + 8, y + 8), { parede: 1 });
+  def("casa", "armario", "Armário de parede", (c, R, x, y) => wallCab(c, x, y, 60), { parede: 1 });
+  def("casa", "ventilador-teto", "Ventilador de teto", (c, R, x, y) => fan(c, x + 18, y), { parede: 1 });
+  // --- trabalho
+  def("trampo", "prateleira", "Estante de aço", (c, R, x, y) => steelShelf(c, R, x, y, 70, 74, (a, b, w) => { for (let q = a + 1; q < a + w - 14; q += R.i(15, 22)) if (R() < 0.8) cardboard(c, q, b, R.i(10, 14), R.i(8, 12), R); }), { sorte: 1 });
+  def("trampo", "bancada", "Bancada", (c, R, x, y) => workbench(c, x, y, 80), { topo: 30 });
+  def("trampo", "pneus-rack", "Rack de pneus", (c, R, x, y) => tireRack(c, x, y));
+  def("trampo", "compressor", "Compressor", (c, R, x, y) => compressor(c, x, y));
+  def("trampo", "gerador", "Gerador", (c, R, x, y) => generator(c, x, y));
+  def("trampo", "arquivo", "Arquivo", (c, R, x, y) => arquivo(c, x, y));
+  def("trampo", "cofre", "Cofre", (c, R, x, y) => cofre(c, x, y));
+  def("trampo", "mesa-pc", "Mesa com computador", (c, R, x, y) => pcDesk(c, R, x, y));
+  def("trampo", "cadeira-escritorio", "Cadeira de escritório", (c, R, x, y) => officeChair(c, x, y));
+  def("trampo", "bebedouro", "Bebedouro", (c, R, x, y) => cooler(c, x, y));
+  def("trampo", "barbeiro", "Cadeira de barbeiro", (c, R, x, y) => barberChair(c, x, y));
+  def("trampo", "armarios", "Armários de vestiário", (c, R, x, y, it) => locker(c, R, x, y, 4, it.cor), { cor: "#3a6a9a" });
+  def("trampo", "trofeus", "Estante de troféus", (c, R, x, y) => trophyCase(c, R, x, y, 70, 70), { sorte: 1 });
+  def("trampo", "mesa-longa", "Mesa comprida", (c, R, x, y) => longTable(c, x, y, 110));
+  def("trampo", "caixas-papelao", "Caixas de papelão", (c, R, x, y) => { cardboard(c, x, y, 26, 18, R); cardboard(c, x + 28, y, 20, 15, R); cardboard(c, x + 6, y - 18, 20, 14, R); }, { sorte: 1 });
+  def("trampo", "palete", "Palete", (c, R, x, y) => pallet(c, x, y));
+  def("trampo", "espelho", "Espelho", (c, R, x, y) => mirror(c, x + 2, y + 2, 30, 36), { parede: 1 });
+  def("trampo", "mercadoria", "Prateleira de mercado", (c, R, x, y) => shelfGoods(c, R, x + 2, y + 2, 80, 3), { parede: 1, sorte: 1 });
+  def("trampo", "ferramentas", "Painel de ferramentas", (c, R, x, y) => pegboard(c, R, x, y, 90, 40), { parede: 1, sorte: 1 });
+  def("trampo", "ar", "Ar-condicionado", (c, R, x, y) => acUnit(c, x, y), { parede: 1 });
+  // --- rua
+  def("rua", "carro", "Carro", (c, R, x, y, it) => car(c, x, y, it.cor), { cor: "#8a2b2b", vira: 1 });
+  def("rua", "carro-queimado", "Carro queimado", (c, R, x, y) => burnedCar(c, R, x, y), { sorte: 1 });
+  def("rua", "carro-virado", "Carro capotado", (c, R, x, y) => flippedCar(c, R, x, y));
+  def("rua", "moto", "Moto", ink("moto"), { vira: 1 });
+  def("rua", "moto-tombada", "Moto tombada", ink("moto-tombada"), { vira: 1 });
+  def("rua", "poste", "Poste com luz", (c, R, x, y) => lampPole(c, x, y - 164, y, 1), { vira: 1, luz: [24, -158, 120, "#ffb056", 0.9] });
+  def("rua", "ponto-onibus", "Ponto de ônibus", (c, R, x, y) => busStop(c, R, x, y, 110));
+  def("rua", "orelhao", "Orelhão", (c, R, x, y) => orelhao(c, x, y));
+  def("rua", "hidrante", "Hidrante", (c, R, x, y) => hydrant(c, x, y));
+  def("rua", "cone", "Cone", (c, R, x, y) => cone(c, x, y));
+  def("rua", "banco", "Banco de praça", (c, R, x, y) => parkBench(c, x, y, 56));
+  def("rua", "lixo", "Sacos de lixo", (c, R, x, y) => trashBags(c, R, x + 2, y), { sorte: 1 });
+  def("rua", "pneu", "Pneu", ink("pneu"));
+  def("rua", "pneus", "Pilha de pneus", (c, R, x, y) => tires(c, x + 2, y, 4));
+  def("rua", "ambulante", "Barraca de ambulante", (c, R, x, y) => ambulante(c, R, x, y));
+  def("rua", "tenda", "Tenda", (c, R, x, y, it) => tent(c, R, x, y, 110, [it.cor, "#f2efe6"]), { cor: "#c0262a" });
+  def("rua", "pipoca", "Carrinho de pipoca", (c, R, x, y) => popcorn(c, x, y));
+  def("rua", "gol", "Gol", (c, R, x, y) => goal(c, x, y, 1), { vira: 1 });
+  def("rua", "domino", "Mesa de dominó", (c, R, x, y) => dominoTable(c, R, x + 12, y));
+  def("rua", "balanco", "Balanço", (c, R, x, y) => swing(c, R, x, y));
+  def("rua", "churrasqueira", "Churrasqueira", (c, R, x, y) => churrasqueira(c, x, y));
+  def("rua", "cadeira-praia", "Cadeira de praia", (c, R, x, y, it) => beachChair(c, x, y, it.cor), { cor: "#2a7fc0" });
+  def("rua", "piscina", "Piscina inflável", (c, R, x, y) => inflatablePool(c, x, y));
+  def("rua", "casinha-cachorro", "Casinha de cachorro", (c, R, x, y) => dogHouse(c, x, y));
+  def("rua", "tijolos", "Pilha de tijolos", (c, R, x, y) => bricksPile(c, R, x, y), { sorte: 1 });
+  def("rua", "carrinho-mao", "Carrinho de mão", (c, R, x, y) => wheelbarrow(c, x, y));
+  def("rua", "caixa-dagua", "Caixa d'água", (c, R, x, y) => waterTank(c, x + 3, y, 40, 26));
+  def("rua", "antena", "Antena", (c, R, x, y) => antenna(c, x + 8, y));
+  def("rua", "arvore", "Árvore", (c, R, x, y) => tree(c, R, x + 90, y - 6, { h: 150, tw: 9 }), { atras: 1, sorte: 1 });
+  def("rua", "arbusto", "Arbusto", (c, R, x, y) => leaves(c, R, x + 26, y - 14, 24, 14), { atras: 1, sorte: 1 });
+  def("rua", "capim", "Capim", (c, R, x, y) => { for (let i = 0; i < 9; i++) grass(c, R, x + 4 + i * 4, y, R.p(["#2f5a2a", "#4a7a3e", "#3b6a34"])); }, { atras: 1 });
+  def("rua", "samambaia", "Samambaia", ink("samambaia"));
+  // --- prédio (fica atrás de tudo)
+  def("predio", "casinha", "Casinha", (c, R, x, y, it) => houseBox(c, R, x, y - it.h, it.w, it.cor, { yb: y, wins: [[14, 16, 12], [it.w - 28, 16, 12, "dark"], [14, Math.min(it.h - 30, 56), 12, "dark"]], tank: it.w > 90 ? it.w - 50 : 0 }), { atras: 1, w: 120, wm: [70, 260], h: 150, hm: [70, 220], cor: "#5f8a7c", tras: 1, sorte: 1 });
+  def("predio", "muro", "Muro", (c, R, x, y, it) => muro(c, R, x, y - it.h, it.w, it.h, it.cor), { atras: 1, w: 160, wm: [40, 1000], h: 58, hm: [30, 160], cor: "#b8b0a0", tras: 1 });
+  def("predio", "parede-tijolo", "Parede de tijolo", (c, R, x, y, it) => { P.bricks(c, R, x, y - it.h, it.w, it.h, "#8a4430", "#4b2c24", 10, 5); P.r(c, x - 1, y - it.h - 3, it.w + 2, 3, "#8a857c"); }, { atras: 1, w: 160, wm: [40, 1000], h: 120, hm: [40, 220], tras: 1 });
+  def("predio", "alambrado", "Alambrado", (c, R, x, y, it) => chain(c, x, y - it.h, it.w, it.h), { atras: 1, w: 200, wm: [60, 1000], h: 90, hm: [40, 180], tras: 1 });
+  def("predio", "cerca", "Cerca de madeira", (c, R, x, y, it) => woodFence(c, R, x, x + it.w, y, it.h), { atras: 1, w: 160, wm: [60, 1000], h: 50, hm: [30, 90], tras: 1 });
+  def("predio", "porta-loja", "Porta de loja fechada", (c, R, x, y, it) => rollDoor(c, R, x, y - it.h, it.w, it.h), { atras: 1, w: 70, wm: [40, 140], h: 76, hm: [50, 110], tras: 1 });
+  def("predio", "porta-casa", "Porta de casa", (c, R, x, y, it) => backDoor(c, x, y, it.cor), { atras: 1, cor: "#7a4a2a", tras: 1 });
+  def("predio", "toldo", "Toldo", (c, R, x, y, it) => awning(c, x, y, it.w, [it.cor, "#f2efe6"]), { parede: 1, w: 80, wm: [40, 200], cor: "#c0262a" });
+  // --- parede
+  def("parede", "cartaz", "Cartaz", (c, R, x, y, it) => poster2(c, R, x, y, 30, 42, it.txt, [it.cor, shade(it.cor, -0.6), "#fff", shade(it.cor, 0.3)]), { parede: 1, txt: "MC", cor: "#ff3d8b" });
+  def("parede", "grafite", "Grafite", (c, R, x, y) => graffitiBlob(c, R, x + 4, y + 2, 110, 40, ["#2f8a3a", "#7dff6a", "#fff", "#0e2a12"], null), { parede: 1, sorte: 1 });
+  def("parede", "pixo", "Pixo", (c, R, x, y) => pixo(c, R, x, y, 80), { parede: 1, sorte: 1 });
+  def("parede", "letreiro", "Letreiro pintado", (c, R, x, y, it) => { const w = textW(it.txt) + 12; P.r(c, x, y, w, 16, O_); P.r(c, x + 1, y + 1, w - 2, 14, it.cor); P.r(c, x + 1, y + 1, w - 2, 1, shade(it.cor, 0.3)); T(c, it.txt, x + 6, y + 5, "#f2efe6"); }, { parede: 1, txt: "BAR DO ZÉ", cor: "#1a4a8a" });
+  def("parede", "varal", "Varal", (c, R, x, y, it) => clothesline(c, R, x, x + it.w, y + 4), { parede: 1, w: 130, wm: [60, 400], sorte: 1 });
+  def("parede", "luzinhas", "Varal de luzinhas", (c, R, x, y, it) => bulbs(c, x, x + it.w, y + 2), { parede: 1, w: 200, wm: [60, 700] });
+  def("parede", "bandeirinhas", "Bandeirinhas", (c, R, x, y, it) => flags(c, R, x, x + it.w, y + 2), { parede: 1, w: 160, wm: [60, 700] });
+  def("parede", "fios", "Fiação", (c, R, x, y, it) => hangingWires(c, R, x, x + it.w, y + 2, 3), { parede: 1, w: 200, wm: [60, 700] });
+  def("parede", "cano", "Cano", (c, R, x, y, it) => pipes(c, x, x + it.w, y + 2), { parede: 1, w: 160, wm: [40, 900] });
+  const CATS = [["jogo", "JOGO"], ["bar", "BAR"], ["casa", "CASA"], ["trampo", "TRABALHO"], ["rua", "RUA"], ["predio", "PRÉDIOS"], ["parede", "PAREDE"], ["frente", "NA FRENTE"]];
+
+  // ---------------------------------------------------------------- limpeza (arquivo, rede e versões antigas passam aqui)
+  function limpaItem(i, w) {
+    if (!i || typeof i !== "object") return null;
+    const x = num(i.x, 0, w, null);
+    if (x == null) return null;
+    const up = i.up ? 1 : 0;
+    switch (i.k) {
+      case "saida": return { k: "saida", t: um(i.t, chaves(SAIDAS).concat("ladder"), "hole"), x, up, h: num(i.h, 0, 90, 0), placa: txt(i.placa, 6), kind: um(i.kind, ["buraco", "janela"], "") };
+      case "teto": return { k: "teto", t: um(i.t, ["roof", "alley"], "roof"), x, up };
+      case "perk": return { k: "perk", t: Object.prototype.hasOwnProperty.call(PERKS, i.t) ? i.t : "", x, up };
+      case "arma": { const o = { k: "arma", t: armas().indexOf(i.t) >= 0 ? i.t : "", x, up, preco: num(i.preco, 0, 30000, 0) }; if (i.cy) o.cy = num(i.cy, 60, 250, 0); return o; }
+      case "loja": return { k: "loja", x };
+      case "geladeira": return { k: "geladeira", x };
+      case "expl": {
+        const o = { k: "expl", t: um(i.t, chaves(EXPL), "gas"), x, y: num(i.y, 90, G0, G0) };
+        if (o.t === "bottles") { o.n = num(i.n, 1, 8, 3); if (Array.isArray(i.cores)) o.cores = i.cores.slice(0, 8).map((c) => cor1(c, "#2e6b2f")); }
+        if (o.t === "barrel") o.cor = cor1(i.cor, "#c0262a");
+        return o;
+      }
+      case "plat": return { k: "plat", t: um(i.t, chaves(PLATS), "laje"), x, y: num(i.y, 90, G0 - 14, G0 - 50), w: num(i.w, 40, 600, 110) };
+      case "luz": return { k: "luz", t: um(i.t, ["lampada", "fluoro", "brilho"], "lampada"), x, y: num(i.y, 60, G0, 214), r: num(i.r, 30, 180, 100), cor: cor1(i.cor, "#ffd58a") };
+      case "frente": return FRENTES.some((q) => q[0] === i.t) ? { k: "frente", t: i.t, x } : null;
+      case "obj": {
+        const D = Object.prototype.hasOwnProperty.call(O, i.t) ? O[i.t] : null;
+        if (!D) return null;
+        const o = { k: "obj", t: D.id, x, y: num(i.y, 50, G0, D.parede ? 214 : D.tras ? WB : G0), s: num(i.s, 0, 99999, 1) };
+        if (D.w) o.w = num(i.w, D.wm[0], D.wm[1], D.w);
+        if (D.h) o.h = num(i.h, D.hm[0], D.hm[1], D.h);
+        if (D.cor) o.cor = cor1(i.cor, D.cor);
+        if (D.txt != null) o.txt = txt(i.txt, 18, D.txt);
+        if (D.vira && i.vira) o.vira = 1;
+        return o;
+      }
+    }
+    return null;
+  }
+  function limpaSala(s) {
+    s = s && typeof s === "object" ? s : {};
+    const base = typeof s.base === "string" && Object.prototype.hasOwnProperty.call(PRONTOS, s.base) ? s.base : "", Z = base && ZONES[base], fora = base ? (Z.out ? 1 : 0) : s.fora ? 1 : 0;
+    const w = base ? Z.w : num(s.w, LIM.wMin, LIM.wMax, 520), pa = s.parede || {}, ch = s.chao || {}, o = { base, nome: txt(s.nome, 22, "") || (base ? Z.name : fora ? "RUA" : "SALA"), w, fora };
+    if (!base) {
+      o.parede = { tipo: um(pa.tipo, chaves(fora ? PAREDE_F : PAREDE_D), fora ? "muro" : "reboco"), cor: cor1(pa.cor, fora ? "#b8b0a0" : "#a8824a"), rodape: pa.rodape ? 1 : 0, r1: cor1(pa.r1, "#e9edf2"), r2: cor1(pa.r2, "#6d9cc7") };
+      o.chao = { tipo: um(ch.tipo, chaves(fora ? CHAO_F : CHAO_D), fora ? "wave" : "tile"), cor: cor1(ch.cor, "#8a857c"), cor2: cor1(ch.cor2, "#3a3a40") };
+      o.fundo = um(s.fundo, chaves(FUNDOS), "favela");
+      o.andar = !fora && s.andar ? { lado: um(s.andar.lado, ["esq", "dir"], "esq"), larg: num(s.andar.larg, 120, Math.max(120, w - ANDARLIVRE - 60), 220) } : null;
+    }
+    o.itens = (Array.isArray(s.itens) ? s.itens : []).slice(0, LIM.itens).map((i) => limpaItem(i, w)).filter(Boolean);
+    return o;
+  }
+  function limpa(j) {
+    if (!j || typeof j !== "object" || j.qzmapa !== VERSAO) throw new Error("Este arquivo não é um mapa do criador do Quebrada Z.");
+    if (!Array.isArray(j.salas) || !j.salas.length) throw new Error("O mapa não tem nenhum cômodo.");
+    const salas = j.salas.slice(0, LIM.salas).map(limpaSala), pt = Array.isArray(j.pontas) ? j.pontas : [], vis = VIS.map((v) => v.id);
+    const visual = um(j.visual, vis, "adega");
+    return {
+      qzmapa: VERSAO, id: /^m[a-z0-9]{4,20}$/.test(j.id) ? j.id : novoId(), nome: txt(j.nome, 28, "") || "MAPA SEM NOME", sub: txt(j.sub, 60, ""),
+      semente: num(j.semente, 1, 999999, 101), visual, periodo: um(j.periodo, ["dia", "tarde", "noite"], "noite"),
+      pontas: [um(pt[0], vis, visual), um(pt[1], vis, visual)], inicio: num(j.inicio, 0, salas.length - 1, 0),
+      portas: salas.slice(1).map((_, i) => { const d = (Array.isArray(j.portas) ? j.portas : [])[i] || {}; return { tipo: um(d.tipo, chaves(PORTAS), "shutter"), cor: cor1(d.cor, "#7a4a2a"), placa: txt(d.placa, 5), preco: num(d.preco, 0, 20000, 0) }; }),
+      salas
+    };
+  }
+  /** Copia um mapa da campanha para o formato do criador. */
+  function daCampanha(id) {
+    const L = LEVELS.find((q) => q.id === id);
+    return limpa({
+      qzmapa: 1, id: novoId(), nome: "MEU " + L.name, sub: L.sub, semente: L.seed, visual: L.id, periodo: "noite", pontas: [L.id, L.id], inicio: L.start,
+      portas: (L.doors || []).map((d) => typeof d === "string" ? { tipo: d } : { tipo: d.k, cor: d.col, placa: d.sign }), salas: L.zones.map((z) => ({ base: z, itens: itensDe(z) }))
+    });
+  }
+  function salaNova(fora) {
+    return limpaSala(fora ? { fora: 1, nome: "RUA", w: 560, parede: { tipo: "casas" }, chao: { tipo: "wave" }, itens: [{ k: "saida", t: "gap", x: 90 }, { k: "obj", t: "poste", x: 300, y: G0 }] }
+      : { nome: "SALA", w: 520, chao: { tipo: "checker", cor: "#c9c4b8", cor2: "#3a3a40" }, parede: { tipo: "reboco", cor: "#c9a86a", rodape: 1 }, itens: [{ k: "saida", t: "hole", x: 90 }, { k: "luz", t: "lampada", x: 170, y: 206 }, { k: "luz", t: "lampada", x: 360, y: 206 }] });
+  }
+  /** Mapa inicial pequeno que já passa na conferência: rua, bar (começo) e quintal. */
+  function comeco() {
+    const S = salaNova(0), R1 = salaNova(1), R2 = salaNova(1);
+    S.nome = "BAR"; S.w = 640;
+    S.itens = [{ k: "saida", t: "door", x: 70, up: 0 }, { k: "saida", t: "hole", x: 560, up: 0 }, { k: "luz", t: "lampada", x: 170, y: 206 }, { k: "luz", t: "lampada", x: 440, y: 206 }, { k: "arma", t: "shotgun", x: 160 }, { k: "loja", x: 290 }, { k: "perk", t: "", x: 460 }, { k: "obj", t: "neon", x: 330, y: 196 }];
+    R1.nome = "RUA"; R1.itens.push({ k: "perk", t: "", x: 470 }, { k: "arma", t: "", x: 200 }, { k: "loja", x: 380 });
+    R2.nome = "QUINTAL"; R2.chao.tipo = "dirt"; R2.parede.tipo = "muro"; R2.itens.push({ k: "perk", t: "", x: 470 }, { k: "arma", t: "", x: 200 }, { k: "obj", t: "churrasqueira", x: 380, y: G0 }, { k: "expl", t: "gas", x: 420, y: G0 });
+    return limpa({ qzmapa: 1, id: novoId(), nome: "MEU MAPA", semente: 1 + Math.random() * 99998 | 0, visual: "adega", inicio: 1, salas: [R1, S, R2] });
+  }
+
+  // ---------------------------------------------------------------- desenho das peças
+  const FIG = new Map();
+  let figInk = 0;
+  /** Desenha a peça numa folha própria e corta no tamanho dela: { c, ox, oy, w, h } (ox/oy: do ponto pedido até o canto). */
+  function recorta(chave, W, H, px, py, fn) {
+    if (figInk !== (INK.ok ? 1 : 0)) { FIG.clear(); figInk = INK.ok ? 1 : 0; }
+    let f = FIG.get(chave);
+    if (f) return f;
+    const [cv, x] = mkCanvas(W, H), foot = FOOT, monta = INK.monta;
+    x.imageSmoothingEnabled = false;
+    FOOT = null;
+    INK.monta = { id: ID, rooms: [] };
+    try { fn(x); } catch (e) { console.warn("mapa: peça", chave, e); } finally { FOOT = foot; INK.monta = monta; }
+    const d = x.getImageData(0, 0, W, H).data;
+    let a = W, b = 0, t = H, u = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (d[(j * W + i) * 4 + 3] > 8) { if (i < a) a = i; if (i > b) b = i; if (j < t) t = j; if (j > u) u = j; }
+    if (b < a) { a = px; b = px + 15; t = py - 15; u = py; }
+    const w = b - a + 1, h = u - t + 1, [o, ox] = mkCanvas(w, h);
+    ox.drawImage(cv, -a, -t);
+    f = { c: o, ox: a - px, oy: t - py, w, h };
+    if (FIG.size > 600) FIG.clear();
+    FIG.set(chave, f);
+    return f;
+  }
+  function figObj(it) {
+    const D = O[it.t], W = (it.w || 260) + 160;
+    return recorta("obj|" + it.t + "|" + (it.w || 0) + "|" + (it.h || 0) + "|" + (it.cor || "") + "|" + (it.txt || "") + "|" + it.s + "|" + (D.soChao ? 1 : 0) + "|" + DRAW_PERIOD, W, VH + 40, 80, D.parede ? 60 : D.soChao ? G0 : 300, (c) => D.fn(c, RNG(it.s * 97 + 13), 80, D.parede ? 60 : D.soChao ? G0 : 300, it));
+  }
+  // y do canto de cima da peça no cenário
+  const topoObj = (it, f) => O[it.t].soChao ? G0 + f.oy : O[it.t].parede ? it.y : it.y + f.oy;
+  function poeObj(c, it, X) {
+    const f = figObj(it), x = Math.round(X + it.x - f.w / 2), y = Math.round(topoObj(it, f));
+    if (it.vira) { c.save(); c.translate(x + f.w, y); c.scale(-1, 1); c.drawImage(f.c, 0, 0); c.restore(); } else c.drawImage(f.c, x, y);
+    return [x, y, f.w, f.h];
+  }
+  function poePlat(c, it, X, R) {
+    const x = Math.round(X + it.x - it.w / 2), y = it.y, w = it.w, pe = it._pe || G0;
+    if (it.t === "caixote") {
+      for (let yy = y; yy < pe; yy += 18) for (let xx = x; xx < x + w; xx += 24) { const q = Math.min(24, x + w - xx), h = Math.min(18, pe - yy); P.r(c, xx, yy, q, h, O_); P.r(c, xx + 1, yy + 1, q - 2, h - 2, "#7a5530"); P.r(c, xx + 1, yy + 1, q - 2, 1, "#a87a48"); for (let k = yy + 5; k < yy + h - 2; k += 5) P.r(c, xx + 1, k, q - 2, 1, "#5a3c20"); }
+      return;
+    }
+    if (it.t === "andaime") {
+      for (const q of [x + 3, x + w - 6]) { P.r(c, q, y, 3, pe - y, "#6a7078"); P.r(c, q, y, 1, pe - y, "#a8aeb6"); }
+      for (let yy = y + 20; yy < pe - 8; yy += 30) P.line(c, x + 4, yy, x + w - 5, Math.min(pe - 2, yy + 24), "#4a4e56");
+      P.r(c, x, y, w, 6, O_); P.r(c, x + 1, y + 1, w - 2, 3, "#8a9098"); P.r(c, x + 1, y, w - 2, 1, "#c0c6ce");
+      return;
+    }
+    if (it.t === "madeira") {
+      for (const q of [x + 4, x + w - 8]) { P.r(c, q, y, 4, pe - y, "#4a3020"); P.r(c, q, y, 1, pe - y, "#7a5230"); }
+      P.r(c, x, y, w, 7, O_); P.r(c, x + 1, y + 1, w - 2, 4, "#8a5a32"); P.r(c, x + 1, y, w - 2, 1, "#b88450");
+      return;
+    }
+    for (const q of [x + 4, x + w - 12]) { P.r(c, q, y + 9, 8, pe - y - 9, "#5a564e"); P.r(c, q + 1, y + 9, 6, pe - y - 9, "#7a756c"); }
+    slab(c, R || RNG(it.x), x, x + w, y, 9);
+  }
+  function poeLuz(c, it, X, teto) {
+    const x = Math.round(X + it.x);
+    if (it.t === "lampada") { const foi = INK.monta; if (!foi) INK.monta = { id: ID }; try { hangingBulb(c, x, teto, Math.max(4, it.y - teto - 6)); } finally { INK.monta = foi; } }
+    else if (it.t === "fluoro") tube(c, x - 15, it.y - 4, 30);
+  }
+
+  // ---------------------------------------------------------------- cômodo do zero
+  function areaCima(s) {
+    if (s.base) { const u = ZONES[s.base].up; return u ? [u.x0, u.x1] : null; }
+    if (!s.andar) return null;
+    return s.andar.lado === "esq" ? [0, s.andar.larg] : [s.w - s.andar.larg, s.w];
+  }
+  function escadaDe(s) {
+    if (s.base) { const q = ZONES[s.base].stair; return q ? [Math.min(q.foot, q.top), Math.max(q.foot, q.top)] : null; }
+    if (!s.andar) return null;
+    return s.andar.lado === "esq" ? [s.andar.larg, s.andar.larg + ANDARLIVRE] : [s.w - s.andar.larg - ANDARLIVRE, s.w - s.andar.larg];
+  }
+  function desenhaSala(s, c, R, r) {
+    const X = r.x0, w = r.w, p = s.parede;
+    if (s.fora) {
+      ground(c, R, X, X + w, s.chao.tipo);
+      if (p.tipo === "muro") muro(c, R, X, WB - 64, w, 64, p.cor);
+      else if (p.tipo === "tijolo") { P.bricks(c, R, X, 150, w, WB - 150, "#8a4430", "#4b2c24", 10, 5); P.grime(c, X, WB - 50, w, 50, "#120a08", 0.5); P.r(c, X, 147, w, 3, "#8a857c"); }
+      else if (p.tipo === "grade") fence(c, X, X + w, WB, 120);
+      else if (p.tipo === "casas") {
+        const cores = ["#b07a6a", "#5f8a7c", "#c9a86a", "#8a6a9a", "#a8442a", "#6a8ab0"];
+        for (let x = X; x < X + w - 40;) { const q = Math.min(R.i(84, 130), X + w - x), top = R.i(140, 200); houseBox(c, R, x, top, q, R.p(cores), { brick: R() < 0.25, wins: [[12, 16, 12], [q - 28, 16, 12, "dark"], [12, 52, 12, "dark"]], tank: R() < 0.4 ? 20 : 0, reb: R() < 0.4 }); x += q; }
+      }
+      return;
+    }
+    shell(c, R, X, X + w, { wall: p.cor, bricks: p.tipo === "tijolo" ? [p.cor, shade(p.cor, -0.5)] : null, dado: p.rodape ? [p.r1, p.r2, 32] : null, floor: s.chao.tipo, fcol: s.chao.cor, f2: s.chao.cor2, base: p.cor });
+    if (r.up) {
+      zoneSlab(c, R, r.up.x0, r.up.x1);
+      P.r(c, r.up.x0, UP + 10, r.up.x1 - r.up.x0, 3, "rgba(0,0,0,.4)");
+      if (r.stair) drawStair(c, R, r, "concrete");
+    }
+  }
+
+  // ---------------------------------------------------------------- JSON -> mapa do jogo
+  const larguraArma = (id) => { const G = GUNS[id] || GUNSPR[id]; return { sc: G.w > 28 ? 1 : 2, w: G.w, h: G.h }; };
+  let soBase = 0; // o editor desenha a base uma vez e as peças soltas por cima
+  function compila(j) {
+    const N = j.salas.length, lv = LEVELS.find((q) => q.id === j.visual), chs = [], up = (s, x, u) => { const a = areaCima(s); return u && a && x >= a[0] && x <= a[1] ? 1 : 0; };
+    j.salas.forEach((s, i) => {
+      const B = s.base ? ZONES[s.base] : null, T = B ? Object.assign({}, B) : { w: s.w, out: s.fora ? 1 : 0, ground: s.fora ? s.chao.tipo : void 0 }, k = "mz" + i, I = (q) => s.itens.filter((o) => o.k === q);
+      T.name = s.nome.toUpperCase();
+      T.nomeBase = B ? B.name : "";
+      T.mapaBase = B ? PRONTOS[s.base].mapa : "";
+      T.bd = B ? roomBdKind({ id: T.mapaBase }, { T: { name: B.name } }) : s.fundo;
+      if (!B) T.piso = s.fora ? PISO[s.chao.tipo] : s.chao.tipo === "checker" ? misto(s.chao.cor, s.chao.cor2) : s.chao.cor;
+      if (!B && s.andar) {
+        const L = s.andar.larg, e = s.andar.lado === "esq";
+        T.up = e ? { x0: 0, x1: L } : { x0: s.w - L, x1: s.w };
+        T.stair = e ? { foot: L + ANDARLIVRE, top: L, n: 14 } : { foot: s.w - L - ANDARLIVRE, top: s.w - L, n: 14 };
+      }
+      T.spawn = void 0;
+      T.perks = []; T.gun = null; T.stall = null; T.box = null;
+      T.wins = I("saida").map((o) => ({ x: o.x, look: o.t, up: up(s, o.x, o.up), h: o.h || (up(s, o.x, o.up) ? 58 : 66), sign: o.placa || void 0, kind: o.kind || void 0 }));
+      T.open = I("teto").map((o) => ({ x: o.x, k: o.t, up: up(s, o.x, o.up) }));
+      T.dyn = I("expl").map((o) => { const d = { k: o.t, x: o.x - (o.t === "bottles" ? o.n * 3.5 : o.t === "barrel" ? 15 : 10), y: o.y }; if (o.t === "bottles") { d.n = o.n; d.cols = o.cores && o.cores.length ? o.cores : ["#2e6b2f", "#7a4a12", "#c9a227"]; } if (o.cor) d.col = o.cor; return d; });
+      T.front = I("frente").map((o) => ({ k: o.t, x: o.x }));
+      T.lights = (B ? B.lights || [] : []).concat(I("luz").map((o) => ({ x: o.x, y: o.y, r: o.r, c: o.cor, i: 0.85, fl: o.t === "lampada" ? "bulb" : o.t === "fluoro" ? "fluoro" : void 0, neon: o.t === "brilho" ? 1 : void 0 })));
+      T.plats = (B ? B.plats || [] : []).slice();
+      T.links = (B ? B.links || [] : []).slice();
+      const novas = [];
+      for (const o of I("plat")) novas.push([o.x - o.w / 2, o.x + o.w / 2, o.y, o.t]);
+      for (const o of I("obj")) {
+        const D = O[o.t];
+        if (D.topo) { const f = figObj(o); novas.push([o.x - f.w / 2 + 2, o.x + f.w / 2 - 2, o.y - D.topo, ""]); }
+        if (D.brilho) T.lights.push({ x: o.x, y: o.y + 6, r: 50, c: o.cor, i: 0.7, neon: 1 });
+        if (D.luz) T.lights.push({ x: o.x + (o.vira ? -1 : 1) * D.luz[0] / 2, y: Math.max(60, o.y + D.luz[1]), r: D.luz[2], c: D.luz[3], i: D.luz[4], fl: "bulb" });
+      }
+      for (const q of novas) T.plats.push([q[0], q[1], q[2]]);
+      // por onde o zumbi sobe em cada plataforma: do chão ou de outra plataforma mais baixa que ele alcance
+      for (const q of novas) {
+        const baixo = [[0, T.w, G0]].concat(T.plats.filter((a) => a[2] > q[2] + 4), T.up ? [[T.up.x0, T.up.x1, UP]] : []).filter((a) => a[2] > q[2] + 4 && a[2] - q[2] <= 80);
+        for (const a of baixo) for (const x of [q[0] + 10, q[1] - 10]) if (x > a[0] + 4 && x < a[1] - 4) T.links.push([Math.round(x), a[2], q[2]]);
+      }
+      T.draw = (c, R2, r, m) => {
+        // a escada e o 2º andar do cômodo do zero ficam atrás das peças
+        if (B) B.draw(c, R2, r, m); else desenhaSala(s, c, R2, r);
+        if (soBase) return;
+        const teto = (x, y) => y > UP && r.up && r.x0 + x >= r.up.x0 && r.x0 + x <= r.up.x1 ? UP + 10 : s.fora ? Math.max(40, y - 24) : (T.roofY != null ? T.roofY + 10 : CEIL + 12);
+        for (const o of ordem(s.itens)) {
+          if (o.k === "obj") {
+            const b = poeObj(c, o, r.x0);
+            const D = O[o.t];
+            if (FOOT && !D.parede && !D.tras && !D.atras && !D.soChao && Math.abs(o.y - G0) < 6) FOOT.push([b[0], b[0] + b[2], o.t, b[3]]);
+          } else if (o.k === "plat") poePlat(c, Object.assign({ _pe: peDaPlat(s, o) }, o), r.x0, R2);
+          else if (o.k === "luz") poeLuz(c, o, r.x0, teto(o.x, o.y));
+        }
+      };
+      ZONES[k] = T;
+      chs.push(k);
+    });
+    let m;
+    const fim = (id, l) => (LEVELS.find((q) => q.id === id) || lv).ends[l];
+    try {
+      m = genLevelZ({ id: ID, name: j.nome.toUpperCase(), sub: j.sub, seed: j.semente, dark: lv.dark, amb: lv.amb, mood: lv.mood, grade: lv.grade, skyDraw: lv.skyDraw, zones: chs, start: j.inicio, merchant: [], doors: j.portas.map((d) => ({ k: d.tipo, col: d.cor, sign: d.placa || void 0 })), ends: [fim(j.pontas[0], 0), fim(j.pontas[1], 1)], npcs: [] });
+    } finally { for (const k of chs) delete ZONES[k]; }
+    m.criador = j;
+    m.scn = SCN_DE[j.visual] || "favela";
+    m._portaOk = 1; // cada coisa fica onde o autor pôs; a conferência avisa o que está perto demais da porta
+    m.perksFull = 1;
+    j.portas.forEach((d, i) => { if (d.preco) m.doors[i].price = d.preco; });
+    const R = RNG(j.semente * 7 + 3), usados = {}, S0 = j.inicio;
+    m.buys = []; m.perks = []; m.stallSpots = []; m.lojaSalas = [];
+    let caixa = null;
+    j.salas.forEach((s, i) => { for (const o of s.itens) if (o.k === "perk" && o.t) usados[o.t] = 1; });
+    const sobra = Object.keys(PERKS).filter((k) => !usados[k]);
+    for (let i = sobra.length - 1; i > 0; i--) { const q = R.i(0, i); [sobra[i], sobra[q]] = [sobra[q], sobra[i]]; }
+    j.salas.forEach((s, i) => {
+      const r = m.rooms[i], X = r.x0, T = r.T;
+      r.t = s.base || PASSO[s.chao.tipo] || "mz";
+      s.itens.forEach((o, item) => {
+        const u = up(s, o.x, o.up), y = u ? UP : G0;
+        if (o.k === "perk") { const id = o.t || sobra.shift(); if (id) m.perks.push({ id, x: X + o.x - 14, y, room: i, item }); }
+        else if (o.k === "arma") {
+          const id = o.t || (i === S0 ? "shotgun" : R.p(WALL_GUNS[Math.min(4, Math.max(0, r.dist - 1))])), G = larguraArma(id), bh = G.h * G.sc + 30, lo = (T.roofY != null && !u ? T.roofY : CEIL) + 24;
+          m.buys.push({ w: id, x: X + o.x, y, cx: X + o.x - Math.round(G.w * G.sc / 2), cy: o.cy || Math.max(u ? CEIL + 24 : lo, (u ? UP - 8 : 266) - bh + 7), price: o.preco || precoArma(id), room: i, item });
+        } else if (o.k === "loja") { r.stall = X + o.x - 42; m.stallSpots.push({ room: i, x: r.stall }); if (m.lojaSalas.indexOf(i) < 0) m.lojaSalas.push(i); }
+        else if (o.k === "geladeira" && !caixa) caixa = { x: X + o.x - BOX_W / 2, y: G0, room: i };
+      });
+    });
+    if (caixa) { m.box = { x: caixa.x, y: G0 }; m.boxFixo = 1; m.boxSala = caixa.room; }
+    else m.box = { x: m.rooms[S0].fx(0.2), y: G0 };
+    return m;
+  }
+  // atrás -> frente: prédio, parede, plataforma, móvel
+  const peso = (o) => o.k === "obj" ? O[o.t].tras ? 0 : O[o.t].atras ? 1 : O[o.t].parede ? 2 : O[o.t].soChao ? 3 : 6 : o.k === "luz" ? 4 : o.k === "plat" ? 5 : 7;
+  const ordem = (L) => L.map((o, i) => [peso(o), i, o]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]);
+  // onde se pisa em x: [altura, ...] de cima para baixo
+  function pisos(s, x, menos) {
+    const out = [G0], a = areaCima(s), T = s.base && ZONES[s.base];
+    if (a && x >= a[0] && x <= a[1]) out.push(UP);
+    for (const p of T && T.plats || []) if (x >= p[0] && x <= p[1]) out.push(p[2]);
+    for (const o of s.itens) {
+      if (o === menos) continue;
+      if (o.k === "plat" && Math.abs(x - o.x) <= o.w / 2) out.push(o.y);
+      if (o.k === "obj" && O[o.t].topo && Math.abs(x - o.x) <= figObj(o).w / 2) out.push(o.y - O[o.t].topo);
+    }
+    return out.sort((p, q) => p - q);
+  }
+  const peDaPlat = (s, o) => { const L = pisos(s, o.x, o).filter((y) => y > o.y + 4 && (y === G0 || y === UP)); return L.length ? L[0] : G0; };
+
+  // ---------------------------------------------------------------- conferência
+  /** Confere se dá para jogar. Devolve [{ nivel: "erro"|"aviso", sala, item, msg }]. Erro impede publicar, aviso só alerta. */
+  function confere(j) {
+    const out = [], E = (sala, item, msg) => out.push({ nivel: "erro", sala, item, msg }), A = (sala, item, msg) => out.push({ nivel: "aviso", sala, item, msg });
+    let m;
+    try { m = compila(j); } catch (e) { E(-1, -1, "O mapa não monta: " + e.message); return out; }
+    if (j.salas.length < 2) E(-1, -1, "Ponha pelo menos 2 cômodos.");
+    const s0 = j.salas[j.inicio], ent = s0.itens.filter((o) => o.k === "saida" || o.k === "teto").length + (j.inicio === 0 || j.inicio === j.salas.length - 1 ? 1 : 0);
+    if (!ent) E(j.inicio, -1, "O cômodo do começo precisa de uma saída de zumbi, senão a onda não anda.");
+    else if (ent < 2) A(j.inicio, -1, "O começo só tem uma saída de zumbi. Com duas a horda vem dos dois lados.");
+    const total = (k) => j.salas.reduce((n, s) => n + s.itens.filter((o) => o.k === k).length, 0);
+    if (!total("perk")) A(-1, -1, "O mapa não tem máquina de perk.");
+    if (!total("arma")) A(-1, -1, "O mapa não tem arma de parede.");
+    if (total("perk") > Object.keys(PERKS).length) A(-1, -1, "Tem mais máquina do que perk (são " + Object.keys(PERKS).length + "). As que sobram não aparecem.");
+    if (total("geladeira") > 1) A(-1, -1, "Só a primeira geladeira vale.");
+    if (!total("loja")) A(-1, -1, "Sem lugar marcado para a loja: o jogo escolhe um.");
+    const vistos = {};
+    j.salas.forEach((s, i) => {
+      const r = m.rooms[i], esc = escadaDe(s), cima = areaCima(s), nome = s.nome;
+      if (!s.itens.some((o) => o.k === "saida" || o.k === "teto") && i !== j.inicio && i > 0 && i < j.salas.length - 1) A(i, -1, nome + ": nenhuma saída de zumbi aqui, fica um cômodo parado.");
+      if (s.itens.length > 45) A(i, -1, nome + ": muita coisa num cômodo só pode pesar no celular.");
+      if (!s.base && !s.fora && !s.itens.some((o) => o.k === "luz")) A(i, -1, nome + ": sem luz. De noite vai ficar um breu.");
+      // o que o jogador usa ou o zumbi atravessa não pode ficar um em cima do outro
+      const caixas = [];
+      s.itens.forEach((o, n) => {
+        const u = o.up && cima && o.x >= cima[0] && o.x <= cima[1] ? 1 : 0;
+        let mw = 0, nm = "";
+        if (o.k === "perk") { mw = 24; nm = "a máquina de perk"; if (o.t) { if (vistos[o.t]) A(i, n, nome + ": " + PERKS[o.t].name + " aparece mais de uma vez no mapa."); vistos[o.t] = 1; } }
+        else if (o.k === "arma") { const G = larguraArma(o.t || "shotgun"); mw = G.w * G.sc / 2 + 8; nm = "a arma de parede"; }
+        else if (o.k === "saida") { mw = 18; nm = "a saída de zumbi"; }
+        else if (o.k === "geladeira") { mw = BOX_W / 2; nm = "a geladeira"; }
+        else if (o.k === "loja") { mw = 44; nm = "a loja"; }
+        if (o.up && !u && (o.k === "perk" || o.k === "arma" || o.k === "saida")) A(i, n, nome + ": " + nm + " estava no 2º andar, mas ali não tem piso. Ficou no térreo.");
+        else if (o.k === "obj" && !O[o.t].parede && !O[o.t].tras && !O[o.t].atras && !O[o.t].soChao && (o.y === G0 || o.y === UP)) { caixas.push({ a: o.x - figObj(o).w / 2 + 3, b: o.x + figObj(o).w / 2 - 3, u: o.y === UP ? 1 : 0, nm: "a peça " + O[o.t].nome, n, obj: 1 }); return; }
+        if (!mw) return;
+        if (o.x - mw < 0 || o.x + mw > s.w) (o.k === "saida" ? E : A)(i, n, nome + ": " + nm + " está colada na parede do cômodo.");
+        if (!u && esc && o.x + mw > esc[0] && o.x - mw < esc[1]) A(i, n, nome + ": " + nm + " está atrás da escada.");
+        if (o.k !== "saida" && !u) for (const d of m.doors) if (Math.abs(d.x - r.x0 - o.x) < mw + 22) A(i, n, nome + ": " + nm + " está perto demais da porta.");
+        caixas.push({ a: o.x - mw, b: o.x + mw, u, nm, n });
+      });
+      for (let a = 0; a < caixas.length; a++) for (let b = a + 1; b < caixas.length; b++) { const p = caixas[a], q = caixas[b]; if (!(p.obj && q.obj) && p.u === q.u && p.a < q.b - 2 && p.b > q.a + 2) A(i, q.n, nome + ": " + q.nm + " está em cima d" + p.nm.slice(0, 1) + p.nm.slice(1) + "."); }
+      // plataforma alcançável no pulo
+      s.itens.forEach((o, n) => {
+        if (o.k !== "plat") return;
+        const degraus = [G0].concat(m.plats.filter((p) => !p.st && p.y > o.y + 4 && p.x2 > r.x0 + o.x - o.w / 2 - 50 && p.x1 < r.x0 + o.x + o.w / 2 + 50).map((p) => p.y));
+        if (!degraus.some((y) => y > o.y && y - o.y <= PULO)) A(i, n, nome + ": ninguém alcança essa plataforma. Baixe ou ponha um degrau até " + PULO + " px abaixo.");
+      });
+    });
+    if (!m.boxFixo && !m.rooms.some((r) => freeFloorSlots(m, r.i).length)) E(-1, -1, "Não sobrou chão livre para a geladeira. Tire móveis ou marque o lugar dela.");
+    if (!m.rooms.some((r) => stallSlots(m, r.i, 0, 0).length)) E(-1, -1, "Não sobrou chão livre para a loja. Tire móveis de algum cômodo.");
+    if (JSON.stringify(j).length > 90000) E(-1, -1, "O arquivo ficou grande demais. Tire alguns enfeites.");
+    return out;
+  }
+
+  // ---------------------------------------------------------------- entra e sai do jogo
+  function instala(j) {
+    ST.prev = JSON.stringify(j);
+    const m = compila(j);
+    let i = MAPS.findIndex((q) => q.id === ID);
+    if (i < 0) { i = MAPS.length; MAPS.push(m); } else MAPS[i] = m;
+    LAYERS[i] = null;
+    PROF.ON[ID] = 1;
+    NAVK = ""; NAVE = null; PLK = null; // caminhos do zumbi e pisos são guardados por número de mapa
+    return i;
+  }
+  const ST = { on: 0, modo: "", bak: null, volta: null, onda: 0, prev: "" };
+  // a partida do criador não vale nada na conta: nem moeda, nem XP, nem recorde, nem missão
+  function entra(modo) {
+    MAPA_ON = 1; // desde aqui nada é gravado (SAVE.save, SAVE.push e NET.startRun olham isto)
+    if (!ST.on) { ST.bak = JSON.stringify(SAVE.d); ST.mi = S.mi; try { ST.bots = COOP.want(); COOP.setWant(0); } catch (e) {} }
+    ST.on = 1; ST.modo = modo;
+  }
+  function sai() {
+    if (!ST.on) return;
+    ST.on = 0;
+    try { COOP.setWant(ST.bots || 0); } catch (e) {}
+    MAPA_ON = 0;
+    const d = SAVE.d, b = JSON.parse(ST.bak || "{}");
+    for (const k of Object.keys(d)) delete d[k];
+    Object.assign(d, b);
+    ST.bak = null;
+    painel(0);
+    fimTela(0);
+    S.mi = MAPS[ST.mi] && MAPS[ST.mi].id !== ID ? ST.mi : 0;
+    try { LOOK.apply(); } catch (e) {}
+    try { TITLE.refresh(); } catch (e) {}
+  }
+  /** Abre a partida de teste do mapa. opt: { sala, volta } (sala: começa nela com as portas do caminho abertas). */
+  function testa(j, opt = {}) {
+    entra("teste");
+    ST.volta = opt.volta || null; ST.j = j; ST.opt = opt;
+    fimTela(0);
+    const mi = instala(j);
+    S.mi = mi;
+    S.period = j.periodo;
+    S.matchSeed = (Math.random() * 2147483646 | 0) + 1;
+    startGame();
+    try { TUT.on = 0; } catch (e) {}
+    const m = MAPS[mi];
+    if (opt.sala != null && opt.sala !== j.inicio) {
+      const a = Math.min(opt.sala, j.inicio), b = Math.max(opt.sala, j.inicio);
+      for (let i = a; i < b; i++) S.opened["d" + i] = 1;
+      const r = m.rooms[opt.sala], p = S.player;
+      p.x = r.fx(0.5); p.y = p.gy = G0;
+      S.cam.x = clamp(p.x - VW / 2, 0, Math.max(0, m.w - VW));
+    }
+    painel(1);
+  }
+  /** Partida online num mapa do criador (o anfitrião manda o JSON). Devolve o número do mapa ou -1. */
+  function online(j) {
+    try { const l = limpa(j); if (confere(l).some((q) => q.nivel === "erro")) return -1; entra("online"); ST.volta = null; return instala(l); } catch (e) { console.warn("mapa online", e); return -1; }
+  }
+  /** Prévia na sala online (sem entrar no modo de teste). */
+  function previa(j) {
+    const k = JSON.stringify(j);
+    let i = MAPS.findIndex((q) => q.id === ID);
+    if (ST.prev !== k || i < 0) i = instala(j);
+    return i;
+  }
+
+  /** Quadro do jogo de verdade (luz, fundo, névoa) no mapa mi com a câmera em camX. Usado na visão do jogo do editor e no validador. */
+  function quadro(mi, camX, per) {
+    const m = MAPS[mi], K = ["mi", "zs", "player", "bars", "opened", "box", "pows", "dyn", "parts", "projs", "tracers", "stall", "period", "mode"], bak = {}, cam = S.cam.x;
+    for (const k of K) bak[k] = S[k];
+    S.period = per || "noite";
+    buildMap(mi);
+    const [c, x] = mkCanvas(VW, VH), save = [low, g];
+    Object.assign(S, { mi, zs: [], player: null, bars: m.barricades.map((b) => Object.assign({}, b, { planks: 6, max: 6 })), opened: {}, box: { state: "static", t: 0 }, pows: [], parts: [], projs: [], tracers: [], stall: null });
+    S.dyn = m.dynp.map((d) => Object.assign({}, d, { hp: 1, broken: Array(d.n || 0).fill(0), tip: 0 }));
+    const l = m.criador && m.lojaSalas.length ? m.lojaSalas[0] : -1;
+    if (l >= 0) S.stall = { room: l, x: m.rooms[l].stall, open: 1, target: 1, pw: 0 };
+    S.cam.x = camX;
+    low = c;
+    g = x;
+    try { render(); } catch (e) { console.warn("mapa quadro", e); } finally { low = save[0]; g = save[1]; Object.assign(S, bak); S.cam.x = cam; }
+    return c;
+  }
+  // ---------- painel do teste e tela de fim ----------
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  function painel(on) {
+    let p = $("mzTeste");
+    if (!on) { if (p) p.remove(); document.body.classList.remove("mzTestando"); return; }
+    if (p) p.remove();
+    p = el("div"); p.id = "mzTeste";
+    document.body.classList.add("mzTestando");
+    const b = (t, tip, fn) => { const q = el("button", "", t); q.type = "button"; q.title = tip; q.onclick = (e) => { e.stopPropagation(); fn(q); q.blur(); }; p.append(q); return q; };
+    b("◀ EDITOR", "Parar o teste e voltar para o editor", () => toMenu());
+    const mais = b("AJUDAS", "Atalhos para testar mais rápido", () => p.classList.toggle("aberto"));
+    mais.className = "mzAj";
+    b("+R$ 5000", "Dinheiro para testar compras", () => { if (S.player) S.player.cash = Math.min(cashMax(), S.player.cash + 5000); }).className = "ex";
+    b("ABRIR TUDO", "Abre todas as portas", () => { for (const d of M().doors) S.opened[d.id] = 1; }).className = "ex";
+    const im = b("IMORTAL", "Liga e desliga o dano no jogador", () => { ST.imortal = !ST.imortal; im.classList.toggle("on", !!ST.imortal); });
+    im.className = "ex" + (ST.imortal ? " on" : "");
+    b("PRÓXIMA ONDA", "Pula o preparo ou limpa a onda", () => { if (S.buyPhase.active) skipPause(); else { S.toSpawn = 0; for (const z of S.zs) if (z.state !== "dead" && !z.boss) killZ(z, false, "nuke"); } }).className = "ex";
+    // o toque no painel não pode virar tiro
+    for (const ev of ["pointerdown", "mousedown", "touchstart"]) p.addEventListener(ev, (e) => e.stopPropagation());
+    document.body.append(p);
+  }
+  function fimTela(on, win) {
+    let f = $("mzFim");
+    if (f) f.remove();
+    if (!on) return;
+    f = el("div"); f.id = "mzFim";
+    const c = el("div", "mzFimC");
+    c.append(el("h2", "", win ? "MAPA VENCIDO" : "FIM DO TESTE"), el("p", "mzFimN", M().name), el("p", "mzFimS", "Onda " + S.round + " · " + S.stats.kills + " abates"), el("p", "mzFimO", "Mapa do criador não dá moeda, XP nem recorde."));
+    const l = el("div", "mzFimB"), b = (t, fn, k) => { const q = el("button", k || "", t); q.type = "button"; q.onclick = fn; l.append(q); };
+    if (ST.modo === "online") b("VOLTAR PRA SALA", () => { fimTela(0); ONL.backToLobby(); }, "go");
+    else { b("JOGAR DE NOVO", () => { const o = ST.opt; testa(ST.j, o); }, "go"); b(ST.volta ? "VOLTAR PRO EDITOR" : "MENU", () => { fimTela(0); toMenu(); }); }
+    c.append(l); f.append(c); document.body.append(f);
+  }
+  const overDoJogo = UI.over;
+  UI.over = function (win) {
+    if (!ST.on) return overDoJogo.apply(this, arguments);
+    if (S.mode !== "play") return;
+    S.mode = "over";
+    try { ONL.over(win); } catch (e) {}
+    try { UI.bossHide(true); } catch (e) {}
+    $("hud").classList.add("hidden");
+    $("touch").classList.add("hidden");
+    painel(0);
+    fimTela(1, win);
+  };
+  const dano = hurtPlayer;
+  hurtPlayer = function () { if (ST.on && ST.modo === "teste" && ST.imortal) return; return dano.apply(this, arguments); };
+  // chamado no fim do toMenu do jogo
+  function saiu() {
+    if (!ST.on) return;
+    const v = ST.modo === "teste" ? ST.volta : null;
+    sai();
+    if (v) v();
+  }
+
+  // ---------------------------------------------------------------- mapas guardados neste aparelho
+  const CHAVE = "qz_mapas";
+  const GUARDA = {
+    le() { try { const o = JSON.parse(localStorage.getItem(CHAVE) || "{}"); return o && o.m && typeof o.m === "object" ? o : { cur: "", m: {} }; } catch (e) { return { cur: "", m: {} }; } },
+    lista() { const o = this.le(); return Object.values(o.m).map((j) => { try { return Object.assign(limpa(j), { t: j.t || 0 }); } catch (e) { return null; } }).filter(Boolean).sort((a, b) => b.t - a.t); },
+    grava(j) { const o = this.le(); o.m[j.id] = Object.assign({}, j, { t: Date.now() }); o.cur = j.id; try { localStorage.setItem(CHAVE, JSON.stringify(o)); return true; } catch (e) { return false; } },
+    apaga(id) { const o = this.le(); delete o.m[id]; if (o.cur === id) o.cur = ""; try { localStorage.setItem(CHAVE, JSON.stringify(o)); } catch (e) {} }
+  };
+  /** Botões "MEUS MAPAS" da sala online (só quem é anfitrião e tem mapa guardado). */
+  function chips(caixa, atual, escolhe) {
+    const L = GUARDA.lista();
+    if (!L.length) return;
+    caixa.append(el("small", "mzChipT", "MEUS MAPAS"));
+    for (const j of L.slice(0, 12)) {
+      const ruim = confere(j).some((q) => q.nivel === "erro"), b = el("button", "lbChip mzChip" + (atual && atual.id === j.id ? " sel" : "") + (ruim ? " lock" : ""), j.nome.toUpperCase());
+      b.disabled = ruim;
+      b.title = ruim ? "Esse mapa tem erro. Conserte no criador." : "Mapa feito no criador. Não dá moeda nem XP.";
+      b.onclick = () => { delete j.t; escolhe(j); };
+      caixa.append(b);
+    }
+  }
+
+  return { ID, LIM, PULO, VIS, FUNDOS, CHAO_D, CHAO_F, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, CATS, O, PRONTOS, GUARDA, ST,
+    limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, instala, quadro, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
+    areaCima, escadaDe, pisos, peDaPlat, figObj, topoObj, poeObj, poePlat, poeLuz, recorta, ordem, el, set soBase(v) { soBase = v; } };
+})();
+</script>
+<script>
+/* ==== CRIADOR DE MAPAS v29.53: tela do editor ====
+   Abre pelo botão CRIADOR DE MAPAS do menu (só admin, igual ao Estúdio) ou pelo endereço com ?mapas (qualquer pessoa: o mapa
+   fica só no aparelho dela, não mexe em conta nem em servidor). Usa o MAPA (nucleo.js) para tudo que é regra. */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id), h = MAPA.el, O = MAPA.O;
+  const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
+  const E = { on: 0, j: null, mm: null, sel: null, sala: 0, aba: "salas", painel: "comodo", mao: null, cam: { x: 0, z: 1 }, hist: [], fut: [], erros: [], jogo: 0, arr: null, admin: false, url: /[?&]mapas\b/.test(location.search) };
+  const CEL = matchMedia("(max-height:600px),(max-width:980px)");
+  let raiz = null, cv = null, cx = null, sujo = 1, raf = 0, guardaT = 0, errT = 0, W = 0, H = 0, DPR = 1;
+
+  // ---------------------------------------------------------------- estado
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const sala = () => E.j.salas[E.sala];
+  const item = () => E.sel && E.sel.k === "item" ? E.j.salas[E.sel.s].itens[E.sel.i] : null;
+  function foto() { E.hist.push(JSON.stringify(E.j)); if (E.hist.length > 80) E.hist.shift(); E.fut = []; }
+  /** Refaz o mapa depois de mexer em E.j. */
+  function refaz(leve) {
+    try { E.mm = MAPA.compila(E.j); } catch (e) { console.warn("mapa", e); diz("Isso não deu certo: " + e.message, 1); }
+    E.jogo = 0;
+    sujo = 1;
+    clearTimeout(guardaT);
+    guardaT = setTimeout(() => { if (!MAPA.GUARDA.grava(E.j)) diz("Sem espaço neste aparelho para guardar. Exporte o arquivo.", 1); }, 500);
+    clearTimeout(errT);
+    errT = setTimeout(checa, leve ? 350 : 60);
+  }
+  function checa() { if (!E.on) return; E.erros = MAPA.confere(E.j); pintaErros(); }
+  function muda(fn) { foto(); fn(); refaz(); pinta(); }
+  function volta(de, para) {
+    if (!de.length) return;
+    para.push(JSON.stringify(E.j));
+    E.j = JSON.parse(de.pop());
+    E.sala = Math.min(E.sala, E.j.salas.length - 1);
+    E.sel = null;
+    refaz(); pinta();
+  }
+  const desfaz = () => volta(E.hist, E.fut), refazer = () => volta(E.fut, E.hist);
+  let dizT = 0;
+  function diz(t, ruim) { const m = $("mzMsg"); if (!m) return; m.textContent = t; m.className = ruim ? "bad" : ""; clearTimeout(dizT); dizT = setTimeout(() => { m.textContent = ""; }, 5000); }
+  function carrega(j, novo) {
+    E.j = j; E.hist = []; E.fut = []; E.sel = null; E.sala = j.inicio; E.mao = null;
+    refaz(); pinta(); verSala(E.sala, 1);
+    if (novo) MAPA.GUARDA.grava(j);
+  }
+
+  // ---------------------------------------------------------------- desenho do mapa
+  const COM = new Map(); // cômodos prontos desenhados
+  let comInk = 0;
+  const seguro = (c, fn) => { c.save(); try { fn(); } catch (e) { console.warn("mapa: desenho", e); } c.restore(); };
+  const PAD = 60;
+  /** Desenha o cômodo i do mapa m (já compilado) numa folha própria, com tudo menos o que está sendo arrastado. */
+  function folhaSala(m, i, chave) {
+    if (comInk !== (INK.ok ? 1 : 0)) { COM.clear(); comInk = INK.ok ? 1 : 0; }
+    let f = COM.get(chave);
+    if (f) { COM.delete(chave); COM.set(chave, f); return f; }
+    const r = m.rooms[i], T = r.T, [c0, c] = mkCanvas(r.w + PAD * 2, VH), foi = [FOOT, INK.monta, DRAW_PERIOD];
+    c.imageSmoothingEnabled = false;
+    c.translate(PAD - r.x0, 0);
+    FOOT = null; INK.monta = m; DRAW_PERIOD = m.criador.periodo;
+    const RR = RNG(m.seed * 7 + i * 131);
+    seguro(c, () => T.draw(c, RR, r, m));
+    if (!T.out && (T.roofY == null || T.roofY === CEIL)) seguro(c, () => roofLine(c, RR, r.x0, r.x1));
+    for (const b of r.wins) seguro(c, () => entry(c, RR, b, T.out));
+    const R = RNG(55);
+    for (const b of m.buys) if (b.room === i) seguro(c, () => chalkGun(c, R, b.w, b.cx, b.cy, b.price));
+    for (const p of m.perks) if (p.room === i) seguro(c, () => perkMachine(c, R, p.x, p.y, p.id));
+    if (m.boxFixo && m.boxSala === i) seguro(c, () => drawBox0(c, m.box, { state: "static", t: 0 }));
+    for (const d of m.dynp) if (d.x >= r.x0 - 20 && d.x < r.x1) seguro(c, () => drawDynp0(c, Object.assign({ broken: Array(d.n || 0).fill(0), hp: 1 }, d)));
+    if (T.fg) seguro(c, () => T.fg(c, RNG(m.seed * 3 + i), r, m));
+    for (const s of m.stallSpots) if (s.room === i) seguro(c, () => { c.globalAlpha = 0.9; stallBase(c, RNG(77), s.x, G0); stallTop(c, s.x, G0, 0, 1); });
+    for (const q of T.front || []) seguro(c, () => { const o = frente(q.k); c.globalAlpha = 0.85; c.drawImage(o.img, Math.round(r.x0 + q.x - (o.ox || 0)), o.top ? 0 : VH - o.img.height + (o.full ? 0 : Math.round(o.img.height * 0.2))); });
+    FOOT = foi[0]; INK.monta = foi[1]; DRAW_PERIOD = foi[2];
+    f = c0;
+    COM.set(chave, f);
+    if (COM.size > 40) COM.delete(COM.keys().next().value);
+    return f;
+  }
+  const FR = {};
+  const frente = (k) => FR[k] || (FR[k] = FRONT[k](RNG(300)));
+  const semItem = (s, n) => Object.assign({}, s, { itens: s.itens.filter((_, i) => i !== n) });
+
+  /** Retângulo (em coordenadas do mapa) de um item. */
+  function caixa(i, n) {
+    const s = E.j.salas[i], o = s.itens[n], r = E.mm.rooms[i], X = r.x0 + o.x, cima = o.up && r.up && X >= r.up.x0 && X <= r.up.x1, y = cima ? UP : G0;
+    switch (o.k) {
+      case "obj": { const f = MAPA.figObj(o); return [Math.round(X - f.w / 2), MAPA.topoObj(o, f), f.w, f.h]; }
+      case "plat": return [X - o.w / 2, o.y, o.w, Math.max(12, MAPA.peDaPlat(s, o) - o.y)];
+      case "luz": return [X - 14, o.y - 16, 28, 24];
+      case "saida": { const jan = (o.kind || (o.t === "door" || o.t === "window" ? "janela" : "")) === "janela", hh = jan ? 44 : o.h || (cima ? 58 : 66); return [X - 17, y - hh - (jan ? 24 : 0), 34, hh]; }
+      case "teto": return [X - 20, y - 70, 40, 70];
+      case "perk": return [X - 16, y - 78, 32, 78];
+      case "arma": { const b = E.mm.buys.find((q) => q.room === i && q.item === n), G = MAPA.larguraArma(b ? b.w : "shotgun"); return [X - G.w * G.sc / 2 - 9, (b ? b.cy : 200) - 9, G.w * G.sc + 18, G.h * G.sc + 32]; }
+      case "loja": return [X - 46, G0 - 88, 92, 88];
+      case "geladeira": return [X - BOX_W / 2, G0 - BOX_H, BOX_W, BOX_H];
+      case "expl": { const w = o.t === "bottles" ? o.n * 7 : o.t === "barrel" ? 30 : 22; return [X - w / 2 - 3, o.y - (o.t === "barrel" ? 40 : 30), w + 6, o.t === "barrel" ? 40 : 30]; }
+      case "frente": { const f = frente(o.t); return [X - (f.ox || 0), f.top ? 0 : VH - f.img.height * 0.8, f.img.width, f.img.height * 0.8]; }
+    }
+    return [X - 10, G0 - 20, 20, 20];
+  }
+  const px = (x) => (x - E.cam.x) * E.cam.z, topo = () => Math.round((H - VH * E.cam.z) / 2), py = (y) => topo() + y * E.cam.z;
+  const mundo = (e) => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, y = (e.clientY - b.top) * H / b.height; return { x: x / E.cam.z + E.cam.x, y: (y - topo()) / E.cam.z, px: x, py: y, dentro: e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom }; };
+  function limita() {
+    const m = E.mm, vw = W / E.cam.z;
+    E.cam.z = clamp(E.cam.z, zMin(), 3 * DPR);
+    E.cam.x = vw > m.w + 80 ? (m.w - vw) / 2 : clamp(E.cam.x, -40, m.w - vw + 40);
+  }
+  const zMin = () => Math.min(H / VH, W / (E.mm.w + 80)) * 0.98;
+  function verTudo() { mede(); E.cam.z = zMin(); limita(); sujo = 1; }
+  function verSala(i, perto) {
+    mede();
+    const r = E.mm.rooms[i];
+    if (!r) return;
+    if (perto) E.cam.z = Math.min(H / VH, W / (r.w + 60));
+    E.cam.x = (r.x0 + r.x1) / 2 - W / E.cam.z / 2;
+    limita(); sujo = 1;
+  }
+  function mede() {
+    const b = cv.parentElement.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(50, Math.round(b.width * DPR)), hh = Math.max(50, Math.round(b.height * DPR));
+    if (w !== W || hh !== H) { W = cv.width = w; H = cv.height = hh; sujo = 1; }
+  }
+  function etiqueta(t, x, y, bg, cor) {
+    const f = Math.round(11 * DPR);
+    cx.font = f + "px Pixelzone, monospace";
+    const w = cx.measureText(t).width + 8 * DPR;
+    cx.fillStyle = bg; cx.fillRect(x - w / 2, y - f, w, f + 5 * DPR);
+    cx.fillStyle = cor; cx.textAlign = "center"; cx.fillText(t, x, y + 1 * DPR); cx.textAlign = "left";
+  }
+  function quadro() {
+    raf = 0;
+    if (!E.on || !E.mm) return;
+    mede();
+    if (sujo) { sujo = 0; try { desenha(); } catch (e) { console.warn("mapa: tela", e); } }
+    raf = requestAnimationFrame(quadro);
+  }
+  function desenha() {
+    const m = E.mm, z = E.cam.z, y0 = topo();
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.imageSmoothingEnabled = z < 1;
+    cx.fillStyle = "#07060a"; cx.fillRect(0, 0, W, H);
+    if (E.jogo) {
+      // visão do jogo: o render de verdade, com luz e fundo
+      const vw = W / z, c0 = Math.floor(E.cam.x);
+      for (let x = Math.max(0, c0); x < Math.min(m.w, c0 + vw); x += VW) { const q = MAPA.quadro(E.mi, Math.min(x, Math.max(0, m.w - VW)), E.j.periodo), a = Math.min(x, Math.max(0, m.w - VW)); cx.drawImage(q, px(a), y0, VW * z, VH * z); }
+      return;
+    }
+    const a0 = px(-80), a1 = px(m.w + 80), ceu = ARTIMG[E.j.periodo];
+    cx.save();
+    cx.beginPath(); cx.rect(a0, y0, a1 - a0, VH * z); cx.clip();
+    if (ceu && ceu.width) { const q = VH * z / ceu.height * 1.0, w = ceu.width * q; for (let x = a0; x < a1; x += w) cx.drawImage(ceu, x, y0, w, VH * z); } else { cx.fillStyle = "#1a2140"; cx.fillRect(a0, y0, a1 - a0, VH * z); }
+    cx.fillStyle = "#1b1519"; cx.fillRect(a0, py(G0), a1 - a0, (VH - G0) * z); // debaixo do chão (o jogo desenha o piso em profundidade)
+    // pontas da rua
+    cx.drawImage(folhaPonta(0), px(-80), y0, 270 * z, VH * z);
+    cx.drawImage(folhaPonta(1), px(m.rooms[m.rooms.length - 1].x1), y0, 270 * z, VH * z);
+    m.rooms.forEach((r, i) => {
+      if (px(r.x1 + PAD) < 0 || px(r.x0 - PAD) > W) return;
+      const arr = E.arr && E.arr.k === "item" && E.arr.s === i, s = arr ? E.arr.sem : E.j.salas[i], mm = arr ? E.arr.mm : m;
+      const f = folhaSala(mm, i, chaveSala(s, i, mm));
+      cx.drawImage(f, px(r.x0 - PAD), y0, f.width * z, VH * z);
+    });
+    m.doors.forEach((d, i) => { const f = folhaPorta(i); cx.drawImage(f, px(d.x - 50), y0, 100 * z, VH * z); });
+    if (E.arr && E.arr.k === "item") { const s = E.j.salas[E.arr.s]; if (s.itens[E.arr.i]) soUm(E.arr.s, E.arr.i); }
+    cx.restore();
+    marcas();
+  }
+  const chaveSala = (s, i, m) => JSON.stringify([s, E.j.periodo, E.j.semente, i === E.j.inicio ? 1 : 0, m.perks.filter((p) => p.room === i).map((p) => p.id), m.buys.filter((b) => b.room === i).map((b) => b.w), i, m.boxFixo ? m.boxSala : -1]);
+  function folhaPonta(l) {
+    const id = E.j.pontas[l], ch = "ponta|" + l + "|" + id + "|" + E.j.semente + "|" + E.j.periodo;
+    let f = COM.get(ch);
+    if (f) return f;
+    const [c0, c] = mkCanvas(270, VH), L = LEVELS.find((q) => q.id === id), foi = [INK.monta, FOOT, DRAW_PERIOD];
+    INK.monta = E.mm; FOOT = null; DRAW_PERIOD = E.j.periodo;
+    seguro(c, () => { if (l) L.ends[1](c, RNG(E.j.semente + 2), 0, 270); else L.ends[0](c, RNG(E.j.semente + 1), 0, 270); });
+    INK.monta = foi[0]; FOOT = foi[1]; DRAW_PERIOD = foi[2];
+    COM.set(ch, c0);
+    return c0;
+  }
+  function folhaPorta(i) {
+    const m = E.mm, a = m.rooms[i], b = m.rooms[i + 1], d = m.doors[i], q = E.j.salas, ch = "porta|" + i + JSON.stringify([E.j.portas[i], q[i].base, q[i].chao, q[i].fora, q[i + 1].base, q[i + 1].fora]);
+    let f = COM.get(ch);
+    if (f) return f;
+    const [c0, c] = mkCanvas(100, VH);
+    c.translate(50 - d.x, 0);
+    seguro(c, () => passage(c, RNG(9 + i), a.x1, a, b));
+    seguro(c, () => drawDoor(c, Object.assign({}, d), false));
+    seguro(c, () => passageFg(c, RNG(9 + i), a.x1, a, b));
+    COM.set(ch, c0);
+    return c0;
+  }
+  /** Desenha só um item (o que está na mão), por cima do resto. */
+  function soUm(i, n) {
+    const s = E.j.salas[i], o = s.itens[n], r = E.mm.rooms[i], z = E.cam.z;
+    cx.save();
+    cx.translate(px(0), topo()); cx.scale(z, z);
+    cx.imageSmoothingEnabled = z < 1;
+    const m = E.mm, R = RNG(55), foi = [FOOT, INK.monta];
+    FOOT = null; INK.monta = m;
+    seguro(cx, () => {
+      if (o.k === "obj") MAPA.poeObj(cx, o, r.x0);
+      else if (o.k === "plat") MAPA.poePlat(cx, Object.assign({ _pe: MAPA.peDaPlat(s, o) }, o), r.x0, RNG(3));
+      else if (o.k === "luz") MAPA.poeLuz(cx, o, r.x0, s.fora ? Math.max(40, o.y - 24) : CEIL + 12);
+      else if (o.k === "saida") { const q = r.wins[s.itens.slice(0, n).filter((t) => t.k === "saida").length]; if (q) entry(cx, R, q, r.T.out); }
+      else if (o.k === "perk") { const p = m.perks.find((q) => q.room === i && q.item === n); if (p) perkMachine(cx, R, p.x, p.y, p.id); }
+      else if (o.k === "arma") { const b = m.buys.find((q) => q.room === i && q.item === n); if (b) chalkGun(cx, R, b.w, b.cx, b.cy, b.price); }
+      else if (o.k === "loja") { stallBase(cx, RNG(77), r.x0 + o.x - 42, G0); stallTop(cx, r.x0 + o.x - 42, G0, 0, 1); }
+      else if (o.k === "geladeira") drawBox0(cx, { x: r.x0 + o.x - BOX_W / 2, y: G0 }, { state: "static", t: 0 });
+      else if (o.k === "expl") { const d = r.T.dyn[s.itens.slice(0, n).filter((t) => t.k === "expl").length]; if (d) drawDynp0(cx, Object.assign({ broken: Array(d.n || 0).fill(0), hp: 1 }, d, { x: r.x0 + d.x })); }
+      else if (o.k === "frente") { const f = frente(o.t); cx.globalAlpha = 0.85; cx.drawImage(f.img, r.x0 + o.x - (f.ox || 0), f.top ? 0 : VH - f.img.height + (f.full ? 0 : Math.round(f.img.height * 0.2))); }
+    });
+    FOOT = foi[0]; INK.monta = foi[1];
+    cx.restore();
+  }
+  function moldura(b, cor, traco) {
+    cx.strokeStyle = cor; cx.lineWidth = 2 * DPR; cx.setLineDash(traco ? [6 * DPR, 4 * DPR] : []);
+    cx.strokeRect(px(b[0]) - 2, py(b[1]) - 2, b[2] * E.cam.z + 4, b[3] * E.cam.z + 4);
+    cx.setLineDash([]);
+  }
+  // o que só o autor vê: nomes, começo, saídas de zumbi, seleção, problemas
+  function marcas() {
+    const m = E.mm, z = E.cam.z;
+    m.rooms.forEach((r, i) => {
+      const s = E.j.salas[i], at = i === E.sala;
+      if (at) { cx.fillStyle = "#ffd84a"; cx.fillRect(px(r.x0), py(VH) - 3 * DPR, r.w * z, 3 * DPR); }
+      if (r.w * z > 60) etiqueta((i + 1) + " " + s.nome.toUpperCase(), px((r.x0 + r.x1) / 2), Math.max(16 * DPR, py(0) + 16 * DPR), at ? "#ffd84a" : "rgba(12,10,17,.8)", at ? "#0b0910" : "#f3ead8");
+      s.itens.forEach((o, n) => {
+        if (o.k !== "saida" && o.k !== "teto" && o.k !== "luz") return;
+        const b = caixa(i, n), X = px(b[0] + b[2] / 2);
+        if (o.k === "luz") { if (o.t === "brilho") { cx.strokeStyle = o.cor; cx.lineWidth = 2 * DPR; cx.beginPath(); cx.arc(X, py(o.y), 6 * DPR, 0, 7); cx.stroke(); } return; }
+        if (o.k === "teto") moldura(b, "#ff5a4a", 1);
+        const Y = py(b[1]) - 5 * DPR;
+        cx.fillStyle = "#e0283a"; cx.strokeStyle = "#0b0910"; cx.lineWidth = DPR;
+        cx.beginPath(); cx.moveTo(X - 6 * DPR, Y - 8 * DPR); cx.lineTo(X + 6 * DPR, Y - 8 * DPR); cx.lineTo(X, Y); cx.closePath(); cx.fill(); cx.stroke();
+        if (z > 0.9 * DPR) etiqueta(o.k === "teto" ? (o.t === "roof" ? "PULA DO TETO" : "VEM DO BECO") : "ZUMBI", X, Y - 12 * DPR, "rgba(60,8,14,.9)", "#ffb0a8");
+      });
+      if (z > 0.7 * DPR) {
+        for (const p of m.perks) if (p.room === i && !s.itens[p.item].t) etiqueta("SORTEADO", px(p.x + 14), py(p.y - 82), "rgba(12,10,17,.8)", "#8fd8ff");
+        for (const b of m.buys) if (b.room === i && !s.itens[b.item].t && i !== E.j.inicio) etiqueta("SORTEADA", px(b.x), py(b.cy - 12), "rgba(12,10,17,.8)", "#8fd8ff");
+        for (const q of m.stallSpots) if (q.room === i) etiqueta("LOJA", px(q.x + 42), py(G0 - 92), "rgba(12,10,17,.8)", "#8be04e");
+      }
+    });
+    etiqueta("COMEÇO", px(m.start[0]), py(G0 + 16), "#8be04e", "#0b0910");
+    const bon = m.start[0]; // tamanho do jogador, para dar noção de escala
+    cx.strokeStyle = "#8be04e"; cx.lineWidth = DPR; cx.strokeRect(px(bon - 9), py(G0 - 62), 18 * z, 62 * z);
+    for (const e of E.erros) if (e.item >= 0 && E.j.salas[e.sala] && E.j.salas[e.sala].itens[e.item]) moldura(caixa(e.sala, e.item), e.nivel === "erro" ? "#e0283a" : "#ff9a3a", 1);
+    if (!E.arr && E.sel && E.sel.k === "porta" && m.doors[E.sel.i]) moldura([m.doors[E.sel.i].x - 16, DOORTOP - 6, 32, G0 - DOORTOP + 8], "#ffd84a");
+    if (item()) moldura(caixa(E.sel.s, E.sel.i), "#ffd84a");
+    const r = m.rooms[E.sala];
+    if (r && !sala().base && !E.arr) { const X = px(r.x1), Y = py(180); cx.fillStyle = "#ffd84a"; cx.fillRect(X - 4 * DPR, Y - 18 * DPR, 8 * DPR, 36 * DPR); cx.fillStyle = "#0b0910"; cx.fillRect(X - 1 * DPR, Y - 10 * DPR, 2 * DPR, 20 * DPR); }
+    if (E.mao && E.pt && E.pt.dentro) { // sombra da peça na mão
+      const f = miniItem(E.mao), k = z;
+      cx.globalAlpha = 0.75;
+      cx.imageSmoothingEnabled = false;
+      const D = E.mao.k === "obj" ? O[E.mao.t] : null, w = f.width * k, hh = f.height * k, cimaY = D && D.parede || E.mao.k === "arma" || E.mao.k === "luz" || E.mao.k === "plat";
+      if (E.mao.sala == null) cx.drawImage(f, E.pt.px - w / 2, cimaY ? E.pt.py - 6 : E.pt.py - hh, w, hh);
+      cx.globalAlpha = 1;
+    }
+  }
+
+  // ---------------------------------------------------------------- pôr, pegar e arrastar
+  const salaEm = (x) => { const L = E.mm.rooms; for (const r of L) if (x < r.x1 + 6) return r.i; return L.length - 1; };
+  /** Encaixa o item no lugar que faz sentido perto de (x, y) do cômodo: chão, tampo, andar de cima ou parede. */
+  function encaixa(o, s, x, y) {
+    const D = o.k === "obj" ? O[o.t] : null, a = MAPA.areaCima(s), meia = o.k === "obj" ? Math.min(s.w / 2, MAPA.figObj(o).w / 2) : o.k === "plat" ? o.w / 2 : o.k === "loja" ? 46 : 16;
+    o.x = Math.round(clamp(x, Math.min(meia, s.w / 2), Math.max(s.w - meia, s.w / 2)) / 2) * 2;
+    if (o.k === "saida" || o.k === "perk" || o.k === "arma" || o.k === "teto") { o.up = a && o.x >= a[0] && o.x <= a[1] && y < UP + 6 ? 1 : 0; if (o.k === "arma") delete o.cy; }
+    else if (o.k === "plat") o.y = Math.round(clamp(y, 100, G0 - 16) / 2) * 2;
+    else if (o.k === "luz") o.y = Math.round(clamp(y, 70, G0 - 10) / 2) * 2;
+    else if (D && D.parede) o.y = Math.round(clamp(y, 50, G0 - 20) / 2) * 2;
+    else if (D && D.soChao) o.y = G0;
+    else if (D && D.tras) o.y = y < UP + 20 && a && o.x >= a[0] && o.x <= a[1] ? UP : s.fora ? WB : G0;
+    else if (D || o.k === "expl") { const L = MAPA.pisos(s, o.x, o); o.y = L.reduce((p, q) => Math.abs(q - y) < Math.abs(p - y) ? q : p, L[0]); }
+    return o;
+  }
+  function poe(t, p) {
+    const i = salaEm(p.x), r = E.mm.rooms[i], s = E.j.salas[i];
+    if (s.itens.length >= MAPA.LIM.itens) return diz("Este cômodo já está cheio (" + MAPA.LIM.itens + " peças).", 1);
+    const o = MAPA.limpaItem(Object.assign({ x: 0 }, t, { s: 1 + (Math.random() * 9999 | 0) }), s.w);
+    muda(() => {
+      if (o.k === "geladeira") for (const q of E.j.salas) q.itens = q.itens.filter((k) => k.k !== "geladeira");
+      const D = o.k === "obj" && O[o.t];
+      s.itens.push(encaixa(o, s, p.x - r.x0, D && D.parede ? p.y - 4 : p.y));
+      E.sala = i;
+      E.sel = { k: "item", s: i, i: s.itens.length - 1 };
+      E.painel = "peca";
+    });
+    diz("");
+    sfx("swap");
+  }
+  function acha(p) {
+    const i = salaEm(p.x), s = E.j.salas[i], folga = 3 * DPR / E.cam.z, d = E.mm.doors.findIndex((q) => Math.abs(q.x - p.x) < 14 && p.y > DOORTOP - 8 && p.y < G0 + 4);
+    let ach = null;
+    s.itens.forEach((o, n) => {
+      const b = caixa(i, n);
+      if (p.x < b[0] - folga || p.x > b[0] + b[2] + folga || p.y < b[1] - folga || p.y > b[1] + b[3] + folga) return;
+      // coisa grande de trás (muro, casinha) só é pega quando não tem outra na frente
+      const area = b[2] * b[3] + (o.k === "obj" && O[o.t].tras ? 1e6 : 0);
+      if (!ach || area < ach.a) ach = { n, a: area };
+    });
+    if (d >= 0 && (!ach || ach.a > 3000)) return { k: "porta", i: d };
+    return ach ? { k: "item", s: i, i: ach.n } : { k: "sala", i };
+  }
+  const dedos = new Map();
+  let pinca = null;
+  function baixa(e) {
+    if (e.button === 2) return;
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    dedos.set(e.pointerId, e);
+    const p = mundo(e);
+    if (dedos.size === 2) { largaSem(); const [a, b] = [...dedos.values()]; pinca = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: E.cam.z, x: (mundo(a).x + mundo(b).x) / 2 }; return; }
+    if (E.jogo) { E.arr = { k: "cam", x: p.px, c: E.cam.x }; return; }
+    if (E.mao) { E.pt = p; E.arr = { k: "mao" }; sujo = 1; return; }
+    const r = E.mm.rooms[E.sala];
+    if (r && !sala().base && Math.abs(p.px - px(r.x1)) < 14 * DPR && Math.abs(p.py - py(180)) < 26 * DPR) { E.arr = { k: "larg", w: sala().w, x: p.x, antes: JSON.stringify(E.j) }; return; }
+    const a = acha(p);
+    if (a.k === "item") {
+      const o = E.j.salas[a.s].itens[a.i], b = caixa(a.s, a.i), D = o.k === "obj" && O[o.t];
+      E.sel = a; E.sala = a.s; E.painel = "peca";
+      const base = o.k === "plat" || o.k === "luz" || D ? o.y : o.k === "expl" ? o.y : o.up ? UP : G0;
+      E.arr = { k: "pre", s: a.s, i: a.i, dx: p.x - (E.mm.rooms[a.s].x0 + o.x), dy: p.y - base, px: p.px, py: p.py, b };
+    } else {
+      E.sel = a.k === "porta" ? a : null;
+      E.painel = a.k === "porta" ? "peca" : "comodo";
+      if (a.k === "sala") E.sala = a.i;
+      raiz.classList.toggle("comProp", a.k === "porta");
+      E.arr = { k: "cam", x: p.px, c: E.cam.x };
+    }
+    pinta(1);
+    sujo = 1;
+  }
+  function largaSem() { if (E.arr && E.arr.antes) { E.j = JSON.parse(E.arr.antes); refaz(); } E.arr = null; }
+  function mexe(e) {
+    if (!E.on) return;
+    const p = mundo(e);
+    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, e);
+    if (pinca && dedos.size === 2) {
+      const [a, b] = [...dedos.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      E.cam.z = pinca.z * d / Math.max(20, pinca.d); limita();
+      E.cam.x = pinca.x - (mundo(a).px + mundo(b).px) / 2 / E.cam.z; limita();
+      sujo = 1;
+      return;
+    }
+    if (E.mao) { E.pt = p; sujo = 1; }
+    const a = E.arr;
+    if (!a) return;
+    if (a.k === "cam") { E.cam.x = a.c - (p.px - a.x) / E.cam.z; limita(); sujo = 1; return; }
+    if (a.k === "larg") {
+      const s = sala(), w = clamp(Math.round((a.w + p.x - a.x) / 10) * 10, MAPA.LIM.wMin, MAPA.LIM.wMax);
+      if (w !== s.w) { s.w = w; E.j.salas[E.sala] = MAPA.limpaSala(s); refaz(1); }
+      return;
+    }
+    if (a.k === "pre") {
+      if (Math.hypot(p.px - a.px, p.py - a.py) < 5 * DPR) return;
+      a.k = "item"; a.antes = JSON.stringify(E.j);
+      comeca(a);
+    }
+    if (a.k === "item") {
+      const i = salaEm(p.x - a.dx), o = E.j.salas[a.s].itens[a.i];
+      if (i !== a.s && E.j.salas[i].itens.length < MAPA.LIM.itens) { // passou para o cômodo do lado
+        E.j.salas[a.s].itens.splice(a.i, 1);
+        E.j.salas[i].itens.push(o);
+        a.s = i; a.i = E.j.salas[i].itens.length - 1;
+        E.sel = { k: "item", s: i, i: a.i }; E.sala = i;
+        comeca(a);
+      }
+      encaixa(o, E.j.salas[a.s], p.x - a.dx - E.mm.rooms[a.s].x0, p.y - a.dy);
+      refaz(1);
+    }
+  }
+  function comeca(a) {
+    const j = Object.assign({}, E.j, { salas: E.j.salas.map((s, i) => i === a.s ? semItem(s, a.i) : s) });
+    a.sem = j.salas[a.s];
+    a.mm = MAPA.compila(j);
+  }
+  function solta(e) {
+    dedos.delete(e.pointerId);
+    if (pinca) { if (!dedos.size) pinca = null; E.arr = null; return; }
+    const a = E.arr, p = mundo(e);
+    E.arr = null;
+    if (E.mao && (a && a.k === "mao" || E.maoArr)) {
+      const foi = E.maoArr;
+      E.maoArr = 0;
+      if (p.dentro) { const t = E.mao; if (!e.shiftKey) E.mao = null; if (t.sala != null) poeSala(t.sala, salaEm(p.x) + 1); else poe(t, p); }
+      else if (foi === 2) E.mao = null; // arrastou e soltou fora
+      pinta(); sujo = 1;
+      return;
+    }
+    // no celular os ajustes abrem num toque parado; arrastar não tapa o mapa
+    if (a && a.k === "pre") raiz.classList.add("comProp");
+    if (a && a.antes && a.antes !== JSON.stringify(E.j)) { E.hist.push(a.antes); E.fut = []; refaz(); pinta(); }
+    sujo = 1;
+  }
+  function roda(e) {
+    e.preventDefault();
+    const p = mundo(e);
+    if (e.ctrlKey || e.metaKey) { const z = E.cam.z; E.cam.z = z * Math.exp(-e.deltaY * 0.004); limita(); E.cam.x = p.x - p.px / E.cam.z; }
+    else E.cam.x += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * DPR / E.cam.z;
+    limita(); sujo = 1;
+  }
+  function zoom(f) { const c = E.cam.x + W / E.cam.z / 2; E.cam.z *= f; limita(); E.cam.x = c - W / E.cam.z / 2; limita(); sujo = 1; }
+
+  // ---------------------------------------------------------------- cômodos
+  function poeSala(q, em) {
+    if (E.j.salas.length >= MAPA.LIM.salas) return diz("O limite é de " + MAPA.LIM.salas + " cômodos.", 1);
+    const s = q === "dentro" ? MAPA.salaNova(0) : q === "rua" ? MAPA.salaNova(1) : typeof q === "string" ? MAPA.limpaSala({ base: q, itens: MAPA.itensDe(q) }) : MAPA.limpaSala(clone(q));
+    muda(() => {
+      E.j.salas.splice(em, 0, s);
+      const pt = { tipo: s.fora ? "gate" : "shutter", cor: "#7a4a2a", placa: "", preco: 0 };
+      E.j.portas.splice(Math.min(em, E.j.portas.length), 0, pt);
+      E.j.portas.length = E.j.salas.length - 1;
+      if (E.j.inicio >= em) E.j.inicio++;
+      E.sala = em; E.sel = null; E.painel = "comodo";
+    });
+    verSala(em, 1);
+    sfx("swap");
+  }
+  function tiraSala(i) {
+    if (E.j.salas.length < 2) return diz("O mapa precisa de pelo menos um cômodo.", 1);
+    muda(() => {
+      E.j.salas.splice(i, 1);
+      E.j.portas.splice(Math.min(i, E.j.portas.length - 1), 1);
+      if (E.j.inicio > i || E.j.inicio >= E.j.salas.length) E.j.inicio = Math.max(0, E.j.inicio - 1);
+      E.sala = Math.min(i, E.j.salas.length - 1); E.sel = null;
+    });
+    limita();
+  }
+  function moveSala(i, d) {
+    const k = i + d;
+    if (k < 0 || k >= E.j.salas.length) return;
+    muda(() => {
+      const L = E.j.salas, ini = L[E.j.inicio];
+      [L[i], L[k]] = [L[k], L[i]];
+      E.j.inicio = L.indexOf(ini); E.sala = k; E.sel = null;
+    });
+    verSala(k);
+  }
+  function apaga() {
+    if (!item()) return;
+    muda(() => { E.j.salas[E.sel.s].itens.splice(E.sel.i, 1); E.sel = null; E.painel = "comodo"; });
+  }
+  function duplica() {
+    const o = item();
+    if (!o) return;
+    const s = E.j.salas[E.sel.s];
+    if (s.itens.length >= MAPA.LIM.itens) return diz("Este cômodo já está cheio.", 1);
+    muda(() => { const c = clone(o), b = caixa(E.sel.s, E.sel.i); c.x = clamp(o.x + Math.round(b[2]) + 6, 0, s.w); s.itens.push(c); E.sel = { k: "item", s: E.sel.s, i: s.itens.length - 1 }; });
+  }
+
+  // ---------------------------------------------------------------- paleta
+  const JOGO = [
+    [{ k: "perk", t: "" }, "Máquina de perk"], [{ k: "arma", t: "" }, "Arma de parede"], [{ k: "loja" }, "Lugar da loja"], [{ k: "geladeira" }, "Geladeira do fiado"],
+    ...MAPA.SAIDAS.map((q) => [{ k: "saida", t: q[0] }, "Zumbi: " + q[1].toLowerCase()]), [{ k: "teto", t: "roof" }, "Zumbi pula do teto"], [{ k: "teto", t: "alley" }, "Zumbi vem do beco"],
+    ...MAPA.EXPL.map((q) => [{ k: "expl", t: q[0] }, q[1]]), ...MAPA.PLATS.map((q) => [{ k: "plat", t: q[0], y: G0 - 50 }, "Plataforma: " + q[1].toLowerCase()]),
+    [{ k: "luz", t: "lampada" }, "Lâmpada"], [{ k: "luz", t: "fluoro" }, "Luz branca"], [{ k: "luz", t: "brilho", cor: "#ff3d8b", r: 80 }, "Brilho colorido"]
+  ];
+  const MINI = new Map();
+  /** Figura pequena da peça, para a paleta e para a mão. */
+  function miniItem(t) {
+    if (t.sala != null) return mkCanvas(8, 8)[0];
+    const ch = JSON.stringify(t) + (INK.ok ? 1 : 0);
+    let f = MINI.get(ch);
+    if (f) return f;
+    const o = MAPA.limpaItem(Object.assign({ x: 100 }, t), 400), RR = RNG(55);
+    if (o.k === "obj") f = MAPA.figObj(o).c;
+    else f = MAPA.recorta("mini|" + ch, 420, VH + 40, 200, 320, (c) => {
+      const foi = INK.monta; INK.monta = E.mm;
+      try {
+        if (o.k === "perk") perkMachine(c, RR, 186, 320, o.t || "jug");
+        else if (o.k === "arma") { const id = o.t || "rifle", G = MAPA.larguraArma(id); chalkGun(c, RR, id, 200 - G.w * G.sc / 2, 200, MAPA.precoArma(id)); }
+        else if (o.k === "loja") { stallBase(c, RNG(77), 158, 320); stallTop(c, 158, 320, 0, 1); }
+        else if (o.k === "geladeira") drawBox0(c, { x: 181, y: 320 }, { state: "static", t: 0 });
+        else if (o.k === "saida") { const jan = o.t === "door" || o.t === "window"; P.r(c, 176, 236, 48, 84, "#a8824a"); entry(c, RR, { x: 200, y: 320, h: jan ? 44 : 66, py: jan ? 296 : 320, look: o.t, kind: LOOK_KIND[o.t] }, false); }
+        else if (o.k === "teto") { P.r(c, 180, 250, 40, 70, "#1a1620"); P.r(c, 180, 250, 40, 2, "#ff5a4a"); for (let i = 0; i < 12; i++) P.r(c, 200 - i, 290 - i, i * 2 + 1, 1, "#e0283a"); }
+        else if (o.k === "expl") drawDynp0(c, { k: o.t, x: 190, y: 320, n: 3, broken: [0, 0, 0], cols: ["#2e6b2f", "#7a4a12", "#c9a227"], col: o.cor || "#c0262a", hp: 1 });
+        else if (o.k === "plat") MAPA.poePlat(c, { t: o.t, x: 200, y: 280, w: 70, _pe: 320 }, 0, RR);
+        else if (o.k === "luz") { if (o.t === "brilho") { c.fillStyle = o.cor; c.globalAlpha = 0.4; c.beginPath(); c.arc(200, 280, 16, 0, 7); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(200, 280, 7, 0, 7); c.fill(); } else MAPA.poeLuz(c, Object.assign({}, o, { x: 200, y: 280 }), 0, 262); }
+        else if (o.k === "frente") c.drawImage(clareia(frente(o.t).img), 200, 0);
+      } finally { INK.monta = foi; }
+    }).c;
+    MINI.set(ch, f);
+    return f;
+  }
+  // as peças da frente são quase pretas no jogo: na paleta ganham um tom mais claro para dar para ver
+  function clareia(img) { const [c, x] = mkCanvas(img.width, img.height); x.drawImage(img, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(170,150,190,.55)"; x.fillRect(0, 0, c.width, c.height); return c; }
+  function cartao(t, nome, desenho, cls) {
+    const b = h("button", "mzPeca" + (cls ? " " + cls : "")), c = h("canvas");
+    b.type = "button"; b.title = nome;
+    b.append(c, h("span", "", nome));
+    c.width = 96; c.height = 64;
+    fila.push(() => { const f = desenho(), g = c.getContext("2d"), k = Math.min(92 / f.width, 60 / f.height, 2), w = f.width * k, hh = f.height * k; g.imageSmoothingEnabled = k < 1; g.drawImage(f, (96 - w) / 2, (64 - hh) / 2, w, hh); });
+    if (E.mao && JSON.stringify(E.mao) === JSON.stringify(t)) b.classList.add("on");
+    let ini = null;
+    b.onpointerdown = (e) => { ini = [e.clientX, e.clientY, e.pointerId]; };
+    b.onpointermove = (e) => {
+      // arrastar da paleta direto para o mapa (no celular, para o lado; para cima e para baixo rola a lista)
+      if (!ini || E.maoArr || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) < 10 || Math.abs(e.clientX - ini[0]) < Math.abs(e.clientY - ini[1]) && e.pointerType === "touch") return;
+      E.mao = t; E.maoArr = 2; E.sel = null;
+      try { cv.setPointerCapture(ini[2]); } catch (x) {}
+    };
+    b.onclick = () => {
+      ini = null;
+      if (t.sala != null) return poeSala(t.sala, E.sala + 1);
+      E.mao = E.mao && JSON.stringify(E.mao) === JSON.stringify(t) ? null : t; E.maoArr = 0; E.sel = null;
+      if (E.mao) { diz("Agora toque no mapa onde quer pôr: " + nome + "."); if (CEL.matches) raiz.classList.remove("comProp"); }
+      sujo = 1; pintaPaleta(1);
+    };
+    b.onpointerup = b.onpointercancel = () => { ini = null; };
+    return b;
+  }
+  let fila = [], filaR = 0;
+  function andaFila() { cancelAnimationFrame(filaR); const passo = () => { const t = performance.now(); while (fila.length && performance.now() - t < 14) { try { fila.shift()(); } catch (e) { console.warn("mapa: miniatura", e); } } if (fila.length) filaR = requestAnimationFrame(passo); }; passo(); }
+  const ABAS = [["salas", "CÔMODOS"]].concat(MAPA.CATS);
+  let abaFeita = "";
+  function pintaPaleta(soMarca) {
+    const ab = $("mzAbas"), L = $("mzLista");
+    if (!soMarca || !ab.children.length) {
+      ab.innerHTML = "";
+      for (const [id, nome] of ABAS) { const b = h("button", E.aba === id ? "on" : "", nome); b.type = "button"; b.onclick = () => { E.aba = id; E.mao = null; sfx("click"); pintaPaleta(); }; ab.append(b); }
+    }
+    const topoL = abaFeita === E.aba ? L.scrollTop : 0;
+    abaFeita = E.aba; fila = []; L.innerHTML = "";
+    const grade = (t) => { if (t) L.append(h("h4", "", t)); const g = h("div", "mzGrade"); L.append(g); return g; };
+    if (E.aba === "salas") {
+      const a = grade("DO ZERO");
+      a.append(cartao({ sala: "dentro" }, "Sala vazia", () => miniSala("dentro"), "larga"), cartao({ sala: "rua" }, "Rua vazia", () => miniSala("rua"), "larga"));
+      L.append(h("p", "mzNota", "Prontos: toque para pôr depois do cômodo atual."));
+      for (const v of MAPA.VIS) { const g = grade(v.nome); for (const q of Object.values(MAPA.PRONTOS)) if (q.mapa === v.id) g.append(cartao({ sala: q.z }, q.nome, () => miniSala(q.z), "larga")); }
+    } else if (E.aba === "jogo") { const g = grade(); for (const [t, n] of JOGO) g.append(cartao(t, n, () => miniItem(t))); }
+    else if (E.aba === "frente") { L.append(h("p", "mzNota", "Fica na frente do jogador, bem na borda de baixo da tela. Escuro de propósito.")); const g = grade(); for (const [k, n] of MAPA.FRENTES) g.append(cartao({ k: "frente", t: k }, n, () => miniItem({ k: "frente", t: k }))); }
+    else { const g = grade(); for (const D of Object.values(O)) if (D.cat === E.aba) g.append(cartao({ k: "obj", t: D.id }, D.nome, () => miniItem({ k: "obj", t: D.id }))); }
+    L.scrollTop = topoL;
+    andaFila();
+  }
+  const MSALA = {};
+  function miniSala(q) {
+    if (MSALA[q]) return MSALA[q];
+    const s = q === "dentro" ? MAPA.salaNova(0) : q === "rua" ? MAPA.salaNova(1) : MAPA.limpaSala({ base: q, itens: MAPA.itensDe(q) });
+    const m = MAPA.compila(MAPA.limpa({ qzmapa: 1, visual: q in MAPA.PRONTOS ? MAPA.PRONTOS[q].mapa : "adega", salas: [s] })), f = folhaSala(m, 0, "mini|" + q);
+    COM.delete("mini|" + q);
+    const hh = 128, k = hh / VH, [c, x] = mkCanvas(Math.round(s.w * k), hh);
+    x.fillStyle = "#26304e"; x.fillRect(0, 0, c.width, hh);
+    x.drawImage(f, PAD, 0, s.w, VH, 0, 0, c.width, hh);
+    return (MSALA[q] = c);
+  }
+
+  // ---------------------------------------------------------------- painel da direita
+  const campo = (nome, el) => { const l = h("label", "mzCampo"); l.append(h("span", "", nome), el); return l; };
+  function escolha(L, v, fn) { const s = h("select"); for (const [a, b] of L) { const o = h("option", "", b); o.value = a; s.append(o); } s.value = v; s.onchange = () => fn(s.value); return s; }
+  function texto(v, n, fn) { const i = h("input"); i.type = "text"; i.maxLength = n; i.value = v; i.onchange = () => fn(i.value); i.onkeydown = (e) => { if (e.key === "Enter") i.blur(); }; return i; }
+  function corI(v, fn) { const i = h("input"); i.type = "color"; i.value = v; i.onchange = () => fn(i.value); return i; }
+  function regua(v, a, b, p, fn, un) {
+    const d = h("div", "mzRegua"), i = h("input"), t = h("b", "", v + (un || ""));
+    i.type = "range"; i.min = a; i.max = b; i.step = p; i.value = v;
+    let antes = null;
+    i.oninput = () => { if (!antes) antes = JSON.stringify(E.j); t.textContent = i.value + (un || ""); fn(+i.value); refaz(1); };
+    i.onchange = () => { if (antes) { E.hist.push(antes); E.fut = []; antes = null; } refaz(); pinta(); };
+    d.append(i, t);
+    return d;
+  }
+  function numero(v, a, b, dica, fn) { const i = h("input"); i.type = "number"; i.min = a; i.max = b; i.step = 100; i.placeholder = dica; i.value = v || ""; i.onchange = () => fn(clamp(Math.round(+i.value || 0), a, b)); i.onkeydown = (e) => { if (e.key === "Enter") i.blur(); }; return i; }
+  const botao = (t, fn, cls) => { const b = h("button", cls || "", t); b.type = "button"; b.onclick = () => { sfx("click"); fn(); }; return b; };
+  const liga = (t, v, fn) => { const b = botao((v ? "SIM" : "NÃO"), () => fn(!v), v ? "on" : ""); return campo(t, b); };
+  function pinta(leve) {
+    if (!E.on) return;
+    if (!leve) pintaPaleta(1);
+    pintaFita(); pintaPainel();
+    $("mzNome").textContent = E.j.nome;
+    $("mzDes").disabled = !E.hist.length; $("mzRef").disabled = !E.fut.length;
+    $("mzVer").classList.toggle("on", !!E.jogo);
+    sujo = 1;
+  }
+  function pintaPainel() {
+    const T = $("mzPAbas"), B = $("mzProp"), n = E.erros.length;
+    T.innerHTML = ""; B.innerHTML = "";
+    if (E.painel === "peca" && !item() && !(E.sel && E.sel.k === "porta")) E.painel = "comodo";
+    const abas = [["comodo", "CÔMODO"], ["mapa", "MAPA"], ["erros", n ? "AVISOS " + n : "AVISOS"]];
+    if (E.painel === "peca" || E.sel) abas.unshift(["peca", E.sel && E.sel.k === "porta" ? "PORTA" : "PEÇA"]);
+    for (const [k, t] of abas) { const b = botao(t, () => { E.painel = k; pintaPainel(); }, (E.painel === k ? "on" : "") + (k === "erros" && E.erros.some((e) => e.nivel === "erro") ? " bad" : "")); T.append(b); }
+    ({ peca: E.sel && E.sel.k === "porta" ? pPorta : pPeca, comodo: pComodo, mapa: pMapa, erros: pErros })[E.painel](B);
+  }
+  function pPeca(B) {
+    const o = item();
+    if (!o) return;
+    const set = (k) => (v) => muda(() => { o[k] = v; const s = E.j.salas[E.sel.s]; s.itens[E.sel.i] = MAPA.limpaItem(o, s.w) || o; });
+    const vivo = (k) => (v) => { item()[k] = v; };
+    const NM = { perk: "Máquina de perk", arma: "Arma de parede", loja: "Lugar da loja", geladeira: "Geladeira do fiado", saida: "Saída de zumbi", teto: "Saída de zumbi", expl: "Coisa que quebra ou explode", plat: "Plataforma", luz: "Luz", frente: "Enfeite na frente" };
+    B.append(h("h3", "", o.k === "obj" ? O[o.t].nome : NM[o.k]));
+    if (o.k === "perk") { B.append(campo("Qual", escolha([["", "Sorteado"]].concat(Object.keys(PERKS).map((k) => [k, PERKS[k].name])), o.t, set("t")))); B.append(h("p", "mzNota", o.t ? PERKS[o.t].desc : "O jogo escolhe um perk que ainda não está no mapa.")); }
+    if (o.k === "arma") {
+      B.append(campo("Qual", escolha([["", E.sel.s === E.j.inicio ? "Doze (padrão do começo)" : "Sorteada pela distância"]].concat(MAPA.armas().map((k) => [k, WEAP[k].name])), o.t, set("t"))));
+      B.append(campo("Preço", numero(o.preco, 0, 30000, "R$ " + MAPA.precoArma(o.t || "shotgun"), set("preco"))));
+    }
+    if (o.k === "loja") B.append(h("p", "mzNota", "A LOJA DA QUEBRADA para aqui. Ela muda de lugar durante a partida, então ponha uma em mais de um cômodo."));
+    if (o.k === "geladeira") B.append(h("p", "mzNota", "Fica sempre aqui. Sem ela no mapa, o jogo sorteia um lugar a cada partida."));
+    if (o.k === "saida") { if (o.t !== "ladder") B.append(campo("Tipo", escolha(MAPA.SAIDAS, o.t, set("t")))); B.append(campo("Placa", texto(o.placa, 6, set("placa")))); B.append(h("p", "mzNota", "O zumbi entra por aqui. O jogador pode pregar tábuas.")); }
+    if (o.k === "teto") { B.append(campo("Tipo", escolha([["roof", "Pula do teto"], ["alley", "Vem do beco"]], o.t, set("t")))); B.append(h("p", "mzNota", "Entrada aberta: não dá para tapar com tábua.")); }
+    if (o.k === "expl") { B.append(campo("Tipo", escolha(MAPA.EXPL, o.t, set("t")))); if (o.t === "bottles") B.append(campo("Quantas", regua(o.n, 1, 8, 1, vivo("n")))); if (o.t === "barrel") B.append(campo("Cor", corI(o.cor, set("cor")))); }
+    if (o.k === "plat") { B.append(campo("Tipo", escolha(MAPA.PLATS, o.t, set("t"))), campo("Largura", regua(o.w, 40, 600, 10, vivo("w"))), campo("Altura", regua(G0 - o.y, 16, 220, 2, (v) => { item().y = G0 - v; }))); B.append(h("p", "mzNota", "O jogador pula até " + MAPA.PULO + " px. Mais alto que isso precisa de um degrau.")); }
+    if (o.k === "luz") B.append(campo("Tipo", escolha([["lampada", "Lâmpada"], ["fluoro", "Luz branca"], ["brilho", "Só o brilho"]], o.t, set("t"))), campo("Cor", corI(o.cor, set("cor"))), campo("Alcance", regua(o.r, 30, 180, 5, vivo("r"))));
+    if (o.k === "frente") B.append(campo("Tipo", escolha(MAPA.FRENTES, o.t, set("t"))));
+    if (o.k === "obj") {
+      const D = O[o.t];
+      if (D.txt != null) B.append(campo("Texto", texto(o.txt, 18, (v) => set("txt")(v.toUpperCase()))));
+      if (D.cor) B.append(campo("Cor", corI(o.cor, set("cor"))));
+      if (D.w) B.append(campo("Largura", regua(o.w, D.wm[0], D.wm[1], 2, vivo("w"))));
+      if (D.h) B.append(campo("Altura", regua(o.h, D.hm[0], D.hm[1], 2, vivo("h"))));
+      if (D.topo) B.append(h("p", "mzNota", "Dá para subir em cima dela."));
+      if (D.vira) B.append(botao("VIRAR", () => set("vira")(o.vira ? 0 : 1)));
+      if (D.sorte) B.append(botao("OUTRA VERSÃO", () => set("s")(1 + (Math.random() * 9999 | 0))));
+    }
+    const d = h("div", "mzLinha");
+    d.append(botao("DUPLICAR", duplica), botao("APAGAR", apaga, "bad"));
+    B.append(d);
+  }
+  function pPorta(B) {
+    const i = E.sel.i, d = E.j.portas[i];
+    if (!d) return;
+    const set = (k) => (v) => muda(() => { d[k] = v; });
+    B.append(h("h3", "", "Porta " + (i + 1)), h("p", "mzNota", "Liga " + E.j.salas[i].nome + " e " + E.j.salas[i + 1].nome + "."));
+    B.append(campo("Tipo", escolha(MAPA.PORTAS, d.tipo, set("tipo"))));
+    if (d.tipo === "door") B.append(campo("Cor", corI(d.cor, set("cor"))));
+    B.append(campo("Placa", texto(d.placa, 5, (v) => set("placa")(v.toUpperCase()))), campo("Preço", numero(d.preco, 0, 20000, "R$ " + E.mm.doors[i].price, set("preco"))));
+    B.append(h("p", "mzNota", "Sem preço, o jogo cobra pela distância do começo."));
+  }
+  function pComodo(B) {
+    const s = sala(), i = E.sala, set = (fn) => muda(() => { fn(s); E.j.salas[i] = MAPA.limpaSala(s); }), sub = (g, k) => (v) => set(() => { s[g][k] = v; });
+    B.append(campo("Nome", texto(s.nome, 22, (v) => set(() => { s.nome = v; }))));
+    const l = h("div", "mzLinha");
+    l.append(botao("◀", () => moveSala(i, -1)), botao("▶", () => moveSala(i, 1)), botao(E.j.inicio === i ? "COMEÇO" : "COMEÇAR AQUI", () => muda(() => { E.j.inicio = i; }), E.j.inicio === i ? "go" : ""));
+    B.append(l);
+    if (s.base) B.append(h("p", "mzNota", "Cômodo pronto do mapa " + MAPA.PRONTOS[s.base].mapaNome + ". A parede e o chão são fixos. O que está solto (perk, arma, saída de zumbi) dá para mexer, e dá para pôr mais peças."));
+    else {
+      B.append(campo("Largura", regua(s.w, MAPA.LIM.wMin, MAPA.LIM.wMax, 10, (v) => { const q = sala(); q.w = v; E.j.salas[i] = MAPA.limpaSala(q); })));
+      B.append(campo("Parede", escolha(s.fora ? MAPA.PAREDE_F : MAPA.PAREDE_D, s.parede.tipo, sub("parede", "tipo"))));
+      if (!s.fora || s.parede.tipo === "muro") B.append(campo("Cor da parede", corI(s.parede.cor, sub("parede", "cor"))));
+      if (!s.fora) {
+        B.append(liga("Azulejo embaixo", s.parede.rodape, (v) => sub("parede", "rodape")(v ? 1 : 0)));
+        if (s.parede.rodape) B.append(campo("Azulejo 1", corI(s.parede.r1, sub("parede", "r1"))), campo("Azulejo 2", corI(s.parede.r2, sub("parede", "r2"))));
+      }
+      B.append(campo("Chão", escolha(s.fora ? MAPA.CHAO_F : MAPA.CHAO_D, s.chao.tipo, sub("chao", "tipo"))));
+      if (!s.fora) {
+        B.append(campo("Cor do chão", corI(s.chao.cor, sub("chao", "cor"))));
+        if (s.chao.tipo === "checker") B.append(campo("Segunda cor", corI(s.chao.cor2, sub("chao", "cor2"))));
+        B.append(liga("2º andar", s.andar, (v) => set(() => { s.andar = v ? { lado: "esq", larg: 220 } : null; })));
+        if (s.andar) B.append(campo("Lado", escolha([["esq", "Esquerda"], ["dir", "Direita"]], s.andar.lado, sub("andar", "lado"))), campo("Tamanho", regua(s.andar.larg, 120, Math.max(130, s.w - 210), 10, (v) => { const q = sala(); q.andar.larg = v; E.j.salas[i] = MAPA.limpaSala(q); })));
+      }
+      B.append(campo("Fundo", escolha(MAPA.FUNDOS, s.fundo, (v) => set(() => { s.fundo = v; }))));
+    }
+    const d = h("div", "mzLinha");
+    d.append(botao("TESTAR DAQUI", () => testar(i)), botao("DUPLICAR", () => poeSala(s, i + 1)), botao("APAGAR", () => tiraSala(i), "bad"));
+    B.append(d);
+  }
+  function pMapa(B) {
+    const j = E.j, set = (k) => (v) => muda(() => { j[k] = v; E.j = MAPA.limpa(j); }), V = MAPA.VIS.map((v) => [v.id, v.nome]);
+    B.append(campo("Nome", texto(j.nome, 28, set("nome"))), campo("Frase", texto(j.sub, 60, set("sub"))));
+    B.append(campo("Horário", escolha([["dia", "Dia"], ["tarde", "Tarde"], ["noite", "Noite"]], j.periodo, set("periodo"))));
+    B.append(h("p", "mzNota", "O horário vale para o editor e para o teste. Na sala online ele é sorteado, como nos outros mapas."));
+    B.append(campo("Céu e luz", escolha(V, j.visual, set("visual"))));
+    for (const k of [0, 1]) B.append(campo(k ? "Ponta direita" : "Ponta esquerda", escolha(V, j.pontas[k], (v) => muda(() => { j.pontas[k] = v; }))));
+    B.append(botao("SORTEAR DETALHES DE NOVO", () => set("semente")(1 + (Math.random() * 99999 | 0))));
+    B.append(h("p", "mzNota", j.salas.length + " de " + MAPA.LIM.salas + " cômodos, " + j.salas.reduce((n, s) => n + s.itens.length, 0) + " peças."));
+  }
+  function pErros(B) {
+    if (!E.erros.length) { B.append(h("p", "mzOk", "Tudo certo. O mapa está pronto para testar e exportar.")); return; }
+    for (const e of E.erros) {
+      const b = h("button", "mzErro " + e.nivel, e.msg);
+      b.type = "button";
+      b.onclick = () => { if (e.sala < 0) return; E.sala = e.sala; E.sel = e.item >= 0 && E.j.salas[e.sala].itens[e.item] ? { k: "item", s: e.sala, i: e.item } : null; verSala(e.sala, 1); pintaFita(); sujo = 1; };
+      B.append(b);
+    }
+  }
+  function pintaErros() {
+    if (!$("mzErrB")) return;
+    const r = E.erros.filter((e) => e.nivel === "erro").length, a = E.erros.length - r, b = $("mzErrB");
+    b.textContent = r ? r + (r > 1 ? " ERROS" : " ERRO") : a ? a + (a > 1 ? " AVISOS" : " AVISO") : "TUDO CERTO";
+    b.className = r ? "bad" : a ? "avi" : "ok";
+    const f = document.activeElement;
+    if (!(f && $("mzProp").contains(f) && /INPUT|SELECT/.test(f.tagName))) pintaPainel();
+    sujo = 1;
+  }
+  function pintaFita() {
+    const F = $("mzFita");
+    F.innerHTML = "";
+    E.j.salas.forEach((s, i) => {
+      const b = botao((i + 1) + " " + s.nome.toUpperCase(), () => { E.sala = i; E.sel = null; E.painel = "comodo"; verSala(i, 1); pinta(1); }, (i === E.sala ? "on" : "") + (i === E.j.inicio ? " ini" : ""));
+      F.append(b);
+    });
+    F.append(botao("+ CÔMODO", () => { E.aba = "salas"; E.sala = E.j.salas.length - 1; pintaPaleta(); pintaFita(); diz("Escolha um cômodo na lista da esquerda. Ele entra no fim do mapa."); }, "mais"));
+  }
+
+  // ---------------------------------------------------------------- janelas: mapas, exportar, importar
+  function janela(titulo, faz) {
+    fechaJ();
+    const f = h("div"), c = h("div", "mzJan"), t = h("div", "mzJanT");
+    f.id = "mzJ";
+    t.append(h("b", "", titulo), botao("×", fechaJ, "mzX"));
+    c.append(t); faz(c); f.append(c);
+    f.onpointerdown = (e) => { if (e.target === f) fechaJ(); };
+    raiz.append(f);
+  }
+  function fechaJ() { const f = $("mzJ"); if (f) f.remove(); }
+  function jMapas() {
+    clearTimeout(guardaT); MAPA.GUARDA.grava(E.j);
+    janela("MEUS MAPAS", (c) => {
+      const n = h("div", "mzLinha");
+      n.append(botao("+ MAPA NOVO", () => { fechaJ(); carrega(MAPA.comeco(), 1); diz("Mapa novo: rua, bar e quintal. Mude o que quiser."); }, "go"), botao("ABRIR ARQUIVO", jImporta));
+      c.append(n);
+      for (const j of MAPA.GUARDA.lista()) {
+        const l = h("div", "mzMapa" + (j.id === E.j.id ? " on" : "")), q = h("div");
+        q.append(h("b", "", j.nome), h("small", "", j.salas.length + " cômodos · " + new Date(j.t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })));
+        const limpo = () => { const k = clone(j); delete k.t; return k; };
+        l.append(q, botao("ABRIR", () => { fechaJ(); carrega(limpo()); }), botao("COPIAR", () => { const k = limpo(); k.id = MAPA.novoId(); k.nome = (k.nome + " 2").slice(0, 28); MAPA.GUARDA.grava(k); jMapas(); }));
+        const x = botao("APAGAR", () => { if (x.dataset.ok) { MAPA.GUARDA.apaga(j.id); if (j.id === E.j.id) { const r = MAPA.GUARDA.lista()[0]; if (r) delete r.t; carrega(r || MAPA.comeco(), 1); } jMapas(); } else { x.dataset.ok = 1; x.textContent = "APAGAR MESMO?"; } }, "bad");
+        l.append(x); c.append(l);
+      }
+      c.append(h("h4", "", "COMEÇAR DE UM MAPA DO JOGO"));
+      const g = h("div", "mzLinha");
+      for (const v of MAPA.VIS) g.append(botao(v.nome, () => { fechaJ(); carrega(MAPA.daCampanha(v.id), 1); diz("Cópia de " + v.nome + ". O mapa original não muda."); }));
+      c.append(g);
+    });
+  }
+  const arquivo = () => JSON.stringify(E.j, null, 1);
+  function jExporta() {
+    checa();
+    const r = E.erros.filter((e) => e.nivel === "erro").length, nome = "mapa-" + (E.j.nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "quebrada") + ".json";
+    janela("EXPORTAR", (c) => {
+      c.append(h("p", "", "O arquivo guarda o mapa inteiro. Mande ele no chat do projeto para conferir, ou abra em outro aparelho."));
+      if (r) c.append(h("p", "mzRuim", "Este mapa ainda tem " + r + (r > 1 ? " erros" : " erro") + ". Dá para exportar assim mesmo."));
+      const l = h("div", "mzLinha");
+      l.append(botao("BAIXAR " + nome.toUpperCase(), () => {
+        const a = h("a"); a.href = URL.createObjectURL(new Blob([arquivo()], { type: "application/json" })); a.download = nome;
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        fechaJ(); diz("Arquivo baixado: " + nome);
+      }, "go"), botao("COPIAR TEXTO", () => {
+        const feito = () => { fechaJ(); diz("Texto do mapa copiado. É só colar no chat."); }, t = JSON.stringify(E.j);
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(feito, () => { const q = h("textarea"); q.value = t; c.append(q); q.select(); c.append(h("p", "", "Copie o texto acima.")); });
+      }));
+      c.append(l);
+    });
+  }
+  function importa(t) {
+    let j;
+    try { j = MAPA.limpa(JSON.parse(t)); } catch (e) { return diz(e instanceof SyntaxError ? "Esse arquivo não é um mapa válido." : e.message, 1); }
+    if (MAPA.GUARDA.le().m[j.id]) j.id = MAPA.novoId(); // não troca um mapa que já está guardado aqui
+    fechaJ(); carrega(j, 1); diz("Mapa aberto: " + j.nome);
+  }
+  const leArquivo = (f) => { if (!f) return; if (f.size > 400000) return diz("Arquivo grande demais para ser um mapa.", 1); f.text().then(importa); };
+  function jImporta() {
+    janela("ABRIR ARQUIVO", (c) => {
+      const f = h("input"); f.type = "file"; f.accept = ".json,application/json"; f.id = "mzArq";
+      f.onchange = () => leArquivo(f.files[0]);
+      const t = h("textarea"); t.placeholder = "ou cole aqui o texto do mapa";
+      c.append(f, t, botao("ABRIR TEXTO COLADO", () => importa(t.value), "go"));
+    });
+  }
+
+  // ---------------------------------------------------------------- testar
+  function testar(i) {
+    checa();
+    if (E.erros.some((e) => e.nivel === "erro")) { E.painel = "erros"; raiz.classList.add("comProp"); pintaPainel(); return diz("Conserte o que está em vermelho antes de testar.", 1); }
+    clearTimeout(guardaT); MAPA.GUARDA.grava(E.j);
+    esconde();
+    diz("");
+    MAPA.testa(MAPA.limpa(clone(E.j)), { sala: i, volta: abre });
+  }
+  function verJogo() {
+    if (E.jogo) { E.jogo = 0; diz(""); return pinta(1); }
+    diz("Montando a visão do jogo...");
+    setTimeout(() => { try { E.mi = MAPA.instala(MAPA.limpa(clone(E.j))); E.jogo = 1; E.mao = null; E.sel = null; diz("Assim fica no jogo, com luz e fundo. Toque de novo em VER NO JOGO para voltar a editar."); } catch (e) { diz("Não deu para montar: " + e.message, 1); } pinta(1); }, 30);
+  }
+
+  // ---------------------------------------------------------------- abrir e fechar
+  function monta() {
+    raiz = h("div"); raiz.id = "mzScr";
+    const t = h("div", "mzTop"), nome = botao("", () => { E.painel = "mapa"; E.sel = null; raiz.classList.add("comProp"); pintaPainel(); }, "mzNome");
+    nome.id = "mzNome"; nome.title = "Nome e ajustes do mapa";
+    const b = (id, tx, tip, fn, cls) => { const q = botao(tx, fn, cls); q.id = id; q.title = tip; return q; };
+    const msg = h("span"); msg.id = "mzMsg";
+    t.append(b("mzSai", "×", "Voltar para o menu", fecha, "mzX"), nome, b("mzMaps", "MAPAS", "Abrir, criar e copiar mapas", jMapas), b("mzDes", "↶", "Desfazer (Ctrl+Z)", desfaz), b("mzRef", "↷", "Refazer (Ctrl+Y)", refazer), msg,
+      b("mzErrB", "", "O que falta arrumar", () => { E.painel = "erros"; raiz.classList.add("comProp"); pintaPainel(); }), b("mzVer", "VER NO JOGO", "Mostra com a luz e o fundo de verdade", verJogo), b("mzExp", "EXPORTAR", "Baixar o arquivo do mapa", jExporta), b("mzJoga", "▶ TESTAR", "Jogar este mapa agora", () => testar(null), "go"));
+    const c = h("div", "mzCorpo"), pal = h("div", "mzPal"), ab = h("div"), li = h("div"), mid = h("div", "mzMeio"), tela = h("div", "mzTela"), zo = h("div", "mzZoom"), fi = h("div"), pr = h("div", "mzDir"), pa = h("div"), pb = h("div");
+    ab.id = "mzAbas"; li.id = "mzLista"; fi.id = "mzFita"; pa.id = "mzPAbas"; pb.id = "mzProp";
+    cv = h("canvas"); cv.id = "mzCv"; cx = cv.getContext("2d");
+    zo.append(b("mzZm", "−", "Afastar", () => zoom(0.8)), b("mzZa", "VER TUDO", "Mostra o mapa inteiro", verTudo), b("mzZp", "+", "Aproximar", () => zoom(1.25)), b("mzAba", "AJUSTES", "Mostra ou esconde os ajustes", () => raiz.classList.toggle("comProp")));
+    tela.append(cv, zo); mid.append(tela, fi); pal.append(ab, li); pr.append(pa, pb); c.append(pal, mid, pr); raiz.append(t, c);
+    document.body.append(raiz);
+    cv.addEventListener("pointerdown", baixa);
+    cv.addEventListener("pointermove", mexe);
+    cv.addEventListener("pointerup", solta);
+    cv.addEventListener("pointercancel", (e) => { dedos.delete(e.pointerId); pinca = null; largaSem(); E.maoArr = 0; sujo = 1; });
+    cv.addEventListener("contextmenu", (e) => e.preventDefault());
+    cv.addEventListener("wheel", roda, { passive: false });
+    raiz.addEventListener("dragover", (e) => e.preventDefault());
+    raiz.addEventListener("drop", (e) => { e.preventDefault(); leArquivo(e.dataTransfer.files[0]); });
+    // o jogo escuta toque e clique na janela: aqui dentro nada disso pode vazar
+    for (const ev of ["pointerdown", "pointerup", "pointermove", "mousedown", "mouseup", "touchstart", "touchmove", "touchend", "click", "wheel"]) raiz.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
+  }
+  function teclas(e) {
+    if (!E.on || !raiz || raiz.classList.contains("hidden")) return;
+    e.stopImmediatePropagation();
+    if (e.type !== "keydown") return;
+    const f = document.activeElement, escreve = f && /INPUT|TEXTAREA|SELECT/.test(f.tagName) && f.type !== "range" && f.type !== "color";
+    if (e.key === "Escape") { if ($("mzJ")) fechaJ(); else if (escreve) f.blur(); else if (E.mao) { E.mao = null; pinta(); } else if (E.sel) { E.sel = null; pinta(1); } return; }
+    if (escreve) return;
+    const k = e.key.toLowerCase(), ct = e.ctrlKey || e.metaKey;
+    const o = item();
+    let usou = 1;
+    if (ct && k === "z" && !e.shiftKey) desfaz();
+    else if (ct && (k === "y" || k === "z")) refazer();
+    else if (ct && k === "d") duplica();
+    else if (ct && k === "s") jExporta();
+    else if (k === "delete" || k === "backspace") apaga();
+    else if (/^arrow/.test(k) && o && !E.jogo) {
+      const s = E.j.salas[E.sel.s], q = e.shiftKey ? 10 : 2, dx = k === "arrowleft" ? -q : k === "arrowright" ? q : 0, dy = k === "arrowup" ? -q : k === "arrowdown" ? q : 0;
+      muda(() => { o.x = clamp(o.x + dx, 0, s.w); if (dy && (o.k === "plat" || o.k === "luz" || o.k === "obj" && O[o.t].parede)) o.y = clamp(o.y + dy, 50, G0); });
+    } else if (k === "arrowleft" || k === "arrowright") { E.cam.x += (k === "arrowleft" ? -80 : 80); limita(); sujo = 1; }
+    else usou = 0;
+    if (usou) e.preventDefault();
+  }
+  window.addEventListener("keydown", teclas, true);
+  window.addEventListener("keyup", teclas, true);
+  window.addEventListener("resize", () => { if (E.on) setTimeout(() => { mede(); limita(); sujo = 1; }, 60); });
+  function esconde() { E.on = 0; cancelAnimationFrame(raf); raf = 0; raiz.classList.add("hidden"); document.body.classList.remove("mzOn"); }
+  function abre() {
+    if (!raiz) monta();
+    raiz.classList.remove("hidden");
+    document.body.classList.add("mzOn");
+    E.on = 1;
+    try { TITLE.stop(); } catch (e) {}
+    try { SFX.init(); SFX.resume(); } catch (e) {}
+    if (!E.j) {
+      const g = MAPA.GUARDA.le(), L = MAPA.GUARDA.lista(), u = L.find((j) => j.id === g.cur) || L[0];
+      if (u) delete u.t;
+      carrega(u || MAPA.comeco(), !u);
+      pintaPaleta();
+      if (!u) diz("Pegue uma peça na esquerda, toque no mapa para pôr, arraste para mover.");
+    } else { refaz(); pinta(); limita(); }
+    if (!raf) raf = requestAnimationFrame(quadro);
+    // a arte dos móveis termina de carregar depois: redesenha quando chegar
+    if (!INK.ok) { let n = 0; const t = setInterval(() => { if (INK.ok || n++ > 60) { clearInterval(t); MINI.clear(); sujo = 1; if (E.on) pintaPaleta(); } }, 250); }
+  }
+  function fecha() {
+    clearTimeout(guardaT); MAPA.GUARDA.grava(E.j);
+    esconde();
+    UI.show("title");
+    try { if (E.url) history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
+  function botaoMenu() {
+    let b = $("mzOpen");
+    if (!E.admin && !E.url) { if (b) b.remove(); return; }
+    if (b || !$("title")) return;
+    b = botao("CRIADOR DE MAPAS", abre); b.id = "mzOpen"; b.title = "Monta um mapa do zero e testa na hora";
+    $("title").append(b);
+  }
+  // mesma regra do Estúdio: o botão só aparece para admin
+  function admin() { if (!NET.logged) { E.admin = false; return botaoMenu(); } NET.rpc("studio_is_admin", {}).then((v) => { E.admin = v === true; botaoMenu(); }, () => {}); }
+  const show = UI.show;
+  UI.show = function (id) { const r = show.apply(this, arguments); if (id === "title" && !E.on) { if (NET.logged !== E.log) { E.log = NET.logged; admin(); } else botaoMenu(); } return r; };
+  setTimeout(() => { E.log = NET.logged; admin(); }, 1500);
+  if (E.url) { const t = setInterval(() => { if (document.readyState === "complete" && ARTIMG.noite && ARTIMG.noite.width) { clearInterval(t); setTimeout(abre, 300); } }, 200); }
+  MAPA.editor = { E, abre, fecha, testar, importa, poe, refaz, pinta };
 })();
 </script>
 </body>
