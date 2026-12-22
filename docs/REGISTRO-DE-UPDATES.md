@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.63 — 2026-12-22 — criador de mapas: hub de iluminação, camadas, tamanho livre e fogo que cai
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: NO AR (PR #98, 22/12), publicado com ok do dono
+- O que mudou: no CRIADOR DE MAPAS (só admin): 1) TAMANHO: toda peça estica pelos lados, topo, base ou canto (20% a 400%); poste e placa crescem só no meio, sem deformar. 2) HUB DE LUZ (aba LUZ): 17 tipos (refletor, canhão, pendente, janela de lua, vela, giroflex, globo, laser...), 15 climas prontos, escuro e cor da sombra por cômodo, e botão LUZ (tecla L) que mostra a luz de verdade enquanto monta. No jogo a luz fica igual à do editor. 3) CAMADAS: 4 camadas (atrás de tudo, normal, na frente das coisas, na frente do personagem) e a aba CAMADAS, uma lista para escolher, arrastar para mudar a ordem e trancar. 4) Fio único no meio ou dois fios. 5) Correções: peça virada que desvirava no teste; arrastar peça para outro cômodo puxava outra junto; o clique agora pega quem aparece na frente (tocar de novo pega a de trás).
+- **Vale para todos os jogadores:** fogo não fica mais no ar. O fogo de molotov, galão e tambor cai até o piso, degrau ou andar embaixo de cada labareda e queima (e machuca) ali. No criador, fogo e vela sempre descem até o chão, andar ou tampo de móvel.
+- Os 7 mapas da campanha não mudam.
+- Arquivos principais: tools/patches/v29.63-luz.js + tools/patches/v29.63-luz/ (luzes.js = MAPA.LUZES, mudancas.diff); QA tools/qa/mapas-extra.js --so=tamanho,fio,virada,camada,luzes,pilha,fogo [--celular] e tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.63/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.63, CACHE qz-v29.63
+- Pendências / cuidados: roda depois da v29.62. Campos novos (passam por MAPA.limpa e vão na rede com o mapa): peça `ew`/`eh` (‰), `ei`, `nf`, `cam`, `lc`/`lf`, `tranca`; `z` agora vai de -999 a 999 e de -1000 para baixo é "atrás de tudo", e vale também para andar, escada, plataforma e luz; luz `ang`, `ab`, `fe`, `f`, `cor2`, `vel`, `so`; cômodo `esc` e `tom`. No mapa do criador o apagão da noite não baixa as luzes e não nascem velas sozinhas. Peça parada que está na frente de uma animada sai do cenário pintado (m.acima, MAPA.drawAcima). S.fires tem `c` (labaredas); quem criar fogo novo só dá push com x, y, w e t. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main, e "chute do convidado empurra o zumbi" falhou numa rodada e passou na seguinte. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.62 — 2026-12-22 — letra do ícone e do popup de compra mais fácil de ler
 - Quem: dono (thread "Refazer HUD de compra e ajustar loja")
 - Status: ABERTO (PR #96, branch claude/project-thread-vdufhy), esperando ok do dono
@@ -36,7 +47,7 @@
 
 ### v29.61 — 2026-12-22 — criador de mapas: peças na perspectiva do chão e simetria
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: NO AR (PR #94, 22/12), publicado com ok do dono logo depois da v29.60
+- Status: NO AR (PR #94, merge 4042eb8, 22/12), publicado com ok do dono logo depois da v29.60
 - O que mudou: no CRIADOR DE MAPAS (só admin): 1) arrastar a peça para baixo da linha do chão traz ela para a frente, andando na perspectiva do piso; na linha ela fica atrás do personagem, à frente dela fica na frente dele. Também tem a régua "Profundidade" e as setas para cima e para baixo. Peça alta na frente fica translúcida quando alguém passa atrás. 2) SIMETRIA (botão ou tecla S): o que se põe, move ou apaga de um lado do cômodo acontece do outro. 3) CÓPIA ESPELHADA, NO MEIO DO CÔMODO, ALINHAR, MESMA PROFUNDIDADE, ESPELHAR CÔMODO e repetir um lado no outro.
 - Os 7 mapas da campanha não mudam.
 - Arquivos principais: tools/patches/v29.61-fundo.js + tools/patches/v29.61-fundo/mudancas.diff (roda depois do v29.57-lotes.js, da v29.60); QA tools/qa/mapas-extra.js --so=fundo,simetria [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.61/

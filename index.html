@@ -2393,6 +2393,14 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
 .mzRegua{display:flex;align-items:center;gap:6px;min-width:0}.mzRegua input{flex:1;width:0;min-width:0;accent-color:#ffd84a}.mzCampo .mzRegua .mzNum{flex:none;width:58px;padding:3px 4px;text-align:right;-moz-appearance:textfield;appearance:textfield}.mzNum::-webkit-inner-spin-button{display:none}
 .mzMeu{display:flex;flex-direction:column;gap:3px;min-width:0}#mzScr .mzMeu>.bad{font-size:11px;padding:2px 4px}
 .mzLinha{display:flex;flex-wrap:wrap;gap:6px}
+.mzCamadas{display:grid;gap:4px}.mzCamadas h4{margin:4px 0 0}
+.mzPilha{display:flex;flex-direction:column;gap:2px}.mzPilha h4{margin:8px 0 2px;font-weight:400;font-size:12px;color:#8fd8ff;border-bottom:2px solid var(--line);padding-bottom:2px}
+.mzCam{display:flex;align-items:center;gap:6px;padding:2px 4px;border:2px solid transparent;background:#1b1724;cursor:pointer;font-size:13px;min-height:28px}
+.mzCam:hover{border-color:#5a5068}.mzCam.on{border-color:var(--hi);background:#2a2333}.mzCam.presa span{color:#7d7488}.mzCam.indo{opacity:.45}
+.mzCam i{font-style:normal;width:16px;text-align:center;color:#a79db4;font-size:18px;line-height:26px;cursor:grab;touch-action:none}.mzCam canvas{flex:none}.mzCam span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mzScr .mzCam button{padding:3px 5px;line-height:0;color:#6d6478}#mzScr .mzCam.presa button{color:var(--hi)}
+.mzPilha .antes{box-shadow:0 -3px 0 var(--hi)}.mzPilha .depois{box-shadow:0 3px 0 var(--hi)}
+@media (pointer:coarse){.mzCam{min-height:38px}.mzCam i{width:28px;line-height:36px}}
 #mzScr .mzErro{white-space:normal;text-align:left;line-height:1.25;border-left-width:5px}
 #mzScr .mzErro.erro{border-color:#7a1c28;border-left-color:var(--bad)}#mzScr .mzErro.aviso{border-left-color:#ff9a3a}#mzScr .mzErro.falta{border-color:#7a5a12;border-left-color:#ffd84a}
 #mzJ{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,4,8,.72)}
@@ -3412,8 +3420,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.62';
-const QZ_NOTE='Letra do ícone e do popup de compra mais fácil de ler';
+const QZ_VERSION='29.63';
+const QZ_NOTE='Criador de mapas: hub de iluminação, camadas e peças de qualquer tamanho';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -15629,7 +15637,7 @@ function buildMap(mi) {
   const R = RNG(55 + mi);
   for (const b of m.buys) chalkGun(mx, R, b.w, b.cx, b.cy, b.price);
   for (const p of m.perks) if (!p.solto) perkMachine(mx, R, p.x, p.y, p.id);
-  const candles = per === "noite" && CONFIG.blackout.on ? buildCandles(m, mx, RNG(77 + mi)) : null;
+  const candles = per === "noite" && CONFIG.blackout.on && !m.criador ? buildCandles(m, mx, RNG(77 + mi)) : null;
   const [fc, fx] = mkCanvas(m.w, VH);
   m.fg(fx, RNG(201 + mi));
   const front = (m.front || []).map((f2, i) => {
@@ -17569,6 +17577,24 @@ function groundBelow(x, y) {
   for (const pl of platsAt()) if (x >= pl.x1 && x <= pl.x2 && pl.y >= y - 2 && pl.y < best) best = pl.y;
   return best;
 }
+// v29.63: o fogo não fica no ar. Cada labareda (coluna de 3 px) cai até o piso, degrau ou andar que tiver embaixo dela e queima ali.
+function chaoFogo(x, y) {
+  let best = G0;
+  for (const p of platsAt()) if (x >= p.x1 && x <= p.x2) { const s = surfY(p, x); if (s >= y - 2 - (p.s ? 14 : 0) && s < best) best = s; }
+  return best;
+}
+function caiFogo(f, dt) {
+  if (!f.c) { f.c = []; for (let i = 0, n = Math.max(1, f.w / 3 | 0); i < n; i++) f.c.push({ x: f.x - f.w / 2 + i * 3, y: f.y, vy: 0, no: 0 }); }
+  for (const q of f.c) {
+    if (q.no) continue;
+    const g = chaoFogo(q.x + 1, q.y);
+    q.vy += 900 * dt; q.y += q.vy * dt;
+    if (q.y >= g) { q.y = g; q.no = 1; }
+  }
+  f.y = f.c[f.c.length >> 1].y;
+}
+/** Tem fogo de f queimando neste ponto? larg: meia largura de quem está ali. */
+const queimaEm = (f, x, y, larg) => (f.c || []).some((q) => Math.abs(q.x + 1 - x) <= larg + 2 && Math.abs(q.y - y) < 16);
 function updateNades(dt) {
   for (const q of S.nades) {
     q.t += dt;
@@ -17601,20 +17627,22 @@ function updateNades(dt) {
   for (const f2 of S.fires) {
     f2.t -= dt;
     f2.tick -= dt;
+    caiFogo(f2, dt);
+    const lb = f2.c[Math.random() * f2.c.length | 0];
     S.dyn.push({ x: f2.x, y: f2.y - 10, r: 60, c: "#ff8a2a", i: 0.55 + Math.random() * 0.25, life: 0 });
-    if (Math.random() < 0.6) S.parts.push({ x: f2.x + rnd(-f2.w / 2, f2.w / 2), y: f2.y - 1, vx: rnd(-8, 8), vy: rnd(-50, -20), life: 0.5, max: 0.5, col: pick(["#ffcf6b", "#ff8a2a", "#e0322b"]), sz: rnd(1, 3) | 0, g: -30 });
+    if (Math.random() < 0.6) S.parts.push({ x: lb.x + 1, y: lb.y - 1, vx: rnd(-8, 8), vy: rnd(-50, -20), life: 0.5, max: 0.5, col: pick(["#ffcf6b", "#ff8a2a", "#e0322b"]), sz: rnd(1, 3) | 0, g: -30 });
     if (f2.tick <= 0) {
       f2.tick = 0.5;
       const na_ = S.netApply;
       if (f2.net) S.netApply = 1;
       try {
-      for (const o of S.dynp) if (o.alive && (o.k === "gas" || o.k === "barrel") && Math.abs(o.x + o.w / 2 - f2.x) < f2.w / 2 + 4 && Math.abs(o.y - f2.y) < 16) dynHit(o, 999, f2.x);
+      for (const o of S.dynp) if (o.alive && (o.k === "gas" || o.k === "barrel") && queimaEm(f2, o.x + o.w / 2, o.y, 4)) dynHit(o, 999, f2.x);
       for (const z of S.zs) {
         if (z.state === "dead") continue;
-        if (Math.abs(z.x - f2.x) < f2.w / 2 && Math.abs(z.y - f2.y) < 16) hurtZ(z, NADES.molotov.dmg, false, "fire", 0);
+        if (queimaEm(f2, z.x, z.y, 0)) hurtZ(z, NADES.molotov.dmg, false, "fire", 0);
       }
       const p = S.player;
-      if (p && !p.dead && Math.abs(p.x - f2.x) < f2.w / 2 && Math.abs(p.y - f2.y) < 16) hurtPlayer(6);
+      if (p && !p.dead && queimaEm(f2, p.x, p.y, 0)) hurtPlayer(6);
       } finally { S.netApply = na_; }
     }
   }
@@ -17631,12 +17659,12 @@ function drawNades(c) {
     if (q.k === "frag" && (S.t * 12 | 0) % 2) P.r(c, q.x - 1, q.y - 9, 2, 2, "#ff4a4a");
   }
   for (const f2 of S.fires) {
-    const n2 = f2.w / 3 | 0;
-    for (let i = 0; i < n2; i++) {
-      const x = f2.x - f2.w / 2 + i * 3, h = 4 + Math.abs(Math.sin(S.t * 14 + i * 1.7)) * 9 * Math.min(1, f2.t);
-      P.r(c, x, f2.y - h, 3, h, "#e0322b");
-      P.r(c, x, f2.y - h * 0.7, 3, h * 0.7, "#ff8a2a");
-      P.r(c, x + 1, f2.y - h * 0.35, 1, h * 0.35, "#ffe08a");
+    if (!f2.c) continue;
+    for (let i = 0; i < f2.c.length; i++) {
+      const x = f2.c[i].x, y = f2.c[i].y, h = 4 + Math.abs(Math.sin(S.t * 14 + i * 1.7)) * 9 * Math.min(1, f2.t);
+      P.r(c, x, y - h, 3, h, "#e0322b");
+      P.r(c, x, y - h * 0.7, 3, h * 0.7, "#ff8a2a");
+      P.r(c, x + 1, y - h * 0.35, 1, h * 0.35, "#ffe08a");
     }
   }
 }
@@ -22695,6 +22723,7 @@ function lights(c, m, L, camX) {
   lx.fillRect(0, 0, VW, VH);
   const luzOn = LUZ.on();
   if (luzOn) LUZ.amb(lx, m, camX, A, dk);
+  if (m.criador) MAPA.LUZES.amb(lx, m, camX, A, dk);
   lx.globalCompositeOperation = "destination-out";
   const all = [];
   if (m.ambZ) for (const a of m.ambZ) {
@@ -22704,7 +22733,7 @@ function lights(c, m, L, camX) {
   if (m.ambZ) try { zLift(m, camX); } catch (e) {}
   const lampK = periodCfg().lamps;
   for (const l of m.lights) {
-    let i = l.i * (luzOn ? LUZ.lampK(l, lampK) : lampK);
+    let i = l.i * (l.cheio ? 1 : luzOn ? LUZ.lampK(l, lampK) : lampK);
     if (l.fl === "tv") i *= 0.75 + Math.sin(S.t * 9) * 0.1 + Math.sin(S.t * 23) * 0.1;
     if (l.fl === "bulb") i *= 0.92 + Math.sin(S.t * 30) * 0.04 + (Math.random() < 0.01 ? -0.4 : 0);
     if (l.fl === "fluoro") i *= Math.random() < 8e-3 ? 0.3 : 1;
@@ -22712,12 +22741,12 @@ function lights(c, m, L, camX) {
     if (l.fl === "beat") i *= 0.65 + 0.35 * Math.abs(Math.sin(S.t * Math.PI * 2.1));
     if (l.fl === "beat2") i *= 0.5 + 0.5 * Math.abs(Math.cos(S.t * Math.PI * 2.1));
     if (l.neon) i *= Math.random() < 4e-3 ? 0.2 : 1;
-    if (candlesOn()) {
+    if (candlesOn() && !m.criador) { // no mapa do criador a luz é a que o autor pôs, igual à da tela dele
       const B = CONFIG.blackout;
       i *= l.fl === "beat" || l.fl === "beat2" ? B.beat : l.neon ? B.neon * (Math.random() < 0.02 ? 0.2 : 1) : B.lamps;
     }
     if (i < 0.03) continue;
-    all.push({ x: l.x, y: l.y, r: l.r, c: l.c, neon: l.neon, i });
+    all.push({ x: l.x, y: l.y, r: l.r, c: l.c, neon: l.neon, i, lz: l.lz });
   }
   candleLights(all, camX);
   bossLights(all);
@@ -22731,6 +22760,7 @@ function lights(c, m, L, camX) {
   for (const l of all) {
     const x = l.x - camX;
     if (x < -l.r || x > VW + l.r) continue;
+    if (l.lz) { MAPA.LUZES.forma(lx, l, x, l.i, S.t, "", MAPA.LUZES.limTela(LUZ.lim(l), camX)); continue; }
     lx.globalAlpha = clamp(l.i, 0, 1);
     if (luzOn) LUZ.glow(lx, GLOW, l, x, l.y, l.r, camX);
     else lx.drawImage(GLOW, x - l.r, l.y - l.r, l.r * 2, l.r * 2);
@@ -22750,6 +22780,7 @@ function lights(c, m, L, camX) {
     if (!l.c || l.c === "#fff") continue;
     const x = l.x - camX;
     if (x < -l.r || x > VW + l.r) continue;
+    if (l.lz) { MAPA.LUZES.forma(tx, l, x, l.i * 0.3, S.t, l.c, MAPA.LUZES.limTela(LUZ.lim(l), camX)); any = 1; continue; }
     tx.globalAlpha = clamp((l.neon ? 0.32 : 0.16) * l.i, 0, 1);
     const r = l.r * (l.neon ? 0.9 : 0.8);
     if (luzOn) LUZ.glow(tx, tintGlow(l.c), l, x, l.y, r, camX);
@@ -26601,7 +26632,7 @@ const SCN = (() => {
       g2.globalAlpha = clamp(sk * i * 0.7, 0, 1);
       g2.drawImage(tintGlow(col), X - w * 1.6, G0 - 4, w * 3.2, 10);
     };
-    for (const l of m.lights) if (l.i * lampK > 0.05) one(l.x, l.y, l.r, l.c, l.i * lampK, l.neon);
+    for (const l of m.lights) if (!l.lz && l.i * lampK > 0.05) one(l.x, l.y, l.r, l.c, l.i * lampK, l.neon);
     for (const q of m.perks) one(q.x + 14, q.y - 50, 66, PERKS[q.id].glow, 0.7, 1);
     one(m.box.x + BOX_W / 2, m.box.y - 34, 50, "#ffd84a", 0.5, 1);
     g2.globalAlpha = 1;
@@ -27113,12 +27144,13 @@ function render() {
   drawSplats(g);
   for (const d of m.doors) m.door(g, d, !!S.opened[d.id]);
   for (const r of m.rooms) if (r.T.fx && r.x1 > camX - 60 && r.x0 < camX + VW + 60) r.T.fx(g, r, S.t);
-  if (m.criador) { MAPA.drawSoltos(g); CEN.anda(g); }
+  if (m.criador) { MAPA.drawSoltos(g); CEN.anda(g); MAPA.drawAcima(g); }
   drawWallGuns(g);
   drawStallWorld(g);
   drawPap(g);
   drawBox(g);
   drawDynp(g);
+  if (m.criador) MAPA.drawMeios(g);
   if (CONFIG.npcs) drawNPCs(g);
   drawObstacles(g);
   drawSprays2(g, true);
@@ -27174,6 +27206,7 @@ function render() {
   lights(g, m, L, camX);
   drawCandles(g, camX);
   SCN.fx(g, m, camX);
+  if (m.criador) MAPA.LUZES.fachosNoAr(g, m, camX);
   FXV.ground(g, m, camX);
   g.setTransform(1, 0, 0, 1, -camX, oy);
   PROF.shadows(g);
@@ -43997,11 +44030,16 @@ const MAPA = window.MAPA = (() => {
   // versão 1: quem ficava no 2º andar tinha up:1; agora todo item sabe a altura em que pisa
   const pisaEm = (i) => num(i.y, 90, G0, i.up ? UP : G0);
   /** Peça que, sem o autor mexer, cai quando a partida começa: tudo que fica de pé. O que é de parede, prédio ou fio fica preso. */
-  const caiDe = (D) => D.parede || D.tras || D.atras || D.linha ? 0 : 1;
-  const cai = (o) => o.k === "obj" ? o.fis != null ? o.fis : caiDe(O[o.t]) : /^(perk|loja|geladeira|expl|frente)$/.test(o.k) ? 1 : 0;
+  /** Peça que é fogo aberto: sempre cai e queima no piso, nunca presa no ar. */
+  const FOGO = (id) => /^v-(fogo|fogueira|tambor-fogo)$/.test(id);
+  const caiDe = (D) => FOGO(D.id) ? 1 : D.parede || D.tras || D.atras || D.linha ? 0 : 1;
+  const cai = (o) => o.k === "obj" ? o.fis != null && !FOGO(o.t) ? o.fis : caiDe(O[o.t]) : /^(perk|loja|geladeira|expl|frente)$/.test(o.k) ? 1 : 0;
   // v29.58, profundidade (pf): quantos px à frente da linha dos pés a peça está. 0 = na linha, atrás do personagem;
   // acima de 0 ela é desenhada na frente dele. Até SO_FRENTE ela só passa para a frente, sem andar no chão (parede e andar de cima)
   const PF_MAX = VH - G0 - 4, SO_FRENTE = 3;
+  // v29.63, camada (cam): 1 = na frente das outras coisas (loja, perk, móveis) e atrás do personagem; 2 = na frente dele, só para
+  // peça que empurra ou quebra (as outras usam pf). z = ordem entre as peças da mesma camada; de Z_LIM para baixo = atrás de tudo
+  const Z_FUNDO = -2000, Z_LIM = -1000;
   const temFundo = (D) => !D.soChao && !D.brilho, andaFundo = (o) => o.k === "obj" && temFundo(O[o.t]) && !O[o.t].parede && !O[o.t].linha && !O[o.t].tras && !O[o.t].atras && !o.mec;
   /** Profundidade para quem está arrastando na altura y: abaixo da linha dos pés a peça vem para a frente. */
   const fundoEm = (y, livre) => y - G0 > (livre ? 0 : SO_FRENTE + 1) ? clamp(Math.round(y - G0), SO_FRENTE + 1, PF_MAX) : 0;
@@ -44012,10 +44050,17 @@ const MAPA = window.MAPA = (() => {
   function espelha(o, c, w) {
     const q = Object.assign({}, o, { x: 2 * c - o.x });
     if (o.lado) q.lado = o.lado === "dir" ? "esq" : "dir";
+    if (o.ang || o.k === "luz" && MAPA.LUZES.TIPOS[o.t].ang) q.ang = -MAPA.LUZES.val(o, "ang");
     if (o.k === "obj") { const D = O[o.t]; if (D.linha) { q.y = o.y + o.dy; q.dy = -o.dy; } else if (D.txt == null && !D.parede) q.vira = o.vira ? 0 : 1; }
     return limpaItem(q, w);
   }
   function limpaItem(i, w) {
+    const o = limpa1(i, w);
+    if (o && /^(piso|escada|plat|luz)$/.test(o.k) && i.z) { const z = num(i.z, -999, 999, 0); if (z) o.z = z; }
+    if (o && i.tranca) o.tranca = 1; // só vale na tela do criador: não é pega com o mouse
+    return o;
+  }
+  function limpa1(i, w) {
     if (!i || typeof i !== "object") return null;
     const x = i.x == null ? null : num(i.x, 0, w, null);
     if (x == null) return null;
@@ -44037,7 +44082,7 @@ const MAPA = window.MAPA = (() => {
       }
       case "plat": return { k: "plat", t: um(i.t, chaves(PLATS), "laje"), x, y: num(i.y, 90, G0 - 14, G0 - 50), w: num(i.w, 20, LIM.wMax, 110) };
       case "chave": return MAPA.VIDA.limpaChave(i, x);
-      case "luz": return MAPA.VIDA.limpaPeca({ k: "luz", t: um(i.t, ["lampada", "fluoro", "brilho"], "lampada"), x, y: num(i.y, 60, G0, 214), r: num(i.r, 20, 400, 100), cor: cor1(i.cor, "#ffd58a"), fio: um(i.fio, chaves(FIOS), "") }, i);
+      case "luz": return MAPA.VIDA.limpaPeca(MAPA.LUZES.limpa(i, x, chaves(FIOS)), i);
       case "frente": return FRENTES.some((q) => q[0] === i.t) ? { k: "frente", t: i.t, x, y: num(i.y, 60, G0, G0) } : null;
       case "obj": {
         const D = Object.prototype.hasOwnProperty.call(O, i.t) ? O[i.t] : null;
@@ -44049,14 +44094,18 @@ const MAPA = window.MAPA = (() => {
         if (D.cor2 && /^#[0-9a-f]{6}$/i.test(i.cor2)) o.cor2 = i.cor2.toLowerCase(); else if (typeof D.cor2 === "string") o.cor2 = D.cor2;
         if (D.txt != null) o.txt = txt(i.txt, D.max || 40, D.txt);
         if (D.linha) { o.dy = num(i.dy, -250, 250, 0); o.bar = num(i.bar, 0, 120, D.bar || 0); }
-        if (D.parede && i.fio) o.fio = um(i.fio, chaves(FIOS), "");
+        if (D.parede && i.fio && !FOGO(D.id)) o.fio = um(i.fio, chaves(FIOS), "");
+        if (o.fio && (i.nf === 1 || i.nf === 2)) o.nf = i.nf;
+        if (!D.linha) { for (const k of ["ew", "eh"]) { const v = num(i[k], 200, 4000, 1000); if (v !== 1000) o[k] = v; } if (i.ei) o.ei = 1; }
+        if (D.luz) { const c = cor1(i.lc, ""), f = num(i.lf, 0, 200, 100); if (c) o.lc = c; if (f !== 100) o.lf = f; }
         if (i.vira) o.vira = 1;
-        if (!D.linha && i.fis != null && (i.fis ? 1 : 0) !== caiDe(D)) o.fis = i.fis ? 1 : 0;
-        if (i.z) o.z = num(i.z, -3, 3, 0);
+        if (!D.linha && !FOGO(D.id) && i.fis != null && (i.fis ? 1 : 0) !== caiDe(D)) o.fis = i.fis ? 1 : 0;
+        if (i.z) o.z = num(i.z, Z_FUNDO - 999, 999, 0);
         if (/^[bcd]$/.test(i.est)) o.est = i.est;
         const q = MAPA.VIDA.limpaPeca(o, i);
-        if (i.pf && temFundo(D) && !q.mec) q.pf = num(i.pf, 0, D.parede || D.linha ? SO_FRENTE : PF_MAX, 0);
+        if (!q.mec && (i.pf || i.cam === 2)) q.pf = num(i.pf || 1, 0, D.parede || D.linha || !temFundo(D) ? SO_FRENTE : PF_MAX, 0);
         if (!q.pf) delete q.pf;
+        if (q.mec && (i.pf || i.cam === 2)) q.cam = 2; else if (i.cam === 1 && !q.pf) q.cam = 1;
         return q;
       }
     }
@@ -44076,7 +44125,17 @@ const MAPA = window.MAPA = (() => {
     const fd = FUNDO.limpa(s.fd);
     if (fd) o.fd = fd;
     o.itens = (Array.isArray(s.itens) ? s.itens : []).slice(0, LIM.itens).map((i) => limpaItem(i, w)).filter(Boolean);
-    return MAPA.VIDA.limpaComodo(o, s);
+    return poeFogo(MAPA.VIDA.limpaComodo(MAPA.LUZES.limpaSala(o, s), s));
+  }
+  /** Fogo e vela do cômodo descem até o que tiver embaixo: chão, andar, plataforma ou tampo de móvel. */
+  function poeFogo(s) {
+    if (s.itens.some((o) => o.k === "obj" && FOGO(o.t))) { const P = pousos(s); for (const o of s.itens) if (o.k === "obj" && FOGO(o.t) && P.has(o)) o.y = P.get(o); }
+    const V = s.itens.filter((o) => o.k === "luz" && o.t === "vela");
+    if (V.length) {
+      const P = pousos(s), T = s.itens.map((o) => apoio(s, o, P.has(o) ? P.get(o) : o.y)).filter(Boolean);
+      for (const o of V) o.y = -9 + Math.min(...pisos({ base: s.base, itens: s.itens.filter((q) => q.k !== "obj") }, o.x, o).concat(T.filter((t) => o.x >= t[0] && o.x <= t[1]).map((t) => t[2])).filter((q) => q >= Math.min(G0, o.y + 9) - 4));
+    }
+    return s;
   }
   /** Mapa da versão 1 (v29.53): o 2º andar era do cômodo e virou um piso e uma escada soltos; o chão da rua não tinha cor. */
   function converte1(j) {
@@ -44162,7 +44221,96 @@ const MAPA = window.MAPA = (() => {
     FIG.set(chave, f);
     return f;
   }
-  function figObj(it) {
+  // ---- v29.63, tamanho: ew e eh são a largura e a altura em milésimos do desenho original
+  /** Trecho mais comprido em que as linhas (ou colunas) da figura quase não mudam: o cano do poste, o pano da faixa. É ele que cresce. */
+  function miolo(f, v) {
+    const g = f.meio || (f.meio = {});
+    if (g[v] !== void 0) return g[v];
+    const d = f.c.getContext("2d").getImageData(0, 0, f.w, f.h).data, n = v ? f.h : f.w, m = v ? f.w : f.h, at = (i, j) => (v ? i * f.w + j : j * f.w + i) * 4;
+    /** As linhas i e k são quase iguais? 0 não, 1 sim, -1 só a cor muda. */
+    const igual = (i, k) => {
+      let forma = 0, cor = 0, tem = 0;
+      for (let j = 0; j < m; j++) { const p = at(i, j), q = at(k, j), u = d[p + 3] > 8, w = d[q + 3] > 8; if (u || w) tem++; if (u !== w) forma++; else if (u && Math.abs(d[p] - d[q]) + Math.abs(d[p + 1] - d[q + 1]) + Math.abs(d[p + 2] - d[q + 2]) > 60) cor++; }
+      return !tem ? 0 : forma * 2 + cor <= Math.max(1, tem * 0.08) ? 1 : forma ? 0 : -1;
+    };
+    let a = 0, melhor = [0, 0];
+    for (let i = 1; i <= n; i++) {
+      let ok = i < n ? igual(i, i - 1) : 0;
+      // anel ou emenda fina no cano: até 2 linhas de outra cor não interrompem o trecho
+      if (ok < 0) for (let k = i + 1; k < Math.min(n, i + 3); k++) if (igual(k, i - 1) > 0) { i = k; ok = 1; break; }
+      if (ok < 1) { if (i - a > melhor[1] - melhor[0]) melhor = [a, i]; a = i; }
+    }
+    return g[v] = melhor[1] - melhor[0] >= Math.max(8, n * 0.3) ? melhor : null;
+  }
+  const ESTICA = new WeakMap(), ESC = (o, k) => (o[k] || 1000) / 1000;
+  /** A figura no tamanho pedido. O que passa do aumento igual dos dois lados entra só no miolo, para a ponta e o pé não deformarem. */
+  function estica(f, it) {
+    let G = ESTICA.get(f.c);
+    if (!G) ESTICA.set(f.c, G = new Map());
+    const inteiro = it.ei || O[it.t].vivo ? 1 : 0, ch = (it.ew || 1000) + "|" + (it.eh || 1000) + "|" + inteiro;
+    let e = G.get(ch);
+    if (e) return e;
+    const kx = ESC(it, "ew"), ky = ESC(it, "eh"), u = kx > 1 && ky > 1 ? Math.min(kx, ky) : kx < 1 && ky < 1 ? Math.max(kx, ky) : 1;
+    const eixo = (n, k, lim, v) => {
+      const N = clamp(Math.round(n * k), 2, Math.max(lim, n)), b = !inteiro && N !== Math.round(n * u) && miolo(f, v), A = b && Math.round(b[0] * u), B = b && N - Math.round((n - b[1]) * u);
+      return b && B - A > 1 ? { N, P: [[0, 0], [b[0], A], [b[1], B], [n, N]] } : { N, P: [[0, 0], [n, N]] };
+    };
+    const X = eixo(f.w, kx, 2400, 0), Y = eixo(f.h, ky, 560, 1), [c, x] = mkCanvas(X.N, Y.N);
+    x.imageSmoothingEnabled = false;
+    for (let j = 1; j < Y.P.length; j++) for (let i = 1; i < X.P.length; i++) { const [a, A] = X.P[i - 1], [b, B] = X.P[i], [p, P0] = Y.P[j - 1], [q, Q] = Y.P[j]; if (b > a && q > p && B > A && Q > P0) x.drawImage(f.c, a, p, b - a, q - p, A, P0, B - A, Q - P0); }
+    /** Linha v do desenho original na figura nova. */
+    const my = (v) => { const L = Y.P, n = L.length - 1; if (v <= 0) return v * ky; if (v >= f.h) return Y.N + (v - f.h) * ky; let i = 1; while (i < n && v > L[i][0]) i++; const [a, A] = L[i - 1], [b, B] = L[i]; return A + (v - a) * (B - A) / Math.max(1, b - a); };
+    e = { c, w: X.N, h: Y.N, ox: f.ox, oy: Math.round(-my(-f.oy)), reto: f.reto, de: f, my };
+    if (G.size > 40) G.clear();
+    G.set(ch, e);
+    return e;
+  }
+  /** Altura em que se pisa em cima da peça, já no tamanho dela. */
+  function topoDe(o) { const t = O[o.t].topo; if (!t || !o.eh) return t || 0; const f = figObj(o); return Math.round(f.my(-f.de.oy) - f.my(-f.de.oy - t)); }
+  /** Lâmpada que faz parte da peça, já no tamanho dela: [dx, dy, alcance]. */
+  function luzDe(o) {
+    const L = O[o.t].luz;
+    if (!o.ew && !o.eh) return L;
+    const f = figObj(o), b = f.de, kx = f.w / b.w;
+    return [L[0] * kx, Math.round(O[o.t].parede ? f.my(L[1]) : f.my(L[1] - b.oy) - f.my(-b.oy)), Math.round(L[2] * clamp(Math.sqrt(kx * f.h / b.h), 0.5, 2.5))];
+  }
+  /** A peça com a figura do tamanho W x H (px; nulo = como está). Usa primeiro a medida que o desenho já tem; o que passar dela estica. */
+  function comTamanho(o, W, H, w) {
+    const D = O[o.t], q = Object.assign({}, o);
+    const lado = (alvo, k, e, lim, med) => {
+      const esc = ESC(o, e), n = figNu(q)[med], quer = alvo / esc;
+      if (D[k]) {
+        const v = q[k] + quer - n;
+        q[k] = clamp(Math.round(v), lim[0], lim[1]);
+        if (v >= lim[0] - 1 && v <= lim[1] + 1) return;
+      }
+      q[e] = Math.round(alvo / figNu(q)[med] * 1000);
+    };
+    if (W != null) lado(Math.max(3, W), "w", "ew", D.wm, "w");
+    if (H != null) lado(Math.max(3, H), "h", "eh", D.hm, "h");
+    return limpaItem(q, w) || o;
+  }
+  function figObj(it) { const f = figNu(it); return (it.ew || it.eh) && !O[it.t].linha ? estica(f, it) : f; }
+  /** Desenha uma peça que se mexe virada ou fora do tamanho original. x, y: canto de cima da figura. */
+  let VIV = null;
+  function poeVivo(c, o, x, y, t, w) {
+    const D = O[o.t], f = figObj(o), b = f.de || f, B = 120, L = b.w + B * 2, A = b.h + B * 2;
+    if (!VIV || VIV[0].width < L || VIV[0].height < A) VIV = mkCanvas(Math.max(L, VIV ? VIV[0].width : 0), Math.max(A, VIV ? VIV[0].height : 0));
+    const [cv, g2] = VIV, kx = f.w / b.w, ky = f.h / b.h;
+    g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalAlpha = 1; g2.globalCompositeOperation = "source-over"; g2.clearRect(0, 0, cv.width, cv.height);
+    D.vivo(g2, B - b.ox, B - b.oy, o, t, w);
+    c.save(); c.imageSmoothingEnabled = false;
+    if (o.vira) { c.translate(2 * x + f.w, 0); c.scale(-1, 1); }
+    c.drawImage(cv, 0, 0, L, A, x - B * kx, y - B * ky, L * kx, A * ky);
+    c.restore();
+  }
+  /** Primeira linha pintada da figura na coluna t (0 a 1): onde o fio encosta. */
+  function encosta(f, t) {
+    const x = clamp(Math.round(f.w * t), 1, Math.max(1, f.w - 2)), d = f.c.getContext("2d").getImageData(x - 1, 0, Math.min(3, f.w), f.h).data, n = Math.min(3, f.w);
+    for (let j = 0; j < f.h; j++) for (let i = 0; i < n; i++) if (d[(j * n + i) * 4 + 3] > 8) return j;
+    return 0;
+  }
+  function figNu(it) {
     const D = O[it.t], w1 = TXT.cresce(it, D);
     if (w1 !== it.w) it = Object.assign({}, it, { w: w1 });
     const W = Math.max(it.w || 260, it.txt ? it.txt.length * 13 : 0) + 160, sobe = D.linha ? Math.max(0, -it.dy) + 12 : 0, desce = D.linha ? Math.max(0, it.dy) + it.bar + 44 : 0, py = D.linha ? sobe : D.parede ? 60 : D.soChao ? G0 : 300;
@@ -44198,7 +44346,8 @@ const MAPA = window.MAPA = (() => {
   function poeLuz(c, it, X, teto) {
     const x = Math.round(X + it.x);
     if (it.t === "lampada") { const foi = INK.monta; if (!foi) INK.monta = { id: ID }; try { hangingBulb(c, x, teto, Math.max(4, it.y - teto - 6)); } finally { INK.monta = foi; } }
-    else if (it.t === "fluoro") { if (it.fio) for (const q of [x - 11, x + 11]) poeFio(c, it.fio, q, teto, it.y - 3); tube(c, x - 15, it.y - 4, 30); }
+    else if (MAPA.LUZES.novo(it.t)) MAPA.LUZES.aparelho(c, it, x, teto, (tipo, a, y0, y1) => poeFio(c, tipo, a, y0, y1));
+    else if (it.t === "fluoro") { if (it.fio) for (const q of it.nf === 1 ? [x] : [x - 11, x + 11]) poeFio(c, it.fio, q, teto, it.y - 3); tube(c, x - 15, it.y - 4, 30); }
   }
 
   /** Fio, corrente, corda ou cano que segura uma peça pendurada. */
@@ -44218,10 +44367,13 @@ const MAPA = window.MAPA = (() => {
     const Z = s.base && ZONES[s.base];
     return s.fora ? Math.max(40, y - 24) : Z && Z.roofY != null ? Z.roofY + 10 : CEIL + 12;
   }
+  /** Quantos fios seguram a peça: o que o autor escolheu; senão um no meio, ou dois nas pontas para LED, varal e peça larga. */
+  const fios = (o, w) => o.nf || (o.k === "obj" && O[o.t].linha ? 2 : (w == null ? figObj(o).w : w) < 90 ? 1 : 2);
   function penduraObj(c, o, X, s) {
     if (!o.fio) return;
-    const D = O[o.t], f = figObj(o), x0 = X + o.x - (D.linha ? o.w : f.w) / 2, w = D.linha ? o.w : f.w, pts = w < 30 ? [0.5] : D.linha ? [0, 1] : [0.14, 0.86];
-    for (const t of pts) { const x = x0 + w * t, y = D.linha ? o.y + altura(o, t) : o.y; poeFio(c, o.fio, x, tetoEm(s, x - X, y), y + 1); }
+    const D = O[o.t], f = figObj(o), x0 = X + o.x - (D.linha ? o.w : f.w) / 2, w = D.linha ? o.w : f.w, pts = fios(o, w) < 2 ? [0.5] : D.linha ? [0, 1] : [0.14, 0.86];
+    // o fio desce até encostar no desenho, mesmo quando a peça não vai até a borda ali
+    for (const t of pts) { const x = x0 + w * t, y = D.linha ? o.y + altura(o, t) : o.y + (f.fio || (f.fio = {}))[t]; if (!D.linha && f.fio[t] == null) f.fio[t] = encosta(f, o.vira ? 1 - t : t); poeFio(c, o.fio, x, tetoEm(s, x - X, y), y + 1); }
   }
   /** Escadas do cômodo já resolvidas: onde o pé encosta e em que andar o topo chega. */
   function escadas(s) {
@@ -44326,7 +44478,7 @@ const MAPA = window.MAPA = (() => {
   function apoio(s, o, y) {
     if (o.k !== "obj" || O[o.t].linha || O[o.t].tras || O[o.t].atras || O[o.t].soChao || O[o.t].parede && !O[o.t].pilha) return null;
     const f = figObj(o);
-    return O[o.t].topo || O[o.t].pilha || f.reto > 0.6 ? [o.x - f.w / 2, o.x + f.w / 2, O[o.t].topo ? y - O[o.t].topo : topoObj(Object.assign({}, o, { y, pf: 0 }), f), o.pf || 0] : null;
+    return O[o.t].topo || O[o.t].pilha || f.reto > 0.6 ? [o.x - f.w / 2, o.x + f.w / 2, O[o.t].topo ? y - topoDe(o) : topoObj(Object.assign({}, o, { y, pf: 0 }), f), o.pf || 0, o.cam || 0] : null;
   }
   /** Do y da peça até o pé dela: peça de parede é guardada pelo canto de cima. */
   const pe = (o) => o.k === "obj" && O[o.t].parede && !O[o.t].linha ? figObj(o).h : 0;
@@ -44360,9 +44512,11 @@ const MAPA = window.MAPA = (() => {
   function assentada(s) {
     const P = pousos(s), I = s.itens.map((o) => P.has(o) && Math.abs(P.get(o) - o.y) > 1 ? Object.assign({}, o, { y: P.get(o), q: P.get(o) - o.y }) : o);
     // o que está em cima de uma peça vai para a profundidade dela, de baixo para cima
-    if (I.some((o) => o.pf)) for (const n of I.map((_, n) => n).filter((n) => andaFundo(I[n])).sort((a, b) => I[b].y - I[a].y)) { const f = fundoDe(I, I[n]); if (f != null && f !== (I[n].pf || 0)) I[n] = Object.assign({}, I[n], { pf: f }); }
+    if (I.some((o) => o.pf)) for (const n of I.map((_, n) => n).filter((n) => andaFundo(I[n])).sort((a, b) => I[b].y - I[a].y)) { const f = fundoDe(I, I[n]); if (f != null && f !== (I[n].pf || 0) && (f || !soPassa(I[n]))) I[n] = Object.assign({}, I[n], { pf: f }); }
     return Object.assign({}, s, { itens: I });
   }
+  /** Peça que o autor mandou para a frente do personagem sem andar no chão: continua na frente mesmo em cima de outra que não está. */
+  const soPassa = (o) => o.pf > 0 && o.pf <= SO_FRENTE;
   /** Profundidade da peça em que o está apoiada; nada se ela pisa no chão ou no andar. */
   function fundoDe(L, o) { if (o.y > G0 - 2) return null; for (const q of L) { const t = q !== o && apoio(null, q, q.y); if (t && Math.abs(t[2] - o.y) < 3 && o.x >= t[0] && o.x <= t[1]) return t[3]; } return null; }
   // ---- a queda na tela. Só depende do relógio da partida: nos dois aparelhos do online termina igual
@@ -44404,12 +44558,14 @@ const MAPA = window.MAPA = (() => {
     const o = e.o, D = O[o.t], X = x - o.x;
     if (o.fio) penduraObj(c, o, X, e.s);
     if (o.pf > SO_FRENTE && o.y > G0 - 2) { const w = e.w - 4, y = o.y + o.pf; c.save(); c.globalAlpha *= 0.32; P.r(c, Math.round(x - w / 2), y - 1, w, 2, "#050403"); P.r(c, Math.round(x - w / 2) + 3, y + 1, Math.max(1, w - 6), 1, "#050403"); c.restore(); }
-    if (e.vivo) { const f = figObj(o); D.vivo(c, Math.round(x - f.w / 2 - f.ox), Math.round((D.parede ? o.y - f.oy : o.y) + (o.pf > SO_FRENTE ? o.pf : 0) - a), o, S.t + (o.s % 97) * 0.37, o.w || D.lg || 30); return; }
+    if (e.vivo) { const f = figObj(o); poeVivo(c, o, Math.round(x - f.w / 2), Math.round(topoObj(o, f) - a), S.t + (o.s % 97) * 0.37, o.w || D.lg || 30); return; }
+    if (D.brilho && !e.tela) { MAPA.VIDA.desenhaLuz(c, o, X, S.t, MAPA.VIDA.est().off[e.sala], -1e9, 1e9, a); return; }
     poeObj(c, a ? Object.assign({}, o, { y: o.y - a }) : o, X);
   }
   /** Peças na frente do personagem: vêm depois dele e antes da luz, andando junto com o piso. Com alguém atrás ficam translúcidas. */
   function drawFrentes(c, camX) {
     const L = M().frentes;
+    c.save(); c.translate(-camX, 0); MAPA.VIDA.moveis(c, 2); c.restore();
     if (!L || !L.length) return;
     const meio = VW / 2, vivos = [];
     if (S.player && !S.player.dead) vivos.push(S.player);
@@ -44418,15 +44574,22 @@ const MAPA = window.MAPA = (() => {
     for (const e of L) {
       const x = noFundo(e.x - camX, e.o.pf, meio), w = e.w / 2;
       if (x + w < -4 || x - w > VW + 4) continue;
-      const topo = e.o.y + e.o.pf - e.h, cobre = e.h > 24 && !O[e.o.t].linha && vivos.some((p) => Math.abs(p.x - camX - x) < w + 4 && p.y > topo + 6 && p.y - 60 < topo + e.h);
+      const topo = O[e.o.t].parede ? e.o.y : e.o.y + e.o.pf - e.h, cobre = e.h > 24 && !O[e.o.t].linha && !O[e.o.t].brilho && vivos.some((p) => Math.abs(p.x - camX - x) < w + 4 && p.y > topo + 6 && p.y - 60 < topo + e.h);
       e.al = (e.al == null ? 1 : e.al) + ((cobre ? 0.4 : 1) - (e.al == null ? 1 : e.al)) * 0.2;
       c.save(); c.globalAlpha = e.al;
       poeFrente(c, e, x, altura0(e));
       c.restore();
     }
   }
+  /** Peças da camada normal que o autor pôs na frente de uma que se mexe ou acende; depois, as que empurram e quebram. */
+  function drawAcima(c) { fila(c, M().acima); MAPA.VIDA.moveis(c, 0); }
+  function fila(c, L) {
+    for (const e of L || []) if (e.x + e.w > S.cam.x - 8 && e.x - e.w < S.cam.x + VW + 8) { c.save(); poeFrente(c, e, e.x, altura0(e)); c.restore(); }
+  }
+  /** Peças na frente das outras coisas do cenário e atrás do personagem e dos zumbis. */
+  function drawMeios(c) { fila(c, M().meios); MAPA.VIDA.moveis(c, 1); }
   /** Explosão perto faz a peça solta dar um pulo (só visual, volta para o mesmo lugar). */
-  function sacode(x, y, r) { const m = M(); for (const o of m.criador ? (m.soltos || []).concat(m.frentes || []) : []) { const d = Math.hypot(o.x - x, o.y - y); if (d < r * 1.6 && !o.pulo) o.pulo = [S.t, 230 * (1 - d / (r * 1.6)) + 60]; } }
+  function sacode(x, y, r) { const m = M(); for (const o of m.criador ? (m.soltos || []).concat(m.frentes || [], m.meios || [], m.acima || []) : []) { const d = Math.hypot(o.x - x, o.y - y); if (d < r * 1.6 && !o.pulo) o.pulo = [S.t, 230 * (1 - d / (r * 1.6)) + 60]; } }
   /** compila(j, 1): para a tela do criador, com cada peça onde o autor pôs, sem cair. */
   function compila(j, tela) {
     const autor = j;
@@ -44436,6 +44599,17 @@ const MAPA = window.MAPA = (() => {
     const comanda = j.salas.map((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "luz") ? 1 : 0), tudo = j.salas.some((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "tudo"));
     const soltaveis = j.salas.map((s) => tela ? new Set() : quemMexe(s)), vivas = j.salas.map((s, i) => tela ? new Set() : new Set(s.itens.filter((o) => soltaveis[i].has(o) || o.k === "obj" && O[o.t].brilho && (o.anim || comanda[i] || tudo))));
     /** Altura em que um item realmente pisa: a que ele pede, se tiver piso ali; senão cai no que houver embaixo. */
+    const acima = j.salas.map((s, i) => {
+      const A = new Set(), C = [];
+      if (!tela) for (const o of ordem(s.itens)) {
+        if (o.k !== "obj" || o.pf || o.cam || soltaveis[i].has(o)) continue;
+        const f = figObj(o), li = O[o.t].linha, y = li ? o.y + Math.min(0, o.dy) - 6 : topoObj(o, f), b = [o.x - (li ? o.w : f.w) / 2, y, o.x + (li ? o.w : f.w) / 2, li ? o.y + Math.max(0, o.dy) + o.bar + 24 : y + f.h];
+        const bate = C.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+        if (bate) A.add(o);
+        if (bate || O[o.t].vivo || vivas[i].has(o)) C.push(b);
+      }
+      return A;
+    });
     j.salas.forEach((s, i) => {
       const B = s.base ? ZONES[s.base] : null, T = B ? Object.assign({}, B) : { w: s.w, out: s.fora ? 1 : 0, ground: s.fora ? "concrete" : void 0 }, k = "mz" + i, I = (q) => s.itens.filter((o) => o.k === q);
       T.name = s.nome.toUpperCase();
@@ -44449,7 +44623,7 @@ const MAPA = window.MAPA = (() => {
       SAI.doComodo(T, s, I("saida"), I("teto"), (o) => assenta(s, o));
       T.dyn = I("expl").map((o) => { const d = { k: o.t, x: o.x - (o.t === "bottles" ? o.n * 3.5 : o.t === "barrel" ? 15 : 10), y: o.y }; if (o.t === "bottles") { d.n = o.n; d.cols = o.cores && o.cores.length ? o.cores : ["#2e6b2f", "#7a4a12", "#c9a227"]; } if (o.cor) d.col = o.cor; if (o.q) d.q = o.q; return d; });
       T.front = I("frente").map((o) => ({ k: o.t, x: o.x, y: o.y, q: o.q || 0, sobe: G0 - o.y }));
-      T.lights = (B ? B.lights || [] : []).concat(I("luz").map((o) => ({ x: o.x, y: o.y, r: o.r, c: o.cor, i: 0.85, fl: o.t === "lampada" ? "bulb" : o.t === "fluoro" ? "fluoro" : void 0, neon: o.t === "brilho" ? 1 : void 0, an: V.an(o) })));
+      T.lights = (B ? B.lights || [] : []).concat(I("luz").map((o) => MAPA.LUZES.doMapa(o, V.an(o))));
       const V1 = vivas[i];
       T.plats = (B ? B.plats || [] : []).slice();
       T.links = (B ? B.links || [] : []).slice();
@@ -44457,21 +44631,22 @@ const MAPA = window.MAPA = (() => {
         const D = O[o.t];
         // LED e varal de luz iluminam a linha inteira: uma luz a cada pedaço
         if (D.linha && D.brilho) { const n = clamp(Math.round(Math.hypot(o.w, o.dy) / 90), 1, 40); for (let q = 0; q < n; q++) { const t = (q + 0.5) / n; T.lights.push({ x: Math.round(o.x - o.w / 2 + o.w * t), y: Math.round(o.y + altura(o, t)), r: D.fraco ? 44 : 62, c: q % 2 && o.cor2 ? o.cor2 : o.cor, i: D.fraco ? 0.4 : 0.6, neon: 1, an: V.an(o, o.w * t / 180) }); } }
-        else if (D.brilho && o.est !== "b") T.lights.push({ x: o.x, y: o.y + 6, r: 50, c: o.cor, i: 0.7, neon: 1, an: V.an(o), o });
-        if (D.luz && o.est !== "b") T.lights.push({ x: o.x + (o.vira ? -1 : 1) * D.luz[0] / 2, y: Math.max(60, o.y + D.luz[1] + (o.pf || 0)), r: D.luz[2], c: o.est === "d" ? "#9ae05a" : D.luz[3], i: D.luz[4], fl: o.est === "c" ? "falha" : "bulb", an: V.an(o, 0, D.luz[3]), o });
+        else if (D.brilho && o.est !== "b") T.lights.push({ x: o.x, y: o.y + 6, r: o.ew || o.eh ? Math.round(50 * clamp((ESC(o, "ew") + ESC(o, "eh")) / 2, 0.6, 3)) : 50, c: o.cor, i: 0.7, neon: 1, an: V.an(o), o });
+        if (D.luz && o.est !== "b" && o.lf !== 0) { const q = luzDe(o), c = o.lc || (o.est === "d" ? "#9ae05a" : D.luz[3]); T.lights.push({ x: o.x + (o.vira ? -1 : 1) * q[0] / 2, y: Math.max(60, o.y + q[1] + (o.pf || 0)), r: q[2], c, i: D.luz[4] * (o.lf || 100) / 100, fl: o.est === "c" ? "falha" : "bulb", an: V.an(o, 0, c), o }); }
       }
       const E = escadas(s);
       /** Peças do cômodo, de trás para a frente. */
       T.pecas = (c, X) => {
         for (const q of T.becos) entry(c, RNG(q.x + 9), Object.assign({}, q, { x: X + q.x, y: q.yb }), T.out);
         for (const o of ordem(s.itens)) {
-          if (o.k === "obj" && o.pf) continue; // na frente do personagem: MAPA.drawFrentes (no jogo) e a tela do editor
+          if (o.k === "obj" && (o.pf || o.cam && !soltaveis[i].has(o))) continue; // na frente do personagem: MAPA.drawFrentes (no jogo) e a tela do editor
           if (o.k === "obj" && O[o.t].vivo && !tela) {
-            if (!o.q) penduraObj(c, o, X, s);
+            if (!o.q && !acima[i].has(o)) penduraObj(c, o, X, s);
           } else if (o.k === "obj") {
-            if (!o.q) penduraObj(c, o, X, s);
+            const ac = acima[i].has(o);
+            if (!o.q && !ac) penduraObj(c, o, X, s);
             if (V1.has(o)) continue; // quem se mexe ou acende é desenhado na hora, por MAPA.VIDA
-            const D = O[o.t], f = figObj(o), b = o.q ? [Math.round(X + o.x - f.w / 2), Math.round(topoObj(o, f)), f.w, f.h] : poeObj(c, o, X);
+            const D = O[o.t], f = figObj(o), b = o.q || ac ? [Math.round(X + o.x - f.w / 2), Math.round(topoObj(o, f)), f.w, f.h] : poeObj(c, o, X);
             if (FOOT && !D.parede && !D.tras && !D.atras && !D.soChao && Math.abs(o.y - G0) < 6) FOOT.push([b[0], b[0] + b[2], o.t, b[3]]);
           } else if (o.k === "plat") poePlat(c, Object.assign({ _pe: peDaPlat(s, o) }, o), X, RNG(o.x + 7));
           else if (o.k === "piso") poePiso(c, o, X, s, E);
@@ -44495,8 +44670,8 @@ const MAPA = window.MAPA = (() => {
     m.fds = FUNDO.grupos(m.rooms, autor.salas);
     m.semAstro = FUNDO.semAstro(autor.ceu);
     m.soltos = [];
-    if (!tela) m.vivos = m.rooms.flatMap((r, i) => j.salas[i].itens.filter((o) => o.k === "obj" && O[o.t].vivo && !o.pf).map((o) => { const f = figObj(o); return { x: r.x0 + o.x - f.w / 2 - f.ox, y: O[o.t].parede ? o.y - f.oy : o.y, w: o.w || O[o.t].lg || 30, it: o, fn: O[o.t].vivo }; }));
-    m.moveis = []; m.luzes = []; m.bulbos = []; m.chaves = []; m.tampos = []; m.frentes = [];
+    if (!tela) m.vivos = m.rooms.flatMap((r, i) => j.salas[i].itens.filter((o) => o.k === "obj" && O[o.t].vivo && !o.pf && !o.cam && !acima[i].has(o)).map((o) => { const f = figObj(o), fora = o.vira || o.ew || o.eh; return { x: r.x0 + o.x - f.w / 2 - f.ox, y: O[o.t].parede ? o.y - f.oy : o.y, w: Math.max(o.w || O[o.t].lg || 30, fora ? f.w : 0), it: o, fn: fora ? (c, x, y, it, t) => poeVivo(c, it, x + f.ox, y + f.oy, t, it.w || O[it.t].lg || 30) : O[o.t].vivo }; }));
+    m.moveis = []; m.luzes = []; m.bulbos = []; m.chaves = []; m.tampos = []; m.frentes = []; m.meios = []; m.acima = [];
     m.scn = SCN_DE[j.visual] || "favela";
     m._portaOk = 1; // cada coisa fica onde o autor pôs; a conferência avisa o que está perto demais da porta
     m.perksFull = 1;
@@ -44513,7 +44688,8 @@ const MAPA = window.MAPA = (() => {
       r.t = s.base || chaoDe(s.chao.tipo)[4];
       s.itens.forEach((o, item) => {
         const y = o.y == null ? G0 : cai(o) ? o.y : assenta(s, o), solta = (fig, f) => m.soltos.push({ k: o.k, pe: y + pe(o), x: X + o.x, y, w: f.w, q: o.q, vira: o.vira, x0: o.k === "obj" ? X + o.x - f.w / 2 : X + o.x - 14 + f.ox, y0: o.k === "obj" ? topoObj(o, f) : y + f.oy, fig });
-        if (o.pf) { const f = figObj(o); m.frentes.push({ o, s, sala: i, item, k: o.k, x: X + o.x, y, pe: y + pe(o) + o.pf, w: O[o.t].linha ? o.w : f.w, h: f.h, q: o.q, vivo: O[o.t].vivo ? 1 : 0 }); }
+        const cam1 = o.cam && !soltaveis[i].has(o);
+        if (o.pf || cam1 || acima[i].has(o)) { const f = figObj(o); (o.pf || o.cam === 2 ? m.frentes : cam1 ? m.meios : m.acima).push({ tela, o, s, sala: i, item, k: o.k, x: X + o.x, y, pe: y + pe(o) + (o.pf || 0), w: O[o.t].linha ? o.w : f.w, h: f.h, q: o.q, vivo: O[o.t].vivo ? 1 : 0 }); }
         else if (soltaveis[i].has(o)) {
           const f = figObj(o), t = apoio(s, o, o.y), d = V.movel(o, f, X + o.x, topoObj(o, f), o.y + pe(o), t ? t[2] - o.y - pe(o) : null);
           d.sala = i; d.item = item; d.luz = O[o.t].brilho && vivas[i].has(o) && (o.anim || comanda[i] || tudo) ? 1 : 0;
@@ -44532,16 +44708,19 @@ const MAPA = window.MAPA = (() => {
     j.salas.forEach((s, i) => {
       const X = m.rooms[i].x0;
       for (const o of s.itens) {
-        if (o.k === "luz" && o.t !== "brilho" && (comanda[i] || tudo)) m.bulbos.push({ x: Math.round(X + o.x), y: o.y, t: o.t, sala: i });
+        if (o.k === "luz" && /^(lampada|fluoro)$/.test(o.t) && (comanda[i] || tudo)) m.bulbos.push({ x: Math.round(X + o.x), y: o.y, t: o.t, sala: i });
         const t = !soltaveis[i].has(o) && !o.pf && apoio(s, o, o.y); if (t) m.tampos.push([X + t[0], X + t[1], t[2]]);
       }
     });
     for (const l of m.lights) {
       const r = m.rooms.find((q) => l.x >= q.x0 && l.x < q.x1);
-      if (r && (l.an || l.fl || l.neon || l.i > 0.4)) l.sala = r.i; // a claridade fraca das janelas não apaga
+      if (r && j.salas[r.i].esc != null) l.cheio = 1; // o autor escolheu o escuro do cômodo: a luz vale igual de dia e de noite
+      if (r && (l.lz || l.an || l.fl || l.neon || l.i > 0.4)) l.sala = r.i; // a claridade fraca das janelas não apaga
       if (l.o) { const n = m.moveis.findIndex((d) => d.o === l.o); if (n >= 0) l.peca = n; }
     }
-    m.frentes.sort((a, b) => a.o.pf - b.o.pf); // quem está mais perto da tela por último
+    m.meios.sort((a, b) => peso(a.o) - peso(b.o));
+    m.frentes.sort((a, b) => peso(a.o) - peso(b.o)); // quem está mais perto da tela por último
+    m.acima.sort((a, b) => peso(a.o) - peso(b.o));
     m.vida = tela ? 0 : m.frentes.some((e) => O[e.o.t].luz) || m.moveis.length || m.luzes.length || m.chaves.length || m.lights.some((l) => l.an) ? 1 : 0;
     if (caixa) { m.box = { x: caixa.x, y: caixa.y, q: caixa.q }; m.boxFixo = 1; m.boxSala = caixa.room; }
     else m.box = { x: m.rooms[S0].fx(0.2), y: G0 };
@@ -44549,8 +44728,28 @@ const MAPA = window.MAPA = (() => {
   }
   /** De que lado da loja a mesa de upgrade cabe pisando no mesmo andar: 1 direita, 0 esquerda. */
   function papLado(s, o) { const ok = (a) => a - 26 >= 0 && a + 26 <= s.w && [a - 20, a + 20].every((x) => pisos(s, x, o).some((y) => Math.abs(y - o.y) < 3)); return ok(o.x + 86) || !ok(o.x - 74) ? 1 : 0; }
+  /** Camada em que a peça está: "fundo", "" (normal), "coisas" ou "gente" (na frente do personagem). */
+  const camada = (o) => o.pf || o.cam === 2 ? "gente" : o.cam ? "coisas" : o.z <= Z_LIM ? "fundo" : "";
+  function poeCamada(o, v) {
+    if (v === camada(o)) return o;
+    delete o.pf; delete o.cam; if (o.z <= Z_LIM) delete o.z;
+    if (v === "fundo") o.z = Z_FUNDO; else if (v === "coisas") o.cam = 1; else if (v === "gente") { if (o.mec) o.cam = 2; else o.pf = 1; }
+    return o;
+  }
   // atrás -> frente: prédio, parede, piso, escada, plataforma, móvel. o.z empurra a peça camadas para trás ou para a frente
-  const peso = (o) => (o.k === "obj" ? O[o.t].tras ? 0 : O[o.t].atras ? 1 : O[o.t].parede ? 2 : O[o.t].soChao ? 3 : 8 : o.k === "luz" ? 4 : o.k === "piso" ? 5 : o.k === "escada" ? 6 : o.k === "plat" ? 7 : 9) + (o.z || 0) * 10;
+  // depois de z vêm a profundidade no chão e o tipo da peça; quem empurra ou quebra é desenhado por cima dos parados
+  const tipo = (o) => (o.k === "obj" ? O[o.t].tras ? 0 : O[o.t].atras ? 1 : O[o.t].parede ? 2 : O[o.t].soChao ? 3 : 8 : o.k === "luz" ? 4 : o.k === "piso" ? 5 : o.k === "escada" ? 6 : o.k === "plat" ? 7 : 9) + (o.pf || 0) * 10 + (o.mec ? 1e7 : 0);
+  const peso = (o) => tipo(o) + (o.z || 0) * 1000;
+  /** Deixa as peças de L (de trás para a frente, todas da mesma camada) nessa ordem, mexendo só no z. */
+  function poeOrdem(s, L) {
+    L = L.filter((o) => !o.mec).concat(L.filter((o) => o.mec));
+    const Z = [], N = {}, I = new Map(s.itens.map((o, i) => [o, i]));
+    let z = 0;
+    L.forEach((o, n) => { const a = L[n - 1]; if (a && (tipo(o) < tipo(a) || tipo(o) === tipo(a) && I.get(o) < I.get(a))) z++; Z.push(z); N[z] = (N[z] || 0) + 1; });
+    // a maior parte fica no zero, para a peça nova entrar no meio delas
+    const zero = +Object.keys(N).sort((a, b) => N[b] - N[a] || a - b)[0] || 0;
+    L.forEach((o, n) => { const v = (camada(o) === "fundo" ? Z_FUNDO : 0) + Z[n] - zero; if (v) o.z = v; else delete o.z; });
+  }
   const ordem = (L) => L.map((o, i) => [peso(o), i, o]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]);
   /** Onde se pisa em x: [altura, ...] de cima para baixo. soTeto: só o que serve de teto (andar e laje). */
   function pisos(s, x, menos, soTeto) {
@@ -44560,7 +44759,7 @@ const MAPA = window.MAPA = (() => {
     for (const o of s.itens) {
       if (o === menos) continue;
       if ((o.k === "piso" || o.k === "plat" && !soTeto) && Math.abs(x - o.x) <= o.w / 2) out.push(o.y);
-      if (!soTeto && o.k === "obj" && O[o.t].topo && !o.mec && !o.pf && Math.abs(x - o.x) <= figObj(o).w / 2) out.push(o.y - O[o.t].topo);
+      if (!soTeto && o.k === "obj" && O[o.t].topo && !o.mec && !o.pf && Math.abs(x - o.x) <= figObj(o).w / 2) out.push(o.y - topoDe(o));
     }
     return out.sort((p, q) => p - q);
   }
@@ -44595,7 +44794,7 @@ const MAPA = window.MAPA = (() => {
     for (const o of s.itens) {
       if (o.k === "piso") { soma(X + o.x - o.w / 2, X + o.x + o.w / 2, o.y, 1); r.andares.push({ x0: X + o.x - o.w / 2, x1: X + o.x + o.w / 2, y: o.y }); }
       else if (o.k === "plat") soma(X + o.x - o.w / 2, X + o.x + o.w / 2, o.y, 0);
-      else if (o.k === "obj" && O[o.t].topo && !o.mec && !o.pf) { const f = figObj(o); soma(X + o.x - f.w / 2 + 2, X + o.x + f.w / 2 - 2, o.y - O[o.t].topo, 0); }
+      else if (o.k === "obj" && O[o.t].topo && !o.mec && !o.pf) { const f = figObj(o); soma(X + o.x - f.w / 2 + 2, X + o.x + f.w / 2 - 2, o.y - topoDe(o), 0); }
     }
     m.plats.push(...novos);
     for (const e of escadas(s)) {
@@ -44891,7 +45090,7 @@ const MAPA = window.MAPA = (() => {
 
   return { ehFora, ID, LIM, PULO, VIS, FUNDOS, CHAOS, chaoDe, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, MATS, GRADES, FIOS, CATS, O, def, PRONTOS, GUARDA, MEUS, ACESSO, ST,
     limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, falta, completa, instala, quadro, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
-    pisos, assenta, pisoAbaixo, escadas, tetoEm, altura, cai, pe, pousos, paradas, altura0, drawSoltos, drawFrentes, poeFrente, noFundo, temFundo, andaFundo, fundoEm, fundoDe, espelha, PF_MAX, SO_FRENTE, sacode, peDaPlat, figObj, topoObj, poeObj, penduraObj, poePlat, poePiso, poeLuz, poeFio, texChao, texPronto, folhaChao, recorta, ordem, el, set soBase(v) { soBase = v; } };
+    pisos, assenta, pisoAbaixo, escadas, tetoEm, altura, cai, pe, pousos, paradas, altura0, drawSoltos, drawMeios, drawFrentes, poeFrente, camada, poeCamada, poeOrdem, poeFogo, FOGO, poeVivo, drawAcima, soPassa, comTamanho, miolo, fios, figNu, noFundo, temFundo, andaFundo, fundoEm, fundoDe, espelha, PF_MAX, SO_FRENTE, sacode, peDaPlat, figObj, topoObj, poeObj, penduraObj, poePlat, poePiso, poeLuz, poeFio, texChao, texPronto, folhaChao, recorta, ordem, el, set soBase(v) { soBase = v; } };
 })();
 </script>
 <script>
@@ -44901,6 +45100,303 @@ const MAPA = window.MAPA = (() => {
    Campos no arquivo: peça { anim, vel, mec }, item { k:"chave", t, alvo, porta, apagada }, porta { id, trava },
    cômodo { som, nev }, mapa { clima, neblina, ondas }.
    Online: a mensagem "mz" leva [ "c" chave, "d" dano, "q" quebrou, "s" posição ]. Luz animada, clima e neblina saem do próprio mapa. */
+/* ==== MAPA.LUZES v29.63: tipos de luz do criador de mapas, escuro e cor da sombra por cômodo, climas prontos ====
+   Tudo sai do mapa (JSON) e do relógio da partida: nada a mais vai pela rede e os dois jogadores veem a mesma luz. */
+MAPA.LUZES = (() => {
+  const RAD = Math.PI / 180, num = (v, a, b, d) => { v = v == null || v === "" ? NaN : +v; return isFinite(v) ? Math.round(clamp(v, a, b)) : d; };
+  const cor1 = (v, d) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : d;
+  // r alcance; ab abertura do facho em graus (na janela, a largura em px); ang para onde aponta (0 = para baixo, positivo = direita);
+  // fe quanto o facho aparece no ar (%); anda = tem movimento próprio, com velocidade; so = é só a luz, sem aparelho
+  const TIPOS = {
+    lampada: { nome: "Lâmpada", r: 100, cor: "#ffd58a" },
+    fluoro: { nome: "Luz branca", r: 100, cor: "#ffd58a" },
+    brilho: { nome: "Só o brilho", r: 100, cor: "#ffd58a", so: 1 },
+    pendente: { nome: "Luminária de mesa de bar", r: 190, cor: "#ffd08a", cone: 1, ab: 80, ang: 0, fe: 45, fio: 1 },
+    refletor: { nome: "Refletor", r: 260, cor: "#fff1d6", cone: 1, ab: 45, ang: 30, fe: 50 },
+    canhao: { nome: "Canhão de show", r: 300, cor: "#ff3d8b", cone: 1, ab: 22, ang: 0, fe: 90, anda: 1 },
+    arandela: { nome: "Arandela de parede", r: 110, cor: "#ffc98a", ab: 70, fe: 25 },
+    chao: { nome: "Luz de chão", r: 200, cor: "#8a5aff", cone: 1, ab: 50, ang: 180, fe: 45 },
+    janela: { nome: "Luz pela janela", r: 230, cor: "#a8c0ff", cone: 1, ab: 46, ang: 35, fe: 50 },
+    vela: { nome: "Vela", r: 70, cor: "#ffb056" },
+    lampiao: { nome: "Lampião", r: 120, cor: "#ffbf6a", fio: 1 },
+    fogo: { nome: "Clarão de fogo", r: 150, cor: "#ff8a3a", so: 1 },
+    tv: { nome: "Clarão de TV", r: 120, cor: "#8fc0ff", so: 1 },
+    giro: { nome: "Giroflex", r: 240, cor: "#ff2a2a", cor2: "#2a5aff", ab: 55, fe: 55, anda: 1 },
+    globo: { nome: "Globo de espelhos", r: 170, cor: "#ffffff", cor2: "#ff3d8b", fe: 100, anda: 1, fio: 1 },
+    laser: { nome: "Laser de baile", r: 300, cor: "#3dff6a", cor2: "#3dff6a", cone: 1, ab: 70, ang: 0, fe: 100, anda: 1 },
+    estrobo: { nome: "Estrobo", r: 240, cor: "#ffffff", anda: 1 }
+  };
+  const novo = (t) => TIPOS[t] && !/^(lampada|fluoro|brilho)$/.test(t);
+  // a mesma escala da luz animada: nada pisca mais que 2,6 vezes por segundo, por causa de quem é sensível
+  const HZ = [0, 0.35, 0.6, 1, 1.7, 2.6];
+
+  /** Item de luz conferido campo por campo. Só guarda o que foge do padrão do tipo. */
+  function limpa(i, x, fios) {
+    const t = Object.prototype.hasOwnProperty.call(TIPOS, i.t) ? i.t : "lampada", D = TIPOS[t];
+    const o = { k: "luz", t, x, y: num(i.y, 60, G0, 214), r: num(i.r, 20, 600, D.r), cor: cor1(i.cor, D.cor), fio: fios.indexOf(i.fio) >= 0 ? i.fio : "" };
+    const poe = (k, a, b, d) => { const v = num(i[k], a, b, d); if (v !== d) o[k] = v; };
+    poe("f", 10, 150, 100);
+    if (i.nf === 1 || i.nf === 2) o.nf = i.nf;
+    if (!novo(t)) return o;
+    if (D.cone) poe("ang", -180, 180, D.ang);
+    if (D.ab) poe("ab", 8, t === "janela" ? 160 : 140, D.ab);
+    if (D.fe) poe("fe", 0, 150, D.fe);
+    if (D.cor2) o.cor2 = cor1(i.cor2, D.cor2);
+    if (D.anda) o.vel = num(i.vel, 1, 5, 3);
+    if (i.so && !D.so) o.so = 1;
+    return o;
+  }
+  const val = (o, k) => o[k] == null ? TIPOS[o.t][k] || 0 : o[k];
+  /** A luz do item como o jogo guarda em m.lights. */
+  function doMapa(o, an) {
+    const i = 0.85 * (o.f || 100) / 100;
+    if (!novo(o.t)) return { x: o.x, y: o.y, r: o.r, c: o.cor, i, fl: o.t === "lampada" ? "bulb" : o.t === "fluoro" ? "fluoro" : void 0, neon: o.t === "brilho" ? 1 : void 0, an };
+    return { x: o.x, y: o.y, r: o.r, c: o.cor, i, lz: o, cheio: 1, an };
+  }
+
+  // ---------------------------------------------------------------- figuras do facho
+  const CON = new Map();
+  /** Facho apontado para baixo a partir do meio da folha; sem cor = branco. Degraus de força, não degradê, para combinar com o pixel. */
+  function facho(ab, cor) {
+    ab = Math.round(ab / 4) * 4 || 4;
+    const k = ab + "|" + (cor || "");
+    let c = CON.get(k), x;
+    if (c) return c;
+    const N = 192, M = N / 2;
+    if (CON.size > 160) CON.clear();
+    [c, x] = mkCanvas(N, N);
+    if (cor) { x.drawImage(facho(ab), 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = cor; x.fillRect(0, 0, N, N); }
+    else {
+      const im = x.createImageData(N, N), meia = ab / 2 * RAD;
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const u = i - M + 0.5, v = j - M + 0.5, d = Math.hypot(u, v) / M, a = Math.abs(Math.atan2(u, v)) / meia;
+        if (d >= 1 || a >= 1) continue;
+        const lado = a < 0.6 ? 1 : a < 0.8 ? 0.68 : 0.34, q = Math.ceil((1 - d) * 10) / 10, p = (j * N + i) * 4;
+        im.data[p] = im.data[p + 1] = im.data[p + 2] = 255; im.data[p + 3] = 255 * lado * Math.min(1, q * 1.25);
+      }
+      x.putImageData(im, 0, 0);
+    }
+    CON.set(k, c);
+    return c;
+  }
+  function poeFacho(c, x, y, ang, ab, r, cor) { c.save(); c.translate(x, y); c.rotate(-ang * RAD); c.drawImage(facho(ab, cor), -r, -r, r * 2, r * 2); c.restore(); }
+  const redondo = (c, x, y, r, cor) => c.drawImage(cor ? tintGlow(cor) : GLOW, x - r, y - r, r * 2, r * 2);
+  /** Quadros de luz que a janela joga no cômodo: duas folhas de vidro, com a sombra do caixilho no meio. */
+  function vidros(c, o, x, y, cor, al) {
+    const w = val(o, "ab"), tan = Math.tan(clamp(val(o, "ang"), -75, 75) * RAD), n = 12, h = o.r / n;
+    c.fillStyle = cor || "#fff";
+    for (let k = 0; k < n; k++) {
+      const y0 = k * h, dx = y0 * tan, q = w * (1 + k * 0.05) / 2;
+      c.globalAlpha = clamp(al * (1 - k / n), 0, 1);
+      for (const s of [-1, 1]) { const a = x + dx + (s < 0 ? -q : 2); c.beginPath(); c.moveTo(a, y + y0); c.lineTo(a + q - 2, y + y0); c.lineTo(a + q - 2 + h * tan, y + y0 + h); c.lineTo(a + h * tan, y + y0 + h); c.fill(); }
+    }
+  }
+  /** Fachos do momento: [ângulo, abertura, alcance, cor, força]. */
+  function fachos(o, t, cor) {
+    const ab = val(o, "ab"), a = val(o, "ang"), z = HZ[o.vel || 3];
+    switch (o.t) {
+      case "canhao": return [[a + 38 * Math.sin(t * z * 1.3 + o.x * 0.05), ab, o.r, cor, 1]];
+      case "arandela": return [[0, ab, o.r, cor, 1], [180, ab, o.r, cor, 0.9]];
+      case "giro": return [[0, cor], [Math.PI, o.cor2]].map(([f, k]) => { const q = Math.cos(t * z * Math.PI + f); return [q > 0 ? 90 : -90, ab, Math.max(8, o.r * Math.abs(q)), k, Math.abs(q)]; });
+      default: return [[a, ab, o.r, cor, 1]];
+    }
+  }
+  /** Tremor de vela, fogo e televisão e o liga e desliga do estrobo. */
+  function tremor(o, t) {
+    const s = (a, b) => Math.sin(t * a + o.x * b);
+    if (o.t === "vela") return 0.84 + 0.1 * s(7, 1) + 0.06 * s(17, 3);
+    if (o.t === "lampiao") return 0.93 + 0.05 * s(5, 1) + 0.02 * s(13, 2);
+    if (o.t === "fogo") return 0.76 + 0.14 * s(8, 1) + 0.1 * s(15, 2);
+    if (o.t === "tv") return 0.72 + 0.16 * Math.round(2 * s(2.1, 1)) / 2 + 0.12 * s(5.3, 2);
+    if (o.t === "estrobo") return t * HZ[o.vel || 3] % 1 < 0.3 ? 1 : 0.04;
+    return 1;
+  }
+  /** Desenha a forma da luz l. cor vazia = recorta o escuro; com cor = soma a cor. lim = [x0, x1, y0, y1] na tela. */
+  function forma(c, l, x, i, t, cor, lim) {
+    const o = l.lz;
+    i *= tremor(o, t);
+    if (i < 0.02) return;
+    c.save();
+    if (lim) { c.beginPath(); c.rect(lim[0], lim[2], lim[1] - lim[0], lim[3] - lim[2]); c.clip(); }
+    if (o.t === "janela") { vidros(c, o, x, l.y + 12, cor, i); c.globalAlpha = clamp(i * 0.7, 0, 1); redondo(c, x, l.y, val(o, "ab") * 0.9, cor); }
+    else if (o.t === "laser" || o.t === "globo") { c.globalAlpha = clamp(i * 0.6, 0, 1); redondo(c, x, l.y, o.t === "globo" ? o.r : 40, cor); }
+    else if (TIPOS[o.t].ab) {
+      for (const f of fachos(o, t, l.c)) { c.globalAlpha = clamp(i * f[4], 0, 1); poeFacho(c, x, l.y, f[0], f[1], f[2], cor && f[3]); }
+      c.globalAlpha = clamp(i * 0.8, 0, 1); redondo(c, x, l.y, Math.min(34, l.r * 0.3), cor);
+    } else { c.globalAlpha = clamp(i, 0, 1); redondo(c, x, l.y, l.r, cor); }
+    c.restore();
+  }
+  /** O que se vê no ar e no chão, por cima de tudo: facho, poça de luz, laser e pontinhos do globo. */
+  function noAr(c, m, l, x, i, t, lim) {
+    const o = l.lz, fe = val(o, "fe") / 100;
+    i *= tremor(o, t);
+    if (i < 0.03) return;
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    if (lim) { c.beginPath(); c.rect(lim[0], lim[2], lim[1] - lim[0], lim[3] - lim[2]); c.clip(); }
+    if (o.t === "laser") {
+      const a = val(o, "ang"), ab = val(o, "ab"), z = HZ[o.vel || 3];
+      for (let k = 0; k < 7; k++) {
+        const g = (a + ab / 2 * Math.sin(t * z * 1.7 + k * 0.9) * (k % 2 ? 1 : -1) + (k - 3) * ab / 14) * RAD, cr = k % 2 ? o.cor2 : l.c, X = x + Math.sin(g) * o.r, Y = l.y + Math.cos(g) * o.r;
+        c.strokeStyle = cr;
+        for (const [w, al] of [[3, 0.22], [1, 0.9]]) { c.lineWidth = w; c.globalAlpha = clamp(al * fe * i, 0, 1); c.beginPath(); c.moveTo(x, l.y); c.lineTo(X, Y); c.stroke(); }
+      }
+    } else if (o.t === "globo") {
+      const z = HZ[o.vel || 3];
+      for (let k = 0; k < 54; k++) {
+        const g = k * 2.39996 + t * z * 0.7, q = Math.cos(g);
+        if (q < 0.05) continue;
+        const v = (k % 9 - 2) / 6, X = x + Math.sin(g) * o.r * 1.5, Y = l.y + v * o.r * 0.95 + 10;
+        c.globalAlpha = clamp(0.85 * q * fe * i, 0, 1); c.fillStyle = k % 3 ? l.c : o.cor2; c.fillRect(Math.round(X), Math.round(Y), k % 2 ? 4 : 3, 3);
+      }
+    } else if (o.t === "janela") vidros(c, o, x, l.y + 12, l.c, 0.26 * fe * i);
+    else if (TIPOS[o.t].ab) for (const f of fachos(o, t, l.c)) {
+      c.globalAlpha = clamp(0.42 * fe * f[4] * i, 0, 1);
+      if (fe > 0) poeFacho(c, x, l.y, f[0], f[1], f[2], f[3]);
+      // poça de luz onde o facho bate no piso
+      const h = MAPA.pisoAbaixo(m, l.x, l.y) - l.y, d = h / Math.cos(f[0] * RAD);
+      if (Math.abs(f[0]) < 70 && h > 8 && d < f[2]) { const w = Math.min(f[2], d * Math.tan(Math.min(70, f[1] / 2) * RAD) * 1.25 + 8), k = 1 - d / f[2]; c.globalAlpha = clamp(0.75 * k * i, 0, 1); c.drawImage(tintGlow(f[3]), x + h * Math.tan(f[0] * RAD) - w, l.y + h - 7, w * 2, 18); }
+    }
+    c.restore();
+  }
+
+  // ---------------------------------------------------------------- escuro do cômodo
+  const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.substr(i, 2), 16));
+  /** Cor e força do escuro de um cômodo com ajuste próprio, ou nada. */
+  function escuro(s, A, dk) {
+    if (!s || s.esc == null && !s.tom) return null;
+    const T = s.tom && rgb(s.tom), a = s.esc != null ? s.esc / 100 * 0.97 : Math.max(dk, 0.5);
+    return "rgba(" + (T ? T.map((v, i) => Math.round(v * 0.32 + A[i] * 0.2)) : A).join(",") + "," + a.toFixed(3) + ")";
+  }
+  function limpaSala(o, s) {
+    const e = num(s.esc, 0, 100, null), t = cor1(s.tom, "");
+    if (e != null) o.esc = e;
+    if (t) o.tom = t;
+    return o;
+  }
+  /** No jogo: troca o escuro dos cômodos com ajuste próprio, antes de as luzes recortarem. */
+  function amb(c, m, camX, A, dk) {
+    m.rooms.forEach((r, i) => {
+      const f = escuro(m.criador.salas[i], A, dk), a = Math.max(0, r.x0 - 6 - camX), b = Math.min(VW, r.x1 + 6 - camX);
+      if (!f || b <= a) return;
+      c.clearRect(a, 0, b - a, VH); c.fillStyle = f; c.fillRect(a, 0, b - a, VH);
+    });
+  }
+  /** No jogo: fachos visíveis, depois da luz. */
+  function fachosNoAr(c, m, camX) {
+    if (QUAL.tier >= 2) return;
+    for (const l of m.lights) {
+      if (!l.lz || l.i < 0.03) continue;
+      const x = l.x - camX;
+      if (x < -l.r * 1.6 || x > VW + l.r * 1.6) continue;
+      noAr(c, m, l, x, l.i, S.t, limTela(LUZ.lim(l), camX));
+    }
+  }
+  const limTela = (L, camX) => L && [Math.max(-20, L[0] - camX), Math.min(VW + 20, L[1] - camX), Math.max(-20, L[2]), Math.min(VH + 20, L[3])];
+
+  // ---------------------------------------------------------------- luz ao vivo na tela do criador
+  /** A mesma conta do jogo num retângulo do mapa, sem precisar montar a partida. c já está em coordenadas do mapa. */
+  let FO = null;
+  function pinta(c, m, j, x0, larg, t) {
+    const q = Math.min(0.5, 1500 / larg), W = Math.max(2, Math.ceil(larg * q)), H = Math.ceil(VH * q), V = MAPA.VIDA;
+    if (!FO) FO = [mkCanvas(W, H), mkCanvas(W, H)];
+    for (const f of FO) if (f[0].width !== W || f[0].height !== H) { f[0].width = W; f[0].height = H; }
+    const [[ec, e], [tc1, k]] = FO, per = j.periodo || "noite", pc = CONFIG.periods[per], noite = per === "noite";
+    const A = hex(noite ? m.amb : PERIOD_MOOD[per].amb), dk = noite ? Math.max(m.dark, pc.dark) : pc.dark;
+    for (const g of [e, k]) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); g.setTransform(q, 0, 0, q, -x0 * q, 0); g.imageSmoothingEnabled = true; }
+    e.fillStyle = `rgba(${A[0]},${A[1]},${A[2]},${dk})`; e.fillRect(x0, 0, larg, VH);
+    m.rooms.forEach((r, i) => {
+      const f = escuro(j.salas[i], A, dk), a = r.x0 - 6, w = r.w + 12;
+      if (r.x1 < x0 || r.x0 > x0 + larg) return;
+      if (f) { e.clearRect(a, 0, w, VH); e.fillStyle = f; e.fillRect(a, 0, w, VH); }
+      else if (!r.T.out && LUZ.CFG.dentro[per]) { e.fillStyle = `rgba(${A[0]},${A[1]},${A[2]},${LUZ.CFG.dentro[per]})`; e.fillRect(a, 0, w, VH); }
+      if (r.T.out) { const G = e.createLinearGradient(0, 0, 0, VH); G.addColorStop(0, "rgba(0,0,0,.78)"); G.addColorStop(0.55, "rgba(0,0,0,.5)"); G.addColorStop(1, "rgba(0,0,0,.18)"); e.globalCompositeOperation = "destination-out"; e.fillStyle = G; e.fillRect(a, 0, w, VH); e.globalCompositeOperation = "source-over"; }
+    });
+    e.globalCompositeOperation = "destination-out"; k.globalCompositeOperation = "lighter";
+    const todas = m.lights.concat(m.perks.map((p) => ({ x: p.x + 14, y: p.y - 50, r: 66, c: PERKS[p.id].glow, i: 0.6, neon: 1 }))), vivas = [];
+    for (let l of todas) {
+      if (l.x + l.r * 1.6 < x0 || l.x - l.r * 1.6 > x0 + larg) continue;
+      const r = m.rooms.find((q) => l.x >= q.x0 - 6 && l.x < q.x1 + 6);
+      let i = l.i, cr = l.c, L = null;
+      if (l.an) { i *= V.forca(l.an.a, l.an.v, t, l.an.f); if (l.an.a === "cores") cr = V.corDaVez(l.an.c, l.an.c2, V.passo(l.an.v, t)); }
+      if (!l.cheio) i *= r && !r.T.out ? Math.max(pc.lamps, LUZ.CFG.lampDentro) : pc.lamps;
+      if (r) { L = [r.x0 - 6, r.x1 + 6, -20, VH + 20]; for (const a of r.andares || []) if (l.x >= a.x0 - 4 && l.x <= a.x1 + 4) { if (l.y > a.y + 4) L[2] = Math.max(L[2], a.y + 9); else L[3] = Math.min(L[3], a.y + 1); } }
+      l = Object.assign({}, l, { c: cr, i });
+      if (l.lz) { forma(e, l, l.x, i, t, "", L); forma(k, l, l.x, i * 0.3, t, cr, L); vivas.push([l, L]); continue; }
+      for (const [g, cor, al, rr] of [[e, "", 1, 1], [k, cr && cr !== "#fff" ? cr : 0, l.neon ? 0.32 : 0.16, l.neon ? 0.9 : 0.8]]) {
+        if (cor === 0) continue;
+        g.save(); if (L) { g.beginPath(); g.rect(L[0], L[2], L[1] - L[0], L[3] - L[2]); g.clip(); }
+        g.globalAlpha = clamp(al * i, 0, 1); redondo(g, l.x, l.y, l.r * rr, cor); g.restore();
+      }
+    }
+    c.save();
+    c.imageSmoothingEnabled = true;
+    c.globalAlpha = 1; c.drawImage(ec, x0, 0, larg, VH);
+    c.globalCompositeOperation = "lighter"; c.drawImage(tc1, x0, 0, larg, VH);
+    for (const [l, L] of vivas) noAr(c, m, l, l.x, l.i, t, L);
+    c.restore();
+  }
+
+  // ---------------------------------------------------------------- aparelhos
+  const O_ = "#120e14", FERRO = "#3a3e48", FERRO2 = "#6a707c";
+  /** Lata do refletor girada para onde ele aponta, pixel a pixel, sem borrar. */
+  function lata(c, x, y, ang, w, h, k) {
+    const s = Math.sin(-ang * RAD), q = Math.cos(-ang * RAD), R = Math.ceil(Math.hypot(w, h));
+    for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {
+      const u = i * q + j * s, v = -i * s + j * q; // desfaz o giro
+      if (Math.abs(u) > w / 2 || v < -h || v > 1) continue;
+      const b = Math.abs(u) > w / 2 - 1 || v < -h + 1;
+      P.r(c, x + i, y + j, 1, 1, v > -1.5 ? k : b ? O_ : u < 0 ? FERRO2 : FERRO);
+    }
+  }
+  /** Desenha o aparelho da luz o. teto: de onde ele pende. */
+  function aparelho(c, o, x, teto, fio) {
+    if (o.so || TIPOS[o.t].so) return;
+    const y = o.y, k = o.cor, r = (a, b, w, h, q) => P.r(c, x + a, y + b, w, h, q), pende = (b) => fio(o.fio || "fio", x, teto, y + b);
+    switch (o.t) {
+      case "pendente": pende(-9); r(-2, -11, 4, 3, O_); for (let i = 0; i < 9; i++) { r(-3 - i, -9 + i, 7 + i * 2, 1, O_); if (i) r(-2 - i, -9 + i, 5 + i * 2, 1, i < 3 ? "#5a8a6a" : "#2f5f46"); } r(-12, 0, 25, 1, O_); r(-3, 0, 7, 2, k); r(-1, 0, 3, 2, "#ffffff"); break;
+      case "refletor": case "canhao": { const g = o.t === "canhao", a = val(o, "ang"), cima = Math.abs(a) > 90; if (!cima) { if (o.fio) pende(-14); else r(-5, -17, 11, 3, O_); r(-1, -15, 3, 12, FERRO); } else { r(-7, 8, 15, 3, O_); r(-1, 0, 3, 9, FERRO); } lata(c, x, y, a, g ? 9 : 14, g ? 17 : 10, k); r(-1, -4, 2, 2, "#c0c4cc"); break; }
+      case "arandela": r(-3, -7, 7, 14, O_); r(-2, -6, 5, 12, FERRO2); r(-6, -2, 13, 4, O_); r(-5, -1, 11, 2, "#c8a25a"); r(-4, -4, 9, 2, k); r(-4, 2, 9, 2, k); break;
+      case "chao": r(-8, 0, 17, 6, O_); r(-7, 1, 15, 4, FERRO); r(-7, 1, 15, 1, FERRO2); r(-5, -1, 11, 2, k); r(-2, -1, 5, 1, "#ffffff"); break;
+      case "janela": { const w = val(o, "ab"), a = -(w >> 1) - 3; r(a, -18, w + 6, 34, O_); r(a + 1, -17, w + 4, 32, "#6a4a30"); r(a + 3, -15, w, 28, k); r(a + 3, -15, w, 9, shade(k, 0.3)); r(-1, -15, 2, 28, "#4a3220"); r(a + 3, -2, w, 2, "#4a3220"); r(a - 2, 15, w + 10, 3, O_); r(a - 1, 15, w + 8, 1, "#8a6a48"); break; }
+      case "vela": r(-5, 6, 11, 3, O_); r(-4, 6, 9, 1, "#8a8e96"); r(-2, -3, 5, 9, "#e8dcc0"); r(-2, -3, 1, 9, "#fff6e0"); r(2, -1, 1, 4, "#c8b890"); r(0, -5, 1, 2, "#2a1a14"); r(-1, -9, 3, 4, k); r(0, -11, 1, 3, k); r(0, -8, 1, 3, "#ffffff"); break;
+      case "lampiao": pende(-13); P.line(c, x - 5, y - 6, x, y - 12, O_); P.line(c, x + 5, y - 6, x, y - 12, O_); r(-5, -8, 11, 3, O_); r(-4, -8, 9, 1, "#a83a2a"); r(-4, -5, 9, 10, k); r(-1, -3, 3, 7, "#ffffff"); r(-4, -5, 1, 10, O_); r(4, -5, 1, 10, O_); r(-6, 5, 13, 5, O_); r(-5, 6, 11, 2, "#a83a2a"); break;
+      case "giro": r(-10, 5, 21, 4, O_); r(-9, 5, 19, 1, FERRO2); r(-9, -4, 9, 9, O_); r(1, -4, 9, 9, O_); r(-8, -3, 8, 8, k); r(1, -3, 8, 8, o.cor2); r(-7, -2, 2, 5, "#ffffff"); r(2, -2, 2, 5, "#ffffff"); break;
+      case "globo": pende(-9); r(-2, -11, 5, 3, O_); for (let j = -9; j <= 9; j++) { const w = Math.floor(Math.sqrt(90 - j * j)); r(-w, j, w * 2 + 1, 1, O_); if (w > 1) for (let i = -w + 1; i < w; i++) r(i, j, 1, 1, j % 3 === 0 || i % 3 === 0 ? "#5a6070" : (i * 7 + j * 5 + 90) % 11 < 3 ? "#ffffff" : i + j < 0 ? "#c8d0dc" : "#8a92a4"); } break;
+      case "laser": if (o.fio) pende(-6); r(-8, -7, 17, 9, O_); r(-7, -6, 15, 6, FERRO); r(-7, -6, 15, 1, FERRO2); r(-1, 1, 3, 2, k); r(5, -4, 1, 1, "#ff3a2a"); break;
+      case "estrobo": if (o.fio) pende(-7); r(-13, -7, 27, 13, O_); r(-12, -6, 25, 11, "#4a4e58"); r(-10, -4, 21, 7, "#e8eef4"); for (let i = -7; i < 10; i += 5) r(i, -4, 1, 7, "#8a92a0"); break;
+    }
+  }
+
+  // ---------------------------------------------------------------- climas prontos
+  const esp = (w, passo, fn) => { const n = Math.max(1, Math.round(w / passo)); return Array.from({ length: n }, (_, i) => fn(Math.round((i + 0.5) * w / n), i, n)); };
+  const L = (t, x, y, q) => Object.assign({ k: "luz", t, x, y }, q), ALTO = CEIL + 40;
+  /** nome, escuro (0 a 100), cor da sombra e as luzes para um cômodo de largura w. */
+  const CLIMAS = [
+    { id: "boteco", nome: "Boteco", esc: 62, tom: "", faz: (w) => esp(w, 190, (x) => L("pendente", x, 196)) },
+    { id: "baile", nome: "Baile funk", esc: 80, tom: "#5a1a8a", faz: (w) => esp(w, 170, (x, i) => L("canhao", x, ALTO, { cor: ["#ff3d8b", "#3ee6ff", "#8a5aff", "#ffd84a"][i % 4], ang: i % 2 ? 18 : -18 })).concat(L("laser", Math.round(w / 2), ALTO + 6, { cor: "#3dff6a", cor2: "#3ee6ff" })) },
+    { id: "globo", nome: "Discoteca", esc: 74, tom: "#3a2a7a", faz: (w) => esp(w, 380, (x) => L("globo", x, ALTO + 22, { r: 190 })).concat(esp(w, 260, (x, i) => L("chao", x, G0 - 5, { cor: i % 2 ? "#ff3d8b" : "#3ea6ff" }))) },
+    { id: "palco", nome: "Palco", esc: 86, tom: "", faz: (w) => [-1, 0, 1].map((s) => L("refletor", Math.round(w / 2 + s * Math.min(200, w * 0.32)), ALTO, { ang: -s * 32, cor: s ? "#fff1d6" : "#ffffff", ab: 34, r: 300, fe: 80 })) },
+    { id: "neon", nome: "Neon", esc: 72, tom: "#1a2a7a", faz: (w) => esp(w, 170, (x, i) => L("brilho", x, 190, { cor: i % 2 ? "#ff3d8b" : "#3ee6ff", r: 120 })).concat(esp(w, 300, (x, i) => L("arandela", x, 220, { cor: i % 2 ? "#3ee6ff" : "#ff3d8b" }))) },
+    { id: "luar", nome: "Luar", esc: 78, tom: "#2a4a8a", faz: (w) => esp(w, 230, (x) => L("janela", x, 180)) },
+    { id: "tarde", nome: "Fim de tarde", esc: 48, tom: "#7a3a1a", faz: (w) => esp(w, 230, (x) => L("janela", x, 180, { cor: "#ffb056", ang: 52, r: 260, f: 120, fe: 90 })) },
+    { id: "velas", nome: "À luz de velas", esc: 88, tom: "#3a1a0a", faz: (w) => esp(w, 120, (x, i) => L("vela", x, i % 2 ? 262 : 250, { r: 84 })) },
+    { id: "hospital", nome: "Posto de saúde", esc: 44, tom: "#2a5a5a", faz: (w) => esp(w, 170, (x, i) => L("fluoro", x, 196, Object.assign({ cor: "#d8fff4", r: 130, fio: "corrente" }, i % 3 === 1 ? { anim: "pisca", vel: 2 } : null))) },
+    { id: "abandono", nome: "Abandonado", esc: 90, tom: "", faz: (w) => esp(w, 330, (x, i) => i % 2 ? L("janela", x, 180, { f: 60, cor: "#8aa0b8" }) : L("lampada", x, 200, { r: 90, f: 80, anim: "pisca", vel: 1 })) },
+    { id: "sangue", nome: "Alerta vermelho", esc: 76, tom: "#8a1010", faz: (w) => esp(w, 260, (x) => L("giro", x, 190, { cor2: "#ff2a2a" })).concat(esp(w, 260, (x) => L("brilho", Math.min(w - 20, x + 70), 230, { cor: "#ff2a2a", r: 90, f: 70 }))) },
+    { id: "blitz", nome: "Blitz", esc: 80, tom: "#1a1a5a", faz: (w) => esp(w, 280, (x) => L("giro", x, 230)) },
+    { id: "incendio", nome: "Incêndio", esc: 70, tom: "#8a2a0a", faz: (w) => esp(w, 170, (x, i) => L("fogo", x, 300 - (i % 2) * 40, { r: 170 })) },
+    { id: "lampioes", nome: "Lampiões", esc: 80, tom: "#2a2a4a", faz: (w) => esp(w, 200, (x) => L("lampiao", x, 206)) },
+    { id: "breu", nome: "Breu total", esc: 98, tom: "", faz: () => [] }
+  ];
+  /** Troca a luz do cômodo pela do clima pronto; o resto do cômodo não muda. */
+  function aplica(s, id) {
+    const C = CLIMAS.find((q) => q.id === id), n = Object.assign({}, s, { itens: s.itens.filter((o) => o.k !== "luz").concat(C.faz(s.w)), esc: C.esc });
+    if (C.tom) n.tom = C.tom; else delete n.tom;
+    return MAPA.limpaSala(n);
+  }
+  return { TIPOS, CLIMAS, novo, limpa, limpaSala, val, doMapa, forma, limTela, amb, fachosNoAr, pinta, aparelho, aplica };
+})();
 MAPA.VIDA = (() => {
   const O = MAPA.O;
   const ANIMS = [["", "Fixa"], ["pisca", "Pisca"], ["cores", "Troca de cor"], ["corre", "Corre"], ["musica", "No ritmo da música"]];
@@ -45338,10 +45834,16 @@ MAPA.VIDA = (() => {
     for (const l of m.luzes || []) if (l.x1 > a0 && l.x0 < a1) desenhaLuz(c, l.o, l.X, S.t, E.off[l.sala], a0, a1, l.o.q ? MAPA.altura0(l) : 0);
     for (const l of m.bulbos || []) if (E.off[l.sala] && l.x > a0 && l.x < a1) { P.r(c, l.x - (l.t === "fluoro" ? 15 : 3), l.y - 4, l.t === "fluoro" ? 30 : 7, l.t === "fluoro" ? 3 : 7, "#3a3832"); }
     for (const q of m.chaves || []) if (q.x > a0 && q.x < a1) desenhaChave(c, q.t, q.x, q.y, ligada(m, q));
+  }
+  /** Peças que empurram ou quebram da camada n (0 normal, 1 na frente das coisas, 2 na frente do personagem). */
+  function moveis(c, n) {
+    if (!(M().moveis || []).some((d) => (d.o.cam || 0) === n)) return;
+    const a0 = S.cam.x - 8, a1 = S.cam.x + VW + 8, E = est();
     for (const e of E.P) {
-      if (!e.vivo || e.x + e.d.w < a0 || e.x - e.d.w > a1) continue;
+      if (!e.vivo || (e.d.o.cam || 0) !== n || e.x + e.d.w < a0 || e.x - e.d.w > a1) continue;
       const d = e.d, tr = S.t - (e.treme || -9) < 0.14 ? (S.t * 60 | 0) % 2 * 2 - 1 : 0, x = Math.round(e.x - d.w / 2) + tr, y = Math.round(e.y + d.dy - (d.q > 1 && !e.mexeu ? MAPA.altura0(d) : 0));
       if (d.luz) { desenhaLuz(c, Object.assign({}, d.o, { x: 0, y: d.o.y + e.y - d.y }), e.x + tr, S.t, E.off[d.sala], a0, a1, d.q > 1 && !e.mexeu ? MAPA.altura0(d) : 0); continue; }
+      if (O[d.o.t].vivo) { MAPA.poeVivo(c, d.o, x, y, S.t + (d.o.s % 97) * 0.37, d.o.w || O[d.o.t].lg || 30); continue; }
       if (d.o.vira) { c.save(); c.translate(x + d.w, y); c.scale(-1, 1); c.drawImage(d.f.c, 0, 0); c.restore(); } else c.drawImage(d.f.c, x, y);
       // rachado: riscos escuros quando já apanhou bastante
       if (d.que && e.hp < d.hp * 0.55) { const R = RNG(e.n * 31 + 5), n = e.hp < d.hp * 0.25 ? 5 : 3; for (let i = 0; i < n; i++) { let u = R() * d.w * 0.8 + d.w * 0.1, v = R() * d.f.h * 0.7 + d.f.h * 0.15; for (let k = 0; k < 6; k++) { P.r(c, x + (u | 0), y + (v | 0), 1, 2, "rgba(10,8,12,.8)"); u += R() * 4 - 2; v += 2; } } }
@@ -45389,7 +45891,7 @@ MAPA.VIDA = (() => {
     return k === "nada" ? ["nada", ""] : /^(interior|dia|noite|praia)$/.test(k) ? ["amb_" + k, ""] : ["", "longe_" + k];
   }
 
-  return { ANIMS, ANIMS1, MECS, CHAVES, CLIMAS, NEVOAS, SONS, TIPOS, QUEM, ONDA, mecDe, temLuz, limpaPeca, limpaChave, limpaMapa, limpaComodo, limpaOndas, idPorta, ondas, an, forca, corDaVez, nivel, desenhaLuz, desenhaChave, est, ligada, chavePerto, info, desc, ponta, usa, movel, tiro, golpe, chute, explode, tique, rede, desenha, plano, nevoa, som, WX };
+  return { ANIMS, ANIMS1, MECS, CHAVES, CLIMAS, NEVOAS, SONS, TIPOS, QUEM, ONDA, mecDe, temLuz, limpaPeca, limpaChave, limpaMapa, limpaComodo, limpaOndas, idPorta, ondas, an, forca, corDaVez, passo, moveis, nivel, desenhaLuz, desenhaChave, est, ligada, chavePerto, info, desc, ponta, usa, movel, tiro, golpe, chute, explode, tique, rede, desenha, plano, nevoa, som, WX };
 })();
 </script>
 <script>
@@ -46938,7 +47440,7 @@ const FUNDO = window.FUNDO = (() => {
    Os mapas ficam só no aparelho. Usa o MAPA (nucleo.js) para tudo que é regra. */
 (function () {
   "use strict";
-  const $ = (id) => document.getElementById(id), h = MAPA.el, O = MAPA.O, V = MAPA.VIDA;
+  const $ = (id) => document.getElementById(id), h = MAPA.el, O = MAPA.O, V = MAPA.VIDA, LZ = MAPA.LUZES;
   const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
   const E = { on: 0, j: null, mm: null, sel: null, sala: 0, aba: "salas", painel: "comodo", mao: null, cam: { x: 0, z: 1 }, hist: [], fut: [], erros: [], jogo: 0, arr: null, pend: 0, livre: 0, clip: null };
   const AC = MAPA.ACESSO;
@@ -46952,7 +47454,7 @@ const FUNDO = window.FUNDO = (() => {
   /** Peças escolhidas juntas, sempre no mesmo cômodo. A principal (E.sel) vem primeiro. */
   const grupo = () => E.sel && E.sel.k === "item" ? E.grp && E.grp.s === E.sel.s && E.grp.L.indexOf(E.sel.i) >= 0 ? [E.sel.i].concat(E.grp.L.filter((n) => n !== E.sel.i && E.j.salas[E.sel.s].itens[n])) : [E.sel.i] : [];
   /** Escolhe um conjunto de peças do cômodo i; a primeira vira a principal. */
-  function escolhe(i, L) { E.grp = L.length > 1 ? { s: i, L } : null; E.sel = L.length ? { k: "item", s: i, i: L[0] } : null; E.sala = i; E.painel = L.length ? "peca" : "comodo"; }
+  function escolhe(i, L) { E.grp = L.length > 1 ? { s: i, L } : null; E.sel = L.length ? { k: "item", s: i, i: L[0] } : null; E.sala = i; E.painel = E.painel === "camadas" ? "camadas" : L.length ? "peca" : "comodo"; }
   /** Anda com várias peças sem desmanchar o desenho delas: se uma bate na borda, param todas. */
   function anda(s, L, dx, dy) {
     const I = L.map((n) => s.itens[n]);
@@ -46963,6 +47465,7 @@ const FUNDO = window.FUNDO = (() => {
   function foto() { E.hist.push(JSON.stringify(E.j)); if (E.hist.length > 80) E.hist.shift(); E.fut = []; }
   /** Refaz o mapa depois de mexer em E.j. */
   function refaz(leve) {
+    if (!E.arr || !E.arr.fora) for (const s of E.j.salas) MAPA.poeFogo(s); // solto o arrasto, o fogo desce até o piso
     try { E.mm = MAPA.compila(E.j, 1); } catch (e) { console.warn("mapa", e); diz("Isso não deu certo: " + e.message, 1); }
     E.jogo = 0;
     sujo = 1;
@@ -47170,6 +47673,7 @@ const FUNDO = window.FUNDO = (() => {
       E.j.salas[i].itens.forEach((o, n) => {
         if (!o.anim) return;
         E.vivas = 1;
+        if (E.luz && o.k !== "obj") return;
         if (E.arr && E.arr.voa && E.arr.s === i && E.arr.voa.indexOf(n) >= 0) return;
         if (o.k === "obj" && O[o.t].brilho) V.desenhaLuz(cx, o, r.x0, t, 0, a0, a1);
         else { const b = caixa(i, n), k = V.forca(o.anim, o.vel, t, 0), y = o.k === "luz" ? o.y : b[1] + 8; cx.globalAlpha = 0.12 + 0.4 * k; cx.fillStyle = o.anim === "cores" ? V.corDaVez(o.cor || "#ffb056", "", Math.floor(t * 4)) : o.cor || "#ffb056"; cx.beginPath(); cx.arc(r.x0 + o.x, y, 16, 0, 7); cx.fill(); cx.globalAlpha = 1; }
@@ -47220,10 +47724,17 @@ const FUNDO = window.FUNDO = (() => {
     m.doors.forEach((d, i) => { const f = folhaPorta(i); cx.drawImage(f, px(d.x - 50), y0, 100 * z, VH * z); });
     // o que está na frente do personagem fica solto da folha do cômodo, para andar com a perspectiva do piso
     cx.save(); cx.translate(px(0), y0); cx.scale(z, z); cx.imageSmoothingEnabled = z < 1;
-    for (const e of m.frentes) { if (E.arr && E.arr.voa && E.arr.s === e.sala && E.arr.voa.indexOf(e.item) >= 0) continue; const x = naTela(e.x, e.o); if (px(x + e.w) > 0 && px(x - e.w) < W) seguro(cx, () => MAPA.poeFrente(cx, e, x, 0)); }
+    for (const e of m.meios.concat(m.frentes)) { if (E.arr && E.arr.voa && E.arr.s === e.sala && E.arr.voa.indexOf(e.item) >= 0) continue; const x = naTela(e.x, e.o); if (px(x + e.w) > 0 && px(x - e.w) < W) seguro(cx, () => MAPA.poeFrente(cx, e, x, 0)); }
     cx.restore();
-    if (E.arr && E.arr.voa) { const L = E.j.salas[E.arr.s].itens; for (const o of MAPA.ordem(E.arr.voa.map((n) => L[n]).filter(Boolean)).sort((p, q) => (p.pf || 0) - (q.pf || 0))) soUm(E.arr.s, L.indexOf(o)); }
+    if (E.arr && E.arr.voa) { const L = E.j.salas[E.arr.s].itens; for (const o of MAPA.ordem(E.arr.voa.map((n) => L[n]).filter(Boolean))) soUm(E.arr.s, L.indexOf(o)); }
     luzes(m);
+    if (E.luz) { // a luz de verdade, ao vivo, enquanto a pessoa mexe
+      cx.save(); cx.translate(px(0), y0); cx.scale(z, z);
+      const a = Math.max(-80, E.cam.x), b = Math.min(m.w + 80, E.cam.x + W / z);
+      if (b > a) seguro(cx, () => LZ.pinta(cx, m, E.j, a, b - a, performance.now() / 1000));
+      cx.restore();
+      if (m.lights.some((l) => l.lz && (LZ.TIPOS[l.lz.t].anda || /^(vela|lampiao|fogo|tv)$/.test(l.lz.t)))) E.vivas = 1;
+    }
     cx.restore();
     marcas();
   }
@@ -47260,7 +47771,7 @@ const FUNDO = window.FUNDO = (() => {
     const m = E.mm, R = RNG(55), foi = [FOOT, INK.monta];
     FOOT = null; INK.monta = m;
     seguro(cx, () => {
-      if (o.k === "obj" && o.pf) MAPA.poeFrente(cx, { o, s, w: MAPA.figObj(o).w }, naTela(r.x0 + o.x, o), 0);
+      if (o.k === "obj" && o.pf) MAPA.poeFrente(cx, { tela: 1, o, s, w: MAPA.figObj(o).w }, naTela(r.x0 + o.x, o), 0);
       else if (o.k === "obj") { MAPA.penduraObj(cx, o, r.x0, s); MAPA.poeObj(cx, o, r.x0); }
       else if (o.k === "piso") MAPA.poePiso(cx, o, r.x0, s, MAPA.escadas(s));
       else if (o.k === "escada") { const e = MAPA.escadas(s).find((q) => q.o === o); ANDAR.escada(cx, RNG(o.x + 5), { fx: r.x0 + e.fx, tx: r.x0 + e.tx, yb: e.yb, yt: e.yt, n: e.deg }, { mat: o.t, cor: o.cor, grade: o.grade, cheia: o.cheia }); }
@@ -47293,7 +47804,7 @@ const FUNDO = window.FUNDO = (() => {
       s.itens.forEach((o, n) => {
         if (o.k !== "saida" && o.k !== "teto" && o.k !== "luz") return;
         const b = caixa(i, n), X = px(b[0] + b[2] / 2);
-        if (o.k === "luz") { if (o.t === "brilho") { cx.strokeStyle = o.cor; cx.lineWidth = 2 * DPR; cx.beginPath(); cx.arc(X, py(o.y), 6 * DPR, 0, 7); cx.stroke(); } return; }
+        if (o.k === "luz") { if (o.so || LZ.TIPOS[o.t].so) { cx.strokeStyle = o.cor; cx.lineWidth = 2 * DPR; cx.beginPath(); cx.arc(X, py(o.y), 6 * DPR, 0, 7); cx.stroke(); } return; }
         if (o.k === "teto") moldura(b, "#ff5a4a", 1);
         const Y = py(b[1]) - 5 * DPR;
         cx.fillStyle = "#e0283a"; cx.strokeStyle = "#0b0910"; cx.lineWidth = DPR;
@@ -47330,7 +47841,11 @@ const FUNDO = window.FUNDO = (() => {
       const o = item(), b = caixa(E.sel.s, E.sel.i), X = b[0] + b[2] / 2, y = o.y + (o.pf || 0);
       cx.strokeStyle = "#8be04e"; cx.lineWidth = 2 * DPR; cx.setLineDash([6 * DPR, 4 * DPR]); cx.beginPath(); cx.moveTo(px(X - 90), py(G0)); cx.lineTo(px(X + 90), py(G0)); cx.stroke(); cx.setLineDash([]);
       cx.strokeStyle = "#ffd84a"; cx.beginPath(); cx.moveTo(px(X - b[2] / 2 - 8), py(y)); cx.lineTo(px(X + b[2] / 2 + 8), py(y)); cx.stroke();
-      etiqueta(o.pf ? "NA FRENTE DO PERSONAGEM" : "ATRÁS DO PERSONAGEM", px(X), Math.max(30 * DPR, py(b[1]) - 10 * DPR), o.pf ? "#ffd84a" : "rgba(12,10,17,.85)", o.pf ? "#0b0910" : "#8be04e");
+      etiqueta(o.pf ? "NA FRENTE DO PERSONAGEM" : o.cam ? "NA FRENTE DAS COISAS" : "ATRÁS DO PERSONAGEM", px(X), Math.max(30 * DPR, py(b[1]) - 10 * DPR), o.pf ? "#ffd84a" : "rgba(12,10,17,.85)", o.pf ? "#0b0910" : "#8be04e");
+    }
+    if (E.sobre && !E.arr && !E.mao && E.j.salas[E.sobre[0]] && E.j.salas[E.sobre[0]].itens[E.sobre[1]] && !(item() && E.sel.s === E.sobre[0] && grupo().indexOf(E.sobre[1]) >= 0)) {
+      const b = caixa(...E.sobre); moldura(b, "#f3ead8", 1);
+      etiqueta(nomeDe(E.j.salas[E.sobre[0]].itens[E.sobre[1]]).toUpperCase(), px(b[0] + b[2] / 2), Math.max(30 * DPR, py(b[1]) - 10 * DPR), "rgba(12,10,17,.85)", "#f3ead8");
     }
     if (item() && !E.mao) {
       const G = grupo();
@@ -47388,11 +47903,11 @@ const FUNDO = window.FUNDO = (() => {
     else if (D && D.parede) { o.y = arr(clamp(y, 50, G0 - 6)); if (!L && !D.linha) o.y = ima(o.y, s.itens.filter((q) => q !== o && q.k === "obj" && O[q.t].parede && Math.abs(q.x - o.x) < 160).map((q) => q.y), 4); }
     // o resto fica onde a pessoa soltar, no ar também: quem é solto cai quando a partida começa
     else {
-      const alto = o.y < G0 - 2 && o.pf <= MAPA.SO_FRENTE ? o.pf : 0;
+      const alto = MAPA.soPassa(o) ? o.pf : 0; // quem o autor pôs na frente do personagem continua na frente ao mudar de lugar
       o.y = Math.round(clamp(y, 60, G0));
       if (!L) o.y = ima(o.y, MAPA.paradas(s, o.x, o).concat(D && D.tras ? [WB] : []), perto);
       // abaixo da linha dos pés a peça vem para a frente do personagem; em cima de outra, fica na profundidade dela
-      if (MAPA.andaFundo(o)) { const f = MAPA.fundoDe(s.itens, o); o.pf = f != null ? f : MAPA.fundoEm(y, L) || (o.y < G0 - 2 ? alto : 0); if (!o.pf) delete o.pf; }
+      if (MAPA.andaFundo(o)) { const f = MAPA.fundoDe(s.itens, o); o.pf = f != null ? f || alto : MAPA.fundoEm(y, L) || alto; if (!o.pf) delete o.pf; else delete o.cam; }
     }
     return o;
   }
@@ -47431,23 +47946,47 @@ const FUNDO = window.FUNDO = (() => {
   /** Pontos que a pessoa puxa para esticar a peça escolhida. */
   function puxadores() {
     const o = item();
-    if (!o) return [];
+    if (!o || o.tranca) return [];
     const X = E.mm.rooms[E.sel.s].x0 + o.x, D = o.k === "obj" ? O[o.t] : null;
     if (o.k === "piso" || o.k === "plat") return [{ id: "e", x: X - o.w / 2, y: o.y + 5 }, { id: "d", x: X + o.w / 2, y: o.y + 5 }];
     if (o.k === "escada") { const e = MAPA.escadas(E.j.salas[E.sel.s])[E.j.salas[E.sel.s].itens.filter((q, i) => q.k === "escada" && i < E.sel.i).length], b = X - o.x; return [{ id: "topo", x: b + e.tx, y: e.yt }, { id: "pe", x: b + e.fx, y: e.yb }]; }
     if (D && D.linha) return [{ id: "e", x: X - o.w / 2, y: o.y }, { id: "d", x: X + o.w / 2, y: o.y + o.dy }, { id: "bar", x: X, y: o.y + MAPA.altura(o, 0.5), cor: "#8fd8ff" }];
-    const L = [];
-    if (D && (D.w || D.h)) { const b = caixa(E.sel.s, E.sel.i), y = b[1] + b[3] / 2; if (D.w) L.push({ id: "e", x: b[0], y }, { id: "d", x: b[0] + b[2], y }); if (D.h) L.push({ id: "alto", x: X, y: b[1] }); }
-    return L;
+    if (o.k === "luz") { const T = LZ.TIPOS[o.t], a = T.cone ? LZ.val(o, "ang") * Math.PI / 180 : Math.PI / 2; return [{ id: "mira", x: X + Math.sin(a) * o.r / 2, y: o.y + Math.cos(a) * o.r / 2, cor: "#8fd8ff" }]; }
+    if (!D) return [];
+    // qualquer peça: os quatro lados e o canto, que aumenta por igual. Ficam um pouco para fora para não tapar peça pequena
+    const [bx, by, bw, bh] = caixa(E.sel.s, E.sel.i), g = 9 * DPR / E.cam.z, mx = bx + bw / 2, my = by + bh / 2;
+    return [{ id: "e", x: bx - g, y: my }, { id: "d", x: bx + bw + g, y: my }, { id: "alto", x: mx, y: by - g }, { id: "base", x: mx, y: by + bh + g }, { id: "canto", x: bx + bw + g, y: by - g, cor: "#8be04e" }]
+      .filter((q) => q.id === "canto" || Math.max(bw, bh) * E.cam.z > 26 * DPR); // peça pequena na tela: só o canto, para sobrar lugar de pegar
+  }
+  /** Peça comum puxada dx, dy por um dos lados: o lado oposto fica onde está. Puxar a base com a peça no ar desce o pé dela. */
+  function puxaPeca(a, b, dx, dy, s) {
+    const f = MAPA.figObj(b), D = O[b.t], topo = MAPA.topoObj(b, f), pe = topo + f.h, esq = b.x - f.w / 2, dir = b.x + f.w / 2, G = E.livre ? 1 : 2, arr = (v) => Math.round(v / G) * G;
+    let W = null, H1 = null, q;
+    if (a.id === "e") W = dir - Math.max(0, esq + arr(dx)); else if (a.id === "d") W = Math.min(s.w, dir + arr(dx)) - esq;
+    else if (a.id === "alto") H1 = f.h - arr(dy);
+    else if (a.id === "base") { let v = pe + arr(dy); if (!E.livre) v = ima(v, D.parede ? [G0] : [G0].concat(alturas(s)), 5); H1 = Math.min(v, D.parede ? VH : G0 + Math.max(0, pe - b.y)) - topo; }
+    else { const k = Math.max(0.1, 1 + (dx / f.w + -dy / f.h) / 2); W = f.w * k; H1 = f.h * k; }
+    q = MAPA.comTamanho(b, W, H1, s.w);
+    const n = MAPA.figObj(q);
+    if (a.id === "e") q.x = Math.round(dir - n.w / 2); else if (a.id === "d") q.x = Math.round(esq + n.w / 2);
+    if (D.parede) { if (a.id === "alto" || a.id === "canto") q.y = Math.round(pe - n.h - (b.pf || 0)); } else if (a.id === "base") q.y = Math.round(topo - n.oy - (b.pf || 0));
+    return MAPA.limpaItem(q, s.w) || b;
   }
   /** Estica a peça: o lado oposto ao que está sendo puxado não sai do lugar. */
   function puxa(a, x, y) {
     const s = E.j.salas[a.s], b = JSON.parse(a.item0), o = Object.assign({}, b), D = o.k === "obj" ? O[o.t] : null, G = E.livre ? 1 : 2, arr = (v) => Math.round(v / G) * G, mn = D ? D.wm ? D.wm[0] : 10 : o.k === "piso" ? 30 : 20, mx = D && D.wm ? D.wm[1] : MAPA.LIM.wMax;
+    if (o.k === "luz") {
+      const T = LZ.TIPOS[o.t], vx = x - b.x, vy = y - b.y;
+      o.r = Math.round(Math.hypot(vx, vy) * 2 / 5) * 5;
+      if (T.cone) { let g = Math.atan2(vx, vy) * 180 / Math.PI; if (!E.livre) g = Math.round(g / 5) * 5; o.ang = Math.round(g); }
+      s.itens[a.i] = MAPA.limpaItem(o, s.w) || b;
+      return;
+    }
+    if (D && !D.linha) { s.itens[a.i] = puxaPeca(a, b, x - a.hx, y - a.hy, s); return; }
     x = clamp(x, 0, s.w);
     const x0 = b.x - b.w / 2, x1 = b.x + b.w / 2, pt = E.livre || D ? [] : [0, s.w].concat(...topos(s, s.itens[a.i]).map((q) => [q.x - q.w / 2, q.x + q.w / 2]));
     const lados = (p, q) => { o.w = q - p; o.x = (p + q) / 2; };
-    if (a.id === "alto") o.h = clamp(arr(b.y - y), D.hm[0], D.hm[1]);
-    else if (a.id === "bar") o.bar = clamp(Math.round(y - b.y - b.dy / 2), 0, 120);
+    if (a.id === "bar") o.bar = clamp(Math.round(y - b.y - b.dy / 2), 0, 120);
     else if (o.k === "escada") {
       const dir = b.lado === "dir" ? 1 : -1, tx = b.x + dir * b.w / 2, fx = b.x - dir * b.w / 2;
       if (a.id === "pe") { const f = dir > 0 ? Math.min(arr(x), tx - 20) : Math.max(arr(x), tx + 20); lados(Math.min(f, tx), Math.max(f, tx)); }
@@ -47491,29 +48030,48 @@ const FUNDO = window.FUNDO = (() => {
     diz("");
     sfx("swap");
   }
+  const NM = { perk: "Máquina de perk", arma: "Arma de parede", loja: "Lugar da loja", geladeira: "Geladeira do fiado", saida: "Saída de zumbi", teto: "Saída de zumbi", expl: "Coisa que quebra ou explode", plat: "Plataforma", piso: "Andar", escada: "Escada", luz: "Luz", frente: "Enfeite na frente", chave: "Interruptor" };
+  const nomeDe = (o) => o.k === "obj" ? O[o.t].nome : o.k === "luz" ? LZ.TIPOS[o.t].nome : o.k === "perk" && o.t ? PERKS[o.t].name : NM[o.k];
+  const ALFA = new WeakMap();
+  /** O ponto p do mapa cai em cima do desenho da peça (e não num vazio em volta dela)? */
+  function noDesenho(o, b, p) {
+    if (o.k !== "obj" || Math.min(b[2], b[3]) < 14) return true;
+    const f = MAPA.figObj(o), w = f.c.width, H1 = f.c.height;
+    let d = ALFA.get(f.c);
+    if (!d) ALFA.set(f.c, d = f.c.getContext("2d").getImageData(0, 0, w, H1).data);
+    const x = Math.round(o.vira ? b[0] + b[2] - p.x : p.x - b[0]), y = Math.round(p.y - b[1]), g = Math.max(2, Math.round(4 * DPR / E.cam.z));
+    for (const [u, v] of [[0, 0], [-g, 0], [g, 0], [0, -g], [0, g]]) { const X = x + u, Y = y + v; if (X >= 0 && Y >= 0 && X < w && Y < H1 && d[(Y * w + X) * 4 + 3] > 40) return true; }
+    return false;
+  }
+  /** Camada de um item na lista: as de MAPA.camada, "jogo" (loja, perk, arma) e "tela" (enfeite colado na tela). */
+  const camDe = (o) => /^(obj|piso|escada|plat|luz)$/.test(o.k) ? MAPA.camada(o) : o.k === "frente" ? "tela" : "jogo";
+  const NIVEL = ["fundo", "", "jogo", "coisas", "gente", "tela"];
+  /** Itens do cômodo i de trás para a frente, na ordem em que aparecem. */
+  function pilha(i) {
+    const L = E.j.salas[i].itens, I = new Map(L.map((o, n) => [o, n]));
+    return MAPA.ordem(L).map((o, k) => ({ o, n: I.get(o), c: camDe(o), k })).sort((a, b) => NIVEL.indexOf(a.c) - NIVEL.indexOf(b.c) || a.k - b.k);
+  }
+  /** O que está debaixo do ponto. Pega quem aparece na frente; L = todas as peças ali, da frente para trás. */
   function acha(p) {
-    const i = salaEm(p.x), s = E.j.salas[i], folga = 3 * DPR / E.cam.z, d = E.mm.doors.findIndex((q) => Math.abs(q.x - p.x) < 14 && p.y > DOORTOP - 8 && p.y < G0 + 4);
-    let ach = null;
-    s.itens.forEach((o, n) => {
+    const i = salaEm(p.x), s = E.j.salas[i], folga = 3 * DPR / E.cam.z, d = E.mm.doors.findIndex((q) => Math.abs(q.x - p.x) < 14 && p.y > DOORTOP - 8 && p.y < G0 + 4), certas = [];
+    let perto = null;
+    for (const { o, n } of pilha(i).reverse()) {
+      if (o.tranca) continue;
       const b = caixa(i, n);
       if (o.k === "escada") { // só o corpo da escada pega, não o vazio em volta dela
         const e = MAPA.escadas(s).find((q) => q.n === n), X = p.x - E.mm.rooms[i].x0, t = (X - e.fx) * e.dir / e.run, yy = e.yb - t * (e.yb - e.yt);
-        if (t < -0.05 || t > 1.05 || p.y < yy - 26 || p.y > (o.cheia ? e.yb : yy + 22)) return;
-        if (!ach || 2600 < ach.a) ach = { n, a: 2600 };
-        return;
-      }
-      if (o.k === "obj" && O[o.t].linha) {
+        if (t >= -0.05 && t <= 1.05 && p.y >= yy - 26 && p.y <= (o.cheia ? e.yb : yy + 22)) certas.push(n);
+      } else if (o.k === "obj" && O[o.t].linha) {
         const t = clamp((p.x - b[0]) / b[2], 0, 1), yy = o.y + MAPA.altura(o, t);
-        if (p.x > b[0] - 6 && p.x < b[0] + b[2] + 6 && Math.abs(p.y - yy) < 8 + folga && (!ach || 900 < ach.a)) ach = { n, a: 900 };
-        return;
+        if (p.x > b[0] - 6 && p.x < b[0] + b[2] + 6 && Math.abs(p.y - yy) < 8 + folga) certas.push(n);
+      } else if (p.x >= b[0] - folga && p.x <= b[0] + b[2] + folga && p.y >= b[1] - folga && p.y <= b[1] + b[3] + folga) {
+        if (noDesenho(o, b, p)) certas.push(n); else if (!perto || b[2] * b[3] < perto.a) perto = { n, a: b[2] * b[3] };
       }
-      if (p.x < b[0] - folga || p.x > b[0] + b[2] + folga || p.y < b[1] - folga || p.y > b[1] + b[3] + folga) return;
-      // coisa grande de trás (muro, casinha) só é pega quando não tem outra na frente
-      const area = b[2] * b[3] + (o.k === "obj" && O[o.t].tras ? 1e6 : 0);
-      if (!ach || area < ach.a) ach = { n, a: area };
-    });
-    if (d >= 0 && (!ach || ach.a > 3000)) return { k: "porta", i: d };
-    return ach ? { k: "item", s: i, i: ach.n } : { k: "sala", i };
+    }
+    const um = certas.length ? s.itens[certas[0]] : null;
+    if (d >= 0 && (!um || um.k === "obj" && O[um.t].tras)) return { k: "porta", i: d };
+    if (!um && !perto) return { k: "sala", i };
+    return { k: "item", s: i, i: um ? certas[0] : perto.n, L: um ? certas : [perto.n] };
   }
   const dedos = new Map();
   let pinca = null;
@@ -47529,30 +48087,43 @@ const FUNDO = window.FUNDO = (() => {
     if (E.mao) { E.pt = p; E.arr = { k: "mao" }; sujo = 1; return; }
     const r = E.mm.rooms[E.sala];
     if (r && !sala().base && Math.abs(p.px - px(r.x1)) < 14 * DPR && Math.abs(p.py - py(180)) < 26 * DPR) { E.arr = { k: "larg", w: sala().w, x: p.x, antes: JSON.stringify(E.j) }; return; }
-    const ph = item() && grupo().length < 2 && !E.multi && puxadores().map((q) => [Math.hypot(px(q.x) - p.px, py(q.y) - p.py), q]).sort((u, v) => u[0] - v[0])[0];
+    // dentro da peça escolhida é sempre arrasto; as alças ficam do lado de fora dela
+    const cx0 = item() && item().k === "obj" && !O[item().t].linha ? caixa(E.sel.s, E.sel.i) : null, dentro = cx0 && p.x > cx0[0] && p.x < cx0[0] + cx0[2] && p.y > cx0[1] && p.y < cx0[1] + cx0[3];
+    const ph = !dentro && item() && grupo().length < 2 && !E.multi && puxadores().map((q) => [Math.hypot(px(q.x) - p.px, py(q.y) - p.py), q]).sort((u, v) => u[0] - v[0])[0];
     if (ph && ph[0] < (e.pointerType === "touch" ? 20 : 11) * DPR) {
-      E.arr = { k: "pux", s: E.sel.s, i: E.sel.i, id: ph[1].id, item0: JSON.stringify(item()), antes: JSON.stringify(E.j), px: p.px, py: p.py, dx: p.x - ph[1].x, dy: p.y - ph[1].y };
+      E.arr = { k: "pux", s: E.sel.s, i: E.sel.i, id: ph[1].id, item0: JSON.stringify(item()), antes: JSON.stringify(E.j), px: p.px, py: p.py, dx: p.x - ph[1].x, dy: p.y - ph[1].y, hx: ph[1].x - E.mm.rooms[E.sel.s].x0, hy: ph[1].y };
       sujo = 1;
       return;
     }
     const a = acha(p), multi = E.multi || e.shiftKey;
     if (multi && a.k !== "item") { E.arr = { k: "caixa", s: E.sala = salaEm(p.x), x0: p.x, y0: p.y, x1: p.x, y1: p.y }; sujo = 1; return; }
+    if (a.k === "item" && !multi && item() && E.sel.s === a.s && (E.fixa || grupo().length > 1)) { // a peça escolhida na lista (ou o conjunto) vale mesmo com outra na frente dela
+      const g = grupo().find((n) => a.L.indexOf(n) >= 0);
+      if (g != null) a.i = g;
+    }
     if (a.k === "item") {
       const tem = E.sel && E.sel.s === a.s ? grupo() : [], ja = tem.indexOf(a.i) >= 0;
       if (multi && !ja) E.grp = { s: a.s, L: [a.i].concat(tem) }; else if (!ja) E.grp = null;
       const o = E.j.salas[a.s].itens[a.i], b = caixa(a.s, a.i), D = o.k === "obj" && O[o.t];
-      E.sel = a; E.sala = a.s; E.painel = "peca";
+      if (!ja) E.fixa = 0;
+      E.sel = { k: "item", s: a.s, i: a.i }; E.sala = a.s; if (E.painel !== "camadas") E.painel = "peca";
       const base = o.k === "arma" && o.cy ? o.cy : o.y != null ? o.y : G0;
-      E.arr = { k: "pre", s: a.s, i: a.i, dx: p.x - naTela(E.mm.rooms[a.s].x0 + o.x, o), dy: p.y - base - (o.pf || 0), px: p.px, py: p.py, b, L: grupo(), ja, multi };
+      E.arr = { k: "pre", s: a.s, i: a.i, dx: p.x - naTela(E.mm.rooms[a.s].x0 + o.x, o), dy: p.y - base - (o.pf || 0), px: p.px, py: p.py, b, L: grupo(), ja, multi, ali: a.L };
     } else {
       E.sel = a.k === "porta" ? a : null;
-      E.painel = a.k === "porta" ? "peca" : "comodo";
+      if (a.k === "porta" || E.painel !== "camadas") E.painel = a.k === "porta" ? "peca" : "comodo";
       if (a.k === "sala") E.sala = a.i;
       raiz.classList.toggle("comProp", a.k === "porta");
       E.arr = { k: "cam", x: p.px, c: E.cam.x };
     }
     pinta(1);
     sujo = 1;
+  }
+  /** Com o mouse parado em cima, mostra qual peça vai ser pega. */
+  function sobre(e, p) {
+    const q = e.pointerType === "mouse" && p.dentro && !E.mao && !E.jogo ? acha(p) : null, n = q && q.k === "item" ? q.s + "|" + q.i : "";
+    if (n === (E.sobre ? E.sobre.join("|") : "")) return;
+    E.sobre = n ? [q.s, q.i] : null; sujo = 1;
   }
   /** Até onde este cômodo pode crescer sem passar do tamanho que o navegador desenha. */
   const larguraMax = (i) => Math.min(MAPA.LIM.wMax, MAPA.LIM.total - E.j.salas.reduce((n, s, k) => n + 12 + (k === i ? 0 : s.w), 0));
@@ -47571,7 +48142,7 @@ const FUNDO = window.FUNDO = (() => {
     }
     if (E.mao) { E.pt = p; sujo = 1; }
     const a = E.arr;
-    if (!a) return;
+    if (!a) return sobre(e, p);
     if (a.k === "caixa") { a.x1 = p.x; a.y1 = p.y; sujo = 1; return; }
     if (a.k === "cam") { E.cam.x = a.c - (p.px - a.x) / E.cam.z; limita(); sujo = 1; return; }
     if (a.k === "larg") {
@@ -47598,6 +48169,7 @@ const FUNDO = window.FUNDO = (() => {
         E.j.salas[i].itens.push(o);
         a.s = i; a.i = E.j.salas[i].itens.length - 1;
         E.sel = { k: "item", s: i, i: a.i }; E.sala = i;
+        a.L = [a.i]; // o número da peça mudou: sem isto, a que tinha o número antigo no cômodo novo vinha junto
         comeca(a);
       }
       const S1 = E.j.salas[a.s], x0 = o.x, y0 = o.y, pf0 = o.pf || 0;
@@ -47634,6 +48206,7 @@ const FUNDO = window.FUNDO = (() => {
     limita();
     if (E.cam.x !== c) mexe(u);
   }
+  const soltas = (i) => E.j.salas[i].itens.map((_, n) => n).filter((n) => !E.j.salas[i].itens[n].tranca);
   function solta(e) {
     dedos.delete(e.pointerId);
     if (pinca) { if (!dedos.size) pinca = null; E.arr = null; return; }
@@ -47650,11 +48223,19 @@ const FUNDO = window.FUNDO = (() => {
     // no celular os ajustes abrem num toque parado; arrastar não tapa o mapa
     if (a && a.k === "pre") {
       if (a.multi && a.ja && a.L.length > 1) escolhe(a.s, a.L.filter((n) => n !== a.i)); // tocar de novo tira do grupo
-      else if (!a.multi) { E.grp = null; raiz.classList.add("comProp"); }
+      else if (!a.multi) {
+        // tocar de novo no mesmo lugar escolhe a peça de trás
+        if (a.ja && a.L.length < 2 && a.ali.length > 1 && (!CEL.matches || raiz.classList.contains("comProp"))) {
+          const k = (a.ali.indexOf(a.i) + 1) % a.ali.length;
+          E.sel = { k: "item", s: a.s, i: a.ali[k] }; E.fixa = 1;
+          diz(nomeDe(item()) + ": " + (k + 1) + " de " + a.ali.length + " peças neste ponto. Toque de novo para a de trás.");
+        }
+        E.grp = null; raiz.classList.add("comProp");
+      }
       pinta(1);
     }
     if (a && a.k === "caixa") {
-      const X = [a.x0, a.x1].sort((p, q) => p - q), Y = [a.y0, a.y1].sort((p, q) => p - q), novo = E.j.salas[a.s].itens.map((_, n) => n).filter((n) => { const b = caixa(a.s, n), mx = b[0] + b[2] / 2, my = b[1] + b[3] / 2; return mx >= X[0] && mx <= X[1] && my >= Y[0] && my <= Y[1]; });
+      const X = [a.x0, a.x1].sort((p, q) => p - q), Y = [a.y0, a.y1].sort((p, q) => p - q), novo = soltas(a.s).filter((n) => { const b = caixa(a.s, n), mx = b[0] + b[2] / 2, my = b[1] + b[3] / 2; return mx >= X[0] && mx <= X[1] && my >= Y[0] && my <= Y[1]; });
       const tem = E.sel && E.sel.s === a.s ? grupo() : [];
       if (X[1] - X[0] < 4 && Y[1] - Y[0] < 4) escolhe(a.s, []); else { const L = [...new Set(tem.concat(novo))]; escolhe(a.s, L); diz(L.length ? L.length + (L.length > 1 ? " peças escolhidas. Arraste uma e todas vão junto." : " peça escolhida.") : "Nenhuma peça nessa área.", !L.length); }
       pinta(1);
@@ -47755,6 +48336,7 @@ const FUNDO = window.FUNDO = (() => {
     const ch = JSON.stringify(t) + (INK.ok ? 1 : 0);
     let f = MINI.get(ch);
     if (f) return f;
+    if (t.clima) return miniLuz(t.clima);
     const o = MAPA.limpaItem(Object.assign({ x: 100 }, t), 400), RR = RNG(55);
     if (o.k === "obj") f = MAPA.figObj(o).c;
     else f = MAPA.recorta("mini|" + ch, 420, VH + 40, 200, 320, (c) => {
@@ -47771,7 +48353,7 @@ const FUNDO = window.FUNDO = (() => {
         else if (o.k === "escada") ANDAR.escada(c, RR, { fx: 165, tx: 235, yb: 320, yt: 270, n: 6 }, { mat: o.t, cor: o.cor, grade: o.grade });
         else if (o.k === "plat") MAPA.poePlat(c, { t: o.t, x: 200, y: 280, w: 70, _pe: 320 }, 0, RR);
         else if (o.k === "chave") V.desenhaChave(c, o.t, 200, 290, 1);
-        else if (o.k === "luz") { if (o.t === "brilho") { c.fillStyle = o.cor; c.globalAlpha = 0.4; c.beginPath(); c.arc(200, 280, 16, 0, 7); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(200, 280, 7, 0, 7); c.fill(); } else MAPA.poeLuz(c, Object.assign({}, o, { x: 200, y: 280 }), 0, 262); }
+        else if (o.k === "luz") { if (LZ.TIPOS[o.t].so) { c.fillStyle = o.cor; c.globalAlpha = 0.4; c.beginPath(); c.arc(200, 280, 16, 0, 7); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(200, 280, 7, 0, 7); c.fill(); } else MAPA.poeLuz(c, Object.assign({}, o, { x: 200, y: 280 }), 0, 262); }
         else if (o.k === "frente") c.drawImage(clareia(frente(o.t).img), 200, 0);
       } finally { INK.monta = foi; }
     }).c;
@@ -47807,7 +48389,7 @@ const FUNDO = window.FUNDO = (() => {
   }
   let fila = [], filaR = 0;
   function andaFila() { cancelAnimationFrame(filaR); const passo = () => { const t = performance.now(); while (fila.length && performance.now() - t < 14) { try { fila.shift()(); } catch (e) { console.warn("mapa: miniatura", e); } } if (fila.length) filaR = requestAnimationFrame(passo); }; passo(); }
-  const abas = () => [["salas", "CÔMODOS"]].concat(MAPA.CATS); // lida na hora: outro módulo pode somar abas
+  const abas = () => [["salas", "CÔMODOS"], ["luz", "LUZ"]].concat(MAPA.CATS); // lida na hora: outro módulo pode somar abas
   let abaFeita = "";
   function pintaPaleta(soMarca) {
     const ab = $("mzAbas"), L = $("mzLista");
@@ -47828,11 +48410,49 @@ const FUNDO = window.FUNDO = (() => {
       L.append(h("p", "mzNota", "Prontos: toque para pôr depois do cômodo atual."));
       for (const v of MAPA.VIS) { const g = grade(v.nome); for (const q of Object.values(MAPA.PRONTOS)) if (q.mapa === v.id) g.append(cartao({ sala: q.z }, q.nome, () => miniSala(q.z), "larga")); }
     } else if (E.aba === "jogo") { const g = grade(); for (const [t, n] of JOGO) g.append(cartao(t, n, () => miniItem(t))); }
+    else if (E.aba === "luz") paletaLuz(L, grade);
     else if (E.aba === "andar") { L.append(h("p", "mzNota", "Ponha o andar na altura que quiser. A escada gruda sozinha na ponta dele.")); for (const [t, K] of ANDARES) { const g = grade(t); for (const [q, n] of K) g.append(cartao(q, n, () => miniItem(q))); } }
     else if (E.aba === "frente") { L.append(h("p", "mzNota", "Fica na frente do jogador, bem na borda de baixo da tela. Escuro de propósito.")); const g = grade(); for (const [k, n] of MAPA.FRENTES) g.append(cartao({ k: "frente", t: k }, n, () => miniItem({ k: "frente", t: k }))); }
     else { const g = grade(); for (const D of Object.values(O)) if (D.cat === E.aba) g.append(cartao(D.id === "led" ? { k: "obj", t: D.id, fio: "fio" } : { k: "obj", t: D.id }, D.nome, () => miniItem({ k: "obj", t: D.id }))); }
     L.scrollTop = topoL;
     andaFila();
+  }
+  /** Hub de iluminação: liga a luz na tela, escuro do cômodo, climas prontos, tipos de luz e peças que acendem. */
+  function paletaLuz(L, grade) {
+    const s = sala(), lin = h("div", "mzLinha");
+    lin.append(botao(E.luz ? "LUZ NA TELA: SIM" : "LUZ NA TELA: NÃO", ligaLuz, E.luz ? "on" : ""));
+    for (const [k, n] of [["dia", "DIA"], ["tarde", "TARDE"], ["noite", "NOITE"]]) lin.append(botao(n, () => { muda(() => { E.j.periodo = k; }); pintaPaleta(); }, E.j.periodo === k ? "on" : ""));
+    L.append(lin, h("h4", "", "ESTE CÔMODO: " + s.nome.toUpperCase()));
+    ajusteEscuro(L);
+    const g = grade("CLIMAS PRONTOS");
+    L.insertBefore(h("p", "mzNota", "Troca só as luzes deste cômodo. Não gostou, é só desfazer."), g);
+    for (const C of LZ.CLIMAS) { const b = cartao({ clima: C.id }, C.nome, () => miniLuz(C.id), "larga"); b.dataset.clima = C.id; b.onclick = () => { E.mao = null; E.sel = null; E.luz = 1; $("mzLuz").classList.add("on"); const i = E.sala; muda(() => { E.j.salas[i] = LZ.aplica(E.j.salas[i], C.id); }); pintaPaleta(); diz("Clima " + C.nome + " neste cômodo. As luzes são peças: arraste, mude a cor ou apague."); sfx("swap"); }; g.append(b); }
+    const t = grade("TIPOS DE LUZ");
+    for (const [k, T] of Object.entries(LZ.TIPOS)) { const q = Object.assign({ k: "luz", t: k }, k === "fluoro" ? { fio: "corrente" } : k === "brilho" ? { cor: "#ff3d8b", r: 80 } : null); t.append(cartao(q, T.nome, () => miniLuz(q))); }
+    const p = grade("PEÇAS QUE ACENDEM");
+    for (const D of Object.values(O)) if (D.brilho || D.luz) p.append(cartao(D.id === "led" ? { k: "obj", t: D.id, fio: "fio" } : { k: "obj", t: D.id }, D.nome, () => miniItem({ k: "obj", t: D.id })));
+  }
+  function ligaLuz() { E.luz = E.luz ? 0 : 1; $("mzLuz").classList.toggle("on", !!E.luz); diz(E.luz ? "Luz ligada na tela: é assim que o cômodo fica na partida." : "Luz desligada na tela: melhor para montar."); if (E.aba === "luz") pintaPaleta(); sujo = 1; }
+  function ajusteEscuro(B) {
+    const s = sala();
+    B.append(campo("Escuro (%)", regua(s.esc == null ? 60 : s.esc, 0, 100, 1, (v) => { sala().esc = v; })), campo("Cor da sombra", corI(s.tom || "#1a1a3a", (v) => muda(() => { sala().tom = v; if (sala().esc == null) sala().esc = 60; }))));
+    if (s.esc != null || s.tom) B.append(botao("ESCURO AUTOMÁTICO", () => { muda(() => { delete sala().esc; delete sala().tom; }); pintaPaleta(); })); else B.append(h("p", "mzNota", "Automático: segue o dia, a tarde ou a noite."));
+  }
+  const MLUZ = {};
+  /** Miniatura de uma luz ou de um clima num cômodo de exemplo, com a mesma conta da partida. */
+  function miniLuz(q) {
+    const ch = JSON.stringify(q);
+    if (MLUZ[ch]) return MLUZ[ch];
+    const cl = typeof q === "string", w = cl ? 480 : 320, up = !cl && /^(chao|vela)$/.test(q.t), y = cl ? 0 : q.t === "vela" ? 262 : q.t === "chao" ? G0 - 6 : q.t === "canhao" || q.t === "laser" || q.t === "refletor" ? 130 : 180;
+    let s = { nome: "X", w, parede: { tipo: "reboco", cor: "#a08a6a", rodape: 32 }, chao: { tipo: "checker" }, itens: cl ? [{ k: "obj", t: "sofa", x: w * 0.3, y: G0 }, { k: "obj", t: "balcao", x: w * 0.7, y: G0 }] : [Object.assign({ x: w / 2, y }, q)], esc: 72 };
+    if (cl) s = LZ.aplica(MAPA.limpaSala(s), q);
+    const j = MAPA.limpa({ qzmapa: 2, visual: "adega", periodo: "noite", salas: [s] }), m = MAPA.compila(j, 1), f = folhaSala(m, 0, "mini"), y0 = cl ? 70 : up ? 110 : 90, hh = VH - y0, k = 128 / hh, [c, x] = mkCanvas(Math.round(w * k), 128);
+    COM.delete("mini");
+    x.scale(k, k); x.translate(0, -y0);
+    x.drawImage(MAPA.folhaChao(m.rooms[0].T.tex, 0, w, 0, VH - G0), 0, G0); x.drawImage(f, -PAD, 0);
+    x.translate(-m.rooms[0].x0, 0);
+    LZ.pinta(x, m, j, m.rooms[0].x0, w, 2.4);
+    return (MLUZ[ch] = c);
   }
   const MSALA = {};
   function miniSala(q) {
@@ -47883,10 +48503,10 @@ const FUNDO = window.FUNDO = (() => {
     const T = $("mzPAbas"), B = $("mzProp"), n = E.erros.length;
     T.innerHTML = ""; B.innerHTML = "";
     if (E.painel === "peca" && !item() && !(E.sel && E.sel.k === "porta")) E.painel = "comodo";
-    const abas = [["comodo", "CÔMODO"], ["mapa", "MAPA"], ["erros", n ? "AVISOS " + n : "AVISOS"]];
+    const abas = [["camadas", "CAMADAS"], ["comodo", "CÔMODO"], ["mapa", "MAPA"], ["erros", n ? "AVISOS " + n : "AVISOS"]];
     if (E.painel === "peca" || E.sel) abas.unshift(["peca", E.sel && E.sel.k === "porta" ? "PORTA" : "PEÇA"]);
     for (const [k, t] of abas) { const b = botao(t, () => { E.painel = k; pintaPainel(); }, (E.painel === k ? "on" : "") + (k === "erros" && E.erros.some((e) => e.nivel === "erro") ? " bad" : "")); T.append(b); }
-    ({ peca: E.sel && E.sel.k === "porta" ? pPorta : pPeca, comodo: pComodo, mapa: pMapa, erros: pErros })[E.painel](B);
+    ({ peca: E.sel && E.sel.k === "porta" ? pPorta : pPeca, camadas: pCamadas, comodo: pComodo, mapa: pMapa, erros: pErros })[E.painel](B);
   }
   /** Ajustes de várias peças de uma vez. */
   function pGrupo(B) {
@@ -47902,8 +48522,14 @@ const FUNDO = window.FUNDO = (() => {
     const fu = I.filter((o) => MAPA.andaFundo(o) && o.y > G0 - 2);
     if (fu.length > 1) al.append(botao("MESMA PROFUNDIDADE", aj(() => { const v = fu[0].pf || 0; for (const o of fu) if (v) o.pf = v; else delete o.pf; })));
     if (I.some(MAPA.cai)) b.append(botao("POUSAR AGORA", aj(() => { const P = MAPA.pousos(s); for (const o of I) if (P.has(o)) o.y = P.get(o); })));
-    if (ob.length) c.append(botao("PRA TRÁS", aj(() => { for (const o of ob) o.z = Math.max(-3, (o.z || 0) - 1); })), botao("PRA FRENTE", aj(() => { for (const o of ob) o.z = Math.min(3, (o.z || 0) + 1); })), botao("PRENDER", aj(() => { for (const o of ob) o.fis = 0; })), botao("SOLTAR", aj(() => { for (const o of ob) o.fis = 1; })));
-    B.append(a, b, al, simetrias(G), c);
+    if (ob.length) c.append(botao("PRA TRÁS", () => leva(-1)), botao("PRA FRENTE", () => leva(1)), botao("PRENDER", aj(() => { for (const o of ob) o.fis = 0; })), botao("SOLTAR", aj(() => { for (const o of ob) o.fis = 1; })));
+    B.append(a, b, al, simetrias(G));
+    if (ob.length) {
+      const t = l(), cresce = (k) => aj(() => { for (const o of ob) if (!O[o.t].linha) { o.ew = Math.round((o.ew || 1000) * k); o.eh = Math.round((o.eh || 1000) * k); } });
+      t.append(botao("AUMENTAR 10%", cresce(1.1)), botao("DIMINUIR 10%", cresce(1 / 1.1)), botao("TAMANHO ORIGINAL", aj(() => { for (const o of ob) { delete o.ew; delete o.eh; delete o.ei; } })));
+      B.append(t, camadas(G));
+    }
+    B.append(c);
   }
   function pPeca(B) {
     const o = item();
@@ -47911,8 +48537,8 @@ const FUNDO = window.FUNDO = (() => {
     if (grupo().length > 1) return pGrupo(B);
     const set = (k) => (v) => muda(() => { o[k] = v; const s = E.j.salas[E.sel.s]; s.itens[E.sel.i] = MAPA.limpaItem(o, s.w) || o; });
     const vivo = (k) => (v) => { item()[k] = v; };
-    const NM = { perk: "Máquina de perk", arma: "Arma de parede", loja: "Lugar da loja", geladeira: "Geladeira do fiado", saida: "Saída de zumbi", teto: "Saída de zumbi", expl: "Coisa que quebra ou explode", plat: "Plataforma", piso: "Andar", escada: "Escada", luz: "Luz", frente: "Enfeite na frente", chave: "Interruptor" };
-    B.append(h("h3", "", o.k === "obj" ? O[o.t].nome : NM[o.k]));
+    B.append(h("h3", "", nomeDe(o)));
+    if (o.tranca) B.append(h("p", "mzNota", "Trancada: não sai do lugar com o mouse."), botao("DESTRANCAR", () => tranca(E.sel.i)));
     if (o.k === "perk") { B.append(campo("Qual", escolha([["", "Sorteado"]].concat(Object.keys(PERKS).map((k) => [k, PERKS[k].name])), o.t, set("t")))); B.append(h("p", "mzNota", o.t ? PERKS[o.t].desc : "O jogo escolhe um perk que ainda não está no mapa.")); }
     if (o.k === "arma") {
       B.append(campo("Qual", escolha([["", E.sel.s === E.j.inicio ? "Doze (padrão do começo)" : "Sorteada pela distância"]].concat(MAPA.armas().map((k) => [k, WEAP[k].name])), o.t, set("t"))));
@@ -47946,30 +48572,55 @@ const FUNDO = window.FUNDO = (() => {
     }
     if (o.k === "arma") B.append(campo("Na parede", regua(G0 - (o.cy || (E.mm.buys.find((q) => q.room === E.sel.s && q.item === E.sel.i) || { cy: 200 }).cy), 72, 260, 1, (v) => { item().cy = G0 - v; })));
     if (o.k === "plat") { B.append(campo("Tipo", escolha(MAPA.PLATS, o.t, set("t"))), campo("Largura", regua(o.w, 20, E.j.salas[E.sel.s].w, 2, vivo("w"))), altura(16, 220)); B.append(h("p", "mzNota", "O jogador pula até " + MAPA.PULO + " px. Mais alto que isso precisa de um degrau.")); }
-    if (o.k === "luz") B.append(campo("Tipo", escolha([["lampada", "Lâmpada"], ["fluoro", "Luz branca"], ["brilho", "Só o brilho"]], o.t, set("t"))), campo("Cor", corI(o.cor, set("cor"))), campo("Alcance", regua(o.r, 20, 400, 5, vivo("r"))), altura(0, 262));
-    if (o.k === "luz" && o.t === "fluoro") B.append(campo("Preso por", escolha(MAPA.FIOS, o.fio || "", set("fio"))));
+    if (o.k === "luz") {
+      const T = LZ.TIPOS[o.t], limpo = (v) => muda(() => { E.j.salas[E.sel.s].itens[E.sel.i] = MAPA.limpaItem({ k: "luz", t: v, x: o.x, y: o.y, cor: o.cor, f: o.f, fio: o.fio }, E.j.salas[E.sel.s].w); });
+      B.append(campo("Tipo", escolha(Object.entries(LZ.TIPOS).map(([k, q]) => [k, q.nome]), o.t, limpo)), campo("Cor", corI(o.cor, set("cor"))));
+      if (T.cor2) B.append(campo("Segunda cor", corI(o.cor2, set("cor2"))));
+      B.append(campo("Força (%)", regua(o.f || 100, 10, 150, 5, vivo("f"))), campo("Alcance", regua(o.r, 20, 600, 5, vivo("r"))));
+      if (T.cone) B.append(campo("Aponta para", regua(LZ.val(o, "ang"), -180, 180, 5, vivo("ang"))));
+      if (T.ab) B.append(campo(o.t === "janela" ? "Largura" : "Abertura", regua(LZ.val(o, "ab"), 8, o.t === "janela" ? 160 : 140, 2, vivo("ab"))));
+      if (T.fe) B.append(campo("Facho no ar (%)", regua(LZ.val(o, "fe"), 0, 150, 5, vivo("fe"))));
+      if (T.anda) B.append(campo("Velocidade", regua(o.vel || 3, 1, 5, 1, vivo("vel"))));
+      B.append(altura(0, 262));
+      if (LZ.novo(o.t) && !T.so) B.append(liga("Mostrar o aparelho", !o.so, (v) => set("so")(v ? 0 : 1)));
+      B.append(h("p", "mzNota", T.cone ? "Puxe o ponto azul no mapa para apontar e dizer até onde vai." : "Puxe o ponto azul no mapa para mudar o alcance."));
+      if (!E.luz) B.append(botao("VER A LUZ NA TELA", () => { ligaLuz(); pintaPainel(); }));
+      if (o.t === "fluoro" || T.fio || /^(refletor|canhao|laser|estrobo)$/.test(o.t)) B.append(campo("Preso por", escolha(MAPA.FIOS, o.fio || "", set("fio"))));
+      if (o.t === "fluoro" && o.fio) B.append(campo("Quantos fios", escolha([["1", "Um, no meio"], ["2", "Dois, nas pontas"]], o.nf === 1 ? "1" : "2", (v) => set("nf")(+v))));
+    }
     if (o.k === "frente") B.append(campo("Tipo", escolha(MAPA.FRENTES, o.t, set("t"))));
     if (o.k === "obj") {
       const D = O[o.t];
       if (D.txt != null) B.append(campo("Texto", texto(o.txt, D.max || 40, (v) => set("txt")(v.toUpperCase()))));
       if (D.cor) B.append(campo("Cor", corI(o.cor, set("cor"))));
       if (D.cor2) B.append(campo("Segunda cor", corI(o.cor2 || o.cor || "#ffffff", set("cor2"))));
-      if (D.w) B.append(campo(D.linha ? "Comprimento" : "Largura", regua(o.w, D.wm[0], Math.min(D.wm[1], E.j.salas[E.sel.s].w), 2, vivo("w"))));
+      if (!D.linha) {
+        const f = MAPA.figObj(o), sw = E.j.salas[E.sel.s].w, tam = (fn) => (v) => { const S1 = E.j.salas[E.sel.s], q = item(), n = fn(q, v); S1.itens[E.sel.i] = MAPA.limpaItem(n, S1.w) || q; };
+        B.append(campo("Tamanho (%)", regua(Math.round((o.ew || 1000) / 10), 20, 400, 5, tam((q, v) => { const a = (q.eh || 1000) / (q.ew || 1000); return Object.assign({}, q, { ew: v * 10, eh: Math.round(v * 10 * a) }); }))),
+          campo("Largura", regua(f.w, 4, Math.max(f.w, Math.min(sw, Math.max(400, f.w * 2))), 1, tam((q, v) => MAPA.comTamanho(q, v, null, sw)))), campo("Altura", regua(f.h, 4, Math.max(f.h, 300), 1, tam((q, v) => MAPA.comTamanho(q, null, v, sw)))));
+        if (o.ew || o.eh) {
+          if (o.ew !== o.eh && !D.vivo && (MAPA.miolo(f.de, 0) || MAPA.miolo(f.de, 1))) B.append(campo("Como cresce", escolha([["", "Só o meio, sem deformar"], ["1", "A peça inteira"]], o.ei ? "1" : "", (v) => set("ei")(v ? 1 : 0))));
+          B.append(botao("TAMANHO ORIGINAL", () => muda(() => { const q = item(); delete q.ew; delete q.eh; delete q.ei; if (D.w) q.w = D.w; if (D.h) q.h = D.h; })));
+        }
+        B.append(h("p", "mzNota", "No mapa: puxe os lados, o topo ou a base. O ponto verde aumenta por igual."));
+      }
+      if (D.linha) B.append(campo("Comprimento", regua(o.w, D.wm[0], Math.min(D.wm[1], E.j.salas[E.sel.s].w), 2, vivo("w"))));
       if (D.linha) B.append(campo("Inclinação", regua(o.dy, -250, 250, 1, vivo("dy"))), campo("Barriga", regua(o.bar, 0, 120, 1, vivo("bar"))));
-      B.append(altura(0, G0 - 50));
-      if (!D.linha) B.append(liga("Física: cai quando a partida começa", MAPA.cai(o), (v) => set("fis")(v ? 1 : 0)));
-      if (D.parede) B.append(campo("Preso por", escolha(MAPA.FIOS, o.fio || "", set("fio"))));
-      if (D.h) B.append(campo("Tamanho", regua(o.h, D.hm[0], D.hm[1], 2, vivo("h"))));
+      B.append(campo("Distância do chão", regua(G0 - o.y, 0, G0 - 50, 1, (v) => { item().y = G0 - v; })));
+      if (MAPA.FOGO(o.t)) B.append(h("p", "mzNota", "Fogo sempre cai e queima no que tiver embaixo: chão, andar ou tampo de móvel."));
+      else if (!D.linha) B.append(liga("Física: cai quando a partida começa", MAPA.cai(o), (v) => set("fis")(v ? 1 : 0)));
+      if (D.parede && !MAPA.FOGO(o.t)) B.append(campo("Preso por", escolha(MAPA.FIOS, o.fio || "", set("fio"))));
+      if (o.fio) B.append(campo("Quantos fios", escolha([["1", "Um, no meio"], ["2", "Dois, nas pontas"]], "" + MAPA.fios(o), (v) => set("nf")(+v))));
       if (D.topo) B.append(h("p", "mzNota", "Dá para subir em cima dela."));
       if (MAPA.andaFundo(o) && o.y > G0 - 2) B.append(campo("Profundidade", regua(o.pf || 0, 0, MAPA.PF_MAX, 1, (v) => { const q = item(); if (v > 0) q.pf = Math.max(v, MAPA.SO_FRENTE + 1); else delete q.pf; })), h("p", "mzNota", "0 é na linha, atrás do personagem. Acima disso ela vem pelo chão e fica na frente dele. Também dá para arrastar a peça para baixo da linha."));
-      else if (MAPA.temFundo(D) && !o.mec) B.append(liga("Na frente do personagem", o.pf, (v) => set("pf")(v ? D.parede || D.linha ? 1 : 2 : 0)));
       const l = h("div", "mzLinha");
       if (!D.linha) l.append(botao("VIRAR", () => set("vira")(o.vira ? 0 : 1)));
-      l.append(botao("PRA TRÁS", () => set("z")(Math.max(-3, (o.z || 0) - 1))), botao("PRA FRENTE", () => set("z")(Math.min(3, (o.z || 0) + 1))));
-      B.append(l);
+      l.append(botao("PRA TRÁS", () => leva(-1)), botao("PRA FRENTE", () => leva(1)), botao("LISTA DE CAMADAS", () => { E.painel = "camadas"; pintaPainel(); }));
+      B.append(camadas([E.sel.i]), l, h("p", "mzNota", "PRA TRÁS e PRA FRENTE passam a peça para trás ou para a frente da próxima que encosta nela."));
       B.append(campo("Estado", escolha(CEN.ESTADOS, o.est || "a", (v) => set("est")(v === "a" ? void 0 : v))));
       if (D.sorte) B.append(botao("OUTRA VERSÃO", () => set("s")(1 + (Math.random() * 9999 | 0))));
     }
+    if (o.k === "obj" && O[o.t].luz && o.est !== "b") B.append(campo("Cor da luz", corI(o.lc || O[o.t].luz[3], set("lc"))), campo("Força da luz (%)", regua(o.lf == null ? 100 : o.lf, 0, 200, 5, vivo("lf"))));
     if (V.temLuz(o) && o.est !== "b") {
       B.append(campo("Efeito da luz", escolha(o.k === "obj" && O[o.t].linha ? V.ANIMS : V.ANIMS1, o.anim || "", set("anim"))));
       if (o.anim && o.anim !== "musica") B.append(campo("Velocidade", regua(o.vel || 3, 1, 5, 1, vivo("vel"))));
@@ -47992,6 +48643,129 @@ const FUNDO = window.FUNDO = (() => {
     const d = h("div", "mzLinha");
     d.append(botao("DUPLICAR", duplica), botao("COPIAR", () => { copia(); pintaPainel(); }), botao("APAGAR", apaga, "bad"));
     B.append(d);
+  }
+  /** Em que camada as peças escolhidas ficam, de trás para a frente. */
+  function camadas(G) {
+    const d = h("div", "mzCamadas"), L = () => G.map((n) => E.j.salas[E.sel.s].itens[n]).filter((o) => o.k === "obj"), v = L()[0] && L().every((o) => MAPA.camada(o) === MAPA.camada(L()[0])) ? MAPA.camada(L()[0]) : null;
+    d.append(h("h4", "", "CAMADA"));
+    for (const [k, n, x] of [["fundo", "ATRÁS DE TUDO", "Encostada no fundo, atrás dos outros móveis"], ["", "NORMAL", "No cenário, atrás do personagem"], ["coisas", "NA FRENTE DAS COISAS", "Tapa móveis, loja e perk, mas o personagem passa na frente dela"], ["gente", "NA FRENTE DO PERSONAGEM", "Tapa tudo, até o personagem"]]) {
+      const b = botao(n, () => muda(() => { const s = E.j.salas[E.sel.s]; for (const i of G) if (s.itens[i].k === "obj") { MAPA.poeCamada(s.itens[i], k); s.itens[i] = MAPA.limpaItem(s.itens[i], s.w) || s.itens[i]; } }), v === k ? "on" : "");
+      b.title = x; b.dataset.cam = k; d.append(b);
+    }
+    return d;
+  }
+  const cruza = (a, b) => a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
+  /** Põe a peça o na camada c do cômodo s, na posição k (0 = a mais de trás). */
+  function poeNaPilha(s, o, c, k) {
+    if (camDe(o) !== c) MAPA.poeCamada(o, c);
+    const L = pilha(E.j.salas.indexOf(s)).filter((q) => q.c === c && q.o !== o).map((q) => q.o);
+    L.splice(clamp(k, 0, L.length), 0, o);
+    MAPA.poeOrdem(s, L);
+  }
+  const limpaTudo = (s) => { s.itens = s.itens.map((o) => MAPA.limpaItem(o, s.w) || o); };
+  /** Leva as peças escolhidas um passo (d = 1 frente, -1 trás) ou até o fim da camada delas (d = 2, -2). */
+  function leva(d) {
+    const i = E.sel && E.sel.s, G = grupo(), f = Math.sign(d);
+    if (!G.length) return;
+    if (G.every((n) => /^(jogo|tela)$/.test(camDe(E.j.salas[i].itens[n])))) return diz("Loja, perk, arma e saída de zumbi têm lugar certo. Mude a camada das peças em volta.", 1);
+    let msg = "", parou = 0;
+    muda(() => {
+      const s = E.j.salas[i], I = G.map((n) => s.itens[n]), de = pilha(i).filter((q) => I.indexOf(q.o) >= 0 && !/^(jogo|tela)$/.test(q.c));
+      // cada uma passa sem atropelar as outras do conjunto
+      if (f > 0 === Math.abs(d) < 2) de.reverse();
+      for (const { o, n } of de) {
+        const P = pilha(i).filter((q) => q.c === camDe(o)), k = P.findIndex((q) => q.o === o), eu = caixa(i, n);
+        if (Math.abs(d) > 1) { poeNaPilha(s, o, camDe(o), f > 0 ? 1e6 : 0); msg = nomeDe(o) + (f > 0 ? " na frente de toda a camada." : " atrás de toda a camada."); continue; }
+        let q = k + f;
+        while (P[q] && (I.indexOf(P[q].o) >= 0 || !!P[q].o.mec !== !!o.mec || !cruza(eu, caixa(i, P[q].n)))) q += f;
+        if (P[q]) { msg = nomeDe(o) + (f > 0 ? " na frente de " : " atrás de ") + nomeDe(P[q].o) + "."; poeNaPilha(s, o, camDe(o), q); continue; }
+        const C = ["fundo", "", "coisas", "gente"], c = C[C.indexOf(camDe(o)) + f];
+        if (o.k !== "obj" || c == null || c === "fundo" && o.mec) { parou = 1; continue; }
+        poeNaPilha(s, o, c, f > 0 ? 0 : 1e6);
+        msg = nomeDe(o) + ": " + CAMADA[c].toLowerCase() + ".";
+      }
+      limpaTudo(s);
+    });
+    diz(msg || (parou ? f > 0 ? "Já está o mais na frente que dá." : "Já está atrás de tudo." : ""), !msg);
+  }
+  const CAMADA = { tela: "COLADO NA TELA", gente: "NA FRENTE DO PERSONAGEM", coisas: "NA FRENTE DAS COISAS", jogo: "LOJA, PERKS, ARMAS E SAÍDAS", "": "NORMAL", fundo: "ATRÁS DE TUDO" };
+  function tranca(n) { muda(() => { const o = E.j.salas[E.sala].itens[n]; if (o.tranca) delete o.tranca; else o.tranca = 1; }); }
+  /** Miniatura de um item para a lista. */
+  function figurinha(o) {
+    const f = o.k === "obj" ? MAPA.figObj(o).c : miniItem({ k: o.k, t: o.t }), [c, x] = mkCanvas(34, 26), k = Math.min(1, 32 / f.width, 24 / f.height), w = Math.max(1, f.width * k), a = Math.max(1, f.height * k);
+    x.imageSmoothingEnabled = k < 1; x.translate(17, 13); if (o.vira) x.scale(-1, 1);
+    x.drawImage(f, -w / 2, -a / 2, w, a);
+    return c;
+  }
+  const CADEADO = (on) => '<svg width="12" height="14" viewBox="0 0 6 7" shape-rendering="crispEdges" fill="currentColor"><path d="M0 3h6v4H0z"/><path d="' + (on ? "M1 1h1v2H1zM4 1h1v2H4zM2 0h2v1H2z" : "M1 1h1v2H1zM2 0h2v1H2zM4 1h1v1H4z") + '"/></svg>';
+  /** Lista das peças do cômodo, da frente para trás: escolher, arrastar para outra posição e trancar. */
+  function pCamadas(B) {
+    const i = E.sala, s = E.j.salas[i], P = pilha(i).reverse(), G = E.sel && E.sel.s === i ? grupo() : [], bt = h("div", "mzLinha");
+    B.append(h("h3", "", "Camadas do cômodo"), h("p", "mzNota", "Em cima está o que aparece na frente. Toque para escolher; arraste pelo ≡ para mudar de lugar."));
+    for (const [t, d, x] of [["PRA FRENTE", 1, "Passa para a frente da próxima peça que encosta nela (tecla ])"], ["PRA TRÁS", -1, "Passa para trás da próxima peça que encosta nela (tecla [)"], ["TUDO PRA FRENTE", 2, "A primeira da camada dela"], ["TUDO PRA TRÁS", -2, "A última da camada dela"]]) { const b = botao(t, () => leva(d)); b.disabled = !G.length; b.title = x; bt.append(b); }
+    const L = h("div", "mzPilha");
+    B.append(bt, L);
+    for (const c of NIVEL.slice().reverse()) {
+      const Q = P.filter((q) => q.c === c), fixo = c === "jogo" || c === "tela";
+      if (fixo && !Q.length) continue;
+      const t = h("h4", "", CAMADA[c]); t.dataset.c = c; L.append(t);
+      for (const { o, n } of Q) {
+        const l = h("div", "mzCam" + (G.indexOf(n) >= 0 ? " on" : "") + (o.tranca ? " presa" : "")), g = h("i", "", fixo ? "" : "≡"), k = h("button", "", "");
+        l.dataset.n = n; l.dataset.c = c;
+        k.type = "button"; k.innerHTML = CADEADO(o.tranca); k.title = o.tranca ? "Destrancar" : "Trancar: não é pega com o mouse"; k.onclick = (e) => { e.stopPropagation(); tranca(n); };
+        l.append(g, figurinha(o), h("span", "", nomeDe(o)), k);
+        l.onclick = (e) => {
+          const tem = E.sel && E.sel.s === i ? grupo() : [];
+          if (E.multi || e.shiftKey) escolhe(i, tem.indexOf(n) >= 0 ? tem.filter((q) => q !== n) : [n].concat(tem)); else escolhe(i, [n]);
+          E.fixa = 1;
+          const b = caixa(i, n), m = b[0] + b[2] / 2; // traz a peça para a tela
+          if (px(m) < 20 * DPR || px(m) > W - 20 * DPR) { E.cam.x = m - W / E.cam.z / 2; limita(); }
+          pintaPainel(); sujo = 1;
+        };
+        if (!fixo) g.onpointerdown = (e) => puxaLinha(e, l, L, n);
+        L.append(l);
+      }
+    }
+    const v = E.rol && E.rol[0] === i ? E.rol[1] : 0;
+    B.onscroll = () => { if (E.painel === "camadas") E.rol = [E.sala, B.scrollTop]; };
+    B.scrollTop = v;
+    const on = L.querySelector(".on");
+    if (on) { const a = on.getBoundingClientRect(), b = B.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) on.scrollIntoView({ block: "center" }); }
+  }
+  /** Arrastar uma linha da lista: a barra amarela mostra onde ela entra. */
+  function puxaLinha(e, l, L, n) {
+    e.preventDefault(); e.stopPropagation();
+    const g = e.currentTarget, B = $("mzProp");
+    let alvo = null;
+    try { g.setPointerCapture(e.pointerId); } catch (x) {}
+    l.classList.add("indo");
+    const tira = () => { for (const q of L.querySelectorAll(".antes,.depois")) q.classList.remove("antes", "depois"); };
+    g.onpointermove = (ev) => {
+      const b = B.getBoundingClientRect(), y = ev.clientY;
+      if (y < b.top + 24) B.scrollTop -= 8; else if (y > b.bottom - 24) B.scrollTop += 8;
+      tira(); alvo = null;
+      for (const q of L.children) { const r = q.getBoundingClientRect(); if (y >= r.top && y < r.bottom) { alvo = [q, q.tagName === "H4" || y > r.top + r.height / 2 ? 1 : 0]; break; } }
+      if (alvo && alvo[0] !== l) alvo[0].classList.add(alvo[1] ? "depois" : "antes");
+    };
+    g.onpointerup = g.onpointercancel = (ev) => {
+      g.onpointermove = g.onpointerup = g.onpointercancel = null; tira(); l.classList.remove("indo");
+      if (ev.type === "pointerup" && alvo && alvo[0] !== l) soltaLinha(n, alvo[0].dataset.c, alvo[0].dataset.n == null ? -1 : +alvo[0].dataset.n, alvo[1]);
+    };
+  }
+  /** Larga a peça n na camada c, logo abaixo (atras = 1) ou acima da peça alvo na lista. alvo -1: no topo da camada. */
+  function soltaLinha(n, c, alvo, atras) {
+    const i = E.sala, o = E.j.salas[i].itens[n];
+    if (c === "tela") { c = "gente"; alvo = -1; }
+    if (c === "jogo") { c = atras ? "" : "coisas"; alvo = atras ? -1 : -2; }
+    if (o.k !== "obj" && c !== "") return diz("Andar, escada, plataforma e luz ficam sempre na camada normal. Leve os móveis para outra camada.", 1);
+    if (c === "fundo" && o.mec) return diz("Peça que empurra ou quebra não fica atrás de tudo.", 1);
+    muda(() => {
+      const s = E.j.salas[i], L = pilha(i).filter((q) => q.c === c && q.o !== o), k = L.findIndex((q) => q.n === alvo);
+      poeNaPilha(s, o, c, alvo === -2 ? 0 : k < 0 ? 1e6 : atras ? k : k + 1);
+      limpaTudo(s);
+      E.grp = null; E.sel = { k: "item", s: i, i: n }; E.fixa = 1;
+    });
+    diz(nomeDe(E.j.salas[i].itens[n]) + ": " + CAMADA[c].toLowerCase() + ".");
   }
   const unico = (o) => o.k === "geladeira";
   /** Botões de simetria das peças escolhidas. */
@@ -48240,7 +49014,7 @@ const FUNDO = window.FUNDO = (() => {
     const c = h("div", "mzCorpo"), pal = h("div", "mzPal"), ab = h("div"), li = h("div"), mid = h("div", "mzMeio"), tela = h("div", "mzTela"), zo = h("div", "mzZoom"), fi = h("div"), pr = h("div", "mzDir"), pa = h("div"), pb = h("div");
     ab.id = "mzAbas"; li.id = "mzLista"; fi.id = "mzFita"; pa.id = "mzPAbas"; pb.id = "mzProp";
     cv = h("canvas"); cv.id = "mzCv"; cx = cv.getContext("2d");
-    zo.append(b("mzZm", "−", "Afastar", () => zoom(0.8)), b("mzZa", "VER TUDO", "Mostra o mapa inteiro", verTudo), b("mzZp", "+", "Aproximar", () => zoom(1.25)), b("mzIma", "ENCAIXE", "Ligado: as peças grudam no chão e nos andares. Desligado: ficam exatamente onde você puser (tecla G)", encaixe, "on"), b("mzVar", "VÁRIAS", "Escolher várias peças: toque em cada uma ou arraste uma caixa em volta (no PC, segure Shift)", () => varias()), b("mzSim", "SIMETRIA", "Monta os dois lados do cômodo ao mesmo tempo (tecla S)", simetria), b("mzAba", "AJUSTES", "Mostra ou esconde os ajustes", () => raiz.classList.toggle("comProp")));
+    zo.append(b("mzZm", "−", "Afastar", () => zoom(0.8)), b("mzZa", "VER TUDO", "Mostra o mapa inteiro", verTudo), b("mzZp", "+", "Aproximar", () => zoom(1.25)), b("mzIma", "ENCAIXE", "Ligado: as peças grudam no chão e nos andares. Desligado: ficam exatamente onde você puser (tecla G)", encaixe, "on"), b("mzLuz", "LUZ", "Mostra a luz de verdade enquanto você monta (tecla L)", ligaLuz), b("mzVar", "VÁRIAS", "Escolher várias peças: toque em cada uma ou arraste uma caixa em volta (no PC, segure Shift)", () => varias()), b("mzSim", "SIMETRIA", "Monta os dois lados do cômodo ao mesmo tempo (tecla S)", simetria), b("mzAba", "AJUSTES", "Mostra ou esconde os ajustes", () => raiz.classList.toggle("comProp")));
     tela.append(cv, zo); mid.append(tela, fi); pal.append(ab, li); pr.append(pa, pb); c.append(pal, mid, pr); raiz.append(t, c);
     document.body.append(raiz);
     cv.addEventListener("pointerdown", baixa);
@@ -48276,7 +49050,10 @@ const FUNDO = window.FUNDO = (() => {
     else if (!ct && k === "g") encaixe();
     else if (!ct && k === "v") varias();
     else if (!ct && k === "s") simetria();
-    else if (ct && k === "a") { escolhe(E.sala, sala().itens.map((_, n) => n)); pinta(1); sujo = 1; }
+    else if (!ct && k === "l") ligaLuz();
+    else if (!ct && (k === "]" || k === "}")) leva(k === "}" ? 2 : 1);
+    else if (!ct && (k === "[" || k === "{")) leva(k === "{" ? -2 : -1);
+    else if (ct && k === "a") { escolhe(E.sala, soltas(E.sala)); pinta(1); sujo = 1; }
     else if (ct && k === "s") jExporta();
     else if (k === "delete" || k === "backspace") apaga();
     else if ((k === "arrowdown" || k === "arrowup" && o && o.pf) && o && !E.jogo && MAPA.andaFundo(o) && o.y > G0 - 2) { // na linha dos pés, para baixo é para a frente
