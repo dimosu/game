@@ -80,11 +80,13 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
     await joga(j); await parado(); await anda(300); await p.waitForTimeout(400);
     const vis = () => p.evaluate(() => { const b = document.getElementById('bAct'); return b.classList.contains('hidden') ? '' : b.innerText.replace(/\s+/g, ' '); });
     let t = await vis(); ok(/INTERRUPTOR.*APAGAR A LUZ/i.test(t), 'aviso do interruptor: ' + t); await foto('24-interruptor-aceso');
-    const aperta = () => p.evaluate(() => { S.input.actEdge = true; }); await aperta(); await p.waitForTimeout(300);
+    const aperta = () => p.evaluate(() => { S.input.actEdge = true; });
+    // v29.59: o 1º aperto só inspeciona, o 2º usa
+    await aperta(); await p.waitForTimeout(300); ok(await p.evaluate(() => !MAPA.VIDA.est().off[0]), 'primeiro aperto só mostra o que o interruptor faz'); await aperta(); await p.waitForTimeout(300);
     const l = await p.evaluate(() => [MAPA.VIDA.est().off[0], M().lights.filter((l) => l.sala === 0 && l.i > 0).length, M().lights.filter((l) => l.sala === 1 && l.i > 0).length]); ok(l[0] === 1 && !l[1] && l[2] > 0, 'apagou a luz só deste cômodo ' + l); await foto('25-interruptor-apagado');
     await aperta(); await p.waitForTimeout(200); ok(await p.evaluate(() => !MAPA.VIDA.est().off[0] && M().lights.some((l) => l.sala === 0 && l.i > 0)), 'acendeu de novo');
-    await anda(880); await p.waitForTimeout(400); t = await vis(); ok(/TRANCADA/i.test(t), 'porta trancada avisa: ' + t); await aperta(); await p.waitForTimeout(200); ok(await p.evaluate(() => !S.opened.d0), 'porta trancada não abre pagando');
-    await anda(500); await p.waitForTimeout(400); t = await vis(); ok(/ALAVANCA/i.test(t), 'aviso da alavanca: ' + t); await foto('26-alavanca'); await aperta(); await p.waitForTimeout(300); ok(await p.evaluate(() => S.opened.d0 === 1), 'alavanca abriu a porta');
+    await anda(880); await p.waitForTimeout(400); t = await vis(); ok(/TRANCADA/i.test(t), 'porta trancada avisa: ' + t); await aperta(); await p.waitForTimeout(200); await aperta(); await p.waitForTimeout(200); ok(await p.evaluate(() => !S.opened.d0), 'porta trancada não abre pagando');
+    await anda(500); await p.waitForTimeout(400); t = await vis(); ok(/ALAVANCA/i.test(t), 'aviso da alavanca: ' + t); await aperta(); await p.waitForTimeout(300); await foto('26-alavanca'); await aperta(); await p.waitForTimeout(300); ok(await p.evaluate(() => S.opened.d0 === 1), 'alavanca abriu a porta');
     await volta();
     j.salas[1].itens.push(j.salas[0].itens.splice(4, 1)[0]);
     const e = await p.evaluate((j) => MAPA.confere(MAPA.limpa(j)).filter((q) => q.nivel === 'erro').map((q) => q.msg), j); ok(e.length === 1 && /trancada/.test(e[0]), 'conferência acusa alavanca do lado de lá: ' + e);
@@ -132,7 +134,7 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
     // em cima de uma peça da frente, a outra vai junto na profundidade
     const h = await p.evaluate(() => { const s = MAPA.limpaSala({ nome: 'X', w: 800, itens: [{ k: 'obj', t: 'arquivo', x: 300, y: 322, pf: 20 }, { k: 'obj', t: 'garrafao', x: 300, y: 200 }, { k: 'obj', t: 'led', x: 200, y: 100, pf: 9 }, { k: 'obj', t: 'quadro', x: 200, y: 100, pf: 9 }, { k: 'obj', t: 'sofa', x: 600, y: 322, pf: 900, mec: 'empurra' }, { k: 'obj', t: 'mesa-sinuca', x: 600, y: 322, pf: 900 }].filter((o) => MAPA.O[o.t]) }), a = MAPA.assentada ? 0 : 0, m = MAPA.compila(MAPA.limpa({ qzmapa: 2, salas: [s, { nome: 'Y', w: 600 }] })); return { f: m.frentes.map((e) => [e.o.t, e.o.pf]), l: s.itens.map((o) => [o.t, o.pf || 0]) }; });
     ok(h.f.some((e) => e[0] === 'garrafao' && e[1] === 20) && h.l.find((e) => e[0] === 'led')[1] === 0 && h.l.find((e) => e[0] === 'quadro')[1] === 3 && h.l.find((e) => e[0] === 'sofa')[1] === 0, 'profundidade é limpa e vale para o que está em cima ' + JSON.stringify(h));
-    // peça que se mexe (v29.57) também vai para a frente, e continua se mexendo
+    // peça que se mexe (v29.60) também vai para a frente, e continua se mexendo
     await joga(base([{ k: 'obj', t: 'v-fogueira', x: 420, y: G, pf: 20 }, { k: 'obj', t: 'v-fogueira', x: 600, y: G }], { periodo: 'noite' })); await parado(); await anda(420); await p.waitForTimeout(500); await foto('42-fogueira-na-frente');
     const viva = await p.evaluate(async () => { const m = M(), e = m.frentes[0], t = () => { const [c, x] = mkCanvas(200, VH); MAPA.poeFrente(x, e, 100, 0); return c.toDataURL(); }, a = t(); await new Promise((f) => setTimeout(f, 400)); return [m.frentes.length, m.vivos.length, a !== t()]; });
     ok(viva[0] === 1 && viva[1] === 1 && viva[2], 'fogueira na frente do personagem continua acesa e a outra fica atrás ' + JSON.stringify(viva)); await volta();

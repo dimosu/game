@@ -1,6 +1,6 @@
 --- a/index.html
 +++ b/index.html
-@@ -27131,6 +27131,7 @@
+@@ -27158,6 +27158,7 @@
    }
    g.setTransform(1, 0, 0, 1, 0, oy);
    INK.frente(g, camX);
@@ -8,7 +8,7 @@
    g.setTransform(1, 0, 0, 1, 0, 0);
    lights(g, m, L, camX);
    drawCandles(g, camX);
-@@ -43957,6 +43958,22 @@
+@@ -43987,6 +43988,22 @@
    /** Peça que, sem o autor mexer, cai quando a partida começa: tudo que fica de pé. O que é de parede, prédio ou fio fica preso. */
    const caiDe = (D) => D.parede || D.tras || D.atras || D.linha ? 0 : 1;
    const cai = (o) => o.k === "obj" ? o.fis != null ? o.fis : caiDe(O[o.t]) : /^(perk|loja|geladeira|expl|frente)$/.test(o.k) ? 1 : 0;
@@ -31,7 +31,7 @@
    function limpaItem(i, w) {
      if (!i || typeof i !== "object") return null;
      const x = i.x == null ? null : num(i.x, 0, w, null);
-@@ -43996,7 +44013,10 @@
+@@ -44026,7 +44043,10 @@
          if (!D.linha && i.fis != null && (i.fis ? 1 : 0) !== caiDe(D)) o.fis = i.fis ? 1 : 0;
          if (i.z) o.z = num(i.z, -3, 3, 0);
          if (/^[bcd]$/.test(i.est)) o.est = i.est;
@@ -43,7 +43,7 @@
        }
      }
      return null;
-@@ -44108,7 +44128,7 @@
+@@ -44138,7 +44158,7 @@
      return recorta("obj|" + it.t + "|" + (it.w || 0) + "|" + (it.h || 0) + "|" + (it.cor || "") + "|" + (it.cor2 || "") + "|" + (it.dy || 0) + "|" + (it.bar || 0) + "|" + (it.txt || "") + "|" + it.s + "|" + (D.soChao ? 1 : 0) + "|" + (it.est || "") + "|" + DRAW_PERIOD, W, D.linha ? sobe + desce : VH + 40, 80, py, (c) => { D.fn(c, RNG(it.s * 97 + 13), 80, py, it); if (it.est) CEN.gasta(c, it.est, it.s, D.mat || (D.linha ? "pano" : D.cat === "predio" ? "parede" : "metal"), !D.parede && !D.soChao); });
    }
    // y do canto de cima da peça no cenário
@@ -52,7 +52,7 @@
    function poeObj(c, it, X) {
      const f = figObj(it), x = Math.round(O[it.t].linha ? X + it.x - it.w / 2 + f.ox : X + it.x - f.w / 2), y = Math.round(topoObj(it, f));
      if (it.vira && !O[it.t].linha) { c.save(); c.translate(x + f.w, y); c.scale(-1, 1); c.drawImage(f.c, 0, 0); c.restore(); } else c.drawImage(f.c, x, y);
-@@ -44265,7 +44285,7 @@
+@@ -44295,7 +44315,7 @@
    function apoio(s, o, y) {
      if (o.k !== "obj" || O[o.t].linha || O[o.t].tras || O[o.t].atras || O[o.t].soChao || O[o.t].parede && !O[o.t].pilha) return null;
      const f = figObj(o);
@@ -61,7 +61,7 @@
    }
    /** Do y da peça até o pé dela: peça de parede é guardada pelo canto de cima. */
    const pe = (o) => o.k === "obj" && O[o.t].parede && !O[o.t].linha ? figObj(o).h : 0;
-@@ -44285,7 +44305,7 @@
+@@ -44315,7 +44335,7 @@
      const L = new Set(s.itens.filter((o) => o.mec)), T = [];
      if (!L.size) return L;
      for (const o of s.itens.slice().sort((a, b) => (b.y || 0) + pe(b) - (a.y || 0) - pe(a))) {
@@ -70,7 +70,7 @@
        const y = o.y + pe(o);
        if (!L.has(o) && cai(o) && T.some((t) => Math.abs(t[2] - y) < 3 && o.x >= t[0] && o.x <= t[1])) L.add(o);
        const t = L.has(o) && apoio(s, o, o.y);
-@@ -44297,9 +44317,13 @@
+@@ -44327,9 +44347,13 @@
    function paradas(s, x, menos) { return pisos(s, x, menos).concat(s.itens.filter((o) => o !== menos).map((o) => apoio(s, o, o.y)).filter((t) => t && x >= t[0] && x <= t[1]).map((t) => t[2])); }
    /** O cômodo depois da queda: o mesmo, com cada peça no lugar onde ela para e q = quanto ela cai. */
    function assentada(s) {
@@ -86,7 +86,7 @@
    // ---- a queda na tela. Só depende do relógio da partida: nos dois aparelhos do online termina igual
    const GQ = 1000, ATRASO = 0.8;
    let vezQ = 0;
-@@ -44334,8 +44358,34 @@
+@@ -44364,8 +44388,34 @@
        if (o.vira) { c.save(); c.translate(Math.round(o.x0) + f.w, Math.round(o.y0 - a)); c.scale(-1, 1); c.drawImage(f.c, 0, 0); c.restore(); } else c.drawImage(f.c, Math.round(o.x0), Math.round(o.y0 - a));
      }
    }
@@ -122,7 +122,7 @@
    /** compila(j, 1): para a tela do criador, com cada peça onde o autor pôs, sem cair. */
    function compila(j, tela) {
      const autor = j;
-@@ -44367,13 +44417,14 @@
+@@ -44397,13 +44447,14 @@
          // LED e varal de luz iluminam a linha inteira: uma luz a cada pedaço
          if (D.linha && D.brilho) { const n = clamp(Math.round(Math.hypot(o.w, o.dy) / 90), 1, 40); for (let q = 0; q < n; q++) { const t = (q + 0.5) / n; T.lights.push({ x: Math.round(o.x - o.w / 2 + o.w * t), y: Math.round(o.y + altura(o, t)), r: D.fraco ? 44 : 62, c: q % 2 && o.cor2 ? o.cor2 : o.cor, i: D.fraco ? 0.4 : 0.6, neon: 1, an: V.an(o, o.w * t / 180) }); } }
          else if (D.brilho && o.est !== "b") T.lights.push({ x: o.x, y: o.y + 6, r: 50, c: o.cor, i: 0.7, neon: 1, an: V.an(o), o });
@@ -138,7 +138,7 @@
            if (o.k === "obj" && O[o.t].vivo && !tela) {
              if (!o.q) penduraObj(c, o, X, s);
            } else if (o.k === "obj") {
-@@ -44403,8 +44454,8 @@
+@@ -44433,8 +44484,8 @@
      m.fds = FUNDO.grupos(m.rooms, autor.salas);
      m.semAstro = FUNDO.semAstro(autor.ceu);
      m.soltos = [];
@@ -149,7 +149,7 @@
      m.scn = SCN_DE[j.visual] || "favela";
      m._portaOk = 1; // cada coisa fica onde o autor pôs; a conferência avisa o que está perto demais da porta
      m.perksFull = 1;
-@@ -44421,7 +44472,8 @@
+@@ -44451,7 +44502,8 @@
        r.t = s.base || chaoDe(s.chao.tipo)[4];
        s.itens.forEach((o, item) => {
          const y = o.y == null ? G0 : cai(o) ? o.y : assenta(s, o), solta = (fig, f) => m.soltos.push({ k: o.k, pe: y + pe(o), x: X + o.x, y, w: f.w, q: o.q, vira: o.vira, x0: o.k === "obj" ? X + o.x - f.w / 2 : X + o.x - 14 + f.ox, y0: o.k === "obj" ? topoObj(o, f) : y + f.oy, fig });
@@ -159,7 +159,7 @@
            const f = figObj(o), t = apoio(s, o, o.y), d = V.movel(o, f, X + o.x, topoObj(o, f), o.y + pe(o), t ? t[2] - o.y - pe(o) : null);
            d.sala = i; d.item = item; d.luz = O[o.t].brilho && vivas[i].has(o) && (o.anim || comanda[i] || tudo) ? 1 : 0;
            m.moveis.push(d);
-@@ -44440,7 +44492,7 @@
+@@ -44470,7 +44522,7 @@
        const X = m.rooms[i].x0;
        for (const o of s.itens) {
          if (o.k === "luz" && o.t !== "brilho" && (comanda[i] || tudo)) m.bulbos.push({ x: Math.round(X + o.x), y: o.y, t: o.t, sala: i });
@@ -168,7 +168,7 @@
        }
      });
      for (const l of m.lights) {
-@@ -44448,7 +44500,8 @@
+@@ -44478,7 +44530,8 @@
        if (r && (l.an || l.fl || l.neon || l.i > 0.4)) l.sala = r.i; // a claridade fraca das janelas não apaga
        if (l.o) { const n = m.moveis.findIndex((d) => d.o === l.o); if (n >= 0) l.peca = n; }
      }
@@ -178,7 +178,7 @@
      if (caixa) { m.box = { x: caixa.x, y: caixa.y, q: caixa.q }; m.boxFixo = 1; m.boxSala = caixa.room; }
      else m.box = { x: m.rooms[S0].fx(0.2), y: G0 };
      return m;
-@@ -44466,7 +44519,7 @@
+@@ -44496,7 +44549,7 @@
      for (const o of s.itens) {
        if (o === menos) continue;
        if ((o.k === "piso" || o.k === "plat" && !soTeto) && Math.abs(x - o.x) <= o.w / 2) out.push(o.y);
@@ -187,7 +187,7 @@
      }
      return out.sort((p, q) => p - q);
    }
-@@ -44501,7 +44554,7 @@
+@@ -44531,7 +44584,7 @@
      for (const o of s.itens) {
        if (o.k === "piso") { soma(X + o.x - o.w / 2, X + o.x + o.w / 2, o.y, 1); r.andares.push({ x0: X + o.x - o.w / 2, x1: X + o.x + o.w / 2, y: o.y }); }
        else if (o.k === "plat") soma(X + o.x - o.w / 2, X + o.x + o.w / 2, o.y, 0);
@@ -196,7 +196,7 @@
      }
      m.plats.push(...novos);
      for (const e of escadas(s)) {
-@@ -44544,7 +44597,7 @@
+@@ -44574,7 +44627,7 @@
        const c = conta(novo.k), ordem = j.salas.map((s, i) => i).sort((a, b) => c(j.salas[a]) / j.salas[a].w - c(j.salas[b]) / j.salas[b].w || a - b);
        if (novo.k === "loja") ordem.sort((a, b) => c(j.salas[a]) - c(j.salas[b]) || a - b);
        for (const i of ordem) {
@@ -205,7 +205,7 @@
            .map((o) => { const w = o.k === "obj" ? figObj(o).w / 2 : o.k === "loja" ? 44 : o.k === "geladeira" ? BOX_W / 2 : o.k === "arma" ? 50 : (o.w || 40) / 2; return [o.x - w, o.x + w]; });
          for (let x = 60 + meia; x < s.w - 60 - meia; x += 14) {
            if (cheio.some((q) => x + meia + 6 > q[0] && x - meia - 6 < q[1])) continue;
-@@ -44597,7 +44650,7 @@
+@@ -44627,7 +44680,7 @@
          else if (o.k === "saida") { mw = 18; nm = "a saída de zumbi"; }
          else if (o.k === "geladeira") { mw = BOX_W / 2; nm = "a geladeira"; }
          else if (o.k === "loja") { mw = 44; nm = "a loja"; }
@@ -214,7 +214,7 @@
          if (!mw) return;
          if (o.x - mw < 0 || o.x + mw > s.w) (o.k === "saida" ? E : A)(i, n, nome + ": " + nm + " está colada na parede do cômodo.");
          if (y === G0 && esc.some((e) => o.x + mw > e[0] && o.x - mw < e[1])) A(i, n, nome + ": " + nm + " está atrás da escada.");
-@@ -44797,7 +44850,7 @@
+@@ -44827,7 +44880,7 @@
  
    return { ehFora, ID, LIM, PULO, VIS, FUNDOS, CHAOS, chaoDe, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, MATS, GRADES, FIOS, CATS, O, def, PRONTOS, GUARDA, MEUS, ACESSO, ST,
      limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, falta, completa, instala, quadro, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
@@ -223,7 +223,7 @@
  })();
  </script>
  <script>
-@@ -44958,6 +45011,7 @@
+@@ -44988,6 +45041,7 @@
        const x = l.an;
        const e = l.peca != null && E.P[l.peca]; // luz de uma peça que se mexe: vai junto e apaga quando ela quebra
        if (e) l.x = l.x0 + e.x - e.d.x;
@@ -231,7 +231,7 @@
        l.i = l.sala != null && E.off[l.sala] || e && !e.vivo ? 0 : x ? l.i0 * forca(x.a, x.v, S.t, x.f) : l.i0;
        if (x && x.a === "cores") l.c = corDaVez(x.c, x.c2, passo(x.v, S.t));
      }
-@@ -46886,7 +46940,18 @@
+@@ -46916,7 +46970,18 @@
      return true;
    }
    function checa() { if (!E.on) return; E.erros = MAPA.confere(E.j); pintaErros(); }
@@ -251,7 +251,7 @@
    function volta(de, para) {
      if (!de.length) return;
      para.push(JSON.stringify(E.j));
-@@ -47000,11 +47065,12 @@
+@@ -47030,11 +47095,12 @@
  
    /** Retângulo (em coordenadas do mapa) de um item. */
    function caixa(i, n) {
@@ -266,7 +266,7 @@
        case "plat": return [X - o.w / 2, o.y, o.w, Math.max(12, MAPA.peDaPlat(s, o) - o.y)];
        case "luz": return [X - 14, o.y - 16, 28, 24];
        case "chave": return [X - 10, o.y - 14, 20, 28];
-@@ -47019,6 +47085,9 @@
+@@ -47049,6 +47115,9 @@
      }
      return [X - 10, G0 - 20, 20, 20];
    }
@@ -276,7 +276,7 @@
    const px = (x) => (x - E.cam.x) * E.cam.z, topo = () => Math.round((H - VH * E.cam.z) / 2), py = (y) => topo() + y * E.cam.z;
    const mundo = (e) => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, y = (e.clientY - b.top) * H / b.height; return { x: x / E.cam.z + E.cam.x, y: (y - topo()) / E.cam.z, px: x, py: y, dentro: e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom }; };
    function limita() {
-@@ -47060,7 +47129,7 @@
+@@ -47090,7 +47159,7 @@
        E.j.salas[i].itens.forEach((o, n) => {
          if (!o.anim) return;
          E.vivas = 1;
@@ -285,7 +285,7 @@
          if (o.k === "obj" && O[o.t].brilho) V.desenhaLuz(cx, o, r.x0, t, 0, a0, a1);
          else { const b = caixa(i, n), k = V.forca(o.anim, o.vel, t, 0), y = o.k === "luz" ? o.y : b[1] + 8; cx.globalAlpha = 0.12 + 0.4 * k; cx.fillStyle = o.anim === "cores" ? V.corDaVez(o.cor || "#ffb056", "", Math.floor(t * 4)) : o.cor || "#ffb056"; cx.beginPath(); cx.arc(r.x0 + o.x, y, 16, 0, 7); cx.fill(); cx.globalAlpha = 1; }
        });
-@@ -47108,7 +47177,11 @@
+@@ -47138,7 +47207,11 @@
      pintaChao([...viz].sort((a, b) => a - b).map((i) => { const q = fs.find((f) => f[0] === i); return [i, q ? q[2].piso : E.j.salas[i].base ? folhaSala(m, i, chaveSala(E.j.salas[i], i, m)).piso : null]; }));
      for (const [, r, f] of fs) cx.drawImage(f, px(r.x0 - PAD), y0, f.width * z, VH * z);
      m.doors.forEach((d, i) => { const f = folhaPorta(i); cx.drawImage(f, px(d.x - 50), y0, 100 * z, VH * z); });
@@ -298,7 +298,7 @@
      luzes(m);
      cx.restore();
      marcas();
-@@ -47146,7 +47219,8 @@
+@@ -47176,7 +47249,8 @@
      const m = E.mm, R = RNG(55), foi = [FOOT, INK.monta];
      FOOT = null; INK.monta = m;
      seguro(cx, () => {
@@ -308,7 +308,7 @@
        else if (o.k === "piso") MAPA.poePiso(cx, o, r.x0, s, MAPA.escadas(s));
        else if (o.k === "escada") { const e = MAPA.escadas(s).find((q) => q.o === o); ANDAR.escada(cx, RNG(o.x + 5), { fx: r.x0 + e.fx, tx: r.x0 + e.tx, yb: e.yb, yt: e.yt, n: e.deg }, { mat: o.t, cor: o.cor, grade: o.grade, cheia: o.cheia }); }
        else if (o.k === "plat") MAPA.poePlat(cx, Object.assign({ _pe: MAPA.peDaPlat(s, o) }, o), r.x0, RNG(3));
-@@ -47209,8 +47283,17 @@
+@@ -47239,8 +47313,17 @@
        }
      });
      if (E.arr && E.arr.k === "caixa") { const a = E.arr, b = [Math.min(a.x0, a.x1), Math.min(a.y0, a.y1), Math.abs(a.x1 - a.x0), Math.abs(a.y1 - a.y0)]; cx.fillStyle = "rgba(255,216,74,.14)"; cx.fillRect(px(b[0]), py(b[1]), b[2] * z, b[3] * z); moldura(b, "#ffd84a", 1); }
@@ -326,7 +326,7 @@
        for (const n of G) if (n !== E.sel.i) moldura(caixa(E.sel.s, n), "#ffb52a", 1);
        moldura(caixa(E.sel.s, E.sel.i), "#ffd84a", E.arr && E.arr.fora ? 1 : 0);
        if (G.length < 2) for (const q of puxadores()) { const X = px(q.x), Y = py(q.y), t = 6 * DPR; cx.fillStyle = "#0b0910"; cx.fillRect(X - t - DPR, Y - t - DPR, 2 * t + 2 * DPR, 2 * t + 2 * DPR); cx.fillStyle = q.cor || "#ffd84a"; cx.fillRect(X - t, Y - t, 2 * t, 2 * t); }
-@@ -47239,6 +47322,7 @@
+@@ -47269,6 +47352,7 @@
      const meia = o.w && (o.k !== "obj" || D.linha) ? o.w / 2 : D ? Math.min(s.w / 2, MAPA.figObj(o).w / 2) : o.k === "loja" ? 46 : 16;
      x = clamp(x, Math.min(meia, s.w / 2), Math.max(s.w - meia, s.w / 2));
      o.x = arr(x);
@@ -334,7 +334,7 @@
      if (o.k === "piso" || o.k === "plat") {
        o.y = arr(clamp(y, 100, G0 - (o.k === "piso" ? 30 : 16)));
        if (!L) {
-@@ -47262,7 +47346,13 @@
+@@ -47292,7 +47376,13 @@
      else if (o.k === "luz") o.y = arr(clamp(y, 60, G0 - 6));
      else if (D && D.parede) { o.y = arr(clamp(y, 50, G0 - 6)); if (!L && !D.linha) o.y = ima(o.y, s.itens.filter((q) => q !== o && q.k === "obj" && O[q.t].parede && Math.abs(q.x - o.x) < 160).map((q) => q.y), 4); }
      // o resto fica onde a pessoa soltar, no ar também: quem é solto cai quando a partida começa
@@ -349,7 +349,7 @@
      return o;
    }
    const pisoPerto = (s, o, y) => MAPA.pisos(s, o.x, o).reduce((p, q) => Math.abs(q - y) < Math.abs(p - y) ? q : p, G0);
-@@ -47343,13 +47433,16 @@
+@@ -47373,13 +47463,16 @@
      const i = salaEm(p.x), r = E.mm.rooms[i], s = E.j.salas[i];
      if (s.itens.length >= MAPA.LIM.itens) return diz("Este cômodo já está cheio (" + MAPA.LIM.itens + " peças).", 1);
      const o = MAPA.limpaItem(Object.assign({ x: 0 }, s.est ? { est: s.est } : null, t, { s: 1 + (Math.random() * 9999 | 0) }), s.w);
@@ -367,7 +367,7 @@
        E.sala = i;
        E.sel = { k: "item", s: i, i: s.itens.length - 1 };
        E.painel = "peca";
-@@ -47409,7 +47502,7 @@
+@@ -47439,7 +47532,7 @@
        const o = E.j.salas[a.s].itens[a.i], b = caixa(a.s, a.i), D = o.k === "obj" && O[o.t];
        E.sel = a; E.sala = a.s; E.painel = "peca";
        const base = o.k === "arma" && o.cy ? o.cy : o.y != null ? o.y : G0;
@@ -376,7 +376,7 @@
      } else {
        E.sel = a.k === "porta" ? a : null;
        E.painel = a.k === "porta" ? "peca" : "comodo";
-@@ -47453,11 +47546,12 @@
+@@ -47483,11 +47576,12 @@
      if (a.k === "pux") {
        if (!a.fora) { if (Math.hypot(p.px - a.px, p.py - a.py) < 3 * DPR) return; comeca(a); }
        puxa(a, p.x - a.dx - E.mm.rooms[a.s].x0, p.y - a.dy);
@@ -390,7 +390,7 @@
        if (i !== a.s && E.j.salas[i].itens.length < MAPA.LIM.itens) { // passou para o cômodo do lado
          E.j.salas[a.s].itens.splice(a.i, 1);
          E.j.salas[i].itens.push(o);
-@@ -47465,13 +47559,16 @@
+@@ -47495,13 +47589,16 @@
          E.sel = { k: "item", s: i, i: a.i }; E.sala = i;
          comeca(a);
        }
@@ -409,7 +409,7 @@
        refaz(1);
      }
    }
-@@ -47479,7 +47576,9 @@
+@@ -47509,7 +47606,9 @@
      const L = E.j.salas[a.s];
      a.fora = a.k === "item" ? [...new Set([].concat(...(a.L || [a.i]).map((n) => [n].concat(emCima(L, n)))))] : [a.i];
      if (a.fora[0] !== a.i) a.fora = [a.i].concat(a.fora.filter((n) => n !== a.i));
@@ -420,7 +420,7 @@
      a.sem = j.salas[a.s];
      a.mm = MAPA.compila(j, 1);
    }
-@@ -47718,8 +47817,8 @@
+@@ -47748,8 +47847,8 @@
      const d = h("div", "mzRegua"), i = h("input"), t = h("input", "mzNum"), fim = b > 2000 ? Math.min(b, Math.max(1200, Math.ceil(v * 1.5 / 100) * 100)) : b;
      i.type = "range"; i.min = a; i.max = fim; i.step = p; i.value = v;
      t.type = "number"; t.min = a; t.max = b; t.value = v; t.title = "Digite o valor" + (un ? " em" + un : "");
@@ -431,7 +431,7 @@
      i.oninput = () => { t.value = i.value; poe1(+i.value); };
      i.onchange = fecha1;
      t.onchange = () => { poe1(clamp(Math.round(+t.value || 0), a, b)); fecha1(); };
-@@ -47755,10 +47854,15 @@
+@@ -47785,10 +47884,15 @@
      B.append(h("h3", "", G.length + " peças escolhidas"), h("p", "mzNota", "Arraste uma delas e todas vão junto. Toque numa peça com VÁRIAS ligado (ou Shift) para pôr ou tirar do conjunto."));
      a.append(botao("DUPLICAR", duplica), botao("COPIAR", () => { copia(); pintaPainel(); }), botao("APAGAR", apaga, "bad"));
      b.append(botao("ESPAÇAR IGUAL", aj(() => { const L = I.slice().sort((p, q) => p.x - q.x), x0 = L[0].x, d = (L[L.length - 1].x - x0) / (L.length - 1); L.forEach((o, n) => { o.x = Math.round(x0 + d * n); }); })), botao("MESMA ALTURA", aj(() => { for (const o of I) if (o.y != null && I[0].y != null) o.y = I[0].y; })),
@@ -449,7 +449,7 @@
    }
    function pPeca(B) {
      const o = item();
-@@ -47816,6 +47920,8 @@
+@@ -47846,6 +47950,8 @@
        if (D.parede) B.append(campo("Preso por", escolha(MAPA.FIOS, o.fio || "", set("fio"))));
        if (D.h) B.append(campo("Tamanho", regua(o.h, D.hm[0], D.hm[1], 2, vivo("h"))));
        if (D.topo) B.append(h("p", "mzNota", "Dá para subir em cima dela."));
@@ -458,7 +458,7 @@
        const l = h("div", "mzLinha");
        if (!D.linha) l.append(botao("VIRAR", () => set("vira")(o.vira ? 0 : 1)));
        l.append(botao("PRA TRÁS", () => set("z")(Math.max(-3, (o.z || 0) - 1))), botao("PRA FRENTE", () => set("z")(Math.min(3, (o.z || 0) + 1))));
-@@ -47841,10 +47947,38 @@
+@@ -47871,10 +47977,38 @@
        else B.append(liga("Começa apagada", o.apagada, (v) => set("apagada")(v ? 1 : 0)), h("p", "mzNota", "O jogador liga e desliga durante a partida. Lâmpada, LED, letreiro e poste obedecem."));
        B.append(altura(12, 220));
      }
@@ -497,7 +497,7 @@
    /** Liga o interruptor na luz ou numa porta. A porta ganha um nome próprio, então continua certa se os cômodos mudarem de lugar. */
    function liga1(o, v) {
      if (v === "luz" || v === "tudo") { o.alvo = v; delete o.porta; return; }
-@@ -47880,6 +48014,7 @@
+@@ -47910,6 +48044,7 @@
      an.append(botao("+ ANDAR", novoAndar, "go"), botao("GUARDAR CÔMODO", () => { const K = MAPA.MEUS.le(); K.unshift(clone(s)); if (MAPA.MEUS.grava(K)) { diz("Guardado em MEUS CÔMODOS. Dá para usar em qualquer mapa."); E.aba = "salas"; pintaPaleta(); } else diz("Sem espaço neste aparelho para guardar.", 1); }));
      if (E.clip) an.append(botao("COLAR", () => { E.passa = null; cola(); }));
      B.append(an);
@@ -505,7 +505,7 @@
      // muda o cômodo inteiro de uma vez; cada peça continua podendo ter o estado dela
      B.append(campo("Estado de tudo", escolha([["", "Do jeito do jogo"]].concat(CEN.ESTADOS), s.est || "", (v) => set(() => { s.est = v; for (const o of s.itens) if (o.k === "obj") { if (/[bcd]/.test(v)) o.est = v; else delete o.est; } }))));
      if (s.base) B.append(h("p", "mzNota", "Cômodo pronto do mapa " + MAPA.PRONTOS[s.base].mapaNome + ". A parede e o chão são fixos. O que está solto (perk, arma, saída de zumbi) dá para mexer, e dá para pôr mais peças."));
-@@ -48064,7 +48199,7 @@
+@@ -48094,7 +48229,7 @@
      const c = h("div", "mzCorpo"), pal = h("div", "mzPal"), ab = h("div"), li = h("div"), mid = h("div", "mzMeio"), tela = h("div", "mzTela"), zo = h("div", "mzZoom"), fi = h("div"), pr = h("div", "mzDir"), pa = h("div"), pb = h("div");
      ab.id = "mzAbas"; li.id = "mzLista"; fi.id = "mzFita"; pa.id = "mzPAbas"; pb.id = "mzProp";
      cv = h("canvas"); cv.id = "mzCv"; cx = cv.getContext("2d");
@@ -514,7 +514,7 @@
      tela.append(cv, zo); mid.append(tela, fi); pal.append(ab, li); pr.append(pa, pb); c.append(pal, mid, pr); raiz.append(t, c);
      document.body.append(raiz);
      cv.addEventListener("pointerdown", baixa);
-@@ -48079,6 +48214,7 @@
+@@ -48109,6 +48244,7 @@
      for (const ev of ["pointerdown", "pointerup", "pointermove", "mousedown", "mouseup", "touchstart", "touchmove", "touchend", "click", "wheel"]) raiz.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
    }
    function varias(v) { E.multi = v == null ? !E.multi : v; $("mzVar").classList.toggle("on", !!E.multi); if (E.multi) diz("Toque nas peças ou arraste uma caixa em volta delas."); }
@@ -522,7 +522,7 @@
    function encaixe() { E.livre = E.livre ? 0 : 1; $("mzIma").classList.toggle("on", !E.livre); diz(E.livre ? "Encaixe desligado: a peça fica exatamente onde você soltar, até no ar." : "Encaixe ligado: a peça gruda no chão, no andar e na parede."); }
    function teclas(e) {
      if (!E.on || !raiz || raiz.classList.contains("hidden")) return;
-@@ -48098,10 +48234,14 @@
+@@ -48128,10 +48264,14 @@
      else if (ct && k === "v") cola();
      else if (!ct && k === "g") encaixe();
      else if (!ct && k === "v") varias();

@@ -1,4 +1,4 @@
-# Biblioteca de cenários da quebrada (v29.55 e v29.57)
+# Biblioteca de cenários da quebrada (v29.55 e v29.60)
 
 Peças de cenário para o CRIADOR DE MAPAS. Entram só em mapa novo: os 7 mapas da campanha não mudam.
 Estado atual: 242 peças em 16 abas, cada uma em 4 estados, 21 cômodos prontos e os Setores 01 a 04 montados.
@@ -42,7 +42,7 @@ O estado também funciona nas peças antigas do criador. Fiação não envelhece
 - Peça nova: `CEN.peca(categoria, id, nome, desenho, opções)`. Nunca renomear um id, porque os mapas salvos usam.
 - Teste: `node tools/qa/cenarios.js saida/ [--celular]` e `node tools/qa/multi.js saida/ index.html --criador`.
 
-## 5. Regras e módulos da v29.57
+## 5. Regras e módulos da v29.60 (pasta v29.57-lotes)
 
 - **Mínimo por mapa (regra do dono):** 3 lugares de loja e as 9 máquinas de perk. Os 4 setores cumprem e `tools/qa/cenarios.js` confere.
 - **Texto:** peça com texto passa por `TXT` (`texto.js`). Se tem largura livre, ela cresce sozinha até a escrita caber (`TXT.cresce`); se o tamanho é fixo, a letra encolhe e quebra em duas linhas (`TXT.cabe`) e `max` limita quantas letras o campo aceita.

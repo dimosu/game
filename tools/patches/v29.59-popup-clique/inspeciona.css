@@ -1,0 +1,25 @@
+/* v29.59: popup só abre depois de inspecionar; antes fica um ícone pequeno em cima do objeto */
+#actPop #bAct.fechado{display:none!important}
+#actMarkA{position:absolute;left:50%;top:120px;width:0;height:0;z-index:3;pointer-events:none}
+#actMark{position:absolute;left:0;bottom:6px;transform:translateX(-50%);pointer-events:auto;zoom:var(--auto,1);
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;margin:0;border:0;background:none;cursor:pointer;
+  font-family:var(--fs);-webkit-tap-highlight-color:transparent;touch-action:none}
+#actMark.hidden{display:none!important}
+#actMark .mi{position:relative;display:grid;place-items:center;min-width:44px;min-height:40px;padding:4px 7px;border:2px solid var(--ac,#ffb15a);border-radius:10px;
+  background:linear-gradient(#3a3046e6,#18121fe6);box-shadow:0 2px 0 #000,0 0 10px color-mix(in srgb,var(--ac,#ffb15a) 40%,transparent);animation:mkBob 1.6s ease-in-out infinite}
+#actMark .mi canvas{image-rendering:pixelated;display:block;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
+#actMark .mi::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ac,#ffb15a);border-bottom:0;animation:mkBob 1.6s ease-in-out infinite}
+#actMark .mq{display:none;position:absolute;right:-8px;top:-9px;width:20px;height:20px;border-radius:50%;background:#ffd84a;color:#1a0d00;border:2px solid #000;
+  font:900 14px/16px var(--fs);font-style:normal;text-align:center;animation:mkQ .9s ease-in-out infinite alternate}
+#actMark.novo .mq{display:block}
+#actMark .ml{margin-top:7px;display:flex;align-items:center;gap:4px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;
+  font:800 11px/15px var(--fs);letter-spacing:.5px;white-space:nowrap;text-shadow:0 1px 0 #000}
+#actMark .ml:empty{display:none}
+#actMark.poor .ml{color:#ff8a7e}
+#actMark .mk{font-style:normal;display:inline-grid;place-items:center;min-width:15px;height:15px;padding:0 3px;border-radius:4px;background:var(--ac,#ffb15a);color:#1a0d00;font:900 10px/1 var(--fs)}
+#actMark.on .mi{filter:brightness(1.3);transform:translateY(1px)}
+#actMark.pop{animation:mkIn .22s cubic-bezier(.2,1.6,.4,1)}
+@keyframes mkBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes mkQ{from{transform:scale(1)}to{transform:scale(1.15)}}
+@keyframes mkIn{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){#actMark .mi,#actMark .mi::after,#actMark .mq{animation:none}}

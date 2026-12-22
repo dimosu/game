@@ -2674,6 +2674,33 @@ body.gpOn #actPop #bAct::after{display:none!important}
 #shGrid .shCard .ci{overflow:hidden}
 #shGrid .shCard .ci canvas.fit{max-width:none!important;image-rendering:pixelated}
 </style>
+<style id="inspCss">
+/* v29.59: popup só abre depois de inspecionar; antes fica um ícone pequeno em cima do objeto */
+#actPop #bAct.fechado{display:none!important}
+#actMarkA{position:absolute;left:50%;top:120px;width:0;height:0;z-index:3;pointer-events:none}
+#actMark{position:absolute;left:0;bottom:6px;transform:translateX(-50%);pointer-events:auto;zoom:var(--auto,1);
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;margin:0;border:0;background:none;cursor:pointer;
+  font-family:var(--fs);-webkit-tap-highlight-color:transparent;touch-action:none}
+#actMark.hidden{display:none!important}
+#actMark .mi{position:relative;display:grid;place-items:center;min-width:44px;min-height:40px;padding:4px 7px;border:2px solid var(--ac,#ffb15a);border-radius:10px;
+  background:linear-gradient(#3a3046e6,#18121fe6);box-shadow:0 2px 0 #000,0 0 10px color-mix(in srgb,var(--ac,#ffb15a) 40%,transparent);animation:mkBob 1.6s ease-in-out infinite}
+#actMark .mi canvas{image-rendering:pixelated;display:block;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
+#actMark .mi::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ac,#ffb15a);border-bottom:0;animation:mkBob 1.6s ease-in-out infinite}
+#actMark .mq{display:none;position:absolute;right:-8px;top:-9px;width:20px;height:20px;border-radius:50%;background:#ffd84a;color:#1a0d00;border:2px solid #000;
+  font:900 14px/16px var(--fs);font-style:normal;text-align:center;animation:mkQ .9s ease-in-out infinite alternate}
+#actMark.novo .mq{display:block}
+#actMark .ml{margin-top:7px;display:flex;align-items:center;gap:4px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;
+  font:800 11px/15px var(--fs);letter-spacing:.5px;white-space:nowrap;text-shadow:0 1px 0 #000}
+#actMark .ml:empty{display:none}
+#actMark.poor .ml{color:#ff8a7e}
+#actMark .mk{font-style:normal;display:inline-grid;place-items:center;min-width:15px;height:15px;padding:0 3px;border-radius:4px;background:var(--ac,#ffb15a);color:#1a0d00;font:900 10px/1 var(--fs)}
+#actMark.on .mi{filter:brightness(1.3);transform:translateY(1px)}
+#actMark.pop{animation:mkIn .22s cubic-bezier(.2,1.6,.4,1)}
+@keyframes mkBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes mkQ{from{transform:scale(1)}to{transform:scale(1.15)}}
+@keyframes mkIn{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){#actMark .mi,#actMark .mi::after,#actMark .mq{animation:none}}
+</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -3374,7 +3401,7 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.58';
+const QZ_VERSION='29.61';
 const QZ_NOTE='Criador de mapas: peças na frente ou atrás do personagem e montagem com simetria';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
@@ -43235,6 +43262,9 @@ const BUYPOP = (() => {
       } else if (ai.rk === "diamond") {
         o.desc = "Arma diamante já está no máximo: aqui ela recarrega com munição diamante.";
         o.acc = RANKS.diamond.c;
+      } else if (w && window.RK_TETO && RK_TETO(w)) {
+        o.desc = WEAP[w.id].name + " vai só até " + RANKS[RK_MAX[w.id]].n + ". A sua já chegou lá: essa arma não evolui mais.";
+        o.acc = RANKS[RK_MAX[w.id]].c;
       } else {
         o.desc = "Empunhe uma arma pra evoluir: azul → roxa → dourada → diamante. Cada degrau dá mais dano.";
         o.acc = "#ffcf3a";
@@ -48435,6 +48465,302 @@ const FUNDO = window.FUNDO = (() => {
   }
   function solta() { if (mao && mao.foto) pinta(); mao = null; }
   FUNDO.tela = { Q, abre, fecha, pinta };
+})();
+</script>
+<script>
+/* ==== INSPECIONAR v29.59 ====
+   O popup de compra da v29.50 abria sozinho perto de cada máquina, arma e porta e ficava pulando na tela no meio do
+   combate. Agora perto de um objeto aparece só um ÍCONE pequeno em cima dele:
+     - arma da parede: o desenho da arma        - máquina de bebida: garrafinha na cor da bebida
+     - geladeira: arma com "?" em cima          - porta: porta           - mesa de upgrade: seta subindo
+     - botão/alavanca/chave (criador de mapas): alavanca                 - mercador, barricada, arma no chão: o deles
+   Enquanto o jogador nunca inspecionou aquele tipo de coisa, o ícone tem um "?" amarelo.
+   1º toque/aperto (E, □/X do controle, tocar no ícone) = INSPECIONAR: abre o popup com tudo que ele faz, sem comprar.
+   2º toque/aperto com o popup aberto = compra/usa, igual antes. Afastou: o popup fecha e volta a ser só o ícone.
+   O que já se sabe fica guardado no aparelho (localStorage qz_insp): o "?" some e no lugar aparece o preço.
+   Coisas de ação direta continuam de um toque só, sem popup: segurar pra pregar tábua, segurar pra levantar o
+   parceiro, pegar arma do chão, pegar a arma que saiu da geladeira e abrir a loja do mercador.
+   Tudo aqui é só tela de quem joga: nada vai pela rede (a compra segue o caminho de sempre, também no online). */
+const INSP = (() => {
+  const b = document.getElementById("bAct"), hud = document.getElementById("hud");
+  if (!b || !hud || !window.BUYPOP) return null;
+  const BP = window.BUYPOP;
+  const fmt = (v) => "R$ " + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  // ---------- ícones novos (pixel por código, entram no ICONS pra o paintIcon desenhar) ----------
+  function cvs(w, h, f) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const x = c.getContext("2d");
+    const r = (a, b2, cw, ch, col) => { x.fillStyle = col; x.fillRect(a, b2, cw, ch); };
+    f(r);
+    return c;
+  }
+  const sh = (hex, k) => {
+    try { return shade(hex, k); } catch (e) { return hex; }
+  };
+  function garrafa(col) {
+    return cvs(9, 17, (r) => {
+      const d = sh(col, -0.4), l = sh(col, 0.35);
+      r(3, 0, 3, 2, "#000"); r(3, 0, 3, 1, "#c9c2b0"); // tampinha
+      r(2, 2, 5, 1, "#000"); r(3, 2, 3, 4, "#000"); r(4, 3, 1, 3, d); // gargalo
+      r(1, 6, 7, 1, "#000"); r(0, 7, 9, 10, "#000"); // contorno do corpo
+      r(1, 7, 7, 9, col); r(6, 7, 1, 9, d); r(2, 8, 1, 6, l); // corpo, sombra, brilho
+      r(1, 10, 7, 3, "#f4ecd8"); r(3, 11, 3, 1, d); // rótulo
+    });
+  }
+  const ARMA = ["..............", "kkkkkkkkkkkkk.", "kggggggggggggk", "kgGGGGGGGGGGk.", "kkkkkgggkkkk..", "....kgGk......", "....kgGk......", "....kkkk......"];
+  function desenhaArma(r, ox, oy) {
+    for (let j = 0; j < ARMA.length; j++) for (let i = 0; i < ARMA[j].length; i++) {
+      const ch = ARMA[j][i];
+      if (ch !== ".") r(ox + i, oy + j, 1, 1, ch === "k" ? "#000" : ch === "g" ? "#d5dae2" : "#8e97a4");
+    }
+  }
+  const INT = ["..kkkkk..", ".kyyyyyk.", "kyyk.kyyk", "....kyyk.", "...kyyk..", "...kyyk..", "...kkkk..", "...kyyk..", "...kkkk.."];
+  function desenhaInt(r, ox, oy) {
+    for (let j = 0; j < INT.length; j++) for (let i = 0; i < INT[j].length; i++) {
+      const ch = INT[j][i];
+      if (ch !== ".") r(ox + i, oy + j, 1, 1, ch === "k" ? "#000" : "#ffd84a");
+    }
+  }
+  function registra() {
+    try {
+      for (const id in PERKS) ICONS["insp_perk_" + id] = garrafa(PERKS[id].col || PERKS[id].glow || "#ffb15a");
+      ICONS.insp_box = cvs(14, 18, (r) => { desenhaArma(r, 0, 10); desenhaInt(r, 3, 0); });
+      ICONS.insp_lever = cvs(12, 15, (r) => {
+        r(0, 10, 12, 5, "#000"); r(1, 11, 10, 3, "#6b7380"); r(1, 11, 10, 1, "#9aa3ae"); // base
+        r(5, 9, 2, 2, "#000"); // eixo
+        for (let i = 0; i < 7; i++) { r(5 + Math.round(i * 0.55), 9 - i, 2, 1, "#000"); r(5 + Math.round(i * 0.55), 9 - i, 1, 1, "#c9ced6"); }
+        r(7, 0, 4, 4, "#000"); r(8, 1, 2, 2, "#e8453c"); r(8, 1, 1, 1, "#ff9a8a"); // bolinha vermelha
+      });
+      ICONS.insp_pap = cvs(14, 14, (r) => {
+        r(0, 9, 14, 5, "#000"); r(1, 10, 12, 3, "#5a4a3a"); r(1, 10, 12, 1, "#8a7058"); // bancada
+        r(5, 1, 4, 8, "#000"); r(6, 2, 2, 7, "#ffcf3a"); // haste da seta
+        r(3, 3, 8, 2, "#000"); r(2, 4, 10, 1, "#000"); r(4, 3, 6, 1, "#ffcf3a"); r(5, 2, 4, 1, "#ffcf3a"); r(6, 0, 2, 2, "#000"); r(6, 1, 2, 1, "#fff2a8");
+      });
+    } catch (e) {}
+  }
+  registra();
+
+  // ---------- regra: o que precisa inspecionar antes ----------
+  const DIRETO = { item: 1, shop: 1, bar: 1, revive: 1 };
+  const precisa = (it) => !!it && !DIRETO[it.k] && !(it.k === "box" && S.box && S.box.state === "ready");
+  const ref = (it) => it.pk || it.b || it.d || it.sel || it.c || it.o || it.k;
+  // tipo do objeto (o que fica "descoberto"): cada bebida e cada arma é uma; porta, geladeira, mesa, alavanca são um só
+  function tipo(it) {
+    if (it.k === "perk") return "perk:" + it.pk.id;
+    if (it.k === "buy") return "buy:" + it.b.w;
+    if (it.k === "door" || it.k === "box" || it.k === "pap") return it.k;
+    return "int:" + it.k;
+  }
+  function icone(it, ai) {
+    const k = it.k;
+    if (k === "perk") return "insp_perk_" + it.pk.id;
+    if (k === "buy") return it.b.w;
+    if (k === "box") return S.box && S.box.state === "ready" ? S.box.w : "insp_box";
+    if (k === "door" || k === "trava") return "door"; // trava = porta presa por um botão do mapa
+    if (k === "pap") return "insp_pap";
+    if (k === "shop") return "merchant";
+    if (k === "bar" || k === "revive") return "hammer";
+    if (k === "item") return it.sel.id;
+    return "insp_lever"; // chave, trava, botão, alavanca e o que vier
+  }
+  function cor(it) {
+    try {
+      if (it.k === "perk") return PERKS[it.pk.id].glow || PERKS[it.pk.id].col;
+      if (it.k === "buy") return RANKS.white.c;
+      if (it.k === "item") return RANKS[it.sel.rk || "white"].c;
+      if (it.k === "box") return S.box.state === "ready" ? RANKS[S.box.rk || "blue"].c : "#3ea6ff";
+      if (it.k === "pap") return "#ffcf3a";
+      if (it.k === "shop" || it.k === "revive") return "#7dff6a";
+      if (it.k === "bar") return "#c9a46a";
+      if (it.k === "trava") return "#ff5a4a";
+      if (it.k === "chave") return "#c9a02a";
+    } catch (e) {}
+    return "#ffb15a";
+  }
+
+  // ---------- o que já foi descoberto (fica no aparelho) ----------
+  let sabe = {};
+  try { sabe = JSON.parse(localStorage.getItem("qz_insp") || "{}") || {}; } catch (e) { sabe = {}; }
+  const conhece = (t) => !!sabe[t];
+  function aprende(t) {
+    if (sabe[t]) return;
+    sabe[t] = 1;
+    try { localStorage.setItem("qz_insp", JSON.stringify(sabe)); } catch (e) {}
+  }
+
+  // ---------- estado do popup ----------
+  let aberto = null; // ref do objeto inspecionado agora
+  const estaAberto = (it) => !!it && aberto != null && aberto === ref(it);
+  function abre(it) {
+    aberto = ref(it);
+    aprende(tipo(it));
+    b.classList.remove("fechado", "pop");
+    void b.offsetWidth;
+    b.classList.add("pop");
+    try { SFX.click(); } catch (e) {}
+  }
+  function fecha() {
+    aberto = null;
+  }
+
+  // 1º aperto inspeciona, o 2º (com o popup aberto) compra
+  const di0 = doInteract;
+  doInteract = function (it, held, dt) {
+    if (held === "edge" && precisa(it) && !estaAberto(it)) {
+      abre(it);
+      return;
+    }
+    return di0.apply(this, arguments);
+  };
+
+  // ---------- ícone que fica em cima do objeto ----------
+  const ma = document.createElement("div");
+  ma.id = "actMarkA";
+  const mk = document.createElement("button");
+  mk.id = "actMark";
+  mk.className = "hidden";
+  mk.setAttribute("aria-label", "inspecionar");
+  mk.innerHTML = '<span class="mi"><canvas></canvas></span><i class="mq">?</i><span class="ml"></span>';
+  ma.append(mk);
+  hud.append(ma);
+  const $cv = mk.querySelector("canvas"), $l = mk.querySelector(".ml");
+  mk.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    mk.classList.add("on");
+    S.input.act = true;
+    S.input.actEdge = true;
+  });
+  const up = () => { mk.classList.remove("on"); S.input.act = false; };
+  mk.addEventListener("pointerup", up);
+  mk.addEventListener("pointercancel", up);
+  mk.addEventListener("pointerleave", up);
+
+  function tecla() {
+    const bd = document.body;
+    if (bd.classList.contains("gpOn")) return bd.classList.contains("gpXb") ? "X" : "□";
+    return S.input.touch ? "" : "E";
+  }
+  let ultIc = "", ultL = "", pos = null, ultRef = null;
+  function tick() {
+    requestAnimationFrame(tick);
+    const it = S.near;
+    let ai = null;
+    const vivo = !b.classList.contains("hidden") && S.player && S.mode === "play" && !S.shopOpen && it;
+    if (vivo) { try { ai = actInfo(it); } catch (e) {} }
+    if (!ai || document.body.classList.contains("hudEditing")) {
+      mk.classList.add("hidden");
+      if (!it) fecha();
+      b.classList.toggle("fechado", !!it && !document.body.classList.contains("hudEditing") && precisa(it));
+      ultRef = null;
+      return;
+    }
+    // trocou de objeto ou ele mudou de tipo (ex.: geladeira terminou de sortear): fecha
+    if (aberto != null && aberto !== ref(it)) fecha();
+    if (!precisa(it)) fecha();
+    const open = estaAberto(it);
+    b.classList.toggle("fechado", !open && precisa(it) || !precisa(it));
+    if (open) { mk.classList.add("hidden"); ultRef = null; return; }
+    // ícone
+    const ic = icone(it, ai);
+    if (ic !== ultIc) { try { paintIcon($cv, ic, 66, 38); } catch (e) {} ultIc = ic; }
+    mk.style.setProperty("--ac", cor(it));
+    const novo = precisa(it) && !conhece(tipo(it));
+    mk.classList.toggle("novo", novo);
+    const t = tecla(), kb = t ? '<i class="mk">' + t + "</i>" : "";
+    let lab;
+    if (ai.hold) lab = (S.input.touch ? "SEGURE" : "SEGURE " + kb);
+    else if (!precisa(it)) lab = kb + (it.k === "shop" ? (ai.main === "ABRIR A LOJA" ? "LOJA" : "FECHADA") : "PEGAR");
+    else if (novo) lab = kb + "VER";
+    else lab = kb + (typeof ai.price === "number" ? (ai.price ? fmt(ai.price) : "GRÁTIS") : "VER");
+    if (lab !== ultL) { $l.innerHTML = lab; ultL = lab; }
+    mk.classList.toggle("poor", typeof ai.price === "number" && !novo && S.player.cash < ai.price);
+    // posição: em cima do objeto, segue a câmera, não sai da tela
+    let wx, wy;
+    try { [wx, wy] = BP.anchor(it); } catch (e) { mk.classList.add("hidden"); return; }
+    const [x, y, W] = BP.toHud(wx, wy);
+    const r0 = ref(it);
+    if (r0 !== ultRef || !pos) { pos = [x, y]; mk.classList.remove("pop"); void mk.offsetWidth; mk.classList.add("pop"); }
+    else { pos[0] += (x - pos[0]) * 0.35; pos[1] += (y - pos[1]) * 0.35; }
+    ultRef = r0;
+    mk.classList.remove("hidden");
+    const z = parseFloat(getComputedStyle(mk).zoom) || 1, bw = mk.offsetWidth * z, bh = mk.offsetHeight * z, m = 6;
+    const cx = Math.max(m + bw / 2, Math.min(W - m - bw / 2, pos[0])), cy = Math.max(bh + m, pos[1]);
+    ma.style.left = Math.round(cx) + "px";
+    ma.style.top = Math.round(cy) + "px";
+  }
+  requestAnimationFrame(tick);
+  return { abre, fecha, estaAberto, precisa, tipo, conhece, esquece: () => { sabe = {}; try { localStorage.removeItem("qz_insp"); } catch (e) {} }, el: mk };
+})();
+window.INSP = INSP;
+
+/* ==== LIMITE DE COR POR ARMA v29.59 ====
+   Pedido do dono: a GAMBIARRA (id "ray") evolui só até ROXA, na mesa de upgrade e na aba EVOLUIR da loja.
+   RK_MAX diz até onde cada arma sobe; o que vier acima (sorteio, chão, parceiro) entra já na cor máxima. */
+const RK_MAX = { ray: "purple" };
+window.RK_MAX = RK_MAX;
+(function () {
+  const ORD = { white: 0, blue: 1, purple: 2, gold: 3, diamond: 4 };
+  const noTeto = (w) => !!w && !!RK_MAX[w.id] && ORD[w.rk || "blue"] >= ORD[RK_MAX[w.id]];
+  const msgTeto = (w) => WEAP[w.id].name + " vai só até " + RANKS[RK_MAX[w.id]].n;
+  const naMao = () => { const p = S.player; return !p || melEq(p) ? null : curW(); };
+  window.RK_TETO = noTeto;
+  // mesa de upgrade
+  const po = papOk, pm = papMsg;
+  papOk = function () { return noTeto(naMao()) ? false : po.apply(this, arguments); };
+  papMsg = function () { const w = naMao(); return noTeto(w) ? msgTeto(w) : pm.apply(this, arguments); };
+  // qualquer jeito de ganhar a arma respeita o teto
+  const gw = giveWeapon;
+  giveWeapon = function (id, rk) {
+    const a = [...arguments];
+    if (RK_MAX[id] && ORD[rk || "blue"] > ORD[RK_MAX[id]]) a[1] = RK_MAX[id];
+    return gw.apply(this, a);
+  };
+  // aba EVOLUIR da loja da partida
+  if (typeof SHOP_CATS !== "undefined" && SHOP_CATS.some((c) => c.k === "evo")) {
+    const si = shopItems, ss = shopState, sb = shopBuy;
+    const arma = (it) => (S.player.ws || []).find((x) => x && x.id === it.gid);
+    shopItems = function (cat) {
+      const out = si.apply(this, arguments);
+      if (cat !== "evo" || !Array.isArray(out)) return out;
+      for (const it of out) {
+        const w = arma(it);
+        if (!noTeto(w)) continue;
+        it.nx = null;
+        it.name = WEAP[w.id].name;
+        it.desc = msgTeto(w) + ". Esta já chegou no máximo dela.";
+        it.teto = 1;
+      }
+      return out;
+    };
+    shopState = function (it) {
+      if (it && it.t === "evo" && noTeto(arma(it))) return { price: 0, label: "MÁX " + RANKS[RK_MAX[it.gid]].n, dis: 1 };
+      return ss.apply(this, arguments);
+    };
+    shopBuy = function (it) {
+      if (it && it.t === "evo" && noTeto(arma(it))) { try { SFX.deny(); } catch (e) {} UI.toast(msgTeto(arma(it)).toUpperCase(), RANKS[RK_MAX[it.gid]].c); return false; }
+      return sb.apply(this, arguments);
+    };
+    // cartão: "MÁX ROXA" na cor roxa no lugar do "MÁXIMO" do diamante
+    const sr = UI.shopRender;
+    UI.shopRender = function () {
+      const r = sr.apply(this, arguments);
+      if (UI.shopTab === "evo") {
+        const its = shopItems("evo"), cards = document.querySelectorAll("#shGrid .shCard");
+        its.forEach((it, i) => {
+          const c = cards[i], em = c && c.querySelector(".cf em");
+          if (!it.teto || !em) return;
+          const rk = RANKS[RK_MAX[it.gid]];
+          em.textContent = "MÁX " + rk.n;
+          em.style.color = rk.c;
+          c.style.setProperty("--rk", rk.c);
+        });
+      }
+      return r;
+    };
+  }
 })();
 </script>
 </body>
