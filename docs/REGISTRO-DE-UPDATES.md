@@ -25,9 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.61 — 2026-12-22 — criador de mapas: peças na perspectiva do chão e simetria
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: NO AR (PR #94, 22/12), publicado com ok do dono logo depois da v29.60
+- O que mudou: no CRIADOR DE MAPAS (só admin): 1) arrastar a peça para baixo da linha do chão traz ela para a frente, andando na perspectiva do piso; na linha ela fica atrás do personagem, à frente dela fica na frente dele. Também tem a régua "Profundidade" e as setas para cima e para baixo. Peça alta na frente fica translúcida quando alguém passa atrás. 2) SIMETRIA (botão ou tecla S): o que se põe, move ou apaga de um lado do cômodo acontece do outro. 3) CÓPIA ESPELHADA, NO MEIO DO CÔMODO, ALINHAR, MESMA PROFUNDIDADE, ESPELHAR CÔMODO e repetir um lado no outro.
+- Os 7 mapas da campanha não mudam.
+- Arquivos principais: tools/patches/v29.61-fundo.js + tools/patches/v29.61-fundo/mudancas.diff (roda depois do v29.57-lotes.js, da v29.60); QA tools/qa/mapas-extra.js --so=fundo,simetria [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.61/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.61, CACHE qz-v29.61
+- Pendências / cuidados: campo novo da peça `pf` (px à frente da linha dos pés; 0 = atrás do personagem; até 3 = só passa para a frente, usado em parede e andar de cima), que passa por MAPA.limpa e vai na rede com o mapa. Peça com `pf` sai do cenário pintado e vai para `m.frentes`, desenhada por MAPA.drawFrentes depois dos personagens e antes da luz (as animadas `vivo` da v29.60 também). Não vale para peça que empurra ou quebra, luz de LED/neon nem tapete, e a peça da frente não serve de piso. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Com a v29.59 o 1º aperto em interruptor e alavanca só inspeciona: os testes já apertam duas vezes. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.60 — 2026-12-22 — criador de mapas: interiores, adega, fluxo, esporte, fundos e zumbi vindo do fundo
 - Quem: dono (thread da biblioteca de cenários)
-- Status: NO AR (PR #93, 22/12), publicado com ok do dono
+- Status: NO AR (PR #93, merge 275e723, 22/12), publicado com ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só admin), 139 peças novas em 9 abas (SALA, COZINHA, QUARTO, BANHEIRO E ÁREA, ADEGA, FLUXO E SOM, CARROS E MOTOS, ESPORTE E LAZER, MOVIMENTO), todas em 4 estados; as de MOVIMENTO se mexem na partida (fogo, fumaça, laser, varal, neblina). 21 cômodos prontos e Setores 01 a 04, cada um com 3 lojas ou mais e os 9 perks. FUNDO editável por cômodo: 28 prontos, 3 planos, neblina, cor, itens soltos e 9 céus. Placas e letreiros crescem com a escrita (antes o texto vazava para fora).
 - **Vale para todos os jogadores:** nos 7 mapas da campanha e no online o zumbi vem andando do fundo do cenário até a saída (1,5 s), em vez de aparecer transparente no buraco. Onde a parede é grade, a saída virou rasgo na grade, portão ou cerca caída (pátio do lava-rápido, quadra, campinho).
 - Arquivos principais: tools/patches/v29.57-lotes.js + tools/patches/v29.57-lotes/ (saidas.js = SAI, fundo.js e fundo-tela.js = FUNDO, texto.js = TXT, base2.js, pecas-*.js, setores2.js); docs/BIBLIOTECA-DE-CENARIOS.md; assets/cenarios/ (968 PNG, o jogo não lê); QA tools/qa/cenarios.js [--celular] e tools/qa/multi.js --criador; prints production/qa/evidence/lotes-v29.57/
