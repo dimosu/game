@@ -27,7 +27,7 @@
 
 ### v29.66 — 2026-12-22 — cinco granadas novas com a arte do dono e skins no ARMÁRIO
 - Quem: dono (thread "Adicionar granadas novas e skins")
-- Status: ABERTO (PR #NUM, branch claude/project-thread-pmyflj), esperando ok do dono e o SQL
+- Status: ABERTO (PR #101, branch claude/project-thread-pmyflj), esperando ok do dono e o SQL
 - O que mudou: **vale para todos os jogadores:** a GRANADA e o MOLOTOV antigos saíram e entraram cinco, com a arte que o dono mandou. ABACAXI (R$ 600, mesmos números da antiga), MOLOTOV (R$ 500, igual ao antigo), QUICANTE (R$ 800, pula e explode ao tocar no zumbi), TÉRMICA (R$ 1.500, gruda no zumbi ou no chão e queima 7 s) e CACHO (R$ 1.800, explode e solta 6 bombinhas). O HUD só mostra as que o jogador tem.
 - ARMÁRIO: aba GRANADAS, cada uma com 5 skins e mais o kit SÃO JOÃO (30 skins). 300, 600 ou 1.200 moedas; kit 1.000. Lendária deixa rastro colorido.
 - Controles: G, botão JOGAR ou L1 joga; H, tocar na fileira de granadas ou segurar L1 troca de tipo. **O L1 agora joga ao soltar**, não ao apertar.
