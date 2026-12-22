@@ -27,7 +27,7 @@
 
 ### v29.69 — 2026-12-22 — VAI FALAR COM DEUS igual às outras armas (loja e desenho)
 - Quem: dono (thread "Corrigir VAI FALAR COM DEUS na loja")
-- Status: ABERTO (PR #NN, branch claude/project-thread-v2mqen), esperando ok do dono
+- Status: ABERTO (PR #102, branch claude/project-thread-v2mqen), esperando ok do dono
 - O que mudou: na LOJA DA QUEBRADA a arma fica apagada e com o preço vermelho enquanto falta dinheiro, como as outras (antes ficava acesa sempre). Desenho refeito no traço da folha de armas: mesmas cores, sem contorno preto, mesmo comprimento das outras pesadas. Vale na loja, na mão, no HUD e no parceiro online. O cano continua girando e avermelhando.
 - Só visual: preço, dano, giro, calor, munição e sons da v29.48 (do amigo) não mudam.
 - Arquivos principais: tools/patches/v29.69-deus-loja.js + tools/patches/v29.69-deus-loja/sprite.js; QA tools/qa/deus-loja.js e checagem nova em tools/qa/multi.js; prints production/qa/evidence/deus-loja-v29.69/
