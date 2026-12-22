@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.58 — 2026-12-22 — criador de mapas: peças na perspectiva do chão e simetria
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: ABERTO (PR #NN, branch claude/project-thread-5sib10), esperando ok do dono. **Contém a v29.57 (PR #93), que precisa sair antes.**
+- O que mudou: no CRIADOR DE MAPAS (só admin): 1) arrastar a peça para baixo da linha do chão traz ela para a frente, andando na perspectiva do piso; na linha ela fica atrás do personagem, à frente dela fica na frente dele. Também tem a régua "Profundidade" e as setas para cima e para baixo. Peça alta na frente fica translúcida quando alguém passa atrás. 2) SIMETRIA (botão ou tecla S): o que se põe, move ou apaga de um lado do cômodo acontece do outro. 3) CÓPIA ESPELHADA, NO MEIO DO CÔMODO, ALINHAR, MESMA PROFUNDIDADE, ESPELHAR CÔMODO e repetir um lado no outro.
+- Os 7 mapas da campanha não mudam.
+- Arquivos principais: tools/patches/v29.58-fundo.js + tools/patches/v29.58-fundo/mudancas.diff (roda depois do v29.57-lotes.js); QA tools/qa/mapas-extra.js --so=fundo,simetria [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.58/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.58, CACHE qz-v29.58
+- Pendências / cuidados: campo novo da peça `pf` (px à frente da linha dos pés; 0 = atrás do personagem; até 3 = só passa para a frente, usado em parede e andar de cima), que passa por MAPA.limpa e vai na rede com o mapa. Peça com `pf` sai do cenário pintado e vai para `m.frentes`, desenhada por MAPA.drawFrentes depois dos personagens e antes da luz (as animadas `vivo` da v29.57 também). Não vale para peça que empurra ou quebra, luz de LED/neon nem tapete, e a peça da frente não serve de piso. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.57 — 2026-12-22 — criador de mapas: interiores, adega, fluxo, esporte, fundos e zumbi vindo do fundo
 - Quem: dono (thread da biblioteca de cenários)
 - Status: ABERTO (PR #93, branch claude/project-thread-en9d01), esperando ok do dono

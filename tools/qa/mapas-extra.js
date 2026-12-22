@@ -44,6 +44,8 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
   const aba = (t) => p.evaluate((t) => { const B = () => [...document.querySelectorAll('#mzPAbas button')]; B().pop().click(); B().find((b) => b.textContent === t).click(); }, t);
   const parado = () => p.evaluate(() => { S.toSpawn = 0; S.zs.length = 0; S.spawnT = 1e9; S.player.hp = 1e6; S.buyPhase.active = true; S.buyPhase.t = 1e6; });
   const anda = (x, f = 1) => p.evaluate(([x, f]) => { const p = S.player; p.x = M().rooms[0].x0 + x; p.y = p.gy = G0; p.vx = 0; p.vy = 0; p.face = f; }, [x, f]);
+  // posiciona e chuta no mesmo instante: se um quadro entra no meio, a mira vira o personagem para o outro lado
+  const chuta = (x, n) => p.evaluate(([x, n]) => { const p = S.player; p.x = M().rooms[0].x0 + x; p.y = p.gy = G0; p.vx = p.vy = 0; for (let i = 0; i < n; i++) { p.face = 1; kickHit(p); } }, [x, n]);
   const passa = (n, fn) => p.evaluate(([n, fn]) => { const f = fn && new Function('p', fn); for (let i = 0; i < n; i++) { if (f) f(S.player); MAPA.VIDA.tique(1 / 60); } }, [n, fn]);
   PARTES.luz = async () => {
     const L = ['pisca', 'cores', 'corre', 'musica'], it = L.map((a, i) => ({ k: 'obj', t: 'led', x: 450, y: 110 + i * 26, w: 700, anim: a, vel: 4 }));
@@ -97,8 +99,8 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
     const P = () => p.evaluate(() => MAPA.VIDA.est().P.map((e) => [e.d.o.t, Math.round(e.x - M().rooms[0].x0), Math.round(e.y), e.vivo]));
     const a = await P(); ok(a.length === 6, 'peças que se mexem (o garrafão em cima da caixa entra junto) ' + JSON.stringify(a)); await anda(430); await p.waitForTimeout(300); await foto('28-pecas-antes');
     await anda(440); await passa(120, 'p.vx=90;p.onGround=true;p.x+=1.5;'); const b = await P(); ok(b[1][1] > a[1][1] + 25, 'empurrou o sofá ' + a[1][1] + ' -> ' + b[1][1]);
-    await anda(270); await p.evaluate(() => kickHit(S.player)); await passa(90); const c = await P(); ok(c[0][1] > a[0][1] + 40 || !c[0][3], 'chute joga o vaso ' + a[0][1] + ' -> ' + c[0][1]);
-    await anda(610); for (let i = 0; i < 8; i++) await p.evaluate(() => kickHit(S.player)); await passa(5); await p.waitForTimeout(60); await foto('29-quebrando'); await passa(120); const d = await P(); ok(!d[2][3] && d[3][2] >= G - 3, 'caixa quebrou e o garrafão caiu no chão ' + JSON.stringify(d.slice(2, 4)));
+    await chuta(270, 1); await passa(90); const c = await P(); ok(c[0][1] > a[0][1] + 40 || !c[0][3], 'chute joga o vaso ' + a[0][1] + ' -> ' + c[0][1]);
+    await chuta(610, 8); await passa(5); await p.waitForTimeout(60); await foto('29-quebrando'); await passa(120); const d = await P(); ok(!d[2][3] && d[3][2] >= G - 3, 'caixa quebrou e o garrafão caiu no chão ' + JSON.stringify(d.slice(2, 4)));
     const l = await p.evaluate(() => { const E = MAPA.VIDA.est(), e = E.P.find((q) => q.d.o.t === 'neon'); explode(e.x, e.y, 60, 500); render(); return [e.vivo, M().lights.filter((l) => l.peca != null).map((l) => l.i)]; }); ok(!l[0] && l[1].every((v) => v === 0), 'explosão quebra o letreiro e a luz dele apaga ' + JSON.stringify(l));
     const t = await p.evaluate(() => { const E = MAPA.VIDA.est(), e = E.P.find((q) => q.d.o.t === 'janela'), h = e.hp; MAPA.VIDA.tiro(e.x - 100, e.y - 10, 1, 0, 400, 30); return [h, e.hp]; }); ok(t[1] === t[0] - 30, 'tiro machuca a janela ' + t);
     await anda(560); await p.waitForTimeout(400); await foto('30-pecas-depois');
@@ -113,6 +115,51 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
     await p.evaluate(() => { [...document.querySelectorAll('#mzPAbas button')].pop().click(); }); await p.waitForTimeout(300); await foto('34-falta-por');
     const t = await p.evaluate(() => { const t0 = performance.now(); [...document.querySelectorAll('#mzProp button')].find((b) => b.textContent === 'PÔR O QUE FALTA').click(); return Math.round(performance.now() - t0); });
     await p.waitForTimeout(900); const d = await f(); ok(!d.lojas && !d.perks && !d.er && d.av <= a.av, 'PÔR O QUE FALTA completa lojas e os 9 perks sem aviso novo, em ' + t + ' ms ' + JSON.stringify(d)); await foto('35-completo');
+  };
+  // ---- v29.58: profundidade e simetria
+  const naTela = (x, y) => p.evaluate(([x, y]) => { const c = document.getElementById('mzCv'), r = c.getBoundingClientRect(), E = MAPA.editor.E, D = c.width / r.width, z = E.cam.z; return [r.left + (x + E.mm.rooms[0].x0 - E.cam.x) * z / D, r.top + (Math.round((c.height - VH * z) / 2) + y * z) / D]; }, [x, y]);
+  const arrasta = async (ps) => { const q = []; for (const a of ps) q.push(await naTela(...a)); await p.evaluate((ps) => { const c = document.getElementById('mzCv'), m = (t, q) => c.dispatchEvent(new PointerEvent(t, { clientX: q[0], clientY: q[1], pointerId: 1, pointerType: 'touch', button: 0, bubbles: true })); m('pointerdown', ps[0]); for (let i = 1; i < ps.length; i++) for (let k = 1; k <= 6; k++) m('pointermove', [0, 1].map((n) => ps[i - 1][n] + (ps[i][n] - ps[i - 1][n]) * k / 6)); m('pointerup', ps[ps.length - 1]); }, q); await p.waitForTimeout(250); };
+  const pecas = (de = 3) => p.evaluate((de) => MAPA.editor.E.j.salas[0].itens.slice(de).map((o) => [o.t || o.k, Math.round(o.x), o.y, o.pf || 0, o.vira || 0]), de);
+  PARTES.fundo = async () => {
+    const G = 322, foco = () => p.evaluate(() => { const E = MAPA.editor.E; E.sala = 0; E.multi = 0; document.getElementById('mzZa').click(); });
+    await abre(base([{ k: 'obj', t: 'sofa', x: 500, y: G }, { k: 'obj', t: 'vaso', x: 300, y: G }])); await foco(); await p.waitForTimeout(300);
+    await arrasta([[500, 310], [560, 325], [600, 334]]); let q = await pecas(); ok(q[0][3] >= 20 && q[0][2] === G && q[1][3] === 0, 'arrastar para baixo da linha traz o sofá para a frente ' + JSON.stringify(q));
+    const c = await p.evaluate(() => { const E = MAPA.editor.E, e = E.mm.frentes[0], z = E.cam.z, meio = E.cam.x + document.getElementById('mzCv').width / z / 2; return [E.mm.frentes.length, e.o.pf]; }); ok(c[0] === 1, 'uma peça na frente ' + c);
+    await p.waitForTimeout(300); await foto('36-na-frente-editor');
+    // pega de novo onde ela aparece na tela e devolve para a linha
+    const onde = await p.evaluate(() => { const E = MAPA.editor.E, e = E.mm.frentes[0], c = document.getElementById('mzCv'), z = E.cam.z; return Math.round(MAPA.noFundo(e.x, e.o.pf, E.cam.x + c.width / z / 2, PROF.CFG.K * Math.min(1, VW * z / c.width)) - E.mm.rooms[0].x0); });
+    await arrasta([[onde, 322], [onde, 305], [onde, 290 + 8]]); q = await pecas(); ok(q[0][3] === 0 && Math.abs(q[0][1] - onde) < 8, 'pega a peça onde ela aparece e volta para a linha ' + JSON.stringify([onde, q[0]]));
+    // em cima de uma peça da frente, a outra vai junto na profundidade
+    const h = await p.evaluate(() => { const s = MAPA.limpaSala({ nome: 'X', w: 800, itens: [{ k: 'obj', t: 'arquivo', x: 300, y: 322, pf: 20 }, { k: 'obj', t: 'garrafao', x: 300, y: 200 }, { k: 'obj', t: 'led', x: 200, y: 100, pf: 9 }, { k: 'obj', t: 'quadro', x: 200, y: 100, pf: 9 }, { k: 'obj', t: 'sofa', x: 600, y: 322, pf: 900, mec: 'empurra' }, { k: 'obj', t: 'mesa-sinuca', x: 600, y: 322, pf: 900 }].filter((o) => MAPA.O[o.t]) }), a = MAPA.assentada ? 0 : 0, m = MAPA.compila(MAPA.limpa({ qzmapa: 2, salas: [s, { nome: 'Y', w: 600 }] })); return { f: m.frentes.map((e) => [e.o.t, e.o.pf]), l: s.itens.map((o) => [o.t, o.pf || 0]) }; });
+    ok(h.f.some((e) => e[0] === 'garrafao' && e[1] === 20) && h.l.find((e) => e[0] === 'led')[1] === 0 && h.l.find((e) => e[0] === 'quadro')[1] === 3 && h.l.find((e) => e[0] === 'sofa')[1] === 0, 'profundidade é limpa e vale para o que está em cima ' + JSON.stringify(h));
+    // peça que se mexe (v29.57) também vai para a frente, e continua se mexendo
+    await joga(base([{ k: 'obj', t: 'v-fogueira', x: 420, y: G, pf: 20 }, { k: 'obj', t: 'v-fogueira', x: 600, y: G }], { periodo: 'noite' })); await parado(); await anda(420); await p.waitForTimeout(500); await foto('42-fogueira-na-frente');
+    const viva = await p.evaluate(async () => { const m = M(), e = m.frentes[0], t = () => { const [c, x] = mkCanvas(200, VH); MAPA.poeFrente(x, e, 100, 0); return c.toDataURL(); }, a = t(); await new Promise((f) => setTimeout(f, 400)); return [m.frentes.length, m.vivos.length, a !== t()]; });
+    ok(viva[0] === 1 && viva[1] === 1 && viva[2], 'fogueira na frente do personagem continua acesa e a outra fica atrás ' + JSON.stringify(viva)); await volta();
+    for (const [per, n] of [['dia', '37-na-frente-dia'], ['noite', '38-na-frente-noite']]) {
+      await joga(base([{ k: 'obj', t: 'sofa', x: 420, y: G, pf: 26 }, { k: 'obj', t: 'vaso', x: 330, y: G, pf: 12 }, { k: 'obj', t: 'arquivo', x: 620, y: G }, { k: 'obj', t: 'arquivo', x: 540, y: G, pf: 18 }, { k: 'obj', t: 'garrafao', x: 540, y: 200 }, { k: 'obj', t: 'poste', x: 700, y: G, pf: 20 }, { k: 'obj', t: 'quadro', x: 250, y: 200, pf: 1 }], { periodo: per }));
+      await parado(); await anda(470); await p.waitForTimeout(2500); await foto(n);
+      const d = await p.evaluate(() => { const e = M().frentes.find((e) => e.o.t === 'arquivo'), x = () => MAPA.noFundo(e.x - S.camX, e.o.pf, VW / 2); return { n: M().frentes.length, al: M().frentes.map((e) => +(e.al || 0).toFixed(2)), solto: M().soltos.length, passa: !M().plats.some((q) => q.y < 300 && e.x > q.x1 && e.x < q.x2) }; });
+      ok(d.n === 6 && d.solto === 0, 'no jogo as peças da frente ficam fora do cenário ' + JSON.stringify(d));
+      await p.evaluate(() => { const e = M().frentes.find((e) => e.o.t === 'sofa'), p = S.player; p.x = e.x; p.y = p.gy = G0; }); await p.waitForTimeout(1200);
+      // para bem atrás do arquivo, que é da altura do personagem
+      await p.evaluate(() => { const e = M().frentes.find((e) => e.o.t === 'arquivo'); window.__segue = setInterval(() => { S.player.x += (MAPA.noFundo(e.x - S.cam.x, e.o.pf, VW / 2) + S.cam.x - S.player.x) * 0.3; }, 30); }); await p.waitForTimeout(2500); await p.evaluate(() => clearInterval(window.__segue)); await p.waitForTimeout(300); await foto(n + '-atras');
+      const al = await p.evaluate(() => M().frentes.filter((e) => /arquivo|sofa/.test(e.o.t)).map((e) => [e.o.t, +e.al.toFixed(2)])); ok(al.find((e) => e[0] === 'arquivo')[1] < 0.7, 'peça alta na frente fica translúcida com o personagem atrás ' + JSON.stringify(al)); await volta();
+    }
+  };
+  PARTES.simetria = async () => {
+    const G = 322, bt = (t) => p.evaluate((t) => { const b = [...document.querySelectorAll('#mzProp button, #mzScr .mzZoom button')].find((b) => b.textContent === t); if (!b) throw new Error('sem botão ' + t); b.click(); }, t);
+    await abre(base([{ k: 'obj', t: 'cadeira', x: 200, y: G }])); await p.evaluate(() => { const E = MAPA.editor.E; E.sala = 0; E.multi = 0; document.getElementById('mzZa').click(); }); await p.waitForTimeout(300);
+    await arrasta([[200, 312], [200, 312]]); await aba('PEÇA'); await bt('CÓPIA ESPELHADA'); let q = await pecas(); ok(q.length === 2 && q[1][1] === 700 && q[1][4] === 1, 'cópia espelhada do outro lado ' + JSON.stringify(q));
+    await bt('SIMETRIA'); await arrasta([[200, 312], [240, 312], [300, 334]]); q = await pecas(); ok(q.length === 2 && q[0][1] + q[1][1] === 900 && q[0][3] === q[1][3] && q[0][3] > 5, 'simetria ligada: as duas andam juntas ' + JSON.stringify(q)); await p.waitForTimeout(300); await foto('39-simetria');
+    await p.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete' }))); q = await pecas(); ok(!q.length, 'apagar uma apaga a gêmea ' + JSON.stringify(q));
+    await p.evaluate(() => { const E = MAPA.editor.E; E.mao = { k: 'obj', t: 'vaso' }; }); const a = await naTela(150, 322); await p.evaluate((a) => { const c = document.getElementById('mzCv'); for (const t of ['pointerdown', 'pointerup']) c.dispatchEvent(new PointerEvent(t, { clientX: a[0], clientY: a[1], pointerId: 1, pointerType: 'touch', button: 0, bubbles: true })); }, a); await p.waitForTimeout(200);
+    q = await pecas(); ok(q.length === 2 && Math.abs(q[0][1] + q[1][1] - 900) < 2, 'pôr uma peça põe a gêmea ' + JSON.stringify(q));
+    await p.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true }))); q = await pecas(); ok(!q.length, 'desfazer tira as duas'); await bt('SIMETRIA');
+    await abre(base([{ k: 'obj', t: 'sofa', x: 150, y: G }, { k: 'obj', t: 'vaso', x: 260, y: G, pf: 14 }, { k: 'escada', x: 300, y: 214, w: 140, lado: 'dir' }, { k: 'obj', t: 'cartaz', x: 200, y: 150, txt: 'VENDE' }, { k: 'obj', t: 'arquivo', x: 700, y: G }])); await p.evaluate(() => { const E = MAPA.editor.E; E.sala = 0; E.sel = null; }); await aba('CÔMODO');
+    await bt('ESQUERDA → DIREITA'); q = await pecas(0); ok(q.filter((o) => o[0] === 'sofa').length === 2 && !q.some((o) => o[0] === 'arquivo') && q.filter((o) => o[0] === 'cartaz').every((o) => !o[4]), 'repete o lado esquerdo no direito, sem virar texto ' + JSON.stringify(q)); await p.waitForTimeout(400); await foto('40-comodo-simetrico');
+    await p.evaluate(() => { MAPA.editor.E.sel = null; }); await aba('CÔMODO'); const antes = JSON.stringify((await pecas(0)).map((o) => o[1]).sort()); await bt('ESPELHAR CÔMODO'); ok(JSON.stringify((await pecas(0)).map((o) => o[1]).sort()) === antes, 'espelhar um cômodo simétrico não muda nada de lugar');
+    await p.evaluate(() => { const E = MAPA.editor.E, L = E.j.salas[0].itens; E.sel = { k: 'item', s: 0, i: 3 }; E.grp = { s: 0, L: [3, 4, 5] }; }); await aba('PEÇA'); await foto('41-alinhar'); await bt('ALINHAR ◀'); await bt('NO MEIO DO CÔMODO');
   };
   PARTES.clima = async () => {
     for (const [w, n] of [['tempestade', 'storm'], ['limpo', 'clear'], ['areia', 'sand']]) { await joga(base([], { clima: w }, w === 'tempestade' ? { fora: 1, som: 'praia' } : {})); const q = await p.evaluate(() => [FXV.st.wx, FXV.st.plan.slice(1).every((x) => x === FXV.st.plan[1])]); ok(q[0] === n && q[1], 'clima ' + w + ' ' + q); if (w === 'tempestade') { await parado(); await p.waitForTimeout(700); await foto('31-tempestade'); } await volta(); }
