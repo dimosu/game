@@ -1,5 +1,5 @@
 {
- "versao": "29.55",
+ "versao": "29.57",
  "escala": "1 px do arquivo = 1 px do jogo; personagem em pé = 62 px",
  "estados": {
   "a": "habitado",
@@ -2120,6 +2120,2735 @@
     "graf/sangue-parede/sangue-parede-b.png",
     "graf/sangue-parede/sangue-parede-c.png",
     "graf/sangue-parede/sangue-parede-d.png"
+   ]
+  },
+  {
+   "id": "sofa-3",
+   "nome": "Sofá de três lugares",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 111,
+   "altura": 44,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/sofa-3/sofa-3-a.png",
+    "sala/sofa-3/sofa-3-b.png",
+    "sala/sofa-3/sofa-3-c.png",
+    "sala/sofa-3/sofa-3-d.png"
+   ]
+  },
+  {
+   "id": "poltrona",
+   "nome": "Poltrona de vó",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 45,
+   "altura": 53,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/poltrona/poltrona-a.png",
+    "sala/poltrona/poltrona-b.png",
+    "sala/poltrona/poltrona-c.png",
+    "sala/poltrona/poltrona-d.png"
+   ]
+  },
+  {
+   "id": "tv-tubo",
+   "nome": "TV de tubo no rack",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 80,
+   "altura": 98,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "sala/tv-tubo/tv-tubo-a.png",
+    "sala/tv-tubo/tv-tubo-b.png",
+    "sala/tv-tubo/tv-tubo-c.png",
+    "sala/tv-tubo/tv-tubo-d.png"
+   ]
+  },
+  {
+   "id": "tv-parede",
+   "nome": "TV fina na parede",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 72,
+   "altura": 74,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "sala/tv-parede/tv-parede-a.png",
+    "sala/tv-parede/tv-parede-b.png",
+    "sala/tv-parede/tv-parede-c.png",
+    "sala/tv-parede/tv-parede-d.png"
+   ]
+  },
+  {
+   "id": "estante",
+   "nome": "Estante de sala",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 88,
+   "altura": 110,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/estante/estante-a.png",
+    "sala/estante/estante-b.png",
+    "sala/estante/estante-c.png",
+    "sala/estante/estante-d.png"
+   ]
+  },
+  {
+   "id": "mesa-centro",
+   "nome": "Mesa de centro",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 59,
+   "altura": 32,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "sala/mesa-centro/mesa-centro-a.png",
+    "sala/mesa-centro/mesa-centro-b.png",
+    "sala/mesa-centro/mesa-centro-c.png",
+    "sala/mesa-centro/mesa-centro-d.png"
+   ]
+  },
+  {
+   "id": "cortina",
+   "nome": "Cortina",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 84,
+   "altura": 98,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/cortina/cortina-a.png",
+    "sala/cortina/cortina-b.png",
+    "sala/cortina/cortina-c.png",
+    "sala/cortina/cortina-d.png"
+   ]
+  },
+  {
+   "id": "oratorio",
+   "nome": "Oratório",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 36,
+   "altura": 49,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "sala/oratorio/oratorio-a.png",
+    "sala/oratorio/oratorio-b.png",
+    "sala/oratorio/oratorio-c.png",
+    "sala/oratorio/oratorio-d.png"
+   ]
+  },
+  {
+   "id": "retratos",
+   "nome": "Retratos da família",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 48,
+   "altura": 50,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/retratos/retratos-a.png",
+    "sala/retratos/retratos-b.png",
+    "sala/retratos/retratos-c.png",
+    "sala/retratos/retratos-d.png"
+   ]
+  },
+  {
+   "id": "rede-descanso",
+   "nome": "Rede de descanso",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 139,
+   "altura": 75,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/rede-descanso/rede-descanso-a.png",
+    "sala/rede-descanso/rede-descanso-b.png",
+    "sala/rede-descanso/rede-descanso-c.png",
+    "sala/rede-descanso/rede-descanso-d.png"
+   ]
+  },
+  {
+   "id": "abajur",
+   "nome": "Abajur de pé",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 26,
+   "altura": 82,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/abajur/abajur-a.png",
+    "sala/abajur/abajur-b.png",
+    "sala/abajur/abajur-c.png",
+    "sala/abajur/abajur-d.png"
+   ]
+  },
+  {
+   "id": "som-antigo",
+   "nome": "Aparelho de som",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 74,
+   "altura": 46,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "sala/som-antigo/som-antigo-a.png",
+    "sala/som-antigo/som-antigo-b.png",
+    "sala/som-antigo/som-antigo-c.png",
+    "sala/som-antigo/som-antigo-d.png"
+   ]
+  },
+  {
+   "id": "cadeira-fio",
+   "nome": "Cadeira de fio",
+   "categoria": "sala",
+   "aba": "SALA",
+   "largura": 42,
+   "altura": 62,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "sala/cadeira-fio/cadeira-fio-a.png",
+    "sala/cadeira-fio/cadeira-fio-b.png",
+    "sala/cadeira-fio/cadeira-fio-c.png",
+    "sala/cadeira-fio/cadeira-fio-d.png"
+   ]
+  },
+  {
+   "id": "fogao-4",
+   "nome": "Fogão com panela no fogo",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 51,
+   "altura": 64,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "cozinha/fogao-4/fogao-4-a.png",
+    "cozinha/fogao-4/fogao-4-b.png",
+    "cozinha/fogao-4/fogao-4-c.png",
+    "cozinha/fogao-4/fogao-4-d.png"
+   ]
+  },
+  {
+   "id": "geladeira-imas",
+   "nome": "Geladeira com ímãs",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 47,
+   "altura": 107,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "cozinha/geladeira-imas/geladeira-imas-a.png",
+    "cozinha/geladeira-imas/geladeira-imas-b.png",
+    "cozinha/geladeira-imas/geladeira-imas-c.png",
+    "cozinha/geladeira-imas/geladeira-imas-d.png"
+   ]
+  },
+  {
+   "id": "pia-azulejo",
+   "nome": "Pia com armário",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 89,
+   "altura": 73,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "cozinha/pia-azulejo/pia-azulejo-a.png",
+    "cozinha/pia-azulejo/pia-azulejo-b.png",
+    "cozinha/pia-azulejo/pia-azulejo-c.png",
+    "cozinha/pia-azulejo/pia-azulejo-d.png"
+   ]
+  },
+  {
+   "id": "armario-aereo",
+   "nome": "Armário aéreo",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 86,
+   "altura": 40,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "cozinha/armario-aereo/armario-aereo-a.png",
+    "cozinha/armario-aereo/armario-aereo-b.png",
+    "cozinha/armario-aereo/armario-aereo-c.png",
+    "cozinha/armario-aereo/armario-aereo-d.png"
+   ]
+  },
+  {
+   "id": "mesa-formica",
+   "nome": "Mesa com cadeiras",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 103,
+   "altura": 53,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "cozinha/mesa-formica/mesa-formica-a.png",
+    "cozinha/mesa-formica/mesa-formica-b.png",
+    "cozinha/mesa-formica/mesa-formica-c.png",
+    "cozinha/mesa-formica/mesa-formica-d.png"
+   ]
+  },
+  {
+   "id": "filtro-barro",
+   "nome": "Filtro de barro",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 32,
+   "altura": 79,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "cozinha/filtro-barro/filtro-barro-a.png",
+    "cozinha/filtro-barro/filtro-barro-b.png",
+    "cozinha/filtro-barro/filtro-barro-c.png",
+    "cozinha/filtro-barro/filtro-barro-d.png"
+   ]
+  },
+  {
+   "id": "microondas",
+   "nome": "Micro-ondas",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 38,
+   "altura": 26,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "cozinha/microondas/microondas-a.png",
+    "cozinha/microondas/microondas-b.png",
+    "cozinha/microondas/microondas-c.png",
+    "cozinha/microondas/microondas-d.png"
+   ]
+  },
+  {
+   "id": "panelas-parede",
+   "nome": "Panelas penduradas",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 64,
+   "altura": 36,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "cozinha/panelas-parede/panelas-parede-a.png",
+    "cozinha/panelas-parede/panelas-parede-b.png",
+    "cozinha/panelas-parede/panelas-parede-c.png",
+    "cozinha/panelas-parede/panelas-parede-d.png"
+   ]
+  },
+  {
+   "id": "prateleira-potes",
+   "nome": "Prateleira de mantimentos",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 72,
+   "altura": 51,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "cozinha/prateleira-potes/prateleira-potes-a.png",
+    "cozinha/prateleira-potes/prateleira-potes-b.png",
+    "cozinha/prateleira-potes/prateleira-potes-c.png",
+    "cozinha/prateleira-potes/prateleira-potes-d.png"
+   ]
+  },
+  {
+   "id": "fruteira",
+   "nome": "Fruteira de chão",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 30,
+   "altura": 56,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "cozinha/fruteira/fruteira-a.png",
+    "cozinha/fruteira/fruteira-b.png",
+    "cozinha/fruteira/fruteira-c.png",
+    "cozinha/fruteira/fruteira-d.png"
+   ]
+  },
+  {
+   "id": "calendario",
+   "nome": "Folhinha de parede",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 24,
+   "altura": 34,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "cozinha/calendario/calendario-a.png",
+    "cozinha/calendario/calendario-b.png",
+    "cozinha/calendario/calendario-c.png",
+    "cozinha/calendario/calendario-d.png"
+   ]
+  },
+  {
+   "id": "balcao-americano",
+   "nome": "Balcão americano",
+   "categoria": "cozinha",
+   "aba": "COZINHA",
+   "largura": 102,
+   "altura": 54,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "cozinha/balcao-americano/balcao-americano-a.png",
+    "cozinha/balcao-americano/balcao-americano-b.png",
+    "cozinha/balcao-americano/balcao-americano-c.png",
+    "cozinha/balcao-americano/balcao-americano-d.png"
+   ]
+  },
+  {
+   "id": "cama-solteiro",
+   "nome": "Cama de solteiro",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 86,
+   "altura": 50,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/cama-solteiro/cama-solteiro-a.png",
+    "quarto/cama-solteiro/cama-solteiro-b.png",
+    "quarto/cama-solteiro/cama-solteiro-c.png",
+    "quarto/cama-solteiro/cama-solteiro-d.png"
+   ]
+  },
+  {
+   "id": "cama-casal",
+   "nome": "Cama de casal",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 113,
+   "altura": 63,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/cama-casal/cama-casal-a.png",
+    "quarto/cama-casal/cama-casal-b.png",
+    "quarto/cama-casal/cama-casal-c.png",
+    "quarto/cama-casal/cama-casal-d.png"
+   ]
+  },
+  {
+   "id": "beliche",
+   "nome": "Beliche",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 90,
+   "altura": 98,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/beliche/beliche-a.png",
+    "quarto/beliche/beliche-b.png",
+    "quarto/beliche/beliche-c.png",
+    "quarto/beliche/beliche-d.png"
+   ]
+  },
+  {
+   "id": "colchao-chao",
+   "nome": "Colchão no chão",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 82,
+   "altura": 22,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/colchao-chao/colchao-chao-a.png",
+    "quarto/colchao-chao/colchao-chao-b.png",
+    "quarto/colchao-chao/colchao-chao-c.png",
+    "quarto/colchao-chao/colchao-chao-d.png"
+   ]
+  },
+  {
+   "id": "roupeiro",
+   "nome": "Guarda-roupa grande",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 87,
+   "altura": 133,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/roupeiro/roupeiro-a.png",
+    "quarto/roupeiro/roupeiro-b.png",
+    "quarto/roupeiro/roupeiro-c.png",
+    "quarto/roupeiro/roupeiro-d.png"
+   ]
+  },
+  {
+   "id": "comoda",
+   "nome": "Cômoda com espelho",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 58,
+   "altura": 94,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/comoda/comoda-a.png",
+    "quarto/comoda/comoda-b.png",
+    "quarto/comoda/comoda-c.png",
+    "quarto/comoda/comoda-d.png"
+   ]
+  },
+  {
+   "id": "poster",
+   "nome": "Pôster",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 34,
+   "altura": 45,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/poster/poster-a.png",
+    "quarto/poster/poster-b.png",
+    "quarto/poster/poster-c.png",
+    "quarto/poster/poster-d.png"
+   ]
+  },
+  {
+   "id": "escrivaninha",
+   "nome": "Mesa com computador",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 68,
+   "altura": 68,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "quarto/escrivaninha/escrivaninha-a.png",
+    "quarto/escrivaninha/escrivaninha-b.png",
+    "quarto/escrivaninha/escrivaninha-c.png",
+    "quarto/escrivaninha/escrivaninha-d.png"
+   ]
+  },
+  {
+   "id": "arara",
+   "nome": "Arara de roupa",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 72,
+   "altura": 72,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/arara/arara-a.png",
+    "quarto/arara/arara-b.png",
+    "quarto/arara/arara-c.png",
+    "quarto/arara/arara-d.png"
+   ]
+  },
+  {
+   "id": "berco",
+   "nome": "Berço",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 60,
+   "altura": 52,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/berco/berco-a.png",
+    "quarto/berco/berco-b.png",
+    "quarto/berco/berco-c.png",
+    "quarto/berco/berco-d.png"
+   ]
+  },
+  {
+   "id": "mala",
+   "nome": "Mala feita às pressas",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 41,
+   "altura": 29,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "quarto/mala/mala-a.png",
+    "quarto/mala/mala-b.png",
+    "quarto/mala/mala-c.png",
+    "quarto/mala/mala-d.png"
+   ]
+  },
+  {
+   "id": "ventilador-coluna",
+   "nome": "Ventilador de coluna",
+   "categoria": "quarto",
+   "aba": "QUARTO",
+   "largura": 33,
+   "altura": 84,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "quarto/ventilador-coluna/ventilador-coluna-a.png",
+    "quarto/ventilador-coluna/ventilador-coluna-b.png",
+    "quarto/ventilador-coluna/ventilador-coluna-c.png",
+    "quarto/ventilador-coluna/ventilador-coluna-d.png"
+   ]
+  },
+  {
+   "id": "privada",
+   "nome": "Vaso sanitário",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 40,
+   "altura": 52,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/privada/privada-a.png",
+    "banho/privada/privada-b.png",
+    "banho/privada/privada-c.png",
+    "banho/privada/privada-d.png"
+   ]
+  },
+  {
+   "id": "pia-coluna",
+   "nome": "Pia de coluna",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 38,
+   "altura": 59,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/pia-coluna/pia-coluna-a.png",
+    "banho/pia-coluna/pia-coluna-b.png",
+    "banho/pia-coluna/pia-coluna-c.png",
+    "banho/pia-coluna/pia-coluna-d.png"
+   ]
+  },
+  {
+   "id": "espelho-banho",
+   "nome": "Espelho com armarinho",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 36,
+   "altura": 36,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "banho/espelho-banho/espelho-banho-a.png",
+    "banho/espelho-banho/espelho-banho-b.png",
+    "banho/espelho-banho/espelho-banho-c.png",
+    "banho/espelho-banho/espelho-banho-d.png"
+   ]
+  },
+  {
+   "id": "box-banho",
+   "nome": "Box com chuveiro",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 68,
+   "altura": 129,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/box-banho/box-banho-a.png",
+    "banho/box-banho/box-banho-b.png",
+    "banho/box-banho/box-banho-c.png",
+    "banho/box-banho/box-banho-d.png"
+   ]
+  },
+  {
+   "id": "toalheiro",
+   "nome": "Toalha pendurada",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 34,
+   "altura": 42,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/toalheiro/toalheiro-a.png",
+    "banho/toalheiro/toalheiro-b.png",
+    "banho/toalheiro/toalheiro-c.png",
+    "banho/toalheiro/toalheiro-d.png"
+   ]
+  },
+  {
+   "id": "tanquinho",
+   "nome": "Tanquinho",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 41,
+   "altura": 53,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/tanquinho/tanquinho-a.png",
+    "banho/tanquinho/tanquinho-b.png",
+    "banho/tanquinho/tanquinho-c.png",
+    "banho/tanquinho/tanquinho-d.png"
+   ]
+  },
+  {
+   "id": "lava-frontal",
+   "nome": "Máquina de lavar frontal",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 45,
+   "altura": 66,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "banho/lava-frontal/lava-frontal-a.png",
+    "banho/lava-frontal/lava-frontal-b.png",
+    "banho/lava-frontal/lava-frontal-c.png",
+    "banho/lava-frontal/lava-frontal-d.png"
+   ]
+  },
+  {
+   "id": "varal-chao",
+   "nome": "Varal de chão",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 71,
+   "altura": 48,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/varal-chao/varal-chao-a.png",
+    "banho/varal-chao/varal-chao-b.png",
+    "banho/varal-chao/varal-chao-c.png",
+    "banho/varal-chao/varal-chao-d.png"
+   ]
+  },
+  {
+   "id": "tabua-passar",
+   "nome": "Tábua de passar",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 66,
+   "altura": 56,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/tabua-passar/tabua-passar-a.png",
+    "banho/tabua-passar/tabua-passar-b.png",
+    "banho/tabua-passar/tabua-passar-c.png",
+    "banho/tabua-passar/tabua-passar-d.png"
+   ]
+  },
+  {
+   "id": "limpeza",
+   "nome": "Prateleira de limpeza",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 60,
+   "altura": 30,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "banho/limpeza/limpeza-a.png",
+    "banho/limpeza/limpeza-b.png",
+    "banho/limpeza/limpeza-c.png",
+    "banho/limpeza/limpeza-d.png"
+   ]
+  },
+  {
+   "id": "vassouras",
+   "nome": "Vassoura, rodo e balde",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 48,
+   "altura": 76,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "banho/vassouras/vassouras-a.png",
+    "banho/vassouras/vassouras-b.png",
+    "banho/vassouras/vassouras-c.png",
+    "banho/vassouras/vassouras-d.png"
+   ]
+  },
+  {
+   "id": "cesto-roupa",
+   "nome": "Cesto de roupa suja",
+   "categoria": "banho",
+   "aba": "BANHEIRO E ÁREA",
+   "largura": 30,
+   "altura": 38,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "banho/cesto-roupa/cesto-roupa-a.png",
+    "banho/cesto-roupa/cesto-roupa-b.png",
+    "banho/cesto-roupa/cesto-roupa-c.png",
+    "banho/cesto-roupa/cesto-roupa-d.png"
+   ]
+  },
+  {
+   "id": "parede-bebidas",
+   "nome": "Parede de bebidas",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 93,
+   "altura": 124,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "versão"
+   ],
+   "uso": "Encoste várias para fechar a parede inteira.",
+   "arquivos": [
+    "adega/parede-bebidas/parede-bebidas-a.png",
+    "adega/parede-bebidas/parede-bebidas-b.png",
+    "adega/parede-bebidas/parede-bebidas-c.png",
+    "adega/parede-bebidas/parede-bebidas-d.png"
+   ]
+  },
+  {
+   "id": "geladeira-dupla",
+   "nome": "Geladeira de duas portas",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 80,
+   "altura": 106,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/geladeira-dupla/geladeira-dupla-a.png",
+    "adega/geladeira-dupla/geladeira-dupla-b.png",
+    "adega/geladeira-dupla/geladeira-dupla-c.png",
+    "adega/geladeira-dupla/geladeira-dupla-d.png"
+   ]
+  },
+  {
+   "id": "ilha-gelo",
+   "nome": "Ilha de gelo com bebidas",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 90,
+   "altura": 55,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/ilha-gelo/ilha-gelo-a.png",
+    "adega/ilha-gelo/ilha-gelo-b.png",
+    "adega/ilha-gelo/ilha-gelo-c.png",
+    "adega/ilha-gelo/ilha-gelo-d.png"
+   ]
+  },
+  {
+   "id": "balcao-adega",
+   "nome": "Balcão com LED",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 123,
+   "altura": 52,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/balcao-adega/balcao-adega-a.png",
+    "adega/balcao-adega/balcao-adega-b.png",
+    "adega/balcao-adega/balcao-adega-c.png",
+    "adega/balcao-adega/balcao-adega-d.png"
+   ]
+  },
+  {
+   "id": "caixa-pdv",
+   "nome": "Caixa com maquininha",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 53,
+   "altura": 32,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "adega/caixa-pdv/caixa-pdv-a.png",
+    "adega/caixa-pdv/caixa-pdv-b.png",
+    "adega/caixa-pdv/caixa-pdv-c.png",
+    "adega/caixa-pdv/caixa-pdv-d.png"
+   ]
+  },
+  {
+   "id": "fardos",
+   "nome": "Pilha de fardos",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 75,
+   "altura": 65,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "adega/fardos/fardos-a.png",
+    "adega/fardos/fardos-b.png",
+    "adega/fardos/fardos-c.png",
+    "adega/fardos/fardos-d.png"
+   ]
+  },
+  {
+   "id": "barril-chopp",
+   "nome": "Barril de chopp",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 30,
+   "altura": 48,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "adega/barril-chopp/barril-chopp-a.png",
+    "adega/barril-chopp/barril-chopp-b.png",
+    "adega/barril-chopp/barril-chopp-c.png",
+    "adega/barril-chopp/barril-chopp-d.png"
+   ]
+  },
+  {
+   "id": "chopeira",
+   "nome": "Chopeira",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 40,
+   "altura": 47,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/chopeira/chopeira-a.png",
+    "adega/chopeira/chopeira-b.png",
+    "adega/chopeira/chopeira-c.png",
+    "adega/chopeira/chopeira-d.png"
+   ]
+  },
+  {
+   "id": "luminoso-bebida",
+   "nome": "Luminoso de bebida",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 116,
+   "altura": 36,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/luminoso-bebida/luminoso-bebida-a.png",
+    "adega/luminoso-bebida/luminoso-bebida-b.png",
+    "adega/luminoso-bebida/luminoso-bebida-c.png",
+    "adega/luminoso-bebida/luminoso-bebida-d.png"
+   ]
+  },
+  {
+   "id": "copos-teto",
+   "nome": "Porta-copos de teto",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 82,
+   "altura": 38,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/copos-teto/copos-teto-a.png",
+    "adega/copos-teto/copos-teto-b.png",
+    "adega/copos-teto/copos-teto-c.png",
+    "adega/copos-teto/copos-teto-d.png"
+   ]
+  },
+  {
+   "id": "mesa-bistro",
+   "nome": "Mesa alta de barril",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 44,
+   "altura": 64,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "adega/mesa-bistro/mesa-bistro-a.png",
+    "adega/mesa-bistro/mesa-bistro-b.png",
+    "adega/mesa-bistro/mesa-bistro-c.png",
+    "adega/mesa-bistro/mesa-bistro-d.png"
+   ]
+  },
+  {
+   "id": "banqueta-alta",
+   "nome": "Banqueta alta",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 25,
+   "altura": 45,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/banqueta-alta/banqueta-alta-a.png",
+    "adega/banqueta-alta/banqueta-alta-b.png",
+    "adega/banqueta-alta/banqueta-alta-c.png",
+    "adega/banqueta-alta/banqueta-alta-d.png"
+   ]
+  },
+  {
+   "id": "painel-ripado",
+   "nome": "Painel ripado",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 120,
+   "altura": 107,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/painel-ripado/painel-ripado-a.png",
+    "adega/painel-ripado/painel-ripado-b.png",
+    "adega/painel-ripado/painel-ripado-c.png",
+    "adega/painel-ripado/painel-ripado-d.png"
+   ]
+  },
+  {
+   "id": "grade-balcao",
+   "nome": "Grade de segurança do balcão",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 123,
+   "altura": 82,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/grade-balcao/grade-balcao-a.png",
+    "adega/grade-balcao/grade-balcao-b.png",
+    "adega/grade-balcao/grade-balcao-c.png",
+    "adega/grade-balcao/grade-balcao-d.png"
+   ]
+  },
+  {
+   "id": "tv-jogo",
+   "nome": "TV do jogo no canto",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 58,
+   "altura": 48,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "adega/tv-jogo/tv-jogo-a.png",
+    "adega/tv-jogo/tv-jogo-b.png",
+    "adega/tv-jogo/tv-jogo-c.png",
+    "adega/tv-jogo/tv-jogo-d.png"
+   ]
+  },
+  {
+   "id": "quadro-fiado",
+   "nome": "Placa do fiado",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 67,
+   "altura": 34,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/quadro-fiado/quadro-fiado-a.png",
+    "adega/quadro-fiado/quadro-fiado-b.png",
+    "adega/quadro-fiado/quadro-fiado-c.png",
+    "adega/quadro-fiado/quadro-fiado-d.png"
+   ]
+  },
+  {
+   "id": "vitrine-doces",
+   "nome": "Vitrine de doces",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 60,
+   "altura": 46,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "adega/vitrine-doces/vitrine-doces-a.png",
+    "adega/vitrine-doces/vitrine-doces-b.png",
+    "adega/vitrine-doces/vitrine-doces-c.png",
+    "adega/vitrine-doces/vitrine-doces-d.png"
+   ]
+  },
+  {
+   "id": "engradado-vazio",
+   "nome": "Engradados de garrafa vazia",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 46,
+   "altura": 66,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/engradado-vazio/engradado-vazio-a.png",
+    "adega/engradado-vazio/engradado-vazio-b.png",
+    "adega/engradado-vazio/engradado-vazio-c.png",
+    "adega/engradado-vazio/engradado-vazio-d.png"
+   ]
+  },
+  {
+   "id": "geladeira-energetico",
+   "nome": "Geladeira de energético",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 30,
+   "altura": 70,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/geladeira-energetico/geladeira-energetico-a.png",
+    "adega/geladeira-energetico/geladeira-energetico-b.png",
+    "adega/geladeira-energetico/geladeira-energetico-c.png",
+    "adega/geladeira-energetico/geladeira-energetico-d.png"
+   ]
+  },
+  {
+   "id": "sofa-capitone",
+   "nome": "Sofá de camarote",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 116,
+   "altura": 56,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "adega/sofa-capitone/sofa-capitone-a.png",
+    "adega/sofa-capitone/sofa-capitone-b.png",
+    "adega/sofa-capitone/sofa-capitone-c.png",
+    "adega/sofa-capitone/sofa-capitone-d.png"
+   ]
+  },
+  {
+   "id": "frigobar-balde",
+   "nome": "Balde de gelo com garrafa",
+   "categoria": "adega",
+   "aba": "ADEGA",
+   "largura": 23,
+   "altura": 35,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "adega/frigobar-balde/frigobar-balde-a.png",
+    "adega/frigobar-balde/frigobar-balde-b.png",
+    "adega/frigobar-balde/frigobar-balde-c.png",
+    "adega/frigobar-balde/frigobar-balde-d.png"
+   ]
+  },
+  {
+   "id": "paredao-gigante",
+   "nome": "Paredão gigante",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 187,
+   "altura": 202,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor",
+    "texto"
+   ],
+   "uso": "Largura livre: cada coluna a mais entra inteira.",
+   "arquivos": [
+    "fluxo/paredao-gigante/paredao-gigante-a.png",
+    "fluxo/paredao-gigante/paredao-gigante-b.png",
+    "fluxo/paredao-gigante/paredao-gigante-c.png",
+    "fluxo/paredao-gigante/paredao-gigante-d.png"
+   ]
+  },
+  {
+   "id": "caixa-sub",
+   "nome": "Caixa de grave",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 50,
+   "altura": 52,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "fluxo/caixa-sub/caixa-sub-a.png",
+    "fluxo/caixa-sub/caixa-sub-b.png",
+    "fluxo/caixa-sub/caixa-sub-c.png",
+    "fluxo/caixa-sub/caixa-sub-d.png"
+   ]
+  },
+  {
+   "id": "torre-som",
+   "nome": "Torre de som em tripé",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 32,
+   "altura": 114,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "fluxo/torre-som/torre-som-a.png",
+    "fluxo/torre-som/torre-som-b.png",
+    "fluxo/torre-som/torre-som-c.png",
+    "fluxo/torre-som/torre-som-d.png"
+   ]
+  },
+  {
+   "id": "mesa-dj",
+   "nome": "Mesa do DJ",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 94,
+   "altura": 72,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/mesa-dj/mesa-dj-a.png",
+    "fluxo/mesa-dj/mesa-dj-b.png",
+    "fluxo/mesa-dj/mesa-dj-c.png",
+    "fluxo/mesa-dj/mesa-dj-d.png"
+   ]
+  },
+  {
+   "id": "canhao-luz",
+   "nome": "Canhão de luz",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 24,
+   "altura": 41,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/canhao-luz/canhao-luz-a.png",
+    "fluxo/canhao-luz/canhao-luz-b.png",
+    "fluxo/canhao-luz/canhao-luz-c.png",
+    "fluxo/canhao-luz/canhao-luz-d.png"
+   ]
+  },
+  {
+   "id": "strobo-tripe",
+   "nome": "Tripé de luzes",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 62,
+   "altura": 112,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "fluxo/strobo-tripe/strobo-tripe-a.png",
+    "fluxo/strobo-tripe/strobo-tripe-b.png",
+    "fluxo/strobo-tripe/strobo-tripe-c.png",
+    "fluxo/strobo-tripe/strobo-tripe-d.png"
+   ]
+  },
+  {
+   "id": "telao",
+   "nome": "Telão de LED",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 132,
+   "altura": 80,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/telao/telao-a.png",
+    "fluxo/telao/telao-b.png",
+    "fluxo/telao/telao-c.png",
+    "fluxo/telao/telao-d.png"
+   ]
+  },
+  {
+   "id": "trelica-luz",
+   "nome": "Treliça com refletores",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 207,
+   "altura": 38,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/trelica-luz/trelica-luz-a.png",
+    "fluxo/trelica-luz/trelica-luz-b.png",
+    "fluxo/trelica-luz/trelica-luz-c.png",
+    "fluxo/trelica-luz/trelica-luz-d.png"
+   ]
+  },
+  {
+   "id": "tenda-fluxo",
+   "nome": "Tenda do fluxo",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 154,
+   "altura": 134,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/tenda-fluxo/tenda-fluxo-a.png",
+    "fluxo/tenda-fluxo/tenda-fluxo-b.png",
+    "fluxo/tenda-fluxo/tenda-fluxo-c.png",
+    "fluxo/tenda-fluxo/tenda-fluxo-d.png"
+   ]
+  },
+  {
+   "id": "palco",
+   "nome": "Palco praticável",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 182,
+   "altura": 42,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/palco/palco-a.png",
+    "fluxo/palco/palco-b.png",
+    "fluxo/palco/palco-c.png",
+    "fluxo/palco/palco-d.png"
+   ]
+  },
+  {
+   "id": "grade-contencao",
+   "nome": "Grade de contenção",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 154,
+   "altura": 46,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/grade-contencao/grade-contencao-a.png",
+    "fluxo/grade-contencao/grade-contencao-b.png",
+    "fluxo/grade-contencao/grade-contencao-c.png",
+    "fluxo/grade-contencao/grade-contencao-d.png"
+   ]
+  },
+  {
+   "id": "isopor",
+   "nome": "Isopor de bebida",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 46,
+   "altura": 40,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "fluxo/isopor/isopor-a.png",
+    "fluxo/isopor/isopor-b.png",
+    "fluxo/isopor/isopor-c.png",
+    "fluxo/isopor/isopor-d.png"
+   ]
+  },
+  {
+   "id": "bar-caixote",
+   "nome": "Bar de caixote e tábua",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 123,
+   "altura": 65,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/bar-caixote/bar-caixote-a.png",
+    "fluxo/bar-caixote/bar-caixote-b.png",
+    "fluxo/bar-caixote/bar-caixote-c.png",
+    "fluxo/bar-caixote/bar-caixote-d.png"
+   ]
+  },
+  {
+   "id": "copos-chao",
+   "nome": "Copos e latas no chão",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 99,
+   "altura": 9,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/copos-chao/copos-chao-a.png",
+    "fluxo/copos-chao/copos-chao-b.png",
+    "fluxo/copos-chao/copos-chao-c.png",
+    "fluxo/copos-chao/copos-chao-d.png"
+   ]
+  },
+  {
+   "id": "faixa-baile",
+   "nome": "Faixa do baile",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 172,
+   "altura": 34,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fluxo/faixa-baile/faixa-baile-a.png",
+    "fluxo/faixa-baile/faixa-baile-b.png",
+    "fluxo/faixa-baile/faixa-baile-c.png",
+    "fluxo/faixa-baile/faixa-baile-d.png"
+   ]
+  },
+  {
+   "id": "carrinho-churros",
+   "nome": "Carrinho de churros",
+   "categoria": "fluxo",
+   "aba": "FLUXO E SOM",
+   "largura": 85,
+   "altura": 103,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "fluxo/carrinho-churros/carrinho-churros-a.png",
+    "fluxo/carrinho-churros/carrinho-churros-b.png",
+    "fluxo/carrinho-churros/carrinho-churros-c.png",
+    "fluxo/carrinho-churros/carrinho-churros-d.png"
+   ]
+  },
+  {
+   "id": "carro-som",
+   "nome": "Carro com porta-malas de som",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 152,
+   "altura": 75,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/carro-som/carro-som-a.png",
+    "roda/carro-som/carro-som-b.png",
+    "roda/carro-som/carro-som-c.png",
+    "roda/carro-som/carro-som-d.png"
+   ]
+  },
+  {
+   "id": "carro-rebaixado",
+   "nome": "Carro rebaixado",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 146,
+   "altura": 52,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/carro-rebaixado/carro-rebaixado-a.png",
+    "roda/carro-rebaixado/carro-rebaixado-b.png",
+    "roda/carro-rebaixado/carro-rebaixado-c.png",
+    "roda/carro-rebaixado/carro-rebaixado-d.png"
+   ]
+  },
+  {
+   "id": "carro-hatch",
+   "nome": "Carrinho popular",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 116,
+   "altura": 62,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/carro-hatch/carro-hatch-a.png",
+    "roda/carro-hatch/carro-hatch-b.png",
+    "roda/carro-hatch/carro-hatch-c.png",
+    "roda/carro-hatch/carro-hatch-d.png"
+   ]
+  },
+  {
+   "id": "kombi-lanche",
+   "nome": "Perua do lanche",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 140,
+   "altura": 89,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/kombi-lanche/kombi-lanche-a.png",
+    "roda/kombi-lanche/kombi-lanche-b.png",
+    "roda/kombi-lanche/kombi-lanche-c.png",
+    "roda/kombi-lanche/kombi-lanche-d.png"
+   ]
+  },
+  {
+   "id": "moto-esporte",
+   "nome": "Moto esportiva",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 81,
+   "altura": 56,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/moto-esporte/moto-esporte-a.png",
+    "roda/moto-esporte/moto-esporte-b.png",
+    "roda/moto-esporte/moto-esporte-c.png",
+    "roda/moto-esporte/moto-esporte-d.png"
+   ]
+  },
+  {
+   "id": "moto-trabalho",
+   "nome": "Moto de entrega",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 88,
+   "altura": 71,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/moto-trabalho/moto-trabalho-a.png",
+    "roda/moto-trabalho/moto-trabalho-b.png",
+    "roda/moto-trabalho/moto-trabalho-c.png",
+    "roda/moto-trabalho/moto-trabalho-d.png"
+   ]
+  },
+  {
+   "id": "scooter",
+   "nome": "Scooter",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 67,
+   "altura": 54,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/scooter/scooter-a.png",
+    "roda/scooter/scooter-b.png",
+    "roda/scooter/scooter-c.png",
+    "roda/scooter/scooter-d.png"
+   ]
+  },
+  {
+   "id": "moto-grau",
+   "nome": "Moto no grau (estátua do fluxo)",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 80,
+   "altura": 75,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/moto-grau/moto-grau-a.png",
+    "roda/moto-grau/moto-grau-b.png",
+    "roda/moto-grau/moto-grau-c.png",
+    "roda/moto-grau/moto-grau-d.png"
+   ]
+  },
+  {
+   "id": "moto-desmontada",
+   "nome": "Moto na manutenção",
+   "categoria": "roda",
+   "aba": "CARROS E MOTOS",
+   "largura": 118,
+   "altura": 47,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "roda/moto-desmontada/moto-desmontada-a.png",
+    "roda/moto-desmontada/moto-desmontada-b.png",
+    "roda/moto-desmontada/moto-desmontada-c.png",
+    "roda/moto-desmontada/moto-desmontada-d.png"
+   ]
+  },
+  {
+   "id": "trave",
+   "nome": "Trave com rede",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 122,
+   "altura": 76,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/trave/trave-a.png",
+    "esporte/trave/trave-b.png",
+    "esporte/trave/trave-c.png",
+    "esporte/trave/trave-d.png"
+   ]
+  },
+  {
+   "id": "arquibancada",
+   "nome": "Arquibancada de concreto",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 202,
+   "altura": 60,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/arquibancada/arquibancada-a.png",
+    "esporte/arquibancada/arquibancada-b.png",
+    "esporte/arquibancada/arquibancada-c.png",
+    "esporte/arquibancada/arquibancada-d.png"
+   ]
+  },
+  {
+   "id": "placar",
+   "nome": "Placar da várzea",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 90,
+   "altura": 124,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/placar/placar-a.png",
+    "esporte/placar/placar-b.png",
+    "esporte/placar/placar-c.png",
+    "esporte/placar/placar-d.png"
+   ]
+  },
+  {
+   "id": "refletor-quadra",
+   "nome": "Refletor da quadra",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 48,
+   "altura": 212,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/refletor-quadra/refletor-quadra-a.png",
+    "esporte/refletor-quadra/refletor-quadra-b.png",
+    "esporte/refletor-quadra/refletor-quadra-c.png",
+    "esporte/refletor-quadra/refletor-quadra-d.png"
+   ]
+  },
+  {
+   "id": "cesta-basquete",
+   "nome": "Tabela de basquete",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 48,
+   "altura": 138,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/cesta-basquete/cesta-basquete-a.png",
+    "esporte/cesta-basquete/cesta-basquete-b.png",
+    "esporte/cesta-basquete/cesta-basquete-c.png",
+    "esporte/cesta-basquete/cesta-basquete-d.png"
+   ]
+  },
+  {
+   "id": "rede-volei",
+   "nome": "Rede de vôlei",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 153,
+   "altura": 98,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/rede-volei/rede-volei-a.png",
+    "esporte/rede-volei/rede-volei-b.png",
+    "esporte/rede-volei/rede-volei-c.png",
+    "esporte/rede-volei/rede-volei-d.png"
+   ]
+  },
+  {
+   "id": "banco-reserva",
+   "nome": "Banco de reservas",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 114,
+   "altura": 72,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/banco-reserva/banco-reserva-a.png",
+    "esporte/banco-reserva/banco-reserva-b.png",
+    "esporte/banco-reserva/banco-reserva-c.png",
+    "esporte/banco-reserva/banco-reserva-d.png"
+   ]
+  },
+  {
+   "id": "saco-pancada",
+   "nome": "Saco de pancada",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 22,
+   "altura": 80,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/saco-pancada/saco-pancada-a.png",
+    "esporte/saco-pancada/saco-pancada-b.png",
+    "esporte/saco-pancada/saco-pancada-c.png",
+    "esporte/saco-pancada/saco-pancada-d.png"
+   ]
+  },
+  {
+   "id": "barra-fixa",
+   "nome": "Barra fixa e paralela",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 94,
+   "altura": 104,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/barra-fixa/barra-fixa-a.png",
+    "esporte/barra-fixa/barra-fixa-b.png",
+    "esporte/barra-fixa/barra-fixa-c.png",
+    "esporte/barra-fixa/barra-fixa-d.png"
+   ]
+  },
+  {
+   "id": "supino",
+   "nome": "Supino de concreto",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 76,
+   "altura": 66,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/supino/supino-a.png",
+    "esporte/supino/supino-b.png",
+    "esporte/supino/supino-c.png",
+    "esporte/supino/supino-d.png"
+   ]
+  },
+  {
+   "id": "halteres",
+   "nome": "Rack de halteres",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 66,
+   "altura": 49,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/halteres/halteres-a.png",
+    "esporte/halteres/halteres-b.png",
+    "esporte/halteres/halteres-c.png",
+    "esporte/halteres/halteres-d.png"
+   ]
+  },
+  {
+   "id": "ping-pong",
+   "nome": "Mesa de pingue-pongue",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 101,
+   "altura": 45,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/ping-pong/ping-pong-a.png",
+    "esporte/ping-pong/ping-pong-b.png",
+    "esporte/ping-pong/ping-pong-c.png",
+    "esporte/ping-pong/ping-pong-d.png"
+   ]
+  },
+  {
+   "id": "pebolim",
+   "nome": "Pebolim",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 75,
+   "altura": 53,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/pebolim/pebolim-a.png",
+    "esporte/pebolim/pebolim-b.png",
+    "esporte/pebolim/pebolim-c.png",
+    "esporte/pebolim/pebolim-d.png"
+   ]
+  },
+  {
+   "id": "escorregador",
+   "nome": "Escorregador",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 101,
+   "altura": 88,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/escorregador/escorregador-a.png",
+    "esporte/escorregador/escorregador-b.png",
+    "esporte/escorregador/escorregador-c.png",
+    "esporte/escorregador/escorregador-d.png"
+   ]
+  },
+  {
+   "id": "gangorra",
+   "nome": "Gangorra",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 93,
+   "altura": 48,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/gangorra/gangorra-a.png",
+    "esporte/gangorra/gangorra-b.png",
+    "esporte/gangorra/gangorra-c.png",
+    "esporte/gangorra/gangorra-d.png"
+   ]
+  },
+  {
+   "id": "gira-gira",
+   "nome": "Gira-gira",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 70,
+   "altura": 46,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/gira-gira/gira-gira-a.png",
+    "esporte/gira-gira/gira-gira-b.png",
+    "esporte/gira-gira/gira-gira-c.png",
+    "esporte/gira-gira/gira-gira-d.png"
+   ]
+  },
+  {
+   "id": "rampa-skate",
+   "nome": "Rampa de skate",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 113,
+   "altura": 64,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/rampa-skate/rampa-skate-a.png",
+    "esporte/rampa-skate/rampa-skate-b.png",
+    "esporte/rampa-skate/rampa-skate-c.png",
+    "esporte/rampa-skate/rampa-skate-d.png"
+   ]
+  },
+  {
+   "id": "bebedouro-praca",
+   "nome": "Bebedouro de praça",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 27,
+   "altura": 53,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/bebedouro-praca/bebedouro-praca-a.png",
+    "esporte/bebedouro-praca/bebedouro-praca-b.png",
+    "esporte/bebedouro-praca/bebedouro-praca-c.png",
+    "esporte/bebedouro-praca/bebedouro-praca-d.png"
+   ]
+  },
+  {
+   "id": "cones-treino",
+   "nome": "Cones de treino",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 89,
+   "altura": 17,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/cones-treino/cones-treino-a.png",
+    "esporte/cones-treino/cones-treino-b.png",
+    "esporte/cones-treino/cones-treino-c.png",
+    "esporte/cones-treino/cones-treino-d.png"
+   ]
+  },
+  {
+   "id": "escanteio",
+   "nome": "Bandeirinha de escanteio",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 19,
+   "altura": 50,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/escanteio/escanteio-a.png",
+    "esporte/escanteio/escanteio-b.png",
+    "esporte/escanteio/escanteio-c.png",
+    "esporte/escanteio/escanteio-d.png"
+   ]
+  },
+  {
+   "id": "camisas-varal",
+   "nome": "Uniforme no varal",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 134,
+   "altura": 36,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "esporte/camisas-varal/camisas-varal-a.png",
+    "esporte/camisas-varal/camisas-varal-b.png",
+    "esporte/camisas-varal/camisas-varal-c.png",
+    "esporte/camisas-varal/camisas-varal-d.png"
+   ]
+  },
+  {
+   "id": "trofeu-varzea",
+   "nome": "Troféu da várzea",
+   "categoria": "esporte",
+   "aba": "ESPORTE E LAZER",
+   "largura": 26,
+   "altura": 35,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "esporte/trofeu-varzea/trofeu-varzea-a.png",
+    "esporte/trofeu-varzea/trofeu-varzea-b.png",
+    "esporte/trofeu-varzea/trofeu-varzea-c.png",
+    "esporte/trofeu-varzea/trofeu-varzea-d.png"
+   ]
+  },
+  {
+   "id": "v-fumaca",
+   "nome": "Fumaça subindo",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 31,
+   "altura": 56,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "Ponha na boca de chaminé, tambor ou entulho. Sobe a partir do ponto.",
+   "arquivos": [
+    "viva/v-fumaca/v-fumaca-a.png",
+    "viva/v-fumaca/v-fumaca-b.png",
+    "viva/v-fumaca/v-fumaca-c.png",
+    "viva/v-fumaca/v-fumaca-d.png"
+   ]
+  },
+  {
+   "id": "v-vapor",
+   "nome": "Vapor do bueiro",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 24,
+   "altura": 49,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-vapor/v-vapor-a.png",
+    "viva/v-vapor/v-vapor-b.png",
+    "viva/v-vapor/v-vapor-c.png",
+    "viva/v-vapor/v-vapor-d.png"
+   ]
+  },
+  {
+   "id": "v-fogo",
+   "nome": "Fogo",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 26,
+   "altura": 46,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura"
+   ],
+   "uso": "Largura e altura livres. Só enfeite: não queima ninguém.",
+   "arquivos": [
+    "viva/v-fogo/v-fogo-a.png",
+    "viva/v-fogo/v-fogo-b.png",
+    "viva/v-fogo/v-fogo-c.png",
+    "viva/v-fogo/v-fogo-d.png"
+   ]
+  },
+  {
+   "id": "v-tambor-fogo",
+   "nome": "Tambor com fogo",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 30,
+   "altura": 70,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-tambor-fogo/v-tambor-fogo-a.png",
+    "viva/v-tambor-fogo/v-tambor-fogo-b.png",
+    "viva/v-tambor-fogo/v-tambor-fogo-c.png",
+    "viva/v-tambor-fogo/v-tambor-fogo-d.png"
+   ]
+  },
+  {
+   "id": "v-fogueira",
+   "nome": "Fogueira de tábua",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 47,
+   "altura": 52,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-fogueira/v-fogueira-a.png",
+    "viva/v-fogueira/v-fogueira-b.png",
+    "viva/v-fogueira/v-fogueira-c.png",
+    "viva/v-fogueira/v-fogueira-d.png"
+   ]
+  },
+  {
+   "id": "v-luz-piscando",
+   "nome": "Lâmpada falhando",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 7,
+   "altura": 21,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-luz-piscando/v-luz-piscando-a.png",
+    "viva/v-luz-piscando/v-luz-piscando-b.png",
+    "viva/v-luz-piscando/v-luz-piscando-c.png",
+    "viva/v-luz-piscando/v-luz-piscando-d.png"
+   ]
+  },
+  {
+   "id": "v-faisca",
+   "nome": "Fio soltando faísca",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 51,
+   "altura": 84,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-faisca/v-faisca-a.png",
+    "viva/v-faisca/v-faisca-b.png",
+    "viva/v-faisca/v-faisca-c.png",
+    "viva/v-faisca/v-faisca-d.png"
+   ]
+  },
+  {
+   "id": "v-fio-balanca",
+   "nome": "Fio balançando",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 199,
+   "altura": 27,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-fio-balanca/v-fio-balanca-a.png",
+    "viva/v-fio-balanca/v-fio-balanca-b.png",
+    "viva/v-fio-balanca/v-fio-balanca-c.png",
+    "viva/v-fio-balanca/v-fio-balanca-d.png"
+   ]
+  },
+  {
+   "id": "v-poeira",
+   "nome": "Poeira no ar",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 159,
+   "altura": 117,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-poeira/v-poeira-a.png",
+    "viva/v-poeira/v-poeira-b.png",
+    "viva/v-poeira/v-poeira-c.png",
+    "viva/v-poeira/v-poeira-d.png"
+   ]
+  },
+  {
+   "id": "v-goteira",
+   "nome": "Goteira com poça",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 23,
+   "altura": 162,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "altura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-goteira/v-goteira-a.png",
+    "viva/v-goteira/v-goteira-b.png",
+    "viva/v-goteira/v-goteira-c.png",
+    "viva/v-goteira/v-goteira-d.png"
+   ]
+  },
+  {
+   "id": "v-cano-vazando",
+   "nome": "Cano estourado",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 60,
+   "altura": 82,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "altura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-cano-vazando/v-cano-vazando-a.png",
+    "viva/v-cano-vazando/v-cano-vazando-b.png",
+    "viva/v-cano-vazando/v-cano-vazando-c.png",
+    "viva/v-cano-vazando/v-cano-vazando-d.png"
+   ]
+  },
+  {
+   "id": "v-moscas",
+   "nome": "Moscas no lixo",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 26,
+   "altura": 20,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-moscas/v-moscas-a.png",
+    "viva/v-moscas/v-moscas-b.png",
+    "viva/v-moscas/v-moscas-c.png",
+    "viva/v-moscas/v-moscas-d.png"
+   ]
+  },
+  {
+   "id": "v-papel",
+   "nome": "Papel voando",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 330,
+   "altura": 24,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-papel/v-papel-a.png",
+    "viva/v-papel/v-papel-b.png",
+    "viva/v-papel/v-papel-c.png",
+    "viva/v-papel/v-papel-d.png"
+   ]
+  },
+  {
+   "id": "v-neblina",
+   "nome": "Neblina no chão",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 405,
+   "altura": 24,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-neblina/v-neblina-a.png",
+    "viva/v-neblina/v-neblina-b.png",
+    "viva/v-neblina/v-neblina-c.png",
+    "viva/v-neblina/v-neblina-d.png"
+   ]
+  },
+  {
+   "id": "v-giroflex",
+   "nome": "Giroflex",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 36,
+   "altura": 33,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-giroflex/v-giroflex-a.png",
+    "viva/v-giroflex/v-giroflex-b.png",
+    "viva/v-giroflex/v-giroflex-c.png",
+    "viva/v-giroflex/v-giroflex-d.png"
+   ]
+  },
+  {
+   "id": "v-laser",
+   "nome": "Laser do baile",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 242,
+   "altura": 186,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-laser/v-laser-a.png",
+    "viva/v-laser/v-laser-b.png",
+    "viva/v-laser/v-laser-c.png",
+    "viva/v-laser/v-laser-d.png"
+   ]
+  },
+  {
+   "id": "v-holofote",
+   "nome": "Holofote girando",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 165,
+   "altura": 186,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-holofote/v-holofote-a.png",
+    "viva/v-holofote/v-holofote-b.png",
+    "viva/v-holofote/v-holofote-c.png",
+    "viva/v-holofote/v-holofote-d.png"
+   ]
+  },
+  {
+   "id": "v-roupa-vento",
+   "nome": "Varal ao vento",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 160,
+   "altura": 39,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-roupa-vento/v-roupa-vento-a.png",
+    "viva/v-roupa-vento/v-roupa-vento-b.png",
+    "viva/v-roupa-vento/v-roupa-vento-c.png",
+    "viva/v-roupa-vento/v-roupa-vento-d.png"
+   ]
+  },
+  {
+   "id": "v-bandeira",
+   "nome": "Bandeira ao vento",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 49,
+   "altura": 90,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-bandeira/v-bandeira-a.png",
+    "viva/v-bandeira/v-bandeira-b.png",
+    "viva/v-bandeira/v-bandeira-c.png",
+    "viva/v-bandeira/v-bandeira-d.png"
+   ]
+  },
+  {
+   "id": "v-esporos",
+   "nome": "Esporos do contaminado",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 117,
+   "altura": 58,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "viva/v-esporos/v-esporos-a.png",
+    "viva/v-esporos/v-esporos-b.png",
+    "viva/v-esporos/v-esporos-c.png",
+    "viva/v-esporos/v-esporos-d.png"
+   ]
+  },
+  {
+   "id": "v-tv-chiado",
+   "nome": "TV fora do ar",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 50,
+   "altura": 56,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-tv-chiado/v-tv-chiado-a.png",
+    "viva/v-tv-chiado/v-tv-chiado-b.png",
+    "viva/v-tv-chiado/v-tv-chiado-c.png",
+    "viva/v-tv-chiado/v-tv-chiado-d.png"
+   ]
+  },
+  {
+   "id": "v-ventilador",
+   "nome": "Ventilador de teto girando",
+   "categoria": "viva",
+   "aba": "MOVIMENTO",
+   "largura": 66,
+   "altura": 22,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "viva/v-ventilador/v-ventilador-a.png",
+    "viva/v-ventilador/v-ventilador-b.png",
+    "viva/v-ventilador/v-ventilador-c.png",
+    "viva/v-ventilador/v-ventilador-d.png"
    ]
   }
  ]

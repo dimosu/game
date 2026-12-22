@@ -2417,6 +2417,9 @@ body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
 .fdGrade .mzPeca canvas{max-width:none}
 .fdItem{display:flex;flex-direction:column;gap:7px;border:2px solid var(--line);padding:8px}.fdItem b{font-weight:400;color:var(--hi);font-size:16px}
 @media (max-height:600px),(max-width:980px){.fdAbas{padding:4px;gap:3px;flex-wrap:nowrap;overflow-x:auto;flex:none}#mzScr .fdAbas button{flex:none}.fdNome{font-size:14px}.fdPainel{padding:0 6px 10px}}
+.mzSetor{align-items:center}
+.mzSetor b{flex:0 0 215px;font-weight:400}
+@media (max-width:900px){.mzSetor b{flex-basis:100%}}
 /* botão no menu */
 #mzOpen{position:absolute;left:12px;bottom:88px;z-index:5;font-family:var(--fz);font-size:15px;letter-spacing:.08em;padding:8px 12px;cursor:pointer;background:#1c1824;color:#8be04e;border:2px solid #8be04e;box-shadow:3px 3px 0 #000}
 body.mzOn #mzOpen{display:none}
@@ -43955,7 +43958,7 @@ const MAPA = window.MAPA = (() => {
         if (D.w) o.w = num(i.w, D.wm[0], D.wm[1], D.w);
         if (D.h) o.h = num(i.h, D.hm[0], D.hm[1], D.h);
         if (D.cor) o.cor = cor1(i.cor, D.cor);
-        if (D.cor2 && /^#[0-9a-f]{6}$/i.test(i.cor2)) o.cor2 = i.cor2.toLowerCase();
+        if (D.cor2 && /^#[0-9a-f]{6}$/i.test(i.cor2)) o.cor2 = i.cor2.toLowerCase(); else if (typeof D.cor2 === "string") o.cor2 = D.cor2;
         if (D.txt != null) o.txt = txt(i.txt, D.max || 40, D.txt);
         if (D.linha) { o.dy = num(i.dy, -250, 250, 0); o.bar = num(i.bar, 0, 120, D.bar || 0); }
         if (D.parede && i.fio) o.fio = um(i.fio, chaves(FIOS), "");
@@ -46191,7 +46194,7 @@ const FUNDO = window.FUNDO = (() => {
   };
   // a frente da adega é feita de fachadas: o que é do jogo fica na frente do muro, com posição própria
   const frente = C.adegaRua;
-  C.adegaRua = () => { const s = frente(); const at = (t) => s.itens.filter((q) => q.t === t).pop().x, m = at("muro-chapisco"); s.itens.push({ k: "saida", t: "portao", x: 105 }, { k: "teto", t: "alley", x: s.w - 30 > at("sobrado") + 100 ? s.w - 60 : at("sobrado") }, { k: "loja", x: m - 150 }, { k: "perk", t: "", x: m + 8 }, { k: "arma", t: "shotgun", x: m + 78 }, { k: "perk", t: "", x: m + 150 }); for (const [t, x, o] of [["mesa-plastico", at("adega") - 60], ["cadeira-plastico", at("adega") - 100], ["cavalete", at("adega") + 62, { txt: "CERVA GELADA 5" }], ["moto-trabalho", at("casa-pintada") + 20], ["placa-rua", at("casa-pintada") + 90, { txt: "RUA DO GELO" }]]) { const D = MAPA.O[t], q = { k: "obj", t, x, y: G0, s: 11 }; if (D.cor) q.cor = D.cor; if (D.txt != null) q.txt = D.txt; s.itens.push(Object.assign(q, o)); } return s; };
+  C.adegaRua = () => { const s = frente(); const at = (t) => s.itens.filter((q) => q.t === t).pop().x, m = at("muro-chapisco"); s.itens.push({ k: "saida", t: "portao", x: 105 }, { k: "teto", t: "alley", x: s.w - 30 > at("sobrado") + 100 ? s.w - 60 : at("sobrado") }, { k: "loja", x: m - 150 }, { k: "perk", t: "", x: m + 8 }, { k: "arma", t: "shotgun", x: m + 78 }, { k: "perk", t: "", x: m + 150 }); for (const [t, x, o] of [["mesa-plastico", at("adega") - 60], ["cadeira-plastico", at("adega") - 100], ["cavalete", at("adega") + 62, { txt: "CERVA GELADA 5" }], ["moto-trabalho", at("casa-pintada") + 20], ["placa-rua", at("casa-pintada") - 74, { txt: "RUA DO GELO" }]]) { const D = MAPA.O[t], q = { k: "obj", t, x, y: G0, s: 11 }; if (D.cor) q.cor = D.cor; if (D.txt != null) q.txt = D.txt; s.itens.push(Object.assign(q, o)); } return s; };
 
   // ================================================================ estados
   const solto = (t, x, y, m) => { const D = MAPA.O[t], q = { k: "obj", t, x, y, s: 5 + x % 700 }; for (const c of ["w", "h", "cor", "cor2", "txt"]) if (D[c] != null) q[c] = D[c]; return Object.assign(q, m); };
@@ -47243,7 +47246,7 @@ const FUNDO = window.FUNDO = (() => {
       c.append(h("h4", "", "COMEÇAR DE UM SETOR DA QUEBRADA"));
       const gs = h("div", "mzLinha");
       gs.remove();
-      for (const q of CEN.MAPAS) { const l = h("div", "mzLinha"); l.append(h("b", "", q.nome)); for (const [e, n] of CEN.ESTADOS) l.append(botao(n.toUpperCase(), () => { fechaJ(); if (carrega(q.mapa(e), 1)) diz(q.nome + ". Tudo solto: mude o que quiser."); })); c.append(l); }
+      for (const q of CEN.MAPAS) { const l = h("div", "mzLinha mzSetor"); l.append(h("b", "", q.nome)); for (const [e, n] of CEN.ESTADOS) l.append(botao(n.toUpperCase(), () => { fechaJ(); if (carrega(q.mapa(e), 1)) diz(q.nome + ". Tudo solto: mude o que quiser."); })); c.append(l); }
       c.append(h("h4", "", "COMEÇAR DE UM MAPA DO JOGO"));
       const g = h("div", "mzLinha");
       for (const v of MAPA.VIS) g.append(botao(v.nome, () => { fechaJ(); if (carrega(MAPA.daCampanha(v.id), 1)) diz("Cópia de " + v.nome + ". O mapa original não muda."); }));

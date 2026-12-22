@@ -14,3 +14,6 @@
 .fdGrade .mzPeca canvas{max-width:none}
 .fdItem{display:flex;flex-direction:column;gap:7px;border:2px solid var(--line);padding:8px}.fdItem b{font-weight:400;color:var(--hi);font-size:16px}
 @media (max-height:600px),(max-width:980px){.fdAbas{padding:4px;gap:3px;flex-wrap:nowrap;overflow-x:auto;flex:none}#mzScr .fdAbas button{flex:none}.fdNome{font-size:14px}.fdPainel{padding:0 6px 10px}}
+.mzSetor{align-items:center}
+.mzSetor b{flex:0 0 215px;font-weight:400}
+@media (max-width:900px){.mzSetor b{flex-basis:100%}}

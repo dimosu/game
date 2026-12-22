@@ -22,7 +22,8 @@ rep('    m.criador = autor;\n', '    m.criador = autor;\n    m.fds = FUNDO.grupo
 
 // ---------- editor: a janela FUNDO, o fundo na tela do criador e o céu ----------
 rep('      B.append(campo("Fundo", escolha(MAPA.FUNDOS, s.fundo, (v) => set(() => { s.fundo = v; }))));\n    }', '    }\n    if (MAPA.ehFora(s)) B.append(campo("Fundo", botao(s.fd ? "MEXER NO FUNDO" : "ESCOLHER FUNDO", () => FUNDO.tela.abre(i), "go")));');
-rep('    B.append(campo("Céu e luz", escolha(V, j.visual, set("visual"))));', '    B.append(campo("Luz de", escolha(V, j.visual, set("visual"))), campo("Céu", escolha(FUNDO.CEUS, j.ceu || "", set("ceu"))));');
+const VV = /campo\("Céu e luz", escolha\(VS,/.test(s) ? 'VS' : 'V'; // a v29.56 mudou o nome da lista
+rep('    B.append(campo("Céu e luz", escolha(' + VV + ', j.visual, set("visual"))));', '    B.append(campo("Luz de", escolha(' + VV + ', j.visual, set("visual"))), campo("Céu", escolha(FUNDO.CEUS, j.ceu || "", set("ceu"))));');
 rep('ceu = ARTIMG[E.j.periodo];', 'ceu = FUNDO.folhaCeu(E.j) || ARTIMG[E.j.periodo];');
 rep('    // pontas da rua\n    cx.drawImage(folhaPonta(0)', '    // fundo de cada cômodo, parado, do jeito que aparece com a câmera no meio dele\n    for (const G of m.fds || []) { if (px(G.x1) < 0 || px(G.x0) > W) continue; cx.save(); cx.beginPath(); cx.rect(px(G.x0), y0, (G.x1 - G.x0) * z, VH * z); cx.clip(); cx.translate(0, y0); cx.scale(z, z); FUNDO.faixa(cx, G, E.cam.x, W / z, Math.max(0, G.x0 - E.cam.x), Math.min(W / z, G.x1 - E.cam.x), E.j.periodo, 3.4, 1, 1); cx.restore(); }\n    // pontas da rua\n    cx.drawImage(folhaPonta(0)');
 rep('  MAPA.editor = { E, abre,', '  MAPA.editor = { api: { h, botao, campo, escolha, regua, corI, muda, refaz, foto, diz, desfaz, refazer, folha: (i) => folhaSala(E.mm, i, chaveSala(E.j.salas[i], i, E.mm)) }, guarda, E, abre,');
@@ -79,11 +80,12 @@ rep('          if (o.k === "obj") {\n            if (!o.q) penduraObj(c, o, X, s
 rep('    m.soltos = [];\n', '    m.soltos = [];\n    if (!tela) m.vivos = m.rooms.flatMap((r, i) => j.salas[i].itens.filter((o) => o.k === "obj" && O[o.t].vivo).map((o) => { const f = figObj(o); return { x: r.x0 + o.x - f.w / 2 - f.ox, y: O[o.t].parede ? o.y - f.oy : o.y, w: o.w || O[o.t].lg || 30, it: o, fn: O[o.t].vivo }; }));\n');
 rep('  if (m.criador) MAPA.drawSoltos(g);\n', '  if (m.criador) { MAPA.drawSoltos(g); CEN.anda(g); }\n');
 
-rep('      for (const [e, n] of CEN.ESTADOS) gs.append(botao("SETOR 01 · " + n.toUpperCase(), () => { fechaJ(); if (carrega(CEN.mapa(e), 1)) diz("Setor 01, rua residencial. Tudo solto: mude o que quiser."); }));\n      c.append(gs);', '      gs.remove();\n      for (const q of CEN.MAPAS) { const l = h("div", "mzLinha"); l.append(h("b", "", q.nome)); for (const [e, n] of CEN.ESTADOS) l.append(botao(n.toUpperCase(), () => { fechaJ(); if (carrega(q.mapa(e), 1)) diz(q.nome + ". Tudo solto: mude o que quiser."); })); c.append(l); }');
+rep('      for (const [e, n] of CEN.ESTADOS) gs.append(botao("SETOR 01 · " + n.toUpperCase(), () => { fechaJ(); if (carrega(CEN.mapa(e), 1)) diz("Setor 01, rua residencial. Tudo solto: mude o que quiser."); }));\n      c.append(gs);', '      gs.remove();\n      for (const q of CEN.MAPAS) { const l = h("div", "mzLinha mzSetor"); l.append(h("b", "", q.nome)); for (const [e, n] of CEN.ESTADOS) l.append(botao(n.toUpperCase(), () => { fechaJ(); if (carrega(q.mapa(e), 1)) diz(q.nome + ". Tudo solto: mude o que quiser."); })); c.append(l); }');
 rep('if (o.k === "obj" && o.q) solta(', 'if (o.k === "obj" && o.q && !O[o.t].vivo) solta(');
 
 // ---------- texto que sempre cabe ----------
 rep('  function figObj(it) {\n    const D = O[it.t], W = (it.w || 260) + 160,', '  function figObj(it) {\n    const D = O[it.t], w1 = TXT.cresce(it, D);\n    if (w1 !== it.w) it = Object.assign({}, it, { w: w1 });\n    const W = Math.max(it.w || 260, it.txt ? it.txt.length * 13 : 0) + 160,');
+rep('        if (D.cor2 && /^#[0-9a-f]{6}$/i.test(i.cor2)) o.cor2 = i.cor2.toLowerCase();', '        if (D.cor2 && /^#[0-9a-f]{6}$/i.test(i.cor2)) o.cor2 = i.cor2.toLowerCase(); else if (typeof D.cor2 === "string") o.cor2 = D.cor2;');
 rep('o.txt = txt(i.txt, 40, D.txt)', 'o.txt = txt(i.txt, D.max || 40, D.txt)');
 rep('texto(o.txt, 40, ', 'texto(o.txt, D.max || 40, ');
 rep('const k = grande && textW(s, 2) <= w ? 2 : 1, tw = textW(s, k), x = Math.round(cx - tw / 2);', 'const k = grande && textW(s, 2) <= w ? 2 : 1, tw = textW(s, k), x = Math.round(cx - tw / 2);\n    if (tw > w) { TXT.cabe(c, s, cx, y, w, cor, som); return 1; }');
