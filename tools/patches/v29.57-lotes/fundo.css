@@ -1,0 +1,16 @@
+/* ==== FUNDO v29.57 ==== */
+#fdScr{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:#0c0a11;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.fdNome{flex:1;min-width:0;font-size:18px;color:var(--hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fdCorpo{flex:1;display:flex;min-height:0}
+.fdTela{flex:1;position:relative;min-width:0;overflow:hidden}
+.fdTela canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.fdLado{width:min(400px,44%);display:flex;flex-direction:column;border-left:2px solid var(--line);background:#121019}
+.fdAbas{display:flex;flex-wrap:wrap;gap:4px;padding:8px}
+#mzScr .fdAbas button{padding:4px 7px;font-size:13px}
+.fdPainel{flex:1;overflow-y:auto;padding:0 10px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.fdPainel .mzNota{margin:0}
+.fdGrade{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#mzScr .fdGrade .mzPeca.on{background:#2a2418;color:var(--hi);border-color:var(--hi)}
+.fdGrade .mzPeca canvas{max-width:none}
+.fdItem{display:flex;flex-direction:column;gap:7px;border:2px solid var(--line);padding:8px}.fdItem b{font-weight:400;color:var(--hi);font-size:16px}
+@media (max-height:600px),(max-width:980px){.fdAbas{padding:4px;gap:3px;flex-wrap:nowrap;overflow-x:auto;flex:none}#mzScr .fdAbas button{flex:none}.fdNome{font-size:14px}.fdPainel{padding:0 6px 10px}}
