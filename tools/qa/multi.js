@@ -225,6 +225,9 @@ async function player(b, uid, size, mobile) {
       // v29.55: peças da biblioteca de cenários, cada uma num estado
       ['a', 'b', 'c', 'd'].forEach((e, i) => it.push({ k: 'obj', t: 'casa-bloco', x: 560 + i * 170, y: 314, w: 150, s: 40 + i, est: e }));
       for (let i = 0; i < 260; i++) it.push({ k: 'obj', t: 'cartaz', x: 480 + (i * 37) % 700, y: 80 + (i * 13) % 90, txt: 'QUEBRADA ' + i });
+      // v29.57: fundo próprio, céu, saída que combina com a grade, peça que se mexe e placa comprida
+      Object.assign(j.salas[0], { parede: { tipo: 'grade' }, fd: { longe: 'cristo', meio: 'predios', perto: 'baile', nevoa: 30 } }); j.ceu = FUNDO.CEUS[2][0];
+      j.salas[0].itens.push({ k: 'saida', t: 'hole', x: 200 }, { k: 'obj', t: 'v-fogueira', x: 640, y: 314 }, { k: 'obj', t: 'v-laser', x: 500, y: 100 }, { k: 'obj', t: 'lousa', x: 420, y: 200, txt: 'CHURRASCO E CERVEJA GELADA' });
       // v29.56: sala com luz viva, interruptor, alavanca que abre a porta trancada, peças que empurram e quebram, clima, neblina e zumbis do mapa
       j.salas.push({ nome: 'VIDA', w: 1200, som: 'chuva', nev: 2, itens: [{ k: 'obj', t: 'led', x: 400, y: 150, w: 300, anim: 'cores', vel: 3 }, { k: 'chave', t: 'interruptor', x: 200, y: 278, alvo: 'luz' }, { k: 'chave', t: 'alavanca', x: 330, y: 278, alvo: 'porta', porta: 'pvida' }, { k: 'obj', t: 'sofa', x: 600, y: 314, mec: 'empurra' }, { k: 'obj', t: 'vaso', x: 860, y: 314, mec: 'quebra' }, { k: 'obj', t: 'neon', x: 1000, y: 150, mec: 'quebra' }] }); j.portas.push({ tipo: 'shutter' });
       Object.assign(j, { clima: 'tempestade', neblina: 2, ondas: { tipos: { corredor: 2 }, qtd: 80, vida: 100, vel: 100, chefe1: 4, cada: 3, final: 30 } });
@@ -255,6 +258,11 @@ async function player(b, uid, size, mobile) {
     ok(an[0] === an[1] && +an[0].slice(1).split(',')[0] > 20000, 'mapa grande chega inteiro em pedaços, com andares, escadas e peças que caem iguais (' + an[0].slice(1).split(',')[0] + ' caracteres)');
     const es = await Promise.all(all.map((p) => p.evaluate(() => { const s = M().criador.salas.find((q) => q.nome === 'SOBRADO'); return s.est + ' ' + s.itens.filter((o) => o.t === 'casa-bloco').map((o) => (o.est || 'a') + MAPA.figObj(o).c.toDataURL().length).join(' '); })));
     ok(es[0] === es[1] && /^c a\d+ b\d+ c\d+ d\d+$/.test(es[0]), 'cenário e estado de cada peça chegam iguais no convidado (' + es[0] + ')');
+    const fu = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(), s = m.criador.salas[0], l = s.itens.find((o) => o.t === 'lousa'); return JSON.stringify([m.criador.ceu, s.fd, m.vivos.map((v) => [v.it.t, v.x, v.y, v.w]), m.rooms[0].T.sai, S.bars.map((b) => [b.x, b.look, b.vz, b.livre]), MAPA.figObj(l).w]); })));
+    ok(fu[0] === fu[1] && /cristo/.test(fu[0]) && /v-fogueira/.test(fu[0]), 'fundo, céu, saídas de zumbi, peças que se mexem e placas iguais nos dois (' + fu[0].length + ')');
+    // o zumbi que vem do fundo: os dois veem o mesmo zumbi chegando pela mesma saída
+    const vem = await Promise.all(all.map((p) => p.evaluate(() => new Promise((f) => { const t = performance.now(), v = new Set(), g = () => { for (const z of S.zs) if (z.emerge > 0) v.add(z.id != null ? z.id : z.nid); v.size > 1 || performance.now() - t > 25000 ? f(v.size) : requestAnimationFrame(g); }; g(); }))));
+    ok(vem[0] > 0 && vem[1] > 0, 'zumbi chega andando do fundo na tela dos dois (' + vem.join(' e ') + ')');
     // convidado no terceiro piso: o anfitrião vê ele lá em cima
     await B.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 120; p.y = p.gy = 112; p.vy = 0; p.plat = null; });
     await A.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 250; p.y = p.gy = 200; p.vy = 0; p.plat = null; });

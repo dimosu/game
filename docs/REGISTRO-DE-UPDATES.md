@@ -25,9 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.60 — 2026-12-22 — criador de mapas: interiores, adega, fluxo, esporte, fundos e zumbi vindo do fundo
+- Quem: dono (thread da biblioteca de cenários)
+- Status: NO AR (PR #93, 22/12), publicado com ok do dono
+- O que mudou: no CRIADOR DE MAPAS (só admin), 139 peças novas em 9 abas (SALA, COZINHA, QUARTO, BANHEIRO E ÁREA, ADEGA, FLUXO E SOM, CARROS E MOTOS, ESPORTE E LAZER, MOVIMENTO), todas em 4 estados; as de MOVIMENTO se mexem na partida (fogo, fumaça, laser, varal, neblina). 21 cômodos prontos e Setores 01 a 04, cada um com 3 lojas ou mais e os 9 perks. FUNDO editável por cômodo: 28 prontos, 3 planos, neblina, cor, itens soltos e 9 céus. Placas e letreiros crescem com a escrita (antes o texto vazava para fora).
+- **Vale para todos os jogadores:** nos 7 mapas da campanha e no online o zumbi vem andando do fundo do cenário até a saída (1,5 s), em vez de aparecer transparente no buraco. Onde a parede é grade, a saída virou rasgo na grade, portão ou cerca caída (pátio do lava-rápido, quadra, campinho).
+- Arquivos principais: tools/patches/v29.57-lotes.js + tools/patches/v29.57-lotes/ (saidas.js = SAI, fundo.js e fundo-tela.js = FUNDO, texto.js = TXT, base2.js, pecas-*.js, setores2.js); docs/BIBLIOTECA-DE-CENARIOS.md; assets/cenarios/ (968 PNG, o jogo não lê); QA tools/qa/cenarios.js [--celular] e tools/qa/multi.js --criador; prints production/qa/evidence/lotes-v29.57/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.60, CACHE qz-v29.60 (feita como v29.57; renumerada porque a v29.59 entrou antes. Os arquivos guardam o número antigo)
+- Pendências / cuidados: o patch roda depois do v29.59-popup-clique.js. Campos novos no mapa: `fd` (fundo do cômodo) e `ceu` (mapa). Zumbi chegando tem z.emerge > 0 e fica atrás da parede; a entrada dos chefes e a queda do telhado não mudaram. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade. A profundidade e simetria (era v29.58, PR #94, vira v29.61) é da thread do criador de mapas.
+
 ### v29.59 — 2026-12-22 — popup de compra só abre quando o jogador inspeciona, GAMBIARRA só até ROXA
 - Quem: dono (thread "Refazer HUD de compra e ajustar loja")
-- Status: ABERTO (PR #95, branch claude/project-thread-vdufhy), esperando ok do dono
+- Status: NO AR (PR #95, merge 8e918ea, 22/12), publicado com ok do dono
 - O que mudou: o popup de compra da v29.50 não abre mais sozinho ao passar perto. Em cima de cada coisa aparece só um ícone pequeno: arma da parede = desenho da arma, máquina de bebida = garrafinha na cor da bebida, geladeira = arma com "?" em cima, porta = porta, mesa de upgrade = seta subindo, botão/alavanca/interruptor do criador de mapas = alavanca (porta trancada = porta). Enquanto o jogador nunca viu aquele tipo de coisa, o ícone tem um "?" amarelo. 1º aperto (E, □/X do controle, ou tocar no ícone) INSPECIONA: abre o popup com tudo, sem comprar. 2º aperto com o popup aberto compra/usa. Afastou, fecha e volta a ser só o ícone; o que já foi visto mostra o preço no lugar do "?". Pegar arma do chão, pegar a arma que saiu da geladeira, abrir a loja do mercador e segurar pra pregar tábua/levantar parceiro continuam de um aperto só, sem popup.
 - **GAMBIARRA evolui só até ROXA** (pedido do dono): a mesa de upgrade recusa e explica, a aba EVOLUIR da loja mostra "MÁX ROXA", e se ela vier de outro jeito acima de roxa (chão, parceiro) entra roxa.
 - Arquivos principais: tools/patches/v29.59-popup-clique.js + tools/patches/v29.59-popup-clique/{inspeciona.js,inspeciona.css} (window.INSP, RK_MAX); QA tools/qa/inspecionar.js (50 checagens PC/celular); tools/qa/hud-compra.js e tools/qa/multi.js ajustados para inspecionar antes de apertar; prints production/qa/evidence/popup-clique-v29.59/
@@ -37,7 +47,7 @@
 
 ### v29.56 — 2026-12-22 — criador de mapas: seis novidades e mínimo de todo mapa
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: ABERTO (PR #92, branch claude/project-thread-5sib10), esperando ok do dono
+- Status: NO AR (PR #92, merge c4cb147, 22/12), publicado com ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só admin): 1) botão VÁRIAS (ou Shift) escolhe várias peças e move, copia e apaga juntas; 2) LED, neon e luzinhas piscam, trocam de cor, correm ou seguem a música (no máximo 2,6 vezes por segundo, por segurança); 3) ZUMBIS E CHEFES do mapa: quais vêm, quantos, vida, velocidade, onda do primeiro chefe, intervalo e última onda; 4) interruptor, botão e alavanca que apagam a luz do cômodo ou do mapa, ou abrem uma porta trancada (que não se compra); 5) peças que o jogador empurra, chuta ou quebra (soco, tiro, explosão); 6) clima fixo, neblina e som de fundo por cômodo.
 - **Mínimo de todo mapa (decisão do dono): 3 lugares de loja e todos os 9 perks.** O editor mostra FALTA PÔR e tem o botão PÔR O QUE FALTA; dá para testar sem, mas `tools/mapas/validar.js` não aprova.
 - Os 7 mapas da campanha não mudam.
@@ -48,7 +58,7 @@
 
 ### v29.55 — 2026-12-22 — biblioteca de cenários da quebrada e Setor 01
 - Quem: dono (thread da biblioteca de cenários)
-- Status: NO AR (PR #91, 22/12), publicado com ok do dono logo depois da v29.54
+- Status: NO AR (PR #91, merge fc6f2ab, 22/12), publicado com ok do dono logo depois da v29.54
 - O que mudou: no CRIADOR DE MAPAS (só admin), 103 peças novas em 7 abas (FACHADAS, ESTRUTURA, INFRA, COMÉRCIO, DIA A DIA, PLANTAS, GRAFISMO). Toda peça, inclusive as antigas, pode ficar em 4 estados: habitado, abandono, apocalipse e contaminado, uma por uma ou o cômodo inteiro ("Estado de tudo"). SETOR 01, rua residencial com boteco, mercadinho, beco e escadaria, pronto para abrir e mexer em qualquer estado. Os 7 mapas da campanha não mudam.
 - Arquivos principais: tools/patches/v29.55-cenarios.js + tools/patches/v29.55-cenarios/ (window.CEN); docs/BIBLIOTECA-DE-CENARIOS.md (padrão e catálogo); assets/cenarios/ (412 PNG + catalogo.json, gerados por tools/cenarios/exportar.js; o jogo não lê); QA tools/qa/cenarios.js [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/cenarios-v29.55/
 - SQL: nenhum

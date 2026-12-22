@@ -1,4 +1,4 @@
-// QA da biblioteca de cenários (v29.55): desenha as peças novas nos 4 estados, usa as abas e os campos no criador de verdade,
+// QA da biblioteca de cenários (v29.55 e v29.57): desenha as peças novas nos 4 estados, usa as abas e os campos no criador de verdade,
 // abre o Setor 01 pelo botão, confere o arquivo e joga nele. O online fica em tools/qa/multi.js --criador.
 // Uso: node tools/qa/cenarios.js <pasta-saida> [index.html] [--celular]
 const { chromium } = require('playwright');
@@ -40,14 +40,21 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   ok(await p.evaluate(() => { const L = MAPA.limpaItem({ k: 'obj', t: 'boteco', x: 1, est: 'zzz' }, 900), s = MAPA.limpaSala({ w: 700, est: '<b>', itens: [] }); return !('est' in L) && !('est' in s); }), 'estado inválido vindo de arquivo ou da rede é jogado fora');
   ok(await p.evaluate(() => MAPA.VIS.every((v) => { const j = MAPA.daCampanha(v.id); return j.salas.every((s) => !s.est && s.itens.every((o) => !o.est)); })), 'cópia dos 7 mapas da campanha não ganha estado nenhum');
 
+  // nenhuma escrita passa da peça: com texto comprido, a peça de texto livre cresce; a de tamanho fixo encolhe a letra
+  ok(await p.evaluate(() => { const L = 'CHURRASCO E CERVEJA GELADA NO MORRO 2026', T0 = window.T, ruim = []; for (const id of Object.keys(MAPA.O)) { const D = MAPA.O[id]; if (D.txt == null) continue; const o = MAPA.limpaItem({ k: 'obj', t: id, x: 100, y: 200, s: 3, txt: L }, 900), f = MAPA.figObj(o), g = MAPA.figObj(Object.assign({}, o, { txt: 'A' })); if (!(f.w >= textW(o.txt)) && (f.h > g.h + 60 || f.w > Math.max(g.w, 160) + 6)) ruim.push(id); } return ruim; }).then((r) => !r.length), 'placas e letreiros aguentam 40 letras');
+  // regra do dono: todo setor tem no mínimo 3 lugares de loja e as 9 máquinas de perk, nos 4 estados
+  const min = await p.evaluate(() => CEN.MAPAS.flatMap((q) => ['a', 'b', 'c', 'd'].map((e) => { const j = q.mapa(e), n = (k) => j.salas.reduce((a, s) => a + s.itens.filter((i) => i.k === k).length, 0), av = MAPA.confere(j); return n('loja') >= 3 && n('perk') === 9 && !av.length ? '' : q.id + e + ' loja ' + n('loja') + ' perk ' + n('perk') + ' ' + av.map((z) => z.msg); })).filter(Boolean));
+  ok(!min.length, 'Setores 01 a 04 com 3 lojas ou mais, 9 perks e nenhum aviso ' + min);
+  ok(await p.evaluate(() => CEN.SETORES.every((q) => { const s = q.sala(); return s.w > 500 && s.itens.some((i) => i.k === 'saida' || i.k === 'teto'); })), 'todo cômodo pronto abre e tem saída de zumbi');
+
   // Setor 01 pelo botão da janela MAPAS
   await p.evaluate(() => document.getElementById('mzMaps').click());
   await p.waitForTimeout(400); await foto('01-comecar-de-um-setor');
-  await p.locator('button', { hasText: /^SETOR 01 · HABITADO$/ }).evaluate((e) => e.click());
+  await p.locator('button', { hasText: /^HABITADO$/ }).first().evaluate((e) => e.click());
   await p.waitForTimeout(1200); await foto('02-setor-01-no-editor');
   ok(await p.evaluate(() => MAPA.editor.E.j.nome === 'RUA DA PAZ' && MAPA.editor.E.erros.length === 0), 'Setor 01 abre no editor sem erro nem aviso');
   // abas novas
-  const abas = ['FACHADAS', 'ESTRUTURA', 'INFRA', 'COMÉRCIO', 'DIA A DIA', 'PLANTAS', 'GRAFISMO'];
+  const abas = ['FACHADAS', 'ESTRUTURA', 'INFRA', 'COMÉRCIO', 'DIA A DIA', 'PLANTAS', 'GRAFISMO', 'SALA', 'COZINHA', 'QUARTO', 'BANHEIRO E ÁREA', 'ADEGA', 'FLUXO E SOM', 'CARROS E MOTOS', 'ESPORTE E LAZER', 'MOVIMENTO'];
   const tem = await p.locator('#mzAbas button').allTextContents();
   ok(abas.every((a) => tem.includes(a)), 'abas novas na paleta: ' + abas.filter((a) => tem.includes(a)).join(', '));
   for (const [i, a] of ['FACHADAS', 'COMÉRCIO'].entries()) { await p.locator('#mzAbas button', { hasText: new RegExp('^' + a + '$') }).evaluate((e) => e.click()); await p.waitForTimeout(700); await foto('03-aba-' + (i + 1)); }
@@ -70,6 +77,15 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
     await p.waitForTimeout(1500); await foto('05-jogo-' + e);
     const q = await p.evaluate(() => new Promise((f) => { let n = 0; const t = performance.now(), g = () => ++n < 60 ? requestAnimationFrame(g) : f(Math.round((performance.now() - t) / 60)); g(); }));
     ok(await p.evaluate(() => S.mode === 'play' && MAPA_ON && !MAPA.editor.E.on), 'joga no Setor 01, estado ' + e + ' (' + q + ' ms por quadro aqui)');
+    await p.evaluate(() => toMenu()); await p.waitForTimeout(300);
+  }
+  // os setores novos, na partida, com as peças que se mexem
+  for (const [n, sala, x] of [[1, 0, 420], [1, 1, 420], [2, 1, 700], [2, 2, 420], [3, 0, 420], [3, 6, 420]]) {
+    await p.evaluate(([n, sala, x]) => { MAPA.ST.imortal = true; MAPA.testa(CEN.MAPAS[n].mapa('a'), { sala }); S.player.x = M().rooms[sala].x0 + x; skipPause(); }, [n, sala, x]);
+    await p.waitForFunction(() => S.mode === 'play' && S.zs.length > 0, null, { timeout: 20000 });
+    await p.waitForTimeout(1200); await foto('06-setor-0' + (n + 1) + '-' + sala);
+    const v = await p.evaluate(() => new Promise((f) => { let n = 0; const t = performance.now(), g = () => ++n < 60 ? requestAnimationFrame(g) : f([Math.round((performance.now() - t) / 60), (M().vivos || []).length]); g(); }));
+    ok(await p.evaluate(() => S.mode === 'play'), 'joga no Setor 0' + (n + 1) + ', cômodo ' + sala + ' (' + v[0] + ' ms por quadro, ' + v[1] + ' peças que se mexem no mapa)');
     await p.evaluate(() => toMenu()); await p.waitForTimeout(300);
   }
   ok(!errs.length, 'sem erro de JavaScript (' + errs.length + ')');
