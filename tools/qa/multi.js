@@ -270,7 +270,7 @@ async function player(b, uid, size, mobile) {
     const la = await V(() => { delete S.opened[M().doors[M().doors.length - 1].id]; const m = M(), r = m.rooms.find((q) => q.name === 'VIDA') || m.rooms[m.rooms.length - 2]; window.__v = r.x0; const p = S.player; p.y = p.gy = 322; p.vy = 0; p.plat = null; p.x = r.x0 + 200; S.zs.length = 0; S.spawnLeft = 0; return r.x0; });
     await wait(500);
     const est = () => V(() => { const E = S.mz || {}; return JSON.stringify({ off: Object.keys(E.off || {}).filter((k) => E.off[k]), porta: S.opened[M().doors[M().doors.length - 1].id] || 0, P: (E.P || []).map((e) => [e.d.o.t, e.vivo ? 1 : 0, Math.round(e.x - window.__v), Math.round(e.y)]) }); });
-    const aperta = async (p) => { await p.evaluate(() => { S.input.actEdge = true; nearInteract(); const n = S.near; if (n) doInteract(n); }); await wait(700); };
+    const aperta = async (p) => { await p.evaluate(() => { nearInteract(); const n = S.near; if (n && window.INSP && INSP.precisa(n)) INSP.abre(n); /* v29.59: 1º aperto só inspeciona */ S.input.actEdge = true; if (n) doInteract(n); }); await wait(700); };
     await aperta(B); let e1 = await est(); ok(e1[0] === e1[1] && JSON.parse(e1[0]).off.length === 1, 'convidado apaga a luz e o anfitrião vê apagada ' + e1[0]);
     for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-vida-apagada-' + n + '.png') });
     await aperta(A); e1 = await est(); ok(e1[0] === e1[1] && !JSON.parse(e1[0]).off.length, 'anfitrião acende de novo nos dois');

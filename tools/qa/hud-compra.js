@@ -39,10 +39,14 @@ const T = (ms) => new Promise((r) => setTimeout(r, ms));
         const pl = S.player; pl.x = x; pl.y = y; pl.vx = 0; pl.vy = 0; S.input.left = S.input.right = false;
         S.cam.x = clamp(x - VW / 2, 0, Math.max(0, M().w - VW));
         return new Promise((res) => setTimeout(() => {
+          // v29.59: o popup só abre depois de inspecionar (1º aperto)
+          if (window.INSP && S.near && INSP.precisa(S.near)) INSP.abre(S.near);
+          res();
+        }, 400)).then(() => new Promise((res) => setTimeout(() => {
           const b = $('bAct'), it = S.near, rc = b.getBoundingClientRect();
           res({ k: it && it.k, vis: !b.classList.contains('hidden'), desc: b.querySelector('.adesc').textContent, main: b.querySelector('.at b').textContent,
             stat: b.querySelector('.astat').textContent, top: rc.top, bottom: rc.bottom, left: rc.left, right: rc.right, cut: [...b.querySelectorAll('.at small,.at b,.adesc')].some((e) => e.scrollWidth > e.clientWidth + 1) });
-        }, 700));
+        }, 400)));
       }, [x, y]);
       ok(r.vis && r.k === k, vp + ' ' + k + ': popup aparece (' + r.main + ')');
       ok(r.desc.length > 10 && !r.cut && !/…|\.\.\.$/.test(r.main), vp + ' ' + k + ': texto inteiro, sem corte: "' + r.desc.slice(0, 60) + '"');
