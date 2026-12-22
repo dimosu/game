@@ -71,14 +71,10 @@ async function open(b, vp) {
     await p.screenshot({ path: `${OUT}/${vp}-4b-estudio-botao.png` });
     await p.click('.arEstB');
     await T(600);
-    await p.evaluate(() => { document.querySelector('#arEst .aeTipo').value = 'camo'; document.querySelector('#arEst .aeTipo').dispatchEvent(new Event('change')); const i = document.querySelector('#arEst .aeNome'); i.value = 'Teste do dono'; i.dispatchEvent(new Event('input')); });
-    const cvb = await p.evaluate(() => { const r = document.querySelector('#arEst .aeCv').getBoundingClientRect(); return [r.x + r.width * 0.4, r.y + r.height * 0.5]; });
-    await p.mouse.click(cvb[0], cvb[1]);
-    await T(300);
-    const es = await p.evaluate(() => ({ on: !document.getElementById('arEst').classList.contains('hidden'), st: document.querySelector('#arEst .aeSt').textContent, px: document.querySelector('#arEst .aeCv').width }));
+    const es = await p.evaluate(() => ({ on: !document.getElementById('arEst').classList.contains('hidden'), alvo: AEST.st.P && AEST.st.P.skin.alvo, w: document.querySelector('#arEst .aeCv').width }));
     await p.screenshot({ path: `${OUT}/${vp}-4c-estudio.png` });
-    ok(es.on && /wsk_rifle_e-teste-do-dono/.test(es.st), vp + ' estúdio de armas abre e monta o id (' + es.st + ')');
-    await p.evaluate(() => document.querySelector('#arEst .aeFecha').click());
+    ok(es.on && es.alvo && es.w > 100, vp + ' estúdio de armas abre (' + es.alvo + '; o resto em tools/qa/estudio-armas.js)');
+    await p.evaluate(() => document.querySelector('#arEst .aeX').click());
     // volta e partida com a AK na mão
     await p.evaluate(() => { SAVE.d.weq.rifle = 'pente-duplo'; ARM.aplicar(); });
     await p.click('.arBack');

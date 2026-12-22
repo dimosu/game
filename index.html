@@ -2578,51 +2578,120 @@ body.stuOn #stuOpen{display:none}
 }
 @media (min-width:1000px) and (min-height:700px){#armScr{zoom:var(--auto,1)}}
 @media (prefers-reduced-motion:reduce){.arGun,.arShine.go{animation:none}}
-/* ---- estúdio de armas (só admin) ---- */
+/* ---- estúdio de armas v29.68 (só admin; mesma cara do estúdio de pixel) ---- */
 #armScr .arEstB { margin-right: 8px; }
-#arEst { position: fixed; inset: 0; z-index: 9000; background: #17141c; color: #e8e4ee; display: flex; flex-direction: column; font-family: inherit; }
-#arEst.hidden { display: none; }
-#arEst .aeTop { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #221d29; border-bottom: 2px solid #ffcf3a; }
-#arEst .aeTop b { color: #ffcf3a; font-size: 20px; letter-spacing: 1px; }
-#arEst .aeMsg { flex: 1; font-size: 14px; }
-#arEst .aeBody { flex: 1; display: grid; grid-template-columns: 220px 1fr 330px; gap: 10px; padding: 10px; min-height: 0; }
-#arEst .aeCol { background: #201b27; border-radius: 6px; padding: 10px; overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-#arEst label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9b2c6; }
-#arEst select, #arEst input { background: #2c2635; color: #fff; border: 1px solid #4a4256; border-radius: 4px; padding: 6px; font: inherit; font-size: 14px; }
-#arEst .aeLista { display: flex; flex-direction: column; gap: 6px; }
-#arEst .aeIt { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; text-align: left; background: #2a2433; border: 1px solid #3a3346; color: #fff; border-radius: 4px; padding: 6px; cursor: pointer; }
-#arEst .aeIt.on { border-color: #ffcf3a; }
-#arEst .aeIt canvas { grid-row: span 2; image-rendering: pixelated; }
-#arEst .aeIt small { font-size: 10px; color: #a59db2; }
-#arEst .aeIt small.st-publicado { color: #9ad06a; }
-#arEst .aeIt small.st-fora { color: #ff9a5a; }
-#arEst .aeFerr { display: flex; flex-wrap: wrap; gap: 6px; }
-#arEst .aeFerr button, #arEst .aeEm button { background: #2c2635; color: #ddd; border: 1px solid #4a4256; border-radius: 4px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 12px; }
-#arEst .aeFerr button.on, #arEst .aeEm button.on { background: #ffcf3a; color: #1a1420; border-color: #ffcf3a; }
-#arEst .aeTela { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#25202c 0 25%, #1d1923 0 50%) 0 0 / 16px 16px; border-radius: 6px; }
-#arEst .aeCv { image-rendering: pixelated; cursor: crosshair; touch-action: none; outline: 1px dashed #4a4256; }
-#arEst .aeCores { display: flex; flex-wrap: wrap; gap: 2px; }
-#arEst .aeC { width: 16px; height: 16px; border: 1px solid #0006; padding: 0; cursor: pointer; }
-#arEst .aeC.on { outline: 2px solid #fff; z-index: 1; }
-#arEst .aePrev { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: #a59db2; }
-#arEst .aePrev canvas { image-rendering: pixelated; background: #2a2433; padding: 4px; border-radius: 4px; }
-#arEst .aeSlot b, #arEst .aePad b { font-size: 12px; color: #ffcf3a; }
-#arEst .aeRampas { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
-#arEst .aeR { width: 34px; height: 14px; border: 1px solid #0008; padding: 0; cursor: pointer; border-radius: 2px; }
-#arEst .aeR.on { outline: 2px solid #fff; }
-#arEst .aeR0 { height: 14px; font-size: 9px; padding: 0 4px; background: #3a3346; color: #ddd; border: 1px solid #0008; cursor: pointer; }
-#arEst .aeR0.on { outline: 2px solid #fff; }
-#arEst .aeEm { display: flex; gap: 6px; margin: 6px 0; }
-#arEst .aePadC small { font-size: 10px; color: #a59db2; }
-#arEst .aeSt { font-size: 11px; color: #a59db2; word-break: break-all; }
-#arEst .aeBts { display: flex; flex-wrap: wrap; gap: 6px; }
-#arEst .aeBts .btn { font-size: 12px; padding: 6px 10px; }
-#arEst .aeBts .btn:disabled { opacity: .4; }
-@media (max-height: 500px), (max-width: 900px) {
-  #arEst .aeBody { grid-template-columns: 150px 1fr 250px; gap: 6px; padding: 6px; }
-  #arEst .aeTop { padding: 6px 10px; } #arEst .aeTop b { font-size: 15px; }
-  #arEst .aeR { width: 22px; height: 11px; } #arEst .aeC { width: 12px; height: 12px; }
+#arEst{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#0c0a11;color:#f3ead8;font-family:var(--fz);
+  --tape:#d9c99b;--ink:#0b0910;--line:#2c2636;--hi:#ffd84a;--go:#8be04e;--bad:#e0283a;--dim:#a79db8}
+#arEst.hidden{display:none}
+#arEst *{box-sizing:border-box}
+#arEst button,#arEst input,#arEst select{font-family:var(--fz);color:inherit}
+#arEst button{cursor:pointer;background:#1c1824;border:2px solid var(--line);padding:6px 9px;font-size:12px;letter-spacing:.04em;line-height:1.1;touch-action:manipulation}
+#arEst button:hover{border-color:#5a5068}
+#arEst button:focus-visible,#arEst input:focus-visible,#arEst select:focus-visible,#arEst summary:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+#arEst button.on{background:var(--tape);color:var(--ink);border-color:var(--tape)}
+#arEst button.go{background:var(--go);color:var(--ink);border-color:var(--go)}
+.aeTop{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#15121c;border-bottom:2px solid var(--line)}
+.aeTop b{font-family:var(--fy);font-size:22px;letter-spacing:.06em;color:var(--hi);text-shadow:2px 2px 0 #000;white-space:nowrap;font-weight:normal}
+.aeNome{line-height:1.6;font-size:13px;color:var(--tape);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.aeMsg{flex:1;font-size:13px;color:#cfc6b4;min-width:0}
+.aeMsg.ruim{color:#ff8a8a}
+.aeAbas{display:none;gap:4px;padding:4px 6px;background:#15121c}
+.aeAbas button{flex:1}
+.aeBody{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr) 290px;gap:10px;padding:10px}
+.aeCol{min-height:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.aeEsq,.aeDir{overflow:auto;scrollbar-width:thin;scrollbar-color:#4a4256 transparent;padding-right:4px}
+#arEst h4{margin:6px 0 0;font-size:12px;letter-spacing:.1em;color:var(--dim);font-weight:normal}
+#arEst small{font-size:10px;letter-spacing:.04em}
+.aeBts{display:flex;flex-wrap:wrap;gap:5px}
+.aeBts button{flex:1 1 auto}
+.aeSec{border-top:2px solid var(--line);padding-top:6px}
+.aeSec summary{cursor:pointer;font-size:12px;letter-spacing:.1em;color:var(--dim);padding:3px 0 6px}
+.aeMeus,.aeCam,.aeRap,.aeTam,.aePecas,.aeForm{display:flex;flex-direction:column;gap:5px}
+.aeIt{display:flex;gap:4px;align-items:stretch}
+#arEst .aeItB{flex:1;display:flex;gap:8px;align-items:center;text-align:left;padding:5px 7px;min-width:0;width:100%}
+#arEst .aeIt.on>.aeItB{border-color:var(--hi)}
+.aeItB canvas{flex:none}
+.aeItB span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.aeItB b{line-height:1.5;font-weight:normal;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aeItB small{color:var(--dim)}
+#arEst small.st-publicado{color:var(--go)}#arEst small.st-fora{color:#ff9a3c}
+.aeSub{color:var(--dim);margin-top:4px}
+#arEst .aeXis{padding:0 8px}
+.aeNota{margin:2px 0;font-size:11px;color:var(--dim);line-height:1.35}
+.aeCm{display:flex;gap:3px}
+#arEst .aeCm button{padding:4px 6px;font-size:10px}
+#arEst .aeCm .off{opacity:.5}
+#arEst .aeCm .aeCn{flex:1;display:flex;gap:6px;align-items:center;text-align:left;font-size:11px;min-width:0;overflow:hidden;white-space:nowrap}
+#arEst .aeCm.on .aeCn{border-color:var(--hi)}
+#arEst canvas{image-rendering:pixelated}
+.aePg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}
+#arEst .aePc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;padding:7px 4px 5px;min-height:62px;background:#262b33}
+.aePc canvas{max-width:100%;object-fit:contain}
+.aePc small{color:#e0d8c8;text-align:center;overflow-wrap:anywhere}
+.aePecas .aePg{max-height:300px;overflow:auto}
+#arEst label{display:flex;flex-direction:column;gap:3px;font-size:10px;letter-spacing:.06em;color:var(--dim)}
+#arEst input,#arEst select{background:#15121c;border:2px solid var(--line);padding:6px;font-size:13px;color:#f3ead8;min-width:0;width:100%}
+.aeFerr,.aeAcoes{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#arEst .aeFerr button,#arEst .aeAcoes button{font-size:11px;padding:6px 8px}
+.aeFerr i{width:2px;height:22px;background:var(--line);margin:0 3px}
+#arEst .aeFerr .marca{border-bottom-color:var(--m)}
+.aeGr{display:flex;gap:3px;margin-right:6px}
+.aeTela{flex:1;min-height:140px;overflow:auto;background:#1a1d23;border:2px solid var(--line);scrollbar-width:thin;scrollbar-color:#4a4256 transparent;touch-action:none}
+.aePad{min-width:100%;min-height:100%;width:max-content;display:flex;align-items:center;justify-content:center}
+.aeCv{display:block;cursor:crosshair;touch-action:none;flex:none}
+.aeCor{display:flex;flex-direction:column;gap:6px}
+.aeC1{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.aeC1>small{color:var(--dim)}
+#arEst .aeC1 input[type=color]{width:42px;height:30px;padding:0;cursor:pointer}
+#arEst .aeHex{width:84px}
+.aeTons,.aeUsadas{display:flex;flex-wrap:wrap;gap:1px}
+#arEst .aeAm{width:19px;height:19px;padding:0;border:1px solid #000}
+#arEst .aeAm.on{outline:2px solid #fff;outline-offset:0;z-index:1;position:relative}
+.aeRps{display:flex;flex-wrap:wrap;gap:4px 12px;max-height:104px;overflow:auto;scrollbar-width:thin;scrollbar-color:#4a4256 transparent;padding:2px}
+.aeRp{display:flex;align-items:center;gap:1px}
+.aeRp small{color:var(--dim);margin-right:5px}
+#arEst .aePv{width:100%;border:2px solid var(--line);display:block;flex:none}
+.aeDens{align-items:center}
+.aeModo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#arEst .aeModo button{padding:11px 4px;font-size:13px}
+.aeDps{margin:0;font-size:12px;color:var(--go)}
+.aeDps.ruim{color:#ffb86a}
+#arEst .aeNum{display:grid;grid-template-columns:1fr 74px;gap:2px 8px;align-items:center}
+#arEst .aeNum input[type=range]{grid-column:1;padding:0;accent-color:var(--hi);border:0;background:none}
+#arEst .aeNum input[type=number]{grid-column:2;grid-row:1/3;padding:5px}
+#arEst .aeChk{flex-direction:row;align-items:center;gap:8px;font-size:12px;color:#cfc6b4;cursor:pointer}
+#arEst .aeChk input{width:16px;height:16px;accent-color:var(--hi)}
+#arEst .testar{background:var(--hi);color:var(--ink);border-color:var(--hi);padding:10px;font-size:14px;margin-top:4px}
+#aeJan{position:absolute;inset:0;z-index:5;background:rgba(5,4,8,.85);display:flex;align-items:center;justify-content:center;padding:14px}
+.aeJc{background:#15121c;border:2px solid var(--tape);padding:12px 14px;max-width:940px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#4a4256 transparent}
+.aeJt{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;background:#15121c;padding:6px 0;z-index:1}
+.aeJt b{font-family:var(--fy);font-weight:normal;font-size:20px;color:var(--hi)}
+.aeJc .aePg{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.aeJc table{border-collapse:collapse;font-size:13px}.aeJc td{padding:5px 14px 5px 0;border-bottom:1px solid var(--line)}.aeJc td:first-child{color:var(--hi);white-space:nowrap}
+@media (max-width:1100px){.aeBody{grid-template-columns:190px minmax(0,1fr) 250px}}
+@media (max-width:900px),(max-height:500px){
+  .aeTop{padding:4px 8px;gap:8px}.aeTop b{font-size:15px}.aeMsg{font-size:11px;max-height:2.6em;overflow:hidden}
+  .aeAbas{display:flex}
+  .aeBody{display:block;padding:6px}
+  .aeCol{display:none;height:100%}
+  #arEst[data-aba=meus] .aeEsq,#arEst[data-aba=desenho] .aeMeio,#arEst[data-aba=sai] .aeDir{display:flex}
+  /* desenho: ferramentas numa fila que rola, tela no meio, cores numa coluna à direita */
+  #arEst[data-aba=desenho] .aeMeio{display:grid;grid-template-columns:minmax(0,1fr) 172px;grid-template-rows:auto minmax(0,1fr) auto;gap:5px}
+  .aeFerr,.aeAcoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .aeFerr{grid-column:1/3}.aeAcoes{grid-column:1}
+  .aeFerr button,.aeAcoes button{flex:none}
+  .aeTela{min-height:0;grid-column:1;grid-row:2}
+  .aeCor{grid-column:2;grid-row:2/4;overflow:auto;min-height:0;scrollbar-width:none}
+  .aeRps{max-height:none;overflow:visible;flex-wrap:wrap}
+  .aeRp{flex-wrap:wrap}.aeRp small{width:100%}
+  #arEst .aeAm{width:23px;height:23px}
+  .aeDir .aePv{max-width:300px}
 }
+@media (max-width:900px) and (orientation:portrait){
+  #arEst[data-aba=desenho] .aeMeio{display:flex}
+  .aeCor{max-height:200px}
+}
+#arEst .aeForm input:not([type]){text-transform:uppercase}
 </style>
 <style id="hubArmCss">
 /* v29.44: aba ACESSÓRIOS do armário */
@@ -3449,8 +3518,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.65';
-const QZ_NOTE='Adega do Marcão nova: a primeira fase foi refeita do zero';
+const QZ_VERSION='29.68';
+const QZ_NOTE='Vem arma nova por aí: o jogo agora recebe armas e skins feitas no estúdio';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -5278,7 +5347,7 @@ const SHOP_CATS = [
   { k: "gear", name: "EQUIPAMENTO" }
 ];
 function shopItems(cat) {
-  if (cat === "melee") return Object.keys(MELEE).filter((k) => k !== "soco").map((k) => __spreadValues({ t: "melee", id: k }, MELEE[k]));
+  if (cat === "melee") return Object.keys(MELEE).filter((k) => k !== "soco" && !MELEE[k].fora).map((k) => __spreadValues({ t: "melee", id: k }, MELEE[k]));
   if (cat === "throw") return Object.keys(NADES).map((k) => __spreadValues({ t: "nade", id: k }, NADES[k]));
   if (cat === "gear") return Object.keys(GEAR).map((k) => __spreadValues({ t: "gear", id: k }, GEAR[k]));
   return Object.keys(WEAP).filter((k) => WEAP[k].cat === cat).map((k) => __spreadProps(__spreadValues({ t: "gun", id: k }, WEAP[k]), { icon: k }));
@@ -5497,7 +5566,8 @@ function addPerk(k) {
 }
 function oneHand(id) {
   const W = WEAP[id];
-  return !!W && (W.kind === "pistol" || id === "smg" || id === "uzi");
+  const b = W && W.modelo || id;
+    return !!W && (W.kind === "pistol" || b === "smg" || b === "uzi");
 }
 for (const k in PERKS) if (CONFIG.perkPrice[k]) PERKS[k].price = CONFIG.perkPrice[k];
 function perkMachine(c, R, x0, yBase, id) {
@@ -18875,7 +18945,7 @@ function updateBox(dt) {
       b.state = "ready";
       b.t = 0;
       const own = S.player.ws.filter(Boolean).map((w2) => w2.id);
-      const pool = ["spas", "uzi", "p90", "rifle", "m4", "aug", "scar", "awp", "m249", "m60", "barrett", "rocket", "ray", "deagle", "fiveseven", "g36", "mp5", "pump", "tatica", "bazuca", "rojao", "rojao"].filter((x) => !own.includes(x));
+      const pool = ["spas", "uzi", "p90", "rifle", "m4", "aug", "scar", "awp", "m249", "m60", "barrett", "rocket", "ray", "deagle", "fiveseven", "g36", "mp5", "pump", "tatica", "bazuca", "rojao", "rojao"].concat(ARM.naGeladeira()).filter((x) => !own.includes(x));
       b.w = pick(pool.length ? pool : ["rifle"]);
       b.rk = "blue";
       if (b.rk !== "blue") {
@@ -20690,7 +20760,7 @@ const ONL = (function () {
     else if (!dead && b.out) { b.out = 0; b.x = a[1]; b.y = a[2]; puff(b); }
     b.dead = false;
     const w = b.ws[1];
-    if (w.id !== a[13] && WEAP[a[13]]) w.id = a[13];
+    if (w.id !== a[13]) { if (WEAP[a[13]]) w.id = a[13]; else if (window.ARM && ARM.falta) ARM.falta(a[13]); }
     w.rk = a[14];
     b.melT = a[15]; b.relT = a[16]; b.relMax = a[17] || 1; b.onGround = !!a[18]; b.armor = a[19]; b.hurtT = a[20]; b.pumpT = a[21]; b.boltT = a[22]; b.running = !!a[23];
     if (a.length > 24) {
@@ -20698,7 +20768,7 @@ const ONL = (function () {
       b.dodgeDir = a[25];
       if (a[26] > (b.kickT || 0) + 0.05 || !(a[26] > 0)) b.kickT = a[26];
       b.kickMax = a[27] || b.kickMax || 0.3; b.vy = a[28]; b.melMax = a[29] || b.melMax || 0.3;
-      if (a[30] && MELEE[a[30]]) b.melee = a[30];
+      if (a[30]) { if (MELEE[a[30]]) b.melee = a[30]; else if (window.ARM && ARM.falta) ARM.falta(a[30]); }
       if (a[31] > (b.land || 0) + 0.02 || !(a[31] > 0)) b.land = a[31];
     }
   }
@@ -21413,6 +21483,7 @@ const ONL = (function () {
     const k = e[0];
     if (k === "it") {
       if (st.imap && st.imap[e[1]]) return true;
+      if (!WEAP[e[2]] && window.ARM && ARM.falta && !e.espera) { e.espera = 1; ARM.falta(e[2]); setTimeout(() => { try { if (WEAP[e[2]] && S.mode !== "menu") lootEv(e, who); } catch (x) {} }, 2500); return true; }
       spawnItem(e[2], e[3], e[4], e[5], { vx: e[6], vy: e[7], mag: e[8] == null ? void 0 : e[8], res: e[9] == null ? void 0 : e[9], np: +e[10] || 0, net: 1, iid: e[1], ev: e[12] == null ? void 0 : e[12] });
       if (e[11] && WEAP[e[2]] && RANKS[e[3]]) UI.toast(nm(who) + " LARGOU " + WEAP[e[2]].name + " " + RANKS[e[3]].n, RANKS[e[3]].c);
       return true;
@@ -22563,7 +22634,7 @@ function drawMeleePlayer(c, p) {
   drawHand(c, farH, A, true);
   const im = ICONS[M_.icon];
   if (k !== "soco" && ph > M_.hit - 0.18 && ph < M_.hit + 0.15) {
-    const len = im.width - 2;
+    const len = M_.mao ? M_.mao.len : im.width - 2;
     for (let i = 1; i <= 6; i++) {
       const q = meleePose(k, Math.max(0, ph - i * 0.025)), qd = dir(q.ad), qw = dir(q.wa);
       const hx = ns[0] + qd[0] * q.r, hy = ns[1] + qd[1] * q.r + 2;
@@ -22578,7 +22649,8 @@ function drawMeleePlayer(c, p) {
     c.translate(Math.round(hand[0]), Math.round(hand[1]));
     c.scale(f2, 1);
     c.rotate(pose.wa);
-    c.drawImage(im, -3, -(im.height >> 1));
+    if (M_.mao) { c.rotate(-M_.mao.ang); c.drawImage(M_.mao.im, -M_.mao.pega[0], -M_.mao.pega[1]); }
+    else c.drawImage(im, -3, -(im.height >> 1));
     c.restore();
   }
   const nearH = drawArm(c, ns, hand, A, false);
@@ -40210,7 +40282,7 @@ document.addEventListener("visibilitychange", () => {
     R = h("div", "stuScr hidden");
     R.id = "stuScr";
     R.innerHTML =
-      '<div class="stuTop"><b>EST\xDADIO</b><div class="stuTabs"><button data-t="draw" class="on">DESENHAR</button><button data-t="shop">LOJA DO DIA</button></div><span id="stuMsg"></span>' +
+      '<div class="stuTop"><b>EST\xDADIO</b><div class="stuTabs"><button data-t="draw" class="on">DESENHAR</button><button data-t="shop">LOJA DO DIA</button><button data-t="armas">ARMAS</button></div><span id="stuMsg"></span>' +
       '<button id="stuHelp" class="stuMini" title="Atalhos">?</button><button id="stuX" class="stuX" aria-label="Fechar">\xD7</button></div>' +
       '<div class="stuBody" id="stuDraw">' +
       '<aside class="stuL"><h4>PONTO DO CORPO</h4><div id="stuSlots" class="stuSlots"></div>' +
@@ -40229,7 +40301,7 @@ document.addEventListener("visibilitychange", () => {
     ed = $("stuEd"); edx = ed.getContext("2d"); pv = $("stuPv"); pvx = pv.getContext("2d"); msg = $("stuMsg"); cw = $("stuCW");
     $("stuX").onclick = close;
     $("stuHelp").onclick = help;
-    R.querySelectorAll(".stuTabs button").forEach((b) => b.onclick = () => tab(b.dataset.t));
+    R.querySelectorAll(".stuTabs button").forEach((b) => b.onclick = () => b.dataset.t === "armas" ? window.ARM && ARM.estudio && ARM.estudio() : tab(b.dataset.t));
     $("stuNew").onclick = () => { if (!st.dirty || confirmLose()) fresh(st.slot); };
     $("stuLAdd").onclick = () => { push(); st.layers.splice(st.L + 1, 0, newLayer("Camada " + (st.layers.length + 1), st.nF)); st.L++; changed(1); };
     $("stuLDup").onclick = () => { push(); const L = st.layers[st.L]; st.layers.splice(st.L + 1, 0, { name: (L.name + " c\xF3pia").slice(0, 24), vis: L.vis, op: L.op, cels: L.cels.slice() }); st.L++; changed(1); };
@@ -41309,7 +41381,7 @@ document.addEventListener("visibilitychange", () => {
     // sombras de akimbo e afins guardadas no cache de sprites com a arte velha
     try { for (const key of Array.from(SPRC.keys())) if (/^dk\|/.test(key)) SPRC.delete(key); } catch (e) {}
   };
-  const GF = {};
+  const GF = ARM.GF = {};
   ARM.gunFor = function (id, s) {
     const k = id + "." + (s || "padrao"), G = GUNS[id];
     if (GF[k]) return GF[k];
@@ -41563,28 +41635,28 @@ document.addEventListener("visibilitychange", () => {
   } catch (e) {}
 })();
 
-/* ==== ESTÚDIO DE ARMAS v29.43: admin lança skin de arma pelo jogo ====
-   Igual ao estúdio de roupa: só admin entra (o banco decide: studio_is_admin / crm_admins) e publica.
-   A skin é uma receita em cima da arte padrão da arma (folha do dono): rampa de cor por grupo de tom, padrão opcional
-   (camo, grafite, listras, confete) e pixels pintados à mão. Mesma conta de tom de tools/armas/gerar.py.
-   Banco: supabase/migrations/v29_43_estudio_armas.sql (arm_catalog, arm_studio_list/save/delete/give_me).
-   O catálogo publicado chega a todos e entra no ARMÁRIO com o selo ESTÚDIO; a compra é buy_look, como as outras. */
+/* ==== ESTÚDIO DE ARMAS v29.68 (núcleo): skin de arma e arma nova feitas no jogo ====
+   Só admin cria e publica (o banco decide: studio_is_admin / crm_admins). A tela fica no bloco AEST, no fim do arquivo.
+   Um desenho serve para duas coisas:
+   - SKIN: receita guardada em arm_skins. A antiga (v29.43) é cor em cima da arte de fábrica; a nova leva a arte inteira em receita.arte.
+   - ARMA NOVA: ficha guardada em arm_weapons (arte + números). Entra em WEAP/GUNS (fogo) ou MELEE/ICONS (branca) e a partir daí é uma
+     arma como outra qualquer: loja, geladeira, mesa de upgrade, XP, ARMÁRIO e online (a rede manda o id; quem não conhece busca o catálogo).
+   arte = { w, h, d, pal: ["#rrggbb"], px: ["linha", ...], pega, ponta, apoio }
+     d = 1: 1 pixel do desenho = 1 pixel do jogo. d = 2: o desenho tem o dobro do detalhe (loja mostra inteiro, na mão sai pela metade).
+     px: uma letra por pixel (posição na paleta, "." = vazio). pega = mão, ponta = boca do cano ou ponta da lâmina, apoio = segunda mão.
+   Tudo que chega de arquivo ou do servidor passa por limpaArte / limpaArma.
+   Banco: supabase/migrations/v29_43_estudio_armas.sql e v29_68_arma_nova.sql. */
 (function () {
   "use strict";
   const ARM = window.ARM;
   if (!ARM) return;
-  const $q = (r, s) => r.querySelector(s);
-  const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
-  const toast = (m, c) => { try { UI.toast(m, c || "#ffcf3a"); } catch (e) {} };
-  const CAT_LS = "qz_arm_cat";
-  const GRUPOS = [["corpo", "CORPO"], ["acento", "MADEIRA / CORONHA"], ["cabo", "MADEIRA VERMELHA"], ["mata", "FAIXA OLIVA"], ["detalhe", "DETALHE LARANJA"], ["mira", "MIRA / VIDRO"]];
-  const ERR = { SEM_ACESSO: "S\xF3 admin publica skin.", ID_INVALIDO: "Nome inv\xE1lido (use letras e n\xFAmeros).", PRECO_INVALIDO: "Ponha um pre\xE7o para publicar.",
-    SKIN_VAZIA: "Mude alguma cor antes de salvar.", JA_PUBLICADO: "Publicada n\xE3o apaga: tire de venda.", COR_INVALIDA: "Cor inv\xE1lida.", PADRAO_INVALIDO: "Padr\xE3o inv\xE1lido.", PINTURA_INVALIDA: "Pintura inv\xE1lida." };
-  const errMsg = (e) => { const m = String(e && (e.message || e.msg) || e || ""); for (const k in ERR) if (m.indexOf(k) >= 0) return ERR[k]; return "N\xE3o deu agora: " + m.slice(0, 60); };
-
-  // ---------- pintura (mesma conta de gerar.py) ----------
+  const CAT_LS = "qz_arm_cat", ARMAS_LS = "qz_arm_novas";
+  const AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  const clampN = (v, a, b, d) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
   const hex = (s) => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  const tela = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingEnabled = false; return [c, x]; };
+
+  // ---------- cor por grupo de tom (mesma conta de tools/armas/gerar.py) ----------
   function h32() { let x = 2166136261; for (let i = 0; i < arguments.length; i++) x = Math.imul((x ^ arguments[i]) >>> 0, 16777619) >>> 0; return x; }
   function ruido(x, y, esc, sem) {
     const gx = x / esc, gy = y / esc, x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0;
@@ -41613,23 +41685,17 @@ document.addEventListener("visibilitychange", () => {
     return "madeira";
   }
   const lum = (r, g, b) => (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  // receita -> canvas, por cima da arte padrão (esc 2 = a versão grande da loja/armário)
-  ARM.receita = function (arma, rc, esc) {
-    const M = ARM.meta, T = M.tons || {}, base = ARM.corta(arma + ".padrao" + (esc === 2 ? "@2" : ""));
-    if (!base) return null;
-    const c = document.createElement("canvas");
-    c.width = base.width; c.height = base.height;
-    const x = c.getContext("2d");
-    x.drawImage(base, 0, 0);
-    const id = x.getImageData(0, 0, c.width, c.height), d = id.data;
+  /** Pinta por cima de um bloco de pixels RGBA: rampa por grupo de tom e padrão. arma escolhe os ajustes da folha ("" = nenhum). */
+  ARM.pinta = function (d, w, hh, rc, arma, esc, pode) {
+    const M = ARM.meta, T = M.tons || {};
     const sl = Object.assign({}, rc.slots || {}), sg = (T.segue || {})[arma] || {};
     for (const k in sg) if (!sl[k] && sl[sg[k]]) sl[k] = sl[sg[k]];
     const alvo = { corpo: sl.corpo, madeira: sl.acento || sl.cabo, tijolo: sl.cabo || sl.acento, mata: sl.mata || sl.acento, detalhe: sl.detalhe, mira: sl.mira };
     const nome = { corpo: "corpo", madeira: "acento", tijolo: "acento", mata: "mata", detalhe: "detalhe", mira: "mira" };
     const pad = rc.padrao, em = pad ? pad.em : [], ct = (T.contorno || {})[arma] || 0.09, F = T.faixa || {}, RA = M.rampas;
-    for (let yy = 0; yy < c.height; yy++) for (let xx = 0; xx < c.width; xx++) {
-      const o = (yy * c.width + xx) * 4;
-      if (d[o + 3] <= 40) continue;
+    for (let yy = 0; yy < hh; yy++) for (let xx = 0; xx < w; xx++) {
+      const o = (yy * w + xx) * 4;
+      if (d[o + 3] <= 40 || pode && !pode(xx, yy)) continue;
       const g = grupo(d[o], d[o + 1], d[o + 2], ct);
       if (!g || !F[g]) continue;
       let rampa = alvo[g];
@@ -41649,6 +41715,71 @@ document.addEventListener("visibilitychange", () => {
       const R = RA[rampa], topo = R.length - (t > 0.92 ? 1 : 2), i = Math.min(R.length - 1, Math.max(0, Math.round(t * topo))), cc = hex(R[i]);
       d[o] = cc[0]; d[o + 1] = cc[1]; d[o + 2] = cc[2];
     }
+  };
+
+  // ---------- arte livre ----------
+  const LIM = { w: 128, h: 64, cores: 62 };
+  /** Confere a arte e devolve uma cópia limpa, ou null se não presta. */
+  function limpaArte(a) {
+    if (!a || typeof a !== "object" || !Array.isArray(a.pal) || !Array.isArray(a.px)) return null;
+    const w = a.w | 0, hh = a.h | 0;
+    if (w < 4 || w > LIM.w || hh < 4 || hh > LIM.h || a.px.length !== hh || !a.pal.length || a.pal.length > LIM.cores) return null;
+    const pal = a.pal.map((c) => String(c).toLowerCase());
+    if (pal.some((c) => !/^#[0-9a-f]{6}$/.test(c))) return null;
+    let n = 0;
+    for (const r of a.px) {
+      if (typeof r !== "string" || r.length !== w) return null;
+      for (const ch of r) { if (ch === ".") continue; const i = AB.indexOf(ch); if (i < 0 || i >= pal.length) return null; n++; }
+    }
+    if (n < 6) return null;
+    const pt = (p, d) => Array.isArray(p) && p.length === 2 ? [Math.round(clampN(p[0], 0, w - 1, d[0])), Math.round(clampN(p[1], 0, hh - 1, d[1]))] : d;
+    return { w, h: hh, d: a.d === 2 ? 2 : 1, pal, px: a.px.slice(), pega: pt(a.pega, [w >> 2, hh >> 1]), ponta: pt(a.ponta, [w - 1, hh >> 2]), apoio: Array.isArray(a.apoio) ? pt(a.apoio, [w >> 1, hh >> 1]) : null };
+  }
+  function arteCanvas(a) {
+    const [c, x] = tela(a.w, a.h), id = x.createImageData(a.w, a.h), d = id.data, P = a.pal.map(hex);
+    a.px.forEach((r, y) => { for (let i = 0; i < a.w; i++) if (r[i] !== ".") { const p = P[AB.indexOf(r[i])], o = (y * a.w + i) * 4; d[o] = p[0]; d[o + 1] = p[1]; d[o + 2] = p[2]; d[o + 3] = 255; } });
+    x.putImageData(id, 0, 0);
+    return c;
+  }
+  /** Metade do tamanho sem borrar: em cada bloco de 2x2 fica uma cor que já existe no desenho (a do meio por brilho, sem o contorno). */
+  function metade(c) {
+    const w = Math.ceil(c.width / 2), hh = Math.ceil(c.height / 2), s = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, [o, x] = tela(w, hh), id = x.createImageData(w, hh);
+    for (let y = 0; y < hh; y++) for (let i = 0; i < w; i++) {
+      const L = [];
+      for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+        const X = i * 2 + a, Y = y * 2 + b, q = (Y * c.width + X) * 4;
+        if (X < c.width && Y < c.height && s[q + 3] > 40) L.push([lum(s[q], s[q + 1], s[q + 2]), q]);
+      }
+      if (L.length < 2) continue;
+      const claro = L.filter((q) => q[0] > 0.08), U = claro.length >= 2 ? claro : L;
+      U.sort((a, b) => a[0] - b[0]);
+      const q = U[claro.length >= 2 ? U.length >> 1 : 0][1], k = (y * w + i) * 4;
+      id.data[k] = s[q]; id.data[k + 1] = s[q + 1]; id.data[k + 2] = s[q + 2]; id.data[k + 3] = 255;
+    }
+    x.putImageData(id, 0, 0);
+    return o;
+  }
+  function dobro(c) { const [o, x] = tela(c.width * 2, c.height * 2); x.drawImage(c, 0, 0, o.width, o.height); return o; }
+  /** Arte -> { um: tamanho do jogo, dois: o dobro (loja e armário), pt: pontos no tamanho do jogo }. */
+  function figuras(a) {
+    const c = arteCanvas(a), d = a.d, um = d === 2 ? metade(c) : c;
+    let dois = d === 2 ? c : dobro(c);
+    if (d === 2 && (c.width & 1 || c.height & 1)) { const [o, x] = tela(um.width * 2, um.height * 2); x.drawImage(c, 0, 0); dois = o; }
+    const p = (q) => q && [Math.min(um.width - 1, Math.round(q[0] / d)), Math.min(um.height - 1, Math.round(q[1] / d))];
+    return { um, dois, cheio: c, pt: { grip: p(a.pega), muz: p(a.ponta), fore: p(a.apoio) } };
+  }
+  const FIG = new WeakMap();
+  const figurasDe = (rc) => { let f = FIG.get(rc); if (!f) { const a = limpaArte(rc.arte); f = a ? figuras(a) : null; FIG.set(rc, f); } return f; };
+
+  /** Receita da skin -> imagem (esc 1 = na mão, 2 = loja e armário). */
+  ARM.receita = function (arma, rc, esc) {
+    if (rc.arte) { const f = figurasDe(rc); if (f) return esc === 2 ? f.dois : f.um; }
+    const base = ARM.corta(arma + ".padrao" + (esc === 2 ? "@2" : ""));
+    if (!base) return null;
+    const [c, x] = tela(base.width, base.height);
+    x.drawImage(base, 0, 0);
+    const id = x.getImageData(0, 0, c.width, c.height), d = id.data;
+    ARM.pinta(d, c.width, c.height, rc, arma, esc);
     // pixels pintados à mão (coordenada da arte 1x; "x" apaga)
     for (const k in rc.px || {}) {
       const p = k.split(","), v = rc.px[k];
@@ -41664,275 +41795,158 @@ document.addEventListener("visibilitychange", () => {
     x.putImageData(id, 0, 0);
     return c;
   };
+  // acessório é posicionado na arte de fábrica: na skin de arte livre ele acompanha a boca do cano (cano) ou a mão (resto)
+  ARM.accPos = function (m, t, im) {
+    const v = im && im.__acc;
+    if (!v) return m;
+    const q = t === "silenciador" ? v.cano : v.mao, r = Object.assign({}, m, { o: [m.o[0] + q[0], m.o[1] + q[1]] });
+    if (m.muz) r.muz = [m.muz[0] + q[0], m.muz[1] + q[1]];
+    return r;
+  };
 
-  // ---------- catálogo publicado -> ARMÁRIO ----------
-  let catalogo = [];
+  // ---------- arma nova ----------
+  const CLASSE = { pistol: "pistolas", smg: "smg", shotgun: "escopetas", rifle: "fuzis", sniper: "precisao" };
+  const SEM_MODELO = { deus: 1, rojao: 1 };
+  const DE_FABRICA = Object.keys(WEAP), BRANCAS = Object.keys(MELEE).filter((k) => k !== "soco");
+  const modelos = () => Object.keys(WEAP).filter((k) => !SEM_MODELO[k] && !WEAP[k].estudio);
+  // campo: [nome na tela, menor, maior, passo]
+  const CAMPOS = {
+    fogo: { dmg: ["Dano por tiro", 1, 1500, 1], rate: ["Segundos entre tiros", 0.03, 3, 0.005], pellets: ["Chumbos por tiro", 1, 16, 1], mag: ["Pente", 1, 500, 1], res: ["Muni\xE7\xE3o reserva", 0, 2000, 1],
+      rel: ["Recarga (segundos)", 0.2, 8, 0.1], spread: ["Espalhamento", 0, 0.4, 0.002], pierce: ["Atravessa zumbis", 0, 12, 1], shake: ["Coice na tela", 0, 8, 0.5], range: ["Alcance (px)", 80, 720, 10] },
+    branca: { dmg: ["Dano", 10, 1000, 5], reach: ["Alcance", 30, 110, 1], time: ["Segundos por golpe", 0.2, 1.2, 0.01], cleave: ["Zumbis por golpe", 1, 6, 1], knock: ["Empurr\xE3o", 0, 400, 5] }
+  };
+  const nomeLimpo = (t) => String(t == null ? "" : t).toUpperCase().replace(/[^A-Z0-9\xC0-\xDD .,\-'/+\xBA\xAA!]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
+  /** Ficha com os números do modelo (arma do jogo que ela imita). */
+  function fichaDe(modelo) {
+    const M = MELEE[modelo], W = WEAP[modelo], o = {};
+    if (M) { for (const k in CAMPOS.branca) o[k] = M[k]; return { tipo: "branca", modelo, preco: M.price, n: o }; }
+    for (const k in CAMPOS.fogo) o[k] = W[k] == null ? (k === "range" ? 720 : 0) : W[k];
+    return { tipo: "fogo", modelo, preco: W.price || 3000, n: o };
+  }
+  function limpaArma(o) {
+    if (!o || typeof o !== "object" || !/^n[a-z0-9]{2,11}$/.test(o.id)) return null;
+    const branca = o.tipo === "branca", ok = branca ? BRANCAS.indexOf(o.modelo) >= 0 : DE_FABRICA.indexOf(o.modelo) >= 0 && !SEM_MODELO[o.modelo];
+    const arte = limpaArte(o.arte), nome = nomeLimpo(o.nome);
+    if (!ok || !arte || !nome) return null;
+    const base = fichaDe(o.modelo), n = {}, C = CAMPOS[base.tipo], src = o.n && typeof o.n === "object" ? o.n : {};
+    for (const k in C) { const v = clampN(src[k], C[k][1], C[k][2], base.n[k]); n[k] = C[k][3] >= 1 ? Math.round(v) : Math.round(v * 1e4) / 1e4; }
+    return { id: o.id, nome, tipo: base.tipo, modelo: o.modelo, preco: Math.round(clampN(o.preco, 50, 35000, base.preco)), loja: o.loja ? 1 : 0, geladeira: !branca && o.geladeira ? 1 : 0, n, arte, status: o.status === "publicado" || o.status === "fora" ? o.status : "rascunho" };
+  }
+  const novas = {}; // id -> ficha limpa
+  /** Põe a arma no jogo. Vale na hora, sem recarregar. */
+  function poe(o) {
+    const f = figuras(o.arte), id = o.id, venda = o.status !== "fora" && o.loja;
+    novas[id] = o;
+    if (o.tipo === "branca") {
+      const M = MELEE[o.modelo], p = f.pt.grip, q = f.pt.muz;
+      MELEE[id] = Object.assign({}, M, o.n, { name: o.nome, price: o.preco, icon: id, modelo: o.modelo, estudio: 1, fora: venda ? 0 : 1,
+        mao: { im: f.um, pega: p, ang: Math.atan2(q[1] - p[1], q[0] - p[0]), len: Math.max(6, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]))) } });
+      ICONS[id] = f.dois;
+      SLASH_COL[id] = SLASH_COL[o.modelo];
+      return;
+    }
+    const B = WEAP[o.modelo], W = WEAP[id] = Object.assign({}, o.n, { name: o.nome, slot: B.slot, cat: venda ? (B.cat === "box" ? "special" : B.cat) : "fora", price: o.preco, kind: B.kind, modelo: o.modelo, estudio: 1 });
+    if (W.range >= 720) delete W.range;
+    if (B.proj) W.proj = B.proj;
+    if (B.splash) W.splash = B.splash;
+    if (ARM.BASE) delete ARM.BASE[id]; // números de fábrica que o ARMÁRIO usa para somar acessório
+    if (MF_KIND[o.modelo]) MF_KIND[id] = MF_KIND[o.modelo];
+    const set = new Set(), d = f.um.getContext("2d").getImageData(0, 0, f.um.width, f.um.height).data;
+    for (let j = 0; j < f.um.height; j++) for (let i = 0; i < f.um.width; i++) if (d[(j * f.um.width + i) * 4 + 3] > 40) set.add(i + "," + j);
+    GUNS[id] = { img: f.um, hd: f.dois, w: f.um.width, h: f.um.height, grip: f.pt.grip, muz: f.pt.muz, fore: f.pt.fore, set, name: o.nome, skin: "padrao" };
+    noArmario(id, f, B);
+  }
+  function noArmario(id, f, B) {
+    if (!ARM.ok) return;
+    const k = id + ".padrao";
+    ARM.q[k] = [0, 0, f.um.width, f.um.height];
+    ARM.cut[k] = f.um; ARM.cut[k + "@2"] = f.dois; ARM.pts[k] = f.pt;
+    if (ARM.GF) for (const g in ARM.GF) if (g.indexOf(id + ".") === 0) delete ARM.GF[g];
+    const L = ARM.meta.classes[CLASSE[B.kind] || "pesadas"].armas;
+    if (novas[id].status === "rascunho") return;
+    if (L.indexOf(id) < 0) L.push(id);
+  }
+  function tira(id) {
+    delete novas[id]; delete WEAP[id]; delete GUNS[id]; delete MELEE[id]; delete ICONS[id];
+    if (ARM.q) { delete ARM.q[id + ".padrao"]; delete ARM.pts[id + ".padrao"]; }
+    delete ARM.cut[id + ".padrao"]; delete ARM.cut[id + ".padrao@2"];
+    if (ARM.meta) for (const c in ARM.meta.classes) { const L = ARM.meta.classes[c].armas, i = L.indexOf(id); if (i >= 0) L.splice(i, 1); }
+  }
+  ARM.naGeladeira = () => Object.values(novas).filter((o) => o.geladeira && o.status === "publicado" && WEAP[o.id]).map((o) => o.id);
+
+  // ---------- catálogos publicados ----------
+  let catalogo = [], armas = [];
+  const emJogo = () => typeof S !== "undefined" && (S.mode === "play" || S.mode === "pause") && !S.attract;
+  function usaArmas(lista, daRede) {
+    if (!Array.isArray(lista)) return;
+    const L = lista.map((o) => { try { return limpaArma(Object.assign({}, o.def, { id: o.id, nome: o.nome, status: o.status })); } catch (e) { return null; } }).filter((o) => o && o.status !== "rascunho");
+    if (daRede) try { localStorage.setItem(ARMAS_LS, JSON.stringify(lista)); } catch (e) {}
+    armas = L;
+    // no meio da partida só entra arma que faltava: os números das que estão em uso não mudam
+    for (const o of L) if (!novas[o.id] || !emJogo()) try { poe(o); } catch (e) { console.warn("arma nova", o.id, e); }
+  }
   function usa(lista, daRede) {
     if (!Array.isArray(lista)) return;
     catalogo = lista.filter((o) => o && /^wsk_[a-z0-9]+_e-/.test(o.id) && o.receita);
     if (daRede) try { localStorage.setItem(CAT_LS, JSON.stringify(catalogo)); } catch (e) {}
     monta();
   }
+  /** Deixa a arte de uma skin pronta para a mão, a loja e o armário. */
+  function poeSkin(arma, skin, receita) {
+    const k = arma + "." + skin, B = ARM.pts[arma + ".padrao"];
+    delete ARM.pts[k];
+    if (ARM.GF) delete ARM.GF[k];
+    const f = receita.arte && figurasDe(receita);
+    ARM.cut[k] = ARM.receita(arma, receita, 1);
+    ARM.cut[k + "@2"] = ARM.receita(arma, receita, 2);
+    if (!f) return;
+    ARM.pts[k] = f.pt;
+    const v = (a, b) => a && b ? [a[0] - b[0], a[1] - b[1]] : [0, 0];
+    f.um.__acc = f.dois.__acc = { cano: v(f.pt.muz, B.muz), mao: v(f.pt.grip, B.grip) };
+  }
   function monta() {
     if (!ARM.ok) return;
+    for (const id in novas) if (!ARM.q[id + ".padrao"] && WEAP[id]) noArmario(id, figuras(novas[id].arte), WEAP[id]);
     for (const k in ARM.cut) if (/\.e-/.test(k)) delete ARM.cut[k];
     ARM.est = [];
     for (const o of catalogo) {
       if (!ARM.q[o.arma + ".padrao"]) continue;
-      const k = o.arma + "." + o.skin;
-      try {
-        ARM.cut[k] = ARM.receita(o.arma, o.receita, 1);
-        ARM.cut[k + "@2"] = ARM.receita(o.arma, o.receita, 2);
-      } catch (e) { continue; }
+      try { poeSkin(o.arma, o.skin, o.receita); } catch (e) { continue; }
       // à venda só se publicada; "fora" continua valendo pra quem já tem
       ARM.est.push({ arma: o.arma, skin: o.skin, n: o.n, r: o.r | 0, preco: o.status === "publicado" ? o.preco | 0 : 0, fora: o.status !== "publicado" });
     }
     ARM.aplicar();
     ARM.repinta && ARM.repinta();
   }
-  try { catalogo = JSON.parse(localStorage.getItem(CAT_LS) || "[]"); } catch (e) {}
+  try { catalogo = JSON.parse(localStorage.getItem(CAT_LS) || "[]"); if (!Array.isArray(catalogo)) catalogo = []; } catch (e) {}
+  try { usaArmas(JSON.parse(localStorage.getItem(ARMAS_LS) || "[]"), false); } catch (e) {}
   ARM.onLoad = monta;
   function pub(fn) {
     if (NET.logged) return NET.rpc(fn, {});
     return fetch(NET.URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: NET.KEY, "Content-Type": "application/json" }, body: "{}" }).then((r) => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
   }
-  const baixa = () => { try { pub("arm_catalog").then((l) => usa(l, true), () => {}); } catch (e) {} };
+  let baixaT = -1e9;
+  function baixa() {
+    baixaT = performance.now();
+    const p = (fn, u) => { try { return pub(fn).then((l) => { u(l, true); }, () => {}); } catch (e) { return Promise.resolve(); } };
+    return p("arm_weapon_catalog", usaArmas).then(() => p("arm_catalog", usa));
+  }
   setTimeout(baixa, 1500);
+  /** Chegou pela rede uma arma ou skin que este aparelho não conhece: busca o catálogo de novo (no máximo a cada 10 s e 4 vezes por nome). */
+  const faltou = {};
+  ARM.falta = (id) => { if (performance.now() - baixaT < 1e4 || (faltou[id] | 0) >= 4) return; faltou[id] = (faltou[id] | 0) + 1; baixa(); };
+  // sala online: confere o catálogo ao entrar, para os dois terem as mesmas armas
+  let naSala = false;
+  setInterval(() => { let s = false; try { s = ONL.inLobby(); } catch (e) {} if (s && !naSala) baixa(); naSala = s; }, 1000);
 
-  // ---------- admin ----------
+  // ---------- quem pode ----------
   let admin = null;
   ARM.admin = () => {
     if (typeof NET === "undefined" || !NET.logged) return Promise.resolve(false);
     if (admin !== null) return Promise.resolve(admin);
     return NET.rpc("studio_is_admin", {}).then((v) => (admin = v === true), () => false);
   };
-
-  // ---------- tela do estúdio ----------
-  const st = { arma: "rifle", id: null, slug: "", n: "", r: 1, preco: 600, status: "rascunho", slots: {}, padrao: null, px: {}, cor: "#efbf39", ferr: "pinta", lista: [], undo: [] };
-  let E = null, cv = null, zoom = 8, pin = 0;
-  function build() {
-    if (E) return;
-    E = h("div");
-    E.id = "arEst";
-    E.className = "hidden";
-    E.innerHTML =
-      '<div class="aeTop"><b>EST\xDADIO DE ARMAS</b><span class="aeMsg"></span><button class="btn alt yo aeFecha">VOLTAR AO ARM\xC1RIO</button></div>' +
-      '<div class="aeBody">' +
-      '<div class="aeCol aeEsq"><label>ARMA<select class="aeArma"></select></label><button class="btn yo aeNova">NOVA SKIN</button><div class="aeLista"></div></div>' +
-      '<div class="aeCol aeMeio"><div class="aeFerr"><button data-f="pinta" class="on">PINCEL</button><button data-f="apaga">BORRACHA</button><button data-f="volta">VOLTAR PIXEL</button><button class="aeDesf">DESFAZER</button><button class="aeLimpa">LIMPAR PINTURA</button></div>' +
-      '<div class="aeTela"><canvas class="aeCv"></canvas></div><div class="aeCores"></div>' +
-      '<div class="aePrev"><span>NA M\xC3O</span><canvas class="aeP1"></canvas><span>NA LOJA</span><canvas class="aeP2"></canvas><span>PADR\xC3O</span><canvas class="aeP0"></canvas></div></div>' +
-      '<div class="aeCol aeDir"><div class="aeSlots"></div>' +
-      '<div class="aePad"><b>PADR\xC3O</b><select class="aeTipo"><option value="">nenhum</option><option value="camo">camuflado</option><option value="grafite">grafite</option><option value="listras">listras</option><option value="confete">confete</option></select>' +
-      '<div class="aeEm"></div><div class="aePadC"></div></div>' +
-      '<div class="aeForm"><label>NOME<input class="aeNome" maxlength="30"></label>' +
-      '<label>RARIDADE<select class="aeRar"><option value="0">COMUM</option><option value="1">RARA</option><option value="2">LEND\xC1RIA</option></select></label>' +
-      '<label>PRE\xC7O (moedas)<input class="aePreco" type="number" min="0" max="100000" step="50"></label>' +
-      '<div class="aeSt"></div>' +
-      '<div class="aeBts"><button class="btn alt yo aeSalva">SALVAR RASCUNHO</button><button class="btn yo aePub">PUBLICAR</button>' +
-      '<button class="btn alt yo aeFora">TIRAR DE VENDA</button><button class="btn alt yo aeGanha">GANHAR PRA TESTAR</button><button class="btn alt yo aeApaga">APAGAR RASCUNHO</button></div></div></div></div>';
-    document.body.append(E);
-    cv = $q(E, ".aeCv");
-    $q(E, ".aeFecha").onclick = fecha;
-    $q(E, ".aeNova").onclick = () => { nova(st.arma); sfx("swap"); };
-    $q(E, ".aeArma").onchange = (e) => { nova(e.target.value); };
-    E.querySelectorAll(".aeFerr [data-f]").forEach((b) => b.onclick = () => { st.ferr = b.dataset.f; E.querySelectorAll(".aeFerr [data-f]").forEach((x) => x.classList.toggle("on", x === b)); });
-    $q(E, ".aeDesf").onclick = () => { const u = st.undo.pop(); if (u) { st.px = u; desenha(); } };
-    $q(E, ".aeLimpa").onclick = () => { guarda(); st.px = {}; desenha(); };
-    $q(E, ".aeTipo").onchange = (e) => { const t = e.target.value; st.padrao = t ? Object.assign({ em: ["corpo"], cores: ["rosa", "ciano"] }, st.padrao || {}, { tipo: t }) : null; lado(); desenha(); };
-    $q(E, ".aeNome").oninput = (e) => { st.n = e.target.value.toUpperCase(); if (!st.id) st.slug = slug(st.n); estado(); };
-    $q(E, ".aeRar").onchange = (e) => { st.r = +e.target.value; };
-    $q(E, ".aePreco").oninput = (e) => { st.preco = Math.max(0, e.target.value | 0); };
-    $q(E, ".aeSalva").onclick = () => salva("rascunho");
-    $q(E, ".aePub").onclick = () => salva("publicado");
-    $q(E, ".aeFora").onclick = () => salva("fora");
-    $q(E, ".aeGanha").onclick = ganha;
-    $q(E, ".aeApaga").onclick = apaga;
-    const ponto = (ev) => { const r = cv.getBoundingClientRect(); return [Math.floor((ev.clientX - r.left) / r.width * cv.width), Math.floor((ev.clientY - r.top) / r.height * cv.height)]; };
-    cv.addEventListener("pointerdown", (ev) => { ev.preventDefault(); guarda(); pin = 1; cv.setPointerCapture(ev.pointerId); risca(ponto(ev)); });
-    cv.addEventListener("pointermove", (ev) => { if (pin) risca(ponto(ev)); });
-    const solta = () => { pin = 0; };
-    cv.addEventListener("pointerup", solta);
-    cv.addEventListener("pointercancel", solta);
-    addEventListener("keydown", (e) => {
-      if (!E || E.classList.contains("hidden")) return;
-      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fecha(); }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $q(E, ".aeDesf").click(); }
-    }, true);
-    addEventListener("resize", () => { if (E && !E.classList.contains("hidden")) desenha(); });
-  }
-  const slug = (n) => n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
-  const guarda = () => { st.undo.push(Object.assign({}, st.px)); if (st.undo.length > 40) st.undo.shift(); };
-  function risca(p) {
-    const b = ARM.corta(st.arma + ".padrao");
-    if (!b || p[0] < 0 || p[1] < 0 || p[0] >= b.width || p[1] >= b.height) return;
-    const k = p[0] + "," + p[1];
-    if (st.ferr === "pinta") st.px[k] = st.cor;
-    else if (st.ferr === "apaga") st.px[k] = "x";
-    else delete st.px[k];
-    desenha();
-  }
-  const msg = (t, ruim) => { const m = $q(E, ".aeMsg"); m.textContent = t || ""; m.style.color = ruim ? "#ff6a5a" : "#9ad06a"; };
-  function nova(arma) {
-    Object.assign(st, { arma, id: null, slug: "", n: "", r: 1, preco: 600, status: "rascunho", slots: { corpo: "ouro" }, padrao: null, px: {}, undo: [] });
-    tudo();
-  }
-  function carrega(o) {
-    const rc = o.receita || {};
-    Object.assign(st, { arma: o.arma, id: o.id, slug: o.skin.replace(/^e-/, ""), n: o.n, r: o.r | 0, preco: o.preco | 0, status: o.status, slots: Object.assign({}, rc.slots), padrao: rc.padrao ? JSON.parse(JSON.stringify(rc.padrao)) : null, px: Object.assign({}, rc.px), undo: [] });
-    tudo();
-  }
-  const receita = () => { const r = { slots: st.slots }; if (st.padrao) r.padrao = st.padrao; if (Object.keys(st.px).length) r.px = st.px; return r; };
-  function tudo() {
-    const A = $q(E, ".aeArma");
-    A.innerHTML = "";
-    const M = ARM.meta;
-    for (const c in M.classes) {
-      const g = document.createElement("optgroup");
-      g.label = M.classes[c].n;
-      for (const a of M.classes[c].armas) if (ARM.q[a + ".padrao"]) { const op = h("option", "", (WEAP[a] || {}).name || a); op.value = a; g.append(op); }
-      A.append(g);
-    }
-    A.value = st.arma;
-    $q(E, ".aeNome").value = st.n;
-    $q(E, ".aeRar").value = st.r;
-    $q(E, ".aePreco").value = st.preco;
-    lado();
-    cores();
-    lista();
-    estado();
-    desenha();
-  }
-  function rampaSel(val, onpick, vazio) {
-    const w = h("div", "aeRampas");
-    const RA = ARM.meta.rampas;
-    if (vazio) { const b = h("button", "aeR0" + (!val ? " on" : ""), "ORIGINAL"); b.onclick = () => onpick(null); w.append(b); }
-    for (const n in RA) {
-      const b = h("button", "aeR" + (n === val ? " on" : ""));
-      b.title = n;
-      b.style.background = "linear-gradient(90deg," + RA[n].join(",") + ")";
-      b.onclick = () => onpick(n);
-      w.append(b);
-    }
-    return w;
-  }
-  function lado() {
-    const S = $q(E, ".aeSlots");
-    S.innerHTML = "";
-    for (const [k, n] of GRUPOS) {
-      const l = h("div", "aeSlot");
-      l.append(h("b", "", n), rampaSel(st.slots[k], (v) => { if (v) st.slots[k] = v; else delete st.slots[k]; lado(); desenha(); }, 1));
-      S.append(l);
-    }
-    $q(E, ".aeTipo").value = st.padrao ? st.padrao.tipo : "";
-    const Em = $q(E, ".aeEm"), PC = $q(E, ".aePadC");
-    Em.innerHTML = ""; PC.innerHTML = "";
-    if (!st.padrao) return;
-    for (const g of ["corpo", "acento", "mata"]) {
-      const b = h("button", st.padrao.em.indexOf(g) >= 0 ? "on" : "", g.toUpperCase());
-      b.onclick = () => { const e = st.padrao.em, i = e.indexOf(g); if (i >= 0) { if (e.length > 1) e.splice(i, 1); } else e.push(g); lado(); desenha(); };
-      Em.append(b);
-    }
-    PC.append(h("small", "", "cores do padr\xE3o (at\xE9 5): toque pra p\xF4r ou tirar"));
-    PC.append(rampaSel(null, (v) => { const c = st.padrao.cores, i = c.indexOf(v); if (i >= 0) { if (c.length > 1) c.splice(i, 1); } else if (c.length < 5) c.push(v); lado(); desenha(); }));
-    PC.querySelectorAll(".aeR").forEach((b) => b.classList.toggle("on", st.padrao.cores.indexOf(b.title) >= 0));
-  }
-  function cores() {
-    const C = $q(E, ".aeCores");
-    C.innerHTML = "";
-    const RA = ARM.meta.rampas;
-    for (const n in RA) for (const c of RA[n]) {
-      const b = h("button", "aeC" + (c === st.cor ? " on" : ""));
-      b.style.background = c;
-      b.title = n;
-      b.onclick = () => { st.cor = c; st.ferr = "pinta"; E.querySelectorAll(".aeFerr [data-f]").forEach((x) => x.classList.toggle("on", x.dataset.f === "pinta")); cores(); };
-      C.append(b);
-    }
-  }
-  function lista() {
-    const L = $q(E, ".aeLista");
-    L.innerHTML = "";
-    if (!st.lista.length) { L.append(h("small", "", "Nenhuma skin do est\xFAdio ainda.")); return; }
-    for (const o of st.lista) {
-      const b = h("button", "aeIt" + (o.id === st.id ? " on" : ""));
-      const c = h("canvas");
-      const im = ARM.receita(o.arma, o.receita || {}, 1);
-      if (im) { c.width = im.width; c.height = im.height; c.getContext("2d").drawImage(im, 0, 0); c.style.width = im.width * 2 + "px"; }
-      b.append(c, h("b", "", o.n), h("small", "st-" + o.status, ((WEAP[o.arma] || {}).name || o.arma) + " \xB7 " + o.status.toUpperCase()));
-      b.onclick = () => { carrega(o); sfx("swap"); };
-      L.append(b);
-    }
-  }
-  function estado() {
-    $q(E, ".aeSt").textContent = (st.id ? "id " + st.id : st.slug ? "vai virar wsk_" + st.arma + "_e-" + st.slug : "d\xEA um nome pra skin") + " \xB7 " + st.status.toUpperCase();
-    $q(E, ".aeFora").disabled = st.status !== "publicado";
-    $q(E, ".aeGanha").disabled = !st.id || st.status === "rascunho";
-    $q(E, ".aeApaga").disabled = !st.id || st.status !== "rascunho";
-  }
-  function poe(c, im, s) {
-    if (!im) { c.width = c.height = 1; return; }
-    c.width = im.width; c.height = im.height;
-    const x = c.getContext("2d");
-    x.imageSmoothingEnabled = false;
-    x.drawImage(im, 0, 0);
-    c.style.width = im.width * s + "px";
-    c.style.height = im.height * s + "px";
-  }
-  function desenha() {
-    const rc = receita(), im = ARM.receita(st.arma, rc, 1);
-    if (!im) return;
-    const tela = $q(E, ".aeTela").getBoundingClientRect();
-    zoom = Math.max(3, Math.min(16, Math.floor(Math.min((tela.width - 16) / im.width, (tela.height - 16) / im.height))));
-    poe(cv, im, zoom);
-    // grade leve por cima pra mirar o pixel
-    cv.style.backgroundSize = zoom + "px " + zoom + "px";
-    poe($q(E, ".aeP1"), im, 2);
-    poe($q(E, ".aeP2"), ARM.receita(st.arma, rc, 2), 2);
-    poe($q(E, ".aeP0"), ARM.corta(st.arma + ".padrao"), 2);
-  }
-  function carregaLista() {
-    return NET.rpc("arm_studio_list", {}).then((l) => { st.lista = Array.isArray(l) ? l : []; lista(); }, (e) => msg(errMsg(e), 1));
-  }
-  function salva(status) {
-    if (!st.slug) return msg("D\xEA um nome pra skin.", 1);
-    const p = { arma: st.arma, slug: st.slug, n: st.n, r: st.r, preco: st.preco, status, receita: receita() };
-    msg("salvando...");
-    NET.rpc("arm_studio_save", { p }).then((o) => {
-      st.id = o.id; st.status = o.status;
-      msg(status === "publicado" ? "Publicada: j\xE1 aparece no ARM\xC1RIO." : status === "fora" ? "Saiu de venda (quem tem continua usando)." : "Rascunho salvo.");
-      sfx("buy");
-      estado();
-      carregaLista();
-      baixa();
-    }, (e) => { sfx("deny"); msg(errMsg(e), 1); });
-  }
-  function ganha() {
-    NET.rpc("arm_studio_give_me", { p_id: st.id }).then((r) => {
-      try { ECO.items = Array.from(new Set((ECO.items || []).concat(r.items || []))); } catch (e) {}
-      msg("A skin \xE9 sua: equipe no ARM\xC1RIO pra testar.");
-      sfx("buy");
-    }, (e) => msg(errMsg(e), 1));
-  }
-  function apaga() {
-    NET.rpc("arm_studio_delete", { p_id: st.id }).then(() => { msg("Rascunho apagado."); nova(st.arma); carregaLista(); }, (e) => msg(errMsg(e), 1));
-  }
-  function abre(arma) {
-    ARM.admin().then((a) => {
-      if (!a) return toast("S\xD3 ADMIN ENTRA NO EST\xDADIO", "#ff5a5a");
-      build();
-      E.classList.remove("hidden");
-      document.body.classList.add("aeOn");
-      nova(arma && ARM.q[arma + ".padrao"] ? arma : st.arma);
-      msg("");
-      carregaLista();
-    });
-  }
-  function fecha() {
-    E.classList.add("hidden");
-    document.body.classList.remove("aeOn");
-    ARM.repinta && ARM.repinta();
-  }
-  ARM.estudio = abre;
+  ARM.NOVA = { AB, LIM, CAMPOS, limpaArte, limpaArma, nomeLimpo, fichaDe, modelos, brancas: () => BRANCAS.slice(), figuras, metade, dobro, tela, poe, tira, poeSkin, novas, baixa, monta, catalogo: () => catalogo };
 })();
 </script>
 <script>
@@ -42011,7 +42025,7 @@ document.addEventListener("visibilitychange", () => {
     if (CMP[key]) return CMP[key];
     const A = accDe(a);
     let x0 = 0, y0 = 0, x1 = im.width, y1 = im.height, muz = null;
-    const pecas = ts.map((t) => ({ t, m: A[t], c: ARM.corta(a + ".acc-" + t) })).filter((p) => p.c);
+    const pecas = ts.map((t) => ({ t, m: ARM.accPos(A[t], t, im), c: ARM.corta(a + ".acc-" + t) })).filter((p) => p.c);
     for (const p of pecas) {
       const o = p.m.o;
       x0 = Math.min(x0, o[0] * esc); y0 = Math.min(y0, o[1] * esc);
@@ -42048,7 +42062,7 @@ document.addEventListener("visibilitychange", () => {
   };
 
   // efeito na arma: mexe na tabela WEAP a partir dos valores de fábrica (o armário só abre fora da partida)
-  const BASE = {};
+  const BASE = ARM.BASE = {};
   function efeitos() {
     for (const a in WEAP) {
       const W = WEAP[a];
@@ -43091,7 +43105,7 @@ const DEUS = (() => {
     if (who == null || !d || typeof d !== "object") return;
     const m = {};
     let n = 0;
-    for (const id in d) { if (n++ > 80) break; if (okId(id) && okId(d[id]) && GUNS[id] && ARM.q && ARM.q[id + "." + d[id]]) m[id] = d[id]; }
+    for (const id in d) { if (n++ > 80) break; if (!okId(id) || !okId(d[id]) || !ARM.q) continue; if (GUNS[id] && (ARM.q[id + "." + d[id]] || ARM.cut[id + "." + d[id]])) m[id] = d[id]; else if (ARM.falta) ARM.falta(id + "." + d[id]); }
     ARM.net[who] = m;
   };
   const minhas = () => { const o = {}; try { for (const id in GUNS) { if (!ARM.q[id + ".padrao"]) continue; const s = ARM.eq(id); if (s && s !== "padrao") o[id] = s; } } catch (e) {} return o; };
@@ -45024,6 +45038,7 @@ const MAPA = window.MAPA = (() => {
       p.x = r.fx(0.5); p.y = p.gy = G0;
       S.cam.x = clamp(p.x - VW / 2, 0, Math.max(0, m.w - VW));
     }
+    if (opt.depois) opt.depois();
     painel(1);
   }
   /** Partida online num mapa do criador (o anfitrião manda o JSON). Devolve o número do mapa ou -1. */
@@ -49610,6 +49625,784 @@ window.RK_MAX = RK_MAX;
 })();
 /* ==== v29.65: fases da campanha feitas no criador de mapas (depois de todos os módulos MAPA) ==== */
 MAPA.campanha("adega", {"qzmapa":2,"id":"mmxyhpajuyf","nome":"ADEGA DO MARCÃO","sub":"Segura a adega.","semente":40323,"visual":"adega","periodo":"noite","pontas":["adega","adega"],"inicio":0,"portas":[{"tipo":"door","cor":"#595959","placa":"","preco":0},{"tipo":"door","cor":"#a3a3a3","placa":"","preco":0},{"tipo":"door","cor":"#bababa","placa":"","preco":0}],"salas":[{"base":"","nome":"RUA","w":820,"fora":1,"parede":{"tipo":"tijolo","cor":"#b8b0a0","rodape":0,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"wave","cor":"#d9d4c7","cor2":"#2f2e32"},"fundo":"favela","fd":{"longe":"favelona","meio":"morro","perto":"baile","s":7976,"itens":[{"t":"fogos","x":-60,"y":130,"n":0,"s":1}]},"itens":[{"k":"saida","t":"gap","x":152,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"poste","x":314,"y":322,"s":1},{"k":"perk","t":"","x":340,"y":322},{"k":"arma","t":"shotgun","x":512,"y":322,"preco":0},{"k":"loja","x":60,"y":322},{"k":"obj","t":"carro-queimado","x":474,"y":322,"s":9737},{"k":"obj","t":"pipoca","x":248,"y":322,"s":4695},{"k":"obj","t":"cone","x":200,"y":322,"s":3936},{"k":"obj","t":"carrinho-mao","x":598,"y":322,"s":9632},{"k":"obj","t":"domino","x":666,"y":322,"s":1061},{"k":"obj","t":"domino","x":774,"y":322,"s":4871},{"k":"saida","t":"gap","x":720,"y":322,"h":0,"placa":"","kind":""},{"k":"frente","t":"plant","x":676,"y":322},{"k":"frente","t":"bike","x":412,"y":322},{"k":"frente","t":"grassTall","x":196,"y":322},{"k":"frente","t":"grassTall","x":388,"y":322},{"k":"frente","t":"plant","x":88,"y":322},{"k":"frente","t":"pole","x":16,"y":322},{"k":"frente","t":"pole","x":750,"y":309},{"k":"frente","t":"wires","x":136,"y":322},{"k":"frente","t":"pole","x":260,"y":322},{"k":"frente","t":"wires","x":380,"y":322},{"k":"frente","t":"pole","x":502,"y":322},{"k":"obj","t":"toldo","x":414,"y":230,"s":4182,"w":80,"cor":"#3b82c4"},{"k":"obj","t":"toldo","x":610,"y":230,"s":4586,"w":80,"cor":"#c0262a"},{"k":"obj","t":"porta-loja","x":610,"y":314,"s":6561,"w":70,"h":76},{"k":"obj","t":"porta-loja","x":416,"y":314,"s":8409,"w":70,"h":76},{"k":"obj","t":"varal","x":520,"y":236,"s":435,"w":130,"dy":0,"bar":4},{"k":"obj","t":"bandeirinhas","x":734,"y":236,"s":1922,"w":170,"dy":0,"bar":6},{"k":"obj","t":"letreiro","x":610,"y":210,"s":9184,"cor":"#1a4a8a","txt":"BAR DO ZÉ"},{"k":"expl","t":"gas","x":298,"y":322},{"k":"obj","t":"v-esporos","x":416,"y":120,"s":3783,"w":816}],"nev":2},{"base":"","nome":"BAR","w":1000,"fora":0,"parede":{"tipo":"tijolo","cor":"#605239","rodape":32,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"tile","cor":"#f3e0b4","cor2":"#3a3a40"},"fundo":"favela","itens":[{"k":"piso","t":"laje","x":785,"y":188,"w":430,"cor":"#8a857c","grade":"","pilar":0},{"k":"escada","t":"laje","x":495,"y":188,"w":150,"lado":"dir","cor":"#8a857c","grade":"ferro","cheia":0},{"k":"luz","t":"lampada","x":614,"y":98,"r":295,"cor":"#ffd58a","fio":""},{"k":"arma","t":"fiveseven","x":818,"y":322,"preco":0},{"k":"loja","x":70,"y":322},{"k":"perk","t":"","x":716,"y":322},{"k":"obj","t":"neon","x":66,"y":202,"s":1,"cor":"#ff3d8b","txt":"ABERTO 24H"},{"k":"expl","t":"gas","x":588,"y":322},{"k":"luz","t":"lampada","x":66,"y":186,"r":370,"cor":"#ffd58a","fio":""},{"k":"saida","t":"door","x":882,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"luzinhas","x":260,"y":94,"s":3839,"w":520,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"luzinhas","x":758,"y":94,"s":3839,"w":482,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"cano","x":80,"y":150,"s":3336,"w":160,"cor":"#6a6e76","dy":0,"bar":0},{"k":"obj","t":"engradados","x":608,"y":188,"s":2250},{"k":"obj","t":"engradados","x":654,"y":188,"s":7504},{"k":"obj","t":"engradados","x":696,"y":188,"s":7504},{"k":"obj","t":"engradados","x":742,"y":169,"s":7504,"fis":0},{"k":"obj","t":"engradados","x":742,"y":188,"s":7504},{"k":"obj","t":"engradados","x":696,"y":168,"s":7504,"fis":0},{"k":"obj","t":"mesa-baixa","x":954,"y":188,"s":1323},{"k":"obj","t":"sofa-l","x":908,"y":188,"s":6839,"w":84,"cor":"#5a1a4a"},{"k":"obj","t":"caixas-som","x":982,"y":188,"s":4173},{"k":"obj","t":"narguile","x":910,"y":188,"s":4883},{"k":"obj","t":"armario","x":886,"y":104,"s":274},{"k":"obj","t":"relogio","x":982,"y":110,"s":8312},{"k":"plat","t":"andaime","x":671,"y":260,"w":202},{"k":"obj","t":"armarios","x":802,"y":188,"s":8456,"cor":"#772678","fis":0},{"k":"obj","t":"mercadoria","x":618,"y":202,"s":5137},{"k":"obj","t":"ferramentas","x":716,"y":214,"s":1852},{"k":"obj","t":"cofre","x":850,"y":188,"s":7673},{"k":"perk","t":"","x":942,"y":322},{"k":"saida","t":"window","x":148,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"balcao","x":284,"y":322,"s":6025,"w":140,"cor":"#c0392b"},{"k":"obj","t":"geladeira-cerveja","x":376,"y":322,"s":7028},{"k":"obj","t":"jukebox","x":200,"y":322,"s":7357,"fis":0},{"k":"obj","t":"narguile","x":246,"y":284,"s":7137,"fis":0},{"k":"obj","t":"narguile","x":288,"y":284,"s":1227,"fis":0},{"k":"obj","t":"narguile","x":332,"y":284,"s":5562,"fis":0},{"k":"obj","t":"garrafas-prat","x":266,"y":198,"s":2667,"w":170},{"k":"obj","t":"globo","x":242,"y":166,"s":4224,"fio":"fio"},{"k":"obj","t":"globo","x":396,"y":166,"s":2277,"fio":"fio"},{"k":"luz","t":"lampada","x":946,"y":94,"r":285,"cor":"#ffa200","fio":""},{"k":"obj","t":"lousa","x":792,"y":112,"s":1925,"txt":"BREJA NA PROMO","fio":"fio"},{"k":"obj","t":"vaso","x":346,"y":284,"s":4846,"fis":0},{"k":"obj","t":"cano","x":362,"y":150,"s":8742,"w":408,"cor":"#6a6e76","dy":-81,"bar":0},{"k":"obj","t":"luzinhas","x":666,"y":70,"s":3559,"w":200,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"luzinhas","x":862,"y":72,"s":5125,"w":200,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"cano","x":570,"y":80,"s":4967,"w":84,"cor":"#6a6e76","dy":114,"bar":5},{"k":"obj","t":"cano","x":784,"y":202,"s":1514,"w":432,"cor":"#6a6e76","dy":0,"bar":0},{"k":"luz","t":"lampada","x":436,"y":176,"r":370,"cor":"#ffd58a","fio":""},{"k":"obj","t":"geladeira-dupla","x":666,"y":188,"s":6625,"cor":"#c0262a","txt":"GELADA","fis":0},{"k":"obj","t":"mesa-bistro","x":614,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":664,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":714,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":764,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":814,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":864,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":914,"y":322,"s":8493,"pf":28},{"k":"obj","t":"tv-jogo","x":504,"y":144,"s":4070,"fio":"corrente","pf":1},{"k":"obj","t":"sangue-parede","x":892,"y":212,"s":1543},{"k":"obj","t":"sangue-parede","x":758,"y":240,"s":8129},{"k":"obj","t":"rachadura","x":168,"y":232,"s":1657},{"k":"obj","t":"rachadura","x":242,"y":66,"s":3000},{"k":"obj","t":"rachadura","x":582,"y":66,"s":5802},{"k":"perk","t":"","x":736,"y":188},{"k":"obj","t":"torre-som","x":80,"y":322,"s":8886,"pf":34},{"k":"obj","t":"torre-som","x":498,"y":322,"s":8886,"pf":34},{"k":"obj","t":"torre-som","x":908,"y":322,"s":8886,"pf":34},{"k":"obj","t":"v-laser","x":280,"y":72,"s":8943,"w":240,"h":260,"pf":1},{"k":"obj","t":"letreiro-chapa","x":177,"y":150,"s":9215,"w":260,"cor":"#8a1f1c","txt":"ADEGA DO MARCÃO"}]},{"base":"","nome":"QUINTAL","w":1190,"fora":1,"parede":{"tipo":"grade","cor":"#ddc79d","rodape":0,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"concrete","cor":"#8a857c","cor2":"#5a564e"},"fundo":"favela","fd":{"longe":"favelona","meio":"morro","perto":"lajes","s":2076,"itens":[{"t":"pipas","x":40,"y":104,"n":1,"s":1}]},"itens":[{"k":"saida","t":"gap","x":122,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"poste","x":258,"y":322,"s":1,"pf":34},{"k":"arma","t":"","x":200,"y":322,"preco":0},{"k":"obj","t":"churrasqueira","x":48,"y":196,"s":1},{"k":"obj","t":"paredao","x":836,"y":322,"s":2056},{"k":"obj","t":"paredao","x":622,"y":322,"s":1231},{"k":"obj","t":"pneus","x":378,"y":322,"s":3705},{"k":"obj","t":"pneus","x":410,"y":322,"s":525},{"k":"obj","t":"cano","x":476,"y":278,"s":2335,"w":226,"cor":"#6a6e76","dy":0,"bar":0},{"k":"obj","t":"fios","x":532,"y":278,"s":9367,"w":200,"cor":"#141414","dy":0,"bar":12},{"k":"frente","t":"pole","x":490,"y":322},{"k":"frente","t":"pole","x":130,"y":322},{"k":"perk","t":"","x":282,"y":322},{"k":"perk","t":"","x":60,"y":322},{"k":"obj","t":"ilha-gelo","x":58,"y":322,"s":1183,"w":84,"cor":"#3f74b0","txt":"GELADÃO","pf":26},{"k":"obj","t":"mesa-dj","x":720,"y":322,"s":5451,"cor":"#ff3d8b","txt":"DJ DO MORRO","fis":0,"pf":25},{"k":"piso","t":"laje","x":174,"y":196,"w":348,"cor":"#8a857c","grade":"","pilar":0},{"k":"escada","t":"laje","x":422,"y":196,"w":152,"lado":"esq","cor":"#8a857c","grade":"ferro","cheia":0},{"k":"obj","t":"telao","x":730,"y":158,"s":152,"w":83,"h":30,"cor":"#b0286a","txt":"H26","pf":1},{"k":"obj","t":"copos-chao","x":180,"y":322,"s":9054,"w":90},{"k":"obj","t":"grade-contencao","x":302,"y":322,"s":535,"w":152,"pf":34},{"k":"obj","t":"grade-contencao","x":392,"y":322,"s":535,"w":152,"pf":34},{"k":"obj","t":"grade-contencao","x":475,"y":322,"s":535,"w":126,"pf":34},{"k":"obj","t":"tenda-fluxo","x":198,"y":196,"s":8972,"w":267,"cor":"#c0262a","txt":"KESHUA"},{"k":"obj","t":"bar-caixote","x":196,"y":196,"s":5782,"w":120},{"k":"obj","t":"torre-som","x":22,"y":196,"s":1469},{"k":"obj","t":"isopor","x":298,"y":196,"s":5454},{"k":"saida","t":"gap","x":974,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"mesa-domino-rua","x":864,"y":322,"s":4497,"pf":28},{"k":"obj","t":"mesa-domino-rua","x":938,"y":322,"s":4497,"pf":28},{"k":"obj","t":"mesa-domino-rua","x":1012,"y":322,"s":4497,"pf":28},{"k":"perk","t":"","x":1082,"y":322},{"k":"obj","t":"bicicleta","x":1154,"y":322,"s":3744,"cor":"#c0262a"},{"k":"obj","t":"primavera","x":904,"y":148,"s":6873,"w":80,"cor":"#d0387a","pf":1},{"k":"obj","t":"primavera","x":554,"y":148,"s":6873,"w":80,"cor":"#d0387a","pf":1},{"k":"obj","t":"sangue-parede","x":814,"y":190,"s":2715,"pf":1},{"k":"obj","t":"v-holofote","x":802,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":782,"y":148,"s":7190,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":1000,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":584,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-laser","x":730,"y":148,"s":718,"w":240,"h":180,"pf":1},{"k":"obj","t":"v-bandeira","x":954,"y":154,"s":1335,"cor":"#c0262a","cor2":"#efe6d2","fis":0},{"k":"obj","t":"v-neblina","x":595,"y":316,"s":1750,"w":1191,"cor":"#c8d4d8"},{"k":"perk","t":"","x":94,"y":196},{"k":"obj","t":"v-luz-piscando","x":326,"y":226,"s":4460,"fio":"fio"},{"k":"expl","t":"gas","x":238,"y":322},{"k":"expl","t":"gas","x":1036,"y":322}]},{"base":"","nome":"SALA","w":480,"fora":0,"parede":{"tipo":"reboco","cor":"#c9a86a","rodape":32,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"checker","cor":"#d8d2c4","cor2":"#3a3a40"},"fundo":"favela","itens":[{"k":"luz","t":"lampada","x":170,"y":206,"r":100,"cor":"#ffd58a","fio":""},{"k":"luz","t":"lampada","x":360,"y":206,"r":100,"cor":"#ffd58a","fio":""},{"k":"obj","t":"prateleira-mercado","x":158,"y":322,"s":9589},{"k":"obj","t":"prateleira-mercado","x":224,"y":322,"s":774},{"k":"obj","t":"prateleira-mercado","x":288,"y":322,"s":2336},{"k":"obj","t":"prateleira-mercado","x":354,"y":322,"s":9833},{"k":"obj","t":"placa-preco","x":160,"y":212,"s":1285,"txt":"R$ 5,00"},{"k":"obj","t":"placa-preco","x":352,"y":210,"s":3879,"txt":"R$ 5,69"},{"k":"obj","t":"letreiro-chapa","x":256,"y":200,"s":9215,"w":130,"cor":"#8a1f1c","txt":"MERCADINHO"},{"k":"obj","t":"caixa-registradora","x":92,"y":322,"s":4400,"cor":"#8a5a34","pf":27},{"k":"obj","t":"prateleira-mercado","x":174,"y":322,"s":335,"pf":32},{"k":"obj","t":"prateleira-mercado","x":224,"y":322,"s":335,"pf":31},{"k":"obj","t":"prateleira-mercado","x":276,"y":322,"s":335,"pf":32},{"k":"obj","t":"prateleira-mercado","x":330,"y":322,"s":335,"pf":32},{"k":"obj","t":"cartaz-baile","x":28,"y":212,"s":2938,"cor":"#c8307a","txt":"BAILE"},{"k":"obj","t":"tag-z","x":442,"y":96,"s":5032,"cor":"#c0262a"},{"k":"obj","t":"lambe-varios","x":436,"y":222,"s":1935},{"k":"obj","t":"pichacao","x":250,"y":96,"s":9881,"cor":"#16121a","txt":"FELAS Z"},{"k":"obj","t":"mancha-umidade","x":100,"y":72,"s":7154,"w":194},{"k":"obj","t":"ferrugem","x":406,"y":162,"s":2630,"w":30},{"k":"obj","t":"sangue-parede","x":98,"y":244,"s":2262},{"k":"obj","t":"sangue-parede","x":450,"y":256,"s":9597},{"k":"obj","t":"rachadura","x":42,"y":68,"s":5714},{"k":"obj","t":"rachadura","x":404,"y":268,"s":4168},{"k":"obj","t":"ventilador-coluna","x":58,"y":322,"s":7866,"pf":28},{"k":"loja","x":66,"y":322},{"k":"perk","t":"","x":420,"y":322}]}]});
+/* ==== AEST v29.68: a tela do ESTÚDIO DE ARMAS ====
+   Editor de pixel com cor livre, camadas, zoom, seleção, paletas, peças tiradas das armas do jogo e três marcas (mão, segunda mão, ponta).
+   O mesmo desenho sai como SKIN DE ARMA ou como ARMA NOVA (painel da direita). Só admin entra. Núcleo e formato: ARM.NOVA. */
+(function () {
+  "use strict";
+  const ARM = window.ARM, N = ARM && ARM.NOVA;
+  if (!N) return;
+  const EXTRAS = [{"nome":"PISTOLA ENFERRUJADA","modelo":"quadrada","arte":{"w":30,"h":22,"d":2,"pal":["#020201","#413a34","#3a2d24","#745746","#7c6658","#4e4741","#827971","#655f58","#2c221c","#8f8c84","#5c4537","#5a524c","#463428","#664d3f","#533d30","#13100c"],"px":[".....00....................0..","....0010000000000000000000020.","...003456724899911764A777776B0","...042C7278A72211577DDD7D37710","...042417277777777777777D82280","..08888222828888888882222CE30.",".0B5777777777A77DD7CC74400000.","..0B7788877E000CD50000000.....","...072E4E878F...00............","...072A4E88.F...C0............","...072D8A28.F..2C0............","...07EAA8178888800............","..0723EA87000000..............","..07EED270....................","..0B3EE270....................",".0723AE200....................",".07AAE2B0.....................","07238A2B0.....................","072DEA2B0.....................","07B888B0......................",".00EDD70......................","...00000......................"],"pega":[6,13],"ponta":[29,4],"apoio":null}},{"nome":"REVÓLVER VELHO","modelo":"pistol","arte":{"w":30,"h":19,"d":2,"pal":["#010101","#444442","#5e5e5a","#1c1c1a","#b0b0aa","#4c4d4a","#2c2d2b","#898983","#a1a19b","#3c3c3a","#777771","#555654","#676762","#94948f","#242523","#706f69","#7f7f7a","#544d3b","#474131","#605845","#38352b","#11110e"],"px":["...........................000","....00..0000000000000000000010","....02003415555546777747488840",".....00979A815B6A622222CCCC2C0","......0D17588886A6EEEE60000000","....00F79F5C9119B6FCB7G0......","...0H3FCC61AFAA6D000000.......","...0IH3CC2EEEE66G0............","...0JII3AFGCCCFGG0............","...0KGIIEA0000A000............","..0JFHIK3C0...0...............","..0JHJI00L.0..0...............",".0IIHI00.00000................",".0IIHI0.......................","00IFII0.......................","0HIHKI0.......................","0HKKKI0.......................","0HKHHH0.......................",".00000........................"],"pega":[5,12],"ponta":[29,3],"apoio":null}},{"nome":"SERRADA DE RUA","modelo":"serrada","arte":{"w":41,"h":15,"d":1,"pal":["#010101","#727476","#7e7f7f","#878889","#171717","#595c5e","#68696a","#404243","#110d0b","#443226","#505254","#594335","#2e2119","#2f2f2f","#765f4e","#6a5241"],"px":["...........00000000000000000000000000000.",".........00122111113451111163662266633360",".......0011778444445877777777777777777770","......0927777422335A000000000000000000000",".....0BCDA75555AAAAA075500BB9BBBBBBB0670.","....0BBB47777777777A0777709E9EE9E9EB0A70.","...0F999B000070000000000009B9B9999B9000..","..0F9F9C0....0............00000000000....",".0B9F9900....0...........................","0BBB990..0000............................","0F9B90...................................","0FB990...................................","0BB990...................................",".0990....................................",".0000...................................."],"pega":[5,8],"ponta":[40,2],"apoio":[31,6]}},{"nome":"ESPINGARDA DE CANO","modelo":"shotgun","arte":{"w":43,"h":14,"d":1,"pal":["#010100","#26211b","#999997","#4f4f4c","#141311","#5a5a58","#696865","#2f2b27","#807f7c","#8f908e","#64574b","#7c6c57","#908273","#8a7863","#878785","#75736f","#3b3936","#745d45","#444441","#4e3d2f","#67513a","#3e3226","#5b4734"],"px":["................000.....................00.","..............00123000000000000000000000450","............00067878839A88B99CDE98FA8996G20","...........00BHA767771111117771773GGGIII730",".........00BBJKL727HHJFKMKKHHHMA70000000430","000000000DBMMML100MMMLAJLLLLLL000.......00.","0FIDDDDHHHMML70000000000000000.............","0EGMMKKKHMMM00.0..0........................","035KKKKKJJJ0..0..0.........................","05GKKKKLL70...0............................","03GKKJ00L0...0.............................","0IIJL0..0...0..............................","037M0....000...............................","0000......................................."],"pega":[14,6],"ponta":[42,2],"apoio":[28,5]}},{"nome":"RIFLE DE CAÇA","modelo":"awp","arte":{"w":86,"h":17,"d":2,"pal":["#010101","#595a5a","#6c6c6d","#372d25","#343535","#212120","#9c9d9d","#898b8b","#414141","#4d4d4d","#0f0d0a","#705a43","#7e6952","#594432","#624b38","#171615","#2c2219","#463428"],"px":[".............................000000.....0000.......................................00.","..........................000111220000000222000000000000000000000000000000000000000300",".........................0144544446777772444488888888489888898489199422229999999999190","........................00ABB5BBBB3444444BBBBBBBBBBBBBBBBBBBCD000000000000000000000000","..........000000000...00EBBDF2GDDDBBBBBEDDEEBBHH33HDH333GHDDDD0.......................",".000000000CCCCCBBBB000EEEDH575DDDDDDDDDHEDDDDGGHHH3333H3333330........................","015BECCCCCEEEEEEEEHHGEEEHHH35HHHHHHHHHHHHHHHHHHHH000000000000.........................","015EEEHDHHHEEEEEEHHHHHD33300000000000000000000000.....................................","013EHHHEEEEHEEEEHHH3ED3000....0.......................................................","099HEEEHHHHDDEEHHHHBEH00.0....0.......................................................",".093EHHEEEEDDHHH00HEHH0...0000........................................................",".09GDEEEEHHHHHH00.0HHH0...............................................................",".043DDHHHHH0000....000................................................................",".08333HH000...........................................................................",".083H000..............................................................................",".08H0.................................................................................",".0000................................................................................."],"pega":[21,8],"ponta":[85,2],"apoio":[50,5]}},{"nome":"CHAVE DE FENDA","modelo":"faca","arte":{"w":24,"h":24,"d":2,"pal":["#010101","#babdbb","#7e817e","#898c89","#aaaeab","#646865","#707370","#595b5a","#675b40","#7e7152","#4d422b","#9a9c99","#4f4f4c","#776746","#89794f","#594e36","#403723"],"px":["....................000.","...................01230","..................04330.","..................04350.",".................01670..","................01700...","...............0150.....","..............0150......",".............0160.......","............0150........","........0..0450.........",".......0800150..........",".......09ABC0...........","......00ADA0............",".....0D88A80............","....09AE8F80............","...09A89800.............","..09A8DG80..............",".0DADDGF0...............",".0A88G80................","0ADDG80.................","0EDA80..................","08880...................",".000...................."],"pega":[4,19],"ponta":[22,1],"apoio":null}},{"nome":"FACÃO VELHO","modelo":"facao","arte":{"w":24,"h":27,"d":2,"pal":["#010101","#b9b9b8","#9a9a98","#787871","#a3a4a0","#717169","#ababaa","#848481","#91908d","#746651","#5b5a54","#696860","#53524a","#47453f","#3d3a35","#1d1c19","#34312b","#272623","#12120f"],"px":[".....................00.","....................0110","...................02310","..................045310",".................0133310","................06333710","...............08533330.","..............043335930.",".............08A333BB0..","............03BC53580...","...........05BDBB320....","..........0BBCBBB50.....",".........05BC55440......","........0BBC33300.......",".......03BCB310.........","......075CBB60..........","......03C5370...........",".....0B33310............","....0EF3330.............","...0E9GG70..............","...0DEE00...............","..03CG00................",".0DEG0..................","0DDH0...................","03I0....................","0E0.....................",".00....................."],"pega":[2,24],"ponta":[20,2],"apoio":null}},{"nome":"TACO COM PREGOS","modelo":"taco","arte":{"w":24,"h":25,"d":2,"pal":["#030100","#9e7d57","#a48767","#947450","#876c4d","#433424","#70573d","#7d6247","#9c9a94","#594430","#664f38","#a8a7a5","#8e8c88","#302f2c","#121210","#6e6c68","#595b59","#4c4e4b","#3a3b38","#43433f"],"px":[".................00000..",".................0123100","..............0.00451670",".............0.0035899A0","..............043716AA0.","...........0.004936A000.","............00213A509...","............02A14A.00...","...........046B56600.0..","..........07169660..C...",".........03374AA0.......",".........013A9A00D......","........0336AA0..E......",".......031AAA0..........","......063AAA0...........","......046A00............",".....0F960..............","....0GHI0...............","...0GJJ0................","..0GJD0.................","00GJD0..................","09JJ0...................","0450....................","09A0....................",".00....................."],"pega":[3,21],"ponta":[20,2],"apoio":null}},{"nome":"MARTELO","modelo":"taco","arte":{"w":25,"h":24,"d":2,"pal":["#010101","#989da1","#8d9296","#83888c","#434546","#52575b","#787d80","#6f7479","#a5a8ab","#5b6269","#5e4e38","#333330","#373b3d","#79664a","#2a2a28","#b9babb","#9c8561","#8a7656","#443a2d","#6b593e","#4d4f4f"],"px":["............00000........","..........00112220.......",".........0334556780......","..........0000559910.....","..............0999910....","..............05999980...","..............09999970...",".............0AB9999C900.","............0DDAE99C99F10","...........0DGHAI004C2310","..........0DGGAA0..05930.",".........0JGGJA0...0590..","........0HGGJJ0.....00...",".......0CBGJA0...........","......049KEA0............",".....0K9KBB0.............","....0K9KBB0..............","...045KBB0...............","..04K4EE0................",".0K9KEE0.................","049KCB0..................","04KBB0...................","0EEE0....................",".000....................."],"pega":[4,20],"ponta":[17,6],"apoio":null}}];
+  const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const bot = (txt, fn, cls, dica) => { const b = h("button", cls || "", txt); b.type = "button"; if (dica) b.title = dica; b.onclick = fn; return b; };
+  const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
+  const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+  const { AB, CAMPOS } = N;
+
+  // ---------- os jogos de som, clarão e pose seguem a arma modelo ----------
+  const mod = (id) => { const W = WEAP[id]; return W && W.estudio ? W.modelo : id; };
+  try { const s0 = SFX.shot; SFX.shot = function (id, pan) { return s0.call(this, ARM.silenciada && ARM.silenciada(id) ? "usp" : mod(id), pan); }; } catch (e) {}
+  try { const p0 = SFX.prof; if (p0) SFX.prof = function (id) { return p0.call(this, mod(id)); }; } catch (e) {}
+  const mm = (k) => MELEE[k] && MELEE[k].modelo || k;
+  try { const p0 = meleePose; meleePose = function (k, ph) { return p0(mm(k), ph); }; } catch (e) {}
+  try { const p0 = ANIM.prox; if (p0) ANIM.prox = function (k) { const a = Array.from(arguments); a[0] = mm(k); return p0.apply(this, a); }; } catch (e) {}
+
+  // ---------- cor ----------
+  // cor de um pixel na camada: 0 = vazio, senão 0x1000000 | rgb
+  const deHex = (s) => 0x1000000 | parseInt(s.slice(1), 16);
+  const praHex = (c) => "#" + (c & 0xffffff).toString(16).padStart(6, "0");
+  function hsv(c) { const r = (c >> 16 & 255) / 255, g = (c >> 8 & 255) / 255, b = (c & 255) / 255, mx = Math.max(r, g, b), d = mx - Math.min(r, g, b); let k = 0; if (d) k = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(k * 60 + 360) % 360, mx ? d / mx : 0, mx]; }
+  function deHsv(k, s, v) { k = ((k % 360) + 360) % 360; s = lim(s, 0, 1); v = lim(v, 0, 1); const f = (n) => { const q = (n + k / 60) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(q, 4 - q, 1)))); }; return 0x1000000 | f(5) << 16 | f(3) << 8 | f(1); }
+  // tom de pixel art: a sombra puxa pro azul, a luz pro amarelo
+  function tom(c, n) {
+    let [k, s, v] = hsv(c);
+    for (let i = 0; i < Math.abs(n); i++) { const a = n < 0 ? 250 : 55, dk = ((a - k + 540) % 360) - 180; if (s > 0.06) k += dk * (n < 0 ? 0.08 : 0.06); s = lim(s + (n < 0 ? 0.05 : -0.06), 0, 1); v = n < 0 ? v * 0.78 : v * 1.12 + 0.04; }
+    return deHsv(k, s, v);
+  }
+  // rampas medidas nos 9 sprites do dono; as outras vêm da folha de armas do jogo (ARM.meta.rampas)
+  const RAMPAS = [["A\xC7O", ["#010101", "#2a2a28", "#434546", "#595c5e", "#727476", "#878889", "#9c9d9d", "#babdbb"]], ["MADEIRA", ["#2c2219", "#372d25", "#463428", "#594432", "#624b38", "#705a43", "#7e6952"]], ["FERRUGEM", ["#2c221c", "#463428", "#533d30", "#664d3f", "#745746", "#86604a", "#9a6a4c"]]];
+  const NOME_RAMPA = { vidroVerde: "VIDRO VERDE", vidroMarrom: "VIDRO MARROM", polimero: "POL\xCDMERO", aco: "A\xC7O AZUL", metal: "METAL", madeira: "MADEIRA CLARA", ferrugem: "FERRUGEM VIVA" };
+
+  // ---------- estado ----------
+  const novoId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const camada = (n, w, hh, px) => ({ n, vis: 1, px: px || new Uint32Array(w * hh) });
+  const st = { P: null, L: 0, cor: deHex("#727476"), ferr: "lapis", tam: 1, z: 0, grade: 1, marcas: 1, sel: null, solto: null, clip: null, undo: [], redo: [], lista: [], armas: [], aba: "desenho", fant: "", hov: null, on: 0, srv: "" };
+  const W = () => st.P.w, H = () => st.P.h, cam = () => st.P.cam[st.L];
+  const dentro = (x, y) => x >= 0 && y >= 0 && x < W() && y < H();
+  const naSel = (x, y) => !st.sel || x >= st.sel.x && y >= st.sel.y && x < st.sel.x + st.sel.w && y < st.sel.y + st.sel.h;
+  const skinNova = (alvo) => ({ alvo: alvo || "rifle", n: "", r: 1, preco: 600, slug: "", id: null, status: "rascunho" });
+  const armaNova = (modelo) => Object.assign({ nome: "", id: "", srv: 0, loja: 1, geladeira: 0, status: "rascunho" }, N.fichaDe(modelo || "rifle"));
+  function projeto(o) { return Object.assign({ id: novoId(), nome: "SEM NOME", modo: "skin", w: 48, h: 20, d: 1, cam: [camada("Desenho", 48, 20)], pega: [12, 10], ponta: [46, 5], apoio: [30, 9], skin: skinNova(), arma: armaNova() }, o); }
+
+  // ---------- canvas <-> camada ----------
+  function deCanvas(c, corte) {
+    const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, o = new Uint32Array(c.width * c.height);
+    for (let i = 0; i < o.length; i++) if (d[i * 4 + 3] >= (corte || 128)) o[i] = 0x1000000 | d[i * 4] << 16 | d[i * 4 + 1] << 8 | d[i * 4 + 2];
+    return o;
+  }
+  function pinta(px, w, hh) {
+    const [c, x] = N.tela(w, hh), id = x.createImageData(w, hh), d = id.data;
+    for (let i = 0; i < px.length; i++) if (px[i]) { d[i * 4] = px[i] >> 16 & 255; d[i * 4 + 1] = px[i] >> 8 & 255; d[i * 4 + 2] = px[i] & 255; d[i * 4 + 3] = 255; }
+    x.putImageData(id, 0, 0);
+    return c;
+  }
+  function junto(tudo) {
+    const o = new Uint32Array(W() * H());
+    st.P.cam.forEach((L, i) => {
+      if (!L.vis && !tudo) return;
+      for (let k = 0; k < o.length; k++) if (L.px[k]) o[k] = L.px[k];
+      if (st.solto && i === st.L) cola(o, st.solto);
+    });
+    return o;
+  }
+  function cola(o, f) { for (let j = 0; j < f.h; j++) for (let i = 0; i < f.w; i++) { const c = f.px[j * f.w + i], X = f.x + i, Y = f.y + j; if (c && dentro(X, Y)) o[Y * W() + X] = c; } }
+  // no máximo 62 cores por arte: as mais raras viram a parecida
+  function enxuga(px, max) {
+    const q = new Map();
+    for (const c of px) if (c) q.set(c, (q.get(c) || 0) + 1);
+    if (q.size <= max) return px;
+    const L = [...q].sort((a, b) => b[1] - a[1]).map((e) => e[0]), fica = L.slice(0, max), troca = new Map(), dd = (a, b) => ((a >> 16 & 255) - (b >> 16 & 255)) ** 2 * 3 + ((a >> 8 & 255) - (b >> 8 & 255)) ** 2 * 5 + ((a & 255) - (b & 255)) ** 2 * 2;
+    for (const c of L.slice(max)) { let m = fica[0], md = 1e9; for (const f of fica) { const v = dd(c, f); if (v < md) { md = v; m = f; } } troca.set(c, m); }
+    return px.map((c) => troca.get(c) || c);
+  }
+  /** O desenho como arte do jogo: junta as camadas visíveis e corta a sobra. */
+  function arte() {
+    const w = W(), hh = H(), px = enxuga(junto(), N.LIM.cores), d = st.P.d;
+    let x0 = w, y0 = hh, x1 = -1, y1 = -1;
+    for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (px[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    if (x1 < 0) return null;
+    if (d === 2) { x0 -= x0 & 1; y0 -= y0 & 1; }
+    const cw = Math.max(4, x1 - x0 + 1), ch = Math.max(4, y1 - y0 + 1);
+    if (x0 + cw > w) x0 = Math.max(0, w - cw);
+    if (y0 + ch > hh) y0 = Math.max(0, hh - ch);
+    const pal = [], ix = new Map(), linhas = [];
+    for (let y = y0; y < y0 + ch; y++) { let r = ""; for (let x = x0; x < x0 + cw; x++) { const c = x < w && y < hh ? px[y * w + x] : 0; if (!c) { r += "."; continue; } if (!ix.has(c)) { ix.set(c, pal.length); pal.push(praHex(c)); } r += AB[ix.get(c)]; } linhas.push(r); }
+    const p = (q) => q && [lim(q[0] - x0, 0, cw - 1), lim(q[1] - y0, 0, ch - 1)];
+    return N.limpaArte({ w: cw, h: ch, d, pal, px: linhas, pega: p(st.P.pega), ponta: p(st.P.ponta), apoio: p(st.P.apoio) });
+  }
+  /** Projeto a partir de uma arte, com folga em volta para desenhar. */
+  function deArte(a, extra) {
+    const c = N.figuras(a).cheio, F = a.d === 2 ? 8 : 6, w = lim(a.w + F * 2, 24, N.LIM.w), hh = lim(a.h + F * 2, 20, N.LIM.h), ox = Math.floor((w - a.w) / 2), oy = Math.floor((hh - a.h) / 2), [t, x] = N.tela(w, hh);
+    x.drawImage(c, ox, oy);
+    const p = (q) => q && [q[0] + ox, q[1] + oy];
+    return projeto(Object.assign({ w, h: hh, d: a.d, cam: [camada("Desenho", w, hh, deCanvas(t))], pega: p(a.pega), ponta: p(a.ponta), apoio: p(a.apoio) }, extra));
+  }
+  /** Arte de uma arma do jogo (com a skin pedida) no formato do estúdio. */
+  function arteDoJogo(id, skin) {
+    const c = ARM.corta(id + "." + (skin || "padrao")), pt = ARM.pts[id + "." + (skin || "padrao")] || ARM.pts[id + ".padrao"];
+    if (!c) return null;
+    const px = deCanvas(c, 41), pal = [], L = [];
+    for (let y = 0; y < c.height; y++) { let r = ""; for (let x = 0; x < c.width; x++) { const v = px[y * c.width + x]; if (!v) { r += "."; continue; } const k = praHex(v); let i = pal.indexOf(k); if (i < 0) i = pal.push(k) - 1; r += AB[Math.min(61, i)]; } L.push(r); }
+    return N.limpaArte({ w: c.width, h: c.height, d: 1, pal: pal.slice(0, 62), px: L, pega: pt.grip, ponta: pt.muz || [c.width - 1, pt.grip[1]], apoio: pt.fore });
+  }
+  function arteBranca(id) {
+    const c = ICONS[MELEE[id].icon];
+    if (!c) return null;
+    const [t, x] = N.tela(c.width, Math.max(4, c.height)); x.drawImage(c, 0, 0);
+    const px = deCanvas(t, 41), pal = [], L = [];
+    for (let y = 0; y < t.height; y++) { let r = ""; for (let i = 0; i < t.width; i++) { const v = px[y * t.width + i]; if (!v) { r += "."; continue; } const k = praHex(v); let q = pal.indexOf(k); if (q < 0) q = pal.push(k) - 1; r += AB[Math.min(61, q)]; } L.push(r); }
+    return N.limpaArte({ w: t.width, h: t.height, d: 1, pal: pal.slice(0, 62), px: L, pega: [3, c.height >> 1], ponta: [c.width - 1, c.height >> 1], apoio: null });
+  }
+
+  // ---------- desfazer ----------
+  const foto = () => ({ w: st.P.w, h: st.P.h, d: st.P.d, L: st.L, pega: st.P.pega.slice(), ponta: st.P.ponta.slice(), apoio: st.P.apoio && st.P.apoio.slice(), cam: st.P.cam.map((c) => ({ n: c.n, vis: c.vis, px: c.px.slice() })) });
+  function guarda() { st.undo.push(foto()); if (st.undo.length > 60) st.undo.shift(); st.redo.length = 0; }
+  function volta(de, pra) { if (st.solto) { fixa(); if (de === st.redo) return; } const f = de.pop(); if (!f) return; pra.push(foto()); const z = f.w !== W() || f.h !== H(); Object.assign(st.P, { w: f.w, h: f.h, d: f.d, pega: f.pega, ponta: f.ponta, apoio: f.apoio, cam: f.cam }); st.L = Math.min(f.L, f.cam.length - 1); st.sel = null; if (z) cabe(1); mudou(1); }
+
+  // ---------- guardar no aparelho (sozinho, a cada mudança) ----------
+  const LS = "qz_aest";
+  const rle = (px) => { const o = []; let i = 0; while (i < px.length) { let n = 1; while (i + n < px.length && px[i + n] === px[i]) n++; o.push(n, px[i]); i += n; } return o; };
+  const unrle = (o, n) => { const px = new Uint32Array(n); let i = 0; for (let k = 0; k + 1 < o.length && i < n; k += 2) { const q = Math.min(n - i, Math.max(0, o[k] | 0)), c = o[k + 1] ? 0x1000000 | o[k + 1] & 0xffffff : 0; px.fill(c, i, i + q); i += q; } return px; };
+  const empacota = (P) => Object.assign({ qzarma: 1 }, P, { cam: P.cam.map((c) => ({ n: c.n, vis: c.vis, px: rle(c.px) })) });
+  function desempacota(o) {
+    if (!o || o.qzarma !== 1 || !Array.isArray(o.cam) || !o.cam.length) throw new Error("Este arquivo n\xE3o \xE9 do est\xFAdio de armas.");
+    const w = o.w | 0, hh = o.h | 0;
+    if (w < 4 || hh < 4 || w > N.LIM.w || hh > N.LIM.h) throw new Error("Tamanho de desenho inv\xE1lido.");
+    const pt = (p, d) => Array.isArray(p) ? [lim(p[0] | 0, 0, w - 1), lim(p[1] | 0, 0, hh - 1)] : d, sk = skinNova(), ar = armaNova(), s = o.skin || {}, a = o.arma || {};
+    if (WEAP[s.alvo]) sk.alvo = s.alvo;
+    Object.assign(sk, { n: String(s.n || "").slice(0, 30), r: lim(s.r | 0, 0, 2), preco: lim(s.preco | 0, 0, 100000), slug: slug(s.slug || ""), id: /^wsk_[a-z0-9]{2,12}_e-[a-z0-9-]{2,30}$/.test(s.id) ? s.id : null, status: /^(publicado|fora)$/.test(s.status) ? s.status : "rascunho" });
+    const branca = a.tipo === "branca" && N.brancas().indexOf(a.modelo) >= 0;
+    if (branca || N.modelos().indexOf(a.modelo) >= 0) {
+      Object.assign(ar, N.fichaDe(a.modelo));
+      for (const k in CAMPOS[ar.tipo]) { const v = a.n && Number(a.n[k]); if (Number.isFinite(v)) ar.n[k] = lim(v, CAMPOS[ar.tipo][k][1], CAMPOS[ar.tipo][k][2]); }
+      Object.assign(ar, { nome: N.nomeLimpo(a.nome), id: /^n[a-z0-9]{2,11}$/.test(a.id) ? a.id : "", srv: a.srv ? 1 : 0, preco: lim(a.preco | 0, 50, 35000), loja: a.loja ? 1 : 0, geladeira: a.geladeira ? 1 : 0, status: /^(publicado|fora)$/.test(a.status) ? a.status : "rascunho" });
+    }
+    return projeto({ id: /^d[a-z0-9]{4,20}$/.test(o.id) ? o.id : novoId(), nome: N.nomeLimpo(o.nome) || "SEM NOME", modo: o.modo === "arma" ? "arma" : "skin", w, h: hh, d: o.d === 2 ? 2 : 1, cam: o.cam.slice(0, 8).map((c, i) => ({ n: String(c.n || "Camada " + (i + 1)).slice(0, 24), vis: c.vis ? 1 : 0, px: unrle(Array.isArray(c.px) ? c.px : [], w * hh) })), pega: pt(o.pega, [w >> 2, hh >> 1]), ponta: pt(o.ponta, [w - 1, hh >> 2]), apoio: pt(o.apoio, null), skin: sk, arma: ar });
+  }
+  const guardados = () => { try { const o = JSON.parse(localStorage.getItem(LS) || "{}"); return o && o.p ? o : { cur: "", p: {} }; } catch (e) { return { cur: "", p: {} }; } };
+  let salvaT = 0;
+  function salvaLocal() {
+    clearTimeout(salvaT);
+    if (!st.P || !st.sujo) return;
+    const g = guardados();
+    g.p[st.P.id] = Object.assign(empacota(st.P), { t: Date.now() });
+    g.cur = st.P.id;
+    try { localStorage.setItem(LS, JSON.stringify(g)); st.sujo = 0; } catch (e) { diz("O aparelho est\xE1 sem espa\xE7o. Baixe o arquivo para n\xE3o perder.", 1); }
+  }
+  function sujou() { st.sujo = 1; clearTimeout(salvaT); salvaT = setTimeout(() => { salvaLocal(); if (st.on) uiMeus(); }, 700); }
+
+  // ---------- tela ----------
+  let E = null, cv, cx, cw, pv;
+  const q = (s) => E.querySelector(s);
+  const ERR = { SEM_ACESSO: "S\xF3 admin publica.", SEM_LOGIN: "Entre na sua conta.", ID_INVALIDO: "Nome inv\xE1lido (use letras e n\xFAmeros).", PRECO_INVALIDO: "Ponha um pre\xE7o para publicar.", SKIN_VAZIA: "O desenho est\xE1 vazio.", JA_PUBLICADO: "J\xE1 publicada n\xE3o apaga: tire de venda.", ARTE_INVALIDA: "Desenho inv\xE1lido.", FICHA_INVALIDA: "N\xFAmeros inv\xE1lidos.", NOME_INVALIDO: "D\xEA um nome (2 letras ou mais).", NOME_USADO: "J\xE1 existe uma arma com esse nome.", RECEITA_INVALIDA: "Desenho inv\xE1lido.", REDE: "Sem conex\xE3o." };
+  const falha = (e) => { const m = String(e && (e.code || "") + " " + (e.message || e.msg || "") || e || ""); if (/PGRST202|could not find the function|404/i.test(m)) return "O banco ainda n\xE3o tem a parte de armas novas (SQL v29.68). O desenho est\xE1 guardado neste aparelho."; for (const k in ERR) if (m.indexOf(k) >= 0) return ERR[k]; return "N\xE3o deu agora: " + m.trim().slice(0, 80); };
+  function diz(t, ruim) { if (!E) return; const m = q(".aeMsg"); m.textContent = t || ""; m.classList.toggle("ruim", !!ruim); if (ruim) sfx("deny"); }
+  const slug = (n) => String(n).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+  // id curto: começo do nome + sorteio, para dois nomes parecidos não baterem
+  const idArma = (n) => "n" + slug(n).replace(/-/g, "").slice(0, 7) + Math.floor(Math.random() * 1679616).toString(36).padStart(4, "0");
+
+  const FERR = [["lapis", "L\xC1PIS", "B"], ["borracha", "BORRACHA", "E"], ["balde", "BALDE", "G"], ["gota", "CONTA-GOTAS", "I"], ["linha", "LINHA", "N"], ["ret", "RET\xC2NGULO", "R"], ["luz", "LUZ", "L"], ["sombra", "SOMBRA", "S"], ["troca", "TROCAR COR", "T"], ["sel", "SELECIONAR", "M"]];
+  const MARCA = [["pega", "M\xC3O", "#8be04e"], ["apoio", "2\xAA M\xC3O", "#3ea6ff"], ["ponta", "PONTA", "#ff5a5a"]];
+  function monta() {
+    if (E) return;
+    E = h("div", "hidden"); E.id = "arEst";
+    E.innerHTML = '<div class="aeTop"><b>EST\xDADIO DE ARMAS</b><span class="aeNome"></span><span class="aeMsg" role="status"></span><button type="button" class="aeAj" title="Atalhos">?</button><button type="button" class="aeX">FECHAR</button></div>' +
+      '<div class="aeAbas"><button type="button" data-a="meus">ABRIR</button><button type="button" data-a="desenho">DESENHAR</button><button type="button" data-a="sai">EXPORTAR</button></div>' +
+      '<div class="aeBody"><aside class="aeCol aeEsq"></aside><main class="aeCol aeMeio"><div class="aeFerr"></div><div class="aeTela"><div class="aePad"><canvas class="aeCv"></canvas></div></div><div class="aeAcoes"></div><div class="aeCor"></div></main><aside class="aeCol aeDir"></aside></div>' +
+      '<input type="file" class="aeFile" accept="image/png,image/*,.json,application/json" multiple hidden>';
+    document.body.append(E);
+    cv = q(".aeCv"); cx = cv.getContext("2d"); cw = q(".aeTela");
+    q(".aeX").onclick = fecha;
+    q(".aeAj").onclick = ajuda;
+    E.querySelectorAll(".aeAbas button").forEach((b) => b.onclick = () => aba(b.dataset.a));
+    q(".aeFile").onchange = (e) => { const L = [...e.target.files]; e.target.value = ""; importa(L); };
+    // desenho com mouse, dedo ou caneta
+    let baixo = 0;
+    cv.addEventListener("pointerdown", (e) => { if (e.button === 1 || st.espaco || dedos > 1) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); baixo = 1; comeca(e); });
+    cv.addEventListener("pointermove", (e) => { if (baixo) move(e); else { const p = cel(e); if (!st.hov || p[0] !== st.hov[0] || p[1] !== st.hov[1]) { st.hov = dentro(p[0], p[1]) ? p : null; desenha(); } } });
+    const solta = (e) => { if (baixo) { baixo = 0; termina(e); } };
+    cv.addEventListener("pointerup", solta); cv.addEventListener("pointercancel", solta);
+    cv.addEventListener("pointerleave", () => { if (!baixo) { st.hov = null; desenha(); } });
+    cv.addEventListener("contextmenu", (e) => e.preventDefault());
+    cw.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1, e.clientX, e.clientY); }, { passive: false });
+    let arr = null;
+    cw.addEventListener("pointerdown", (e) => { if (e.button === 1 || st.espaco) { e.preventDefault(); arr = [e.clientX, e.clientY, cw.scrollLeft, cw.scrollTop]; } });
+    addEventListener("pointermove", (e) => { if (arr) { cw.scrollLeft = arr[2] - e.clientX + arr[0]; cw.scrollTop = arr[3] - e.clientY + arr[1]; } });
+    addEventListener("pointerup", () => { arr = null; });
+    // pinça no celular: dois dedos dão zoom e arrastam; o risco que começou com o primeiro dedo é desfeito
+    let dedos = 0, pin = null;
+    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), meio = (t) => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+    cw.addEventListener("touchstart", (e) => { dedos = e.touches.length; if (dedos === 2) { if (baixo) { baixo = 0; cancela(); } pin = [dist(e.touches), ...meio(e.touches)]; } }, { passive: true });
+    cw.addEventListener("touchmove", (e) => { if (!pin || e.touches.length !== 2) return; e.preventDefault(); const d = dist(e.touches), m = meio(e.touches); cw.scrollLeft -= m[0] - pin[1]; cw.scrollTop -= m[1] - pin[2]; pin[1] = m[0]; pin[2] = m[1]; if (Math.abs(d - pin[0]) > 28) { zoom(d > pin[0] ? 1 : -1, m[0], m[1]); pin[0] = d; } }, { passive: false });
+    const fimT = (e) => { dedos = e.touches.length; if (dedos < 2) pin = null; };
+    cw.addEventListener("touchend", fimT); cw.addEventListener("touchcancel", fimT);
+    addEventListener("keydown", teclas, true);
+    addEventListener("keyup", (e) => { if (e.code === "Space") st.espaco = 0; if (st.on) e.stopPropagation(); }, true);
+    addEventListener("resize", () => { if (st.on) { cabe(1); desenha(); } });
+    addEventListener("paste", (e) => { if (!st.on || /INPUT|SELECT/.test(e.target.tagName)) return; const f = [...(e.clipboardData && e.clipboardData.items || [])].find((i) => /^image/.test(i.type)); if (f) { e.preventDefault(); imagem(f.getAsFile(), 1); } });
+    E.addEventListener("dragover", (e) => e.preventDefault());
+    E.addEventListener("drop", (e) => { e.preventDefault(); importa([...e.dataTransfer.files]); });
+  }
+  function aba(a) { st.aba = a; E.dataset.aba = a; E.querySelectorAll(".aeAbas button").forEach((b) => b.classList.toggle("on", b.dataset.a === a)); if (a === "desenho" && st.P) { cabe(1); desenha(); } }
+
+  // ---------- teclado ----------
+  const TEC = {}; FERR.forEach((f) => { TEC[f[2].toLowerCase()] = f[0]; });
+  function teclas(e) {
+    if (!st.on) return;
+    if (document.getElementById("aeJan")) { if (e.key === "Escape") { e.preventDefault(); fechaJan(); } e.stopImmediatePropagation(); return; }
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== "range") { e.stopImmediatePropagation(); if (e.key === "Escape") e.target.blur(); return; }
+    e.stopImmediatePropagation();
+    const k = e.key.toLowerCase(), C = e.ctrlKey || e.metaKey, sim = () => e.preventDefault();
+    if (e.code === "Space") { st.espaco = 1; return sim(); }
+    if (C) {
+      if (k === "z") { sim(); e.shiftKey ? volta(st.redo, st.undo) : volta(st.undo, st.redo); } else if (k === "y") { sim(); volta(st.redo, st.undo); }
+      else if (k === "c") { sim(); copia(0); } else if (k === "x") { sim(); copia(1); } else if (k === "v" && st.clip) { sim(); colar(); }
+      else if (k === "a") { sim(); fixa(); st.sel = { x: 0, y: 0, w: W(), h: H() }; st.ferr = "sel"; uiFerr(); desenha(); } else if (k === "d") { sim(); fixa(); st.sel = null; desenha(); } else if (k === "s") { sim(); st.sujo = 1; salvaLocal(); uiMeus(); diz("Guardado neste aparelho."); }
+      return;
+    }
+    if (TEC[k]) { fixa(); st.ferr = TEC[k]; uiFerr(); return desenha(); }
+    if (e.key === "Escape") { sim(); if (st.solto) { st.solto.tirado ? volta0() : st.solto = null; return mudou(); } if (st.sel) { st.sel = null; return desenha(); } return fecha(); }
+    if (e.key === "Enter") { sim(); return fixa(); }
+    if (e.key === "Delete" || e.key === "Backspace") { sim(); if (st.solto) { st.solto = null; mudou(); } else apagaSel(); return; }
+    if (k === "[" || k === "]") { st.tam = lim(st.tam + (k === "]" ? 1 : -1), 1, 4); return uiFerr(); }
+    if (k === "+" || k === "=") return zoom(1); if (k === "-") return zoom(-1); if (k === "0") { cabe(1); return desenha(); }
+    const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (m) { sim(); if (st.solto) { st.solto.x += m[0]; st.solto.y += m[1]; mudou(); } else desloca(m[0], m[1]); }
+  }
+  const volta0 = () => { st.solto = null; volta(st.undo, []); };
+
+  // ---------- zoom ----------
+  const cel = (e) => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * W()), Math.floor((e.clientY - r.top) / r.height * H())]; };
+  function cabe(forca) { const r = cw.getBoundingClientRect(); if (r.width < 10) return; const z = Math.max(2, Math.floor(Math.min((r.width - 12) / W(), (r.height - 12) / H()))); if (forca || !st.z) st.z = Math.min(z, 40); tamanho(); }
+  function tamanho() { cv.width = W() * st.z; cv.height = H() * st.z; cv.style.width = cv.width + "px"; cv.style.height = cv.height + "px"; }
+  function zoom(d, X, Y) {
+    const P = [2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40], z0 = st.z, z = d > 0 ? P.find((v) => v > z0) || z0 : [...P].reverse().find((v) => v < z0) || z0;
+    if (z === z0 || z * W() > 4096) return;
+    const r = cv.getBoundingClientRect(), x = X == null ? r.left + r.width / 2 : X, y = Y == null ? r.top + r.height / 2 : Y, fx = (x - r.left) / r.width, fy = (y - r.top) / r.height;
+    st.z = z; tamanho(); desenha();
+    const b = cv.getBoundingClientRect();
+    cw.scrollLeft += b.left + fx * b.width - x; cw.scrollTop += b.top + fy * b.height - y;
+  }
+
+  // ---------- ferramentas ----------
+  let ar = null;
+  const bota = (x, y, c) => { if (dentro(x, y) && naSel(x, y)) cam().px[y * W() + x] = c; };
+  function pincel(x, y, f) { const o = (st.tam - 1) >> 1; for (let j = 0; j < st.tam; j++) for (let i = 0; i < st.tam; i++) { const X = x - o + i, Y = y - o + j; if (dentro(X, Y) && naSel(X, Y)) f(X, Y); } }
+  function reta(a, b, f) { let [x, y] = a; const dx = Math.abs(b[0] - x), dy = -Math.abs(b[1] - y), sx = x < b[0] ? 1 : -1, sy = y < b[1] ? 1 : -1; let e = dx + dy; for (;;) { f(x, y); if (x === b[0] && y === b[1]) return; const e2 = 2 * e; if (e2 >= dy) { e += dy; x += sx; } if (e2 <= dx) { e += dx; y += sy; } } }
+  function traco(a, b) {
+    const f = ar.ferr, px = cam().px, w = W();
+    reta(a, b, (x, y) => pincel(x, y, (X, Y) => {
+      const i = Y * w + X;
+      if (f === "borracha") px[i] = 0;
+      else if (f === "lapis") px[i] = st.cor;
+      else if (px[i] && !ar.feito.has(i)) { ar.feito.add(i); px[i] = tom(px[i], f === "luz" ? 1 : -1); }
+    }));
+  }
+  function comeca(e) {
+    const p = cel(e), dir = e.button === 2;
+    // marcas: arrastar o quadradinho colorido
+    if (st.marcas && !dir) for (const [k] of MARCA) { const m = st.P[k]; if (m && Math.abs(m[0] - p[0]) <= (st.z < 9 ? 1 : 0) && Math.abs(m[1] - p[1]) <= (st.z < 9 ? 1 : 0) && st.ferr === "marca") { guarda(); ar = { marca: k }; return; } }
+    if (st.ferr === "marca") { if (!dentro(p[0], p[1])) return; guarda(); ar = { marca: st.marca }; st.P[st.marca] = p; return mudou(); }
+    if (st.ferr === "gota" || e.altKey) return gota(p);
+    const f = dir ? "borracha" : st.ferr;
+    if (f === "sel") {
+      const s = st.solto;
+      if (s && p[0] >= s.x && p[1] >= s.y && p[0] < s.x + s.w && p[1] < s.y + s.h) { ar = { mv: [p[0] - s.x, p[1] - s.y] }; return; }
+      if (s) { fixa(); st.sel = null; }
+      if (st.sel && naSel(p[0], p[1])) { levanta(); ar = { mv: [p[0] - st.solto.x, p[1] - st.solto.y] }; return mudou(); }
+      ar = { sel: p, p1: p }; st.sel = null; return desenha();
+    }
+    fixa();
+    if (!dentro(p[0], p[1]) && !/linha|ret/.test(f)) { if (!/lapis|borracha|luz|sombra/.test(f)) return; }
+    if (!cam().vis) return diz("A camada est\xE1 escondida: mostre antes de desenhar.", 1);
+    guarda();
+    if (f === "balde") { balde(p); return mudou(); }
+    if (f === "troca") { const c = dentro(p[0], p[1]) && cam().px[p[1] * W() + p[0]]; if (c) { const px = cam().px; for (let i = 0; i < px.length; i++) if (px[i] === c && naSel(i % W(), Math.floor(i / W()))) px[i] = st.cor; } return mudou(); }
+    ar = { ferr: f, ult: p, p0: p, feito: new Set(), base: /linha|ret/.test(f) ? cam().px.slice() : null };
+    move(e);
+  }
+  function move(e) {
+    if (!ar) return;
+    const p = cel(e);
+    if (ar.marca) { st.P[ar.marca] = [lim(p[0], 0, W() - 1), lim(p[1], 0, H() - 1)]; return mudou(); }
+    if (ar.mv) { st.solto.x = p[0] - ar.mv[0]; st.solto.y = p[1] - ar.mv[1]; return mudou(); }
+    if (ar.sel) { ar.p1 = p; return desenha(); }
+    if (ar.base) {
+      cam().px.set(ar.base);
+      const c = e.button === 2 ? 0 : st.cor;
+      if (ar.ferr === "linha") reta(ar.p0, p, (x, y) => pincel(x, y, (X, Y) => bota(X, Y, c)));
+      else for (let y = Math.min(p[1], ar.p0[1]); y <= Math.max(p[1], ar.p0[1]); y++) for (let x = Math.min(p[0], ar.p0[0]); x <= Math.max(p[0], ar.p0[0]); x++) bota(x, y, c);
+      return mudou();
+    }
+    traco(ar.ult, p); ar.ult = p; mudou();
+  }
+  function termina() {
+    const a = ar; ar = null;
+    if (a && a.sel) { const x0 = lim(Math.min(a.sel[0], a.p1[0]), 0, W() - 1), y0 = lim(Math.min(a.sel[1], a.p1[1]), 0, H() - 1), x1 = lim(Math.max(a.sel[0], a.p1[0]), 0, W() - 1), y1 = lim(Math.max(a.sel[1], a.p1[1]), 0, H() - 1); st.sel = x0 === x1 && y0 === y1 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; return desenha(); }
+    if (a) mudou(1);
+  }
+  function cancela() { const a = ar; ar = null; if (a && !a.sel && !a.mv) volta(st.undo, []); else desenha(); }
+  function gota(p) { if (!dentro(p[0], p[1])) return; const c = junto()[p[1] * W() + p[0]]; if (c) { st.cor = c; if (st.ferr === "gota") st.ferr = "lapis"; uiFerr(); uiCor(); } }
+  function balde(p) {
+    if (!dentro(p[0], p[1])) return;
+    const px = cam().px, w = W(), de = px[p[1] * w + p[0]], F = [p];
+    if (de === st.cor) return;
+    while (F.length) { const [x, y] = F.pop(); if (!dentro(x, y) || !naSel(x, y) || px[y * w + x] !== de) continue; px[y * w + x] = st.cor; F.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
+  }
+  // ---------- seleção ----------
+  function recorta(s) { const px = new Uint32Array(s.w * s.h); for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) px[j * s.w + i] = cam().px[(s.y + j) * W() + s.x + i]; return px; }
+  function limpaSel() { const px = cam().px; for (let i = 0; i < px.length; i++) if (naSel(i % W(), Math.floor(i / W()))) px[i] = 0; }
+  function levanta() { guarda(); const s = st.sel; st.solto = Object.assign({}, s, { px: recorta(s), tirado: 1 }); limpaSel(); st.sel = null; }
+  function fixa() { const s = st.solto; if (!s) return; if (!s.tirado) guarda(); cola(cam().px, s); st.solto = null; mudou(1); }
+  function copia(corta) {
+    if (st.solto) { st.clip = Object.assign({}, st.solto); if (corta) st.solto = null; diz("Copiado."); return mudou(); }
+    const s = st.sel || { x: 0, y: 0, w: W(), h: H() };
+    st.clip = Object.assign({}, s, { px: recorta(s) });
+    if (corta) { guarda(); limpaSel(); mudou(1); }
+    diz(corta ? "Recortado." : "Copiado.");
+  }
+  function solta(px, w, hh, x, y) { fixa(); st.sel = null; st.solto = { px, w, h: hh, x: x == null ? (W() - w) >> 1 : x, y: y == null ? (H() - hh) >> 1 : y }; st.ferr = "sel"; uiFerr(); mudou(); diz("Arraste para o lugar. Enter ou FIXAR prende."); }
+  function colar() { const c = st.clip; if (!c) return diz("Nada copiado ainda.", 1); solta(c.px.slice(), c.w, c.h, lim(c.x, 0, W() - 1), lim(c.y, 0, H() - 1)); }
+  function apagaSel() { if (!st.sel) return; guarda(); limpaSel(); mudou(1); }
+  function desloca(dx, dy) { guarda(); if (st.sel) { levanta(); st.undo.pop(); st.solto.x += dx; st.solto.y += dy; return mudou(); } const a = cam().px, b = new Uint32Array(a.length); for (let y = 0; y < H(); y++) for (let x = 0; x < W(); x++) if (dentro(x - dx, y - dy)) b[y * W() + x] = a[(y - dy) * W() + x - dx]; cam().px = b; mudou(1); }
+  // vira ou gira o que está solto, o selecionado ou o desenho todo (com as marcas)
+  function transforma(tipo) {
+    const f = (px, w, hh) => { const g = tipo === "gira", nw = g ? hh : w, nh = g ? w : hh, o = new Uint32Array(px.length); for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const [X, Y] = tipo === "h" ? [w - 1 - x, y] : tipo === "v" ? [x, hh - 1 - y] : [hh - 1 - y, x]; o[Y * nw + X] = px[y * w + x]; } return [o, nw, nh]; };
+    if (st.sel) levanta();
+    if (st.solto) { const s = st.solto; [s.px, s.w, s.h] = f(s.px, s.w, s.h); return mudou(); }
+    if (tipo === "gira" && (H() > N.LIM.w || W() > N.LIM.h)) return diz("Largo demais para girar: selecione s\xF3 a parte.", 1);
+    guarda();
+    const w = W(), hh = H(), p = (m) => m && (tipo === "h" ? [w - 1 - m[0], m[1]] : tipo === "v" ? [m[0], hh - 1 - m[1]] : [hh - 1 - m[1], m[0]]);
+    st.P.cam.forEach((c) => { c.px = f(c.px, w, hh)[0]; });
+    if (tipo === "gira") { st.P.w = hh; st.P.h = w; }
+    for (const [k] of MARCA) st.P[k] = p(st.P[k]);
+    cabe(1); mudou(1);
+  }
+  // contorno de 1 pixel em volta da silhueta
+  function contorno() {
+    fixa(); guarda();
+    const a = junto(), w = W(), k = deHex("#050403"), px = cam().px;
+    let n = 0;
+    for (let y = 0; y < H(); y++) for (let x = 0; x < w; x++) { if (a[y * w + x]) continue; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = dentro(x + i, y + j) && a[(y + j) * w + x + i]; if (c && c !== k) { px[y * w + x] = k; n++; break; } } }
+    mudou(1); diz(n ? "Contorno posto." : "J\xE1 tem contorno em volta.");
+  }
+  function redimensiona(w, hh) {
+    w = lim(w | 0, 8, N.LIM.w); hh = lim(hh | 0, 8, N.LIM.h);
+    fixa(); guarda();
+    const ox = (w - W()) >> 1, oy = (hh - H()) >> 1, W0 = W(), H0 = H();
+    st.P.cam.forEach((c) => { const o = new Uint32Array(w * hh); for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const X = x + ox, Y = y + oy; if (X >= 0 && Y >= 0 && X < w && Y < hh) o[Y * w + X] = c.px[y * W0 + x]; } c.px = o; });
+    st.P.w = w; st.P.h = hh;
+    for (const [k] of MARCA) if (st.P[k]) st.P[k] = [lim(st.P[k][0] + ox, 0, w - 1), lim(st.P[k][1] + oy, 0, hh - 1)];
+    st.sel = null; cabe(1); mudou(1);
+  }
+
+  // ---------- desenho do editor ----------
+  function desenha() {
+    if (!E || !st.on) return;
+    const z = st.z || 8, w = W(), hh = H(), x = cx;
+    x.imageSmoothingEnabled = false;
+    for (let j = 0; j < hh; j++) for (let i = 0; i < w; i++) { x.fillStyle = (i + j) & 1 ? "#4b525c" : "#535b66"; x.fillRect(i * z, j * z, z, z); }
+    if (st.fant && ARM.corta(st.fant + ".padrao")) { const c = ARM.corta(st.fant + ".padrao"), d = st.P.d, g = ARM.pts[st.fant + ".padrao"].grip; x.globalAlpha = 0.35; x.drawImage(c, (st.P.pega[0] - g[0] * d) * z, (st.P.pega[1] - g[1] * d) * z, c.width * d * z, c.height * d * z); x.globalAlpha = 1; }
+    x.drawImage(pinta(junto(), w, hh), 0, 0, w * z, hh * z);
+    if (st.grade && z >= 6) { x.fillStyle = "rgba(0,0,0,.16)"; for (let i = 1; i < w; i++) x.fillRect(i * z, 0, 1, hh * z); for (let j = 1; j < hh; j++) x.fillRect(0, j * z, w * z, 1); x.fillStyle = "rgba(0,0,0,.28)"; for (let i = 8; i < w; i += 8) x.fillRect(i * z, 0, 1, hh * z); for (let j = 8; j < hh; j += 8) x.fillRect(0, j * z, w * z, 1); }
+    if (st.marcas) for (const [k, , cor] of MARCA) { const m = st.P[k]; if (!m) continue; x.strokeStyle = "#000"; x.lineWidth = 4; x.strokeRect(m[0] * z + 1, m[1] * z + 1, z - 2, z - 2); x.strokeStyle = cor; x.lineWidth = 2; x.strokeRect(m[0] * z + 1, m[1] * z + 1, z - 2, z - 2); }
+    const caixa = (s, c) => { x.setLineDash([4, 3]); x.lineWidth = 1.5; x.strokeStyle = "#000"; x.strokeRect(s.x * z + 1, s.y * z + 1, s.w * z - 2, s.h * z - 2); x.strokeStyle = c; x.lineDashOffset = 3.5; x.strokeRect(s.x * z + 1, s.y * z + 1, s.w * z - 2, s.h * z - 2); x.lineDashOffset = 0; x.setLineDash([]); };
+    if (ar && ar.sel) caixa({ x: Math.min(ar.sel[0], ar.p1[0]), y: Math.min(ar.sel[1], ar.p1[1]), w: Math.abs(ar.sel[0] - ar.p1[0]) + 1, h: Math.abs(ar.sel[1] - ar.p1[1]) + 1 }, "#fff");
+    else if (st.solto) caixa(st.solto, "#8be04e"); else if (st.sel) caixa(st.sel, "#fff");
+    if (st.hov && !ar) { const s = /lapis|borracha|luz|sombra|linha/.test(st.ferr) ? st.tam : 1, o = (s - 1) >> 1; x.strokeStyle = "#fff"; x.lineWidth = 1; x.strokeRect((st.hov[0] - o) * z + 0.5, (st.hov[1] - o) * z + 0.5, s * z - 1, s * z - 1); }
+  }
+  let miT = 0;
+  function mudou(fim) { desenha(); st.previa = null; sujou(); if (fim) { clearTimeout(miT); miT = setTimeout(() => { uiCamadas(); uiUsadas(); uiTamanho(); }, 60); } }
+
+  // ---------- prévia: o personagem de verdade segurando a arma ----------
+  let raf = 0;
+  const PV = "aeprev";
+  function previa(t) {
+    if (!st.on) return;
+    raf = requestAnimationFrame(previa);
+    if (t - (previa.t || 0) < 33) return;
+    previa.t = t;
+    if (!pv || !pv.isConnected || pv.offsetWidth < 10) return;
+    try {
+      if (!st.previa) {
+        const a = arte();
+        if (!a) { st.previa = { vazio: 1 }; }
+        else {
+          const ar0 = st.P.modo === "arma" ? st.P.arma : { tipo: "fogo", modelo: WEAP[st.P.skin.alvo] && WEAP[st.P.skin.alvo].estudio ? WEAP[st.P.skin.alvo].modelo : st.P.skin.alvo };
+          N.tira(PV);
+          const o = N.limpaArma({ id: "nprev", nome: "PREVIA", tipo: ar0.tipo, modelo: ar0.modelo, n: ar0.n, arte: a });
+          o.id = PV; N.poe(o); if (WEAP[PV]) WEAP[PV].cat = "fora"; if (MELEE[PV]) MELEE[PV].fora = 1;
+          st.previa = { branca: ar0.tipo === "branca", kind: WEAP[PV] && WEAP[PV].kind, time: MELEE[PV] && MELEE[PV].time, rate: WEAP[PV] && WEAP[PV].rate };
+        }
+      }
+      const x = pv.getContext("2d"), w = pv.width, hh = pv.height, p = st.previa, s = t / 1000;
+      x.imageSmoothingEnabled = false;
+      x.fillStyle = "#39404a"; x.fillRect(0, 0, w, hh); x.fillStyle = "#2a2f37"; x.fillRect(0, hh - 8, w, 8);
+      if (p.vazio) return;
+      const c = Math.max(0.9, (p.time || 0.4) + 0.6), f = s % c, tiro = Math.max(0.35, p.rate || 0.3), g = s % tiro;
+      const j = { x: 34, y: hh - 8, gy: hh - 8, vx: 0, vy: 0, onGround: true, face: 1, aim: p.branca ? 0 : p.kind === "pistol" ? 0.1 : 0.04, anim: "Idle", at: s * 7, ws: [null, { id: p.branca ? "pistol" : PV, mag: 1, res: 0, rk: "blue" }], cur: p.branca ? 2 : 1, melee: PV, melT: p.branca && f < p.time ? p.time - f : 0, melMax: p.time || 1, relT: 0, swapT: 0, kick: !p.branca && g < 0.08 ? 2 : 0, flashT: 0, land: 0, dead: false, hurtT: 0, armor: 0, maxArmor: 100, preview: 1, perks: {}, nades: {} };
+      drawPlayer(x, j);
+    } catch (e) { if (!previa.erro) { previa.erro = 1; console.warn("est\xFAdio de armas: pr\xE9via", e); } }
+  }
+
+  // ---------- painéis ----------
+  const mini = (c, mw, mh) => { const o = h("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); const s = Math.min(mw / c.width, mh / c.height), k = s >= 1 ? Math.floor(s) : s; o.style.width = Math.round(c.width * k) + "px"; o.style.height = Math.round(c.height * k) + "px"; return o; };
+  function uiFerr() {
+    const F = q(".aeFerr"); F.innerHTML = "";
+    for (const [k, n, t] of FERR) F.append(bot(n, () => { fixa(); st.ferr = k; uiFerr(); desenha(); }, st.ferr === k ? "on" : "", n + " (" + t + ")"));
+    F.append(h("i"));
+    for (const [k, n, c] of MARCA) { if (k === "apoio" && st.P.modo === "arma" && st.P.arma.tipo === "branca") continue; const b = bot(n, () => { fixa(); if (k === "apoio" && st.ferr === "marca" && st.marca === k && st.P.apoio) { guarda(); st.P.apoio = null; mudou(1); diz("Sem segunda m\xE3o: a arma \xE9 segurada com uma s\xF3."); st.ferr = "lapis"; return uiFerr(); } st.ferr = "marca"; st.marca = k; st.marcas = 1; uiFerr(); desenha(); diz({ pega: "Toque onde a m\xE3o segura.", apoio: "Toque onde a segunda m\xE3o apoia. Toque no bot\xE3o de novo para tirar.", ponta: "Toque na boca do cano (ou na ponta da l\xE2mina)." }[k]); }, "marca" + (st.ferr === "marca" && st.marca === k ? " on" : "")); b.style.setProperty("--m", c); F.append(b); }
+    const A = q(".aeAcoes"); A.innerHTML = "";
+    const g = (...b) => { const d = h("span", "aeGr"); d.append(...b); A.append(d); };
+    g(bot("DESFAZER", () => volta(st.undo, st.redo), "", "Ctrl+Z"), bot("REFAZER", () => volta(st.redo, st.undo), "", "Ctrl+Y"));
+    if (/lapis|borracha|linha|luz|sombra/.test(st.ferr)) g(...[1, 2, 3, 4].map((s) => bot(s + "px", () => { st.tam = s; uiFerr(); }, st.tam === s ? "on" : "", "Tamanho do pincel")));
+    if (st.ferr === "sel") g(bot("COPIAR", () => copia(0)), bot("COLAR", colar), bot("FIXAR", fixa), bot("APAGAR", () => { if (st.solto) { st.solto = null; mudou(1); } else apagaSel(); }));
+    g(bot("ESPELHAR", () => transforma("h")), bot("VIRAR", () => transforma("v")), bot("GIRAR", () => transforma("gira")), bot("CONTORNO", contorno, "", "P\xF5e a linha preta em volta"));
+    g(bot("\u2212", () => zoom(-1), "", "Diminuir zoom"), bot("+", () => zoom(1), "", "Aumentar zoom"), bot("CABER", () => { cabe(1); desenha(); }), bot("GRADE", () => { st.grade = !st.grade; uiFerr(); desenha(); }, st.grade ? "on" : ""));
+  }
+  function uiCor() {
+    const C = q(".aeCor"); C.innerHTML = "";
+    const L1 = h("div", "aeC1"), at = h("input"); at.type = "color"; at.value = praHex(st.cor); at.title = "Escolher qualquer cor";
+    const hx = h("input", "aeHex"); hx.value = praHex(st.cor); hx.maxLength = 7; hx.setAttribute("aria-label", "C\xF3digo da cor");
+    at.oninput = () => { st.cor = deHex(at.value); hx.value = at.value; tons(); marcaCor(); };
+    hx.onchange = () => { const v = hx.value.trim().replace(/^#?/, "#").toLowerCase(); if (/^#[0-9a-f]{6}$/.test(v)) { st.cor = deHex(v); uiCor(); } else hx.value = praHex(st.cor); };
+    const T = h("span", "aeTons"), tons = () => { T.innerHTML = ""; for (let i = -3; i <= 3; i++) T.append(am(i ? tom(st.cor, i) : st.cor, "tom " + i)); };
+    const usa = h("span", "aeUsadas");
+    L1.append(at, hx, h("small", "", "TONS"), T, h("small", "", "NO DESENHO"), usa);
+    const L2 = h("div", "aeRps"), M = ARM.meta.rampas;
+    const linha = (n, cs) => { const d = h("div", "aeRp"); d.append(h("small", "", n)); cs.forEach((c) => d.append(am(deHex(c), n))); L2.append(d); };
+    RAMPAS.forEach((r) => linha(r[0], r[1]));
+    for (const k in M) linha(NOME_RAMPA[k] || k.toUpperCase(), M[k]);
+    C.append(L1, L2);
+    tons(); uiUsadas(); marcaCor();
+  }
+  function am(c, dica) { const b = bot("", () => { st.cor = c; if (!/lapis|balde|linha|ret|troca/.test(st.ferr)) { fixa(); st.ferr = "lapis"; uiFerr(); } uiCor(); }, "aeAm", dica + " " + praHex(c)); b.dataset.c = c; b.style.background = praHex(c); return b; }
+  const marcaCor = () => E.querySelectorAll(".aeAm").forEach((b) => b.classList.toggle("on", +b.dataset.c === st.cor));
+  function uiUsadas() { const U = q(".aeUsadas"); if (!U) return; const n = new Map(); for (const c of junto(1)) if (c) n.set(c, (n.get(c) || 0) + 1); U.innerHTML = ""; [...n].sort((a, b) => hsv(a[0])[2] - hsv(b[0])[2]).slice(0, 40).forEach((e) => U.append(am(e[0], "usada " + e[1] + "x"))); marcaCor(); }
+
+  // ---------- esquerda: abrir, peças, camadas ----------
+  const secao = (n, aberta) => { const d = h("details", "aeSec"); d.open = !!aberta; d.append(h("summary", "", n)); return d; };
+  function classes(modo) { const M = ARM.meta.classes, o = []; for (const c in M) o.push([M[c].n, M[c].armas.filter((a) => ARM.q[a + ".padrao"] && WEAP[a] && !(typeof NADES !== "undefined" && NADES[a]) && (modo !== "fabrica" || !WEAP[a].estudio))]); return o; }
+  function uiEsq() {
+    const L = q(".aeEsq"); L.innerHTML = "";
+    const nv = h("div", "aeBts"); nv.append(bot("+ NOVO", janNovo, "go"), bot("ABRIR ARQUIVO", () => q(".aeFile").click(), "", "PNG ou arquivo do est\xFAdio (.json)"));
+    L.append(nv);
+    const a = secao("MEUS DESENHOS", 1), b = h("div", "aeMeus"); a.append(b); L.append(a);
+    const c = secao("CAMADAS", 1), d = h("div", "aeCam"); c.append(d); L.append(c);
+    const e = secao("PE\xC7AS PARA MONTAR", 0), f = h("div", "aePecas"); e.append(f); e.ontoggle = () => { if (e.open && !f.children.length) uiPecas(); }; L.append(e);
+    const g = secao("PINTURA R\xC1PIDA", 0), i = h("div", "aeRap"); g.append(i); g.ontoggle = () => { if (g.open) uiRapida(); }; L.append(g);
+    const t = secao("TAMANHO DO QUADRO", 0), u = h("div", "aeTam"); t.append(u); L.append(t);
+    uiMeus(); uiCamadas(); uiTamanho();
+  }
+  function uiMeus() {
+    const B = q(".aeMeus"); if (!B) return;
+    B.innerHTML = "";
+    const G = guardados(), L = Object.values(G.p).sort((a, b) => b.t - a.t);
+    for (const o of L) {
+      const r = h("div", "aeIt" + (o.id === st.P.id ? " on" : "")), b = bot("", () => { salvaLocal(); try { carrega(desempacota(guardados().p[o.id])); } catch (e) { diz(e.message, 1); } }, "aeItB");
+      try { const P = desempacota(o), px = new Uint32Array(P.w * P.h); P.cam.forEach((c) => { if (c.vis) c.px.forEach((v, i) => { if (v) px[i] = v; }); }); b.append(mini(pinta(px, P.w, P.h), 76, 34)); } catch (e) { continue; }
+      const t = h("span"); t.append(h("b", "", o.nome), h("small", "", o.modo === "arma" ? "ARMA NOVA" : "SKIN" )); b.append(t);
+      const x = bot("\xD7", () => { if (!x.dataset.ok) { x.dataset.ok = 1; x.textContent = "APAGAR?"; setTimeout(() => { if (x.isConnected) { delete x.dataset.ok; x.textContent = "\xD7"; } }, 2500); return; } const g = guardados(); delete g.p[o.id]; try { localStorage.setItem(LS, JSON.stringify(g)); } catch (e) {} if (o.id === st.P.id) { st.sujo = 0; clearTimeout(salvaT); carrega(padrao()); } else uiMeus(); }, "aeXis", "Apagar deste aparelho");
+      r.append(b, x); B.append(r);
+    }
+    if (!L.length) B.append(h("p", "aeNota", "O que voc\xEA desenhar fica guardado aqui sozinho."));
+    const S = st.armas.map((o) => ["arma", o]).concat(st.lista.map((o) => ["skin", o]));
+    if (S.length) B.append(h("small", "aeSub", "NA CONTA (publicados e rascunhos)"));
+    for (const [k, o] of S) {
+      const b = bot("", () => { salvaLocal(); k === "arma" ? abreArma(o) : abreSkin(o); }, "aeIt aeItB");
+      try { const im = k === "arma" ? N.figuras(N.limpaArte(o.def.arte)).dois : ARM.receita(o.arma, o.receita || {}, 1); if (im) b.append(mini(im, 76, 34)); } catch (e) { continue; }
+      const t = h("span"); t.append(h("b", "", k === "arma" ? o.nome : o.n), h("small", "st-" + o.status, (k === "arma" ? "ARMA NOVA" : "SKIN " + ((WEAP[o.arma] || {}).name || o.arma)) + " \xB7 " + { publicado: "NO JOGO", fora: "FORA DE VENDA", rascunho: "RASCUNHO" }[o.status])); b.append(t);
+      B.append(b);
+    }
+  }
+  function uiCamadas() {
+    const B = q(".aeCam"); if (!B) return;
+    B.innerHTML = "";
+    const P = st.P;
+    for (let i = P.cam.length - 1; i >= 0; i--) {
+      const c = P.cam[i], r = h("div", "aeCm" + (i === st.L ? " on" : ""));
+      const olho = bot(c.vis ? "VER" : "OFF", (e) => { e.stopPropagation(); fixa(); c.vis = c.vis ? 0 : 1; mudou(1); }, c.vis ? "" : "off", "Mostrar ou esconder (escondida n\xE3o sai no jogo)");
+      const n = bot(c.n, () => { fixa(); st.L = i; uiCamadas(); }, "aeCn"); n.prepend(mini(pinta(c.px, P.w, P.h), 40, 18));
+      n.ondblclick = () => { const f = h("input"); f.value = c.n; f.maxLength = 24; n.replaceWith(f); f.focus(); f.onblur = () => { c.n = f.value.trim() || c.n; sujou(); uiCamadas(); }; f.onkeydown = (e) => { if (e.key === "Enter") f.blur(); }; };
+      const sobe = (d) => { const j = i + d; if (j < 0 || j >= P.cam.length) return; fixa(); guarda(); [P.cam[i], P.cam[j]] = [P.cam[j], P.cam[i]]; st.L = j; mudou(1); };
+      r.append(olho, n, bot("\u25B2", () => sobe(1), "", "Subir"), bot("\u25BC", () => sobe(-1), "", "Descer"));
+      B.append(r);
+    }
+    const g = h("div", "aeBts");
+    g.append(bot("+ CAMADA", () => { if (P.cam.length >= 8) return diz("No m\xE1ximo 8 camadas.", 1); fixa(); guarda(); P.cam.splice(st.L + 1, 0, camada("Camada " + (P.cam.length + 1), P.w, P.h)); st.L++; mudou(1); }),
+      bot("DUPLICAR", () => { if (P.cam.length >= 8) return diz("No m\xE1ximo 8 camadas.", 1); fixa(); guarda(); P.cam.splice(st.L + 1, 0, camada((cam().n + " 2").slice(0, 24), P.w, P.h, cam().px.slice())); st.L++; mudou(1); }),
+      bot("JUNTAR", () => { if (!st.L) return diz("N\xE3o tem camada embaixo desta.", 1); fixa(); guarda(); const a = P.cam[st.L].px, b = P.cam[st.L - 1].px; a.forEach((v, i) => { if (v) b[i] = v; }); P.cam.splice(st.L, 1); st.L--; mudou(1); }, "", "Junta com a de baixo"),
+      bot("APAGAR", () => { fixa(); guarda(); if (P.cam.length < 2) cam().px.fill(0); else { P.cam.splice(st.L, 1); st.L = Math.max(0, st.L - 1); } mudou(1); }));
+    B.append(g);
+  }
+  // peças: coronha, corpo e cano tirados das armas do jogo e dos sprites extras
+  function parte(a, qual) {
+    const c = N.figuras(a).cheio, d = a.d, g = a.pega[0], m = a.apoio ? Math.max(g + 4 * d, a.apoio[0] - 3 * d) : Math.round(g + (a.w - g) * 0.45), [x0, x1] = qual === "coronha" ? [0, Math.max(0, g - 2 * d)] : qual === "corpo" ? [Math.max(0, g - 2 * d), m] : qual === "cano" ? [m, a.w] : [0, a.w];
+    if (x1 - x0 < 3) return null;
+    const [o, x] = N.tela(x1 - x0, a.h); x.drawImage(c, -x0, 0);
+    return naEscala(o, d);
+  }
+  const naEscala = (c, d) => d === st.P.d ? c : d === 1 ? N.dobro(c) : N.metade(c);
+  let pecaQ = "cano";
+  function uiPecas() {
+    const B = q(".aePecas"); if (!B) return;
+    B.innerHTML = "";
+    const T = h("div", "aeBts"); [["coronha", "CORONHA"], ["corpo", "CORPO"], ["cano", "CANO"], ["tudo", "INTEIRA"]].forEach(([k, n]) => T.append(bot(n, () => { pecaQ = k; uiPecas(); }, pecaQ === k ? "on" : ""))); B.append(T);
+    const G = h("div", "aePg"), por = (n, a) => { const c = a && parte(a, pecaQ); if (!c) return; const b = bot("", () => { solta(deCanvas(c), c.width, c.height); if (innerWidth < 900) aba("desenho"); }, "aePc", n); b.append(mini(c, 92, 34), h("small", "", n)); G.append(b); };
+    EXTRAS.forEach((e) => { if (pecaQ === "tudo" || !MELEE[e.modelo]) por(e.nome, e.arte); });
+    for (const [, L] of classes()) for (const a of L) por(WEAP[a].name, arteDoJogo(a));
+    B.append(G);
+  }
+  // cor por parte (corpo, madeira...) e padrão, como no estúdio antigo; vale na camada atual ou só na seleção
+  const RAP = { slots: {}, padrao: "", cores: ["rosa", "ciano"] };
+  function uiRapida() {
+    const B = q(".aeRap"); if (!B) return;
+    B.innerHTML = "";
+    const RA = ARM.meta.rampas, sel = (n, v, op, f) => { const l = h("label", "", n), s = h("select"); op.forEach(([k, t]) => { const o = h("option", "", t); o.value = k; s.append(o); }); s.value = v; s.onchange = () => f(s.value); l.append(s); B.append(l); }, R = Object.keys(RA).map((k) => [k, NOME_RAMPA[k] || k.toUpperCase()]);
+    [["corpo", "METAL"], ["acento", "MADEIRA E CORONHA"], ["mata", "OLIVA"], ["detalhe", "LARANJA"], ["mira", "VIDRO DA MIRA"]].forEach(([k, n]) => sel(n, RAP.slots[k] || "", [["", "n\xE3o mexer"]].concat(R), (v) => { if (v) RAP.slots[k] = v; else delete RAP.slots[k]; }));
+    sel("DESENHO POR CIMA DO METAL", RAP.padrao, [["", "nenhum"], ["camo", "camuflado"], ["grafite", "grafite"], ["listras", "listras"], ["confete", "confete"]], (v) => { RAP.padrao = v; });
+    sel("COR 1 DO DESENHO", RAP.cores[0], R, (v) => { RAP.cores[0] = v; }); sel("COR 2 DO DESENHO", RAP.cores[1], R, (v) => { RAP.cores[1] = v; });
+    B.append(bot("PINTAR A CAMADA", () => {
+      if (!Object.keys(RAP.slots).length && !RAP.padrao) return diz("Escolha uma cor primeiro.", 1);
+      fixa(); guarda();
+      const [w, hh] = [W(), H()], c = pinta(cam().px, w, hh), x = c.getContext("2d"), id = x.getImageData(0, 0, w, hh);
+      ARM.pinta(id.data, w, hh, { slots: RAP.slots, padrao: RAP.padrao ? { tipo: RAP.padrao, em: ["corpo"], cores: RAP.cores } : null }, st.P.modo === "skin" ? st.P.skin.alvo : "", st.P.d, naSel);
+      x.putImageData(id, 0, 0); cam().px = deCanvas(c); mudou(1); diz("Pintado. DESFAZER volta.");
+    }, "go"));
+  }
+  function uiTamanho() {
+    const B = q(".aeTam"); if (!B || B.contains(document.activeElement)) return;
+    B.innerHTML = "";
+    const a = h("input"), b = h("input"); for (const [i, v, n] of [[a, W(), "LARGURA"], [b, H(), "ALTURA"]]) { i.type = "number"; i.min = 8; i.max = n === "LARGURA" ? N.LIM.w : N.LIM.h; i.value = v; const l = h("label", "", n); l.append(i); B.append(l); }
+    B.append(bot("MUDAR", () => { a.blur(); b.blur(); redimensiona(a.value, b.value); uiTamanho(); }), h("p", "aeNota", "At\xE9 " + N.LIM.w + " x " + N.LIM.h + ". O vazio em volta n\xE3o conta."));
+  }
+
+  // ---------- direita: prévia e exportar ----------
+  function uiDir() {
+    const D = q(".aeDir"); D.innerHTML = "";
+    pv = h("canvas", "aePv"); pv.width = 116; pv.height = 78;
+    D.append(pv);
+    const P = st.P, t = h("div", "aeBts aeDens"); t.append(h("small", "", "TAMANHO NA M\xC3O"), bot("INTEIRO", () => dens(1), P.d === 1 ? "on" : "", "1 pixel do desenho = 1 pixel do jogo"), bot("METADE", () => dens(2), P.d === 2 ? "on" : "", "A loja mostra todo o detalhe; na m\xE3o a arma sai com metade do tamanho"));
+    D.append(t);
+    D.append(h("h4", "", "EXPORTAR COMO"));
+    const m = h("div", "aeModo"); m.append(bot("SKIN DE ARMA", () => modo("skin"), P.modo === "skin" ? "on" : ""), bot("ARMA NOVA", () => modo("arma"), P.modo === "arma" ? "on" : "")); D.append(m);
+    const F = h("div", "aeForm"); D.append(F);
+    (P.modo === "arma" ? formArma : formSkin)(F);
+    F.append(bot("\u25B6 TESTAR NO JOGO", testa, "testar"));
+    const st0 = P.modo === "arma" ? P.arma : P.skin, B = h("div", "aeBts");
+    const pb = bot(st0.status === "publicado" ? "ATUALIZAR NO JOGO" : "PUBLICAR NO JOGO", () => { if (!pb.dataset.ok) { pb.dataset.ok = 1; pb.textContent = "PRA TODOS OS JOGADORES?"; setTimeout(() => { if (pb.isConnected) { delete pb.dataset.ok; pb.textContent = "PUBLICAR NO JOGO"; } }, 3500); return; } envia("publicado"); }, "go");
+    B.append(pb);
+    if (st0.status === "publicado") B.append(bot("TIRAR DE VENDA", () => envia("fora"), "", "Quem j\xE1 tem continua usando")); else B.append(bot("RASCUNHO NA CONTA", () => envia(st0.status === "fora" ? "fora" : "rascunho"), "", "Guarda na conta para abrir em outro aparelho"));
+    if (P.modo === "skin" && P.skin.id && P.skin.status !== "rascunho") B.append(bot("GANHAR A SKIN", ganha, "", "P\xF5e a skin na sua conta"));
+    if (st0.status === "rascunho" && (P.modo === "arma" ? P.arma.srv : P.skin.id)) B.append(bot("APAGAR DA CONTA", apagaConta));
+    F.append(B);
+    D.append(h("h4", "", "ARQUIVO"));
+    const A = h("div", "aeBts"); A.append(bot("BAIXAR ARQUIVO", baixaArq, "", "Com camadas e n\xFAmeros: abre de novo aqui"), bot("BAIXAR PNG", () => baixaPng(1)), bot("PNG GRANDE", () => baixaPng(8), "", "8 vezes maior, sem borrar")); D.append(A);
+  }
+  function dens(d) { if (st.P.d === d) return; guarda(); st.P.d = d; mudou(1); uiDir(); uiPecas(); }
+  function modo(m) { if (st.P.modo === m) return; st.P.modo = m; mudou(1); uiFerr(); uiDir(); }
+  const campo = (F, n, el) => { const l = h("label", "", n); l.append(el); F.append(l); return el; };
+  const texto = (v, max, f) => { const i = h("input"); i.value = v; i.maxLength = max; i.oninput = () => { f(i.value); sujou(); }; return i; };
+  function escolhe(v, grupos, f) { const s = h("select"); for (const [n, L] of grupos) { const g = document.createElement("optgroup"); g.label = n; for (const [k, t] of L) { const o = h("option", "", t); o.value = k; g.append(o); } if (L.length) s.append(g); } s.value = v; s.onchange = () => { f(s.value); st.previa = null; sujou(); }; return s; }
+  const titulo = (n) => { st.P.nome = N.nomeLimpo(n) || "SEM NOME"; q(".aeNome").textContent = st.P.nome; };
+  function formSkin(F) {
+    const s = st.P.skin;
+    campo(F, "PARA QUAL ARMA", escolhe(s.alvo, classes().map(([n, L]) => [n, L.map((a) => [a, WEAP[a].name])]), (v) => { s.alvo = v; s.id = null; s.status = "rascunho"; uiDir(); }));
+    campo(F, "NOME DA SKIN", texto(s.n, 30, (v) => { s.n = v.toUpperCase(); if (!s.id) s.slug = slug(v); titulo(v); })).placeholder = "EX.: FERRUGEM DO MORRO";
+    campo(F, "RARIDADE", escolhe(String(s.r), [["", [["0", "COMUM"], ["1", "RARA"], ["2", "LEND\xC1RIA"]]]], (v) => { s.r = +v; }));
+    const p = campo(F, "PRE\xC7O NO ARM\xC1RIO (moedas)", texto(s.preco, 6, (v) => { s.preco = lim(v | 0, 0, 100000); })); p.type = "number";
+    F.append(h("p", "aeNota", (s.id ? "J\xE1 na conta. " : "") + "A skin muda s\xF3 o visual. Os acess\xF3rios da arma acompanham as marcas."));
+  }
+  const dpsDe = (n) => n.dmg * (n.pellets || 1) / (n.rate || n.time);
+  function formArma(F) {
+    const a = st.P.arma, C = CAMPOS[a.tipo];
+    campo(F, "NOME DA ARMA", texto(a.nome, 24, (v) => { a.nome = v.toUpperCase(); titulo(v); })).placeholder = "EX.: GARRUCHA DO MARC\xC3O";
+    const br = N.brancas().map((k) => [k, MELEE[k].name]);
+    campo(F, "FUNCIONA COMO (som, tiro e jeito de segurar)", escolhe(a.modelo, classes("fabrica").map(([n, L]) => [n, L.map((k) => [k, WEAP[k].name])]).concat([["CORPO A CORPO", br]]), (v) => { const era = a.tipo; Object.assign(a, N.fichaDe(v)); if (a.tipo !== era) { if (a.tipo === "branca") { a.geladeira = 0; st.P.apoio = null; } uiFerr(); desenha(); } uiDir(); }));
+    const x = h("p", "aeDps"), conta = () => { const b = N.fichaDe(a.modelo), d = dpsDe(a.n), e = dpsDe(b.n), k = d / e; x.textContent = "DANO POR SEGUNDO " + Math.round(d) + " \xB7 " + (MELEE[a.modelo] || WEAP[a.modelo]).name + " " + Math.round(e); x.classList.toggle("ruim", k > 1.6); if (k > 1.6) x.textContent += " \xB7 bem mais forte que a original"; };
+    F.append(x);
+    for (const k in C) {
+      if (k === "range" && (WEAP[a.modelo] || {}).kind !== "shotgun") continue;
+      const [n, mi, ma, ps] = C[k], l = h("label", "aeNum", n), r = h("input"), i = h("input"), exp = ma / Math.max(ps, mi || ps) > 300;
+      r.type = "range"; i.type = "number"; i.min = mi; i.max = ma; i.step = ps;
+      // faixa larga anda em curva, para o começo não ficar espremido
+      const pra = (v) => exp ? Math.sqrt((v - mi) / (ma - mi)) * 1000 : (v - mi) / (ma - mi) * 1000, de = (t) => { t /= 1000; const v = mi + (exp ? t * t : t) * (ma - mi); return Math.round(v / ps) * ps; };
+      r.min = 0; r.max = 1000; r.value = pra(a.n[k]); i.value = +a.n[k].toFixed(4);
+      r.oninput = () => { a.n[k] = lim(+de(+r.value).toFixed(4), mi, ma); i.value = a.n[k]; conta(); st.previa = null; sujou(); };
+      i.oninput = () => { const v = parseFloat(i.value); if (!Number.isFinite(v)) return; a.n[k] = lim(v, mi, ma); r.value = pra(a.n[k]); conta(); st.previa = null; sujou(); };
+      i.onblur = () => { i.value = a.n[k]; };
+      l.append(r, i); F.append(l);
+    }
+    conta();
+    const p = campo(F, "PRE\xC7O NA LOJA DA PARTIDA (R$)", texto(a.preco, 5, (v) => { a.preco = lim(v | 0, 50, 35000); })); p.type = "number"; p.onblur = () => { p.value = a.preco; };
+    const chk = (n, k) => { const l = h("label", "aeChk"), c = h("input"); c.type = "checkbox"; c.checked = !!a[k]; c.onchange = () => { a[k] = c.checked ? 1 : 0; sujou(); }; l.append(c, h("span", "", n)); F.append(l); };
+    chk("Vende na loja da partida", "loja");
+    if (a.tipo === "fogo") chk("Pode sair na geladeira", "geladeira");
+    F.append(bot("VOLTAR OS N\xDAMEROS DO MODELO", () => { a.n = N.fichaDe(a.modelo).n; sujou(); uiDir(); }));
+  }
+
+  // ---------- novo ----------
+  function fechaJan() { const j = document.getElementById("aeJan"); if (j) j.remove(); }
+  function janela(t) { fechaJan(); const j = h("div"); j.id = "aeJan"; const c = h("div", "aeJc"), k = h("div", "aeJt"); k.append(h("b", "", t), bot("FECHAR", fechaJan)); c.append(k); j.append(c); j.onclick = (e) => { if (e.target === j) fechaJan(); }; E.append(j); return c; }
+  function comecaCom(a, nome, modelo, branca) {
+    salvaLocal();
+    const P = deArte(a, { nome, modo: branca ? "arma" : st.P ? st.P.modo : "skin" });
+    P.arma = armaNova(modelo);
+    if (!branca) P.skin = skinNova(modelo);
+    fechaJan(); carrega(P); st.sujo = 1; sujou(); aba("desenho");
+  }
+  function janNovo() {
+    const J = janela("COME\xC7AR DE ONDE?"), g = (t) => { J.append(h("h4", "", t)); const d = h("div", "aePg"); J.append(d); return d; };
+    const v = g("DO ZERO"); [["PEQUENA", 32, 24, "quadrada"], ["M\xC9DIA", 56, 24, "smg"], ["GRANDE", 96, 32, "rifle"]].forEach(([n, w, hh, m]) => { const b = bot("", () => { salvaLocal(); fechaJan(); carrega(projeto({ w, h: hh, cam: [camada("Desenho", w, hh)], pega: [w >> 2, hh >> 1], ponta: [w - 4, hh >> 2], apoio: w > 40 ? [Math.round(w * 0.6), hh >> 1] : null, modo: "arma", arma: armaNova(m), skin: skinNova(m) })); aba("desenho"); }, "aePc"); b.append(h("b", "", n), h("small", "", w + " x " + hh)); v.append(b); });
+    const poe = (G, n, a, f) => { if (!a) return; const b = bot("", f, "aePc", n); b.append(mini(N.figuras(a).cheio, 120, 40), h("small", "", n)); G.append(b); };
+    const e = g("EXTRAS (os 9 sprites)"); EXTRAS.forEach((x) => poe(e, x.nome, x.arte, () => comecaCom(x.arte, x.nome, x.modelo, !!MELEE[x.modelo])));
+    for (const [n, L] of classes()) { if (!L.length) continue; const G = g(n); for (const a of L) { const A = arteDoJogo(a); poe(G, WEAP[a].name, A, () => comecaCom(A, WEAP[a].name, WEAP[a].estudio ? WEAP[a].modelo : a)); } }
+    const m = g("CORPO A CORPO"); N.brancas().forEach((k) => { const A = arteBranca(k); poe(m, MELEE[k].name, A, () => comecaCom(A, MELEE[k].name, k, 1)); });
+  }
+  function ajuda() {
+    const J = janela("ATALHOS"), t = h("table");
+    [["B  E  G  I", "l\xE1pis, borracha, balde, conta-gotas"], ["N  R", "linha, ret\xE2ngulo"], ["L  S", "clarear, escurecer"], ["T", "troca uma cor pela atual na camada toda"], ["M", "selecionar (arraste dentro para mover)"], ["[  ]", "tamanho do pincel"], ["Ctrl+Z / Y", "desfazer, refazer"], ["Ctrl+C / X / V", "copiar, recortar, colar (cola imagem do computador tamb\xE9m)"], ["Enter / Esc", "fixar, cancelar"], ["Setas", "empurra a sele\xE7\xE3o ou a camada"], ["Roda / + \u2212 0", "zoom; espa\xE7o + arrastar move a vista"], ["Bot\xE3o direito", "apaga"], ["Alt + clique", "pega a cor"]].forEach(([a, b]) => { const r = h("tr"); r.append(h("td", "", a), h("td", "", b)); t.append(r); });
+    J.append(t);
+  }
+
+  // ---------- arquivos ----------
+  function baixaBlob(b, nome) { const a = h("a"); a.href = URL.createObjectURL(b); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  const nomeArq = () => "quebrada-z-" + (st.P.modo === "arma" ? "arma-" : "skin-") + (slug(st.P.nome) || "sem-nome");
+  function baixaArq() { fixa(); baixaBlob(new Blob([JSON.stringify(empacota(st.P))], { type: "application/json" }), nomeArq() + ".json"); diz("Arquivo baixado. Ele abre de novo em ABRIR ARQUIVO."); }
+  function baixaPng(k) { fixa(); const a = arte(); if (!a) return diz("O desenho est\xE1 vazio.", 1); const c = N.figuras(a).cheio, [o, x] = N.tela(c.width * k, c.height * k); x.drawImage(c, 0, 0, o.width, o.height); o.toBlob((b) => baixaBlob(b, nomeArq() + (k > 1 ? "-" + k + "x" : "") + ".png"), "image/png"); }
+  function importa(L) {
+    for (const f of L) {
+      if (/json$/i.test(f.name) || f.type === "application/json") { if (f.size > 2e6) { diz("Arquivo grande demais.", 1); continue; } f.text().then((t) => { const P = desempacota(JSON.parse(t)); salvaLocal(); if (guardados().p[P.id] && P.id !== st.P.id) P.id = novoId(); carrega(P); st.sujo = 1; sujou(); diz("Arquivo aberto."); }).catch((e) => diz(e instanceof SyntaxError ? "Este arquivo n\xE3o \xE9 do est\xFAdio de armas." : e.message, 1)); }
+      else if (/^image\//.test(f.type)) imagem(f, 0);
+      else diz("Use uma imagem PNG ou um arquivo do est\xFAdio.", 1);
+    }
+  }
+  // imagem de fora: corta a sobra, acha o tamanho real se ela veio ampliada e entra como desenho novo (ou colada no atual)
+  function imagem(f, colada) {
+    const u = URL.createObjectURL(f), im = new Image();
+    im.onerror = () => { URL.revokeObjectURL(u); diz("N\xE3o consegui abrir a imagem.", 1); };
+    im.onload = () => {
+      URL.revokeObjectURL(u);
+      if (im.width * im.height > 16e6) return diz("Imagem grande demais.", 1);
+      let [c, x] = N.tela(im.width, im.height); x.drawImage(im, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height).data, w = c.width, hh = c.height, v = new Uint32Array(d.buffer), op = (i) => d[i * 4 + 3] >= 128;
+      let x0 = w, y0 = hh, x1 = -1, y1 = -1;
+      for (let y = 0; y < hh; y++) for (let i = 0; i < w; i++) if (op(y * w + i)) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      if (x1 < 0) return diz("A imagem est\xE1 vazia.", 1);
+      // escala: maior passo em que toda troca de cor cai na mesma grade
+      const mdc = (a, b) => b ? mdc(b, a % b) : a; let k = 0;
+      const cor = (i) => op(i) ? v[i] : 0;
+      for (let y = y0; y <= y1 && k !== 1; y++) for (let i = x0 + 1; i <= x1; i++) if (cor(y * w + i) !== cor(y * w + i - 1)) k = mdc(k, i - x0);
+      for (let i = x0; i <= x1 && k !== 1; i++) for (let y = y0 + 1; y <= y1; y++) if (cor(y * w + i) !== cor((y - 1) * w + i)) k = mdc(k, y - y0);
+      k = Math.max(1, k); k = mdc(k, mdc(x1 - x0 + 1, y1 - y0 + 1));
+      let nw = (x1 - x0 + 1) / k, nh = (y1 - y0 + 1) / k, aviso = k > 1 ? "Imagem ampliada " + k + "x: voltei ao tamanho original. " : "";
+      const mais = Math.max(nw / (N.LIM.w - 4), nh / (N.LIM.h - 4));
+      if (mais > 1) { nw = Math.max(4, Math.floor(nw / mais)); nh = Math.max(4, Math.floor(nh / mais)); aviso = "Imagem maior que o quadro: diminu\xED para " + nw + " x " + nh + ". Confira os detalhes. "; }
+      const [o, z] = N.tela(nw, nh); z.drawImage(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 0, 0, nw, nh);
+      const px = enxuga(deCanvas(o), N.LIM.cores);
+      if (colada) { solta(px, nw, nh); return diz(aviso + "Imagem colada: arraste e fixe."); }
+      salvaLocal();
+      const F = 8, W2 = lim(nw + F * 2, 24, N.LIM.w), H2 = lim(nh + F * 2, 20, N.LIM.h), ox = (W2 - nw) >> 1, oy = (H2 - nh) >> 1, L = new Uint32Array(W2 * H2);
+      for (let j = 0; j < nh; j++) for (let i = 0; i < nw; i++) L[(j + oy) * W2 + i + ox] = px[j * nw + i];
+      const nome = N.nomeLimpo(f.name ? f.name.replace(/\.\w+$/, "").replace(/[_-]+/g, " ") : "") || "IMPORTADA";
+      const diag = nw / nh < 1.25; // sprite na diagonal quase sempre é arma branca
+      carrega(projeto({ nome, w: W2, h: H2, d: !diag && nw > 33 && nw < 60 ? 1 : 2, cam: [camada("Desenho", W2, H2, L)], modo: "arma", pega: diag ? [ox + Math.round(nw * 0.15), oy + Math.round(nh * 0.82)] : [ox + Math.round(nw * 0.2), oy + Math.round(nh * 0.5)], ponta: diag ? [ox + nw - 3, oy + 2] : [ox + nw - 1, oy + Math.round(nh * 0.2)], apoio: !diag && nw > 36 ? [ox + Math.round(nw * 0.65), oy + Math.round(nh * 0.4)] : null, arma: Object.assign(armaNova(diag ? "taco" : nw > 60 ? "awp" : nw > 36 ? "shotgun" : "quadrada"), { nome }), skin: Object.assign(skinNova(nw > 60 ? "awp" : nw > 36 ? "shotgun" : "quadrada"), { n: nome, slug: slug(nome) }) }));
+      st.sujo = 1; sujou(); diz(aviso + "Confira as marcas M\xC3O e PONTA.");
+    };
+    im.src = u;
+  }
+
+  // ---------- conta ----------
+  function abreSkin(o) {
+    const rc = o.receita || {}, B = arteDoJogo(o.arma);
+    let a = rc.arte && N.limpaArte(rc.arte);
+    if (!a && B) { const c = ARM.receita(o.arma, rc, 1), px = deCanvas(c, 41), P0 = deArte(B); a = null; const P = projeto({ nome: o.n, modo: "skin", w: P0.w, h: P0.h, d: 1, pega: P0.pega, ponta: P0.ponta, apoio: P0.apoio, cam: [camada("Desenho", P0.w, P0.h)] }), ox = P0.pega[0] - B.pega[0], oy = P0.pega[1] - B.pega[1]; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) P.cam[0].px[(y + oy) * P.w + x + ox] = px[y * c.width + x]; return fim(P); }
+    if (!a) return diz("N\xE3o consegui abrir essa skin.", 1);
+    fim(deArte(a, { nome: o.n, modo: "skin" }));
+    function fim(P) { P.skin = { alvo: o.arma, n: o.n, r: o.r | 0, preco: o.preco | 0, slug: o.skin.replace(/^e-/, ""), id: o.id, status: o.status }; if (WEAP[o.arma] && !WEAP[o.arma].estudio) P.arma = armaNova(o.arma); carrega(P); }
+  }
+  function abreArma(o) {
+    const l = N.limpaArma(Object.assign({}, o.def, { id: o.id, nome: o.nome, status: o.status }));
+    if (!l) return diz("N\xE3o consegui abrir essa arma.", 1);
+    const P = deArte(l.arte, { nome: l.nome, modo: "arma" });
+    P.arma = { nome: l.nome, id: l.id, srv: 1, tipo: l.tipo, modelo: l.modelo, preco: l.preco, loja: l.loja, geladeira: l.geladeira, status: l.status, n: l.n };
+    if (l.tipo === "fogo") P.skin = skinNova(l.modelo);
+    carrega(P);
+  }
+  function listas() {
+    NET.rpc("arm_studio_list", {}).then((l) => { st.lista = Array.isArray(l) ? l : []; uiMeus(); }, (e) => diz(falha(e), 1));
+    NET.rpc("arm_weapon_list", {}).then((l) => { st.armas = Array.isArray(l) ? l : []; uiMeus(); }, () => { st.armas = []; });
+  }
+  function envia(status) {
+    fixa();
+    const a = arte(), P = st.P;
+    if (!a) return diz("O desenho est\xE1 vazio.", 1);
+    if (status === "publicado" && !P.cam.every((c) => c.vis)) diz("Aten\xE7\xE3o: camada escondida n\xE3o sai no jogo.");
+    if (P.modo === "skin") {
+      const s = P.skin;
+      if (s.slug.length < 2) return diz("D\xEA um nome para a skin.", 1);
+      diz("Enviando...");
+      return NET.rpc("arm_studio_save", { p: { arma: s.alvo, slug: s.slug, n: s.n, r: s.r, preco: s.preco, status, receita: { arte: a } } }).then((o) => {
+        if (!o || !o.receita || !o.receita.arte) return diz("O banco ainda n\xE3o guarda skin de desenho livre (SQL v29.68). O desenho est\xE1 guardado neste aparelho.", 1);
+        s.id = o.id; s.status = o.status; feito(status, "A skin");
+      }, (e) => diz(falha(e), 1));
+    }
+    const r = P.arma, nome = N.nomeLimpo(r.nome), id = r.id || idArma(nome);
+    if (nome.length < 2 || !/^n[a-z0-9]{2,11}$/.test(id)) return diz("D\xEA um nome para a arma (2 letras ou mais).", 1);
+    const l = N.limpaArma(Object.assign({}, r, { id, nome, status, arte: a }));
+    if (!l) return diz("Confira o nome e os n\xFAmeros da arma.", 1);
+    diz("Enviando...");
+    return NET.rpc("arm_weapon_save", { p: { id, nome, status, nova: !r.srv, def: { tipo: l.tipo, modelo: l.modelo, preco: l.preco, loja: l.loja, geladeira: l.geladeira, n: l.n, arte: l.arte } } }).then((o) => { r.id = o.id; r.srv = 1; r.status = o.status; feito(status, "A arma"); }, (e) => diz(falha(e), 1));
+  }
+  function feito(status, q0) { sfx("buy"); st.sujo = 1; salvaLocal(); uiDir(); listas(); N.baixa(); diz(q0 + (status === "publicado" ? " est\xE1 no jogo, para todos." : status === "fora" ? " saiu de venda. Quem j\xE1 tem continua usando." : " ficou guardada na conta como rascunho.")); }
+  function ganha() { NET.rpc("arm_studio_give_me", { p_id: st.P.skin.id }).then((r) => { try { ECO.items = Array.from(new Set((ECO.items || []).concat(r.items || []))); } catch (e) {} sfx("buy"); diz("A skin \xE9 sua: equipe no ARM\xC1RIO."); }, (e) => diz(falha(e), 1)); }
+  function apagaConta() { const P = st.P, ok = () => { if (P.modo === "arma") { P.arma.srv = 0; P.arma.id = ""; } else P.skin.id = null; sujou(); uiDir(); listas(); diz("Rascunho apagado da conta. O desenho continua neste aparelho."); }; (P.modo === "arma" ? NET.rpc("arm_weapon_delete", { p_id: P.arma.id }) : NET.rpc("arm_studio_delete", { p_id: P.skin.id })).then(ok, (e) => diz(falha(e), 1)); }
+
+  // ---------- testar: partida de teste do criador de mapas (não vale moeda, XP nem recorde) ----------
+  const TESTE = "aeteste";
+  function testa() {
+    fixa();
+    const a = arte(), P = st.P;
+    if (!a) return diz("O desenho est\xE1 vazio.", 1);
+    st.sujo = 1; salvaLocal();
+    const e = document.getElementById("stuScr");
+    if (e && !e.classList.contains("hidden")) { document.getElementById("stuX").click(); if (!e.classList.contains("hidden")) return; }
+    some();
+    try { ARM.fechar && ARM.fechar(); } catch (e) {}
+    const arma = P.modo === "arma";
+    if (arma) { const l = N.limpaArma(Object.assign({}, P.arma, { id: "nteste", nome: N.nomeLimpo(P.arma.nome) || "ARMA DE TESTE", arte: a })); l.id = TESTE; N.poe(l); }
+    const da = () => {
+      const p = S.player;
+      p.cash = cashMax();
+      if (arma) { if (MELEE[TESTE]) { p.melee = TESTE; p.cur = 2; } else { ARM.aplicar(); giveWeapon(TESTE, "blue"); } return; }
+      const al = P.skin.alvo, sk = "e-aeteste";
+      N.poeSkin(al, sk, { arte: a });
+      SAVE.d.wsk = (SAVE.d.wsk || []).concat(ARM.item(al, sk)); (SAVE.d.weq = SAVE.d.weq || {})[al] = sk; // a cópia do save volta quando o teste acaba
+      ARM.aplicar(); giveWeapon(al, "blue");
+    };
+    MAPA.testa(MAPA.limpa(MAPA.comeco()), { volta: () => { N.tira(TESTE); N.monta(); abre(); }, depois: da });
+  }
+
+  // ---------- abrir e fechar ----------
+  const padrao = () => { const a = arteDoJogo("rifle"); return a ? deArte(a, { nome: "SEM NOME", modo: "skin", skin: skinNova("rifle"), arma: armaNova("rifle") }) : projeto(); };
+  function carrega(P) {
+    Object.assign(st, { P, L: 0, undo: [], redo: [], sel: null, solto: null, previa: null, sujo: 0 });
+    if (!ARM.q[P.skin.alvo + ".padrao"]) P.skin.alvo = "rifle";
+    q(".aeNome").textContent = P.nome;
+    uiFerr(); uiCor(); uiEsq(); uiDir(); cabe(1); desenha(); diz("");
+  }
+  /** Abre o estúdio. arma: começa uma skin dessa arma (se não tem nada em andamento). */
+  function abre(arma) {
+    return ARM.admin().then((a) => {
+      if (!a) { try { UI.toast("S\xD3 ADMIN ENTRA NO EST\xDADIO", "#ff5a5a"); } catch (e) {} return; }
+      if (!ARM.ok) { try { UI.toast("AS ARMAS AINDA EST\xC3O CARREGANDO", "#ffb15a"); } catch (e) {} return; }
+      monta();
+      st.on = 1; E.classList.remove("hidden"); document.body.classList.add("aeOn");
+      aba(st.aba === "meus" ? "desenho" : st.aba);
+      const g = guardados();
+      let P = null;
+      try { P = g.p[g.cur] && desempacota(g.p[g.cur]); } catch (e) {}
+      if (!P) { P = padrao(); if (typeof arma === "string" && ARM.q[arma + ".padrao"]) { const A = arteDoJogo(arma); if (A) P = deArte(A, { modo: "skin", skin: skinNova(arma), arma: armaNova(WEAP[arma].estudio ? WEAP[arma].modelo : arma) }); } }
+      carrega(P);
+      listas();
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(previa);
+    });
+  }
+  function some() { fechaJan(); st.on = 0; cancelAnimationFrame(raf); N.tira(PV); E.classList.add("hidden"); document.body.classList.remove("aeOn"); }
+  function fecha() { fixa(); salvaLocal(); some(); N.monta(); sfx("swap"); }
+  ARM.estudio = abre;
+  window.AEST = { st, abre, fecha, arte, carrega, deArte, arteDoJogo, arteBranca, desempacota, empacota, envia, testa, modo, EXTRAS, importa };
+})();
 </script>
 </body>
 </html>
