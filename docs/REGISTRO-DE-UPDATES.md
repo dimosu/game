@@ -27,7 +27,7 @@
 
 ### v29.68 — 2026-12-22 — ESTÚDIO DE ARMAS novo: skin de desenho livre e ARMA NOVA feita no jogo
 - Quem: dono (thread "Criar estúdio de armas e skins")
-- Status: ABERTO (PR #NN, branch claude/project-thread-u4cv1r), esperando ok do dono
+- Status: ABERTO (PR #103, branch claude/project-thread-u4cv1r), esperando ok do dono
 - O que mudou: o ESTÚDIO DE ARMAS (só admin; botão no ARMÁRIO e aba ARMAS do ESTÚDIO) foi refeito no nível do estúdio de roupa: cor livre, camadas, zoom, seleção, linha, luz e sombra, contorno, desfazer, 31 paletas do jogo e 3 tiradas dos sprites do dono. Começa do zero, de qualquer arma do jogo ou de um dos 9 sprites extras do dono; dá para montar com coronha, corpo e cano de armas diferentes e importar PNG. O mesmo desenho sai como SKIN DE ARMA ou como ARMA NOVA (de fogo ou corpo a corpo), com nome, números, preço, loja e geladeira. TESTAR NO JOGO abre uma partida que não vale moeda. Exporta arquivo (.json com camadas) e PNG.
 - **Vale para todos os jogadores:** arma nova publicada aparece na loja da partida, na geladeira (se marcada), na mesa de upgrade, no ARMÁRIO e no online, sem publicar versão nova do jogo. Corrigido: skin feita no estúdio não aparecia para o parceiro no online.
 - Arquivos principais: tools/patches/v29.68-estudio-armas.js + tools/patches/v29.68-estudio-armas/ (nucleo.js = ARM.NOVA, tela.js = AEST, estudio.css, extras.json); QA tools/qa/estudio-armas.js <saida> [--celular] e tools/qa/multi.js --so-armas; SQL testado em tests/integration/estudio-armas/run.sh; prints production/qa/evidence/estudio-armas-v29.68/
