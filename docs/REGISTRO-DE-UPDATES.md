@@ -27,7 +27,7 @@
 
 ### v29.67 — 2026-12-22 — efeitos visuais novos em sprite
 - Quem: dono (thread "Aprimorar efeitos visuais do jogo")
-- Status: ABERTO (PR #NN, branch claude/project-thread-jjhpx2), esperando ok do dono
+- Status: ABERTO (PR #100, branch claude/project-thread-jjhpx2), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** explosão (no chão, no ar e a do tambor), fogo, clarão do tiro, faísca na parede, sangue, crítico, chute, corte de facão/katana, arranhão do zumbi, poeira da esquiva e da queda, bebida comprada (na cor dela), arma evoluída na mesa, bônus do chão, KABUM, parceiro levantado, zumbi queimando ou envenenado e chefe derrotado ganharam animação em pixel. Dano, preço, física e som não mudam.
 - Online: o que o parceiro não via (acerto, golpe, chute, bebida, upgrade, poeira, zumbi em chamas) agora aparece nos dois aparelhos.
 - Arte: Super Pixel Effects Gigapack (Free Version), Will Tice / unTied Games, com crédito em AJUSTES > CRÉDITOS, que a licença exige. **O pacote original não pode entrar neste repositório público**, só o atlas do jogo; e a arte não pode treinar IA.
