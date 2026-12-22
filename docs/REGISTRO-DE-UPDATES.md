@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.55 — 2026-12-22 — biblioteca de cenários da quebrada e Setor 01
+- Quem: dono (thread da biblioteca de cenários)
+- Status: ABERTO (PR #91, branch claude/project-thread-en9d01), esperando ok do dono. **Depende da v29.54 (PR #90): publicar a #90 antes.**
+- O que mudou: no CRIADOR DE MAPAS (só admin), 103 peças novas em 7 abas (FACHADAS, ESTRUTURA, INFRA, COMÉRCIO, DIA A DIA, PLANTAS, GRAFISMO). Toda peça, inclusive as antigas, pode ficar em 4 estados: habitado, abandono, apocalipse e contaminado, uma por uma ou o cômodo inteiro ("Estado de tudo"). SETOR 01, rua residencial com boteco, mercadinho, beco e escadaria, pronto para abrir e mexer em qualquer estado. Os 7 mapas da campanha não mudam.
+- Arquivos principais: tools/patches/v29.55-cenarios.js + tools/patches/v29.55-cenarios/ (window.CEN); docs/BIBLIOTECA-DE-CENARIOS.md (padrão e catálogo); assets/cenarios/ (412 PNG + catalogo.json, gerados por tools/cenarios/exportar.js; o jogo não lê); QA tools/qa/cenarios.js [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/cenarios-v29.55/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.55, CACHE qz-v29.55
+- Pendências / cuidados: roda depois do v29.54-mapas.js. Campo novo `est` (b, c, d na peça; a, b, c, d no cômodo), que passa por MAPA.limpa e vai na rede junto com o mapa. Nunca renomear id de peça. Se a #90 mudar, refazer o index.html rodando os dois patches. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade. Faltam: residencial, fluxo, esporte, peças que se mexem e Setores 02 a 04.
+
 ### v29.54 — 2026-12-22 — criador de mapas bem mais livre e escada nova
 - Quem: dono (thread "Criar editor de mapas do zero")
 - Status: ABERTO (PR #90, branch claude/project-thread-5sib10), esperando ok do dono

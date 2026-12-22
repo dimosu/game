@@ -1,0 +1,2126 @@
+{
+ "versao": "29.55",
+ "escala": "1 px do arquivo = 1 px do jogo; personagem em pé = 62 px",
+ "estados": {
+  "a": "habitado",
+  "b": "abandono",
+  "c": "apocalipse",
+  "d": "contaminado"
+ },
+ "pecas": [
+  {
+   "id": "casa-bloco",
+   "nome": "Casa de tijolo aparente",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 164,
+   "altura": 145,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/casa-bloco/casa-bloco-a.png",
+    "fachada/casa-bloco/casa-bloco-b.png",
+    "fachada/casa-bloco/casa-bloco-c.png",
+    "fachada/casa-bloco/casa-bloco-d.png"
+   ]
+  },
+  {
+   "id": "casa-reboco",
+   "nome": "Casa com reboco pela metade",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 184,
+   "altura": 152,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/casa-reboco/casa-reboco-a.png",
+    "fachada/casa-reboco/casa-reboco-b.png",
+    "fachada/casa-reboco/casa-reboco-c.png",
+    "fachada/casa-reboco/casa-reboco-d.png"
+   ]
+  },
+  {
+   "id": "casa-pintada",
+   "nome": "Casa pintada",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 178,
+   "altura": 148,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/casa-pintada/casa-pintada-a.png",
+    "fachada/casa-pintada/casa-pintada-b.png",
+    "fachada/casa-pintada/casa-pintada-c.png",
+    "fachada/casa-pintada/casa-pintada-d.png"
+   ]
+  },
+  {
+   "id": "sobrado",
+   "nome": "Sobrado com sacada",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 190,
+   "altura": 265,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/sobrado/sobrado-a.png",
+    "fachada/sobrado/sobrado-b.png",
+    "fachada/sobrado/sobrado-c.png",
+    "fachada/sobrado/sobrado-d.png"
+   ]
+  },
+  {
+   "id": "casa-puxadinho",
+   "nome": "Casa com puxadinho",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 205,
+   "altura": 206,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/casa-puxadinho/casa-puxadinho-a.png",
+    "fachada/casa-puxadinho/casa-puxadinho-b.png",
+    "fachada/casa-puxadinho/casa-puxadinho-c.png",
+    "fachada/casa-puxadinho/casa-puxadinho-d.png"
+   ]
+  },
+  {
+   "id": "casa-laje",
+   "nome": "Casa com laje de churrasco",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 204,
+   "altura": 190,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/casa-laje/casa-laje-a.png",
+    "fachada/casa-laje/casa-laje-b.png",
+    "fachada/casa-laje/casa-laje-c.png",
+    "fachada/casa-laje/casa-laje-d.png"
+   ]
+  },
+  {
+   "id": "casa-varanda",
+   "nome": "Casa com varanda",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 201,
+   "altura": 146,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/casa-varanda/casa-varanda-a.png",
+    "fachada/casa-varanda/casa-varanda-b.png",
+    "fachada/casa-varanda/casa-varanda-c.png",
+    "fachada/casa-varanda/casa-varanda-d.png"
+   ]
+  },
+  {
+   "id": "sobreposta",
+   "nome": "Casas empilhadas do morro",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 204,
+   "altura": 249,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/sobreposta/sobreposta-a.png",
+    "fachada/sobreposta/sobreposta-b.png",
+    "fachada/sobreposta/sobreposta-c.png",
+    "fachada/sobreposta/sobreposta-d.png"
+   ]
+  },
+  {
+   "id": "adega",
+   "nome": "Adega",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 195,
+   "altura": 143,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "Setor 02. Porta de aço levantada mostra as prateleiras e o balcão.",
+   "arquivos": [
+    "fachada/adega/adega-a.png",
+    "fachada/adega/adega-b.png",
+    "fachada/adega/adega-c.png",
+    "fachada/adega/adega-d.png"
+   ]
+  },
+  {
+   "id": "boteco",
+   "nome": "Boteco de esquina",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 204,
+   "altura": 144,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "Combina com mesa e cadeira de plástico na calçada.",
+   "arquivos": [
+    "fachada/boteco/boteco-a.png",
+    "fachada/boteco/boteco-b.png",
+    "fachada/boteco/boteco-c.png",
+    "fachada/boteco/boteco-d.png"
+   ]
+  },
+  {
+   "id": "mercadinho",
+   "nome": "Mercadinho",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 214,
+   "altura": 145,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/mercadinho/mercadinho-a.png",
+    "fachada/mercadinho/mercadinho-b.png",
+    "fachada/mercadinho/mercadinho-c.png",
+    "fachada/mercadinho/mercadinho-d.png"
+   ]
+  },
+  {
+   "id": "barbearia",
+   "nome": "Barbearia",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 164,
+   "altura": 144,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/barbearia/barbearia-a.png",
+    "fachada/barbearia/barbearia-b.png",
+    "fachada/barbearia/barbearia-c.png",
+    "fachada/barbearia/barbearia-d.png"
+   ]
+  },
+  {
+   "id": "oficina-motos",
+   "nome": "Oficina de motos",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 204,
+   "altura": 143,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/oficina-motos/oficina-motos-a.png",
+    "fachada/oficina-motos/oficina-motos-b.png",
+    "fachada/oficina-motos/oficina-motos-c.png",
+    "fachada/oficina-motos/oficina-motos-d.png"
+   ]
+  },
+  {
+   "id": "comercio-fechado",
+   "nome": "Comércio fechado",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 164,
+   "altura": 143,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "Portas de aço abaixadas: bom para preencher a rua.",
+   "arquivos": [
+    "fachada/comercio-fechado/comercio-fechado-a.png",
+    "fachada/comercio-fechado/comercio-fechado-b.png",
+    "fachada/comercio-fechado/comercio-fechado-c.png",
+    "fachada/comercio-fechado/comercio-fechado-d.png"
+   ]
+  },
+  {
+   "id": "igrejinha",
+   "nome": "Igrejinha",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 151,
+   "altura": 187,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "fachada/igrejinha/igrejinha-a.png",
+    "fachada/igrejinha/igrejinha-b.png",
+    "fachada/igrejinha/igrejinha-c.png",
+    "fachada/igrejinha/igrejinha-d.png"
+   ]
+  },
+  {
+   "id": "beco",
+   "nome": "Beco",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 78,
+   "altura": 205,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "Encoste casas dos dois lados.",
+   "arquivos": [
+    "fachada/beco/beco-a.png",
+    "fachada/beco/beco-b.png",
+    "fachada/beco/beco-c.png",
+    "fachada/beco/beco-d.png"
+   ]
+  },
+  {
+   "id": "escadaria",
+   "nome": "Escadaria do morro",
+   "categoria": "fachada",
+   "aba": "FACHADAS",
+   "largura": 133,
+   "altura": 187,
+   "camada": "fundo",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "Só fundo, o jogador não sobe. A escada em que se anda é a do 2º andar.",
+   "arquivos": [
+    "fachada/escadaria/escadaria-a.png",
+    "fachada/escadaria/escadaria-b.png",
+    "fachada/escadaria/escadaria-c.png",
+    "fachada/escadaria/escadaria-d.png"
+   ]
+  },
+  {
+   "id": "parede-bloco",
+   "nome": "Parede de bloco",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 122,
+   "altura": 105,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/parede-bloco/parede-bloco-a.png",
+    "estrut/parede-bloco/parede-bloco-b.png",
+    "estrut/parede-bloco/parede-bloco-c.png",
+    "estrut/parede-bloco/parede-bloco-d.png"
+   ]
+  },
+  {
+   "id": "parede-reboco",
+   "nome": "Parede rebocada",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 122,
+   "altura": 104,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/parede-reboco/parede-reboco-a.png",
+    "estrut/parede-reboco/parede-reboco-b.png",
+    "estrut/parede-reboco/parede-reboco-c.png",
+    "estrut/parede-reboco/parede-reboco-d.png"
+   ]
+  },
+  {
+   "id": "muro-chapisco",
+   "nome": "Muro com caco de vidro",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 165,
+   "altura": 89,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/muro-chapisco/muro-chapisco-a.png",
+    "estrut/muro-chapisco/muro-chapisco-b.png",
+    "estrut/muro-chapisco/muro-chapisco-c.png",
+    "estrut/muro-chapisco/muro-chapisco-d.png"
+   ]
+  },
+  {
+   "id": "coluna",
+   "nome": "Coluna de concreto",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 32,
+   "altura": 112,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "altura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/coluna/coluna-a.png",
+    "estrut/coluna/coluna-b.png",
+    "estrut/coluna/coluna-c.png",
+    "estrut/coluna/coluna-d.png"
+   ]
+  },
+  {
+   "id": "viga",
+   "nome": "Viga ou borda de laje",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 142,
+   "altura": 16,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/viga/viga-a.png",
+    "estrut/viga/viga-b.png",
+    "estrut/viga/viga-c.png",
+    "estrut/viga/viga-d.png"
+   ]
+  },
+  {
+   "id": "laje-ferro",
+   "nome": "Laje com vergalhão",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 152,
+   "altura": 29,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/laje-ferro/laje-ferro-a.png",
+    "estrut/laje-ferro/laje-ferro-b.png",
+    "estrut/laje-ferro/laje-ferro-c.png",
+    "estrut/laje-ferro/laje-ferro-d.png"
+   ]
+  },
+  {
+   "id": "telhado-eternit",
+   "nome": "Telhado de eternit",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 154,
+   "altura": 21,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/telhado-eternit/telhado-eternit-a.png",
+    "estrut/telhado-eternit/telhado-eternit-b.png",
+    "estrut/telhado-eternit/telhado-eternit-c.png",
+    "estrut/telhado-eternit/telhado-eternit-d.png"
+   ]
+  },
+  {
+   "id": "telhado-barro",
+   "nome": "Telhado de barro",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 154,
+   "altura": 33,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/telhado-barro/telhado-barro-a.png",
+    "estrut/telhado-barro/telhado-barro-b.png",
+    "estrut/telhado-barro/telhado-barro-c.png",
+    "estrut/telhado-barro/telhado-barro-d.png"
+   ]
+  },
+  {
+   "id": "sacada",
+   "nome": "Sacada",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 92,
+   "altura": 44,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/sacada/sacada-a.png",
+    "estrut/sacada/sacada-b.png",
+    "estrut/sacada/sacada-c.png",
+    "estrut/sacada/sacada-d.png"
+   ]
+  },
+  {
+   "id": "janela-grade",
+   "nome": "Janela com grade",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 50,
+   "altura": 43,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/janela-grade/janela-grade-a.png",
+    "estrut/janela-grade/janela-grade-b.png",
+    "estrut/janela-grade/janela-grade-c.png",
+    "estrut/janela-grade/janela-grade-d.png"
+   ]
+  },
+  {
+   "id": "janela-basculante",
+   "nome": "Janela basculante",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 36,
+   "altura": 37,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/janela-basculante/janela-basculante-a.png",
+    "estrut/janela-basculante/janela-basculante-b.png",
+    "estrut/janela-basculante/janela-basculante-c.png",
+    "estrut/janela-basculante/janela-basculante-d.png"
+   ]
+  },
+  {
+   "id": "janela-veneziana",
+   "nome": "Janela de madeira",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 60,
+   "altura": 45,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/janela-veneziana/janela-veneziana-a.png",
+    "estrut/janela-veneziana/janela-veneziana-b.png",
+    "estrut/janela-veneziana/janela-veneziana-c.png",
+    "estrut/janela-veneziana/janela-veneziana-d.png"
+   ]
+  },
+  {
+   "id": "porta-ferro",
+   "nome": "Porta de ferro",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 42,
+   "altura": 83,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/porta-ferro/porta-ferro-a.png",
+    "estrut/porta-ferro/porta-ferro-b.png",
+    "estrut/porta-ferro/porta-ferro-c.png",
+    "estrut/porta-ferro/porta-ferro-d.png"
+   ]
+  },
+  {
+   "id": "porta-madeira",
+   "nome": "Porta de madeira",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 42,
+   "altura": 83,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/porta-madeira/porta-madeira-a.png",
+    "estrut/porta-madeira/porta-madeira-b.png",
+    "estrut/porta-madeira/porta-madeira-c.png",
+    "estrut/porta-madeira/porta-madeira-d.png"
+   ]
+  },
+  {
+   "id": "porta-aco",
+   "nome": "Porta de aço de comércio",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 98,
+   "altura": 89,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/porta-aco/porta-aco-a.png",
+    "estrut/porta-aco/porta-aco-b.png",
+    "estrut/porta-aco/porta-aco-c.png",
+    "estrut/porta-aco/porta-aco-d.png"
+   ]
+  },
+  {
+   "id": "portao-garagem",
+   "nome": "Portão de garagem",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 103,
+   "altura": 86,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/portao-garagem/portao-garagem-a.png",
+    "estrut/portao-garagem/portao-garagem-b.png",
+    "estrut/portao-garagem/portao-garagem-c.png",
+    "estrut/portao-garagem/portao-garagem-d.png"
+   ]
+  },
+  {
+   "id": "portao-social",
+   "nome": "Portão de grade",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 43,
+   "altura": 86,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/portao-social/portao-social-a.png",
+    "estrut/portao-social/portao-social-b.png",
+    "estrut/portao-social/portao-social-c.png",
+    "estrut/portao-social/portao-social-d.png"
+   ]
+  },
+  {
+   "id": "cobogo",
+   "nome": "Parede de cobogó",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 75,
+   "altura": 74,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "altura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/cobogo/cobogo-a.png",
+    "estrut/cobogo/cobogo-b.png",
+    "estrut/cobogo/cobogo-c.png",
+    "estrut/cobogo/cobogo-d.png"
+   ]
+  },
+  {
+   "id": "rampa",
+   "nome": "Rampa de concreto",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 92,
+   "altura": 33,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "Enfeite de fundo.",
+   "arquivos": [
+    "estrut/rampa/rampa-a.png",
+    "estrut/rampa/rampa-b.png",
+    "estrut/rampa/rampa-c.png",
+    "estrut/rampa/rampa-d.png"
+   ]
+  },
+  {
+   "id": "caixa-dagua-azul",
+   "nome": "Caixa d'água com base",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 48,
+   "altura": 56,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/caixa-dagua-azul/caixa-dagua-azul-a.png",
+    "estrut/caixa-dagua-azul/caixa-dagua-azul-b.png",
+    "estrut/caixa-dagua-azul/caixa-dagua-azul-c.png",
+    "estrut/caixa-dagua-azul/caixa-dagua-azul-d.png"
+   ]
+  },
+  {
+   "id": "parabolica",
+   "nome": "Antena parabólica",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 29,
+   "altura": 40,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "estrut/parabolica/parabolica-a.png",
+    "estrut/parabolica/parabolica-b.png",
+    "estrut/parabolica/parabolica-c.png",
+    "estrut/parabolica/parabolica-d.png"
+   ]
+  },
+  {
+   "id": "antena-tv",
+   "nome": "Antena espinha de peixe",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 21,
+   "altura": 43,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "estrut/antena-tv/antena-tv-a.png",
+    "estrut/antena-tv/antena-tv-b.png",
+    "estrut/antena-tv/antena-tv-c.png",
+    "estrut/antena-tv/antena-tv-d.png"
+   ]
+  },
+  {
+   "id": "varal-laje",
+   "nome": "Varal de laje",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 95,
+   "altura": 31,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "estrut/varal-laje/varal-laje-a.png",
+    "estrut/varal-laje/varal-laje-b.png",
+    "estrut/varal-laje/varal-laje-c.png",
+    "estrut/varal-laje/varal-laje-d.png"
+   ]
+  },
+  {
+   "id": "relogio-luz",
+   "nome": "Padrão de luz",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 18,
+   "altura": 102,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "estrut/relogio-luz/relogio-luz-a.png",
+    "estrut/relogio-luz/relogio-luz-b.png",
+    "estrut/relogio-luz/relogio-luz-c.png",
+    "estrut/relogio-luz/relogio-luz-d.png"
+   ]
+  },
+  {
+   "id": "hidrometro",
+   "nome": "Hidrômetro",
+   "categoria": "estrut",
+   "aba": "ESTRUTURA",
+   "largura": 26,
+   "altura": 27,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "estrut/hidrometro/hidrometro-a.png",
+    "estrut/hidrometro/hidrometro-b.png",
+    "estrut/hidrometro/hidrometro-c.png",
+    "estrut/hidrometro/hidrometro-d.png"
+   ]
+  },
+  {
+   "id": "poste-trafo",
+   "nome": "Poste com transformador",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 82,
+   "altura": 242,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "Ligue um poste no outro com a peça Fiação do poste.",
+   "arquivos": [
+    "infra/poste-trafo/poste-trafo-a.png",
+    "infra/poste-trafo/poste-trafo-b.png",
+    "infra/poste-trafo/poste-trafo-c.png",
+    "infra/poste-trafo/poste-trafo-d.png"
+   ]
+  },
+  {
+   "id": "poste-simples",
+   "nome": "Poste de concreto",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 46,
+   "altura": 216,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "infra/poste-simples/poste-simples-a.png",
+    "infra/poste-simples/poste-simples-b.png",
+    "infra/poste-simples/poste-simples-c.png",
+    "infra/poste-simples/poste-simples-d.png"
+   ]
+  },
+  {
+   "id": "fiacao-poste",
+   "nome": "Fiação do poste",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 241,
+   "altura": 55,
+   "camada": "meio",
+   "encaixe": "fio",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "Par de tênis no fio incluso.",
+   "arquivos": [
+    "infra/fiacao-poste/fiacao-poste-a.png",
+    "infra/fiacao-poste/fiacao-poste-b.png",
+    "infra/fiacao-poste/fiacao-poste-c.png",
+    "infra/fiacao-poste/fiacao-poste-d.png"
+   ]
+  },
+  {
+   "id": "placa-rua",
+   "nome": "Placa de rua",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 71,
+   "altura": 98,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "infra/placa-rua/placa-rua-a.png",
+    "infra/placa-rua/placa-rua-b.png",
+    "infra/placa-rua/placa-rua-c.png",
+    "infra/placa-rua/placa-rua-d.png"
+   ]
+  },
+  {
+   "id": "placa-pare",
+   "nome": "Placa de pare",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 33,
+   "altura": 108,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "infra/placa-pare/placa-pare-a.png",
+    "infra/placa-pare/placa-pare-b.png",
+    "infra/placa-pare/placa-pare-c.png",
+    "infra/placa-pare/placa-pare-d.png"
+   ]
+  },
+  {
+   "id": "lixeira-verde",
+   "nome": "Lixeira com rodinha",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 34,
+   "altura": 73,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "infra/lixeira-verde/lixeira-verde-a.png",
+    "infra/lixeira-verde/lixeira-verde-b.png",
+    "infra/lixeira-verde/lixeira-verde-c.png",
+    "infra/lixeira-verde/lixeira-verde-d.png"
+   ]
+  },
+  {
+   "id": "cacamba",
+   "nome": "Caçamba de entulho",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 104,
+   "altura": 67,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "infra/cacamba/cacamba-a.png",
+    "infra/cacamba/cacamba-b.png",
+    "infra/cacamba/cacamba-c.png",
+    "infra/cacamba/cacamba-d.png"
+   ]
+  },
+  {
+   "id": "mureta",
+   "nome": "Mureta",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 96,
+   "altura": 36,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "infra/mureta/mureta-a.png",
+    "infra/mureta/mureta-b.png",
+    "infra/mureta/mureta-c.png",
+    "infra/mureta/mureta-d.png"
+   ]
+  },
+  {
+   "id": "banco-concreto",
+   "nome": "Banco de concreto",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 68,
+   "altura": 30,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "infra/banco-concreto/banco-concreto-a.png",
+    "infra/banco-concreto/banco-concreto-b.png",
+    "infra/banco-concreto/banco-concreto-c.png",
+    "infra/banco-concreto/banco-concreto-d.png"
+   ]
+  },
+  {
+   "id": "calcada",
+   "nome": "Calçada com meio-fio",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 400,
+   "altura": 13,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "Vai no pé das fachadas, do lado da rua.",
+   "arquivos": [
+    "infra/calcada/calcada-a.png",
+    "infra/calcada/calcada-b.png",
+    "infra/calcada/calcada-c.png",
+    "infra/calcada/calcada-d.png"
+   ]
+  },
+  {
+   "id": "bueiro",
+   "nome": "Boca de lobo",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 48,
+   "altura": 13,
+   "camada": "meio",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "infra/bueiro/bueiro-a.png",
+    "infra/bueiro/bueiro-b.png",
+    "infra/bueiro/bueiro-c.png",
+    "infra/bueiro/bueiro-d.png"
+   ]
+  },
+  {
+   "id": "tubulacao",
+   "nome": "Tubulação aparente",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 142,
+   "altura": 22,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura"
+   ],
+   "uso": "",
+   "arquivos": [
+    "infra/tubulacao/tubulacao-a.png",
+    "infra/tubulacao/tubulacao-b.png",
+    "infra/tubulacao/tubulacao-c.png",
+    "infra/tubulacao/tubulacao-d.png"
+   ]
+  },
+  {
+   "id": "caixa-energia",
+   "nome": "Caixa de energia",
+   "categoria": "infra",
+   "aba": "INFRA",
+   "largura": 28,
+   "altura": 52,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "infra/caixa-energia/caixa-energia-a.png",
+    "infra/caixa-energia/caixa-energia-b.png",
+    "infra/caixa-energia/caixa-energia-c.png",
+    "infra/caixa-energia/caixa-energia-d.png"
+   ]
+  },
+  {
+   "id": "expositora",
+   "nome": "Geladeira expositora",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 44,
+   "altura": 92,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/expositora/expositora-a.png",
+    "comercio/expositora/expositora-b.png",
+    "comercio/expositora/expositora-c.png",
+    "comercio/expositora/expositora-d.png"
+   ]
+  },
+  {
+   "id": "freezer-horizontal",
+   "nome": "Freezer de sorvete",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 70,
+   "altura": 49,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/freezer-horizontal/freezer-horizontal-a.png",
+    "comercio/freezer-horizontal/freezer-horizontal-b.png",
+    "comercio/freezer-horizontal/freezer-horizontal-c.png",
+    "comercio/freezer-horizontal/freezer-horizontal-d.png"
+   ]
+  },
+  {
+   "id": "mesa-plastico",
+   "nome": "Mesa de plástico",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 54,
+   "altura": 47,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/mesa-plastico/mesa-plastico-a.png",
+    "comercio/mesa-plastico/mesa-plastico-b.png",
+    "comercio/mesa-plastico/mesa-plastico-c.png",
+    "comercio/mesa-plastico/mesa-plastico-d.png"
+   ]
+  },
+  {
+   "id": "cadeira-plastico",
+   "nome": "Cadeira de plástico (bar)",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 26,
+   "altura": 48,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/cadeira-plastico/cadeira-plastico-a.png",
+    "comercio/cadeira-plastico/cadeira-plastico-b.png",
+    "comercio/cadeira-plastico/cadeira-plastico-c.png",
+    "comercio/cadeira-plastico/cadeira-plastico-d.png"
+   ]
+  },
+  {
+   "id": "guarda-sol",
+   "nome": "Guarda-sol de bar",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 87,
+   "altura": 121,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/guarda-sol/guarda-sol-a.png",
+    "comercio/guarda-sol/guarda-sol-b.png",
+    "comercio/guarda-sol/guarda-sol-c.png",
+    "comercio/guarda-sol/guarda-sol-d.png"
+   ]
+  },
+  {
+   "id": "saco-gelo",
+   "nome": "Sacos de gelo",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 46,
+   "altura": 44,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "comercio/saco-gelo/saco-gelo-a.png",
+    "comercio/saco-gelo/saco-gelo-b.png",
+    "comercio/saco-gelo/saco-gelo-c.png",
+    "comercio/saco-gelo/saco-gelo-d.png"
+   ]
+  },
+  {
+   "id": "cavalete",
+   "nome": "Cavalete de preço",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 39,
+   "altura": 58,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/cavalete/cavalete-a.png",
+    "comercio/cavalete/cavalete-b.png",
+    "comercio/cavalete/cavalete-c.png",
+    "comercio/cavalete/cavalete-d.png"
+   ]
+  },
+  {
+   "id": "caixas-cerveja",
+   "nome": "Caixas de cerveja",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 56,
+   "altura": 67,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/caixas-cerveja/caixas-cerveja-a.png",
+    "comercio/caixas-cerveja/caixas-cerveja-b.png",
+    "comercio/caixas-cerveja/caixas-cerveja-c.png",
+    "comercio/caixas-cerveja/caixas-cerveja-d.png"
+   ]
+  },
+  {
+   "id": "botijoes",
+   "nome": "Botijões de gás na grade",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 68,
+   "altura": 86,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/botijoes/botijoes-a.png",
+    "comercio/botijoes/botijoes-b.png",
+    "comercio/botijoes/botijoes-c.png",
+    "comercio/botijoes/botijoes-d.png"
+   ]
+  },
+  {
+   "id": "barraca-lanche",
+   "nome": "Barraca de lanche",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 125,
+   "altura": 116,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/barraca-lanche/barraca-lanche-a.png",
+    "comercio/barraca-lanche/barraca-lanche-b.png",
+    "comercio/barraca-lanche/barraca-lanche-c.png",
+    "comercio/barraca-lanche/barraca-lanche-d.png"
+   ]
+  },
+  {
+   "id": "prateleira-mercado",
+   "nome": "Gôndola de mercado",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 67,
+   "altura": 82,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/prateleira-mercado/prateleira-mercado-a.png",
+    "comercio/prateleira-mercado/prateleira-mercado-b.png",
+    "comercio/prateleira-mercado/prateleira-mercado-c.png",
+    "comercio/prateleira-mercado/prateleira-mercado-d.png"
+   ]
+  },
+  {
+   "id": "caixa-registradora",
+   "nome": "Balcão do caixa",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 70,
+   "altura": 66,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/caixa-registradora/caixa-registradora-a.png",
+    "comercio/caixa-registradora/caixa-registradora-b.png",
+    "comercio/caixa-registradora/caixa-registradora-c.png",
+    "comercio/caixa-registradora/caixa-registradora-d.png"
+   ]
+  },
+  {
+   "id": "letreiro-chapa",
+   "nome": "Letreiro de comércio",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 134,
+   "altura": 34,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/letreiro-chapa/letreiro-chapa-a.png",
+    "comercio/letreiro-chapa/letreiro-chapa-b.png",
+    "comercio/letreiro-chapa/letreiro-chapa-c.png",
+    "comercio/letreiro-chapa/letreiro-chapa-d.png"
+   ]
+  },
+  {
+   "id": "placa-preco",
+   "nome": "Placa de preço",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 53,
+   "altura": 32,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/placa-preco/placa-preco-a.png",
+    "comercio/placa-preco/placa-preco-b.png",
+    "comercio/placa-preco/placa-preco-c.png",
+    "comercio/placa-preco/placa-preco-d.png"
+   ]
+  },
+  {
+   "id": "toldo-lona",
+   "nome": "Toldo de lona",
+   "categoria": "comercio",
+   "aba": "COMÉRCIO",
+   "largura": 114,
+   "altura": 28,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "comercio/toldo-lona/toldo-lona-a.png",
+    "comercio/toldo-lona/toldo-lona-b.png",
+    "comercio/toldo-lona/toldo-lona-c.png",
+    "comercio/toldo-lona/toldo-lona-d.png"
+   ]
+  },
+  {
+   "id": "bicicleta",
+   "nome": "Bicicleta barra-forte",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 68,
+   "altura": 50,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "dia/bicicleta/bicicleta-a.png",
+    "dia/bicicleta/bicicleta-b.png",
+    "dia/bicicleta/bicicleta-c.png",
+    "dia/bicicleta/bicicleta-d.png"
+   ]
+  },
+  {
+   "id": "bicicleta-infantil",
+   "nome": "Bicicleta de criança",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 43,
+   "altura": 34,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "dia/bicicleta-infantil/bicicleta-infantil-a.png",
+    "dia/bicicleta-infantil/bicicleta-infantil-b.png",
+    "dia/bicicleta-infantil/bicicleta-infantil-c.png",
+    "dia/bicicleta-infantil/bicicleta-infantil-d.png"
+   ]
+  },
+  {
+   "id": "carrinho-feira",
+   "nome": "Carrinho de feira",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 29,
+   "altura": 58,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "dia/carrinho-feira/carrinho-feira-a.png",
+    "dia/carrinho-feira/carrinho-feira-b.png",
+    "dia/carrinho-feira/carrinho-feira-c.png",
+    "dia/carrinho-feira/carrinho-feira-d.png"
+   ]
+  },
+  {
+   "id": "caixote-feira",
+   "nome": "Caixotes de feira",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 81,
+   "altura": 47,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "dia/caixote-feira/caixote-feira-a.png",
+    "dia/caixote-feira/caixote-feira-b.png",
+    "dia/caixote-feira/caixote-feira-c.png",
+    "dia/caixote-feira/caixote-feira-d.png"
+   ]
+  },
+  {
+   "id": "pipa",
+   "nome": "Pipa presa no fio",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 23,
+   "altura": 58,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "dia/pipa/pipa-a.png",
+    "dia/pipa/pipa-b.png",
+    "dia/pipa/pipa-c.png",
+    "dia/pipa/pipa-d.png"
+   ]
+  },
+  {
+   "id": "carretel",
+   "nome": "Carretel de linha",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 34,
+   "altura": 19,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "dia/carretel/carretel-a.png",
+    "dia/carretel/carretel-b.png",
+    "dia/carretel/carretel-c.png",
+    "dia/carretel/carretel-d.png"
+   ]
+  },
+  {
+   "id": "skate",
+   "nome": "Skate",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 48,
+   "altura": 17,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor"
+   ],
+   "uso": "",
+   "arquivos": [
+    "dia/skate/skate-a.png",
+    "dia/skate/skate-b.png",
+    "dia/skate/skate-c.png",
+    "dia/skate/skate-d.png"
+   ]
+  },
+  {
+   "id": "bola",
+   "nome": "Bola de futebol",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 17,
+   "altura": 17,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "dia/bola/bola-a.png",
+    "dia/bola/bola-b.png",
+    "dia/bola/bola-c.png",
+    "dia/bola/bola-d.png"
+   ]
+  },
+  {
+   "id": "sacolas",
+   "nome": "Sacolas de mercado",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 39,
+   "altura": 28,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "dia/sacolas/sacolas-a.png",
+    "dia/sacolas/sacolas-b.png",
+    "dia/sacolas/sacolas-c.png",
+    "dia/sacolas/sacolas-d.png"
+   ]
+  },
+  {
+   "id": "entulho",
+   "nome": "Monte de entulho",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 85,
+   "altura": 33,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "dia/entulho/entulho-a.png",
+    "dia/entulho/entulho-b.png",
+    "dia/entulho/entulho-c.png",
+    "dia/entulho/entulho-d.png"
+   ]
+  },
+  {
+   "id": "barricada",
+   "nome": "Barricada de móveis",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 88,
+   "altura": 69,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "Combina com o estado C.",
+   "arquivos": [
+    "dia/barricada/barricada-a.png",
+    "dia/barricada/barricada-b.png",
+    "dia/barricada/barricada-c.png",
+    "dia/barricada/barricada-d.png"
+   ]
+  },
+  {
+   "id": "churrasco-tambor",
+   "nome": "Churrasqueira de tambor",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 54,
+   "altura": 44,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "dia/churrasco-tambor/churrasco-tambor-a.png",
+    "dia/churrasco-tambor/churrasco-tambor-b.png",
+    "dia/churrasco-tambor/churrasco-tambor-c.png",
+    "dia/churrasco-tambor/churrasco-tambor-d.png"
+   ]
+  },
+  {
+   "id": "mesa-domino-rua",
+   "nome": "Mesa de dominó com bancos",
+   "categoria": "dia",
+   "aba": "DIA A DIA",
+   "largura": 68,
+   "altura": 39,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [],
+   "uso": "",
+   "arquivos": [
+    "dia/mesa-domino-rua/mesa-domino-rua-a.png",
+    "dia/mesa-domino-rua/mesa-domino-rua-b.png",
+    "dia/mesa-domino-rua/mesa-domino-rua-c.png",
+    "dia/mesa-domino-rua/mesa-domino-rua-d.png"
+   ]
+  },
+  {
+   "id": "vaso-lata",
+   "nome": "Planta na lata de tinta",
+   "categoria": "verde",
+   "aba": "PLANTAS",
+   "largura": 26,
+   "altura": 40,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "verde/vaso-lata/vaso-lata-a.png",
+    "verde/vaso-lata/vaso-lata-b.png",
+    "verde/vaso-lata/vaso-lata-c.png",
+    "verde/vaso-lata/vaso-lata-d.png"
+   ]
+  },
+  {
+   "id": "vaso-pneu",
+   "nome": "Canteiro de pneu",
+   "categoria": "verde",
+   "aba": "PLANTAS",
+   "largura": 40,
+   "altura": 36,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "verde/vaso-pneu/vaso-pneu-a.png",
+    "verde/vaso-pneu/vaso-pneu-b.png",
+    "verde/vaso-pneu/vaso-pneu-c.png",
+    "verde/vaso-pneu/vaso-pneu-d.png"
+   ]
+  },
+  {
+   "id": "bananeira",
+   "nome": "Bananeira",
+   "categoria": "verde",
+   "aba": "PLANTAS",
+   "largura": 93,
+   "altura": 113,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "verde/bananeira/bananeira-a.png",
+    "verde/bananeira/bananeira-b.png",
+    "verde/bananeira/bananeira-c.png",
+    "verde/bananeira/bananeira-d.png"
+   ]
+  },
+  {
+   "id": "mamoeiro",
+   "nome": "Mamoeiro",
+   "categoria": "verde",
+   "aba": "PLANTAS",
+   "largura": 78,
+   "altura": 136,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "verde/mamoeiro/mamoeiro-a.png",
+    "verde/mamoeiro/mamoeiro-b.png",
+    "verde/mamoeiro/mamoeiro-c.png",
+    "verde/mamoeiro/mamoeiro-d.png"
+   ]
+  },
+  {
+   "id": "primavera",
+   "nome": "Primavera no muro",
+   "categoria": "verde",
+   "aba": "PLANTAS",
+   "largura": 83,
+   "altura": 53,
+   "camada": "frente",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "verde/primavera/primavera-a.png",
+    "verde/primavera/primavera-b.png",
+    "verde/primavera/primavera-c.png",
+    "verde/primavera/primavera-d.png"
+   ]
+  },
+  {
+   "id": "mato-rachadura",
+   "nome": "Mato no pé do muro",
+   "categoria": "verde",
+   "aba": "PLANTAS",
+   "largura": 61,
+   "altura": 17,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "largura",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "verde/mato-rachadura/mato-rachadura-a.png",
+    "verde/mato-rachadura/mato-rachadura-b.png",
+    "verde/mato-rachadura/mato-rachadura-c.png",
+    "verde/mato-rachadura/mato-rachadura-d.png"
+   ]
+  },
+  {
+   "id": "espada-ogum",
+   "nome": "Espada de São Jorge",
+   "categoria": "verde",
+   "aba": "PLANTAS",
+   "largura": 28,
+   "altura": 46,
+   "camada": "frente",
+   "encaixe": "chão",
+   "ajusta": [
+    "cor",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "verde/espada-ogum/espada-ogum-a.png",
+    "verde/espada-ogum/espada-ogum-b.png",
+    "verde/espada-ogum/espada-ogum-c.png",
+    "verde/espada-ogum/espada-ogum-d.png"
+   ]
+  },
+  {
+   "id": "numero-casa",
+   "nome": "Número de casa",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 23,
+   "altura": 13,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/numero-casa/numero-casa-a.png",
+    "graf/numero-casa/numero-casa-b.png",
+    "graf/numero-casa/numero-casa-c.png",
+    "graf/numero-casa/numero-casa-d.png"
+   ]
+  },
+  {
+   "id": "anuncio-pintado",
+   "nome": "Anúncio pintado à mão",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 70,
+   "altura": 33,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/anuncio-pintado/anuncio-pintado-a.png",
+    "graf/anuncio-pintado/anuncio-pintado-b.png",
+    "graf/anuncio-pintado/anuncio-pintado-c.png",
+    "graf/anuncio-pintado/anuncio-pintado-d.png"
+   ]
+  },
+  {
+   "id": "cartaz-baile",
+   "nome": "Cartaz de baile",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 40,
+   "altura": 56,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/cartaz-baile/cartaz-baile-a.png",
+    "graf/cartaz-baile/cartaz-baile-b.png",
+    "graf/cartaz-baile/cartaz-baile-c.png",
+    "graf/cartaz-baile/cartaz-baile-d.png"
+   ]
+  },
+  {
+   "id": "faixa-rua",
+   "nome": "Faixa de rua",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 150,
+   "altura": 26,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/faixa-rua/faixa-rua-a.png",
+    "graf/faixa-rua/faixa-rua-b.png",
+    "graf/faixa-rua/faixa-rua-c.png",
+    "graf/faixa-rua/faixa-rua-d.png"
+   ]
+  },
+  {
+   "id": "escudo-time",
+   "nome": "Escudo de time da várzea",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 36,
+   "altura": 44,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "texto"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/escudo-time/escudo-time-a.png",
+    "graf/escudo-time/escudo-time-b.png",
+    "graf/escudo-time/escudo-time-c.png",
+    "graf/escudo-time/escudo-time-d.png"
+   ]
+  },
+  {
+   "id": "mural-morro",
+   "nome": "Mural do morro",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 130,
+   "altura": 62,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "texto",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/mural-morro/mural-morro-a.png",
+    "graf/mural-morro/mural-morro-b.png",
+    "graf/mural-morro/mural-morro-c.png",
+    "graf/mural-morro/mural-morro-d.png"
+   ]
+  },
+  {
+   "id": "tag-z",
+   "nome": "Marca Z",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 44,
+   "altura": 54,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "versão"
+   ],
+   "uso": "A marca vermelha do Quebrada Z.",
+   "arquivos": [
+    "graf/tag-z/tag-z-a.png",
+    "graf/tag-z/tag-z-b.png",
+    "graf/tag-z/tag-z-c.png",
+    "graf/tag-z/tag-z-d.png"
+   ]
+  },
+  {
+   "id": "pichacao",
+   "nome": "Pichação reta",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 88,
+   "altura": 51,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "cor",
+    "texto",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/pichacao/pichacao-a.png",
+    "graf/pichacao/pichacao-b.png",
+    "graf/pichacao/pichacao-c.png",
+    "graf/pichacao/pichacao-d.png"
+   ]
+  },
+  {
+   "id": "lambe-varios",
+   "nome": "Lambe-lambe rasgado",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 62,
+   "altura": 53,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/lambe-varios/lambe-varios-a.png",
+    "graf/lambe-varios/lambe-varios-b.png",
+    "graf/lambe-varios/lambe-varios-c.png",
+    "graf/lambe-varios/lambe-varios-d.png"
+   ]
+  },
+  {
+   "id": "mancha-umidade",
+   "nome": "Mancha de umidade",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 59,
+   "altura": 31,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/mancha-umidade/mancha-umidade-a.png",
+    "graf/mancha-umidade/mancha-umidade-b.png",
+    "graf/mancha-umidade/mancha-umidade-c.png",
+    "graf/mancha-umidade/mancha-umidade-d.png"
+   ]
+  },
+  {
+   "id": "rachadura",
+   "nome": "Rachadura",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 13,
+   "altura": 54,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/rachadura/rachadura-a.png",
+    "graf/rachadura/rachadura-b.png",
+    "graf/rachadura/rachadura-c.png",
+    "graf/rachadura/rachadura-d.png"
+   ]
+  },
+  {
+   "id": "ferrugem",
+   "nome": "Ferrugem escorrida",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 30,
+   "altura": 38,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "largura",
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/ferrugem/ferrugem-a.png",
+    "graf/ferrugem/ferrugem-b.png",
+    "graf/ferrugem/ferrugem-c.png",
+    "graf/ferrugem/ferrugem-d.png"
+   ]
+  },
+  {
+   "id": "sangue-parede",
+   "nome": "Sangue na parede",
+   "categoria": "graf",
+   "aba": "GRAFISMO",
+   "largura": 48,
+   "altura": 43,
+   "camada": "meio",
+   "encaixe": "parede",
+   "ajusta": [
+    "versão"
+   ],
+   "uso": "",
+   "arquivos": [
+    "graf/sangue-parede/sangue-parede-a.png",
+    "graf/sangue-parede/sangue-parede-b.png",
+    "graf/sangue-parede/sangue-parede-c.png",
+    "graf/sangue-parede/sangue-parede-d.png"
+   ]
+  }
+ ]
+}
