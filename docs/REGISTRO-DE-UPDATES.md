@@ -25,9 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.64 — 2026-12-22 — entradas dos zumbis: borda inteira e o modelo escolhido vale sempre
+- Quem: dono (thread da biblioteca de cenários)
+- Status: NO AR (PR #97, 22/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** nos buracos por onde o zumbi entra (tijolo, porta de aço rasgada e grade rasgada) a parede agora chega até a beira. Antes os cantos ficavam sem parede e os tijolos da borda pareciam flutuar. A borda de tijolo foi redesenhada em fiadas inteiras.
+- No CRIADOR DE MAPAS (só admin): o modelo de entrada escolhido aparece sempre, em qualquer parede e andar. Antes o criador trocava pelo mais parecido com a parede e parecia que a escolha não funcionava. Só "Automática" olha a parede, e o painel diz qual modelo ela pôs. Onde não há parede que segure o modelo, vem um pedaço de parede ou de grade junto. "Porta arrombada" ganhou desenho próprio (era igual ao da janela quebrada).
+- Arquivos principais: tools/patches/v29.64-buraco.js; QA tools/qa/buraco.js [--so=rua-grade,...]; prints production/qa/evidence/buraco-v29.64/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.64, CACHE qz-v29.64
+- Pendências / cuidados: o patch roda depois do v29.63-luz.js. P.vgrad grava pixels direto e ignora clip: para recortar, pintar numa folha à parte. Mapa já salvo com um modelo que era trocado passa a mostrar o modelo escolhido. `door` do criador vira o look "porta" (entra pelo chão); a campanha não muda de "door". Campo `ap` na saída = pedaço de parede de apoio, calculado no aparelho, não vai pela rede. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.63 — 2026-12-22 — criador de mapas: hub de iluminação, camadas, tamanho livre e fogo que cai
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: NO AR (PR #98, 22/12), publicado com ok do dono
+- Status: NO AR (PR #98, merge df196d0, 22/12), publicado com ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só admin): 1) TAMANHO: toda peça estica pelos lados, topo, base ou canto (20% a 400%); poste e placa crescem só no meio, sem deformar. 2) HUB DE LUZ (aba LUZ): 17 tipos (refletor, canhão, pendente, janela de lua, vela, giroflex, globo, laser...), 15 climas prontos, escuro e cor da sombra por cômodo, e botão LUZ (tecla L) que mostra a luz de verdade enquanto monta. No jogo a luz fica igual à do editor. 3) CAMADAS: 4 camadas (atrás de tudo, normal, na frente das coisas, na frente do personagem) e a aba CAMADAS, uma lista para escolher, arrastar para mudar a ordem e trancar. 4) Fio único no meio ou dois fios. 5) Correções: peça virada que desvirava no teste; arrastar peça para outro cômodo puxava outra junto; o clique agora pega quem aparece na frente (tocar de novo pega a de trás).
 - **Vale para todos os jogadores:** fogo não fica mais no ar. O fogo de molotov, galão e tambor cai até o piso, degrau ou andar embaixo de cada labareda e queima (e machuca) ali. No criador, fogo e vela sempre descem até o chão, andar ou tampo de móvel.
 - Os 7 mapas da campanha não mudam.
@@ -38,7 +48,7 @@
 
 ### v29.62 — 2026-12-22 — letra do ícone e do popup de compra mais fácil de ler
 - Quem: dono (thread "Refazer HUD de compra e ajustar loja")
-- Status: ABERTO (PR #96, branch claude/project-thread-vdufhy), esperando ok do dono
+- Status: NO AR (PR #96, merge 582d28e, 22/12)
 - O que mudou: o "E" do ícone de inspecionar (v29.59) era letra preta bem grossa sobre amarelo, com sombra, e virava um borrão; o "VER" também estava pesado. Agora a tecla é um quadradinho escuro com borda na cor do objeto e letra branca média, e o texto do lado ficou mais leve. A tecla "APERTE E PRA COMPRAR" do popup aberto ganhou o mesmo desenho.
 - Arquivos principais: tools/patches/v29.62-letra-popup.js + tools/patches/v29.62-letra-popup/letra.css (só CSS); QA tools/qa/inspecionar.js; prints production/qa/evidence/popup-clique-v29.59/letra-antes-depois-v29.62.png
 - SQL: nenhum
