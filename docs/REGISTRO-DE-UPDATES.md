@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.67 — 2026-12-22 — efeitos visuais novos em sprite
+- Quem: dono (thread "Aprimorar efeitos visuais do jogo")
+- Status: ABERTO (PR #NN, branch claude/project-thread-jjhpx2), esperando ok do dono
+- O que mudou: **vale para todos os jogadores:** explosão (no chão, no ar e a do tambor), fogo, clarão do tiro, faísca na parede, sangue, crítico, chute, corte de facão/katana, arranhão do zumbi, poeira da esquiva e da queda, bebida comprada (na cor dela), arma evoluída na mesa, bônus do chão, KABUM, parceiro levantado, zumbi queimando ou envenenado e chefe derrotado ganharam animação em pixel. Dano, preço, física e som não mudam.
+- Online: o que o parceiro não via (acerto, golpe, chute, bebida, upgrade, poeira, zumbi em chamas) agora aparece nos dois aparelhos.
+- Arte: Super Pixel Effects Gigapack (Free Version), Will Tice / unTied Games, com crédito em AJUSTES > CRÉDITOS, que a licença exige. **O pacote original não pode entrar neste repositório público**, só o atlas do jogo; e a arte não pode treinar IA.
+- Arquivos principais: tools/patches/v29.67-efeitos.js + tools/patches/v29.67-efeitos/{fxp.js,atlas.json} (window.FXP); media/fx/efeitos.webp (91 KB, 33 animações), montado por tools/efeitos/gerar.py <pasta PNG do pacote>; QA tools/qa/efeitos.js <saida> [--celular] e checagens novas em tools/qa/multi-efeitos.js; prints production/qa/evidence/efeitos-v29.67/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.67, CACHE qz-v29.67 (29.66 é das granadas novas e 29.68 do estúdio de armas, threads do dono)
+- Pendências / cuidados: se a 29.66 entrar antes, refazer o index.html rodando este patch em cima dela. Mensagem nova na rede "fx" (h = acerto, k = chute, s = corte, d = poeira, e = zumbi em chamas/veneno, p = bebida, u = upgrade, r = levantou), até 10 pacotes por segundo. Efeito novo: `FXP.toca(nome, x, y, {dir, s, esp, col, fps, em, atraso, chao})`. Quem chama explode(), boom(), S.fires ou muzzleFlash() já ganha o desenho novo. Se o atlas não carregar, o jogo usa o desenho antigo. Com a violência desligada não sai sangue. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") e a falha do morteiro do Capitão, iguais na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.65 — 2026-12-22 — ADEGA DO MARCÃO nova: a primeira fase agora é o mapa que o dono fez no criador
 - Quem: dono (thread "Trocar Adega do Marcão na campanha")
 - Status: NO AR (PR #99, 22/12), publicado com ok do dono

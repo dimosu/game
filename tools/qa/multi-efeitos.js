@@ -271,6 +271,31 @@ async function player(b, uid, size, mobile) {
   await A.screenshot({ path: `${OUT}/pc-4-foguete-do-parceiro.png` });
   await B.evaluate(() => { const w = S.player.ws[S.player.cur]; w.id = 'pistol'; });
 
+  // ------------------------------------------------ v29.67: efeitos em sprite do parceiro (mensagem "fx"), nos dois sentidos
+  for (const [de, para, quem] of [[B, A, 'convidado -> anfitrião'], [A, B, 'anfitrião -> convidado']]) {
+    ok(await para.evaluate(() => FXP.on()), 'atlas de efeitos carregado, ' + quem);
+    await de.waitForFunction(() => S.zs.some((q) => q.nid && q.state !== 'dead' && !q.boss), null, { timeout: 15000 });
+    await de.evaluate((x) => { S.player.x = x + 40; }, await para.evaluate(() => S.player.x));
+    await wait(400);
+    await para.evaluate(() => { window.__fx = []; const t = setInterval(() => { for (const e of FXP.lista()) { if (!e.__v) { e.__v = 1; __fx.push(e.n); } } }, 8); window.__tf = t; for (const e of FXP.lista()) e.__v = 1; });
+    await de.evaluate(async () => {
+      const p = S.player, w = (ms) => new Promise((r) => setTimeout(r, ms)), z = S.zs.find((q) => q.nid && q.state !== 'dead' && !q.boss);
+      if (z) FXP.acerto(z, p.x + 20, p.y - 40, 0, 'melee', false, false);
+      FXP.chute(p.x + 20, p.y - 30, 1); FXP.corte(p, 1, 'facao'); FXP.bebida(p, 'jug'); FXP.pisa(p.x, p.y, 1);
+      if (z) FXP.estado(z, 'fogo', 3);
+      await w(250); FXP.evolui(p, 'gold'); FXP.levanta(p);
+    });
+    await wait(300);
+    await para.screenshot({ path: `${OUT}/${para === A ? 'pc' : 'celular'}-4b-efeitos-do-parceiro.png` });
+    await wait(500);
+    const v = await para.evaluate(() => { clearInterval(__tf); return { n: [...new Set(__fx)], fogo: S.zs.some((z) => z.fxFogo > S.t) }; });
+    console.log(quem, JSON.stringify(v));
+    for (const n of ['chute', 'corte', 'luz', 'brilho', 'poeira', 'raioG', 'cura']) ok(v.n.includes(n), quem + ': ' + n);
+    ok(v.n.includes('sangueB') && v.fogo, quem + ': sangue e zumbi em chamas');
+  }
+  // pacote estragado não derruba a partida
+  ok(await A.evaluate(() => { try { FXP.rede([['h', 'x', 1, 2, 9], ['s', 1, '__proto__'], ['p', 'constructor'], ['u', 'toString'], null, 5, ['e', 99999, 0, 3]], S.bots[0]); FXP.rede({}, null); return true; } catch (e) { return false; } }), 'pacote estragado é ignorado');
+
   // ------------------------------------------------ galão chutado pelo convidado voa nos dois
   const gi = await A.evaluate(() => S.dynp.findIndex((o) => o.k === 'gas' && o.alive && !(o.fuse > 0) && !(o.fx && !o.fx.chao)));
   console.log('galão', gi);
