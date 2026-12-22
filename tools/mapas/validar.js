@@ -1,4 +1,4 @@
-// Validador do arquivo exportado pelo CRIADOR DE MAPAS (v29.53). Abre o mapa no jogo de verdade (Chromium), lista erros e
+// Validador do arquivo exportado pelo CRIADOR DE MAPAS (v29.54). Abre o mapa no jogo de verdade (Chromium), lista erros e
 // avisos, tira um print do mapa inteiro nos três horários e joga uns segundos em cada cômodo para ver se roda.
 // Uso: node tools/mapas/validar.js mapa.json [pasta-saida] [--rapido] [--index caminho/index.html]
 // Sai com código 1 se o mapa tiver erro. --rapido: só confere e tira o print do horário do mapa.

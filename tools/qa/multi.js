@@ -4,7 +4,7 @@
 // - Realtime falso (WebSocket do Phoenix) repassa o broadcast entre as páginas;
 // - a conexão direta (WebRTC) é de verdade, entre as páginas do Chromium. Com --relay o WebRTC é desligado e tudo
 //   passa pelo Realtime falso.
-// --criador: a sala usa um mapa do criador de mapas (v29.53) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
+// --criador: a sala usa um mapa do criador de mapas (v29.54) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
 // Uso: node tools/qa/multi.js <pasta-saida> [index.html] [--relay] [--old]  (--old: só mede rede/quadro, pra comparar com a versão antiga)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -219,7 +219,11 @@ async function player(b, uid, size, mobile) {
   if (CRIA) {
     await A.waitForFunction(() => MAPA.ACESSO.pode(), null, { timeout: 10000 });
     ok(!(await B.evaluate(() => { MAPA.GUARDA.grava(MAPA.comeco()); const d = document.createElement('div'); MAPA.chips(d, null, () => {}); return MAPA.ACESSO.pode() || d.children.length; })), 'quem não é admin não vê MEUS MAPAS');
-    await A.evaluate(() => { const j = MAPA.comeco(); j.nome = 'BECO DO TESTE'; MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
+    await A.evaluate(() => { const j = MAPA.comeco(); j.nome = 'BECO DO TESTE';
+      // v29.54: sobrado de três pisos e uma sala cheia, para o mapa ir em vários pedaços pela rede
+      const it = [{ k: 'piso', x: 150, y: 200, w: 300, grade: 'ferro' }, { k: 'escada', x: 376, y: 200, w: 152, lado: 'esq' }, { k: 'piso', t: 'madeira', x: 90, y: 112, w: 180 }, { k: 'escada', t: 'madeira', x: 235, y: 112, w: 110, lado: 'esq' }, { k: 'saida', t: 'hole', x: 900 }, { k: 'perk', t: 'jug', x: 40, y: 112 }, { k: 'luz', x: 600, y: 180 }, { k: 'obj', t: 'sofa', x: 200, y: 140 }, { k: 'obj', t: 'bancada', x: 700, y: 260 }, { k: 'obj', t: 'tv', x: 700, y: 200 }, { k: 'loja', x: 330, y: 170 }, { k: 'expl', t: 'gas', x: 420, y: 150 }];
+      for (let i = 0; i < 260; i++) it.push({ k: 'obj', t: 'cartaz', x: 480 + (i * 37) % 700, y: 80 + (i * 13) % 90, txt: 'QUEBRADA ' + i });
+      j.salas.push({ nome: 'SOBRADO', w: 1300, chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter' }); MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
     await A.click('#lbMaps .mzChip');
     await B.waitForFunction(() => $('lbMap').textContent === 'BECO DO TESTE', null, { timeout: 15000 }).catch(() => {});
     await wait(800);
@@ -242,6 +246,16 @@ async function player(b, uid, size, mobile) {
     const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([m.criador && m.criador.nome, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.doors.map((d) => d.price), S.period]); })));
     ok(m[0] === m[1] && /BECO DO TESTE/.test(m[0]), 'os dois jogam o mesmo mapa do criador, com perks, armas, geladeira e portas iguais');
     ok(await A.evaluate(() => MAPA_ON) && await B.evaluate(() => MAPA_ON) && !calls.start_run, 'partida do criador não conta para a conta de ninguém');
+    const an = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([JSON.stringify(m.criador).length, m.plats.map((q) => [q.x1, q.x2, q.y, q.s]), m.rooms.map((r) => r.escs.length), m.spawns, m.soltos.map((o) => [o.x, o.y]), m.stallSpots, m.dynp.map((o) => [o.x, o.y])]); })));
+    ok(an[0] === an[1] && +an[0].slice(1).split(',')[0] > 20000, 'mapa grande chega inteiro em pedaços, com andares, escadas e peças que caem iguais (' + an[0].slice(1).split(',')[0] + ' caracteres)');
+    // convidado no terceiro piso: o anfitrião vê ele lá em cima
+    await B.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 120; p.y = p.gy = 112; p.vy = 0; p.plat = null; });
+    await A.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 250; p.y = p.gy = 200; p.vy = 0; p.plat = null; });
+    await wait(1500);
+    const pos = await A.evaluate(() => { const q = (S.bots || []).concat(S.mates || []).find((b) => b && b.x != null); return { par: q && [Math.round(q.x - M().rooms[M().rooms.length - 1].x0), Math.round(q.y)], eu: Math.round(S.player.y) }; });
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-andares-' + n + '.png') });
+    ok(pos.par && Math.abs(pos.par[1] - 112) < 3 && pos.eu === 200, 'cada um num andar e um vê o outro no lugar certo ' + JSON.stringify(pos));
+    for (const p of all) await p.evaluate(() => { const p = S.player; [p.x, p.y] = window.__volta; p.gy = p.y; p.plat = null; for (const d of M().doors) delete S.opened[d.id]; });
   }
   // v29.45: skin de arma de cada um chega no outro (mensagem "wsk") e o parceiro é desenhado com a dele
   await A.evaluate(() => { SAVE.d.wsk = (SAVE.d.wsk || []).concat('wsk_rifle_pente-duplo'); SAVE.d.weq.rifle = 'pente-duplo'; ARM.aplicar(); });

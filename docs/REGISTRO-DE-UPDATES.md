@@ -25,9 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.54 — 2026-12-22 — criador de mapas bem mais livre e escada nova
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: ABERTO (PR #NUM, branch claude/project-thread-5sib10), esperando ok do dono
+- O que mudou: no CRIADOR DE MAPAS (só admin), andares e escadas viraram peças livres: qualquer altura, largura, material (concreto, madeira, metal, vidro) e corrimão, com pontas de puxar e botão + ANDAR / + ESCADA; a escada tem o mesmo material do andar. Toda peça vai para qualquer andar ou fica no ar, e **quando a partida começa a física derruba**, quica e empilha (cada móvel pode ser preso; explosão perto faz pular). Loja, mesa de upgrade, geladeira e perks funcionam em qualquer andar. LED, luzinhas, varal, fios, canos e bandeirinhas esticam pelas pontas, inclinam, fazem barriga e podem ficar presos por fio, corrente, corda ou cano. 20 pisos com textura projetada em perspectiva, iguais no editor e no jogo. Até 60 cômodos, 12.000 px por cômodo e 30.000 px por mapa. Copiar e colar, MEUS CÔMODOS (guardar um cômodo e usar em outro mapa), encaixe liga/desliga (tecla G), mapa anda sozinho ao arrastar até a beira.
+- **Vale para todos os jogadores:** a escada de concreto da campanha foi redesenhada para combinar com o 2º andar (só o desenho, o caminho é o mesmo).
+- Arquivos principais: tools/patches/v29.54-mapas.js + tools/patches/v29.54-mapas/{nucleo.js,editor.js,escada.js,mapas.css} (troca os blocos da v29.53); QA tools/qa/mapas.js [--celular] e tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.54/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.54, CACHE qz-v29.54
+- Pendências / cuidados: formato do arquivo agora é `qzmapa: 2`; mapa antigo é convertido ao abrir (MAPA.limpa). `MAPA.compila(j)` monta já com as peças no lugar onde caem; `MAPA.compila(j, 1)` é o da tela do editor, com cada peça onde o autor pôs. A queda é só desenho e sai do relógio da partida (S.queda0), então nada vai pela rede. Online o mapa vai em pedaços de 9.000 caracteres (mensagem "map" com i/n/p). Peça nova: `MAPA.def(cat, id, nome, fn, opções)` e `MAPA.CATS.push([id, "NOME"])`; nunca renomear id (mapas salvos usam). A v29.55 (biblioteca de cenários, outra thread do dono) monta em cima desta. Mapa acima de 14.000 px avisa que pode não abrir em celular fraco/iPhone. tools/qa/multi.js segue acusando 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.53 — 2026-12-22 — CRIADOR DE MAPAS (protótipo)
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: NO AR ao mesclar o PR #89 (22/12, com ok do dono; hash do merge no próximo PR)
+- Status: NO AR (PR #89, merge 0a1e70f, 22/12), publicado com ok do dono
 - O que mudou: tela nova que monta um mapa do zero. Cômodos vazios (dentro ou na rua, com 2º andar) ou qualquer um dos 43 cômodos dos 7 mapas; perks, armas de parede, loja, geladeira, saídas de zumbi, portas com preço, plataformas, explosivos, luzes e 108 móveis e enfeites. Toque para pôr, arraste para mover, desfazer, avisos do que está errado, VER NO JOGO, ▶ TESTAR (joga na hora, com dinheiro, imortal, abrir tudo e próxima onda) e EXPORTAR/abrir arquivo .json. Os mapas ficam no aparelho. Só admin cria: botão no menu, endereço com `?mapas` e MEUS MAPAS da sala (decisão do dono: por enquanto só ele). **Online:** o anfitrião escolhe um mapa dele em MEUS MAPAS na sala e o convidado recebe pela rede.
 - Mapa do criador não dá moeda, XP, missão nem recorde (nem no teste, nem online).
 - Arquivos principais: tools/patches/v29.53-mapas.js + tools/patches/v29.53-mapas/{nucleo.js,editor.js,mapas.css} (window.MAPA); validador `node tools/mapas/validar.js mapa.json saida/`; exemplo em tools/mapas/exemplo.json; QA tools/qa/mapas.js [--celular] e tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.53/

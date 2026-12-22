@@ -1,16 +1,16 @@
 {
- "qzmapa": 1,
- "id": "mexemplo1",
- "nome": "BECO DO ZÉ",
- "sub": "Exemplo feito no criador",
- "semente": 777,
+ "qzmapa": 2,
+ "id": "mmxyjhr7ywz",
+ "nome": "SOBRADO DO EXEMPLO",
+ "sub": "",
+ "semente": 5,
  "visual": "adega",
- "periodo": "noite",
+ "periodo": "tarde",
  "pontas": [
   "adega",
-  "quadra"
+  "adega"
  ],
- "inicio": 1,
+ "inicio": 0,
  "portas": [
   {
    "tipo": "shutter",
@@ -19,19 +19,7 @@
    "preco": 0
   },
   {
-   "tipo": "door",
-   "cor": "#7a4a2a",
-   "placa": "",
-   "preco": 0
-  },
-  {
    "tipo": "gate",
-   "cor": "#7a4a2a",
-   "placa": "QUADR",
-   "preco": 0
-  },
-  {
-   "tipo": "shutter",
    "cor": "#7a4a2a",
    "placa": "",
    "preco": 0
@@ -40,7 +28,225 @@
  "salas": [
   {
    "base": "",
-   "nome": "RUA DO ZÉ",
+   "nome": "SOBRADO",
+   "w": 900,
+   "fora": 0,
+   "parede": {
+    "tipo": "reboco",
+    "cor": "#c9a86a",
+    "rodape": 40,
+    "r1": "#e9edf2",
+    "r2": "#6d9cc7"
+   },
+   "chao": {
+    "tipo": "hidraulico",
+    "cor": "#d9cfb4",
+    "cor2": "#2f6a7a"
+   },
+   "fundo": "favela",
+   "itens": [
+    {
+     "k": "piso",
+     "t": "laje",
+     "x": 150,
+     "y": 196,
+     "w": 300,
+     "cor": "#8a857c",
+     "grade": "ferro",
+     "pilar": 0
+    },
+    {
+     "k": "escada",
+     "t": "laje",
+     "x": 375,
+     "y": 196,
+     "w": 150,
+     "lado": "esq",
+     "cor": "#8a857c",
+     "grade": "ferro",
+     "cheia": 0
+    },
+    {
+     "k": "piso",
+     "t": "madeira",
+     "x": 90,
+     "y": 112,
+     "w": 180,
+     "cor": "#7a4e2c",
+     "grade": "madeira",
+     "pilar": 0
+    },
+    {
+     "k": "escada",
+     "t": "madeira",
+     "x": 225,
+     "y": 112,
+     "w": 90,
+     "lado": "esq",
+     "cor": "#7a4e2c",
+     "grade": "madeira",
+     "cheia": 0
+    },
+    {
+     "k": "piso",
+     "t": "metal",
+     "x": 760,
+     "y": 230,
+     "w": 280,
+     "cor": "#7d858f",
+     "grade": "ferro",
+     "pilar": 1
+    },
+    {
+     "k": "escada",
+     "t": "metal",
+     "x": 560,
+     "y": 230,
+     "w": 120,
+     "lado": "dir",
+     "cor": "#7d858f",
+     "grade": "ferro",
+     "cheia": 0
+    },
+    {
+     "k": "perk",
+     "t": "jug",
+     "x": 40,
+     "y": 196
+    },
+    {
+     "k": "arma",
+     "t": "",
+     "x": 800,
+     "y": 230,
+     "preco": 0
+    },
+    {
+     "k": "saida",
+     "t": "hole",
+     "x": 120,
+     "y": 196,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "saida",
+     "t": "window",
+     "x": 600,
+     "y": 322,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "saida",
+     "t": "hole",
+     "x": 860,
+     "y": 230,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "obj",
+     "t": "led",
+     "x": 600,
+     "y": 120,
+     "s": 1,
+     "w": 300,
+     "cor": "#3ee6ff",
+     "cor2": "#ff3d8b",
+     "dy": -30,
+     "bar": 20,
+     "fio": "fio"
+    },
+    {
+     "k": "obj",
+     "t": "luzinhas",
+     "x": 430,
+     "y": 100,
+     "s": 1,
+     "w": 200,
+     "cor": "#ffd27a",
+     "dy": 0,
+     "bar": 8
+    },
+    {
+     "k": "obj",
+     "t": "varal",
+     "x": 760,
+     "y": 140,
+     "s": 1,
+     "w": 200,
+     "dy": 20,
+     "bar": 4
+    },
+    {
+     "k": "luz",
+     "t": "lampada",
+     "x": 500,
+     "y": 180,
+     "r": 120,
+     "cor": "#ffd58a",
+     "fio": ""
+    },
+    {
+     "k": "luz",
+     "t": "fluoro",
+     "x": 760,
+     "y": 266,
+     "r": 120,
+     "cor": "#ffd58a",
+     "fio": "corrente"
+    },
+    {
+     "k": "geladeira",
+     "x": 690,
+     "y": 322
+    },
+    {
+     "k": "obj",
+     "t": "balcao",
+     "x": 460,
+     "y": 322,
+     "s": 1,
+     "w": 140,
+     "cor": "#c0392b"
+    },
+    {
+     "k": "obj",
+     "t": "vaso",
+     "x": 255,
+     "y": 170,
+     "s": 1
+    },
+    {
+     "k": "obj",
+     "t": "caixas-papelao",
+     "x": 250,
+     "y": 300,
+     "s": 1
+    },
+    {
+     "k": "obj",
+     "t": "sofa",
+     "x": 760,
+     "y": 300,
+     "s": 1,
+     "cor": "#2b4a6b"
+    },
+    {
+     "k": "expl",
+     "t": "gas",
+     "x": 690,
+     "y": 150
+    }
+   ]
+  },
+  {
+   "base": "",
+   "nome": "RUA",
    "w": 700,
    "fora": 1,
    "parede": {
@@ -52,436 +258,102 @@
    },
    "chao": {
     "tipo": "wave",
-    "cor": "#8a857c",
-    "cor2": "#3a3a40"
+    "cor": "#d9d4c7",
+    "cor2": "#2f2e32"
    },
    "fundo": "favela",
-   "andar": null,
    "itens": [
     {
      "k": "saida",
-     "t": "gap",
-     "x": 90,
-     "up": 0,
+     "t": "hole",
+     "x": 200,
+     "y": 322,
      "h": 0,
      "placa": "",
      "kind": ""
-    },
-    {
-     "k": "obj",
-     "t": "carro",
-     "x": 240,
-     "y": 322,
-     "s": 49,
-     "cor": "#2a5a8a"
-    },
-    {
-     "k": "obj",
-     "t": "poste",
-     "x": 360,
-     "y": 322,
-     "s": 72
-    },
-    {
-     "k": "arma",
-     "t": "",
-     "x": 440,
-     "up": 0,
-     "preco": 0
     },
     {
      "k": "loja",
-     "x": 540
+     "x": 450,
+     "y": 322
     },
     {
-     "k": "perk",
+     "k": "piso",
+     "t": "vidro",
+     "x": 500,
+     "y": 220,
+     "w": 300,
+     "cor": "#7fc4d8",
+     "grade": "",
+     "pilar": 1
+    },
+    {
+     "k": "escada",
+     "t": "vidro",
+     "x": 280,
+     "y": 220,
+     "w": 140,
+     "lado": "dir",
+     "cor": "#7fc4d8",
+     "grade": "ferro",
+     "cheia": 0
+    },
+    {
+     "k": "arma",
      "t": "",
-     "x": 640,
-     "up": 0
+     "x": 560,
+     "y": 220,
+     "preco": 0
     },
     {
      "k": "obj",
-     "t": "luzinhas",
-     "x": 400,
-     "y": 150,
-     "s": 15,
-     "w": 500
-    },
-    {
-     "k": "frente",
-     "t": "cone",
-     "x": 300
+     "t": "banco",
+     "x": 620,
+     "y": 190,
+     "s": 1
     }
    ]
   },
   {
    "base": "",
-   "nome": "BAR DO ZÉ",
-   "w": 760,
-   "fora": 0,
-   "parede": {
-    "tipo": "reboco",
-    "cor": "#c9a86a",
-    "rodape": 1,
-    "r1": "#f1efe6",
-    "r2": "#c0392b"
-   },
-   "chao": {
-    "tipo": "checker",
-    "cor": "#c9c4b8",
-    "cor2": "#5a2a2a"
-   },
-   "fundo": "favela",
-   "andar": {
-    "lado": "dir",
-    "larg": 240
-   },
-   "itens": [
-    {
-     "k": "saida",
-     "t": "door",
-     "x": 60,
-     "up": 0,
-     "h": 0,
-     "placa": "",
-     "kind": ""
-    },
-    {
-     "k": "saida",
-     "t": "window",
-     "x": 640,
-     "up": 1,
-     "h": 0,
-     "placa": "",
-     "kind": ""
-    },
-    {
-     "k": "arma",
-     "t": "shotgun",
-     "x": 150,
-     "up": 0,
-     "preco": 0
-    },
-    {
-     "k": "obj",
-     "t": "balcao",
-     "x": 270,
-     "y": 322,
-     "s": 79,
-     "w": 120,
-     "cor": "#c0392b"
-    },
-    {
-     "k": "obj",
-     "t": "garrafas-prat",
-     "x": 270,
-     "y": 200,
-     "s": 79,
-     "w": 90
-    },
-    {
-     "k": "obj",
-     "t": "neon",
-     "x": 250,
-     "y": 170,
-     "s": 59,
-     "cor": "#ff3d8b",
-     "txt": "BAR DO ZÉ"
-    },
-    {
-     "k": "perk",
-     "t": "jug",
-     "x": 560,
-     "up": 0
-    },
-    {
-     "k": "geladeira",
-     "x": 620
-    },
-    {
-     "k": "obj",
-     "t": "jukebox",
-     "x": 690,
-     "y": 322,
-     "s": 14
-    },
-    {
-     "k": "obj",
-     "t": "sinuca",
-     "x": 700,
-     "y": 196,
-     "s": 24
-    },
-    {
-     "k": "luz",
-     "t": "lampada",
-     "x": 160,
-     "y": 200,
-     "r": 100,
-     "cor": "#ffd58a"
-    },
-    {
-     "k": "luz",
-     "t": "lampada",
-     "x": 330,
-     "y": 200,
-     "r": 100,
-     "cor": "#ffd58a"
-    },
-    {
-     "k": "luz",
-     "t": "fluoro",
-     "x": 620,
-     "y": 222,
-     "r": 100,
-     "cor": "#ffd58a"
-    },
-    {
-     "k": "luz",
-     "t": "lampada",
-     "x": 640,
-     "y": 110,
-     "r": 100,
-     "cor": "#ffd58a"
-    }
-   ]
-  },
-  {
-   "base": "quintal",
    "nome": "QUINTAL",
    "w": 600,
    "fora": 1,
-   "itens": [
-    {
-     "k": "saida",
-     "t": "gap",
-     "x": 330,
-     "up": 0,
-     "h": 72,
-     "placa": "",
-     "kind": ""
-    },
-    {
-     "k": "perk",
-     "t": "",
-     "x": 226,
-     "up": 0
-    },
-    {
-     "k": "arma",
-     "t": "",
-     "x": 150,
-     "up": 0,
-     "preco": 0
-    },
-    {
-     "k": "expl",
-     "t": "trash",
-     "x": 292,
-     "y": 322
-    },
-    {
-     "k": "expl",
-     "t": "gas",
-     "x": 116,
-     "y": 322
-    },
-    {
-     "k": "frente",
-     "t": "plant",
-     "x": 80
-    },
-    {
-     "k": "frente",
-     "t": "grassTall",
-     "x": 300
-    },
-    {
-     "k": "frente",
-     "t": "tires",
-     "x": 500
-    },
-    {
-     "k": "frente",
-     "t": "grassTall",
-     "x": 420
-    }
-   ]
-  },
-  {
-   "base": "",
-   "nome": "CAMPINHO",
-   "w": 720,
-   "fora": 1,
    "parede": {
-    "tipo": "grade",
+    "tipo": "muro",
     "cor": "#b8b0a0",
     "rodape": 0,
     "r1": "#e9edf2",
     "r2": "#6d9cc7"
    },
    "chao": {
-    "tipo": "dirt",
-    "cor": "#8a857c",
-    "cor2": "#3a3a40"
+    "tipo": "grama",
+    "cor": "#4a7a3a",
+    "cor2": "#33592a"
    },
-   "fundo": "quadra",
-   "andar": null,
+   "fundo": "favela",
    "itens": [
-    {
-     "k": "teto",
-     "t": "alley",
-     "x": 80,
-     "up": 0
-    },
-    {
-     "k": "obj",
-     "t": "gol",
-     "x": 160,
-     "y": 322,
-     "s": 66
-    },
-    {
-     "k": "plat",
-     "t": "andaime",
-     "x": 330,
-     "y": 266,
-     "w": 120
-    },
-    {
-     "k": "plat",
-     "t": "andaime",
-     "x": 420,
-     "y": 212,
-     "w": 100
-    },
-    {
-     "k": "arma",
-     "t": "",
-     "x": 560,
-     "up": 0,
-     "preco": 0
-    },
-    {
-     "k": "perk",
-     "t": "",
-     "x": 640,
-     "up": 0
-    },
-    {
-     "k": "expl",
-     "t": "gas",
-     "x": 480,
-     "y": 322
-    },
-    {
-     "k": "expl",
-     "t": "barrel",
-     "x": 250,
-     "y": 322,
-     "cor": "#c0262a"
-    },
-    {
-     "k": "obj",
-     "t": "gol",
-     "x": 690,
-     "y": 322,
-     "s": 14,
-     "vira": 1
-    },
     {
      "k": "saida",
      "t": "hole",
-     "x": 220,
-     "up": 0,
+     "x": 300,
+     "y": 322,
      "h": 0,
      "placa": "",
      "kind": ""
-    }
-   ]
-  },
-  {
-   "base": "",
-   "nome": "OFICINA",
-   "w": 600,
-   "fora": 0,
-   "parede": {
-    "tipo": "tijolo",
-    "cor": "#7a4a3a",
-    "rodape": 0,
-    "r1": "#e9edf2",
-    "r2": "#6d9cc7"
-   },
-   "chao": {
-    "tipo": "concrete",
-    "cor": "#77736c",
-    "cor2": "#3a3a40"
-   },
-   "fundo": "favela",
-   "andar": null,
-   "itens": [
-    {
-     "k": "saida",
-     "t": "shutter",
-     "x": 560,
-     "up": 0,
-     "h": 0,
-     "placa": "",
-     "kind": ""
-    },
-    {
-     "k": "obj",
-     "t": "bancada",
-     "x": 140,
-     "y": 322,
-     "s": 46
-    },
-    {
-     "k": "obj",
-     "t": "ferramentas",
-     "x": 140,
-     "y": 220,
-     "s": 46
-    },
-    {
-     "k": "obj",
-     "t": "pneus-rack",
-     "x": 240,
-     "y": 322,
-     "s": 49
     },
     {
      "k": "perk",
      "t": "",
-     "x": 330,
-     "up": 0
+     "x": 450,
+     "y": 322
     },
     {
-     "k": "loja",
-     "x": 405
-    },
-    {
-     "k": "arma",
-     "t": "",
-     "x": 500,
-     "up": 0,
-     "preco": 0
-    },
-    {
-     "k": "luz",
-     "t": "fluoro",
+     "k": "obj",
+     "t": "churrasqueira",
      "x": 150,
-     "y": 180,
-     "r": 100,
-     "cor": "#ffd58a"
-    },
-    {
-     "k": "luz",
-     "t": "fluoro",
-     "x": 400,
-     "y": 180,
-     "r": 100,
-     "cor": "#ffd58a"
+     "y": 322,
+     "s": 1
     }
    ]
   }
