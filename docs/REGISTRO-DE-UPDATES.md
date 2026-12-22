@@ -27,7 +27,7 @@
 
 ### v29.59 — 2026-12-22 — popup de compra só abre quando o jogador inspeciona, GAMBIARRA só até ROXA
 - Quem: dono (thread "Refazer HUD de compra e ajustar loja")
-- Status: ABERTO (PR #NN, branch claude/project-thread-vdufhy), esperando ok do dono
+- Status: ABERTO (PR #95, branch claude/project-thread-vdufhy), esperando ok do dono
 - O que mudou: o popup de compra da v29.50 não abre mais sozinho ao passar perto. Em cima de cada coisa aparece só um ícone pequeno: arma da parede = desenho da arma, máquina de bebida = garrafinha na cor da bebida, geladeira = arma com "?" em cima, porta = porta, mesa de upgrade = seta subindo, botão/alavanca/interruptor do criador de mapas = alavanca (porta trancada = porta). Enquanto o jogador nunca viu aquele tipo de coisa, o ícone tem um "?" amarelo. 1º aperto (E, □/X do controle, ou tocar no ícone) INSPECIONA: abre o popup com tudo, sem comprar. 2º aperto com o popup aberto compra/usa. Afastou, fecha e volta a ser só o ícone; o que já foi visto mostra o preço no lugar do "?". Pegar arma do chão, pegar a arma que saiu da geladeira, abrir a loja do mercador e segurar pra pregar tábua/levantar parceiro continuam de um aperto só, sem popup.
 - **GAMBIARRA evolui só até ROXA** (pedido do dono): a mesa de upgrade recusa e explica, a aba EVOLUIR da loja mostra "MÁX ROXA", e se ela vier de outro jeito acima de roxa (chão, parceiro) entra roxa.
 - Arquivos principais: tools/patches/v29.59-popup-clique.js + tools/patches/v29.59-popup-clique/{inspeciona.js,inspeciona.css} (window.INSP, RK_MAX); QA tools/qa/inspecionar.js (50 checagens PC/celular); tools/qa/hud-compra.js e tools/qa/multi.js ajustados para inspecionar antes de apertar; prints production/qa/evidence/popup-clique-v29.59/
