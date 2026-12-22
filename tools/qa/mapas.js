@@ -1,4 +1,4 @@
-// QA do criador de mapas (v29.53): abre o editor de verdade, monta um mapa com o mouse, confere, exporta, importa, testa
+// QA do criador de mapas (v29.54): abre o editor de verdade, monta um mapa com o mouse, confere, exporta, importa, testa
 // jogando e volta. Também confere que a partida de teste não muda o save. O online fica em tools/qa/multi.js --criador.
 // Uso: node tools/qa/mapas.js <pasta-saida> [index.html] [--celular]
 const { chromium } = require('playwright');
@@ -50,7 +50,7 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   const s1 = await X0(1);
   await peca('Balcão'); await toque(s1 + 560, 300);
   await aba('PAREDE'); await peca('Cartaz'); await toque(s1 + 240, 120);
-  await aba('JOGO'); await p.waitForTimeout(300); await peca('Plataforma: caixotes'); await toque(s1 + 380, 270);
+  await aba('ANDARES'); await p.waitForTimeout(300); await peca('Caixotes'); await toque(s1 + 380, 270);
   await foto('03-montando');
   const it = await p.evaluate(() => MAPA.editor.E.j.salas[1].itens.slice(-3));
   ok(await p.evaluate((n) => MAPA.editor.E.j.salas[1].itens.length === n + 3, n0) && it[0].t === 'balcao' && it[0].y === 322 && it[1].t === 'cartaz' && it[2].k === 'plat', 'peças entram onde se toca: ' + JSON.stringify(it.map((o) => [o.t, o.x, o.y])));
@@ -70,12 +70,59 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   await peca('Sala vazia'); await p.waitForTimeout(400);
   await p.evaluate(() => { const E = MAPA.editor.E; E.painel = 'comodo'; MAPA.editor.pinta(); });
   if (CEL && !(await p.isVisible('#mzProp'))) await toca('#mzAba');
-  const sim = p.locator('#mzProp .mzCampo', { hasText: '2º andar' }).locator('button');
-  await sim.scrollIntoViewIfNeeded(); await (CEL ? sim.tap() : sim.click());
-  await p.waitForTimeout(500);
-  await foto('05-segundo-andar');
-  const st = await p.evaluate(() => { const E = MAPA.editor.E; return { n: E.j.salas.length, portas: E.j.portas.length, andar: !!E.j.salas[E.sala].andar, ini: E.j.salas[E.j.inicio].nome, er: E.erros.map((e) => e.nivel + ': ' + e.msg) }; });
-  ok(st.n === 5 && st.portas === 4 && st.andar && st.ini === 'BAR', 'cômodo pronto, cômodo do zero e 2º andar: ' + JSON.stringify(st));
+  const bt = async (t) => { const l = p.locator('#mzProp button', { hasText: t }).first(); await l.scrollIntoViewIfNeeded(); await (CEL ? l.tap() : l.click()); await p.waitForTimeout(250); };
+  await bt('+ ANDAR');
+  await foto('05-andar-novo');
+  const st = await p.evaluate(() => { const E = MAPA.editor.E, s = E.j.salas[E.sala]; return { n: E.j.salas.length, portas: E.j.portas.length, piso: s.itens.filter((o) => o.k === 'piso').length, esc: MAPA.escadas(s).filter((e) => e.chega).length, ini: E.j.salas[E.j.inicio].nome, er: E.erros.map((e) => e.nivel + ': ' + e.msg) }; });
+  ok(st.n === 5 && st.portas === 4 && st.piso === 1 && st.esc === 1 && st.ini === 'BAR', 'cômodo pronto, cômodo do zero e andar com escada ligada: ' + JSON.stringify(st));
+
+  // andares livres: subir levando o que está em cima, esticar pela ponta, segundo piso em cima do primeiro
+  await p.evaluate(() => { const E = MAPA.editor.E, s = E.j.salas[E.sala], a = s.itens.find((o) => o.k === 'piso'); s.itens.push(MAPA.limpaItem({ k: 'perk', t: 'jug', x: a.x, y: a.y }, s.w)); MAPA.editor.refaz(); document.getElementById('mzScr').classList.remove('comProp'); MAPA.editor.ver(E.sala, 1); });
+  await p.waitForTimeout(300);
+  const peg = () => p.evaluate(() => { const E = MAPA.editor.E, s = E.j.salas[E.sala], x0 = E.mm.rooms[E.sala].x0, f = (k) => JSON.parse(JSON.stringify(s.itens.find((o) => o.k === k) || null)); return { x0, piso: f('piso'), esc: f('escada'), perk: f('perk'), w: s.w, ok: MAPA.escadas(s).every((e) => e.chega) }; });
+  const arrasta = async (a, z) => { // no celular é um dedo só: os eventos de toque vão direto para a tela do mapa
+    const [x0, y0] = await tela(...a), [x1, y1] = await tela(...z);
+    if (!CEL) { await p.mouse.move(x0, y0); await p.mouse.down(); await p.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, { steps: 4 }); await p.mouse.move(x1, y1, { steps: 4 }); await p.waitForTimeout(60); await p.mouse.up(); }
+    else { const c = await ctx.newCDPSession(p), t = (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }); await t('touchStart', x0, y0); for (let i = 1; i <= 6; i++) await t('touchMove', x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * i / 6); await t('touchEnd'); }
+    await p.waitForTimeout(200);
+  };
+  let q0 = await peg();
+  await arrasta([q0.x0 + q0.piso.x + 80, q0.piso.y + 5], [q0.x0 + q0.piso.x + 80, q0.piso.y + 45]);
+  let q1 = await peg();
+  ok(Math.abs(q1.piso.y - q0.piso.y - 40) <= 4 && q1.perk.y === q1.piso.y && q1.esc.y === q1.piso.y && q1.ok, 'arrastar o andar muda a altura e leva máquina e escada junto (' + q0.piso.y + ' -> ' + q1.piso.y + ')');
+  await arrasta([q1.x0 + q1.piso.x + q1.piso.w / 2, q1.piso.y + 5], [q1.x0 + q1.piso.x + q1.piso.w / 2 - 60, q1.piso.y + 5]);
+  let q2 = await peg();
+  ok(Math.abs(q2.piso.w - q1.piso.w + 60) <= 4 && Math.abs(q2.piso.x - q2.piso.w / 2 - (q1.piso.x - q1.piso.w / 2)) <= 1, 'puxar a ponta estica só daquele lado (' + q1.piso.w + ' -> ' + q2.piso.w + ')');
+  await foto('05b-andar-ajustado');
+  await p.keyboard.press('Control+z'); await p.keyboard.press('Control+z'); await p.waitForTimeout(100);
+  const q3 = await peg();
+  ok(q3.piso.y === q0.piso.y && q3.piso.w === q0.piso.w, 'desfazer volta altura e largura');
+
+  // LED: pontas em alturas diferentes, fio até o teto, encaixe desligado
+  const led = await p.evaluate(() => { const E = MAPA.editor.E, s = E.j.salas[E.sala]; s.itens.push(MAPA.limpaItem({ k: 'obj', t: 'led', x: s.w - 150, y: 130, w: 160, fio: 'fio' }, s.w)); E.sel = { k: 'item', s: E.sala, i: s.itens.length - 1 }; E.painel = 'peca'; MAPA.editor.refaz(); MAPA.editor.pinta(1); return { x: E.mm.rooms[E.sala].x0 + s.w - 150, luz: E.mm.lights.length }; });
+  await p.waitForTimeout(150);
+  await arrasta([led.x + 80, 130], [led.x + 110, 170]);
+  const l1 = await p.evaluate(() => { const E = MAPA.editor.E; return E.j.salas[E.sala].itens.slice(-1)[0]; });
+  ok(Math.abs(l1.dy - 40) <= 4 && Math.abs(l1.w - 190) <= 4 && l1.fio === 'fio', 'ponta do LED solta: ' + JSON.stringify([l1.w, l1.dy, l1.fio]));
+  await arrasta([led.x - 80 + l1.w / 2, 130 + l1.dy / 2], [led.x - 80 + l1.w / 2, 130 + l1.dy / 2 + 30]);
+  ok(await p.evaluate(() => { const E = MAPA.editor.E; return Math.abs(E.j.salas[E.sala].itens.slice(-1)[0].bar - 30) <= 4; }), 'puxar o meio dá barriga no LED');
+  await foto('05c-led');
+  // copiar aqui, colar no vizinho; cômodo guardado aparece na lista; mapa comprido
+  const cop = await p.evaluate(() => { const Ed = MAPA.editor, E = Ed.E, n = E.j.salas[1].itens.length; Ed.copia(); E.passa = { dentro: true, x: E.mm.rooms[1].x0 + 200, y: 120 }; Ed.cola(); const r = E.j.salas[1].itens.length === n + 1 && E.j.salas[1].itens[n].t === 'led'; document.getElementById('mzDes').click(); return r; });
+  ok(cop, 'copiar de um cômodo e colar em outro');
+  const meu = await p.evaluate(async () => { const E = MAPA.editor.E; E.painel = 'comodo'; MAPA.editor.pinta(); [...document.querySelectorAll('#mzProp button')].find((b) => b.textContent === 'GUARDAR CÔMODO').click(); await new Promise((r) => setTimeout(r, 50)); return MAPA.MEUS.le().length === 1 && /MEUS CÔMODOS/.test(document.getElementById('mzLista').textContent); });
+  ok(meu, 'guardar cômodo para usar em outro mapa');
+  // mapa da versão antiga abre igual: 2º andar vira piso e escada, e quem estava em cima continua em cima
+  // peça em qualquer andar ou no ar, e a física que derruba quando a partida começa
+  const fis = await p.evaluate(() => {
+    const O = (t, x, y, e) => Object.assign({ k: 'obj', t, x, y }, e), j = MAPA.limpa({ qzmapa: 2, visual: 'adega', salas: [{ nome: 'A', w: 900, itens: [{ k: 'saida', x: 850 }, { k: 'piso', x: 320, y: 196, w: 560 }, { k: 'escada', x: 670, y: 196, w: 140, lado: 'esq' }, { k: 'perk', t: 'jug', x: 90, y: 150 }, { k: 'geladeira', x: 170, y: 170 }, { k: 'loja', x: 300, y: 180 }, { k: 'expl', t: 'gas', x: 520, y: 120 }, O('bancada', 400, 250), O('tv', 400, 215), O('sofa', 480, 150), O('sofa', 200, 230, { fis: 0 }), O('quadro', 440, 120, { fis: 1 })] }, { nome: 'B', w: 500, itens: [{ k: 'saida', x: 90 }] }] });
+    const m = MAPA.compila(j), t = MAPA.compila(j, 1), s = JSON.stringify(j), v = JSON.stringify(MAPA.limpa(JSON.parse(s))) === s;
+    return { perk: m.perks[0].y, box: m.box.y, loja: m.stallSpots[0].y, gas: m.dynp[0].y, sol: m.soltos.map((o) => o.k + ' ' + o.pe), presa: MAPA.pousos(j.salas[0]).size, tela: t.perks[0].y, v };
+  });
+  ok(fis.perk === 196 && fis.box === 196 && fis.loja === 196 && fis.gas === 196 && fis.tela === 150 && fis.v, 'perk, geladeira, loja e galão caem no andar de cima ' + JSON.stringify(fis));
+  ok(fis.sol.join() === 'perk 196,obj 322,obj 292,obj 196,obj 196' && fis.presa === 8, 'móvel solto cai e empilha, móvel preso fica no lugar');
+  const v1 = await p.evaluate(() => { const j = MAPA.limpa({ qzmapa: 1, visual: 'adega', salas: [{ nome: 'A', w: 520, chao: { tipo: 'checker', cor: '#c9c4b8', cor2: '#3a3a40' }, parede: { tipo: 'reboco', rodape: 1 }, andar: { lado: 'dir', larg: 220 }, itens: [{ k: 'perk', t: 'jug', x: 420, up: 1 }, { k: 'saida', t: 'hole', x: 60 }] }, { fora: 1, chao: { tipo: 'dirt', cor: '#8a857c' }, itens: [] }] }), m = MAPA.compila(j); return j.qzmapa === 2 && m.perks[0].y === 196 && m.rooms[0].escs.length === 1 && j.salas[1].chao.cor === MAPA.chaoDe('dirt')[2] && j.salas[0].parede.rodape === 32; });
+  ok(v1, 'mapa feito na v29.53 abre igual');
   if (CEL) await toca('#mzAba');
   await toca('#mzZa').catch(() => p.evaluate(() => document.getElementById('mzZa').click())); await p.waitForTimeout(500);
   await foto('06-mapa-inteiro');
@@ -90,7 +137,7 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
     const [d] = await Promise.all([p.waitForEvent('download'), p.locator('.mzJan button.go').click()]);
     arq = path.join(OUT, 'mapa-exportado.json'); await d.saveAs(arq);
     const j = JSON.parse(fs.readFileSync(arq, 'utf8'));
-    ok(j.qzmapa === 1 && j.salas.length === 5, 'arquivo exportado (' + fs.statSync(arq).size + ' bytes)');
+    ok(j.qzmapa === 2 && j.salas.length === 5, 'arquivo exportado (' + fs.statSync(arq).size + ' bytes)');
     await p.click('#mzMaps'); await p.waitForTimeout(300); await foto('08-meus-mapas');
     await p.locator('.mzJan button', { hasText: 'ABRIR ARQUIVO' }).click();
     await p.setInputFiles('#mzArq', arq); await p.waitForTimeout(800);
@@ -101,7 +148,7 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
     const t = [], v = (j) => { try { return MAPA.limpa(j); } catch (e) { return e.message; } };
     t.push(typeof v(null) === 'string', typeof v({ qzmapa: 1, salas: [] }) === 'string', typeof v({ qzmapa: 9, salas: [{}] }) === 'string');
     const x = v({ qzmapa: 1, nome: '<img src=x onerror=alert(1)>', visual: '__proto__', inicio: 99, portas: 'x', salas: [{ base: 'constructor', w: 1e9, nome: '"><script>', itens: [{ k: 'obj', t: 'constructor', x: 5 }, { k: 'obj', t: 'balcao', x: NaN }, { k: 'obj', t: 'neon', x: 1e9, y: -5, txt: '<b>'.repeat(99), cor: 'url(x)' }, { k: 'perk', t: 'toString', x: 50 }, null, 7] }, 5] });
-    t.push(!/[<>"]/.test(x.nome + x.salas[0].nome), x.salas[0].w <= 1000, x.salas[0].base === '', x.salas[0].itens.length === 2, x.salas[0].itens[1].t === '', x.inicio === 1);
+    t.push(!/[<>"]/.test(x.nome + x.salas[0].nome), x.salas[0].w <= MAPA.LIM.wMax, x.salas[0].base === '', x.salas[0].itens.length === 2, x.salas[0].itens[1].t === '', x.inicio === 1);
     MAPA.compila(x);
     return t;
   });
