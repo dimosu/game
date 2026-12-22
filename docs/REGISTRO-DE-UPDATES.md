@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.69 — 2026-12-22 — VAI FALAR COM DEUS igual às outras armas (loja e desenho)
+- Quem: dono (thread "Corrigir VAI FALAR COM DEUS na loja")
+- Status: ABERTO (PR #NN, branch claude/project-thread-v2mqen), esperando ok do dono
+- O que mudou: na LOJA DA QUEBRADA a arma fica apagada e com o preço vermelho enquanto falta dinheiro, como as outras (antes ficava acesa sempre). Desenho refeito no traço da folha de armas: mesmas cores, sem contorno preto, mesmo comprimento das outras pesadas. Vale na loja, na mão, no HUD e no parceiro online. O cano continua girando e avermelhando.
+- Só visual: preço, dano, giro, calor, munição e sons da v29.48 (do amigo) não mudam.
+- Arquivos principais: tools/patches/v29.69-deus-loja.js + tools/patches/v29.69-deus-loja/sprite.js; QA tools/qa/deus-loja.js e checagem nova em tools/qa/multi.js; prints production/qa/evidence/deus-loja-v29.69/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.69, CACHE qz-v29.69 (29.66 granadas, 29.67 efeitos e 29.68 estúdio de armas são de outras threads do dono; se a ordem de publicação mudar, renumerar)
+- Pendências / cuidados: troca o bloco do sprite dentro do módulo DEUS (roda em qualquer ordem com 29.66 a 29.68, depois do v29.48). shopState pode devolver `semGrana: 1` junto com `dis` para o cartão apagar mesmo com o botão travado. O giro e o calor do cano do parceiro não vão pela rede (já era assim). tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.65 — 2026-12-22 — ADEGA DO MARCÃO nova: a primeira fase agora é o mapa que o dono fez no criador
 - Quem: dono (thread "Trocar Adega do Marcão na campanha")
 - Status: NO AR (PR #99, 22/12), publicado com ok do dono
