@@ -29,7 +29,7 @@ fs.mkdirSync(OUT, { recursive: true });
     return { id: m.id, nome: m.name, n: MAPS.length, igual: JSON.stringify(a.salas) === JSON.stringify(m.criador.salas), pecas: n(j.salas) + ' / ' + n(m.criador.salas), perks: m.perks.length, lojas: m.stallSpots.length, armas: m.buys.map((q) => q.w).join(), copia: MAPA.daCampanha('adega').salas.length, erros: MAPA.confere(a).filter((e) => e.nivel !== 'aviso').length };
   }, JS);
   ok(m.id === 'adega' && m.nome === 'ADEGA DO MARCÃO' && m.n === 7 && m.igual && !m.erros, 'primeira fase é o mapa do dono, com todas as peças ' + JSON.stringify(m));
-  ok(m.perks === 9 && m.lojas === 3 && m.armas === 'fiveseven,spas' && m.copia === 4, '9 perks, 3 lojas, as armas que ele escolheu e a cópia no criador');
+  ok(m.perks === 9 && m.lojas === 3 && m.armas === 'shotgun,fiveseven,spas' && m.copia === 4, '9 perks, 3 lojas, a doze na RUA, as armas que ele escolheu e a cópia no criador');
 
   // 2. a campanha mostra e abre
   await p.evaluate(() => { curCamp = 0; buildSelect(); UI.show('select'); });
@@ -66,8 +66,8 @@ fs.mkdirSync(OUT, { recursive: true });
   for (let i = 0; i < 9; i++) { await poe(...await p.evaluate((i) => { const q = M().perks[i]; S.player.perks = {}; return [q.x + 14, q.y]; }, i)); await p.waitForTimeout(250); await usa(); await p.waitForTimeout(150); const g = await p.evaluate((i) => !!S.player.perks[M().perks[i].id] || 'perto: ' + JSON.stringify(S.near && [S.near.t, S.near.pk && S.near.pk.id]), i); if (g === true) nperk++; else console.log('   perk', i, g); }
   ok(nperk === 9, 'as 9 máquinas de perk vendem, inclusive as do 2º andar (' + nperk + ')');
   let narma = 0;
-  for (let i = 0; i < 2; i++) { await poe(await p.evaluate((i) => M().buys[i].x, i), 322); await p.waitForTimeout(250); await usa(); if (await p.evaluate((i) => [].concat(...Object.values(S.player).filter(Array.isArray)).some((w) => w && w.id === M().buys[i].w), i)) narma++; }
-  ok(narma === 2, 'as 2 armas da parede vendem (' + narma + ')');
+  for (let i = 0; i < 3; i++) { await poe(await p.evaluate((i) => M().buys[i].x, i), 322); await p.waitForTimeout(250); await usa(); if (await p.evaluate((i) => [].concat(...Object.values(S.player).filter(Array.isArray)).some((w) => w && w.id === M().buys[i].w), i)) narma++; }
+  ok(narma === 3, 'as 3 armas da parede vendem (' + narma + ')');
   // loja: passa só pelos três lugares que o dono marcou, sem ficar em cima da geladeira
   const lj = await p.evaluate(() => { const m = M(), v = {}; S.stall = null; for (let n = 1; n < 40; n++) { const q = pickStall(n); if (!q) return 'nenhum lugar'; S.stall = q; v[q.x] = m.stallSpots.some((k) => k.x === q.x) ? 1 : 0; } S.stall = null; return v; });
   ok(Object.keys(lj).length === 3 && Object.values(lj).every(Boolean), 'a loja usa os 3 lugares marcados ' + JSON.stringify(lj));
