@@ -27,7 +27,7 @@
 
 ### v29.64 — 2026-12-22 — entradas dos zumbis: borda inteira e o modelo escolhido vale sempre
 - Quem: dono (thread da biblioteca de cenários)
-- Status: ABERTO (PR #NN, branch claude/project-thread-en9d01), esperando ok do dono
+- Status: ABERTO (PR #97, branch claude/project-thread-en9d01), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** nos buracos por onde o zumbi entra (tijolo, porta de aço rasgada e grade rasgada) a parede agora chega até a beira. Antes os cantos ficavam sem parede e os tijolos da borda pareciam flutuar. A borda de tijolo foi redesenhada em fiadas inteiras.
 - No CRIADOR DE MAPAS (só admin): o modelo de entrada escolhido aparece sempre, em qualquer parede e andar. Antes o criador trocava pelo mais parecido com a parede e parecia que a escolha não funcionava. Só "Automática" olha a parede, e o painel diz qual modelo ela pôs. Onde não há parede que segure o modelo, vem um pedaço de parede ou de grade junto. "Porta arrombada" ganhou desenho próprio (era igual ao da janela quebrada).
 - Arquivos principais: tools/patches/v29.64-buraco.js; QA tools/qa/buraco.js [--so=rua-grade,...]; prints production/qa/evidence/buraco-v29.64/
