@@ -29,6 +29,7 @@ const byName = (n) => Object.keys(U).find((k) => U[k].name.toLowerCase() === Str
 const memberOf = (uid) => Object.values(lobbies).find((l) => l.state !== 'closed' && l.members.some((m) => m.uid === uid));
 function E(code) { const e = new Error(code); e.code = code; throw e; }
 const RPC = {
+  studio_is_admin: (uid) => uid === 'alfa' && process.argv.includes('--criador'), // só o anfitrião pode criar mapas
   online_ping(uid, a) {
     online[uid] = { at: Date.now(), state: a.p_state };
     const inv = invites.filter((i) => i.to === uid && i.status === 'pending' && lobbies[i.lobby].state === 'open' && !lobbies[i.lobby].members.some((m) => m.uid === uid))
@@ -216,6 +217,8 @@ async function player(b, uid, size, mobile) {
   await wait(RELAY ? 3000 : 6000);
   const CRIA = flags.includes('--criador');
   if (CRIA) {
+    await A.waitForFunction(() => MAPA.ACESSO.pode(), null, { timeout: 10000 });
+    ok(!(await B.evaluate(() => { MAPA.GUARDA.grava(MAPA.comeco()); const d = document.createElement('div'); MAPA.chips(d, null, () => {}); return MAPA.ACESSO.pode() || d.children.length; })), 'quem não é admin não vê MEUS MAPAS');
     await A.evaluate(() => { const j = MAPA.comeco(); j.nome = 'BECO DO TESTE'; MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
     await A.click('#lbMaps .mzChip');
     await B.waitForFunction(() => $('lbMap').textContent === 'BECO DO TESTE', null, { timeout: 15000 }).catch(() => {});

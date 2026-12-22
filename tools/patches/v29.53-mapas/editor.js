@@ -1,11 +1,12 @@
 /* ==== CRIADOR DE MAPAS v29.53: tela do editor ====
-   Abre pelo botão CRIADOR DE MAPAS do menu (só admin, igual ao Estúdio) ou pelo endereço com ?mapas (qualquer pessoa: o mapa
-   fica só no aparelho dela, não mexe em conta nem em servidor). Usa o MAPA (nucleo.js) para tudo que é regra. */
+   Abre pelo botão CRIADOR DE MAPAS do menu ou pelo endereço com ?mapas, só para quem MAPA.ACESSO.pode() (hoje: admin).
+   Os mapas ficam só no aparelho. Usa o MAPA (nucleo.js) para tudo que é regra. */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id), h = MAPA.el, O = MAPA.O;
   const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
-  const E = { on: 0, j: null, mm: null, sel: null, sala: 0, aba: "salas", painel: "comodo", mao: null, cam: { x: 0, z: 1 }, hist: [], fut: [], erros: [], jogo: 0, arr: null, admin: false, url: /[?&]mapas\b/.test(location.search) };
+  const E = { on: 0, j: null, mm: null, sel: null, sala: 0, aba: "salas", painel: "comodo", mao: null, cam: { x: 0, z: 1 }, hist: [], fut: [], erros: [], jogo: 0, arr: null, pend: 0 };
+  const AC = MAPA.ACESSO;
   const CEL = matchMedia("(max-height:600px),(max-width:980px)");
   let raiz = null, cv = null, cx = null, sujo = 1, raf = 0, guardaT = 0, errT = 0, W = 0, H = 0, DPR = 1;
 
@@ -20,9 +21,18 @@
     E.jogo = 0;
     sujo = 1;
     clearTimeout(guardaT);
-    guardaT = setTimeout(() => { if (!MAPA.GUARDA.grava(E.j)) diz("Sem espaço neste aparelho para guardar. Exporte o arquivo.", 1); }, 500);
+    E.pend = 1;
+    guardaT = setTimeout(guarda, 500);
     clearTimeout(errT);
     errT = setTimeout(checa, leve ? 350 : 60);
+  }
+  /** Grava já o que estiver esperando. Toda saída do mapa atual passa por aqui. Falso se o aparelho não tem espaço. */
+  function guarda() {
+    clearTimeout(guardaT);
+    if (!E.j || !E.pend) return true;
+    if (!MAPA.GUARDA.grava(E.j)) { diz("Sem espaço neste aparelho para guardar. Exporte o arquivo.", 1); return false; }
+    E.pend = 0;
+    return true;
   }
   function checa() { if (!E.on) return; E.erros = MAPA.confere(E.j); pintaErros(); }
   function muda(fn) { foto(); fn(); refaz(); pinta(); }
@@ -37,10 +47,13 @@
   const desfaz = () => volta(E.hist, E.fut), refazer = () => volta(E.fut, E.hist);
   let dizT = 0;
   function diz(t, ruim) { const m = $("mzMsg"); if (!m) return; m.textContent = t; m.className = ruim ? "bad" : ""; clearTimeout(dizT); dizT = setTimeout(() => { m.textContent = ""; }, 5000); }
-  function carrega(j, novo) {
+  function carrega(j, novo, sem) {
+    if (!sem && !guarda()) return false; // sem espaço: não larga um mapa que só existe na tela
     E.j = j; E.hist = []; E.fut = []; E.sel = null; E.sala = j.inicio; E.mao = null;
     refaz(); pinta(); verSala(E.sala, 1);
-    if (novo) MAPA.GUARDA.grava(j);
+    E.pend = novo ? 1 : 0; // abrir um mapa que já está guardado não muda nada nele
+    if (novo) guarda(); else clearTimeout(guardaT);
+    return true;
   }
 
   // ---------------------------------------------------------------- desenho do mapa
@@ -702,22 +715,22 @@
   }
   function fechaJ() { const f = $("mzJ"); if (f) f.remove(); }
   function jMapas() {
-    clearTimeout(guardaT); MAPA.GUARDA.grava(E.j);
+    guarda();
     janela("MEUS MAPAS", (c) => {
       const n = h("div", "mzLinha");
-      n.append(botao("+ MAPA NOVO", () => { fechaJ(); carrega(MAPA.comeco(), 1); diz("Mapa novo: rua, bar e quintal. Mude o que quiser."); }, "go"), botao("ABRIR ARQUIVO", jImporta));
+      n.append(botao("+ MAPA NOVO", () => { fechaJ(); if (carrega(MAPA.comeco(), 1)) diz("Mapa novo: rua, bar e quintal. Mude o que quiser."); }, "go"), botao("ABRIR ARQUIVO", jImporta));
       c.append(n);
       for (const j of MAPA.GUARDA.lista()) {
         const l = h("div", "mzMapa" + (j.id === E.j.id ? " on" : "")), q = h("div");
         q.append(h("b", "", j.nome), h("small", "", j.salas.length + " cômodos · " + new Date(j.t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })));
         const limpo = () => { const k = clone(j); delete k.t; return k; };
-        l.append(q, botao("ABRIR", () => { fechaJ(); carrega(limpo()); }), botao("COPIAR", () => { const k = limpo(); k.id = MAPA.novoId(); k.nome = (k.nome + " 2").slice(0, 28); MAPA.GUARDA.grava(k); jMapas(); }));
-        const x = botao("APAGAR", () => { if (x.dataset.ok) { MAPA.GUARDA.apaga(j.id); if (j.id === E.j.id) { const r = MAPA.GUARDA.lista()[0]; if (r) delete r.t; carrega(r || MAPA.comeco(), 1); } jMapas(); } else { x.dataset.ok = 1; x.textContent = "APAGAR MESMO?"; } }, "bad");
+        l.append(q, botao("ABRIR", () => { fechaJ(); carrega(limpo()); }), botao("COPIAR", () => { const k = limpo(); k.id = MAPA.novoId(); k.nome = (k.nome + " 2").slice(0, 28); if (!MAPA.GUARDA.grava(k)) { fechaJ(); return diz("Sem espaço neste aparelho para copiar. Apague um mapa antigo.", 1); } jMapas(); }));
+        const x = botao("APAGAR", () => { if (x.dataset.ok) { MAPA.GUARDA.apaga(j.id); if (j.id === E.j.id) { const r = MAPA.GUARDA.lista()[0]; if (r) delete r.t; carrega(r || MAPA.comeco(), 1, 1); } jMapas(); } else { x.dataset.ok = 1; x.textContent = "APAGAR MESMO?"; } }, "bad");
         l.append(x); c.append(l);
       }
       c.append(h("h4", "", "COMEÇAR DE UM MAPA DO JOGO"));
       const g = h("div", "mzLinha");
-      for (const v of MAPA.VIS) g.append(botao(v.nome, () => { fechaJ(); carrega(MAPA.daCampanha(v.id), 1); diz("Cópia de " + v.nome + ". O mapa original não muda."); }));
+      for (const v of MAPA.VIS) g.append(botao(v.nome, () => { fechaJ(); if (carrega(MAPA.daCampanha(v.id), 1)) diz("Cópia de " + v.nome + ". O mapa original não muda."); }));
       c.append(g);
     });
   }
@@ -741,10 +754,14 @@
     });
   }
   function importa(t) {
-    let j;
-    try { j = MAPA.limpa(JSON.parse(t)); } catch (e) { return diz(e instanceof SyntaxError ? "Esse arquivo não é um mapa válido." : e.message, 1); }
+    let j, fora = 0;
+    try {
+      const b = JSON.parse(t), conta = (q) => q.salas.reduce((n, s) => n + (s && Array.isArray(s.itens) ? s.itens.length : 0), 0);
+      j = MAPA.limpa(b); fora = conta(b) - conta(j) + b.salas.length - j.salas.length;
+    } catch (e) { fechaJ(); return diz(e instanceof SyntaxError ? "Esse arquivo não é um mapa válido." : e.message, 1); }
     if (MAPA.GUARDA.le().m[j.id]) j.id = MAPA.novoId(); // não troca um mapa que já está guardado aqui
-    fechaJ(); carrega(j, 1); diz("Mapa aberto: " + j.nome);
+    fechaJ();
+    if (carrega(j, 1)) diz("Mapa aberto: " + j.nome + (fora > 0 ? ". " + fora + (fora > 1 ? " peças deste arquivo não existem" : " peça deste arquivo não existe") + " no jogo e ficaram de fora." : ""), fora > 0);
   }
   const leArquivo = (f) => { if (!f) return; if (f.size > 400000) return diz("Arquivo grande demais para ser um mapa.", 1); f.text().then(importa); };
   function jImporta() {
@@ -760,7 +777,7 @@
   function testar(i) {
     checa();
     if (E.erros.some((e) => e.nivel === "erro")) { E.painel = "erros"; raiz.classList.add("comProp"); pintaPainel(); return diz("Conserte o que está em vermelho antes de testar.", 1); }
-    clearTimeout(guardaT); MAPA.GUARDA.grava(E.j);
+    guarda();
     esconde();
     diz("");
     MAPA.testa(MAPA.limpa(clone(E.j)), { sala: i, volta: abre });
@@ -842,23 +859,37 @@
     if (!INK.ok) { let n = 0; const t = setInterval(() => { if (INK.ok || n++ > 60) { clearInterval(t); MINI.clear(); sujo = 1; if (E.on) pintaPaleta(); } }, 250); }
   }
   function fecha() {
-    clearTimeout(guardaT); MAPA.GUARDA.grava(E.j);
+    if (!guarda() && !E.aviso) { E.aviso = 1; return diz("Sem espaço para guardar este mapa. Exporte antes, ou toque em × de novo para sair e perder.", 1); }
+    E.aviso = 0;
     esconde();
     UI.show("title");
-    try { if (E.url) history.replaceState(null, "", location.pathname); } catch (e) {}
+    try { if (AC.pede) history.replaceState(null, "", location.pathname); } catch (e) {}
   }
   function botaoMenu() {
     let b = $("mzOpen");
-    if (!E.admin && !E.url) { if (b) b.remove(); return; }
+    if (!AC.pode()) { if (b) b.remove(); return; }
     if (b || !$("title")) return;
     b = botao("CRIADOR DE MAPAS", abre); b.id = "mzOpen"; b.title = "Monta um mapa do zero e testa na hora";
     $("title").append(b);
   }
-  // mesma regra do Estúdio: o botão só aparece para admin
-  function admin() { if (!NET.logged) { E.admin = false; return botaoMenu(); } NET.rpc("studio_is_admin", {}).then((v) => { E.admin = v === true; botaoMenu(); }, () => {}); }
+  // o servidor diz quem é admin (mesma regra do Estúdio). Se a rede falhar, pergunta de novo na próxima vez que o menu abrir
+  function admin() {
+    if (!NET.logged) { AC.admin = false; return botaoMenu(); }
+    NET.rpc("studio_is_admin", {}).then((v) => { AC.admin = v === true; botaoMenu(); if (AC.admin) peloEndereco(); }, () => { E.log = null; });
+  }
+  /** Endereço com ?mapas: abre direto, uma vez, quando a arte do menu terminou de carregar e a pessoa pode criar. */
+  let abriu = 0;
+  function peloEndereco() {
+    if (!AC.pede || abriu || !AC.pode()) return;
+    abriu = 1;
+    const t = setInterval(() => { if (document.readyState === "complete" && ARTIMG.noite && ARTIMG.noite.width) { clearInterval(t); setTimeout(() => { if (S.mode === "menu") abre(); }, 300); } }, 200);
+  }
+  // fechou a aba ou trocou de app no celular: grava antes de sumir
+  window.addEventListener("pagehide", guarda);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) guarda(); });
   const show = UI.show;
   UI.show = function (id) { const r = show.apply(this, arguments); if (id === "title" && !E.on) { if (NET.logged !== E.log) { E.log = NET.logged; admin(); } else botaoMenu(); } return r; };
   setTimeout(() => { E.log = NET.logged; admin(); }, 1500);
-  if (E.url) { const t = setInterval(() => { if (document.readyState === "complete" && ARTIMG.noite && ARTIMG.noite.width) { clearInterval(t); setTimeout(abre, 300); } }, 200); }
+  peloEndereco();
   MAPA.editor = { E, abre, fecha, testar, importa, poe, refaz, pinta };
 })();

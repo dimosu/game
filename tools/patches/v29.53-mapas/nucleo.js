@@ -7,6 +7,15 @@
    x de todo item é o CENTRO dele, medido da parede esquerda do cômodo. y é o pé (chão) ou o topo (coisa de parede). */
 const MAPA = window.MAPA = (() => {
   const VERSAO = 1, ID = "criador", LIM = { salas: 12, itens: 70, wMin: 320, wMax: 1000 };
+  /** Quem pode criar mapas. É a única chave: menu, endereço com ?mapas e MEUS MAPAS da sala online perguntam a ACESSO.pode().
+      Hoje "admin" (o servidor diz quem é, igual ao Estúdio). Para abrir para todo mundo um dia: regra "todos".
+      Jogar um mapa recebido na sala não depende disto. No computador de quem programa (localhost) o ?mapas abre sem conta, para os testes. */
+  const ACESSO = {
+    regra: "admin", admin: false,
+    pede: /[?&]mapas\b/.test(location.search),
+    local: /^(localhost|127\.0\.0\.1)$/.test(location.hostname),
+    pode() { return this.regra === "todos" || this.admin || (this.local && this.pede); }
+  };
   const PULO = 66; // altura que o jogador alcança num pulo (o teto físico é 74)
   const ANDARLIVRE = 150; // comprimento da escada do 2º andar
   const cor1 = (v, d) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : d;
@@ -230,6 +239,7 @@ const MAPA = window.MAPA = (() => {
     return o;
   }
   function limpa(j) {
+    if (j && typeof j === "object" && Number.isInteger(j.qzmapa) && j.qzmapa > VERSAO) throw new Error("Este mapa foi feito numa versão mais nova do jogo. Atualize o jogo para abrir.");
     if (!j || typeof j !== "object" || j.qzmapa !== VERSAO) throw new Error("Este arquivo não é um mapa do criador do Quebrada Z.");
     if (!Array.isArray(j.salas) || !j.salas.length) throw new Error("O mapa não tem nenhum cômodo.");
     const salas = j.salas.slice(0, LIM.salas).map(limpaSala), pt = Array.isArray(j.pontas) ? j.pontas : [], vis = VIS.map((v) => v.id);
@@ -659,14 +669,20 @@ const MAPA = window.MAPA = (() => {
   // ---------------------------------------------------------------- mapas guardados neste aparelho
   const CHAVE = "qz_mapas";
   const GUARDA = {
-    le() { try { const o = JSON.parse(localStorage.getItem(CHAVE) || "{}"); return o && o.m && typeof o.m === "object" ? o : { cur: "", m: {} }; } catch (e) { return { cur: "", m: {} }; } },
+    le() {
+      let t = null;
+      try { t = localStorage.getItem(CHAVE); const o = JSON.parse(t || "{}"); if (o && o.m && typeof o.m === "object") return o; if (!t) return { cur: "", m: {} }; } catch (e) {}
+      // gravação estragada: guarda uma cópia antes que o próximo mapa salvo passe por cima
+      try { if (t && !localStorage.getItem(CHAVE + "_ruim")) localStorage.setItem(CHAVE + "_ruim", t); } catch (e) {}
+      return { cur: "", m: {} };
+    },
     lista() { const o = this.le(); return Object.values(o.m).map((j) => { try { return Object.assign(limpa(j), { t: j.t || 0 }); } catch (e) { return null; } }).filter(Boolean).sort((a, b) => b.t - a.t); },
     grava(j) { const o = this.le(); o.m[j.id] = Object.assign({}, j, { t: Date.now() }); o.cur = j.id; try { localStorage.setItem(CHAVE, JSON.stringify(o)); return true; } catch (e) { return false; } },
     apaga(id) { const o = this.le(); delete o.m[id]; if (o.cur === id) o.cur = ""; try { localStorage.setItem(CHAVE, JSON.stringify(o)); } catch (e) {} }
   };
   /** Botões "MEUS MAPAS" da sala online (só quem é anfitrião e tem mapa guardado). */
   function chips(caixa, atual, escolhe) {
-    const L = GUARDA.lista();
+    const L = ACESSO.pode() ? GUARDA.lista() : [];
     if (!L.length) return;
     caixa.append(el("small", "mzChipT", "MEUS MAPAS"));
     for (const j of L.slice(0, 12)) {
@@ -678,7 +694,7 @@ const MAPA = window.MAPA = (() => {
     }
   }
 
-  return { ID, LIM, PULO, VIS, FUNDOS, CHAO_D, CHAO_F, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, CATS, O, PRONTOS, GUARDA, ST,
+  return { ID, LIM, PULO, VIS, FUNDOS, CHAO_D, CHAO_F, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, CATS, O, PRONTOS, GUARDA, ACESSO, ST,
     limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, instala, quadro, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
     areaCima, escadaDe, pisos, peDaPlat, figObj, topoObj, poeObj, poePlat, poeLuz, recorta, ordem, el, set soBase(v) { soBase = v; } };
 })();

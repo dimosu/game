@@ -107,6 +107,26 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   });
   ok(mau.every(Boolean), 'arquivo estragado é recusado ou limpo ' + JSON.stringify(mau));
 
+  // versão mais nova, peça desconhecida, gravação estragada e aparelho sem espaço
+  const seg = await p.evaluate(() => {
+    const R = {}, Ed = MAPA.editor, msg = () => document.getElementById('mzMsg').textContent, lixo = MAPA.comeco();
+    try { MAPA.limpa({ qzmapa: 99, salas: [{}] }); } catch (e) { R.nova = /versão mais nova/.test(e.message); }
+    const volta = JSON.stringify(Ed.E.j);
+    lixo.salas[0].itens.push({ k: 'obj', t: 'nao-existe', x: 90 });
+    Ed.importa(JSON.stringify(lixo)); R.fora = /1 peça deste arquivo/.test(msg());
+    Ed.importa('{estragado'); R.ruim = /não é um mapa/.test(msg());
+    Ed.importa(volta); const id = Ed.E.j.id;
+    // mexe e abre outro mapa na mesma hora: a mudança não pode se perder
+    Ed.E.j.nome = 'MUDEI AGORA'; Ed.refaz(); Ed.importa(volta); R.ultima = MAPA.GUARDA.le().m[id].nome === 'MUDEI AGORA';
+    Ed.E.j.nome = 'FECHEI A ABA'; Ed.refaz(); window.dispatchEvent(new Event('pagehide')); R.aba = MAPA.GUARDA.le().m[Ed.E.j.id].nome === 'FECHEI A ABA';
+    const set = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new Error('cheio'); };
+    const aqui = Ed.E.j.id; Ed.refaz(); Ed.importa(volta); R.cheio = Ed.E.j.id === aqui && /Sem espaço/.test(msg());
+    Ed.fecha(); R.naoSai = Ed.E.on === 1; Storage.prototype.setItem = set;
+    const bom = localStorage.getItem('qz_mapas'); localStorage.setItem('qz_mapas', '{"m":'); MAPA.GUARDA.lista(); R.copia = localStorage.getItem('qz_mapas_ruim') === '{"m":'; localStorage.setItem('qz_mapas', bom); localStorage.removeItem('qz_mapas_ruim');
+    Ed.refaz(); return R;
+  });
+  ok(Object.values(seg).length === 8 && Object.values(seg).every(Boolean), 'nada se perde e os avisos aparecem ' + JSON.stringify(seg));
+
   // testar jogando
   const antes = await p.evaluate(() => { SAVE.save(); return JSON.stringify(SAVE.d); }), disco = await p.evaluate(() => localStorage.getItem('qz_save'));
   await toca('#mzJoga');
@@ -138,6 +158,25 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   await p.evaluate(() => { S.mi = 0; S.period = 'dia'; startGame(); });
   await p.waitForTimeout(1500);
   ok(await p.evaluate(() => S.mode === 'play' && MAPS[S.mi].id === 'adega' && !MAPA_ON && !document.getElementById('mzTeste')), 'mapa da campanha continua normal depois');
+  // no endereço oficial: ?mapas não abre para quem não é admin, e abre para admin
+  for (const adm of [false, true]) {
+    const c2 = await b.newContext({ viewport: { width: 1366, height: 768 } });
+    await c2.addInitScript(() => { try { navigator.serviceWorker.register = () => Promise.reject(); } catch (e) {} });
+    await c2.route('**/*', (r) => {
+      const u = new URL(r.request().url()), n = u.pathname.replace(/^\/game/, '') || '/', f = n === '/' ? HTML : path.join(ROOT, decodeURIComponent(n));
+      if (u.hostname !== 'quebradaz.github.io') return r.fulfill({ status: 404, body: '' });
+      return fs.existsSync(f) && fs.statSync(f).isFile() ? r.fulfill({ body: fs.readFileSync(f), contentType: TIPO[path.extname(f)] }) : r.fulfill({ status: 404, body: '' });
+    });
+    const q = await c2.newPage();
+    q.on('pageerror', (e) => errs.push('oficial: ' + e.message));
+    await q.goto('https://quebradaz.github.io/game/?mapas', { waitUntil: 'load' });
+    await q.waitForFunction(() => window.MAPA && MAPA.editor && S.mode === 'menu', null, { timeout: 30000 });
+    if (adm) await q.evaluate(() => { Object.defineProperty(NET, 'logged', { get: () => true, configurable: true }); const o = NET.rpc; NET.rpc = (f, a) => f === 'studio_is_admin' ? Promise.resolve(true) : o(f, a); UI.show('title'); });
+    await q.waitForTimeout(4000);
+    const v = await q.evaluate(() => ({ on: MAPA.editor.E.on, b: !!document.getElementById('mzOpen'), pode: MAPA.ACESSO.pode() }));
+    ok(adm ? v.on && v.pode : !v.on && !v.b && !v.pode, (adm ? 'admin abre' : 'quem não é admin não abre') + ' pelo endereço oficial ' + JSON.stringify(v));
+    await c2.close();
+  }
   ok(!errs.length, 'sem erro de JavaScript (' + errs.length + ')');
   await b.close();
   console.log(bad ? bad + ' FALHA(S)' : 'TUDO OK');
