@@ -1,8 +1,9 @@
 // v29.57: todos os lotes que faltavam da biblioteca de cenários, no criador de mapas (só admin).
 // Fundos por cômodo com janela própria, interiores, adega, fluxo, esporte, peças que se mexem e os Setores 02, 03 e 04.
-// Os 7 mapas da campanha não mudam: tudo entra só em mapa do criador.
-// Código em tools/patches/v29.57-lotes/ (fundo.js: fundos e céu; fundo-tela.js: a janela FUNDO; pecas-*.js: as peças; setores2.js: setores).
-// Uso: node tools/patches/v29.57-lotes.js index.html [versão-nova]   (roda depois do v29.55-cenarios.js)
+// Peças, fundos e setores entram só em mapa do criador. O zumbi que vem andando do fundo vale também para os 7 mapas da campanha.
+// Código em tools/patches/v29.57-lotes/ (fundo.js: fundos e céu; fundo-tela.js: a janela FUNDO; pecas-*.js: as peças; setores2.js: setores;
+// saidas.js: por onde e como o zumbi chega; texto.js: placa que cresce com a escrita; base2.js: pincéis e peças que se mexem).
+// Uso: node tools/patches/v29.57-lotes.js index.html [versão-nova]   (roda depois do v29.56-vida.js)
 const fs = require('fs'), path = require('path');
 const F = process.argv[2], V = process.argv[3] || '29.57', DIR = path.join(__dirname, 'v29.57-lotes');
 let s = fs.readFileSync(F, 'utf8');

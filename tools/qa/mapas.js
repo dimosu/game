@@ -32,7 +32,7 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   await p.waitForFunction(() => window.MAPA && MAPA.editor.E.on && INK.ok, null, { timeout: 30000 });
   await p.waitForTimeout(1500);
   await foto('01-editor');
-  ok(await p.evaluate(() => MAPA.editor.E.erros.length === 0), 'mapa inicial abre sem erro nem aviso');
+  ok(await p.evaluate(() => MAPA.editor.E.erros.every((e) => e.nivel === 'falta')), 'mapa inicial abre sem erro nem aviso, só com o que falta para o mínimo');
 
   // cada mapa da campanha vira cópia editável que o jogo monta
   const camp = await p.evaluate(() => MAPA.VIS.map((v) => { const j = MAPA.daCampanha(v.id); return [v.id, MAPA.confere(j).filter((e) => e.nivel === 'erro').length, JSON.stringify(MAPA.limpa(j)) === JSON.stringify(j)]; }));

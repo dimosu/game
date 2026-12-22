@@ -27,13 +27,24 @@
 
 ### v29.57 — 2026-12-22 — criador de mapas: interiores, adega, fluxo, esporte, fundos e zumbi vindo do fundo
 - Quem: dono (thread da biblioteca de cenários)
-- Status: ABERTO (PR #NN, branch claude/project-thread-en9d01), esperando ok do dono
+- Status: ABERTO (PR #93, branch claude/project-thread-en9d01), esperando ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só admin), 139 peças novas em 9 abas (SALA, COZINHA, QUARTO, BANHEIRO E ÁREA, ADEGA, FLUXO E SOM, CARROS E MOTOS, ESPORTE E LAZER, MOVIMENTO), todas em 4 estados; as de MOVIMENTO se mexem na partida (fogo, fumaça, laser, varal, neblina). 21 cômodos prontos e Setores 01 a 04, cada um com 3 lojas ou mais e os 9 perks. FUNDO editável por cômodo: 28 prontos, 3 planos, neblina, cor, itens soltos e 9 céus. Placas e letreiros crescem com a escrita (antes o texto vazava para fora).
 - **Vale para todos os jogadores:** nos 7 mapas da campanha e no online o zumbi vem andando do fundo do cenário até a saída (1,5 s), em vez de aparecer transparente no buraco. Onde a parede é grade, a saída virou rasgo na grade, portão ou cerca caída (pátio do lava-rápido, quadra, campinho).
 - Arquivos principais: tools/patches/v29.57-lotes.js + tools/patches/v29.57-lotes/ (saidas.js = SAI, fundo.js e fundo-tela.js = FUNDO, texto.js = TXT, base2.js, pecas-*.js, setores2.js); docs/BIBLIOTECA-DE-CENARIOS.md; assets/cenarios/ (968 PNG, o jogo não lê); QA tools/qa/cenarios.js [--celular] e tools/qa/multi.js --criador; prints production/qa/evidence/lotes-v29.57/
 - SQL: nenhum
 - Versão: QZ_VERSION 29.57, CACHE qz-v29.57
-- Pendências / cuidados: o patch roda em cima da main (29.55) e também em cima da v29.56 (PR #92), testado nos dois. Se a #92 publicar antes, refazer o index.html rodando este patch sobre a main nova. Campos novos no mapa: `fd` (fundo do cômodo) e `ceu` (mapa). Zumbi chegando tem z.emerge > 0 e fica atrás da parede; a entrada dos chefes e a queda do telhado não mudaram. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade. A v29.58 (profundidade e simetria) é da thread do criador de mapas.
+- Pendências / cuidados: o patch roda depois do v29.56-vida.js. Campos novos no mapa: `fd` (fundo do cômodo) e `ceu` (mapa). Zumbi chegando tem z.emerge > 0 e fica atrás da parede; a entrada dos chefes e a queda do telhado não mudaram. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade. A v29.58 (profundidade e simetria) é da thread do criador de mapas.
+
+### v29.56 — 2026-12-22 — criador de mapas: seis novidades e mínimo de todo mapa
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: NO AR (PR #92, merge c4cb147, 22/12), publicado com ok do dono
+- O que mudou: no CRIADOR DE MAPAS (só admin): 1) botão VÁRIAS (ou Shift) escolhe várias peças e move, copia e apaga juntas; 2) LED, neon e luzinhas piscam, trocam de cor, correm ou seguem a música (no máximo 2,6 vezes por segundo, por segurança); 3) ZUMBIS E CHEFES do mapa: quais vêm, quantos, vida, velocidade, onda do primeiro chefe, intervalo e última onda; 4) interruptor, botão e alavanca que apagam a luz do cômodo ou do mapa, ou abrem uma porta trancada (que não se compra); 5) peças que o jogador empurra, chuta ou quebra (soco, tiro, explosão); 6) clima fixo, neblina e som de fundo por cômodo.
+- **Mínimo de todo mapa (decisão do dono): 3 lugares de loja e todos os 9 perks.** O editor mostra FALTA PÔR e tem o botão PÔR O QUE FALTA; dá para testar sem, mas `tools/mapas/validar.js` não aprova.
+- Os 7 mapas da campanha não mudam.
+- Arquivos principais: tools/patches/v29.56-vida.js + tools/patches/v29.56-vida/ (vida.js = window.MAPA.VIDA; mudancas.diff = trocas no index, cada trecho aplicado por texto exato e único); QA tools/qa/mapas-extra.js [--celular] [--so=grupo,luz,ondas,chave,mexe,minimo,clima] e tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.56/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.56, CACHE qz-v29.56
+- Pendências / cuidados: campos novos (todos passam por MAPA.limpa e vão na rede com o mapa): peça `anim`, `vel`, `cor2`, `mec`; item `k:"chave"`; porta `id`, `trava`; cômodo `som`, `nev`; mapa `ondas`, `clima`, `neblina`. Mensagem nova na rede "mz": c = interruptor, d = dano na peça, q = quebrou, s = posição de peça empurrada. MAPA.confere tem o nível novo "falta"; `MAPA.completa(j)` põe lojas e perks que faltam. MAPA.VIDA.ondas embrulha zCount, zHP, pickVariant, spawnZombie, bossLevel e startRound só durante o mapa do criador. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
 
 ### v29.55 — 2026-12-22 — biblioteca de cenários da quebrada e Setor 01
 - Quem: dono (thread da biblioteca de cenários)
