@@ -3,7 +3,7 @@
 // da parede e os tijolos da borda ficavam soltos no ar. Agora a viela é pintada numa folha à parte e só depois recortada.
 // Vale para toda saída com esse fundo (buraco no tijolo, porta de aço rasgada, grade rasgada), na campanha e no criador.
 // E o modelo de saída escolhido no criador de mapas aparece sempre: antes SAI.combina trocava pelo mais parecido com a parede.
-// Uso: node tools/patches/v29.64-buraco.js index.html [versão-nova]   (roda depois do v29.61-fundo.js)
+// Uso: node tools/patches/v29.64-buraco.js index.html [versão-nova]   (roda depois do v29.63-luz.js)
 const fs = require('fs'), path = require('path');
 const F = process.argv[2], V = process.argv[3] || '29.64';
 let s = fs.readFileSync(F, 'utf8');
