@@ -302,6 +302,25 @@ async function player(b, uid, size, mobile) {
     for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-vida-' + n + '.png') });
     for (const p of all) await p.evaluate(() => { const p = S.player; [p.x, p.y] = window.__volta; p.gy = p.y; p.plat = null; for (const d of M().doors) delete S.opened[d.id]; });
   }
+  // v29.65: a Adega da campanha é um mapa do criador: igual nos dois, mas valendo (moeda, XP e recorde)
+  if (!CRIA && !OLD) {
+    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return { q: JSON.stringify([m.id, m.name, m.w, m.criador && m.criador.salas.length, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.doors.map((d) => d.price), m.stallSpots, S.stall && [S.stall.x, S.stall.room], m.plats.map((q) => [q.x1, q.x2, q.y]), m.spawns.map((q) => [q.x, q.y]), m.dynp.map((o) => [o.x, o.y]), S.period]), vale: !MAPA_ON }; })));
+    ok(m[0].q === m[1].q && /^\["adega","ADEGA DO MARC.O",3\d\d\d,4,/.test(m[0].q), 'Adega nova igual nos dois: perks, armas, loja, geladeira, portas, andares e saídas');
+    ok(m[0].vale && m[1].vale && calls.start_run === 2, 'partida na Adega nova conta para os dois (' + calls.start_run + ' partidas abertas no servidor)');
+    // convidado abre a porta do bar e o anfitrião vê aberta; cada um num andar
+    await B.evaluate(() => { const d = M().doors[0], p = S.player; p.cash = 5000; p.x = d.x - 26; });
+    await wait(500);
+    for (let i = 0; i < 2; i++) { await B.evaluate(() => { nearInteract(); const n = S.near; if (n && window.INSP && INSP.precisa(n)) INSP.abre(n); S.input.actEdge = true; if (n) doInteract(n); }); await wait(900); }
+    const dr = await Promise.all(all.map((p) => p.evaluate(() => !!S.opened[M().doors[0].id])));
+    ok(dr[0] && dr[1], 'convidado compra a porta do bar e ela abre nos dois ' + dr);
+    await B.evaluate(() => { const r = M().rooms[1], p = S.player; p.x = r.x0 + 700; p.y = p.gy = 188; p.vy = 0; p.plat = null; });
+    await A.evaluate(() => { const r = M().rooms[1], p = S.player; p.x = r.x0 + 560; });
+    await wait(1500);
+    const an = await A.evaluate(() => { const b = S.bots[0], r = M().rooms[1]; return [Math.round(b.x - r.x0), Math.round(b.y)]; });
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'adega-' + n + '.png') });
+    ok(Math.abs(an[0] - 700) < 6 && Math.abs(an[1] - 188) < 3, 'anfitrião vê o convidado no andar de cima do bar ' + an);
+    for (const p of all) await p.evaluate(() => { const p = S.player; p.x = M().start[0]; p.y = p.gy = G0; p.plat = null; });
+  }
   // v29.45: skin de arma de cada um chega no outro (mensagem "wsk") e o parceiro é desenhado com a dele
   await A.evaluate(() => { SAVE.d.wsk = (SAVE.d.wsk || []).concat('wsk_rifle_pente-duplo'); SAVE.d.weq.rifle = 'pente-duplo'; ARM.aplicar(); });
   await wait(2500);
