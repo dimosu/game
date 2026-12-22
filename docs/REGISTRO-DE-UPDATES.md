@@ -27,7 +27,7 @@
 
 ### v29.63 — 2026-12-22 — criador de mapas: hub de iluminação, camadas, tamanho livre e fogo que cai
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: ABERTO (PR #98, branch claude/project-thread-5sib10), esperando ok do dono
+- Status: NO AR (PR #98, 22/12), publicado com ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só admin): 1) TAMANHO: toda peça estica pelos lados, topo, base ou canto (20% a 400%); poste e placa crescem só no meio, sem deformar. 2) HUB DE LUZ (aba LUZ): 17 tipos (refletor, canhão, pendente, janela de lua, vela, giroflex, globo, laser...), 15 climas prontos, escuro e cor da sombra por cômodo, e botão LUZ (tecla L) que mostra a luz de verdade enquanto monta. No jogo a luz fica igual à do editor. 3) CAMADAS: 4 camadas (atrás de tudo, normal, na frente das coisas, na frente do personagem) e a aba CAMADAS, uma lista para escolher, arrastar para mudar a ordem e trancar. 4) Fio único no meio ou dois fios. 5) Correções: peça virada que desvirava no teste; arrastar peça para outro cômodo puxava outra junto; o clique agora pega quem aparece na frente (tocar de novo pega a de trás).
 - **Vale para todos os jogadores:** fogo não fica mais no ar. O fogo de molotov, galão e tambor cai até o piso, degrau ou andar embaixo de cada labareda e queima (e machuca) ali. No criador, fogo e vela sempre descem até o chão, andar ou tampo de móvel.
 - Os 7 mapas da campanha não mudam.
