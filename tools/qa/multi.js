@@ -222,8 +222,10 @@ async function player(b, uid, size, mobile) {
     await A.evaluate(() => { const j = MAPA.comeco(); j.nome = 'BECO DO TESTE';
       // v29.54: sobrado de três pisos e uma sala cheia, para o mapa ir em vários pedaços pela rede
       const it = [{ k: 'piso', x: 150, y: 200, w: 300, grade: 'ferro' }, { k: 'escada', x: 376, y: 200, w: 152, lado: 'esq' }, { k: 'piso', t: 'madeira', x: 90, y: 112, w: 180 }, { k: 'escada', t: 'madeira', x: 235, y: 112, w: 110, lado: 'esq' }, { k: 'saida', t: 'hole', x: 900 }, { k: 'perk', t: 'jug', x: 40, y: 112 }, { k: 'luz', x: 600, y: 180 }, { k: 'obj', t: 'sofa', x: 200, y: 140 }, { k: 'obj', t: 'bancada', x: 700, y: 260 }, { k: 'obj', t: 'tv', x: 700, y: 200 }, { k: 'loja', x: 330, y: 170 }, { k: 'expl', t: 'gas', x: 420, y: 150 }];
+      // v29.55: peças da biblioteca de cenários, cada uma num estado
+      ['a', 'b', 'c', 'd'].forEach((e, i) => it.push({ k: 'obj', t: 'casa-bloco', x: 560 + i * 170, y: 314, w: 150, s: 40 + i, est: e }));
       for (let i = 0; i < 260; i++) it.push({ k: 'obj', t: 'cartaz', x: 480 + (i * 37) % 700, y: 80 + (i * 13) % 90, txt: 'QUEBRADA ' + i });
-      j.salas.push({ nome: 'SOBRADO', w: 1300, chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter' }); MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
+      j.salas.push({ nome: 'SOBRADO', w: 1300, est: 'c', chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter' }); MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
     await A.click('#lbMaps .mzChip');
     await B.waitForFunction(() => $('lbMap').textContent === 'BECO DO TESTE', null, { timeout: 15000 }).catch(() => {});
     await wait(800);
@@ -248,6 +250,8 @@ async function player(b, uid, size, mobile) {
     ok(await A.evaluate(() => MAPA_ON) && await B.evaluate(() => MAPA_ON) && !calls.start_run, 'partida do criador não conta para a conta de ninguém');
     const an = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([JSON.stringify(m.criador).length, m.plats.map((q) => [q.x1, q.x2, q.y, q.s]), m.rooms.map((r) => r.escs.length), m.spawns, m.soltos.map((o) => [o.x, o.y]), m.stallSpots, m.dynp.map((o) => [o.x, o.y])]); })));
     ok(an[0] === an[1] && +an[0].slice(1).split(',')[0] > 20000, 'mapa grande chega inteiro em pedaços, com andares, escadas e peças que caem iguais (' + an[0].slice(1).split(',')[0] + ' caracteres)');
+    const es = await Promise.all(all.map((p) => p.evaluate(() => { const s = M().criador.salas.find((q) => q.nome === 'SOBRADO'); return s.est + ' ' + s.itens.filter((o) => o.t === 'casa-bloco').map((o) => (o.est || 'a') + MAPA.figObj(o).c.toDataURL().length).join(' '); })));
+    ok(es[0] === es[1] && /^c a\d+ b\d+ c\d+ d\d+$/.test(es[0]), 'cenário e estado de cada peça chegam iguais no convidado (' + es[0] + ')');
     // convidado no terceiro piso: o anfitrião vê ele lá em cima
     await B.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 120; p.y = p.gy = 112; p.vy = 0; p.plat = null; });
     await A.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 250; p.y = p.gy = 200; p.vy = 0; p.plat = null; });
