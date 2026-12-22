@@ -25,9 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.64 — 2026-12-22 — entradas dos zumbis: borda inteira e o modelo escolhido vale sempre
+- Quem: dono (thread da biblioteca de cenários)
+- Status: ABERTO (PR #NN, branch claude/project-thread-en9d01), esperando ok do dono
+- O que mudou: **vale para todos os jogadores:** nos buracos por onde o zumbi entra (tijolo, porta de aço rasgada e grade rasgada) a parede agora chega até a beira. Antes os cantos ficavam sem parede e os tijolos da borda pareciam flutuar. A borda de tijolo foi redesenhada em fiadas inteiras.
+- No CRIADOR DE MAPAS (só admin): o modelo de entrada escolhido aparece sempre, em qualquer parede e andar. Antes o criador trocava pelo mais parecido com a parede e parecia que a escolha não funcionava. Só "Automática" olha a parede, e o painel diz qual modelo ela pôs. Onde não há parede que segure o modelo, vem um pedaço de parede ou de grade junto. "Porta arrombada" ganhou desenho próprio (era igual ao da janela quebrada).
+- Arquivos principais: tools/patches/v29.64-buraco.js; QA tools/qa/buraco.js [--so=rua-grade,...]; prints production/qa/evidence/buraco-v29.64/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.64, CACHE qz-v29.64 (a 29.63 é da thread do criador de mapas)
+- Pendências / cuidados: o patch roda depois do patch da v29.62. P.vgrad grava pixels direto e ignora clip: para recortar, pintar numa folha à parte. Mapa já salvo com um modelo que era trocado passa a mostrar o modelo escolhido. `door` do criador vira o look "porta" (entra pelo chão); a campanha não muda de "door". Campo `ap` na saída = pedaço de parede de apoio, calculado no aparelho, não vai pela rede. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.62 — 2026-12-22 — letra do ícone e do popup de compra mais fácil de ler
 - Quem: dono (thread "Refazer HUD de compra e ajustar loja")
-- Status: ABERTO (PR #96, branch claude/project-thread-vdufhy), esperando ok do dono
+- Status: NO AR (PR #96, merge 582d28e, 22/12)
 - O que mudou: o "E" do ícone de inspecionar (v29.59) era letra preta bem grossa sobre amarelo, com sombra, e virava um borrão; o "VER" também estava pesado. Agora a tecla é um quadradinho escuro com borda na cor do objeto e letra branca média, e o texto do lado ficou mais leve. A tecla "APERTE E PRA COMPRAR" do popup aberto ganhou o mesmo desenho.
 - Arquivos principais: tools/patches/v29.62-letra-popup.js + tools/patches/v29.62-letra-popup/letra.css (só CSS); QA tools/qa/inspecionar.js; prints production/qa/evidence/popup-clique-v29.59/letra-antes-depois-v29.62.png
 - SQL: nenhum
