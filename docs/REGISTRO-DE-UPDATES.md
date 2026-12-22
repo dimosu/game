@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.62 — 2026-12-22 — letra do ícone e do popup de compra mais fácil de ler
+- Quem: dono (thread "Refazer HUD de compra e ajustar loja")
+- Status: ABERTO (PR #NN, branch claude/project-thread-vdufhy), esperando ok do dono
+- O que mudou: o "E" do ícone de inspecionar (v29.59) era letra preta bem grossa sobre amarelo, com sombra, e virava um borrão; o "VER" também estava pesado. Agora a tecla é um quadradinho escuro com borda na cor do objeto e letra branca média, e o texto do lado ficou mais leve. A tecla "APERTE E PRA COMPRAR" do popup aberto ganhou o mesmo desenho.
+- Arquivos principais: tools/patches/v29.62-letra-popup.js + tools/patches/v29.62-letra-popup/letra.css (só CSS); QA tools/qa/inspecionar.js; prints production/qa/evidence/popup-clique-v29.59/letra-antes-depois-v29.62.png
+- SQL: nenhum
+- Versão: QZ_VERSION 29.62, CACHE qz-v29.62 (29.63 reservada para a thread do criador de mapas)
+- Pendências / cuidados: roda depois do v29.59-popup-clique.js. Nada vai pela rede.
+
 ### v29.61 — 2026-12-22 — criador de mapas: peças na perspectiva do chão e simetria
 - Quem: dono (thread "Criar editor de mapas do zero")
 - Status: NO AR (PR #94, 22/12), publicado com ok do dono logo depois da v29.60
