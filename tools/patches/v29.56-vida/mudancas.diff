@@ -1,0 +1,924 @@
+--- a/index.html
++++ b/index.html
+@@ -2394,7 +2394,7 @@
+ .mzMeu{display:flex;flex-direction:column;gap:3px;min-width:0}#mzScr .mzMeu>.bad{font-size:11px;padding:2px 4px}
+ .mzLinha{display:flex;flex-wrap:wrap;gap:6px}
+ #mzScr .mzErro{white-space:normal;text-align:left;line-height:1.25;border-left-width:5px}
+-#mzScr .mzErro.erro{border-color:#7a1c28;border-left-color:var(--bad)}#mzScr .mzErro.aviso{border-left-color:#ff9a3a}
++#mzScr .mzErro.erro{border-color:#7a1c28;border-left-color:var(--bad)}#mzScr .mzErro.aviso{border-left-color:#ff9a3a}#mzScr .mzErro.falta{border-color:#7a5a12;border-left-color:#ffd84a}
+ #mzJ{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,4,8,.72)}
+ .mzJan{width:min(620px,94vw);max-height:88vh;overflow-y:auto;background:#15121c;border:2px solid #5a5068;padding:12px 14px;display:flex;flex-direction:column;gap:9px;font-size:15px;box-sizing:border-box}
+ .mzJan p{margin:0;line-height:1.3}.mzJan textarea{height:90px}
+@@ -4729,6 +4729,10 @@
+     toggle(v) {
+       enabled = v;
+     },
++    // v29.56: a luz no ritmo da música lê a força da trilha que está tocando
++    trilhas() {
++      return MUS.T;
++    },
+     // v29.52: o módulo SOM usa o mesmo contexto e os mesmos barramentos (volumes de efeitos/vozes valem para ele)
+     get ctx() {
+       return ac;
+@@ -15695,6 +15699,7 @@
+ }
+ function resetWorld(attract) {
+   S.queda0 = null;
++  S.mz = null;
+   const m = M();
+   ambReset();
+   S.zs = [];
+@@ -16918,6 +16923,7 @@
+       if (pierce-- <= 0) break;
+       mul *= typeof AMMO !== "undefined" ? AMMO.fall(W, ++hitN) : 0.6;
+     }
++    if (M().criador) MAPA.VIDA.tiro(mx, my, dx, dy, stop, st.dmg);
+     for (const o of S.dynp) {
+       if (!o.alive) continue;
+       const t = rayBox(mx, my, dx, dy, o.x, o.y - o.h, o.x + o.w, o.y);
+@@ -17076,6 +17082,7 @@
+   let fisK = false;
+   try {
+     fisK = FIS.chute(p);
++    if (M().criador && MAPA.VIDA.chute(p)) fisK = true;
+   } catch (e) {
+     console.warn("fis", e);
+   }
+@@ -17805,7 +17812,7 @@
+   S.hitStop = Math.max(S.hitStop || 0, v);
+ }
+ function explode(x, y, r, dmg, pd = 20) {
+-  if (M().criador) MAPA.sacode(x, y, r);
++  if (M().criador) { MAPA.sacode(x, y, r); MAPA.VIDA.explode(x, y, r, dmg); }
+   const fo = !!S.fxOnly;
+   try {
+     if (!fo) PORTA.boom(x, y, r);
+@@ -18258,8 +18265,9 @@
+     const d = Math.abs(p.x - ix);
+     if (d < 34) cand({ k: "bar", b }, d);
+   });
++  if (m.criador) MAPA.VIDA.chavePerto(p, cand);
+   for (const d of m.doors) {
+-    if (S.opened[d.id] || !lvl(d.y)) continue;
++    if (S.opened[d.id] || d.trava || !lvl(d.y)) continue;
+     const dd = Math.abs(p.x - d.x);
+     if (dd < 44) cand({ k: "door", d }, dd);
+   }
+@@ -18299,6 +18307,7 @@
+ function promptFor(it) {
+   const p = S.player;
+   if (!it) return "";
++  if (it.k === "chave" || it.k === "trava") { const q = MAPA.VIDA.info(it); return q.top + " \xB7 <b>" + q.main + "</b>"; }
+   if (it.k === "bar") return `Segure a <b>A\xC7\xC3O</b> pra pregar t\xE1bua <b>+R$10</b>`;
+   if (it.k === "revive") return `Segure a <b>A\xC7\xC3O</b> pra levantar <b>${it.b.name}</b>`;
+   if (it.k === "door") return `<b>R$${it.d.price}</b> \xB7 ${it.d.name}`;
+@@ -18323,6 +18332,7 @@
+ function actInfo(it) {
+   const p = S.player;
+   if (!it) return null;
++  if (it.k === "chave" || it.k === "trava") return MAPA.VIDA.info(it);
+   if (it.k === "shop") return S.buyPhase.active && S.stall.open > 0.95 ? { icon: "merchant", top: "MERCADOR MASCARADO", main: "ABRIR A LOJA", price: null } : { icon: "merchant", top: "LOJA FECHADA", main: "ABRE NA PAUSA", price: null };
+   if (it.k === "bar") return { icon: "hammer", top: "BARRICADA", main: "SEGURE PRA PREGAR", price: "+R$10", hold: 1 };
+   if (it.k === "revive") return { icon: "hammer", top: it.b.name + " CAIU \xB7 " + Math.ceil(it.b.down) + " s", main: "SEGURE PRA LEVANTAR", price: null, hold: 1 };
+@@ -18402,6 +18412,7 @@
+     return;
+   }
+   if (held !== "edge") return;
++  if (it.k === "chave" || it.k === "trava") return MAPA.VIDA.usa(it);
+   if (it.k === "item") {
+     takeItem(it.sel);
+     return;
+@@ -19890,6 +19901,7 @@
+       case "say": showSay(who, m.d); break;
+       case "wsk": try { window.ARM && ARM.netSkin && ARM.netSkin(who, m.d); } catch (e) {} break;
+       case "dyn": try { dynIn(m.d, who); } catch (e) { console.warn("dyn", e); } break;
++      case "mz": try { MAPA.VIDA.rede(m.d, who); } catch (e) { console.warn("mapa online", e); } break;
+       case "rdy": pollSoon(); break;
+       case "map": if (!isHost() && m.src == null && from === 0) cmRecebe(m); break;
+       case "mapq": if (isHost() && st.cm) cmManda(from); break;
+@@ -21158,6 +21170,8 @@
+     petSend: (d) => { if (live()) send(-1, { k: "pet", d }, true); },
+     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
+     wskSend: (d) => { if (live()) send(-1, { k: "wsk", d }); },
++    // v29.56: peças, interruptores e quebras do mapa do criador
++    mz(d, solta) { if (live()) send(-1, { k: "mz", d }, solta); },
+     dynKick, dynHitOut, dynLit, dynWait, dynBlew, dynSync,
+     inLobby: () => !!st.id, seed: () => st.match ? st.seed : 0, myName: () => (SAVE.d && SAVE.d.name) || ""
+   };
+@@ -21466,7 +21480,8 @@
+         return dx > -6 && dx < Mw.reach && Math.abs(z.y - p.y) < 34;
+       }).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x)).slice(0, Mw.cleave);
+       const pan = (p.x - S.cam.x) / VW * 2 - 1;
+-      if (tg.length) SFX.melee(Mw.type, pan);
++      const pecaK = M().criador && MAPA.VIDA.golpe(p, Mw.reach, meleeDmg());
++      if (tg.length || pecaK) SFX.melee(Mw.type, pan);
+       for (const z of tg) {
+         if (z.block > 0) {
+           hurtZ(z, meleeDmg() * 0.2, false, "block", p.face);
+@@ -21841,6 +21856,7 @@
+   updateBooms(dt);
+   fxUpdate(dt);
+   updateDynp(dt);
++  if (M().criador) MAPA.VIDA.tique(dt);
+   if (S.lab) labTick(dt);
+   if (ONL.guest()) {
+     for (const z of S.zs) ONL.zTick(z, dt);
+@@ -26544,6 +26560,7 @@
+     st.wx = st.force || (st.beach ? r < 0.4 ? "sand" : r < 0.52 ? "storm" : r < 0.64 ? "rain" : "clear" : r < 0.22 + night ? "rain" : r < 0.36 + night ? "storm" : "clear");
+     // v29.14: o clima segue a agenda da partida (rodada 1 já começa nela, na força toda)
+     st.plan = plan(((S.matchSeed || 3) ^ 0x5bd1e995) + (m && m.id ? m.id.length * 131 : 0), st.beach, night);
++    if (m && m.criador) st.plan = MAPA.VIDA.plano(m) || st.plan;
+     if (!st.force) st.wx = st.plan[1];
+     st.k = st.tk = st.wx === "clear" ? 0 : 1;
+     st.next = null;
+@@ -26887,6 +26904,7 @@
+   drawAmb(g, camX, true);
+   drawMuzzle(g, camX, oy);
+   if (QFX.parallax()) drawFront(g, L, camX);
++  if (m.criador) MAPA.VIDA.nevoa(g, camX);
+   FXV.post(g);
+   if (CUT.on) cutDraw(g);
+   drawPtsPops(g, camX);
+@@ -42948,6 +42966,9 @@
+       }
+       o.acc = RANKS.white.c;
+       o.top = own ? "MUNIÇÃO DA PAREDE" : "ARMA DA PAREDE";
++    } else if (k === "chave" || k === "trava") {
++      o.desc = MAPA.VIDA.desc(it);
++      o.acc = k === "trava" ? "#ff5a4a" : "#c9a02a";
+     } else if (k === "door") {
+       o.desc = "Paga uma vez e a passagem fica aberta pro resto da partida. Mais espaço, mais janelas de zumbi.";
+       o.acc = "#ffb15a";
+@@ -42996,6 +43017,7 @@
+   function anchor(it) {
+     const p = S.player, m = M(), k = it.k;
+     try {
++      if (k === "chave" || k === "trava") return MAPA.VIDA.ponta(it);
+       if (k === "perk") return [it.pk.x + 14, it.pk.y - 96];
+       if (k === "buy") return [it.b.x, (it.b.cy != null ? it.b.cy : it.b.y - 60) - 9];
+       if (k === "door") return [it.d.x, it.d.y - (G0 - DOORTOP) - 10];
+@@ -43059,7 +43081,7 @@
+     const [wx, wy] = anchor(it);
+     const [x, y, W] = toHud(wx, wy);
+     // muda de objeto: o popup nasce de novo em cima dele (animação de saída da máquina)
+-    const same = lastIt && lastIt.k === it.k && (lastIt.pk || lastIt.b || lastIt.d || lastIt.sel) === (it.pk || it.b || it.d || it.sel);
++    const same = lastIt && lastIt.k === it.k && (lastIt.pk || lastIt.b || lastIt.d || lastIt.c || lastIt.sel) === (it.pk || it.b || it.d || it.c || it.sel);
+     if (!same) { fresh = 1; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+     lastIt = it;
+     if (fresh || !pos) pos = [x, y];
+@@ -43378,13 +43400,15 @@
+   // ---------- espaço, ambiente, corpo ----------
+   const AMB = { k: null, src: null, g: null, t: 0, longe: 0 };
+   function ambKey() {
+-    const p = S.player, r = p && room(p.x), out = !r || (r.T && r.T.out);
++    const p = S.player, r = p && room(p.x), out = !r || (r.T && r.T.out), q = r && MAPA.VIDA.som(r);
++    if (q && q[0]) return q[0];
+     if (!out) return "amb_interior";
+     try { if (M().id === "copa" && r && /cp_(orla|praia|volei|calcadao)/.test(r.t)) return "amb_praia"; } catch (e) {}
+     return S.period === "noite" ? "amb_noite" : "amb_dia";
+   }
+   function ambSet(k) {
+     if (AMB.k === k) return;
++    if (k === "nada") return ambStop();
+     const L = SOM.buf[k];
+     if (!L) { load(k); return; }
+     const now = ac.currentTime;
+@@ -43416,6 +43440,11 @@
+     ambSet(ambKey());
+     // som distante de vez em quando (só fora de casa)
+     AMB.longe -= dt;
++    const meu = r && MAPA.VIDA.som(r); // som que o autor do mapa escolheu para o cômodo
++    if (meu && meu[1]) {
++      if (AMB.longe > 7) AMB.longe = 1;
++      if (AMB.longe <= 0) { AMB.longe = 4 + Math.random() * 3; play(meu[1], { cat: "longe", max: 1, pan: Math.random() * 1.6 - 0.8, vol: 0.8 + Math.random() * 0.4 }); }
++    } else if (meu) AMB.longe = Math.max(AMB.longe, 5);
+     if (AMB.longe <= 0) {
+       AMB.longe = 14 + Math.random() * 22;
+       if (!inside) {
+@@ -43706,7 +43735,8 @@
+         return o;
+       }
+       case "plat": return { k: "plat", t: um(i.t, chaves(PLATS), "laje"), x, y: num(i.y, 90, G0 - 14, G0 - 50), w: num(i.w, 20, LIM.wMax, 110) };
+-      case "luz": return { k: "luz", t: um(i.t, ["lampada", "fluoro", "brilho"], "lampada"), x, y: num(i.y, 60, G0, 214), r: num(i.r, 20, 400, 100), cor: cor1(i.cor, "#ffd58a"), fio: um(i.fio, chaves(FIOS), "") };
++      case "chave": return MAPA.VIDA.limpaChave(i, x);
++      case "luz": return MAPA.VIDA.limpaPeca({ k: "luz", t: um(i.t, ["lampada", "fluoro", "brilho"], "lampada"), x, y: num(i.y, 60, G0, 214), r: num(i.r, 20, 400, 100), cor: cor1(i.cor, "#ffd58a"), fio: um(i.fio, chaves(FIOS), "") }, i);
+       case "frente": return FRENTES.some((q) => q[0] === i.t) ? { k: "frente", t: i.t, x, y: num(i.y, 60, G0, G0) } : null;
+       case "obj": {
+         const D = Object.prototype.hasOwnProperty.call(O, i.t) ? O[i.t] : null;
+@@ -43723,7 +43753,7 @@
+         if (!D.linha && i.fis != null && (i.fis ? 1 : 0) !== caiDe(D)) o.fis = i.fis ? 1 : 0;
+         if (i.z) o.z = num(i.z, -3, 3, 0);
+         if (/^[bcd]$/.test(i.est)) o.est = i.est;
+-        return o;
++        return MAPA.VIDA.limpaPeca(o, i);
+       }
+     }
+     return null;
+@@ -43740,7 +43770,7 @@
+     }
+     if (/^[abcd]$/.test(s.est)) o.est = s.est;
+     o.itens = (Array.isArray(s.itens) ? s.itens : []).slice(0, LIM.itens).map((i) => limpaItem(i, w)).filter(Boolean);
+-    return o;
++    return MAPA.VIDA.limpaComodo(o, s);
+   }
+   /** Mapa da versão 1 (v29.53): o 2º andar era do cômodo e virou um piso e uma escada soltos; o chão da rua não tinha cor. */
+   function converte1(j) {
+@@ -43767,13 +43797,13 @@
+     let soma = 0;
+     const salas = j.salas.slice(0, LIM.salas).map(limpaSala).filter((s, i) => (soma += s.w + 12) <= LIM.total || !i), pt = Array.isArray(j.pontas) ? j.pontas : [], vis = VIS.map((v) => v.id);
+     const visual = um(j.visual, vis, "adega");
+-    return {
++    return MAPA.VIDA.limpaMapa({
+       qzmapa: VERSAO, id: /^m[a-z0-9]{4,20}$/.test(j.id) ? j.id : novoId(), nome: txt(j.nome, 28, "") || "MAPA SEM NOME", sub: txt(j.sub, 60, ""),
+       semente: num(j.semente, 1, 999999, 101), visual, periodo: um(j.periodo, ["dia", "tarde", "noite"], "noite"),
+       pontas: [um(pt[0], vis, visual), um(pt[1], vis, visual)], inicio: num(j.inicio, 0, salas.length - 1, 0),
+-      portas: salas.slice(1).map((_, i) => { const d = (Array.isArray(j.portas) ? j.portas : [])[i] || {}; return { tipo: um(d.tipo, chaves(PORTAS), "shutter"), cor: cor1(d.cor, "#7a4a2a"), placa: txt(d.placa, 5), preco: num(d.preco, 0, 20000, 0) }; }),
++      portas: salas.slice(1).map((_, i) => { const d = (Array.isArray(j.portas) ? j.portas : [])[i] || {}; const p = { tipo: um(d.tipo, chaves(PORTAS), "shutter"), cor: cor1(d.cor, "#7a4a2a"), placa: txt(d.placa, 5), preco: num(d.preco, 0, 20000, 0) }; if (MAPA.VIDA.idPorta(d.id)) p.id = d.id; if (d.trava) p.trava = 1; return p; }),
+       salas
+-    };
++    }, j);
+   }
+   /** Copia um mapa da campanha para o formato do criador. */
+   function daCampanha(id) {
+@@ -43999,6 +44029,19 @@
+     }
+     return P;
+   }
++  /** Peças do cômodo (já caídas) que saem do lugar na partida: as que empurram ou quebram e as que estão apoiadas nelas. */
++  function quemMexe(s) {
++    const L = new Set(s.itens.filter((o) => o.mec)), T = [];
++    if (!L.size) return L;
++    for (const o of s.itens.slice().sort((a, b) => (b.y || 0) + pe(b) - (a.y || 0) - pe(a))) {
++      if (o.k !== "obj") continue;
++      const y = o.y + pe(o);
++      if (!L.has(o) && cai(o) && T.some((t) => Math.abs(t[2] - y) < 3 && o.x >= t[0] && o.x <= t[1])) L.add(o);
++      const t = L.has(o) && apoio(s, o, o.y);
++      if (t) T.push(t);
++    }
++    return L;
++  }
+   /** Alturas em que uma peça pode parar em x: chão, andares e o que dá para empilhar. */
+   function paradas(s, x, menos) { return pisos(s, x, menos).concat(s.itens.filter((o) => o !== menos).map((o) => apoio(s, o, o.y)).filter((t) => t && x >= t[0] && x <= t[1]).map((t) => t[2])); }
+   /** O cômodo depois da queda: o mesmo, com cada peça no lugar onde ela para e q = quanto ela cai. */
+@@ -44032,6 +44075,7 @@
+   /** Peças soltas: ficam fora do cenário pintado para poder cair e pular com explosão. */
+   function drawSoltos(c) {
+     const m = M();
++    if (m.vida) MAPA.VIDA.desenha(c);
+     if (!m.soltos) return;
+     for (const o of m.soltos) {
+       if (o.x + o.w < S.cam.x || o.x - o.w > S.cam.x + VW) continue;
+@@ -44045,7 +44089,10 @@
+   function compila(j, tela) {
+     const autor = j;
+     if (!tela) j = Object.assign({}, j, { salas: j.salas.map(assentada) });
+-    const lv = LEVELS.find((q) => q.id === j.visual), chs = [];
++    const lv = LEVELS.find((q) => q.id === j.visual), chs = [], V = MAPA.VIDA;
++    // o que sai do cenário pintado: quem empurra ou quebra, o que está apoiado nele e a luz que muda
++    const comanda = j.salas.map((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "luz") ? 1 : 0), tudo = j.salas.some((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "tudo"));
++    const soltaveis = j.salas.map((s) => tela ? new Set() : quemMexe(s)), vivas = j.salas.map((s, i) => tela ? new Set() : new Set(s.itens.filter((o) => soltaveis[i].has(o) || o.k === "obj" && O[o.t].brilho && (o.anim || comanda[i] || tudo))));
+     /** Altura em que um item realmente pisa: a que ele pede, se tiver piso ali; senão cai no que houver embaixo. */
+     j.salas.forEach((s, i) => {
+       const B = s.base ? ZONES[s.base] : null, T = B ? Object.assign({}, B) : { w: s.w, out: s.fora ? 1 : 0, ground: s.fora ? "concrete" : void 0 }, k = "mz" + i, I = (q) => s.itens.filter((o) => o.k === q);
+@@ -44061,15 +44108,16 @@
+       T.open = I("teto").map((o) => { const y = assenta(s, o); return { x: o.x, k: o.t, yb: y, up: y < G0 ? 1 : 0 }; });
+       T.dyn = I("expl").map((o) => { const d = { k: o.t, x: o.x - (o.t === "bottles" ? o.n * 3.5 : o.t === "barrel" ? 15 : 10), y: o.y }; if (o.t === "bottles") { d.n = o.n; d.cols = o.cores && o.cores.length ? o.cores : ["#2e6b2f", "#7a4a12", "#c9a227"]; } if (o.cor) d.col = o.cor; if (o.q) d.q = o.q; return d; });
+       T.front = I("frente").map((o) => ({ k: o.t, x: o.x, y: o.y, q: o.q || 0, sobe: G0 - o.y }));
+-      T.lights = (B ? B.lights || [] : []).concat(I("luz").map((o) => ({ x: o.x, y: o.y, r: o.r, c: o.cor, i: 0.85, fl: o.t === "lampada" ? "bulb" : o.t === "fluoro" ? "fluoro" : void 0, neon: o.t === "brilho" ? 1 : void 0 })));
++      T.lights = (B ? B.lights || [] : []).concat(I("luz").map((o) => ({ x: o.x, y: o.y, r: o.r, c: o.cor, i: 0.85, fl: o.t === "lampada" ? "bulb" : o.t === "fluoro" ? "fluoro" : void 0, neon: o.t === "brilho" ? 1 : void 0, an: V.an(o) })));
++      const V1 = vivas[i];
+       T.plats = (B ? B.plats || [] : []).slice();
+       T.links = (B ? B.links || [] : []).slice();
+       for (const o of I("obj")) {
+         const D = O[o.t];
+         // LED e varal de luz iluminam a linha inteira: uma luz a cada pedaço
+-        if (D.linha && D.brilho) { const n = clamp(Math.round(Math.hypot(o.w, o.dy) / 90), 1, 40); for (let q = 0; q < n; q++) { const t = (q + 0.5) / n; T.lights.push({ x: Math.round(o.x - o.w / 2 + o.w * t), y: Math.round(o.y + altura(o, t)), r: D.fraco ? 44 : 62, c: q % 2 && o.cor2 ? o.cor2 : o.cor, i: D.fraco ? 0.4 : 0.6, neon: 1 }); } }
+-        else if (D.brilho && o.est !== "b") T.lights.push({ x: o.x, y: o.y + 6, r: 50, c: o.cor, i: 0.7, neon: 1 });
+-        if (D.luz && o.est !== "b") T.lights.push({ x: o.x + (o.vira ? -1 : 1) * D.luz[0] / 2, y: Math.max(60, o.y + D.luz[1]), r: D.luz[2], c: o.est === "d" ? "#9ae05a" : D.luz[3], i: D.luz[4], fl: o.est === "c" ? "falha" : "bulb" });
++        if (D.linha && D.brilho) { const n = clamp(Math.round(Math.hypot(o.w, o.dy) / 90), 1, 40); for (let q = 0; q < n; q++) { const t = (q + 0.5) / n; T.lights.push({ x: Math.round(o.x - o.w / 2 + o.w * t), y: Math.round(o.y + altura(o, t)), r: D.fraco ? 44 : 62, c: q % 2 && o.cor2 ? o.cor2 : o.cor, i: D.fraco ? 0.4 : 0.6, neon: 1, an: V.an(o, o.w * t / 180) }); } }
++        else if (D.brilho && o.est !== "b") T.lights.push({ x: o.x, y: o.y + 6, r: 50, c: o.cor, i: 0.7, neon: 1, an: V.an(o), o });
++        if (D.luz && o.est !== "b") T.lights.push({ x: o.x + (o.vira ? -1 : 1) * D.luz[0] / 2, y: Math.max(60, o.y + D.luz[1]), r: D.luz[2], c: o.est === "d" ? "#9ae05a" : D.luz[3], i: D.luz[4], fl: o.est === "c" ? "falha" : "bulb", an: V.an(o, 0, D.luz[3]), o });
+       }
+       const E = escadas(s);
+       /** Peças do cômodo, de trás para a frente. */
+@@ -44077,6 +44125,7 @@
+         for (const o of ordem(s.itens)) {
+           if (o.k === "obj") {
+             if (!o.q) penduraObj(c, o, X, s);
++            if (V1.has(o)) continue; // quem se mexe ou acende é desenhado na hora, por MAPA.VIDA
+             const D = O[o.t], f = figObj(o), b = o.q ? [Math.round(X + o.x - f.w / 2), Math.round(topoObj(o, f)), f.w, f.h] : poeObj(c, o, X);
+             if (FOOT && !D.parede && !D.tras && !D.atras && !D.soChao && Math.abs(o.y - G0) < 6) FOOT.push([b[0], b[0] + b[2], o.t, b[3]]);
+           } else if (o.k === "plat") poePlat(c, Object.assign({ _pe: peDaPlat(s, o) }, o), X, RNG(o.x + 7));
+@@ -44099,10 +44148,11 @@
+     } finally { for (const k of chs) delete ZONES[k]; }
+     m.criador = autor;
+     m.soltos = [];
++    m.moveis = []; m.luzes = []; m.bulbos = []; m.chaves = []; m.tampos = [];
+     m.scn = SCN_DE[j.visual] || "favela";
+     m._portaOk = 1; // cada coisa fica onde o autor pôs; a conferência avisa o que está perto demais da porta
+     m.perksFull = 1;
+-    j.portas.forEach((d, i) => { if (d.preco) m.doors[i].price = d.preco; });
++    j.portas.forEach((d, i) => { if (d.preco) m.doors[i].price = d.preco; if (d.id) m.doors[i].mid = d.id; if (d.trava) m.doors[i].trava = 1; });
+     const R = RNG(j.semente * 7 + 3), usados = {}, S0 = j.inicio;
+     m.buys = []; m.perks = []; m.stallSpots = []; m.lojaSalas = [];
+     let caixa = null;
+@@ -44115,7 +44165,13 @@
+       r.t = s.base || chaoDe(s.chao.tipo)[4];
+       s.itens.forEach((o, item) => {
+         const y = o.y == null ? G0 : cai(o) ? o.y : assenta(s, o), solta = (fig, f) => m.soltos.push({ k: o.k, pe: y + pe(o), x: X + o.x, y, w: f.w, q: o.q, vira: o.vira, x0: o.k === "obj" ? X + o.x - f.w / 2 : X + o.x - 14 + f.ox, y0: o.k === "obj" ? topoObj(o, f) : y + f.oy, fig });
+-        if (o.k === "obj" && o.q) solta(() => figObj(o), figObj(o));
++        if (soltaveis[i].has(o)) {
++          const f = figObj(o), t = apoio(s, o, o.y), d = V.movel(o, f, X + o.x, topoObj(o, f), o.y + pe(o), t ? t[2] - o.y - pe(o) : null);
++          d.sala = i; d.item = item; d.luz = O[o.t].brilho && vivas[i].has(o) && (o.anim || comanda[i] || tudo) ? 1 : 0;
++          m.moveis.push(d);
++        } else if (vivas[i].has(o)) m.luzes.push({ o, X, x: X + o.x, x0: X + o.x - (o.w || figObj(o).w) / 2 - 12, x1: X + o.x + (o.w || figObj(o).w) / 2 + 12, sala: i, q: o.q, pe: y + pe(o) });
++        else if (o.k === "chave") { const p = pisos(s, o.x, o).find((q) => q > o.y + 4); m.chaves.push(Object.assign({}, o, { n: m.chaves.length, item, sala: i, x: X + o.x, pe: p == null ? G0 : p })); }
++        else if (o.k === "obj" && o.q) solta(() => figObj(o), figObj(o));
+         else if (o.k === "perk") { const id = o.t || sobra.shift(); if (id) { m.perks.push({ id, x: X + o.x - 14, y, room: i, item, solto: o.q ? 1 : 0 }); if (o.q) { const g = () => recorta("perk|" + id + "|" + DRAW_PERIOD, 160, 260, 60, 200, (c) => perkMachine(c, RNG(o.x), 60, 200, id)); solta(g, g()); } } }
+         else if (o.k === "arma") {
+           const id = o.t || (i === S0 ? "shotgun" : R.p(WALL_GUNS[Math.min(4, Math.max(0, r.dist - 1))])), G = larguraArma(id), bh = G.h * G.sc + 30, lo = tetoEm(s, o.x, y - 40) + 12;
+@@ -44124,6 +44180,19 @@
+         else if (o.k === "geladeira" && !caixa) caixa = { x: X + o.x - BOX_W / 2, y, q: o.q || 0, room: i };
+       });
+     });
++    j.salas.forEach((s, i) => {
++      const X = m.rooms[i].x0;
++      for (const o of s.itens) {
++        if (o.k === "luz" && o.t !== "brilho" && (comanda[i] || tudo)) m.bulbos.push({ x: Math.round(X + o.x), y: o.y, t: o.t, sala: i });
++        const t = !soltaveis[i].has(o) && apoio(s, o, o.y); if (t) m.tampos.push([X + t[0], X + t[1], t[2]]);
++      }
++    });
++    for (const l of m.lights) {
++      const r = m.rooms.find((q) => l.x >= q.x0 && l.x < q.x1);
++      if (r && (l.an || l.fl || l.neon || l.i > 0.4)) l.sala = r.i; // a claridade fraca das janelas não apaga
++      if (l.o) { const n = m.moveis.findIndex((d) => d.o === l.o); if (n >= 0) l.peca = n; }
++    }
++    m.vida = tela ? 0 : m.moveis.length || m.luzes.length || m.chaves.length || m.lights.some((l) => l.an) ? 1 : 0;
+     if (caixa) { m.box = { x: caixa.x, y: caixa.y, q: caixa.q }; m.boxFixo = 1; m.boxSala = caixa.room; }
+     else m.box = { x: m.rooms[S0].fx(0.2), y: G0 };
+     return m;
+@@ -44141,7 +44210,7 @@
+     for (const o of s.itens) {
+       if (o === menos) continue;
+       if ((o.k === "piso" || o.k === "plat" && !soTeto) && Math.abs(x - o.x) <= o.w / 2) out.push(o.y);
+-      if (!soTeto && o.k === "obj" && O[o.t].topo && Math.abs(x - o.x) <= figObj(o).w / 2) out.push(o.y - O[o.t].topo);
++      if (!soTeto && o.k === "obj" && O[o.t].topo && !o.mec && Math.abs(x - o.x) <= figObj(o).w / 2) out.push(o.y - O[o.t].topo);
+     }
+     return out.sort((p, q) => p - q);
+   }
+@@ -44176,7 +44245,7 @@
+     for (const o of s.itens) {
+       if (o.k === "piso") { soma(X + o.x - o.w / 2, X + o.x + o.w / 2, o.y, 1); r.andares.push({ x0: X + o.x - o.w / 2, x1: X + o.x + o.w / 2, y: o.y }); }
+       else if (o.k === "plat") soma(X + o.x - o.w / 2, X + o.x + o.w / 2, o.y, 0);
+-      else if (o.k === "obj" && O[o.t].topo) { const f = figObj(o); soma(X + o.x - f.w / 2 + 2, X + o.x + f.w / 2 - 2, o.y - O[o.t].topo, 0); }
++      else if (o.k === "obj" && O[o.t].topo && !o.mec) { const f = figObj(o); soma(X + o.x - f.w / 2 + 2, X + o.x + f.w / 2 - 2, o.y - O[o.t].topo, 0); }
+     }
+     m.plats.push(...novos);
+     for (const e of escadas(s)) {
+@@ -44203,7 +44272,38 @@
+   }
+ 
+   // ---------------------------------------------------------------- conferência
+-  /** Confere se dá para jogar. Devolve [{ nivel: "erro"|"aviso", sala, item, msg }]. Erro impede publicar, aviso só alerta. */
++  const MINIMO = { lojas: 3 };
++  /** O que falta para o mínimo de todo mapa: { perks: [ids], lojas: quantas }. */
++  function falta(j, m) {
++    m = m || compila(j);
++    const tem = new Set(m.perks.map((p) => p.id));
++    return { perks: Object.keys(PERKS).filter((k) => !tem.has(k)), lojas: Math.max(0, MINIMO.lojas - m.stallSpots.length) };
++  }
++  /** Põe as lojas e os perks que faltam no chão livre, espalhados pelos cômodos. Mexe em j e devolve quantas peças não couberam. */
++  function completa(j) {
++    const f = falta(j), n0 = (q) => q.filter((e) => e.nivel !== "falta").map((e) => e.msg + e.sala).sort().join("|");
++    let antes = n0(confere(j)), sobrou = 0;
++    const conta = (k) => (s) => s.itens.filter((o) => o.k === k).length;
++    const poe = (novo, meia) => {
++      const c = conta(novo.k), ordem = j.salas.map((s, i) => i).sort((a, b) => c(j.salas[a]) / j.salas[a].w - c(j.salas[b]) / j.salas[b].w || a - b);
++      if (novo.k === "loja") ordem.sort((a, b) => c(j.salas[a]) - c(j.salas[b]) || a - b);
++      for (const i of ordem) {
++        const s = j.salas[i], cheio = s.itens.filter((o) => o.k !== "obj" && o.k !== "luz" && o.k !== "piso" && o.k !== "teto" || o.k === "obj" && !O[o.t].parede && !O[o.t].tras && !O[o.t].atras && !O[o.t].soChao)
++          .map((o) => { const w = o.k === "obj" ? figObj(o).w / 2 : o.k === "loja" ? 44 : o.k === "geladeira" ? BOX_W / 2 : o.k === "arma" ? 50 : (o.w || 40) / 2; return [o.x - w, o.x + w]; });
++        for (let x = 60 + meia; x < s.w - 60 - meia; x += 14) {
++          if (cheio.some((q) => x + meia + 6 > q[0] && x - meia - 6 < q[1])) continue;
++          s.itens.push(limpaItem(Object.assign({ x }, novo), s.w));
++          if (n0(confere(j)) === antes) return;
++          s.itens.pop();
++        }
++      }
++      sobrou++;
++    };
++    for (let i = 0; i < f.lojas; i++) poe({ k: "loja" }, 48);
++    for (const t of f.perks) poe({ k: "perk", t }, 26);
++    return sobrou;
++  }
++  /** Confere se dá para jogar. Devolve [{ nivel: "erro"|"falta"|"aviso", sala, item, msg }]. Erro impede jogar, falta é o mínimo que todo mapa pronto tem, aviso só alerta. */
+   function confere(j) {
+     const out = [], E = (sala, item, msg) => out.push({ nivel: "erro", sala, item, msg }), A = (sala, item, msg) => out.push({ nivel: "aviso", sala, item, msg });
+     let m;
+@@ -44214,11 +44314,16 @@
+     if (!ent) E(j.inicio, -1, "O cômodo do começo precisa de uma saída de zumbi, senão a onda não anda.");
+     else if (ent < 2) A(j.inicio, -1, "O começo só tem uma saída de zumbi. Com duas a horda vem dos dois lados.");
+     const total = (k) => j.salas.reduce((n, s) => n + s.itens.filter((o) => o.k === k).length, 0);
+-    if (!total("perk")) A(-1, -1, "O mapa não tem máquina de perk.");
++    const fal = falta(j, m); // mínimo de todo mapa (decisão do dono): dá para testar sem, mas o mapa não conta como pronto
++    if (fal.lojas) out.push({ nivel: "falta", sala: -1, item: -1, msg: "Todo mapa precisa de pelo menos " + MINIMO.lojas + " lugares de loja. " + (fal.lojas > 1 ? "Faltam " : "Falta ") + fal.lojas + "." });
++    if (fal.perks.length) out.push({ nivel: "falta", sala: -1, item: -1, msg: "Todo mapa precisa de todos os perks. " + (fal.perks.length > 1 ? "Faltam " + fal.perks.length + ": " : "Falta: ") + fal.perks.map((k) => PERKS[k].name).join(", ") + "." });
+     if (!total("arma")) A(-1, -1, "O mapa não tem arma de parede.");
+     if (total("perk") > Object.keys(PERKS).length) A(-1, -1, "Tem mais máquina do que perk (são " + Object.keys(PERKS).length + "). As que sobram não aparecem.");
+     if (total("geladeira") > 1) A(-1, -1, "Só a primeira geladeira vale.");
+-    if (!total("loja")) A(-1, -1, "Sem lugar marcado para a loja: o jogo escolhe um.");
++    // porta trancada: a chave dela tem que estar num cômodo aonde dá para chegar antes
++    const chs = []; j.salas.forEach((s, i) => s.itens.forEach((o, n) => { if (o.k === "chave" && o.alvo === "porta") { const d = j.portas.findIndex((p) => p.id && p.id === o.porta); if (d < 0) A(i, n, s.nome + ": este interruptor não abre nenhuma porta. Escolha qual."); else { chs.push([i, d]); if (!j.portas[d].trava) A(i, n, s.nome + ": a porta deste interruptor também abre pagando. Para obrigar a achar, marque a porta como trancada."); } } }));
++    { let a = j.inicio, b = j.inicio; const livre = (d) => !j.portas[d].trava || chs.some((c) => c[1] === d && c[0] >= a && c[0] <= b); for (let foi = 1; foi;) { foi = 0; if (a > 0 && livre(a - 1)) { a--; foi = 1; } if (b < j.salas.length - 1 && livre(b)) { b++; foi = 1; } }
++      for (const d of [a - 1, b]) if (d >= 0 && d < j.portas.length && (d === a - 1 ? a > 0 : true)) E(d, -1, "A porta entre " + j.salas[d].nome + " e " + j.salas[d + 1].nome + " está trancada e ninguém consegue abrir. Ponha um interruptor ou alavanca para ela do lado de cá."); }
+     const vistos = {}, pode = alcanca(m);
+     if (m.w > LIM.pesado) A(-1, -1, "Mapa muito comprido (" + m.w + " px). No PC roda; celular fraco e iPhone podem não abrir.");
+     j.salas.forEach((s, i) => {
+@@ -44279,6 +44384,7 @@
+   function sai() {
+     if (!ST.on) return;
+     ST.on = 0;
++    MAPA.VIDA.ondas(null);
+     try { COOP.setWant(ST.bots || 0); } catch (e) {}
+     MAPA_ON = 0;
+     const d = SAVE.d, b = JSON.parse(ST.bak || "{}");
+@@ -44296,6 +44402,7 @@
+     entra("teste");
+     ST.volta = opt.volta || null; ST.j = j; ST.opt = opt;
+     fimTela(0);
++    MAPA.VIDA.ondas(j.ondas);
+     const mi = instala(j);
+     S.mi = mi;
+     S.period = j.periodo;
+@@ -44314,7 +44421,7 @@
+   }
+   /** Partida online num mapa do criador (o anfitrião manda o JSON). Devolve o número do mapa ou -1. */
+   function online(j) {
+-    try { const l = limpa(j); if (confere(l).some((q) => q.nivel === "erro")) return -1; entra("online"); ST.volta = null; return instala(l); } catch (e) { console.warn("mapa online", e); return -1; }
++    try { const l = limpa(j); if (confere(l).some((q) => q.nivel === "erro")) return -1; entra("online"); MAPA.VIDA.ondas(l.ondas); ST.volta = null; return instala(l); } catch (e) { console.warn("mapa online", e); return -1; }
+   }
+   /** Prévia na sala online (sem entrar no modo de teste). */
+   function previa(j) {
+@@ -44326,19 +44433,21 @@
+ 
+   /** Quadro do jogo de verdade (luz, fundo, névoa) no mapa mi com a câmera em camX. Usado na visão do jogo do editor e no validador. */
+   function quadro(mi, camX, per) {
+-    const m = MAPS[mi], K = ["mi", "zs", "player", "bars", "opened", "box", "pows", "dyn", "parts", "projs", "tracers", "stall", "period", "mode", "queda0"], bak = {}, cam = S.cam.x;
++    const m = MAPS[mi], K = ["mi", "zs", "player", "bars", "opened", "box", "pows", "dyn", "parts", "projs", "tracers", "stall", "period", "mode", "queda0", "mz"], bak = {}, cam = S.cam.x;
+     for (const k of K) bak[k] = S[k];
+     S.period = per || "noite";
+     buildMap(mi);
+     const [c, x] = mkCanvas(VW, VH), save = [low, g];
+-    Object.assign(S, { mi, zs: [], player: null, bars: m.barricades.map((b) => Object.assign({}, b, { planks: 6, max: 6 })), opened: {}, box: { state: "static", t: 0 }, pows: [], parts: [], projs: [], tracers: [], stall: null, queda0: -1e4 }); // a foto é de depois da queda
++    Object.assign(S, { mi, zs: [], player: null, bars: m.barricades.map((b) => Object.assign({}, b, { planks: 6, max: 6 })), opened: {}, box: { state: "static", t: 0 }, pows: [], parts: [], projs: [], tracers: [], stall: null, queda0: -1e4, mz: null }); // a foto é de depois da queda
+     S.dyn = m.dynp.map((d) => Object.assign({}, d, { hp: 1, broken: Array(d.n || 0).fill(0), tip: 0 }));
+     const l = m.criador && m.stallSpots[0];
+     if (l) S.stall = { room: l.room, x: l.x, y: l.y, open: 1, target: 1, pw: l.pw };
+     S.cam.x = camX;
+     low = c;
+     g = x;
+-    try { render(); } catch (e) { console.warn("mapa quadro", e); } finally { low = save[0]; g = save[1]; Object.assign(S, bak); S.cam.x = cam; }
++    const ceu = { wx: FXV.st.wx, k: FXV.st.k }, pl = m.criador && MAPA.VIDA.plano(m);
++    Object.assign(FXV.st, pl ? { wx: pl[1], k: pl[1] === "clear" ? 0 : 1 } : { wx: "clear", k: 0 });
++    try { render(); } catch (e) { console.warn("mapa quadro", e); } finally { Object.assign(FXV.st, ceu); low = save[0]; g = save[1]; Object.assign(S, bak); S.cam.x = cam; }
+     return c;
+   }
+   // ---------- painel do teste e tela de fim ----------
+@@ -44431,7 +44540,7 @@
+   };
+ 
+   return { ID, LIM, PULO, VIS, FUNDOS, CHAOS, chaoDe, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, MATS, GRADES, FIOS, CATS, O, def, PRONTOS, GUARDA, MEUS, ACESSO, ST,
+-    limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, instala, quadro, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
++    limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, falta, completa, instala, quadro, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
+     pisos, assenta, pisoAbaixo, escadas, tetoEm, altura, cai, pe, pousos, paradas, altura0, drawSoltos, sacode, peDaPlat, figObj, topoObj, poeObj, penduraObj, poePlat, poePiso, poeLuz, poeFio, texChao, texPronto, folhaChao, recorta, ordem, el, set soBase(v) { soBase = v; } };
+ })();
+ </script>
+@@ -45121,7 +45230,7 @@
+    Os mapas ficam só no aparelho. Usa o MAPA (nucleo.js) para tudo que é regra. */
+ (function () {
+   "use strict";
+-  const $ = (id) => document.getElementById(id), h = MAPA.el, O = MAPA.O;
++  const $ = (id) => document.getElementById(id), h = MAPA.el, O = MAPA.O, V = MAPA.VIDA;
+   const sfx = (n) => { try { SFX[n] && SFX[n](); } catch (e) {} };
+   const E = { on: 0, j: null, mm: null, sel: null, sala: 0, aba: "salas", painel: "comodo", mao: null, cam: { x: 0, z: 1 }, hist: [], fut: [], erros: [], jogo: 0, arr: null, pend: 0, livre: 0, clip: null };
+   const AC = MAPA.ACESSO;
+@@ -45132,6 +45241,17 @@
+   const clone = (o) => JSON.parse(JSON.stringify(o));
+   const sala = () => E.j.salas[E.sala];
+   const item = () => E.sel && E.sel.k === "item" ? E.j.salas[E.sel.s].itens[E.sel.i] : null;
++  /** Peças escolhidas juntas, sempre no mesmo cômodo. A principal (E.sel) vem primeiro. */
++  const grupo = () => E.sel && E.sel.k === "item" ? E.grp && E.grp.s === E.sel.s && E.grp.L.indexOf(E.sel.i) >= 0 ? [E.sel.i].concat(E.grp.L.filter((n) => n !== E.sel.i && E.j.salas[E.sel.s].itens[n])) : [E.sel.i] : [];
++  /** Escolhe um conjunto de peças do cômodo i; a primeira vira a principal. */
++  function escolhe(i, L) { E.grp = L.length > 1 ? { s: i, L } : null; E.sel = L.length ? { k: "item", s: i, i: L[0] } : null; E.sala = i; E.painel = L.length ? "peca" : "comodo"; }
++  /** Anda com várias peças sem desmanchar o desenho delas: se uma bate na borda, param todas. */
++  function anda(s, L, dx, dy) {
++    const I = L.map((n) => s.itens[n]);
++    for (const o of I) dx = clamp(dx, -o.x, s.w - o.x);
++    for (const o of I) if (o.y != null) dy = clamp(dy, Math.min(0, (/^(piso|escada)$/.test(o.k) ? 100 : 60) - o.y), Math.max(0, G0 - (o.k === "piso" ? 30 : /^(escada|plat)$/.test(o.k) ? 16 : 0) - o.y));
++    for (const o of I) { o.x += dx; if (o.y != null) o.y += dy; if (o.cy) o.cy = clamp(o.cy + dy, 60, 250); }
++  }
+   function foto() { E.hist.push(JSON.stringify(E.j)); if (E.hist.length > 80) E.hist.shift(); E.fut = []; }
+   /** Refaz o mapa depois de mexer em E.j. */
+   function refaz(leve) {
+@@ -45229,6 +45349,7 @@
+     const R = RNG(55);
+     for (const b of m.buys) if (b.room === i) seguro(c, () => chalkGun(c, R, b.w, b.cx, b.cy, b.price));
+     for (const p of m.perks) if (p.room === i) seguro(c, () => perkMachine(c, R, p.x, p.y, p.id));
++    for (const o of m.criador.salas[i].itens) if (o.k === "chave") seguro(c, () => V.desenhaChave(c, o.t, r.x0 + o.x, o.y, !o.apagada && o.alvo !== "porta"));
+     if (m.boxFixo && m.boxSala === i) seguro(c, () => drawBox0(c, m.box, { state: "static", t: 0 }));
+     for (const d of m.dynp) if (d.x >= r.x0 - 20 && d.x < r.x1) seguro(c, () => drawDynp0(c, Object.assign({ broken: Array(d.n || 0).fill(0), hp: 1 }, d)));
+     if (T.fg) seguro(c, () => T.fg(c, RNG(m.seed * 3 + i), r, m));
+@@ -45273,6 +45394,7 @@
+       case "obj": if (O[o.t].linha) { let a = 0, b = 0; for (let t = 0; t <= 1; t += 0.1) { const q = MAPA.altura(o, t); a = Math.min(a, q); b = Math.max(b, q); } return [X - o.w / 2, o.y + a - 3, o.w, b - a + 10]; } else { const f = MAPA.figObj(o); return [Math.round(X - f.w / 2), MAPA.topoObj(o, f), f.w, f.h]; }
+       case "plat": return [X - o.w / 2, o.y, o.w, Math.max(12, MAPA.peDaPlat(s, o) - o.y)];
+       case "luz": return [X - 14, o.y - 16, 28, 24];
++      case "chave": return [X - 10, o.y - 14, 20, 28];
+       case "saida": { const jan = (o.kind || (o.t === "door" || o.t === "window" ? "janela" : "")) === "janela", hh = jan ? 44 : o.h || (y < G0 ? 58 : 66); return [X - 17, y - hh - (jan ? 24 : 0), 34, hh]; }
+       case "teto": return [X - 20, y - 70, 40, 70];
+       case "perk": return [X - 22, y - 92, 44, 92];
+@@ -45314,11 +45436,30 @@
+     cx.fillStyle = bg; cx.fillRect(x - w / 2, y - f, w, f + 5 * DPR);
+     cx.fillStyle = cor; cx.textAlign = "center"; cx.fillText(t, x, y + 1 * DPR); cx.textAlign = "left";
+   }
++  let pulsoT = 0;
++  /** Luzes com efeito que estão na tela: desenhadas por cima da folha do cômodo, no estado de agora. */
++  function luzes(m) {
++    const z = E.cam.z, t = performance.now() / 1000, a0 = E.cam.x - 4, a1 = E.cam.x + W / z + 4;
++    E.vivas = 0;
++    cx.save(); cx.translate(px(0), topo()); cx.scale(z, z);
++    m.rooms.forEach((r, i) => {
++      if (r.x1 < a0 || r.x0 > a1) return;
++      E.j.salas[i].itens.forEach((o, n) => {
++        if (!o.anim) return;
++        E.vivas = 1;
++        if (E.arr && E.arr.fora && E.arr.s === i && E.arr.fora.indexOf(n) >= 0) return;
++        if (o.k === "obj" && O[o.t].brilho) V.desenhaLuz(cx, o, r.x0, t, 0, a0, a1);
++        else { const b = caixa(i, n), k = V.forca(o.anim, o.vel, t, 0), y = o.k === "luz" ? o.y : b[1] + 8; cx.globalAlpha = 0.12 + 0.4 * k; cx.fillStyle = o.anim === "cores" ? V.corDaVez(o.cor || "#ffb056", "", Math.floor(t * 4)) : o.cor || "#ffb056"; cx.beginPath(); cx.arc(r.x0 + o.x, y, 16, 0, 7); cx.fill(); cx.globalAlpha = 1; }
++      });
++    });
++    cx.restore();
++  }
+   function quadro() {
+     raf = 0;
+     if (!E.on || !E.mm) return;
+     mede();
+     beirada();
++    if (E.vivas && !E.jogo && performance.now() - pulsoT > 70) { pulsoT = performance.now(); sujo = 1; }
+     if (sujo) { sujo = 0; try { desenha(); } catch (e) { console.warn("mapa: tela", e); } }
+     raf = requestAnimationFrame(quadro);
+   }
+@@ -45353,6 +45494,7 @@
+     for (const [, r, f] of fs) cx.drawImage(f, px(r.x0 - PAD), y0, f.width * z, VH * z);
+     m.doors.forEach((d, i) => { const f = folhaPorta(i); cx.drawImage(f, px(d.x - 50), y0, 100 * z, VH * z); });
+     if (E.arr && E.arr.fora) { const L = E.j.salas[E.arr.s].itens; for (const o of MAPA.ordem(E.arr.fora.map((n) => L[n]).filter(Boolean))) soUm(E.arr.s, L.indexOf(o)); }
++    luzes(m);
+     cx.restore();
+     marcas();
+   }
+@@ -45394,6 +45536,7 @@
+       else if (o.k === "escada") { const e = MAPA.escadas(s).find((q) => q.o === o); ANDAR.escada(cx, RNG(o.x + 5), { fx: r.x0 + e.fx, tx: r.x0 + e.tx, yb: e.yb, yt: e.yt, n: e.deg }, { mat: o.t, cor: o.cor, grade: o.grade, cheia: o.cheia }); }
+       else if (o.k === "plat") MAPA.poePlat(cx, Object.assign({ _pe: MAPA.peDaPlat(s, o) }, o), r.x0, RNG(3));
+       else if (o.k === "luz") MAPA.poeLuz(cx, o, r.x0, MAPA.tetoEm(s, o.x, o.y));
++      else if (o.k === "chave") V.desenhaChave(cx, o.t, r.x0 + o.x, o.y, !o.apagada && o.alvo !== "porta");
+       else if (o.k === "saida") { const q = r.wins[s.itens.slice(0, n).filter((t) => t.k === "saida").length]; if (q) entry(cx, R, q, r.T.out); }
+       else if (o.k === "perk") { const p = m.perks.find((q) => q.room === i && q.item === n); if (p) perkMachine(cx, R, p.x, p.y, p.id); }
+       else if (o.k === "arma") { const b = m.buys.find((q) => q.room === i && q.item === n); if (b) chalkGun(cx, R, b.w, b.cx, b.cy, b.price); }
+@@ -45450,9 +45593,12 @@
+         cx.beginPath(); cx.moveTo(X - mb, py(y)); cx.lineTo(X + mb, py(y)); cx.moveTo(X - 4 * DPR, py(y) - 5 * DPR); cx.lineTo(X, py(y) - DPR); cx.lineTo(X + 4 * DPR, py(y) - 5 * DPR); cx.stroke();
+       }
+     });
++    if (E.arr && E.arr.k === "caixa") { const a = E.arr, b = [Math.min(a.x0, a.x1), Math.min(a.y0, a.y1), Math.abs(a.x1 - a.x0), Math.abs(a.y1 - a.y0)]; cx.fillStyle = "rgba(255,216,74,.14)"; cx.fillRect(px(b[0]), py(b[1]), b[2] * z, b[3] * z); moldura(b, "#ffd84a", 1); }
+     if (item() && !E.mao) {
++      const G = grupo();
++      for (const n of G) if (n !== E.sel.i) moldura(caixa(E.sel.s, n), "#ffb52a", 1);
+       moldura(caixa(E.sel.s, E.sel.i), "#ffd84a", E.arr && E.arr.fora ? 1 : 0);
+-      for (const q of puxadores()) { const X = px(q.x), Y = py(q.y), t = 6 * DPR; cx.fillStyle = "#0b0910"; cx.fillRect(X - t - DPR, Y - t - DPR, 2 * t + 2 * DPR, 2 * t + 2 * DPR); cx.fillStyle = q.cor || "#ffd84a"; cx.fillRect(X - t, Y - t, 2 * t, 2 * t); }
++      if (G.length < 2) for (const q of puxadores()) { const X = px(q.x), Y = py(q.y), t = 6 * DPR; cx.fillStyle = "#0b0910"; cx.fillRect(X - t - DPR, Y - t - DPR, 2 * t + 2 * DPR, 2 * t + 2 * DPR); cx.fillStyle = q.cor || "#ffd84a"; cx.fillRect(X - t, Y - t, 2 * t, 2 * t); }
+     }
+     const r = m.rooms[E.sala];
+     if (r && !sala().base && !E.arr) { const X = px(r.x1), Y = py(180); cx.fillStyle = "#ffd84a"; cx.fillRect(X - 4 * DPR, Y - 18 * DPR, 8 * DPR, 36 * DPR); cx.fillStyle = "#0b0910"; cx.fillRect(X - 1 * DPR, Y - 10 * DPR, 2 * DPR, 20 * DPR); }
+@@ -45497,7 +45643,8 @@
+     else if (o.k === "arma") {
+       // com encaixe a arma fica na altura do peito; sem ele, na altura que a pessoa quiser
+       if (L) { o.cy = Math.round(clamp(y, 60, 250)); o.y = MAPA.pisos(s, o.x, o).find((q) => q > y) || G0; } else { delete o.cy; o.y = pisoPerto(s, o, y + 40); }
+-    } else if (o.k === "luz") o.y = arr(clamp(y, 60, G0 - 6));
++    } else if (o.k === "chave") { o.y = arr(clamp(y, 60, G0 - 12)); if (!L) { const p = pisoPerto(s, o, y + 44) - 44; if (Math.abs(p - o.y) < 26) o.y = p; } } // na altura da mão
++    else if (o.k === "luz") o.y = arr(clamp(y, 60, G0 - 6));
+     else if (D && D.parede) { o.y = arr(clamp(y, 50, G0 - 6)); if (!L && !D.linha) o.y = ima(o.y, s.itens.filter((q) => q !== o && q.k === "obj" && O[q.t].parede && Math.abs(q.x - o.x) < 160).map((q) => q.y), 4); }
+     // o resto fica onde a pessoa soltar, no ar também: quem é solto cai quando a partida começa
+     else { o.y = Math.round(clamp(y, 60, G0)); if (!L) o.y = ima(o.y, MAPA.paradas(s, o.x, o).concat(D && D.tras ? [WB] : []), perto); }
+@@ -45633,18 +45780,21 @@
+     if (E.mao) { E.pt = p; E.arr = { k: "mao" }; sujo = 1; return; }
+     const r = E.mm.rooms[E.sala];
+     if (r && !sala().base && Math.abs(p.px - px(r.x1)) < 14 * DPR && Math.abs(p.py - py(180)) < 26 * DPR) { E.arr = { k: "larg", w: sala().w, x: p.x, antes: JSON.stringify(E.j) }; return; }
+-    const ph = item() && puxadores().map((q) => [Math.hypot(px(q.x) - p.px, py(q.y) - p.py), q]).sort((u, v) => u[0] - v[0])[0];
++    const ph = item() && grupo().length < 2 && !E.multi && puxadores().map((q) => [Math.hypot(px(q.x) - p.px, py(q.y) - p.py), q]).sort((u, v) => u[0] - v[0])[0];
+     if (ph && ph[0] < (e.pointerType === "touch" ? 20 : 11) * DPR) {
+       E.arr = { k: "pux", s: E.sel.s, i: E.sel.i, id: ph[1].id, item0: JSON.stringify(item()), antes: JSON.stringify(E.j), px: p.px, py: p.py, dx: p.x - ph[1].x, dy: p.y - ph[1].y };
+       sujo = 1;
+       return;
+     }
+-    const a = acha(p);
++    const a = acha(p), multi = E.multi || e.shiftKey;
++    if (multi && a.k !== "item") { E.arr = { k: "caixa", s: E.sala = salaEm(p.x), x0: p.x, y0: p.y, x1: p.x, y1: p.y }; sujo = 1; return; }
+     if (a.k === "item") {
++      const tem = E.sel && E.sel.s === a.s ? grupo() : [], ja = tem.indexOf(a.i) >= 0;
++      if (multi && !ja) E.grp = { s: a.s, L: [a.i].concat(tem) }; else if (!ja) E.grp = null;
+       const o = E.j.salas[a.s].itens[a.i], b = caixa(a.s, a.i), D = o.k === "obj" && O[o.t];
+       E.sel = a; E.sala = a.s; E.painel = "peca";
+       const base = o.k === "arma" && o.cy ? o.cy : o.y != null ? o.y : G0;
+-      E.arr = { k: "pre", s: a.s, i: a.i, dx: p.x - (E.mm.rooms[a.s].x0 + o.x), dy: p.y - base, px: p.px, py: p.py, b };
++      E.arr = { k: "pre", s: a.s, i: a.i, dx: p.x - (E.mm.rooms[a.s].x0 + o.x), dy: p.y - base, px: p.px, py: p.py, b, L: grupo(), ja, multi };
+     } else {
+       E.sel = a.k === "porta" ? a : null;
+       E.painel = a.k === "porta" ? "peca" : "comodo";
+@@ -45673,6 +45823,7 @@
+     if (E.mao) { E.pt = p; sujo = 1; }
+     const a = E.arr;
+     if (!a) return;
++    if (a.k === "caixa") { a.x1 = p.x; a.y1 = p.y; sujo = 1; return; }
+     if (a.k === "cam") { E.cam.x = a.c - (p.px - a.x) / E.cam.z; limita(); sujo = 1; return; }
+     if (a.k === "larg") {
+       const s = sala(), w = clamp(Math.round((a.w + p.x - a.x) / 10) * 10, MAPA.LIM.wMin, larguraMax(E.sala));
+@@ -45701,13 +45852,18 @@
+       }
+       const S1 = E.j.salas[a.s], x0 = o.x, y0 = o.y;
+       encaixa(o, S1, p.x - a.dx - E.mm.rooms[a.s].x0, p.y - a.dy);
+-      for (const n of a.fora) if (n !== a.i) { const q = S1.itens[n]; q.x = clamp(q.x + o.x - x0, 0, S1.w); q.y += o.y - y0; }
++      if (a.fora.length > 1) {
++        const dx = o.x - x0, dy = (o.k === "arma" ? 0 : o.y - y0) || 0;
++        if (a.L && a.L.length > 1) { const cy = o.cy; o.x = x0; o.y = y0; anda(S1, a.fora, dx, dy); if (cy) o.cy = cy; } // o grupo anda inteiro ou para inteiro
++        else for (const n of a.fora) if (n !== a.i) { const q = S1.itens[n]; q.x = clamp(q.x + dx, 0, S1.w); q.y += dy; }
++      }
+       refaz(1);
+     }
+   }
+   function comeca(a) {
+     const L = E.j.salas[a.s];
+-    a.fora = [a.i].concat(a.k === "item" ? emCima(L, a.i) : []);
++    a.fora = a.k === "item" ? [...new Set([].concat(...(a.L || [a.i]).map((n) => [n].concat(emCima(L, n)))))] : [a.i];
++    if (a.fora[0] !== a.i) a.fora = [a.i].concat(a.fora.filter((n) => n !== a.i));
+     const j = Object.assign({}, E.j, { salas: E.j.salas.map((s, i) => i === a.s ? semItens(s, a.fora) : s) });
+     a.sem = j.salas[a.s];
+     a.mm = MAPA.compila(j, 1);
+@@ -45737,7 +45893,17 @@
+       return;
+     }
+     // no celular os ajustes abrem num toque parado; arrastar não tapa o mapa
+-    if (a && a.k === "pre") raiz.classList.add("comProp");
++    if (a && a.k === "pre") {
++      if (a.multi && a.ja && a.L.length > 1) escolhe(a.s, a.L.filter((n) => n !== a.i)); // tocar de novo tira do grupo
++      else if (!a.multi) { E.grp = null; raiz.classList.add("comProp"); }
++      pinta(1);
++    }
++    if (a && a.k === "caixa") {
++      const X = [a.x0, a.x1].sort((p, q) => p - q), Y = [a.y0, a.y1].sort((p, q) => p - q), novo = E.j.salas[a.s].itens.map((_, n) => n).filter((n) => { const b = caixa(a.s, n), mx = b[0] + b[2] / 2, my = b[1] + b[3] / 2; return mx >= X[0] && mx <= X[1] && my >= Y[0] && my <= Y[1]; });
++      const tem = E.sel && E.sel.s === a.s ? grupo() : [];
++      if (X[1] - X[0] < 4 && Y[1] - Y[0] < 4) escolhe(a.s, []); else { const L = [...new Set(tem.concat(novo))]; escolhe(a.s, L); diz(L.length ? L.length + (L.length > 1 ? " peças escolhidas. Arraste uma e todas vão junto." : " peça escolhida.") : "Nenhuma peça nessa área.", !L.length); }
++      pinta(1);
++    }
+     if (a && a.antes && a.antes !== JSON.stringify(E.j)) { E.hist.push(a.antes); E.fut = []; refaz(); pinta(); }
+     sujo = 1;
+   }
+@@ -45788,29 +45954,42 @@
+   }
+   function apaga() {
+     if (!item()) return;
+-    muda(() => { E.j.salas[E.sel.s].itens.splice(E.sel.i, 1); E.sel = null; E.painel = "comodo"; });
++    muda(() => { const L = grupo(), s = E.j.salas[E.sel.s]; s.itens = s.itens.filter((_, n) => L.indexOf(n) < 0); E.sel = E.grp = null; E.painel = "comodo"; });
+   }
++  /** Largura e canto do conjunto de peças. */
++  const area = (i, L) => { const B = L.map((n) => caixa(i, n)), x = Math.min(...B.map((b) => b[0])); return [x, Math.max(...B.map((b) => b[0] + b[2])) - x]; };
++  /** Põe cópias das peças no cômodo, deslocadas do original, e já deixa escolhidas. */
++  function junta(i, L, dx, dy) {
++    const s = E.j.salas[i], n0 = s.itens.length;
++    if (L.some((o) => o.k === "geladeira")) for (const q of E.j.salas) if (q !== s) q.itens = q.itens.filter((k) => k.k !== "geladeira");
++    const N = clone(L).filter((o) => o.k !== "geladeira" || !s.itens.some((q) => q.k === "geladeira"));
++    s.itens.push(...N);
++    const I = N.map((_, n) => n0 + n);
++    if (N.length) anda(s, I, dx, dy);
++    s.itens = s.itens.map((o, n) => n < n0 ? o : MAPA.limpaItem(o, s.w) || o);
++    escolhe(i, I);
++  }
++  const cheio = (s, n) => s.itens.length + n > MAPA.LIM.itens && (diz("Não cabe: este cômodo vai até " + MAPA.LIM.itens + " peças.", 1), true);
+   function duplica() {
+-    const o = item();
+-    if (!o) return;
+-    const s = E.j.salas[E.sel.s];
+-    if (s.itens.length >= MAPA.LIM.itens) return diz("Este cômodo já está cheio.", 1);
+-    muda(() => { const c = clone(o), b = caixa(E.sel.s, E.sel.i); c.x = clamp(o.x + Math.round(b[2]) + 6, 0, s.w); s.itens.push(c); E.sel = { k: "item", s: E.sel.s, i: s.itens.length - 1 }; });
++    if (!item()) return;
++    const L = grupo(), i = E.sel.s, s = E.j.salas[i];
++    if (cheio(s, L.length)) return;
++    muda(() => junta(i, L.map((n) => s.itens[n]), Math.round(area(i, L)[1]) + 6, 0));
+   }
+-  function copia() { const o = item(); if (!o) return; E.clip = clone(o); diz("Copiado. Cole em qualquer cômodo" + (CEL.matches ? " pelo botão COLAR." : " com Ctrl+V.")); }
++  function copia() { const L = grupo(); if (!L.length) return; E.clip = { L: clone(L.map((n) => E.j.salas[E.sel.s].itens[n])) }; diz((L.length > 1 ? L.length + " peças copiadas. Cole" : "Copiado. Cole") + " em qualquer cômodo" + (CEL.matches ? " pelo botão COLAR." : " com Ctrl+V.")); }
+   /** Cola onde o mouse está (ou no meio do que aparece na tela). */
+   function cola() {
+     if (!E.clip) return;
+-    const p = E.passa && E.passa.dentro ? E.passa : { x: E.cam.x + W / E.cam.z / 2, y: E.clip.y || G0 }, i = salaEm(p.x), s = E.j.salas[i];
+-    if (s.itens.length >= MAPA.LIM.itens) return diz("Este cômodo já está cheio.", 1);
+-    muda(() => { const o = encaixa(clone(E.clip), s, p.x - E.mm.rooms[i].x0, p.y); if (o.k === "geladeira") for (const q of E.j.salas) q.itens = q.itens.filter((k) => k.k !== "geladeira"); s.itens.push(o); E.sala = i; E.sel = { k: "item", s: i, i: s.itens.length - 1 }; E.painel = "peca"; });
++    const L = E.clip.L, o = clone(L[0]), p = E.passa && E.passa.dentro ? E.passa : { x: E.cam.x + W / E.cam.z / 2, y: o.y || G0 }, i = salaEm(p.x), s = E.j.salas[i];
++    if (cheio(s, L.length)) return;
++    muda(() => { const y0 = o.y, m = Math.min(...L.map((q) => q.x)); encaixa(o, s, p.x - E.mm.rooms[i].x0, p.y); const f = clone(L); if (s.w < Math.max(...f.map((q) => q.x))) for (const q of f) q.x -= m; junta(i, f, o.x - f[0].x, L.length > 1 && !E.passa ? 0 : (o.y - y0) || 0); });
+   }
+ 
+   // ---------------------------------------------------------------- paleta
+   const JOGO = [
+     [{ k: "perk", t: "" }, "Máquina de perk"], [{ k: "arma", t: "" }, "Arma de parede"], [{ k: "loja" }, "Lugar da loja"], [{ k: "geladeira" }, "Geladeira do fiado"],
+     ...MAPA.SAIDAS.map((q) => [{ k: "saida", t: q[0] }, "Zumbi: " + q[1].toLowerCase()]), [{ k: "teto", t: "roof" }, "Zumbi pula do teto"], [{ k: "teto", t: "alley" }, "Zumbi vem do beco"],
+-    ...MAPA.EXPL.map((q) => [{ k: "expl", t: q[0] }, q[1]]), [{ k: "luz", t: "lampada" }, "Lâmpada"], [{ k: "luz", t: "fluoro", fio: "corrente" }, "Luz branca"], [{ k: "luz", t: "brilho", cor: "#ff3d8b", r: 80 }, "Brilho colorido"]
++    ...MAPA.EXPL.map((q) => [{ k: "expl", t: q[0] }, q[1]]), [{ k: "luz", t: "lampada" }, "Lâmpada"], [{ k: "luz", t: "fluoro", fio: "corrente" }, "Luz branca"], [{ k: "luz", t: "brilho", cor: "#ff3d8b", r: 80 }, "Brilho colorido"], ...V.CHAVES.map((q) => [{ k: "chave", t: q[0] }, q[1]])
+   ];
+   const ANDARES = [["ANDAR", MAPA.MATS.map((q) => [{ k: "piso", t: q[0], w: 220 }, q[1]])], ["ESCADA", MAPA.MATS.map((q) => [{ k: "escada", t: q[0], grade: q[0] === "madeira" ? "madeira" : "ferro" }, q[1]])],
+     ["PLATAFORMA (SOBE PULANDO)", MAPA.PLATS.map((q) => [{ k: "plat", t: q[0], y: G0 - 50 }, q[1]])]];
+@@ -45836,6 +46015,7 @@
+         else if (o.k === "piso") { ANDAR.piso(c, RR, 160, 240, 290, { mat: o.t, cor: o.cor }); ANDAR.pilar(c, 170, 300, 320, o.t, o.cor); ANDAR.pilar(c, 230, 300, 320, o.t, o.cor); }
+         else if (o.k === "escada") ANDAR.escada(c, RR, { fx: 165, tx: 235, yb: 320, yt: 270, n: 6 }, { mat: o.t, cor: o.cor, grade: o.grade });
+         else if (o.k === "plat") MAPA.poePlat(c, { t: o.t, x: 200, y: 280, w: 70, _pe: 320 }, 0, RR);
++        else if (o.k === "chave") V.desenhaChave(c, o.t, 200, 290, 1);
+         else if (o.k === "luz") { if (o.t === "brilho") { c.fillStyle = o.cor; c.globalAlpha = 0.4; c.beginPath(); c.arc(200, 280, 16, 0, 7); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(200, 280, 7, 0, 7); c.fill(); } else MAPA.poeLuz(c, Object.assign({}, o, { x: 200, y: 280 }), 0, 262); }
+         else if (o.k === "frente") c.drawImage(clareia(frente(o.t).img), 200, 0);
+       } finally { INK.monta = foi; }
+@@ -45953,12 +46133,25 @@
+     for (const [k, t] of abas) { const b = botao(t, () => { E.painel = k; pintaPainel(); }, (E.painel === k ? "on" : "") + (k === "erros" && E.erros.some((e) => e.nivel === "erro") ? " bad" : "")); T.append(b); }
+     ({ peca: E.sel && E.sel.k === "porta" ? pPorta : pPeca, comodo: pComodo, mapa: pMapa, erros: pErros })[E.painel](B);
+   }
++  /** Ajustes de várias peças de uma vez. */
++  function pGrupo(B) {
++    const G = grupo(), s = E.j.salas[E.sel.s], I = G.map((n) => s.itens[n]), ob = I.filter((o) => o.k === "obj"), m = E.sel.s;
++    const l = () => h("div", "mzLinha"), a = l(), b = l(), c = l(), aj = (fn) => () => muda(() => { fn(); G.forEach((n) => { s.itens[n] = MAPA.limpaItem(s.itens[n], s.w) || s.itens[n]; }); });
++    B.append(h("h3", "", G.length + " peças escolhidas"), h("p", "mzNota", "Arraste uma delas e todas vão junto. Toque numa peça com VÁRIAS ligado (ou Shift) para pôr ou tirar do conjunto."));
++    a.append(botao("DUPLICAR", duplica), botao("COPIAR", () => { copia(); pintaPainel(); }), botao("APAGAR", apaga, "bad"));
++    b.append(botao("ESPAÇAR IGUAL", aj(() => { const L = I.slice().sort((p, q) => p.x - q.x), x0 = L[0].x, d = (L[L.length - 1].x - x0) / (L.length - 1); L.forEach((o, n) => { o.x = Math.round(x0 + d * n); }); })), botao("MESMA ALTURA", aj(() => { for (const o of I) if (o.y != null && I[0].y != null) o.y = I[0].y; })),
++      botao("ESPELHAR", aj(() => { const [x, w] = area(m, G), X = x - E.mm.rooms[m].x0; for (const o of I) { o.x = clamp(Math.round(2 * X + w - o.x), 0, s.w); if (o.lado) o.lado = o.lado === "dir" ? "esq" : "dir"; if (o.k === "obj") { if (O[o.t].linha) { o.y += o.dy; o.dy = -o.dy; } else o.vira = o.vira ? 0 : 1; } } })));
++    if (I.some(MAPA.cai)) b.append(botao("POUSAR AGORA", aj(() => { const P = MAPA.pousos(s); for (const o of I) if (P.has(o)) o.y = P.get(o); })));
++    if (ob.length) c.append(botao("PRA TRÁS", aj(() => { for (const o of ob) o.z = Math.max(-3, (o.z || 0) - 1); })), botao("PRA FRENTE", aj(() => { for (const o of ob) o.z = Math.min(3, (o.z || 0) + 1); })), botao("PRENDER", aj(() => { for (const o of ob) o.fis = 0; })), botao("SOLTAR", aj(() => { for (const o of ob) o.fis = 1; })));
++    B.append(a, b, c);
++  }
+   function pPeca(B) {
+     const o = item();
+     if (!o) return;
++    if (grupo().length > 1) return pGrupo(B);
+     const set = (k) => (v) => muda(() => { o[k] = v; const s = E.j.salas[E.sel.s]; s.itens[E.sel.i] = MAPA.limpaItem(o, s.w) || o; });
+     const vivo = (k) => (v) => { item()[k] = v; };
+-    const NM = { perk: "Máquina de perk", arma: "Arma de parede", loja: "Lugar da loja", geladeira: "Geladeira do fiado", saida: "Saída de zumbi", teto: "Saída de zumbi", expl: "Coisa que quebra ou explode", plat: "Plataforma", piso: "Andar", escada: "Escada", luz: "Luz", frente: "Enfeite na frente" };
++    const NM = { perk: "Máquina de perk", arma: "Arma de parede", loja: "Lugar da loja", geladeira: "Geladeira do fiado", saida: "Saída de zumbi", teto: "Saída de zumbi", expl: "Coisa que quebra ou explode", plat: "Plataforma", piso: "Andar", escada: "Escada", luz: "Luz", frente: "Enfeite na frente", chave: "Interruptor" };
+     B.append(h("h3", "", o.k === "obj" ? O[o.t].nome : NM[o.k]));
+     if (o.k === "perk") { B.append(campo("Qual", escolha([["", "Sorteado"]].concat(Object.keys(PERKS).map((k) => [k, PERKS[k].name])), o.t, set("t")))); B.append(h("p", "mzNota", o.t ? PERKS[o.t].desc : "O jogo escolhe um perk que ainda não está no mapa.")); }
+     if (o.k === "arma") {
+@@ -46015,10 +46208,36 @@
+       B.append(campo("Estado", escolha(CEN.ESTADOS, o.est || "a", (v) => set("est")(v === "a" ? void 0 : v))));
+       if (D.sorte) B.append(botao("OUTRA VERSÃO", () => set("s")(1 + (Math.random() * 9999 | 0))));
+     }
++    if (V.temLuz(o) && o.est !== "b") {
++      B.append(campo("Efeito da luz", escolha(o.k === "obj" && O[o.t].linha ? V.ANIMS : V.ANIMS1, o.anim || "", set("anim"))));
++      if (o.anim && o.anim !== "musica") B.append(campo("Velocidade", regua(o.vel || 3, 1, 5, 1, vivo("vel"))));
++      if (o.anim === "cores" && o.k === "obj" && O[o.t].cor2) B.append(o.cor2 && o.cor2 !== o.cor ? botao("USAR ARCO-ÍRIS", () => set("cor2")("")) : h("p", "mzNota", "Passa pelo arco-íris. Escolha a segunda cor para ir e voltar só entre as duas."));
++      if (o.anim === "musica") B.append(h("p", "mzNota", "Acompanha os graves da trilha que toca na partida. Aqui no editor e com a música desligada, segue uma batida fixa."));
++    }
++    if (o.k === "obj" && V.mecDe(O[o.t]).length) {
++      B.append(campo("Na partida", escolha(V.mecDe(O[o.t]), o.mec || "", set("mec"))));
++      if (o.mec) B.append(h("p", "mzNota", (o.mec === "quebra" ? "Quebra com tiro, chute, golpe ou explosão. Quanto maior, mais aguenta." : "O jogador empurra andando e joga longe com o chute: peça pequena voa e machuca zumbi, a pesada anda devagar." + (o.mec === "ambos" ? " Também quebra." : "")) + (O[o.t].topo ? " Assim não dá para subir em cima dela." : "")));
++    }
++    if (o.k === "chave") {
++      const P = E.j.portas, atual = o.alvo === "porta" ? P.findIndex((p) => p.id && p.id === o.porta) : -1;
++      B.append(campo("Tipo", escolha(V.CHAVES, o.t, set("t"))));
++      B.append(campo("Comanda", escolha([["luz", "A luz deste cômodo"], ["tudo", "A luz do mapa todo"]].concat(P.map((p, n) => ["" + n, "Porta " + (n + 1) + ": " + E.j.salas[n].nome + " / " + E.j.salas[n + 1].nome])).concat(o.alvo === "porta" && atual < 0 ? [["x", "Escolha a porta"]] : []), o.alvo === "porta" ? atual < 0 ? "x" : "" + atual : o.alvo, (v) => { if (v !== "x") muda(() => liga1(o, v)); })));
++      if (o.alvo === "porta") { if (atual >= 0) B.append(liga("Porta trancada: só abre por aqui", P[atual].trava, (v) => muda(() => { P[atual].trava = v ? 1 : 0; }))); B.append(h("p", "mzNota", "Pode ficar longe da porta, em qualquer cômodo. Só não pode ficar atrás dela.")); }
++      else B.append(liga("Começa apagada", o.apagada, (v) => set("apagada")(v ? 1 : 0)), h("p", "mzNota", "O jogador liga e desliga durante a partida. Lâmpada, LED, letreiro e poste obedecem."));
++      B.append(altura(12, 220));
++    }
+     const d = h("div", "mzLinha");
+     d.append(botao("DUPLICAR", duplica), botao("COPIAR", () => { copia(); pintaPainel(); }), botao("APAGAR", apaga, "bad"));
+     B.append(d);
+   }
++  /** Liga o interruptor na luz ou numa porta. A porta ganha um nome próprio, então continua certa se os cômodos mudarem de lugar. */
++  function liga1(o, v) {
++    if (v === "luz" || v === "tudo") { o.alvo = v; delete o.porta; return; }
++    const p = E.j.portas[+v];
++    if (!p) return;
++    if (!p.id) { do p.id = "p" + (Math.random() * 1679616 | 0).toString(36); while (E.j.portas.some((q) => q !== p && q.id === p.id)); p.trava = 1; }
++    o.alvo = "porta"; o.porta = p.id; delete o.apagada;
++  }
+   /** Muda a altura do andar escolhido levando junto o que está em cima. */
+   function sobe(y) { const o = item(), s = E.j.salas[E.sel.s], L = emCima(s, E.sel.i), d = y - o.y; o.y = y; for (const n of L) s.itens[n].y += d; }
+   /** Largura pela barra: cresce para o lado que tem espaço, sem sair do cômodo. */
+@@ -46031,7 +46250,10 @@
+     B.append(campo("Tipo", escolha(MAPA.PORTAS, d.tipo, set("tipo"))));
+     if (d.tipo === "door") B.append(campo("Cor", corI(d.cor, set("cor"))));
+     B.append(campo("Placa", texto(d.placa, 5, (v) => set("placa")(v.toUpperCase()))), campo("Preço", numero(d.preco, 0, 20000, "R$ " + E.mm.doors[i].price, set("preco"))));
+-    B.append(h("p", "mzNota", "Sem preço, o jogo cobra pela distância do começo."));
++    if (!d.trava) B.append(h("p", "mzNota", "Sem preço, o jogo cobra pela distância do começo."));
++    B.append(liga("Trancada: só abre por interruptor", d.trava, set("trava")));
++    const cs = d.id ? E.j.salas.filter((s) => s.itens.some((o) => o.k === "chave" && o.porta === d.id)).map((s) => s.nome) : [];
++    if (d.trava || cs.length) B.append(h("p", "mzNota", cs.length ? "Quem abre está em: " + cs.join(", ") + "." : "Ainda não tem quem abra. Ponha um interruptor ou alavanca (aba JOGO) e escolha esta porta nele."));
+   }
+   function pComodo(B) {
+     const s = sala(), i = E.sala, set = (fn) => muda(() => { fn(s); E.j.salas[i] = MAPA.limpaSala(s); }), sub = (g, k) => (v) => set(() => { s[g][k] = v; });
+@@ -46058,22 +46280,27 @@
+       B.append(campo("Chão", escolha(MAPA.CHAOS, s.chao.tipo, (v) => set(() => { s.chao = { tipo: v }; }))), campo("Cor do chão", corI(s.chao.cor, sub("chao", "cor"))), campo("Segunda cor", corI(s.chao.cor2, sub("chao", "cor2"))));
+       B.append(campo("Fundo", escolha(MAPA.FUNDOS, s.fundo, (v) => set(() => { s.fundo = v; }))));
+     }
++    B.append(campo("Som do cômodo", escolha(V.SONS, s.som || "", (v) => set(() => { s.som = v; }))));
++    B.append(campo("Neblina", escolha([["", "Igual ao mapa"]].concat(V.NEVOAS), s.nev == null ? "" : "" + s.nev, (v) => set(() => { s.nev = v; }))));
+     const d = h("div", "mzLinha");
+     d.append(botao("TESTAR DAQUI", () => testar(i)), botao("DUPLICAR", () => poeSala(s, i + 1)), botao("APAGAR", () => tiraSala(i), "bad"));
+     B.append(d);
+   }
+   function pMapa(B) {
+-    const j = E.j, set = (k) => (v) => muda(() => { j[k] = v; E.j = MAPA.limpa(j); }), V = MAPA.VIS.map((v) => [v.id, v.nome]);
++    const j = E.j, set = (k) => (v) => muda(() => { j[k] = v; E.j = MAPA.limpa(j); }), VS = MAPA.VIS.map((v) => [v.id, v.nome]);
+     B.append(campo("Nome", texto(j.nome, 28, set("nome"))), campo("Frase", texto(j.sub, 60, set("sub"))));
+     B.append(campo("Horário", escolha([["dia", "Dia"], ["tarde", "Tarde"], ["noite", "Noite"]], j.periodo, set("periodo"))));
+     B.append(h("p", "mzNota", "O horário vale para o editor e para o teste. Na sala online ele é sorteado, como nos outros mapas."));
+-    B.append(campo("Céu e luz", escolha(V, j.visual, set("visual"))));
+-    for (const k of [0, 1]) B.append(campo(k ? "Ponta direita" : "Ponta esquerda", escolha(V, j.pontas[k], (v) => muda(() => { j.pontas[k] = v; }))));
++    B.append(campo("Céu e luz", escolha(VS, j.visual, set("visual"))));
++    B.append(campo("Clima", escolha(V.CLIMAS, j.clima || "", set("clima"))), campo("Neblina", escolha(V.NEVOAS, "" + (j.neblina || 0), (v) => set("neblina")(+v))));
++    B.append(botao("ZUMBIS E CHEFES" + (j.ondas ? " (MUDADO)" : ""), jOndas, "go"));
++    for (const k of [0, 1]) B.append(campo(k ? "Ponta direita" : "Ponta esquerda", escolha(VS, j.pontas[k], (v) => muda(() => { j.pontas[k] = v; }))));
+     B.append(botao("SORTEAR DETALHES DE NOVO", () => set("semente")(1 + (Math.random() * 99999 | 0))));
+     B.append(h("p", "mzNota", j.salas.length + " cômodos, " + E.mm.w + " px de comprimento, " + j.salas.reduce((n, s) => n + s.itens.length, 0) + " peças." + (E.mm.w > MAPA.LIM.pesado ? " Acima de " + MAPA.LIM.pesado + " px pode não abrir em celular fraco." : "")));
+   }
+   function pErros(B) {
+     if (!E.erros.length) { B.append(h("p", "mzOk", "Tudo certo. O mapa está pronto para testar e exportar.")); return; }
++    if (E.erros.some((e) => e.nivel === "falta")) B.append(botao("PÔR O QUE FALTA", () => { let q = 0; muda(() => { q = MAPA.completa(E.j); }); diz(q ? "Pus o que coube. Falta espaço no chão para mais " + q + (q > 1 ? " peças." : " peça.") : "Lojas e perks no lugar. Arraste para onde quiser.", q); }, "go"));
+     for (const e of E.erros) {
+       const b = h("button", "mzErro " + e.nivel, e.msg);
+       b.type = "button";
+@@ -46083,9 +46310,9 @@
+   }
+   function pintaErros() {
+     if (!$("mzErrB")) return;
+-    const r = E.erros.filter((e) => e.nivel === "erro").length, a = E.erros.length - r, b = $("mzErrB");
+-    b.textContent = r ? r + (r > 1 ? " ERROS" : " ERRO") : a ? a + (a > 1 ? " AVISOS" : " AVISO") : "TUDO CERTO";
+-    b.className = r ? "bad" : a ? "avi" : "ok";
++    const r = E.erros.filter((e) => e.nivel === "erro").length, f0 = E.erros.filter((e) => e.nivel === "falta").length, a = E.erros.length - r - f0, b = $("mzErrB");
++    b.textContent = r ? r + (r > 1 ? " ERROS" : " ERRO") : f0 ? "FALTA PÔR" : a ? a + (a > 1 ? " AVISOS" : " AVISO") : "TUDO CERTO";
++    b.className = r ? "bad" : f0 + a ? "avi" : "ok";
+     const f = document.activeElement;
+     if (!(f && $("mzProp").contains(f) && /INPUT|SELECT/.test(f.tagName))) pintaPainel();
+     sujo = 1;
+@@ -46100,6 +46327,27 @@
+     F.append(botao("+ CÔMODO", () => { E.aba = "salas"; E.sala = E.j.salas.length - 1; pintaPaleta(); pintaFita(); diz("Escolha um cômodo na lista da esquerda. Ele entra no fim do mapa."); }, "mais"));
+   }
+ 
++  /** Quem aparece nas ondas, quantos e quando vem o chefe. */
++  function jOndas() {
++    janela("ZUMBIS E CHEFES", (c) => {
++      const w = Object.assign({ tipos: {} }, V.ONDA, clone(E.j.ondas || {})), L = h("div", "mzLinha");
++      const poe = () => muda(() => { E.j.ondas = w; E.j = MAPA.limpa(E.j); }), nome = { 0: "não vem", 1: "normal", 3: "vem muito" };
++      c.append(h("p", "mzNota", "Toque em cada zumbi para trocar: normal, vem muito, não vem."));
++      for (const [k, n] of V.TIPOS) {
++        const b = botao("", () => { const v = w.tipos[k] == null ? 1 : w.tipos[k]; w.tipos[k] = v === 1 ? 3 : v === 3 ? 0 : 1; if (!V.TIPOS.some((q) => w.tipos[q[0]] !== 0)) { w.tipos[k] = 1; diz("Pelo menos um tipo tem que vir.", 1); } pinta1(); poe(); }), pinta1 = () => { const v = w.tipos[k] == null ? 1 : w.tipos[k]; b.textContent = n.toUpperCase() + " · " + nome[v]; b.className = v === 3 ? "go" : v ? "" : "bad"; };
++        pinta1(); L.append(b);
++      }
++      L.classList.add("mzTipos");
++      const conta = h("p", "mzNota"), diz1 = () => { conta.textContent = "Chefe " + (w.quem === "nenhum" ? "só na última onda" : "na onda " + w.chefe + (w.cada ? " e depois a cada " + w.cada : "")) + ". " + (w.final ? "Última onda: " + w.final + ", com o Capitão em fúria. Vencer ele fecha o mapa." : "Sem última onda: vai até o jogador cair."); };
++      const R = (n, k, a, b, p, u) => campo(n, regua(w[k], a, b, p, (v) => { w[k] = v; E.j.ondas = V.limpaOndas(w); diz1(); }, u));
++      const cd = botao("", () => { w.cedo = w.cedo ? 0 : 1; cd.textContent = w.cedo ? "SIM" : "NÃO"; cd.className = w.cedo ? "on" : ""; poe(); });
++      cd.textContent = w.cedo ? "SIM" : "NÃO"; cd.className = w.cedo ? "on" : "";
++      c.append(L, campo("Todos desde a onda 1", cd), R("Quantidade (%)", "qtd", 25, 300, 5), R("Vida (%)", "vida", 25, 400, 5), R("Velocidade (%)", "vel", 50, 180, 5), h("h4", "", "CHEFES"),
++        campo("Quem vem", escolha(V.QUEM, w.quem || "alterna", (v) => { w.quem = v; poe(); diz1(); })), R("Primeiro chefe na onda", "chefe", 1, 60, 1), R("Repete a cada (0 = não)", "cada", 0, 60, 1), R("Última onda (0 = sem fim)", "final", 0, 60, 1), conta,
++        botao("VOLTAR AO PADRÃO DO JOGO", () => { muda(() => { delete E.j.ondas; }); fechaJ(); }), botao("PRONTO", () => { poe(); fechaJ(); }, "go"));
++      diz1();
++    });
++  }
+   // ---------------------------------------------------------------- janelas: mapas, exportar, importar
+   function janela(titulo, faz) {
+     fechaJ();
+@@ -46201,7 +46449,7 @@
+     const c = h("div", "mzCorpo"), pal = h("div", "mzPal"), ab = h("div"), li = h("div"), mid = h("div", "mzMeio"), tela = h("div", "mzTela"), zo = h("div", "mzZoom"), fi = h("div"), pr = h("div", "mzDir"), pa = h("div"), pb = h("div");
+     ab.id = "mzAbas"; li.id = "mzLista"; fi.id = "mzFita"; pa.id = "mzPAbas"; pb.id = "mzProp";
+     cv = h("canvas"); cv.id = "mzCv"; cx = cv.getContext("2d");
+-    zo.append(b("mzZm", "−", "Afastar", () => zoom(0.8)), b("mzZa", "VER TUDO", "Mostra o mapa inteiro", verTudo), b("mzZp", "+", "Aproximar", () => zoom(1.25)), b("mzIma", "ENCAIXE", "Ligado: as peças grudam no chão e nos andares. Desligado: ficam exatamente onde você puser (tecla G)", encaixe, "on"), b("mzAba", "AJUSTES", "Mostra ou esconde os ajustes", () => raiz.classList.toggle("comProp")));
++    zo.append(b("mzZm", "−", "Afastar", () => zoom(0.8)), b("mzZa", "VER TUDO", "Mostra o mapa inteiro", verTudo), b("mzZp", "+", "Aproximar", () => zoom(1.25)), b("mzIma", "ENCAIXE", "Ligado: as peças grudam no chão e nos andares. Desligado: ficam exatamente onde você puser (tecla G)", encaixe, "on"), b("mzVar", "VÁRIAS", "Escolher várias peças: toque em cada uma ou arraste uma caixa em volta (no PC, segure Shift)", () => varias()), b("mzAba", "AJUSTES", "Mostra ou esconde os ajustes", () => raiz.classList.toggle("comProp")));
+     tela.append(cv, zo); mid.append(tela, fi); pal.append(ab, li); pr.append(pa, pb); c.append(pal, mid, pr); raiz.append(t, c);
+     document.body.append(raiz);
+     cv.addEventListener("pointerdown", baixa);
+@@ -46215,6 +46463,7 @@
+     // o jogo escuta toque e clique na janela: aqui dentro nada disso pode vazar
+     for (const ev of ["pointerdown", "pointerup", "pointermove", "mousedown", "mouseup", "touchstart", "touchmove", "touchend", "click", "wheel"]) raiz.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
+   }
++  function varias(v) { E.multi = v == null ? !E.multi : v; $("mzVar").classList.toggle("on", !!E.multi); if (E.multi) diz("Toque nas peças ou arraste uma caixa em volta delas."); }
+   function encaixe() { E.livre = E.livre ? 0 : 1; $("mzIma").classList.toggle("on", !E.livre); diz(E.livre ? "Encaixe desligado: a peça fica exatamente onde você soltar, até no ar." : "Encaixe ligado: a peça gruda no chão, no andar e na parede."); }
+   function teclas(e) {
+     if (!E.on || !raiz || raiz.classList.contains("hidden")) return;
+@@ -46233,11 +46482,13 @@
+     else if (ct && k === "x") { copia(); apaga(); }
+     else if (ct && k === "v") cola();
+     else if (!ct && k === "g") encaixe();
++    else if (!ct && k === "v") varias();
++    else if (ct && k === "a") { escolhe(E.sala, sala().itens.map((_, n) => n)); pinta(1); sujo = 1; }
+     else if (ct && k === "s") jExporta();
+     else if (k === "delete" || k === "backspace") apaga();
+     else if (/^arrow/.test(k) && o && !E.jogo) {
+       const s = E.j.salas[E.sel.s], q = e.shiftKey ? 10 : E.livre ? 1 : 2, dx = k === "arrowleft" ? -q : k === "arrowright" ? q : 0, dy = k === "arrowup" ? -q : k === "arrowdown" ? q : 0;
+-      muda(() => { const L = emCima(s, E.sel.i).map((n) => s.itens[n]).concat(o), y = dy && (/^(plat|piso|escada|luz)$/.test(o.k) || o.k === "obj" && (E.livre || O[o.t].parede)) ? clamp(o.y + dy, o.k === "obj" || o.k === "luz" ? 50 : 100, G0) - o.y : 0; for (const i of L) { i.x = clamp(i.x + dx, 0, s.w); if (y) i.y += y; } if (o.k === "arma" && dy) o.cy = clamp((o.cy || (E.mm.buys.find((n) => n.room === E.sel.s && n.item === E.sel.i) || { cy: 200 }).cy) + dy, 60, 250); s.itens[E.sel.i] = MAPA.limpaItem(o, s.w) || o; });
++      muda(() => { const G = grupo(), L = [...new Set([].concat(...G.map((n) => [n].concat(emCima(s, n)))))]; if (o.k === "arma" && G.length < 2 && dy) o.cy = clamp((o.cy || (E.mm.buys.find((n) => n.room === E.sel.s && n.item === E.sel.i) || { cy: 200 }).cy) + dy, 60, 250); anda(s, L, dx, o.k === "arma" && G.length < 2 ? 0 : dy); s.itens[E.sel.i] = MAPA.limpaItem(o, s.w) || o; });
+     } else if (k === "arrowleft" || k === "arrowright") { E.cam.x += (k === "arrowleft" ? -80 : 80); limita(); sujo = 1; }
+     else usou = 0;
+     if (usou) e.preventDefault();

@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.56 — 2026-12-22 — criador de mapas: seis novidades e mínimo de todo mapa
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: ABERTO (PR #NN, branch claude/project-thread-5sib10), esperando ok do dono
+- O que mudou: no CRIADOR DE MAPAS (só admin): 1) botão VÁRIAS (ou Shift) escolhe várias peças e move, copia e apaga juntas; 2) LED, neon e luzinhas piscam, trocam de cor, correm ou seguem a música (no máximo 2,6 vezes por segundo, por segurança); 3) ZUMBIS E CHEFES do mapa: quais vêm, quantos, vida, velocidade, onda do primeiro chefe, intervalo e última onda; 4) interruptor, botão e alavanca que apagam a luz do cômodo ou do mapa, ou abrem uma porta trancada (que não se compra); 5) peças que o jogador empurra, chuta ou quebra (soco, tiro, explosão); 6) clima fixo, neblina e som de fundo por cômodo.
+- **Mínimo de todo mapa (decisão do dono): 3 lugares de loja e todos os 9 perks.** O editor mostra FALTA PÔR e tem o botão PÔR O QUE FALTA; dá para testar sem, mas `tools/mapas/validar.js` não aprova.
+- Os 7 mapas da campanha não mudam.
+- Arquivos principais: tools/patches/v29.56-vida.js + tools/patches/v29.56-vida/ (vida.js = window.MAPA.VIDA; mudancas.diff = trocas no index, cada trecho aplicado por texto exato e único); QA tools/qa/mapas-extra.js [--celular] [--so=grupo,luz,ondas,chave,mexe,minimo,clima] e tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.56/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.56, CACHE qz-v29.56
+- Pendências / cuidados: campos novos (todos passam por MAPA.limpa e vão na rede com o mapa): peça `anim`, `vel`, `cor2`, `mec`; item `k:"chave"`; porta `id`, `trava`; cômodo `som`, `nev`; mapa `ondas`, `clima`, `neblina`. Mensagem nova na rede "mz": c = interruptor, d = dano na peça, q = quebrou, s = posição de peça empurrada. MAPA.confere tem o nível novo "falta"; `MAPA.completa(j)` põe lojas e perks que faltam. MAPA.VIDA.ondas embrulha zCount, zHP, pickVariant, spawnZombie, bossLevel e startRound só durante o mapa do criador. tools/qa/multi.js segue acusando os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.55 — 2026-12-22 — biblioteca de cenários da quebrada e Setor 01
 - Quem: dono (thread da biblioteca de cenários)
 - Status: NO AR (PR #91, 22/12), publicado com ok do dono logo depois da v29.54

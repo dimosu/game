@@ -225,7 +225,10 @@ async function player(b, uid, size, mobile) {
       // v29.55: peças da biblioteca de cenários, cada uma num estado
       ['a', 'b', 'c', 'd'].forEach((e, i) => it.push({ k: 'obj', t: 'casa-bloco', x: 560 + i * 170, y: 314, w: 150, s: 40 + i, est: e }));
       for (let i = 0; i < 260; i++) it.push({ k: 'obj', t: 'cartaz', x: 480 + (i * 37) % 700, y: 80 + (i * 13) % 90, txt: 'QUEBRADA ' + i });
-      j.salas.push({ nome: 'SOBRADO', w: 1300, est: 'c', chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter' }); MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
+      // v29.56: sala com luz viva, interruptor, alavanca que abre a porta trancada, peças que empurram e quebram, clima, neblina e zumbis do mapa
+      j.salas.push({ nome: 'VIDA', w: 1200, som: 'chuva', nev: 2, itens: [{ k: 'obj', t: 'led', x: 400, y: 150, w: 300, anim: 'cores', vel: 3 }, { k: 'chave', t: 'interruptor', x: 200, y: 278, alvo: 'luz' }, { k: 'chave', t: 'alavanca', x: 330, y: 278, alvo: 'porta', porta: 'pvida' }, { k: 'obj', t: 'sofa', x: 600, y: 314, mec: 'empurra' }, { k: 'obj', t: 'vaso', x: 860, y: 314, mec: 'quebra' }, { k: 'obj', t: 'neon', x: 1000, y: 150, mec: 'quebra' }] }); j.portas.push({ tipo: 'shutter' });
+      Object.assign(j, { clima: 'tempestade', neblina: 2, ondas: { tipos: { corredor: 2 }, qtd: 80, vida: 100, vel: 100, chefe1: 4, cada: 3, final: 30 } });
+      j.salas.push({ nome: 'SOBRADO', w: 1300, est: 'c', chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter', id: 'pvida', trava: 1 }); MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
     await A.click('#lbMaps .mzChip');
     await B.waitForFunction(() => $('lbMap').textContent === 'BECO DO TESTE', null, { timeout: 15000 }).catch(() => {});
     await wait(800);
@@ -259,6 +262,31 @@ async function player(b, uid, size, mobile) {
     const pos = await A.evaluate(() => { const q = (S.bots || []).concat(S.mates || []).find((b) => b && b.x != null); return { par: q && [Math.round(q.x - M().rooms[M().rooms.length - 1].x0), Math.round(q.y)], eu: Math.round(S.player.y) }; });
     for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-andares-' + n + '.png') });
     ok(pos.par && Math.abs(pos.par[1] - 112) < 3 && pos.eu === 200, 'cada um num andar e um vê o outro no lugar certo ' + JSON.stringify(pos));
+    // ---- v29.56
+    const V = (fn, a) => Promise.all(all.map((p) => p.evaluate(fn, a)));
+    const v0 = await V(() => { const m = M(); return JSON.stringify([m.chaves, (m.luzes || []).length, m.moveis.map((d) => [d.o.t, Math.round(d.x), d.y, d.emp, d.que]), m.criador.clima, m.criador.neblina, m.criador.ondas, S.fx && S.fx.kind, CONFIG.boss.final]); });
+    ok(v0[0] === v0[1] && /pvida/.test(v0[0]) && /tempestade/.test(v0[0]), 'luzes, chaves, peças que se mexem, clima e zumbis do mapa iguais nos dois ' + v0[0].slice(0, 700));
+    const cor = await V(() => MAPA.VIDA.corDaVez('#ff0000', '#00ff00', 100)); ok(JSON.stringify(cor[0]) === JSON.stringify(cor[1]), 'mesma regra de cor nos dois');
+    const la = await V(() => { delete S.opened[M().doors[M().doors.length - 1].id]; const m = M(), r = m.rooms.find((q) => q.name === 'VIDA') || m.rooms[m.rooms.length - 2]; window.__v = r.x0; const p = S.player; p.y = p.gy = 322; p.vy = 0; p.plat = null; p.x = r.x0 + 200; S.zs.length = 0; S.spawnLeft = 0; return r.x0; });
+    await wait(500);
+    const est = () => V(() => { const E = S.mz || {}; return JSON.stringify({ off: Object.keys(E.off || {}).filter((k) => E.off[k]), porta: S.opened[M().doors[M().doors.length - 1].id] || 0, P: (E.P || []).map((e) => [e.d.o.t, e.vivo ? 1 : 0, Math.round(e.x - window.__v), Math.round(e.y)]) }); });
+    const aperta = async (p) => { await p.evaluate(() => { S.input.actEdge = true; nearInteract(); const n = S.near; if (n) doInteract(n); }); await wait(700); };
+    await aperta(B); let e1 = await est(); ok(e1[0] === e1[1] && JSON.parse(e1[0]).off.length === 1, 'convidado apaga a luz e o anfitrião vê apagada ' + e1[0]);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-vida-apagada-' + n + '.png') });
+    await aperta(A); e1 = await est(); ok(e1[0] === e1[1] && !JSON.parse(e1[0]).off.length, 'anfitrião acende de novo nos dois');
+    await B.evaluate(() => { S.player.x = window.__v + 330; }); await wait(300); await aperta(B); e1 = await est(); ok(e1[0] === e1[1] && JSON.parse(e1[0]).porta, 'alavanca do convidado abre a porta trancada nos dois');
+    for (const [p, quem, lado] of [[B, 'convidado', 1], [A, 'anfitrião', -1]]) {
+      const antes = JSON.parse((await est())[0]).P[0][2];
+      await p.evaluate(([l, x]) => { const p = S.player; p.x = window.__v + x - l * 90; p.y = p.gy = 322; p.face = l; window.__mv = setInterval(() => { S.input.move = l; }, 10); }, [lado, antes]);
+      await wait(1500); await p.evaluate(() => { clearInterval(window.__mv); S.input.move = 0; }); await wait(900);
+      const q = (await est()).map((t) => JSON.parse(t).P[0]); ok(Math.abs(q[0][2] - q[1][2]) <= 2 && q[0][3] === q[1][3] && (q[0][2] - antes) * lado > 15, quem + ' empurra o sofá e ele anda igual nos dois (' + antes + ' -> ' + q.map((o) => o[2]) + ')');
+    }
+    await B.evaluate(() => { const p = S.player; p.x = window.__v + 830; p.face = 1; MAPA.VIDA.chute(p); }); await wait(2500);
+    e1 = (await est()).map((t) => JSON.parse(t).P[1]); await A.evaluate(() => { const e = S.mz.P[1]; S.player.x = e.x - 25; S.player.face = 1; MAPA.VIDA.chute(S.player); }); await wait(1500);
+    const e2 = (await est()).map((t) => JSON.parse(t).P[1]); ok(!e2[0][1] && !e2[1][1], 'vaso apanha do convidado e do anfitrião e quebra nos dois ' + JSON.stringify([e1, e2]));
+    await A.evaluate(() => { const e = S.mz.P[2]; explode(e.x, e.y - 10, 90, 300); }); await wait(900);
+    const e3 = (await est()).map((t) => JSON.parse(t).P[2]); ok(!e3[0][1] && !e3[1][1], 'neon quebrado por explosão some nos dois');
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-vida-' + n + '.png') });
     for (const p of all) await p.evaluate(() => { const p = S.player; [p.x, p.y] = window.__volta; p.gy = p.y; p.plat = null; for (const d of M().doors) delete S.opened[d.id]; });
   }
   // v29.45: skin de arma de cada um chega no outro (mensagem "wsk") e o parceiro é desenhado com a dele
