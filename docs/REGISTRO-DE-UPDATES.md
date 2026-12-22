@@ -25,6 +25,18 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.66 — 2026-12-22 — cinco granadas novas com a arte do dono e skins no ARMÁRIO
+- Quem: dono (thread "Adicionar granadas novas e skins")
+- Status: ABERTO (PR #NUM, branch claude/project-thread-pmyflj), esperando ok do dono e o SQL
+- O que mudou: **vale para todos os jogadores:** a GRANADA e o MOLOTOV antigos saíram e entraram cinco, com a arte que o dono mandou. ABACAXI (R$ 600, mesmos números da antiga), MOLOTOV (R$ 500, igual ao antigo), QUICANTE (R$ 800, pula e explode ao tocar no zumbi), TÉRMICA (R$ 1.500, gruda no zumbi ou no chão e queima 7 s) e CACHO (R$ 1.800, explode e solta 6 bombinhas). O HUD só mostra as que o jogador tem.
+- ARMÁRIO: aba GRANADAS, cada uma com 5 skins e mais o kit SÃO JOÃO (30 skins). 300, 600 ou 1.200 moedas; kit 1.000. Lendária deixa rastro colorido.
+- Controles: G, botão JOGAR ou L1 joga; H, tocar na fileira de granadas ou segurar L1 troca de tipo. **O L1 agora joga ao soltar**, não ao apertar.
+- Online: o parceiro vê a granada certa, com a skin de quem jogou, voando e estourando no mesmo lugar; o dano conta uma vez só.
+- Arquivos principais: tools/patches/v29.66-granadas.js + tools/patches/v29.66-granadas/ (GRAN); tools/granadas/ (folha do dono, granadas.json e gerar.py, que faz o atlas e o SQL); QA tools/qa/granadas.js <saida> [index.html] [--so=pc|celular], tools/qa/granadas-multi.js [--relay], tests/integration/granadas/run.sh; prints production/qa/evidence/granadas-v29.66/
+- SQL: supabase/migrations/v29_66_granadas.sql — PENDENTE (quem aplica: dono). Só preços e o kit. **Aplicar antes de mesclar**, senão a compra das skins dá erro.
+- Versão: QZ_VERSION 29.66, CACHE qz-v29.66 (29.67 é o PR #100)
+- Pendências / cuidados: roda depois do v29.65-adega.js. Tipos em `NADES`; granada entra em ARM.meta.classes, GUNS e ARM.cut como se fosse arma, então quem percorre essas listas pode precisar pular os ids de NADES. Mensagem nova na rede "gr" (t = jogou, a = térmica acendeu, x = estourou). `S.fires[].fx` = fogo só de desenho, não machuca. Parceiro com versão antiga não vê as granadas. A mesa de upgrade no tools/qa/hub-armas.js falhava na main desde a v29.59 (o 1º aperto só inspeciona): teste corrigido. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular, controle nem em dois aparelhos de verdade.
+
 ### v29.65 — 2026-12-22 — ADEGA DO MARCÃO nova: a primeira fase agora é o mapa que o dono fez no criador
 - Quem: dono (thread "Trocar Adega do Marcão na campanha")
 - Status: NO AR (PR #99, 22/12), publicado com ok do dono

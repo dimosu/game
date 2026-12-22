@@ -30,7 +30,7 @@ async function open(b, vp) {
     ok(a.btn, vp + ' botão ARMÁRIO no menu');
     const nv = await p.evaluate(() => {
       const novas = ['quadrada', 'uspb', 'skorpion', 'mp5', 'serrada', 'pump', 'tatica', 'g36', 'bazuca'];
-      const tudo = Object.values(ARM.meta.classes).flatMap((c) => c.armas);
+      const tudo = Object.values(ARM.meta.classes).flatMap((c) => c.armas).filter((a) => !NADES[a]); // granada tem 5 + kit: ver granadas.js
       return { ak: WEAP.rifle.name, novas: novas.filter((id) => WEAP[id] && GUNS[id] && GUNS[id].skin === 'padrao').length,
         g36w: GUNS.g36.w, poucas: tudo.filter((a) => ARM.skins(a).filter((x) => x.id !== 'padrao' && !x.kit && !x.est).length < 6),
         est: ARM.skins('g36').some((x) => x.est && x.id === 'e-qa-ouro'), estImg: !!ARM.cut['g36.e-qa-ouro@2'],
