@@ -4,6 +4,7 @@
 // - Realtime falso (WebSocket do Phoenix) repassa o broadcast entre as páginas;
 // - a conexão direta (WebRTC) é de verdade, entre as páginas do Chromium. Com --relay o WebRTC é desligado e tudo
 //   passa pelo Realtime falso.
+// --criador: a sala usa um mapa do criador de mapas (v29.53) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
 // Uso: node tools/qa/multi.js <pasta-saida> [index.html] [--relay] [--old]  (--old: só mede rede/quadro, pra comparar com a versão antiga)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -28,6 +29,7 @@ const byName = (n) => Object.keys(U).find((k) => U[k].name.toLowerCase() === Str
 const memberOf = (uid) => Object.values(lobbies).find((l) => l.state !== 'closed' && l.members.some((m) => m.uid === uid));
 function E(code) { const e = new Error(code); e.code = code; throw e; }
 const RPC = {
+  studio_is_admin: (uid) => uid === 'alfa' && process.argv.includes('--criador'), // só o anfitrião pode criar mapas
   online_ping(uid, a) {
     online[uid] = { at: Date.now(), state: a.p_state };
     const inv = invites.filter((i) => i.to === uid && i.status === 'pending' && lobbies[i.lobby].state === 'open' && !lobbies[i.lobby].members.some((m) => m.uid === uid))
@@ -213,6 +215,20 @@ async function player(b, uid, size, mobile) {
   await B.evaluate((c) => { UI.show('lobbyScr'); ONL.join(c); }, code);
   await B.waitForFunction(() => ONL.st.L && ONL.st.L.members.length === 2, null, { timeout: 10000 });
   await wait(RELAY ? 3000 : 6000);
+  const CRIA = flags.includes('--criador');
+  if (CRIA) {
+    await A.waitForFunction(() => MAPA.ACESSO.pode(), null, { timeout: 10000 });
+    ok(!(await B.evaluate(() => { MAPA.GUARDA.grava(MAPA.comeco()); const d = document.createElement('div'); MAPA.chips(d, null, () => {}); return MAPA.ACESSO.pode() || d.children.length; })), 'quem não é admin não vê MEUS MAPAS');
+    await A.evaluate(() => { const j = MAPA.comeco(); j.nome = 'BECO DO TESTE'; MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
+    await A.click('#lbMaps .mzChip');
+    await B.waitForFunction(() => $('lbMap').textContent === 'BECO DO TESTE', null, { timeout: 15000 }).catch(() => {});
+    await wait(800);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-sala-' + n + '.png') });
+    const t = await Promise.all(all.map((p) => p.evaluate(() => $('lbMap').textContent + '|' + ONL.st.cmId + '|' + ONL.st.L.map)));
+    ok(t[0] === t[1] && /^BECO DO TESTE\|cm_/.test(t[0]), 'convidado recebeu o mapa do anfitrião na sala (' + t.join(' / ') + ')');
+    // convidado que perdeu o mapa (reabriu a página, por exemplo) pede de novo na hora de começar
+    await B.evaluate(() => { ONL.st.cm = null; ONL.st.cmId = ''; ONL.st.cmT = performance.now() + 1500; });
+  }
   await B.click('#lbGo');
   await A.waitForFunction(() => !$('lbGo').disabled, null, { timeout: 10000 });
   await A.click('#lbGo');
@@ -222,6 +238,11 @@ async function player(b, uid, size, mobile) {
   await A.evaluate(() => skipPause());
   await B.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
+  if (CRIA) {
+    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([m.criador && m.criador.nome, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.doors.map((d) => d.price), S.period]); })));
+    ok(m[0] === m[1] && /BECO DO TESTE/.test(m[0]), 'os dois jogam o mesmo mapa do criador, com perks, armas, geladeira e portas iguais');
+    ok(await A.evaluate(() => MAPA_ON) && await B.evaluate(() => MAPA_ON) && !calls.start_run, 'partida do criador não conta para a conta de ninguém');
+  }
   // v29.45: skin de arma de cada um chega no outro (mensagem "wsk") e o parceiro é desenhado com a dele
   await A.evaluate(() => { SAVE.d.wsk = (SAVE.d.wsk || []).concat('wsk_rifle_pente-duplo'); SAVE.d.weq.rifle = 'pente-duplo'; ARM.aplicar(); });
   await wait(2500);
