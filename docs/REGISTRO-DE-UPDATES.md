@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.65 — 2026-12-22 — ADEGA DO MARCÃO nova: a primeira fase agora é o mapa que o dono fez no criador
+- Quem: dono (thread "Trocar Adega do Marcão na campanha")
+- Status: NO AR (PR #99, 22/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** a primeira fase da campanha foi trocada pela Adega que o dono montou no CRIADOR DE MAPAS: RUA (começo), BAR com 2º andar, QUINTAL do baile com laje, e MERCADINHO. 9 perks, 3 lugares de loja, doze na RUA (R$ 500, posta com ok do dono porque o começo não tinha arma), Five-Seven e SPAS-12 na parede, portas a R$ 500, 750 e 1000. Vale como fase normal (moeda, XP, missão, recorde, desafio do dia, online e bots). Recorde e fase vencida da Adega antiga continuam valendo.
+- Online: galão empurrado pela explosão do convidado agora anda nos dois aparelhos (antes só no dele).
+- Arquivos principais: tools/patches/v29.65-adega.js + tools/patches/v29.65-adega/adega.json (o arquivo do dono; só nome, frase da fase e a doze da RUA foram postos); QA tools/qa/adega.js <saida> [--celular], checagens novas em tools/qa/multi.js; prints production/qa/evidence/adega-v29.65/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.65, CACHE qz-v29.65
+- Pendências / cuidados: roda depois do v29.64-buraco.js. `MAPA.campanha(id, json)` põe um mapa do criador no lugar de uma fase, com o MESMO id; para trocar a Adega de novo, substituir o adega.json. A fase tem `m.criador`, então `m.criador` não quer mais dizer "partida que não vale": para isso é `MAPA_ON`; o mapa solto do criador é `m.id === MAPA.ID`. Os cômodos antigos seguem em LEVELS[0]/ZONES e no criador como cômodos prontos; "copiar mapa da campanha" agora copia a Adega nova. O NPC Marcão ficava na adega antiga e não está no mapa novo. Sala online com um aparelho ainda na versão antiga mostra mapas diferentes: os dois precisam atualizar. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") e tools/qa/mapas-extra.js com as mesmas 9 falhas que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.64 — 2026-12-22 — entradas dos zumbis: borda inteira e o modelo escolhido vale sempre
 - Quem: dono (thread da biblioteca de cenários)
 - Status: NO AR (PR #97, 22/12), publicado com ok do dono

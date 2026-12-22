@@ -272,7 +272,7 @@ async function player(b, uid, size, mobile) {
   await B.evaluate(() => { const w = S.player.ws[S.player.cur]; w.id = 'pistol'; });
 
   // ------------------------------------------------ galão chutado pelo convidado voa nos dois
-  const gi = await A.evaluate(() => S.dynp.findIndex((o) => o.k === 'gas' && o.alive));
+  const gi = await A.evaluate(() => S.dynp.findIndex((o) => o.k === 'gas' && o.alive && !(o.fuse > 0) && !(o.fx && !o.fx.chao)));
   console.log('galão', gi);
   ok(gi >= 0, 'mapa tem galão');
   if (gi >= 0) {
