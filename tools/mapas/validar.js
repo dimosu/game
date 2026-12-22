@@ -1,7 +1,7 @@
 // Validador do arquivo exportado pelo CRIADOR DE MAPAS (v29.54). Abre o mapa no jogo de verdade (Chromium), lista erros e
 // avisos, tira um print do mapa inteiro nos três horários e joga uns segundos em cada cômodo para ver se roda.
 // Uso: node tools/mapas/validar.js mapa.json [pasta-saida] [--rapido] [--index caminho/index.html]
-// Sai com código 1 se o mapa tiver erro. --rapido: só confere e tira o print do horário do mapa.
+// Sai com código 1 se o mapa tiver erro ou não cumprir o mínimo (3 lugares de loja e todos os perks). --rapido: só confere e tira o print do horário do mapa.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const V = process.argv.slice(2), iI = V.indexOf('--index'), HTML = path.resolve(iI >= 0 ? V[iI + 1] : path.join(__dirname, '../../index.html')), ROOT = path.dirname(HTML);
@@ -35,7 +35,7 @@ try { cru = JSON.parse(texto); } catch (e) { console.log('ERRO  o arquivo não �
   console.log('MAPA  ' + r.nome + ' (' + r.visual + ', ' + r.periodo + '), ' + r.salas.length + ' cômodos, ' + fs.statSync(A[0]).size + ' bytes');
   r.salas.forEach((s, i) => console.log('      ' + (i + 1) + ' ' + s.nome + (i === r.inicio ? ' [começo]' : '') + (s.base ? ' (pronto: ' + s.base + ')' : '') + ', ' + s.w + ' px, ' + s.itens + ' peças' + (s.sumiu > 0 ? ', ' + s.sumiu + ' INVÁLIDAS TIRADAS' : '')));
   if (r.mudou) console.log('AVISO o arquivo tinha valores fora do limite e foi ajustado ao abrir.');
-  for (const e of r.er) console.log((e.nivel === 'erro' ? 'ERRO  ' : 'AVISO ') + e.msg);
+  for (const e of r.er) console.log(({ erro: 'ERRO  ', falta: 'FALTA ' }[e.nivel] || 'AVISO ') + e.msg);
   const salva = async (n, per) => {
     const u = await p.evaluate((per) => { const i = MAPA.instala(__j), m = MAPS[i], [c, x] = mkCanvas(m.w, VH); for (let q = 0; q < m.w; q += VW) { const a = Math.min(q, m.w - VW); x.drawImage(MAPA.quadro(i, a, per), a, 0); } return c.toDataURL(); }, per);
     fs.writeFileSync(path.join(OUT, n), Buffer.from(u.split(',')[1], 'base64'));
@@ -60,7 +60,8 @@ try { cru = JSON.parse(texto); } catch (e) { console.log('ERRO  o arquivo não �
     }
   }
   for (const e of [...new Set(errs)]) { console.log('ERRO  no jogo: ' + e); ruim = true; }
-  console.log(ruim ? 'RESULTADO: precisa de conserto' : 'RESULTADO: mapa válido');
+  const falta = r.er.some((e) => e.nivel === 'falta');
+  console.log(ruim ? 'RESULTADO: precisa de conserto' : falta ? 'RESULTADO: roda, mas falta o mínimo de todo mapa (3 lugares de loja e todos os perks)' : 'RESULTADO: mapa válido');
   await b.close();
-  process.exit(ruim ? 1 : 0);
+  process.exit(ruim || falta ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
