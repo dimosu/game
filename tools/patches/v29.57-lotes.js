@@ -1,11 +1,11 @@
-// v29.57: todos os lotes que faltavam da biblioteca de cenários, no criador de mapas (só admin).
+// v29.60 (feita como v29.57; os arquivos guardam o número antigo): todos os lotes que faltavam da biblioteca de cenários, no criador de mapas (só admin).
 // Fundos por cômodo com janela própria, interiores, adega, fluxo, esporte, peças que se mexem e os Setores 02, 03 e 04.
 // Peças, fundos e setores entram só em mapa do criador. O zumbi que vem andando do fundo vale também para os 7 mapas da campanha.
 // Código em tools/patches/v29.57-lotes/ (fundo.js: fundos e céu; fundo-tela.js: a janela FUNDO; pecas-*.js: as peças; setores2.js: setores;
 // saidas.js: por onde e como o zumbi chega; texto.js: placa que cresce com a escrita; base2.js: pincéis e peças que se mexem).
-// Uso: node tools/patches/v29.57-lotes.js index.html [versão-nova]   (roda depois do v29.56-vida.js)
+// Uso: node tools/patches/v29.57-lotes.js index.html [versão-nova]   (roda depois do v29.59-popup-clique.js)
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.57', DIR = path.join(__dirname, 'v29.57-lotes');
+const F = process.argv[2], V = process.argv[3] || '29.60', DIR = path.join(__dirname, 'v29.57-lotes');
 let s = fs.readFileSync(F, 'utf8');
 if (s.includes('/* ==== FUNDO v29.57')) throw new Error('v29.57 já aplicado');
 const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('esperava 1 ocorrência (' + n + '): ' + a.slice(0, 90)); s = s.replace(a, () => b); };
