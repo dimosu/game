@@ -27,7 +27,7 @@
 
 ### v29.65 — 2026-12-22 — ADEGA DO MARCÃO nova: a primeira fase agora é o mapa que o dono fez no criador
 - Quem: dono (thread "Trocar Adega do Marcão na campanha")
-- Status: ABERTO (PR #NN, branch claude/project-thread-dvdl9j), esperando ok do dono
+- Status: ABERTO (PR #99, branch claude/project-thread-dvdl9j), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** a primeira fase da campanha foi trocada pela Adega que o dono montou no CRIADOR DE MAPAS: RUA (começo), BAR com 2º andar, QUINTAL do baile com laje, e MERCADINHO. 9 perks, 3 lugares de loja, Five-Seven e SPAS-12 na parede, portas a R$ 500, 750 e 1000. Vale como fase normal (moeda, XP, missão, recorde, desafio do dia, online e bots). Recorde e fase vencida da Adega antiga continuam valendo.
 - Online: galão empurrado pela explosão do convidado agora anda nos dois aparelhos (antes só no dele).
 - Arquivos principais: tools/patches/v29.65-adega.js + tools/patches/v29.65-adega/adega.json (o arquivo do dono; só nome e frase da fase preenchidos); QA tools/qa/adega.js <saida> [--celular], checagens novas em tools/qa/multi.js; prints production/qa/evidence/adega-v29.65/
