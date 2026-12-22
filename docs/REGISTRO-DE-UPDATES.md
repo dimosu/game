@@ -13,7 +13,7 @@
 ```
 ### vXX.YY — AAAA-MM-DD — título curto
 - Quem: dono | amigo (nome do Claude/thread se quiser)
-- Status: ABERTO (PR #NN, branch tal) | NO AR (merge abc1234) | FECHADO sem publicar
+- Status: ABERTO (PR #94, branch tal) | NO AR (merge abc1234) | FECHADO sem publicar
 - O que mudou: 2 a 5 linhas, do jeito que o jogador percebe
 - Arquivos principais: tools/patches/vXX.YY-nome.js, ...
 - SQL: nenhum | supabase/migrations/vXX_YY_nome.sql — PENDENTE (quem aplica: dono) | APLICADO em AAAA-MM-DD
@@ -27,7 +27,7 @@
 
 ### v29.58 — 2026-12-22 — criador de mapas: peças na perspectiva do chão e simetria
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: ABERTO (PR #NN, branch claude/project-thread-5sib10), esperando ok do dono. **Contém a v29.57 (PR #93), que precisa sair antes.**
+- Status: ABERTO (PR #94, branch claude/project-thread-5sib10), esperando ok do dono. **Contém a v29.57 (PR #93), que precisa sair antes.**
 - O que mudou: no CRIADOR DE MAPAS (só admin): 1) arrastar a peça para baixo da linha do chão traz ela para a frente, andando na perspectiva do piso; na linha ela fica atrás do personagem, à frente dela fica na frente dele. Também tem a régua "Profundidade" e as setas para cima e para baixo. Peça alta na frente fica translúcida quando alguém passa atrás. 2) SIMETRIA (botão ou tecla S): o que se põe, move ou apaga de um lado do cômodo acontece do outro. 3) CÓPIA ESPELHADA, NO MEIO DO CÔMODO, ALINHAR, MESMA PROFUNDIDADE, ESPELHAR CÔMODO e repetir um lado no outro.
 - Os 7 mapas da campanha não mudam.
 - Arquivos principais: tools/patches/v29.58-fundo.js + tools/patches/v29.58-fundo/mudancas.diff (roda depois do v29.57-lotes.js); QA tools/qa/mapas-extra.js --so=fundo,simetria [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.58/
