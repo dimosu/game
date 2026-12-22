@@ -27,7 +27,7 @@
 
 ### v29.62 — 2026-12-22 — letra do ícone e do popup de compra mais fácil de ler
 - Quem: dono (thread "Refazer HUD de compra e ajustar loja")
-- Status: ABERTO (PR #NN, branch claude/project-thread-vdufhy), esperando ok do dono
+- Status: ABERTO (PR #96, branch claude/project-thread-vdufhy), esperando ok do dono
 - O que mudou: o "E" do ícone de inspecionar (v29.59) era letra preta bem grossa sobre amarelo, com sombra, e virava um borrão; o "VER" também estava pesado. Agora a tecla é um quadradinho escuro com borda na cor do objeto e letra branca média, e o texto do lado ficou mais leve. A tecla "APERTE E PRA COMPRAR" do popup aberto ganhou o mesmo desenho.
 - Arquivos principais: tools/patches/v29.62-letra-popup.js + tools/patches/v29.62-letra-popup/letra.css (só CSS); QA tools/qa/inspecionar.js; prints production/qa/evidence/popup-clique-v29.59/letra-antes-depois-v29.62.png
 - SQL: nenhum
