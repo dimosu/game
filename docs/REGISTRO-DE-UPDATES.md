@@ -27,7 +27,7 @@
 
 ### v29.55 — 2026-12-22 — biblioteca de cenários da quebrada e Setor 01
 - Quem: dono (thread da biblioteca de cenários)
-- Status: ABERTO (PR #91, branch claude/project-thread-en9d01), esperando ok do dono. **Depende da v29.54 (PR #90): publicar a #90 antes.**
+- Status: NO AR (PR #91, 22/12), publicado com ok do dono logo depois da v29.54
 - O que mudou: no CRIADOR DE MAPAS (só admin), 103 peças novas em 7 abas (FACHADAS, ESTRUTURA, INFRA, COMÉRCIO, DIA A DIA, PLANTAS, GRAFISMO). Toda peça, inclusive as antigas, pode ficar em 4 estados: habitado, abandono, apocalipse e contaminado, uma por uma ou o cômodo inteiro ("Estado de tudo"). SETOR 01, rua residencial com boteco, mercadinho, beco e escadaria, pronto para abrir e mexer em qualquer estado. Os 7 mapas da campanha não mudam.
 - Arquivos principais: tools/patches/v29.55-cenarios.js + tools/patches/v29.55-cenarios/ (window.CEN); docs/BIBLIOTECA-DE-CENARIOS.md (padrão e catálogo); assets/cenarios/ (412 PNG + catalogo.json, gerados por tools/cenarios/exportar.js; o jogo não lê); QA tools/qa/cenarios.js [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/cenarios-v29.55/
 - SQL: nenhum
@@ -36,7 +36,7 @@
 
 ### v29.54 — 2026-12-22 — criador de mapas bem mais livre e escada nova
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: ABERTO (PR #90, branch claude/project-thread-5sib10), esperando ok do dono
+- Status: NO AR (PR #90, merge 9f73ae4, 22/12), publicado com ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só admin), andares e escadas viraram peças livres: qualquer altura, largura, material (concreto, madeira, metal, vidro) e corrimão, com pontas de puxar e botão + ANDAR / + ESCADA; a escada tem o mesmo material do andar. Toda peça vai para qualquer andar ou fica no ar, e **quando a partida começa a física derruba**, quica e empilha (cada móvel pode ser preso; explosão perto faz pular). Loja, mesa de upgrade, geladeira e perks funcionam em qualquer andar. LED, luzinhas, varal, fios, canos e bandeirinhas esticam pelas pontas, inclinam, fazem barriga e podem ficar presos por fio, corrente, corda ou cano. 20 pisos com textura projetada em perspectiva, iguais no editor e no jogo. Até 60 cômodos, 12.000 px por cômodo e 30.000 px por mapa. Copiar e colar, MEUS CÔMODOS (guardar um cômodo e usar em outro mapa), encaixe liga/desliga (tecla G), mapa anda sozinho ao arrastar até a beira.
 - **Vale para todos os jogadores:** a escada de concreto da campanha foi redesenhada para combinar com o 2º andar (só o desenho, o caminho é o mesmo).
 - Arquivos principais: tools/patches/v29.54-mapas.js + tools/patches/v29.54-mapas/{nucleo.js,editor.js,escada.js,mapas.css} (troca os blocos da v29.53); QA tools/qa/mapas.js [--celular] e tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.54/
