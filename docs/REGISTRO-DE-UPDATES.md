@@ -27,7 +27,7 @@
 
 ### v29.83 — 2026-12-23 — cartão da campanha 2, SAMPA APAGÃO, na tela de campanhas
 - Quem: dono (thread "Criar PDF da história da campanha")
-- Status: ABERTO (PR #NNN, branch claude/project-thread-lmr1cz), esperando ok do dono
+- Status: ABERTO (PR #111, branch claude/project-thread-lmr1cz), esperando ok do dono
 - O que mudou: na tela CAMPANHAS, o cartão "EM BREVE / nova campanha" virou CAMPANHA 2: SAMPA APAGÃO, com cartaz em pixel do centro de São Paulo apagado, "São Paulo, 16 episódios" e a frase "O Rio nos ensinou a sobreviver." Só anuncia: tocar nele não abre nada e nenhum mapa novo entrou.
 - História: a campanha 2 segue a bíblia narrativa do dono (16 episódios), na aba "Campanha 2: SAMPA APAGÃO" de https://claude.ai/artifact/FQw2Bd1bKv7KxFknNtArd2. O cartão não conta o final.
 - Online: nada muda nem vai pela rede (é tela de menu; a sala continua só com HELL DE JANEIRO).
