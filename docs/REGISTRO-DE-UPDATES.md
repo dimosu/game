@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.96 — 2026-12-23 — personagem sem o cinto marrom
+- Quem: dono (thread "Remover cinto marrom do personagem")
+- Status: NO AR (PR #125, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** o corpo não vem mais com o cinto marrom desenhado por cima da roupa. Cinto só aparece se o jogador equipar um acessório de CINTURA; esses (cinto de utilidades, pochete, coldre e os de baú) continuam iguais. Vale na partida, menu, vestiário, foto, bots e parceiro.
+- Online: nada novo na rede; cada aparelho desenha o parceiro sem o cinto.
+- Arquivos principais: tools/patches/v29.96-sem-cinto.js; QA tools/qa/cinto.js <saida> [index.html] [index-antigo.html] e checagem nova em tools/qa/multi.js; prints production/qa/evidence/sem-cinto-v29.96/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.96, CACHE qz-v29.96 (29.94 é o PR #124, que renumera)
+- Pendências / cuidados: roda depois do v29.95-fontes.js. O item "cinto" segue em RIG_ITEMS, sem uso. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main; as checagens de LEVANTAR falharam em 1 de 3 rodadas e passaram nas outras. Não testado em celular de verdade. Quem estiver com versão antiga ainda vê o cinto até atualizar.
+
 ### v29.95 — 2026-12-23 — letras e números novos e troca de rodada pintada de spray
 - Quem: dono (thread "Refazer as fontes ilegíveis do jogo")
 - Status: NO AR (PR #123, 23/12), publicado com ok do dono

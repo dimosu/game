@@ -262,6 +262,8 @@ async function player(b, uid, size, mobile) {
   for (const p of all) await p.evaluate(() => { window.__ondas = []; if (!window.LETRA) return; const o = LETRA.onda; LETRA.onda = (n, t) => { o(n, t); __ondas.push(n + (t || '') + ' ' + document.querySelector('#banner .ltArte').getAttribute('aria-label')); }; });
   await wait(1500);
   for (const p of all) await p.evaluate(() => { hurtPlayer = ((h) => function (d, kb) { window.__hits = (window.__hits || 0) + 1; if (window.__god) return; return h(d, kb); })(hurtPlayer); window.__god = 1; });
+  // v29.96: ninguém vem com o cinto marrom no corpo, nem na própria tela nem na do parceiro
+  for (const p of all) ok(await p.evaluate(() => !RIG_CUR.eq.belt && ONL.st.L.members.every((m) => !LOOK.eqItems(m.eq || {}, SAVE.d.look).belt)), 'sem cinto no corpo do jogador e do parceiro');
   for (const p of all) await p.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
   // v29.92: anfitrião numa ponta do mapa e o resto na outra. Ninguém pode ver zumbi sumir da tela, e a horda se divide por pessoa
