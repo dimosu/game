@@ -205,8 +205,9 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   await p.evaluate(() => { S.mi = 0; S.period = 'dia'; startGame(); });
   await p.waitForTimeout(1500);
   ok(await p.evaluate(() => S.mode === 'play' && MAPS[S.mi].id === 'adega' && !MAPA_ON && !document.getElementById('mzTeste')), 'mapa da campanha continua normal depois');
-  // no endereço oficial: ?mapas não abre para quem não é admin, e abre para admin
-  for (const adm of [false, true]) {
+  // no endereço oficial: ?mapas abre para admin e para quem só tem o criador de mapas; jogador comum não. Estúdios só para admin
+  for (const quem of ['jogador', 'criador', 'admin']) {
+    const adm = quem === 'admin', cria = quem !== 'jogador';
     const c2 = await b.newContext({ viewport: { width: 1366, height: 768 } });
     await c2.addInitScript(() => { try { navigator.serviceWorker.register = () => Promise.reject(); } catch (e) {} });
     await c2.route('**/*', (r) => {
@@ -218,10 +219,16 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
     q.on('pageerror', (e) => errs.push('oficial: ' + e.message));
     await q.goto('https://quebradaz.github.io/game/?mapas', { waitUntil: 'load' });
     await q.waitForFunction(() => window.MAPA && MAPA.editor && S.mode === 'menu', null, { timeout: 30000 });
-    if (adm) await q.evaluate(() => { Object.defineProperty(NET, 'logged', { get: () => true, configurable: true }); const o = NET.rpc; NET.rpc = (f, a) => f === 'studio_is_admin' ? Promise.resolve(true) : o(f, a); UI.show('title'); });
+    await q.evaluate(([adm, cria]) => { Object.defineProperty(NET, 'logged', { get: () => true, configurable: true }); const o = NET.rpc; NET.rpc = (f, a) => f === 'studio_is_admin' ? Promise.resolve(adm) : f === 'map_can_create' ? Promise.resolve(cria) : o(f, a); UI.show('title'); }, [adm, cria]);
     await q.waitForTimeout(4000);
-    const v = await q.evaluate(() => ({ on: MAPA.editor.E.on, b: !!document.getElementById('mzOpen'), pode: MAPA.ACESSO.pode() }));
-    ok(adm ? v.on && v.pode : !v.on && !v.b && !v.pode, (adm ? 'admin abre' : 'quem não é admin não abre') + ' pelo endereço oficial ' + JSON.stringify(v));
+    const v = await q.evaluate(async () => {
+      const on = MAPA.editor.E.on; if (on) MAPA.editor.fecha(); else UI.show('title');
+      await new Promise((r) => setTimeout(r, 1500));
+      return { on, b: !!document.getElementById('mzOpen'), pode: MAPA.ACESSO.pode(), estudio: !!document.getElementById('stuOpen'), armas: await ARM.admin() };
+    });
+    ok(!!v.on === cria && v.b === cria && v.pode === cria, quem + (cria ? ' abre' : ' não abre') + ' o criador pelo endereço oficial ' + JSON.stringify(v));
+    ok(v.estudio === adm && v.armas === adm, quem + (adm ? ' vê' : ' não vê') + ' os estúdios');
+    await q.screenshot({ path: path.join(OUT, '13-menu-' + quem + '.png') });
     await c2.close();
   }
   ok(!errs.length, 'sem erro de JavaScript (' + errs.length + ')');
