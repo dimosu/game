@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.01 — 2026-12-23 — criador de mapas: todo cômodo muda de tamanho e tudo no cenário é solto
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: NO AR (PR #130, 23/12), publicado com ok do dono
+- O que mudou: no CRIADOR DE MAPAS (só quem tem acesso): 1) os 43 cômodos prontos (lava-rápido, quadra, laje, hotel, Lapa...) abrem com tudo solto: carro na ducha, carro parado, placa, janela, poste, casa, muro, grade, lâmpada, andar e escada viraram 889 peças que dá para mover, apagar, esticar, pintar e copiar. Mapa antigo já guardado é convertido ao abrir, com a mesma cara. 2) todo cômodo aumenta e diminui, pela alça amarela na beira ou em CÔMODO > Largura. Aumentando, a parede e o chão continuam e as peças ficam onde estão (ou se espalham, no botão "Espalhar as peças junto"); diminuindo, as peças se juntam para caber, sem sumir. 3) Parede e Chão ganham a opção "Original"; andar, escada e plataforma ganham "Sem desenho: só o lugar de pisar".
+- **Para quem joga nada muda:** os 7 mapas da campanha têm o mesmo desenho, pixel a pixel, e os mesmos lugares de missão.
+- Online: o mapa já vai inteiro pela rede; o convidado recebe o cômodo com o tamanho e as peças novas (checagem nova em tools/qa/multi.js --criador). Convidado com versão antiga não vê as peças novas.
+- Arquivos principais: tools/patches/v30.01-tudo-editavel.js + tools/patches/v30.01-tudo-editavel/ (instrumenta.js marca os desenhos, gerar.js separa as peças em pecas.json, solta.js = SOLTA, pecas.js liga no MAPA); QA tools/qa/tudo-editavel.js <saida> [--celular] [--so=dados|tela|jogo]; prints production/qa/evidence/tudo-editavel-v30.01/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.01, CACHE qz-v30.01
+- Pendências / cuidados: roda depois do v29.94-capitulos.js. O patch põe `c = SOLTA.marca(c, n)` antes de cada comando do draw e do fg de ZONES.x; fora do criador a marca só devolve o mesmo canvas. **Mudou o desenho de um cômodo em ZONES: rodar gerar.js no index de antes deste patch e aplicar o patch de novo**; os ids (z-comando) vão nos mapas salvos, então comando novo entra no fim do draw. A campanha continua com `base`; só o criador converte (MAPA.solta, MAPA.soltaSala, MAPA.comLargura). Campos novos: `parede.z`, `chao.z`, `mov` no cômodo e `inv` em piso, escada e plat. Missão em mapa da campanha trocado por um do criador: o lugar fica preso dentro da largura do cômodo, mas se ele mudar muito é preciso conferir em missoes.js. Corrimão e laje de alguns cômodos prontos usam o desenho do criador, um pouco diferente do original. Já falhavam na main: "admin vê os estúdios" (tools/qa/mapas.js), 6 checagens das partes chave, ondas e luz do tools/qa/mapas-extra.js e os 2 erros "reading 'items'" do tools/qa/multi.js. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v30.00 — 2026-12-23 — capítulos 2 a 7 da campanha refeitos: mapas, missões, quadrinhos, rádio e cenas
 - Quem: dono (thread "Refazer mapas 2 a 7 da campanha")
 - Status: NO AR (PR #129, 23/12), publicado com ok do dono (liberou publicar direto)

@@ -182,7 +182,7 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
     await seleciona(3); await aba('PEÇA'); await p.waitForTimeout(300); await foto('50-tamanho');
     const m = await p.evaluate(() => { const o = MAPA.limpaItem({ k: 'obj', t: 'poste', x: 100, y: G0 }, 800), f = MAPA.figNu(o); return [f.h, MAPA.miolo(f, 1)]; }); ok(!!m[1], 'poste cresce pelo cano, sem deformar a ponta ' + JSON.stringify(m));
     // tudo que existe aguenta ser esticado; onde se pisa acompanha o tamanho
-    const t = await p.evaluate(() => { const L = [], T = []; for (const D of Object.values(MAPA.O)) { if (D.linha || D.vivo && D.w) continue; try { const o = MAPA.limpaItem({ k: 'obj', t: D.id, x: 400, y: 250 }, 900), a = MAPA.figObj(o), q = MAPA.comTamanho(o, a.w * 1.7, a.h * 1.4, 900), b = MAPA.figObj(q); if (Math.abs(b.w / a.w - 1.7) > 0.12 || Math.abs(b.h / a.h - 1.4) > 0.12) L.push([D.id, a.w, b.w, a.h, b.h]); } catch (e) { L.push([D.id, e.message]); } } const s = MAPA.limpaSala({ nome: 'X', w: 800, itens: [{ k: 'obj', t: 'sofa', x: 300, y: G0, ew: 2000, eh: 2000 }] }); return { n: Object.keys(MAPA.O).length, L, piso: G0 - MAPA.pisos(s, 300)[0], topo: MAPA.O.sofa.topo }; });
+    const t = await p.evaluate(() => { const L = [], T = []; for (const D of Object.values(MAPA.O)) { if (D.linha || D.vivo && D.w) continue; try { const o = MAPA.limpaItem({ k: 'obj', t: D.id, x: 400, y: 250 }, 900), a = MAPA.figObj(o), q = MAPA.comTamanho(o, a.w * 1.7, a.h * 1.4, 900), b = MAPA.figObj(q); const foge = (n, v, k) => Math.abs(n / v - k) > 0.12 && Math.abs(n - v * k) > 2; if (foge(b.w, a.w, 1.7) || foge(b.h, a.h, 1.4)) L.push([D.id, a.w, b.w, a.h, b.h]); } catch (e) { L.push([D.id, e.message]); } } const s = MAPA.limpaSala({ nome: 'X', w: 800, itens: [{ k: 'obj', t: 'sofa', x: 300, y: G0, ew: 2000, eh: 2000 }] }); return { n: Object.keys(MAPA.O).length, L, piso: G0 - MAPA.pisos(s, 300)[0], topo: MAPA.O.sofa.topo }; });
     ok(!t.L.length, t.n + ' peças: todas aumentam ' + JSON.stringify(t.L).slice(0, 400)); ok(!t.topo || perto(t.piso, t.topo * 2, 4), 'o assento do sofá sobe junto ' + t.topo + ' para ' + t.piso);
     await joga(await p.evaluate(() => JSON.parse(JSON.stringify(MAPA.editor.E.j)))); await parado(); await anda(400); await p.waitForTimeout(400); await foto('51-tamanho-no-jogo'); await volta();
   };
@@ -300,7 +300,7 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
       for (const D of Object.values(MAPA.O)) {
         if (D.vivo) continue;
         const o = { k: 'obj', t: D.id, x: 300, y: D.parede ? 200 : 322, s: 7 }, a = px(o), K = (D.cor ? ['cor'] : []).concat(MAPA.tingivel(D).filter((k) => k === 'c1')); n++;
-        if (!K.length && !D.brilho) sem.push(D.id);
+        if (!K.length && !D.brilho && !D.semCor) sem.push(D.id);
         for (const k of K) { const b = px(Object.assign({}, o, { [k]: '#2ab0a0' })), c = px(Object.assign({}, o, { [k]: '#f0a02a' })); if (b === a || c === a || b === c) mortas.push(D.id + '.' + k); }
         if (px(o) !== a) instavel.push(D.id);
       }

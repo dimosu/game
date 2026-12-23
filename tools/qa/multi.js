@@ -243,7 +243,9 @@ async function player(b, uid, size, mobile) {
         // v29.63: luz nova, peça esticada, camadas, ordem, peça parada na frente de uma animada e fogo posto no ar
         { k: 'luz', t: 'refletor', x: 700, y: 70, cor: '#ff3d8b', ang: -20 }, { k: 'luz', t: 'giro', x: 1100, y: 90 }, { k: 'obj', t: 'poste', x: 1140, y: 314, eh: 1500, z: 3 }, { k: 'obj', t: 'quadro', x: 1040, y: 230, cam: 1, vira: 1 }, { k: 'obj', t: 'v-ventilador', x: 90, y: 180, vira: 1, fio: 'cano', nf: 1 }, { k: 'obj', t: 'quadro', x: 90, y: 180, z: 1 }, { k: 'obj', t: 'v-fogo', x: 1000, y: 120 }] }); j.portas.push({ tipo: 'shutter' });
       Object.assign(j, { clima: 'tempestade', neblina: 2, ondas: { tipos: { corredor: 2 }, qtd: 80, vida: 100, vel: 100, chefe1: 4, cada: 3, final: 30 } });
-      j.salas.push({ nome: 'SOBRADO', w: 1300, est: 'c', chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter', id: 'pvida', trava: 1 }); MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
+      j.salas.push({ nome: 'SOBRADO', w: 1300, est: 'c', chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter', id: 'pvida', trava: 1 });
+      // v30.01: cômodo pronto com tudo solto, mais largo, sem o carro e com a placa em outro lugar
+      { const q = MAPA.comLargura(MAPA.soltaSala(MAPA.limpaSala({ base: 'box', itens: [] })), 1000); q.nome = 'DUCHA'; q.itens = q.itens.filter((o) => o.t !== 'box-16'); q.itens.find((o) => o.t === 'box-9').x = 700; j.salas.splice(j.salas.length - 2, 0, q); j.portas.splice(j.portas.length - 1, 0, { tipo: 'shutter' }); } MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
     await A.click('#lbMaps .mzChip');
     await B.waitForFunction(() => $('lbMap').textContent === 'BECO DO TESTE', null, { timeout: 15000 }).catch(() => {});
     await wait(800);
@@ -364,6 +366,8 @@ async function player(b, uid, size, mobile) {
     ok(await A.evaluate(() => MAPA_ON) && await B.evaluate(() => MAPA_ON) && !calls.start_run, 'partida do criador não conta para a conta de ninguém');
     const an = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([JSON.stringify(m.criador).length, m.plats.map((q) => [q.x1, q.x2, q.y, q.s]), m.rooms.map((r) => r.escs.length), m.spawns, m.soltos.map((o) => [o.x, o.y]), m.stallSpots, m.dynp.map((o) => [o.x, o.y])]); })));
     ok(an[0] === an[1] && +an[0].slice(1).split(',')[0] > 20000, 'mapa grande chega inteiro em pedaços, com andares, escadas e peças que caem iguais (' + an[0].slice(1).split(',')[0] + ' caracteres)');
+    const du = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(), i = m.criador.salas.findIndex((q) => q.nome === 'DUCHA'), s = m.criador.salas[i], r = m.rooms[i], [c, x] = mkCanvas(r.w, VH); P.desloca = 1; x.translate(-r.x0, 0); r.T.draw(x, RNG(3), r, m); P.desloca = 0; return JSON.stringify([r.w, s.itens.length, s.itens.some((o) => o.t === 'box-16'), s.itens.find((o) => o.t === 'box-9').x, c.toDataURL()]); })));
+    ok(du[0] === du[1] && /^\[1000,\d+,false,700/.test(du[0]), 'cômodo pronto aumentado e com peça tirada chega igual ao convidado: ' + du[0].slice(0, 24));
     const es = await Promise.all(all.map((p) => p.evaluate(() => { const s = M().criador.salas.find((q) => q.nome === 'SOBRADO'); return s.est + ' ' + s.itens.filter((o) => o.t === 'casa-bloco').map((o) => (o.est || 'a') + MAPA.figObj(o).c.toDataURL().length).join(' '); })));
     ok(es[0] === es[1] && /^c a\d+ b\d+ c\d+ d\d+$/.test(es[0]), 'cenário e estado de cada peça chegam iguais no convidado (' + es[0] + ')');
     const fu = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(), s = m.criador.salas[0], l = s.itens.find((o) => o.t === 'lousa'); return JSON.stringify([m.criador.ceu, s.fd, m.vivos.map((v) => [v.it.t, v.x, v.y, v.w]), m.acima.map((e) => [e.o.t, e.x, e.y]), m.rooms[0].T.sai, S.bars.map((b) => [b.x, b.look, b.vz, b.livre]), MAPA.figObj(l).w]); })));

@@ -19,7 +19,7 @@ const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++;
   ok(r.every((q) => !q[2] && !q[3]), 'nada é pintado fora do contorno, e dentro não sobra vão ' + JSON.stringify(r.filter((q) => q[2] || q[3])));
   // os 12 modelos em cada parede: troca pelo campo "Tipo" de verdade e olha a tela do criador; depois joga com os 12 lado a lado
   const SALAS = { 'rua-nada': { fora: 1, parede: { tipo: 'nada' } }, 'rua-muro': { fora: 1, parede: { tipo: 'muro' } }, 'rua-tijolo': { fora: 1, parede: { tipo: 'tijolo' } }, 'rua-grade': { fora: 1, parede: { tipo: 'grade' } }, 'rua-casas': { fora: 1, parede: { tipo: 'casas' } }, 'dentro-reboco': { parede: { tipo: 'reboco' } }, 'dentro-tijolo': { parede: { tipo: 'tijolo' } }, 'dentro-azulejo': { parede: { tipo: 'azulejo' } }, 'campanha': null };
-  const base = await p.evaluate(() => MAPA.daCampanha('adega').salas.find((s) => s.base && !MAPA.ehFora(s)).base);
+  const base = 'adega';
   const TIPOS = await p.evaluate(() => SAI.TIPOS.map((q) => q[0])), so = (process.argv.find((a) => a.startsWith('--so=')) || '').slice(5);
   for (const [nome, sala] of Object.entries(SALAS)) {
     if (so && !so.split(',').includes(nome)) continue;
