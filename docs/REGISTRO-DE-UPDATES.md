@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-23 — passe de skins para contas escolhidas pelo dono (sem versão de jogo)
+- Quem: dono (thread "Liberar todas as skins para três contas")
+- Status: JÁ VALE no servidor desde 23/12; este PR só guarda o SQL, o teste e o registro
+- O que mudou: contas na lista skin_vip têm todas as skins (roupa, arma e granada), inclusive as que forem lançadas depois. Três contas liberadas pelo dono. Para os outros jogadores nada muda. Não dá Z-Coin, moedas, nível, passe premium nem admin.
+- Online: as skins entram em items_owned, então o parceiro vê como qualquer skin comprada; nada novo vai pela rede.
+- Arquivos principais: supabase/migrations/passe_skins.sql; teste tests/integration/passe-skins/run.sh
+- SQL: supabase/migrations/passe_skins.sql — APLICADO em 2026-12-23 a pedido do dono (conferido: as três contas têm as 614 skins do jogo e as 4 do estúdio; jogador não lê nem escreve na lista)
+- Versão: não muda
+- Pendências / cuidados: gatilho skin_vip_sync em coin_prices, shop_items, pass_rewards, studio_items e arm_skins entrega a skin nova sozinho. Roupa que só existe no index.html (de nível ou de fase, sem preço no servidor) precisa ser inserida em skin_extras. Dar e tirar acesso é por SQL, comandos no começo do arquivo; os nomes não entram no repositório.
+
 ### v29.90 — 2026-12-23 — chefes e Ralph não ficam mais presos na parede
 - Quem: dono (thread "Corrigir chefes presos na parede")
 - Status: NO AR (PR #116, 23/12), publicado com ok do dono
