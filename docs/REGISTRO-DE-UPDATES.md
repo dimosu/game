@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.79 — 2026-12-23 — criador de mapas: sem música, cor em toda peça, grafites refeitos e 86 peças novas
+- Quem: dono (thread "Criar editor de mapas do zero")
+- Status: NO AR (PR #106, 22/12 22h35 de Brasília), publicado com ok do dono
+- O que mudou: no CRIADOR DE MAPAS (só admin): 1) a tela do criador e o TESTAR não tocam música (sons e ambiente continuam; campanha e sala online tocam normal). 2) COR: toda peça parada troca de cor numa paleta de 20 cores, com cor livre, ORIGINAL e SORTEAR CORES, e a maioria tem também "Cor do detalhe". Consertado o que bugava: cadeira e sofá do lounge só aceitavam algumas cores, luzinhas e mural ignoravam a cor, e a escrita sumia em placa clara ou escura (agora muda de tom sozinha). 3) GRAFITES (aba nova): 5 estilos de letra com texto próprio, 17 figuras e 5 murais; "Grafite" e "É nóis" antigos foram redesenhados com o mesmo id. 4) 59 peças em 5 abas: SERVIÇO DE RUA, MÚSICA E FESTA, ESCOLA, SAÚDE E FÉ, SOBREVIVÊNCIA, ÁRVORES E NATUREZA. 5) Aba MILITAR com 27 peças (blindados da PM, camburão, tanque, blindado com canhão, caminhão, jipe, barracas, rede de camuflagem, torre com holofote e outras) e três cômodos prontos: Acampamento militar, Barreira da PM e Pátio dos blindados, que juntos já têm as 3 lojas e os 9 perks. O sofá do lounge agora também estica.
+- Mapa solto do criador não ganha mais grafite sorteado na partida (a tela do criador não mostrava): só tem o que o autor pôs.
+- **Vale para todos os jogadores:** só na ADEGA DO MARCÃO (feita no criador), o grafite sorteado das paredes e dos muros passa a ser dos novos. As outras 6 fases não mudam.
+- Arquivos principais: tools/patches/v29.74-cores.js + tools/patches/v29.74-cores/ (tinta.js = TINTA, grafite.js = GRA, pecas.js, militar.js, mudancas.diff); tools/grafite/figuras.js e gerar.js -> media/grafite/ e tools/grafite/atlas.json; QA tools/qa/mapas-extra.js --so=musica,cores,grafites,pecas74,militar [--celular] e checagem nova em tools/qa/multi.js --criador; prints production/qa/evidence/mapas-v29.74/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.79, CACHE qz-v29.79 (feita como v29.74 e renumerada porque a v29.77 e a v29.78 entraram antes; os arquivos guardam o número 29.74)
+- Pendências / cuidados: roda depois do patch da v29.78 (v29.67-efeitos.js). Campos novos da peça: `c1` (cor principal, só em peça sem `cor`) e `c2` (detalhe, só em peça sem `cor2`), validados em MAPA.limpa, vão na rede com o mapa. `D.tc` = arte de uma cor só, pintada por troca; `D.letraFixa` = a escrita é pintada junto. MAPA.mediaPronta() entra na chave das figuras guardadas. Peça nova não precisa de nada para trocar de cor. Peças de MOVIMENTO e luzes de LED/neon ficam como estavam. Letras das fontes livres (OFL) Modak, Sigmar One, Sedgwick Ave Display, New Rocker e Knewave, já convertidas em imagem. tools/qa/adega.js passa inteiro. tools/qa/mapas-extra.js segue com 6 falhas que já existem na main (partes chave e fogo) e tools/qa/multi.js com os 2 erros de página ("reading 'items'"). Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.78 — 2026-12-23 — efeitos em sprite, portas no chute e sons novos
 - Quem: dono (thread "Aprimorar efeitos visuais do jogo")
 - Status: NO AR (PR #100, 22/12 22h de Brasília), publicado com ok do dono
