@@ -27,7 +27,7 @@
 
 ### v29.86 — 2026-12-23 — mesa de upgrade solta da loja, uma por mapa em lugar sorteado
 - Quem: dono (thread "Separar mesa de upgrade da loja")
-- Status: ABERTO (PR #NN, branch claude/project-thread-413kvs), esperando ok do dono
+- Status: ABERTO (PR #113, branch claude/project-thread-413kvs), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** a MESA DE UPGRADE saiu do lado da loja. Agora existe uma só em cada mapa, sozinha no chão, num lugar sorteado a cada partida como a geladeira do fiado. Fica ali a partida inteira, funciona desde a 1ª onda e aparece marcada no Nokia e no mapa. A loja continua mudando de lugar, sem a mesa. Preço e cores não mudam, e a aba EVOLUIR da loja continua.
 - Criador de mapas: peça nova "Mesa de upgrade" (uma por mapa). Se o autor puser, ela fica no lugar marcado; se não puser, o jogo sorteia.
 - Online: os dois veem a mesa no mesmo lugar (sai da semente da sala e o anfitrião confirma) e ela acende nos dois quando um evolui a arma.
