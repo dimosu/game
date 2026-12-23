@@ -25,9 +25,29 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.90 — 2026-12-23 — chefes e Ralph não ficam mais presos na parede
+- Quem: dono (thread "Corrigir chefes presos na parede")
+- Status: ABERTO (PR #NNN, branch claude/project-thread-0xdxe0), esperando ok do dono
+- O que mudou: **vale para todos os jogadores:** 1) OBSERVADOR e CAPITÃO CAVEIRA: com parede ou porta fechada entre o chefe e quem ele caça por meio segundo, ele some na fumaça e aparece do lado do jogador, no mesmo andar. Antes ele podia nascer ou reaparecer do outro lado da parede e ficar parado levando tiro. 2) O Capitão não atravessa mais porta fechada (antes atravessava de propósito): ele se teletransporta. 3) RALPH (os três) para na parede, não caça nem busca nada do outro lado e, se uma parede separar vocês, some e aparece perto do dono.
+- Online: o anfitrião decide o teleporte e os outros veem o chefe no mesmo lugar, agora com a fumaça; o Ralph do parceiro também não desliza mais por dentro da parede.
+- Arquivos principais: tools/patches/v29.90-chefe-parede.js; QA tools/qa/chefe-parede.js <saida> [--celular] [--mapas=0,1] (7 mapas, 60 situações por chefe e 80 do Ralph em cada um) e trecho novo em tools/qa/multi.js; prints production/qa/evidence/chefe-parede-v29.90/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.90, CACHE qz-v29.90 (29.89 é da thread "Corrigir zumbis sumindo no online")
+- Pendências / cuidados: roda depois do patch da v29.88. `lugarPerto(p, lado, dist, meia)` acha um ponto com chão e sem parede perto de alguém: usar para qualquer coisa que apareça ao lado do jogador. `chefeParede(z, p, dt)` conta o tempo em z.wallT; golpe já começado termina antes do teleporte. `thruDoors` continua no código, mas nenhum chefe usa. Zumbi comum não mudou. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
+### v29.88 — 2026-12-23 — cursor do mouse vira mira
+- Quem: dono (thread "Trocar cursor do mouse por mira")
+- Status: NO AR (PR #115, 23/12), publicado com ok do dono
+- O que mudou: no PC a seta e a mãozinha viraram uma mira em pixel. Menus: mira redonda, que fecha e fica amarela em cima do que dá para clicar. Partida: cruz clara, vermelha em cima do zumbi e amarela na cabeça; abre quando atira e mostra um X quando a bala acerta. Campos de texto, criador de mapas e os dois estúdios ficam com o cursor normal. Com controle a mira some da partida. No celular nada muda.
+- Online: cada um vê a sua mira, nada vai pela rede; ela acende também no zumbi que o convidado recebe do anfitrião (checado em tools/qa/multi.js, direto e --relay).
+- Arquivos principais: tools/patches/v29.88-mira.js + tools/patches/v29.88-mira/mira.js (window.MIRA); QA tools/qa/mira.js <saida>; prints production/qa/evidence/mira-v29.88/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.88, CACHE qz-v29.88
+- Pendências / cuidados: roda depois da v29.87. É o cursor do navegador com outro desenho, sem atraso; por isso não aparece em print. Tela nova continua escrevendo `cursor:pointer` no CSS: o módulo troca sozinho por var(--miP) ao carregar. Em `style.cursor` por JS usar "var(--miP,pointer)". Tela de desenho nova que precise do cursor normal: pôr a classe do body em SVA (mira.js). Cores e tamanhos no começo do mira.js; não passar de 32 px, senão o Chrome troca pelo cursor comum na beira da janela. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Conferido no Chromium; não testado em Firefox, Safari nem no app de PC.
+
 ### v29.87 — 2026-12-23 — convidado sempre entra no modo história do anfitrião
 - Quem: dono (thread "Sugerir mecânicas e história da campanha")
-- Status: ABERTO (PR #114, branch claude/project-thread-4ukdvm), esperando ok do dono
+- Status: NO AR (PR #114, merge a334f6f, 23/12), publicado com ok do dono
 - O que mudou: **vale para todos os jogadores:** no online, às vezes o convidado entrava na Adega sem o modo história (sem falas, quadrinho e cena) e sem a dificuldade do anfitrião. Acontecia quando a atualização da sala avisava que a partida começou antes da mensagem "go". Agora ele usa a escolha que o anfitrião já tinha mostrado na sala. Conferido também com dois jogadores: quadrinho, as 8 falas do rádio do capítulo 1 e as legendas da cena do Butantan aparecem iguais nos dois.
 - Arquivos principais: tools/patches/v29.87-historia-sala.js; QA tools/qa/historia-multi.js (agora grava e compara o que cada um vê no rádio e na cena, e testa a entrada pela sala antes do "go")
 - SQL: nenhum

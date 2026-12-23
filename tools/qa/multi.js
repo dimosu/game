@@ -408,6 +408,19 @@ async function player(b, uid, size, mobile) {
     await wait(600);
     for (const p of all) await p.evaluate(() => { const p = S.player; p.melee = 'soco'; giveWeapon('rifle', 'blue', 0); p.cur = 0; });
     await wait(400);
+    // mira do mouse (v29.88): é de cada tela, mas tem que acender no zumbi também no convidado, onde ele vem pela rede
+    await A.evaluate(() => { const p = S.player; spawnZombie({ x: p.x + 150, y: p.y, b: null }, 'in', 'ze'); });
+    await wait(900);
+    for (const [p, n] of [[A, 'anfitrião'], [B, 'convidado']]) {
+      const mi = await p.evaluate(async () => {
+        const z = S.zs.find((q) => q.state !== 'dead' && !(q.emerge > 0)), o = S.input.touch, r = []; if (!z) return 'sem zumbi';
+        S.input.touch = false;
+        for (const dy of [14, 400]) { for (let i = 0; i < 6; i++) { S.input.mx = z.x - S.cam.x; S.input.my = z.y - dy; await new Promise((k) => requestAnimationFrame(k)); } r.push(MIRA.estado()); }
+        S.input.touch = o; return r.join(' ');
+      });
+      ok(/^alvo\w* normal\w*$/.test(mi), n + ': mira acende em cima do zumbi e apaga fora dele (' + mi + ')');
+    }
+    for (const p of all) await p.evaluate(() => { for (const z of S.zs) if (!z.boss) z.hp = Math.min(z.hp, 1); });
     if (flags.includes('--so-armas')) { console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0); }
   }
   // v29.69: VAI FALAR COM DEUS com o desenho novo na mão do anfitrião aparece igual na tela do convidado
