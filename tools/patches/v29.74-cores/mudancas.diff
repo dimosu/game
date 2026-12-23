@@ -1,0 +1,324 @@
+--- a/index.html
++++ b/index.html
+@@ -2389,6 +2389,7 @@
+ .mzCampo{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:8px;font-size:14px}
+ .mzCampo input[type=text],.mzCampo input[type=number],.mzCampo select,.mzJan textarea{width:100%;box-sizing:border-box;min-width:0;background:#0c0a11;border:2px solid var(--line);padding:5px 6px;font-size:14px;user-select:text;-webkit-user-select:text}
+ .mzCampo select option{background:#15121c;color:#f3ead8}
++.mzCores{display:flex;flex-wrap:wrap;gap:3px;min-width:0}.mzCor{width:22px;height:22px;padding:0;border:2px solid #0c0a11;outline:1px solid var(--line);cursor:pointer;box-shadow:none;min-width:0}.mzCor.on{border-color:#fff;outline-color:#ffd84a}.mzCor.orig{width:auto;padding:0 6px;font-size:11px;line-height:18px;min-height:0;overflow:hidden;background:#0c0a11;color:#f3ead8}.mzCores input[type=color]{width:46px!important;height:22px!important;padding:0!important}
+ .mzCampo input[type=color]{width:100%;height:28px;background:#0c0a11;border:2px solid var(--line);padding:2px}
+ .mzRegua{display:flex;align-items:center;gap:6px;min-width:0}.mzRegua input{flex:1;width:0;min-width:0;accent-color:#ffd84a}.mzCampo .mzRegua .mzNum{flex:none;width:58px;padding:3px 4px;text-align:right;-moz-appearance:textfield;appearance:textfield}.mzNum::-webkit-inner-spin-button{display:none}
+ .mzMeu{display:flex;flex-direction:column;gap:3px;min-width:0}#mzScr .mzMeu>.bad{font-size:11px;padding:2px 4px}
+@@ -2460,7 +2461,7 @@
+   #mzScr.comProp .mzDir{display:flex}
+   #mzScr.comProp .mzZoom{right:232px}
+   #mzAba{display:block}
+-  .mzCampo{grid-template-columns:76px 1fr;font-size:13px}
++  .mzCampo{grid-template-columns:76px 1fr;font-size:13px}.mzCor{width:27px;height:27px}.mzCor.orig{line-height:23px}
+   #mzOpen{font-size:12px;padding:6px 8px;bottom:78px}
+ }
+ /* botão no menu (só admin) */
+@@ -3928,7 +3929,9 @@
+   }
+   draw(0, 0, col);
+ }
+-const T = (ctx, s, X, Y, col, sc, ol) => pxText(0, ctx, s, X, Y, col, sc, ol);
++// v29.74, só enquanto o criador desenha uma peça de cor trocada: LEGIVEL confere se a letra contrasta com o fundo; ESCRITA guarda as letras para escrever depois da tinta
++let LEGIVEL = 0, ESCRITA = null;
++const T = (ctx, s, X, Y, col, sc, ol) => ESCRITA ? ESCRITA.push(() => T(ctx, s, X, Y, col, sc, ol)) : pxText(0, ctx, s, X, Y, LEGIVEL ? TINTA.legivel(ctx, X, Y, textW(s, sc), 7 * (sc || 1), col) : col, sc, ol);
+ const P = {
+   r(c, x, y, w2, h, col) {
+     c.fillStyle = col;
+@@ -5209,7 +5212,8 @@
+ setInterval(() => {
+   try {
+     if (typeof S === "undefined" || S.mode === "boot") return;
+-    SFX.mus(S.mode === "play" || S.mode === "pause" ? "trilha" : "amb");
++    // no criador de mapas e na partida de teste não toca música (pedido do dono); efeitos e som de ambiente continuam
++    SFX.mus(typeof MAPA !== "undefined" && MAPA.calado() ? null : S.mode === "play" || S.mode === "pause" ? "trilha" : "amb");
+     // v29.14: chuva/tempestade em qualquer mapa, tempestade de areia na praia; abafado dentro de sala
+     if (SFX.musWx) {
+       const live = S.mode === "play" || S.mode === "pause", wx = live && typeof FXV !== "undefined" ? FXV.st.wx : null;
+@@ -22896,13 +22900,13 @@
+ GRAF.im.src = GRAF.src;
+ GRAF.use = GRAF.r.map(() => 0);
+ // sorteia um grafite entre os menos usados até agora (da lista de índices, ou de todos): nenhum repete enquanto houver um ainda não usado
+-function grafPick(R, list) {
+-  list = list || GRAF.r.map((g2, i) => i);
++function grafPick(R, list, A = GRAF) {
++  list = list || A.r.map((g2, i) => i);
+   let lo = 1e9;
+-  for (const i of list) if (GRAF.use[i] < lo) lo = GRAF.use[i];
+-  const c = list.filter((i) => GRAF.use[i] === lo), i = c[R() * c.length | 0];
+-  GRAF.use[i]++;
+-  return GRAF.r[i];
++  for (const i of list) if (A.use[i] < lo) lo = A.use[i];
++  const c = list.filter((i) => A.use[i] === lo), i = c[R() * c.length | 0];
++  A.use[i]++;
++  return A.r[i];
+ }
+ // pinta um grafite do atlas centralizado na caixa (x, y, w, h); escolhe entre os maiores que cabem. Sem grafite que caiba, não pinta nada.
+ function grafPut(c, R, x, y, w, h) {
+@@ -26247,11 +26251,11 @@
+       x.fillRect(R() * W | 0, MT + 3, 1 + (R() * 2 | 0), 8 + (R() * 30 | 0));
+     }
+     for (let q = 60 + R() * 200; q < W; q += 260 + R() * 320) brick(x, q | 0, MT + 8 + (R() * 18 | 0), 14 + (R() * 12 | 0), 12, [168, 86, 58]);
+-    const gok = GRAF.im.complete && GRAF.im.width > 0;
++    const GF = m.criador && window.GRA && GRA.lista(58) || GRAF, gok = GF.im.complete && GF.im.width > 0;
+     for (let q = 10 + R() * 60; gok && q < W;) {
+-      const g2 = grafPick(R);
++      const g2 = grafPick(R, null, GF);
+       x.globalAlpha = 0.93;
+-      x.drawImage(GRAF.im, g2[0], g2[1], g2[2], g2[3], q | 0, MT + 3 + (Math.max(0, 46 - g2[3]) * R() | 0), g2[2], g2[3]);
++      x.drawImage(GF.im, g2[0], g2[1], g2[2], g2[3], q | 0, MT + 3 + (Math.max(0, 46 - g2[3]) * R() | 0), g2[2], g2[3]);
+       x.globalAlpha = 1;
+       q += g2[2] + 14 + R() * 70;
+     }
+@@ -26340,6 +26344,7 @@
+     const W = m.w, id = x.getImageData(0, 0, W, VH), d = id.data, beach = STYLE[m.id] === "praia";
+     const A = (px, py) => d[(py * W + px) * 4 + 3];
+     const busy = (x0, x1) => m.buys.some((b) => x1 > b.cx - 46 && x0 < b.cx + 46) || m.perks.some((p) => x1 > p.x - 10 && x0 < p.x + 42) || m.box && x1 > m.box.x - 8 && x0 < m.box.x + BOX_W + 8 || (m.doors || []).some((q) => q.x != null && x1 > q.x - 18 && x0 < q.x + 18);
++    const GF = m.criador && window.GRA && GRA.lista() || GRAF;
+     const limpos = m.criador ? m.rooms.filter((r) => r.T && r.T.est === "a") : [];
+     for (let px = 2; px < W - 3; px += 2) {
+       if (limpos.some((r) => px >= r.x0 && px < r.x1)) continue;
+@@ -26385,10 +26390,12 @@
+           }
+         }
+       }
+-      if (!(GRAF.im.complete && GRAF.im.width > 0) || beach && out || m.criador && r.T && r.T.est) continue;
++      // v29.74: no mapa solto do criador só tem o grafite que o autor pôs (a tela do criador não mostra sorteado); a fase da campanha feita nele usa os novos
++      if (m.criador && m.id === MAPA.ID) continue;
++      if (!(GF.im.complete && GF.im.width > 0) || beach && out || m.criador && r.T && r.T.est) continue;
+       const done = [];
+       for (let t = 0, n = 0; t < 16 && n < (out ? 3 : 2); t++) {
+-        const g2 = grafPick(R), gx = r.x0 + 8 + R() * Math.max(1, r.x1 - r.x0 - g2[2] - 16) | 0, gy = G0 - 26 - g2[3] - R() * 64 | 0;
++        const g2 = grafPick(R, null, GF), gx = r.x0 + 8 + R() * Math.max(1, r.x1 - r.x0 - g2[2] - 16) | 0, gy = G0 - 26 - g2[3] - R() * 64 | 0;
+         if (gx < 2 || gx + g2[2] > W - 2 || gy < 60 || busy(gx, gx + g2[2]) || done.some((o) => gx < o[1] + 6 && gx + g2[2] > o[0] - 6)) continue;
+         const ci = ((gy + (g2[3] >> 1)) * W + gx + (g2[2] >> 1)) * 4;
+         let ok = 1;
+@@ -26401,7 +26408,7 @@
+         }
+         if (!ok) continue;
+         x.globalAlpha = 0.9;
+-        x.drawImage(GRAF.im, g2[0], g2[1], g2[2], g2[3], gx, gy, g2[2], g2[3]);
++        x.drawImage(GF.im, g2[0], g2[1], g2[2], g2[3], gx, gy, g2[2], g2[3]);
+         x.globalAlpha = 1;
+         done.push([gx, gx + g2[2]]);
+         n++;
+@@ -43834,7 +43841,7 @@
+      salas:[{ base:"adega"|"", nome, w, fora, parede:{tipo,cor,rodape,r1,r2}, chao:{tipo,cor,cor2}, fundo, itens:[{k,x,...}] }] }
+    x de todo item é o CENTRO dele, medido da parede esquerda do cômodo. y é o pé (chão) ou o topo (coisa de parede).
+    Piso de andar é item "piso" (y = onde se pisa) e escada é item "escada" (y = topo; o pé cai no piso que houver embaixo). */
+-const MAPA = window.MAPA = (() => {
++/*TINTA*/const MAPA = window.MAPA = (() => {
+   const VERSAO = 2, ID = "criador";
+   // folga grande de propósito (pedido do dono: sem trava). O total existe porque o cenário vira uma imagem só e o navegador não passa disso.
+   const LIM = { salas: 60, itens: 500, wMin: 160, wMax: 12000, total: 30000, pesado: 14000, json: 900000 };
+@@ -43926,13 +43933,13 @@
+   def("bar", "geladeira-cerveja", "Freezer de cerveja", (c, R, x, y) => freezer(c, R, x, y), { sorte: 1 });
+   def("bar", "sinuca", "Mesa de sinuca", (c, R, x, y) => poolTable(c, R, x, y, 72), { topo: 26 });
+   def("bar", "mesa-bar", "Mesa de bar", ink("mesa-bar"));
+-  def("bar", "cadeira", "Cadeira de plástico", (c, R, x, y, it) => ink("cadeira." + INK.cor(it.cor, ["vermelho", "azul", "branco", "amarelo", "verde"]) + ".lado")(c, R, x, y), { cor: "#c0262a", vira: 1 });
++  def("bar", "cadeira", "Cadeira de plástico", (c, R, x, y, it) => ink("cadeira.vermelho.lado")(c, R, x, y), { cor: "#c0262a", tc: 1, vira: 1 });
+   def("bar", "banqueta", "Banqueta", ink("banqueta"));
+   def("bar", "engradados", "Engradados", (c, R, x, y) => crateStack(c, R, x, y, 3, 3), { sorte: 1 });
+   def("bar", "jukebox", "Jukebox", (c, R, x, y) => jukebox(c, x, y));
+   def("bar", "mesa-baixa", "Mesa baixa", (c, R, x, y) => lowTable(c, x, y));
+   def("bar", "narguile", "Narguilé", (c, R, x, y) => narguile(c, x, y));
+-  def("bar", "sofa-l", "Sofá do lounge", (c, R, x, y, it) => lSofa(c, x, y, it.w, it.cor), { w: 84, wm: [60, 140], cor: "#5a1a4a" });
++  def("bar", "sofa-l", "Sofá do lounge", (c, R, x, y, it) => lSofa(c, x, y, 84, it.cor), { cor: "#5a1a4a", tc: 1 });
+   def("bar", "caixas-som", "Caixas de som", (c, R, x, y) => speakerStack(c, x, y, 2, 26));
+   def("bar", "paredao", "Paredão", (c, R, x, y) => paredao(c, R, x, y, 5, 3));
+   def("bar", "globo", "Globo espelhado", (c, R, x, y) => mirrorBall(c, x + 12, y + 10), { parede: 1 });
+@@ -44045,7 +44052,7 @@
+   }), { linha: 1, bar: 4, parede: 1, w: 130, wm: [30, 12000], sorte: 1 });
+   def("parede", "luzinhas", "Varal de luzinhas", (c, R, x, y, it) => {
+     risca(c, x, y, it, "#1a1a1a");
+-    const L = it.cor2 ? [it.cor, it.cor2] : ["#ffd27a", "#ff6a6a", "#7ad0ff", "#7dff6a"], C = curva(it);
++    const L = it.cor2 ? [it.cor, it.cor2] : it.cor !== "#ffd27a" ? [it.cor, shade(it.cor, 0.3)] : ["#ffd27a", "#ff6a6a", "#7ad0ff", "#7dff6a"], C = curva(it);
+     for (let i = 8, k = 0; i < C.length - 3; i += 14, k++) { P.r(c, x + C[i][0], y + C[i][1] + 1, 2, 3, L[k % L.length]); P.r(c, x + C[i][0], y + C[i][1] + 1, 1, 1, "#fff"); }
+   }, { linha: 1, bar: 8, parede: 1, w: 200, wm: [20, 12000], cor: "#ffd27a", cor2: 1, brilho: 1, fraco: 1 });
+   def("parede", "bandeirinhas", "Bandeirinhas", (c, R, x, y, it) => torta(c, x, y, it, 10, (g, a, b) => {
+@@ -44123,6 +44130,7 @@
+         if (D.h) o.h = num(i.h, D.hm[0], D.hm[1], D.h);
+         if (D.cor) o.cor = cor1(i.cor, D.cor);
+         if (D.cor2 && /^#[0-9a-f]{6}$/i.test(i.cor2)) o.cor2 = i.cor2.toLowerCase(); else if (typeof D.cor2 === "string") o.cor2 = D.cor2;
++        for (const k of tingivel(D)) if (typeof i[k] === "string" && /^#[0-9a-f]{6}$/i.test(i[k])) o[k] = i[k].toLowerCase();
+         if (D.txt != null) o.txt = txt(i.txt, D.max || 40, D.txt);
+         if (D.linha) { o.dy = num(i.dy, -250, 250, 0); o.bar = num(i.bar, 0, 120, D.bar || 0); }
+         if (D.parede && i.fio && !FOGO(D.id)) o.fio = um(i.fio, chaves(FIOS), "");
+@@ -44229,9 +44237,13 @@
+   // ---------------------------------------------------------------- desenho das peças
+   const FIG = new Map();
+   let figInk = 0;
++  /** Quais imagens já abriram: muda o número, as figuras guardadas são refeitas. */
++  const mediaPronta = () => (INK.ok ? 1 : 0) + (window.GRA && GRA.ok ? 2 : 0);
++  /** Quais cores dá para trocar na peça além das que ela já tem: c1 = a principal, c2 = a do detalhe. Peça que se mexe e luz ficam de fora. */
++  const tingivel = (D) => D.vivo || D.brilho ? [] : (D.cor ? [] : ["c1"]).concat(D.cor2 ? [] : ["c2"]);
+   /** Desenha a peça numa folha própria e corta no tamanho dela: { c, ox, oy, w, h } (ox/oy: do ponto pedido até o canto). */
+   function recorta(chave, W, H, px, py, fn) {
+-    if (figInk !== (INK.ok ? 1 : 0)) { FIG.clear(); figInk = INK.ok ? 1 : 0; }
++    if (figInk !== mediaPronta()) { FIG.clear(); figInk = mediaPronta(); }
+     let f = FIG.get(chave);
+     if (f) return f;
+     const [cv, x] = mkCanvas(W, H), foot = FOOT, monta = INK.monta;
+@@ -44343,11 +44355,26 @@
+     for (let j = 0; j < f.h; j++) for (let i = 0; i < n; i++) if (d[(j * n + i) * 4 + 3] > 8) return j;
+     return 0;
+   }
++  /** Desenha a peça e troca as cores que o autor escolheu. tc = a arte só existe numa cor: a cor escolhida também entra por troca. */
++  function pinta(c, W, H, py, it, D) {
++    const faz = (x, q) => D.fn(x, RNG(q.s * 97 + 13), 80, py, q), T = tingivel(D);
++    const c1 = D.tc ? it.cor !== D.cor && it.cor : T.includes("c1") && it.c1, c2 = T.includes("c2") && it.c2, q = D.tc ? Object.assign({}, it, { cor: D.cor }) : it;
++    const letras = (c1 || c2) && !D.letraFixa ? [] : null, trocou = D.cor && !D.tc && it.cor !== D.cor && D.cat !== "grafite" ? 1 : 0;
++    LEGIVEL = trocou; ESCRITA = letras;
++    try { faz(c, q); } finally { LEGIVEL = 0; ESCRITA = null; }
++    if (!c1 && !c2) return;
++    const folha = (cor) => { const x = mkCanvas(W, H)[1]; x.imageSmoothingEnabled = false; ESCRITA = letras && []; try { faz(x, Object.assign({}, q, cor ? { cor } : null)); } finally { ESCRITA = null; } return x; };
++    const propria = D.cor && !D.tc;
++    TINTA.troca(c, W, H, folha(propria ? D.cor : null), propria ? folha(D.cor === "#1fd0c0" ? "#d01f60" : "#1fd0c0") : null, c1, c2);
++    if (!letras) return;
++    LEGIVEL = 1; // a escrita entra depois da tinta, com a cor dela, e muda de tom se sumiria no fundo novo
++    try { for (const f of letras) f(); } finally { LEGIVEL = 0; }
++  }
+   function figNu(it) {
+     const D = O[it.t], w1 = TXT.cresce(it, D);
+     if (w1 !== it.w) it = Object.assign({}, it, { w: w1 });
+-    const W = Math.max(it.w || 260, it.txt ? it.txt.length * 13 : 0) + 160, sobe = D.linha ? Math.max(0, -it.dy) + 12 : 0, desce = D.linha ? Math.max(0, it.dy) + it.bar + 44 : 0, py = D.linha ? sobe : D.parede ? 60 : D.soChao ? G0 : 300;
+-    return recorta("obj|" + it.t + "|" + (it.w || 0) + "|" + (it.h || 0) + "|" + (it.cor || "") + "|" + (it.cor2 || "") + "|" + (it.dy || 0) + "|" + (it.bar || 0) + "|" + (it.txt || "") + "|" + it.s + "|" + (D.soChao ? 1 : 0) + "|" + (it.est || "") + "|" + DRAW_PERIOD, W, D.linha ? sobe + desce : VH + 40, 80, py, (c) => { D.fn(c, RNG(it.s * 97 + 13), 80, py, it); if (it.est) CEN.gasta(c, it.est, it.s, D.mat || (D.linha ? "pano" : D.cat === "predio" ? "parede" : "metal"), !D.parede && !D.soChao); });
++    const W = Math.max(it.w || 260, it.txt ? it.txt.length * (D.cat === "grafite" ? 34 : 13) + (D.cat === "grafite" ? 180 : 0) : 0) + 160, sobe = D.linha ? Math.max(0, -it.dy) + 12 : 0, desce = D.linha ? Math.max(0, it.dy) + it.bar + 44 : 0, py = D.linha ? sobe : D.parede ? 60 : D.soChao ? G0 : 300;
++    return recorta("obj|" + it.t + "|" + (it.w || 0) + "|" + (it.h || 0) + "|" + (it.cor || "") + "|" + (it.cor2 || "") + "|" + (it.dy || 0) + "|" + (it.bar || 0) + "|" + (it.txt || "") + "|" + it.s + "|" + (D.soChao ? 1 : 0) + "|" + (it.est || "") + "|" + (it.c1 || "") + "|" + (it.c2 || "") + "|" + DRAW_PERIOD, W, D.linha ? sobe + desce : VH + 40, 80, py, (c) => { pinta(c, W, D.linha ? sobe + desce : VH + 40, py, it, D); if (it.est) CEN.gasta(c, it.est, it.s, D.mat || (D.linha ? "pano" : D.cat === "predio" ? "parede" : "metal"), !D.parede && !D.soChao); });
+   }
+   // y do canto de cima da peça no cenário
+   const topoObj = (it, f) => (O[it.t].linha ? it.y + f.oy : O[it.t].parede ? it.y : it.y + f.oy) + (it.pf || 0);
+@@ -44995,6 +45022,8 @@
+     try { LOOK.apply(); } catch (e) {}
+     try { TITLE.refresh(); } catch (e) {}
+   }
++  /** Sem música: na tela do criador e no TESTAR. Na sala online e na campanha a trilha toca normal. */
++  const calado = () => !!(MAPA.editor && MAPA.editor.E.on || ST.on && ST.modo === "teste");
+   /** Abre a partida de teste do mapa. opt: { sala, volta } (sala: começa nela com as portas do caminho abertas). */
+   function testa(j, opt = {}) {
+     entra("teste");
+@@ -45139,7 +45168,7 @@
+   };
+ 
+   return { ehFora, ID, LIM, PULO, VIS, FUNDOS, CHAOS, chaoDe, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, MATS, GRADES, FIOS, CATS, O, def, PRONTOS, GUARDA, MEUS, ACESSO, ST,
+-    limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, falta, completa, instala, campanha, quadro, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
++    limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, falta, completa, instala, campanha, quadro, calado, tingivel, mediaPronta, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
+     pisos, assenta, pisoAbaixo, escadas, tetoEm, altura, cai, pe, pousos, paradas, altura0, drawSoltos, drawMeios, drawFrentes, poeFrente, camada, poeCamada, poeOrdem, poeFogo, FOGO, poeVivo, drawAcima, soPassa, comTamanho, miolo, fios, figNu, noFundo, temFundo, andaFundo, fundoEm, fundoDe, espelha, PF_MAX, SO_FRENTE, sacode, peDaPlat, figObj, topoObj, poeObj, penduraObj, poePlat, poePiso, poeLuz, poeFio, texChao, texPronto, folhaChao, recorta, ordem, el, set soBase(v) { soBase = v; } };
+ })();
+ </script>
+@@ -45959,6 +45988,8 @@
+   const corta = (s, w) => { while (s.length > 1 && miW(s) > w) s = s.slice(0, -1); return s; };
+   /** Texto centrado em cx, com 7 px de altura a partir de y, que nunca passa de w: normal, miúdo ou miúdo em duas linhas. */
+   function cabe(c, s, cx, y, w, cor, som) {
++    if (ESCRITA) return void ESCRITA.push(() => cabe(c, s, cx, y, w, cor, som));
++    if (LEGIVEL) { const q = TINTA.legivel(c, cx - w / 2, y, w, 7, cor); if (q !== cor) { cor = q; som = null; } }
+     const poe = (t, yy) => { const x = Math.round(cx - miW(t) / 2); if (som) mi(c, t, x + 1, yy + 1, som); mi(c, t, x, yy, cor); };
+     if (miW(s) <= w) return poe(s, y + 1);
+     let [a, ...b] = linhas(s, w, miW);
+@@ -46163,8 +46194,10 @@
+   function letra(c, s, cx, y, w, cor, som, grande) {
+     const k = grande && textW(s, 2) <= w ? 2 : 1, tw = textW(s, k), x = Math.round(cx - tw / 2);
+     if (tw > w) { TXT.cabe(c, s, cx, y, w, cor, som); return 1; }
+-    if (som) T(c, s, x + 1, y + 1, som, k);
+-    T(c, s, x, y, cor, k);
++    if (ESCRITA) { ESCRITA.push(() => letra(c, s, cx, y, w, cor, som, grande)); return k; }
++    if (LEGIVEL) { const q = TINTA.legivel(c, x, y, tw, 7 * k, cor); if (q !== cor) { cor = q; som = null; } }
++    if (som) pxText(0, c, s, x + 1, y + 1, som, k);
++    pxText(0, c, s, x, y, cor, k);
+     return k;
+   }
+   /** Placa de comércio pintada na chapa. */
+@@ -46604,12 +46637,12 @@
+   graf("cartaz-baile", "Cartaz de baile", (c, R, x, y, it) => { const w = Math.max(40, textW(it.txt) + 6); r(c, x, y, w, 56, "#17121e"); for (let j = 0; j < 30; j++) r(c, x + 1, y + 1 + j, w - 2, 1, mix(it.cor, "#17121e", j / 34)); r(c, x + 1, y + 36, w - 2, 10, "#c0262a"); x += w - 40 >> 1; for (let i = 0; i < 7; i++) P.line(c, x + 20, y + 30, x + 2 + i * 6, y + 2, shade(it.cor, 0.4)); r(c, x + 5, y + 16, 12, 18, "#120e14"); r(c, x + 23, y + 16, 12, 18, "#120e14"); for (const a of [11, 29]) for (const b of [21, 29]) { P.circle(c, x + a, y + b, 3, "#5a5e64"); P.circle(c, x + a, y + b, 1, "#120e14"); } letra(c, it.txt, x + 20, y + 5, w, "#ffe04a", "#5a1030"); r(c, x + 1, y + 36, 38, 10, "#c0262a"); letra(c, "SÁBADO", x + 20, y + 38, 38, "#fff4d8"); for (let i = 0; i < 2; i++) r(c, x + 5, y + 49 + i * 3, 30 - i * 8, 1, "#c8c0d0"); r(c, x + 36, y, 4, 3, "#e8e0cc"); }, { txt: "BAILE", cor: "#c8307a" });
+   graf("faixa-rua", "Faixa de rua", (c, R, x, y, it) => { const w = it.w; for (let i = 0; i < w; i++) { const d = Math.round(Math.sin(i / w * 3.14) * 5 + Math.sin(i / 13) * 0.8); r(c, x + i, y + d, 1, 20, i % 17 === 0 ? shade("#ece4d0", -0.1) : "#ece4d0"); r(c, x + i, y + d + 18, 1, 2, "#c0b69e"); r(c, x + i, y + d + 1, 1, 1, it.cor); r(c, x + i, y + d + 16, 1, 1, it.cor); } letra(c, it.txt, x + w / 2, y + 9, w - 10, it.cor); }, { w: 150, wm: [70, 360], txt: "FESTA DA RUA 12", cor: "#c0262a" });
+   graf("escudo-time", "Escudo de time da várzea", (c, R, x, y, it) => { for (let j = 0; j < 44; j++) { const q = j < 24 ? 18 : Math.round(18 * Math.sqrt(1 - Math.pow((j - 24) / 20, 2))); r(c, x + 20 - q, y + j, q * 2, 1, "#f0e8d4"); if (q > 3 && j > 1 && j < 42) { r(c, x + 22 - q, y + j, q * 2 - 4, 1, it.cor); if (q > 6) r(c, x + 17, y + j, 6, 1, "#f0e8d4"); } } r(c, x + 2, y + 10, 36, 11, "#17121e"); letra(c, it.txt, x + 20, y + 12, 34, "#f0d23a"); }, { max: 16, txt: "UNIAO", cor: "#c0262a" });
+-  graf("mural-morro", "Mural do morro", (c, R, x, y, it) => { const w = Math.max(130, textW(it.txt) + 14), h = 62; r(c, x, y, w, h, "#e0913a"); for (let j = 0; j < 30; j++) r(c, x, y + j, w, 1, mix("#c0304a", "#f0b04a", j / 30)); P.circle(c, x + 92, y + 22, 13, "#ffe08a"); for (let i = 0; i < w; i++) { const a = Math.round(14 + Math.sin(i / 21) * 9 + Math.sin(i / 7) * 3); r(c, x + i, y + h - a - 16, 1, a + 16, "#5a2a4a"); } for (let k = 0; k < w * 0.31; k++) { const X = x + R.i(0, w - 12), Y = y + R.i(34, 54), l = R.i(8, 12); r(c, X, Y, l, 9, R.p(["#c0262a", "#3f74b0", "#d9a52e", "#3f7a4e", "#e8dcc0", "#a8583a"])); r(c, X, Y, l, 1, "#f4e8cc"); r(c, X + 3, Y + 3, 2, 3, "#2a1a2e"); } letra(c, it.txt, x + w / 2, y + 5, w - 8, "#fff4d8", "#5a1030", 1); P.outline(c, x, y, w, h, "#f0e8d4"); }, { txt: "É NÓIS", sorte: 1, cor: "#c0262a" });
++  graf("mural-morro", "Mural do morro", (c, R, x, y, it) => { const w = Math.max(130, textW(it.txt) + 14), h = 62; r(c, x, y, w, h, "#e0913a"); for (let j = 0; j < 30; j++) r(c, x, y + j, w, 1, mix("#c0304a", "#f0b04a", j / 30)); P.circle(c, x + 92, y + 22, 13, "#ffe08a"); for (let i = 0; i < w; i++) { const a = Math.round(14 + Math.sin(i / 21) * 9 + Math.sin(i / 7) * 3); r(c, x + i, y + h - a - 16, 1, a + 16, "#5a2a4a"); } for (let k = 0; k < w * 0.31; k++) { const X = x + R.i(0, w - 12), Y = y + R.i(34, 54), l = R.i(8, 12); r(c, X, Y, l, 9, R.p(["#c0262a", "#3f74b0", "#d9a52e", "#3f7a4e", "#e8dcc0", "#a8583a"])); r(c, X, Y, l, 1, "#f4e8cc"); r(c, X + 3, Y + 3, 2, 3, "#2a1a2e"); } letra(c, it.txt, x + w / 2, y + 5, w - 8, "#fff4d8", "#5a1030", 1); P.outline(c, x, y, w, h, "#f0e8d4"); }, { txt: "É NÓIS", sorte: 1 });
+ 
+   graf("tag-z", "Marca Z", (c, R, x, y, it) => { const k = it.cor; for (let q = 0; q < 6; q++) { P.line(c, x + 4, y + 4 + q, x + 34, y + 2 + q, k); P.line(c, x + 32 + (q >> 1), y + 4, x + 4 + q, y + 34, k); P.line(c, x + 4, y + 32 + q, x + 38, y + 30 + q, k); } P.line(c, x + 4, y + 4, x + 34, y + 2, shade(k, 0.35)); for (let i = 0; i < 6; i++) { const X = x + R.i(5, 36), m = R.i(4, 16); r(c, X, y + 36, 1, m, k); } for (let i = 0; i < 26; i++) r(c, x + R.i(-2, 42), y + R.i(-2, 40), 1, 1, k); }, { cor: "#c0262a", sorte: 1, uso: "A marca vermelha do Quebrada Z." });
+   // letra comprida e reta, do jeito que se vê no alto dos prédios: a fonte do jogo esticada só na altura, com pontas
+   graf("pichacao", "Pichação reta", (c, R, x, y, it) => { let X = x; for (const ch of it.txt.toUpperCase()) { const g = FONT[ch]; if (!g) { X += 7; continue; } const d = R.i(-2, 2); for (let q = 0; q < 7; q++) for (let k = 0; k < 5; k++) if (g[q] & 16 >> k) { const viz = (g[q - 1] | g[q + 1]) & 16 >> k; r(c, X + k * 2, y + 3 + d + q * 6, 2, viz ? 7 : 2, it.cor); } r(c, X + R.i(0, 4) * 2, y + 44 + d, 1, R.i(2, 6), it.cor); X += 13; } }, { cor: "#16121a", txt: "FELAS Z", sorte: 1 });
+-  graf("lambe-varios", "Lambe-lambe rasgado", (c, R, x, y) => { for (let k = 0; k < 6; k++) { const X = x + R.i(0, 44), Y = y + R.i(0, 26), w = R.i(18, 28), h = R.i(24, 34), q = R.p(["#e8dcc0", "#c0262a", "#d9a52e", "#3f74b0", "#e8e4d8"]); r(c, X, Y, w, h, shade(q, -0.4)); r(c, X, Y, w - 1, h - 1, q); T(c, R.p(["SHOW", "VOTE", "FUNK", "HOJE", "GÁS"]).slice(0, (w + 1) / 6 | 0), X + 2, Y + 4, R.p(["#1a1618", "#5a1014"])); for (let i = 0; i < 4; i++) r(c, X + 3, Y + 15 + i * 3, R.i(6, w - 6), 1, shade(q, -0.45)); for (let i = 0; i < w; i += 2) if (R() < 0.5) c.clearRect(X + i, Y + h - R.i(1, 6), 2, 6); } }, { sorte: 1 });
++  graf("lambe-varios", "Lambe-lambe rasgado", (c, R, x, y) => { for (let k = 0; k < 6; k++) { const X = x + R.i(0, 44), Y = y + R.i(0, 26), w = R.i(18, 28), h = R.i(24, 34), q = R.p(["#e8dcc0", "#c0262a", "#d9a52e", "#3f74b0", "#e8e4d8"]); r(c, X, Y, w, h, shade(q, -0.4)); r(c, X, Y, w - 1, h - 1, q); T(c, R.p(["SHOW", "VOTE", "FUNK", "HOJE", "GÁS"]).slice(0, (w + 1) / 6 | 0), X + 2, Y + 4, R.p(["#1a1618", "#5a1014"])); for (let i = 0; i < 4; i++) r(c, X + 3, Y + 15 + i * 3, R.i(6, w - 6), 1, shade(q, -0.45)); for (let i = 0; i < w; i += 2) if (R() < 0.5) c.clearRect(X + i, Y + h - R.i(1, 6), 2, 6); } }, { sorte: 1, letraFixa: 1 });
+   graf("mancha-umidade", "Mancha de umidade", (c, R, x, y, it) => { const w = it.w; for (let i = 0; i < w; i++) { const m = Math.sin(Math.PI * i / w) * 34 * (0.5 + R() * 0.6); for (let j = 0; j < m; j++) if ((1 - j / m) * 0.75 > BAYER[(j & 3) * 4 + (i & 3)]) r(c, x + i, y + j, 1, 1, "rgba(34,40,30,.55)"); } }, { w: 60, wm: [20, 260], sorte: 1 });
+   graf("rachadura", "Rachadura", (c, R, x, y) => { const va = (X, Y, m, d) => { for (let k = 0; k < m; k++) { r(c, X, Y, k < m * 0.4 ? 2 : 1, 1, "#1c1518"); if (k % 3 === 0) r(c, X + 2, Y, 1, 1, "rgba(240,230,210,.35)"); Y++; if (R() < 0.55) X += d; if (R() < 0.14) d = -d; if (m > 40 && (k === 14 || k === 32)) va(X, Y, 16, -d); } }; va(x + 20, y, 54, 1); }, { sorte: 1 });
+   graf("ferrugem", "Ferrugem escorrida", (c, R, x, y, it) => { for (let i = 0; i < it.w; i++) { const m = R() < 0.35 ? R.i(14, 40) : R.i(3, 12); for (let j = 0; j < m; j++) if (j < m * 0.5 || (i + j) % 2) r(c, x + i, y + j, 1, 1, j < 4 ? "rgba(138,74,34,.85)" : "rgba(120,60,28,.5)"); } }, { w: 30, wm: [6, 160], sorte: 1 });
+@@ -47121,7 +47154,7 @@
+     muro(x, R, W, P, d) {
+       const y = 214, c = M3(P.wall, P.haze, 0.06); r(x, 0, y, W, VH, css(c)); for (let i = 0; i < W / 3; i++) r(x, R() * W, y + 4 + R() * 90, 2 + R() * 11, 1 + R() * 3, css(mul(c, 0.86 + R() * 0.24)));
+       for (let q = 30 + R() * 160; q < W; q += 190 + R() * 260) brick(x, q | 0, y + 10 + (R() * 30 | 0), 16 + (R() * 18 | 0), 14, hcol(P, "#a8563a", d));
+-      if (GRAF.im.complete && GRAF.im.width) for (let q = 6 + R() * 40; q < W;) { const g = grafPick(R); x.globalAlpha = 0.94; x.drawImage(GRAF.im, g[0], g[1], g[2], g[3], q | 0, y + 6 + (Math.max(0, 50 - g[3]) * R() | 0), g[2], g[3]); x.globalAlpha = 1; q += g[2] + 10 + R() * 50; }
++      const GF = window.GRA && GRA.lista(58) || GRAF; if (GF.im.complete && GF.im.width) for (let q = 6 + R() * 40; q < W;) { const g = grafPick(R, null, GF); x.globalAlpha = 0.94; x.drawImage(GF.im, g[0], g[1], g[2], g[3], q | 0, y + 6 + (Math.max(0, 50 - g[3]) * R() | 0), g[2], g[3]); x.globalAlpha = 1; q += g[2] + 10 + R() * 50; }
+       if (P.mul) { x.globalCompositeOperation = "source-atop"; x.fillStyle = css(P.per === "noite" ? [40, 24, 80] : [200, 110, 60]); x.globalAlpha = P.per === "noite" ? 0.66 : 0.16; x.fillRect(0, y, W, VH); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; }
+       r(x, 0, y - 2, W, 3, css(M3(c, branco, 0.25))); for (let q = 0; q < W; q += 4) r(x, q, y - 4 - R() * 2, 1, 3, css(M3(R.p([[120, 160, 140], [90, 120, 90], [150, 120, 70]]), P.haze, 0.2))); // caco de vidro
+     },
+@@ -48383,7 +48416,7 @@
+   /** Figura pequena da peça, para a paleta e para a mão. */
+   function miniItem(t) {
+     if (t.sala != null) return mkCanvas(8, 8)[0];
+-    const ch = JSON.stringify(t) + (INK.ok ? 1 : 0);
++    const ch = JSON.stringify(t) + MAPA.mediaPronta();
+     let f = MINI.get(ch);
+     if (f) return f;
+     if (t.clima) return miniLuz(t.clima);
+@@ -48523,6 +48556,14 @@
+   function escolha(L, v, fn) { const s = h("select"); for (const [a, b] of L) { const o = h("option", "", b); o.value = a; s.append(o); } s.value = v; s.onchange = () => fn(s.value); return s; }
+   function texto(v, n, fn) { const i = h("input"); i.type = "text"; i.maxLength = n; i.value = v; i.onchange = () => fn(i.value); i.onkeydown = (e) => { if (e.key === "Enter") i.blur(); }; return i; }
+   function corI(v, fn) { const i = h("input"); i.type = "color"; i.value = v; i.onchange = () => fn(i.value); return i; }
++  /** Cores prontas para tocar, mais a livre. padrao = cor de fábrica ("" = o desenho original). L: só estas cores existem na arte. */
++  function cores(v, padrao, fn, L) {
++    const d = h("div", "mzCores"), at = (v || "").toLowerCase();
++    if (!L) { const b = h("button", "mzCor orig" + (at === (padrao || "").toLowerCase() ? " on" : ""), "ORIGINAL"); b.type = "button"; b.onclick = () => fn(padrao || ""); d.append(b); }
++    for (const k of L || TINTA.CORES) { const b = h("button", "mzCor" + (at === k ? " on" : "")); b.type = "button"; b.title = k; b.style.background = k; b.onclick = () => fn(k); d.append(b); }
++    if (!L) { const i = corI(at || "#808080", fn); i.title = "Qualquer cor"; d.append(i); }
++    return d;
++  }
+   /** Barra de arrastar com um campo para digitar o número certo. A barra vai até um valor cômodo; digitando dá para ir até o limite. */
+   function regua(v, a, b, p, fn, un) {
+     const d = h("div", "mzRegua"), i = h("input"), t = h("input", "mzNum"), fim = b > 2000 ? Math.min(b, Math.max(1200, Math.ceil(v * 1.5 / 100) * 100)) : b;
+@@ -48598,7 +48639,7 @@
+     if (o.k === "geladeira") B.append(h("p", "mzNota", "Fica sempre aqui. Sem ela no mapa, o jogo sorteia um lugar a cada partida."));
+     if (o.k === "saida") { if (o.t !== "ladder") B.append(campo("Tipo", escolha(MAPA.SAIDAS, o.t, set("t")))); B.append(campo("Placa", texto(o.placa, 6, set("placa")))); B.append(h("p", "mzNota", "O zumbi vem andando do fundo e entra por aqui. O jogador pode pregar tábuas. " + (o.t === "hole" ? "A automática escolhe pela parede do cômodo. Agora: " + SAI.nomeDe((E.mm.rooms[E.sel.s].wins[E.j.salas[E.sel.s].itens.filter((q) => q.k === "saida").indexOf(o)] || {}).look) + "." : "O modelo que você escolher aparece em qualquer parede."))); }
+     if (o.k === "teto") { B.append(campo("Tipo", escolha([["roof", "Pula do teto"], ["alley", "Vem do beco"]], o.t, set("t")))); B.append(h("p", "mzNota", "Entrada aberta: não dá para tapar com tábua.")); }
+-    if (o.k === "expl") { B.append(campo("Tipo", escolha(MAPA.EXPL, o.t, set("t")))); if (o.t === "bottles") B.append(campo("Quantas", regua(o.n, 1, 8, 1, vivo("n")))); if (o.t === "barrel") B.append(campo("Cor", corI(o.cor, set("cor")))); }
++    if (o.k === "expl") { B.append(campo("Tipo", escolha(MAPA.EXPL, o.t, set("t")))); if (o.t === "bottles") B.append(campo("Quantas", regua(o.n, 1, 8, 1, vivo("n")))); if (o.t === "barrel") B.append(campo("Cor", cores(o.cor, "", set("cor"), ["#b0242a", "#2a5aa8", "#3a9a48", "#e0a820", "#6a3418"]))); }
+     const altura = (mn, mx) => campo("Altura", regua(G0 - o.y, mn, mx, 1, (v) => { item().y = G0 - v; }));
+     if (o.k === "piso" || o.k === "escada") {
+       const S0 = E.j.salas[E.sel.s];
+@@ -48642,8 +48683,13 @@
+     if (o.k === "obj") {
+       const D = O[o.t];
+       if (D.txt != null) B.append(campo("Texto", texto(o.txt, D.max || 40, (v) => set("txt")(v.toUpperCase()))));
+-      if (D.cor) B.append(campo("Cor", corI(o.cor, set("cor"))));
+-      if (D.cor2) B.append(campo("Segunda cor", corI(o.cor2 || o.cor || "#ffffff", set("cor2"))));
++      const TG = MAPA.tingivel(D), CP = [];
++      if (D.cor) CP.push(["Cor", "cor", D.cor]);
++      if (TG.includes("c1")) CP.push(["Cor", "c1", ""]);
++      if (D.cor2) CP.push(["Segunda cor", "cor2", typeof D.cor2 === "string" ? D.cor2 : ""]);
++      if (TG.includes("c2")) CP.push(["Cor do detalhe", "c2", ""]);
++      for (const [n, k, p] of CP) B.append(campo(n, cores(o[k], p, set(k))));
++      if (CP.length) B.append(botao("SORTEAR CORES", () => muda(() => { const q = item(), R = () => TINTA.CORES[Math.random() * TINTA.CORES.length | 0]; for (const [, k] of CP) { let v = R(); while (v === q[k]) v = R(); q[k] = v; } })));
+       if (!D.linha) {
+         const f = MAPA.figObj(o), sw = E.j.salas[E.sel.s].w, tam = (fn) => (v) => { const S1 = E.j.salas[E.sel.s], q = item(), n = fn(q, v); S1.itens[E.sel.i] = MAPA.limpaItem(n, S1.w) || q; };
+         B.append(campo("Tamanho (%)", regua(Math.round((o.ew || 1000) / 10), 20, 400, 5, tam((q, v) => { const a = (q.eh || 1000) / (q.ew || 1000); return Object.assign({}, q, { ew: v * 10, eh: Math.round(v * 10 * a) }); }))),
+@@ -48862,7 +48908,7 @@
+     const set = (k) => (v) => muda(() => { d[k] = v; });
+     B.append(h("h3", "", "Porta " + (i + 1)), h("p", "mzNota", "Liga " + E.j.salas[i].nome + " e " + E.j.salas[i + 1].nome + "."));
+     B.append(campo("Tipo", escolha(MAPA.PORTAS, d.tipo, set("tipo"))));
+-    if (d.tipo === "door") B.append(campo("Cor", corI(d.cor, set("cor"))));
++    if (d.tipo === "door") B.append(campo("Cor", cores(d.cor, "", set("cor"), ["#7a4a26", "#46226a", "#5a5a66"])));
+     B.append(campo("Placa", texto(d.placa, 5, (v) => set("placa")(v.toUpperCase()))), campo("Preço", numero(d.preco, 0, 20000, "R$ " + E.mm.doors[i].price, set("preco"))));
+     if (!d.trava) B.append(h("p", "mzNota", "Sem preço, o jogo cobra pela distância do começo."));
+     B.append(liga("Trancada: só abre por interruptor", d.trava, set("trava")));
+@@ -49601,7 +49647,7 @@
+   }
+ })();
+ /* ==== v29.65: fases da campanha feitas no criador de mapas (depois de todos os módulos MAPA) ==== */
+-MAPA.campanha("adega", {"qzmapa":2,"id":"mmxyhpajuyf","nome":"ADEGA DO MARCÃO","sub":"Segura a adega.","semente":40323,"visual":"adega","periodo":"noite","pontas":["adega","adega"],"inicio":0,"portas":[{"tipo":"door","cor":"#595959","placa":"","preco":0},{"tipo":"door","cor":"#a3a3a3","placa":"","preco":0},{"tipo":"door","cor":"#bababa","placa":"","preco":0}],"salas":[{"base":"","nome":"RUA","w":820,"fora":1,"parede":{"tipo":"tijolo","cor":"#b8b0a0","rodape":0,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"wave","cor":"#d9d4c7","cor2":"#2f2e32"},"fundo":"favela","fd":{"longe":"favelona","meio":"morro","perto":"baile","s":7976,"itens":[{"t":"fogos","x":-60,"y":130,"n":0,"s":1}]},"itens":[{"k":"saida","t":"gap","x":152,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"poste","x":314,"y":322,"s":1},{"k":"perk","t":"","x":340,"y":322},{"k":"arma","t":"shotgun","x":512,"y":322,"preco":0},{"k":"loja","x":60,"y":322},{"k":"obj","t":"carro-queimado","x":474,"y":322,"s":9737},{"k":"obj","t":"pipoca","x":248,"y":322,"s":4695},{"k":"obj","t":"cone","x":200,"y":322,"s":3936},{"k":"obj","t":"carrinho-mao","x":598,"y":322,"s":9632},{"k":"obj","t":"domino","x":666,"y":322,"s":1061},{"k":"obj","t":"domino","x":774,"y":322,"s":4871},{"k":"saida","t":"gap","x":720,"y":322,"h":0,"placa":"","kind":""},{"k":"frente","t":"plant","x":676,"y":322},{"k":"frente","t":"bike","x":412,"y":322},{"k":"frente","t":"grassTall","x":196,"y":322},{"k":"frente","t":"grassTall","x":388,"y":322},{"k":"frente","t":"plant","x":88,"y":322},{"k":"frente","t":"pole","x":16,"y":322},{"k":"frente","t":"pole","x":750,"y":309},{"k":"frente","t":"wires","x":136,"y":322},{"k":"frente","t":"pole","x":260,"y":322},{"k":"frente","t":"wires","x":380,"y":322},{"k":"frente","t":"pole","x":502,"y":322},{"k":"obj","t":"toldo","x":414,"y":230,"s":4182,"w":80,"cor":"#3b82c4"},{"k":"obj","t":"toldo","x":610,"y":230,"s":4586,"w":80,"cor":"#c0262a"},{"k":"obj","t":"porta-loja","x":610,"y":314,"s":6561,"w":70,"h":76},{"k":"obj","t":"porta-loja","x":416,"y":314,"s":8409,"w":70,"h":76},{"k":"obj","t":"varal","x":520,"y":236,"s":435,"w":130,"dy":0,"bar":4},{"k":"obj","t":"bandeirinhas","x":734,"y":236,"s":1922,"w":170,"dy":0,"bar":6},{"k":"obj","t":"letreiro","x":610,"y":210,"s":9184,"cor":"#1a4a8a","txt":"BAR DO ZÉ"},{"k":"expl","t":"gas","x":298,"y":322},{"k":"obj","t":"v-esporos","x":416,"y":120,"s":3783,"w":816}],"nev":2},{"base":"","nome":"BAR","w":1000,"fora":0,"parede":{"tipo":"tijolo","cor":"#605239","rodape":32,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"tile","cor":"#f3e0b4","cor2":"#3a3a40"},"fundo":"favela","itens":[{"k":"piso","t":"laje","x":785,"y":188,"w":430,"cor":"#8a857c","grade":"","pilar":0},{"k":"escada","t":"laje","x":495,"y":188,"w":150,"lado":"dir","cor":"#8a857c","grade":"ferro","cheia":0},{"k":"luz","t":"lampada","x":614,"y":98,"r":295,"cor":"#ffd58a","fio":""},{"k":"arma","t":"fiveseven","x":818,"y":322,"preco":0},{"k":"loja","x":70,"y":322},{"k":"perk","t":"","x":716,"y":322},{"k":"obj","t":"neon","x":66,"y":202,"s":1,"cor":"#ff3d8b","txt":"ABERTO 24H"},{"k":"expl","t":"gas","x":588,"y":322},{"k":"luz","t":"lampada","x":66,"y":186,"r":370,"cor":"#ffd58a","fio":""},{"k":"saida","t":"door","x":882,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"luzinhas","x":260,"y":94,"s":3839,"w":520,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"luzinhas","x":758,"y":94,"s":3839,"w":482,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"cano","x":80,"y":150,"s":3336,"w":160,"cor":"#6a6e76","dy":0,"bar":0},{"k":"obj","t":"engradados","x":608,"y":188,"s":2250},{"k":"obj","t":"engradados","x":654,"y":188,"s":7504},{"k":"obj","t":"engradados","x":696,"y":188,"s":7504},{"k":"obj","t":"engradados","x":742,"y":169,"s":7504,"fis":0},{"k":"obj","t":"engradados","x":742,"y":188,"s":7504},{"k":"obj","t":"engradados","x":696,"y":168,"s":7504,"fis":0},{"k":"obj","t":"mesa-baixa","x":954,"y":188,"s":1323},{"k":"obj","t":"sofa-l","x":908,"y":188,"s":6839,"w":84,"cor":"#5a1a4a"},{"k":"obj","t":"caixas-som","x":982,"y":188,"s":4173},{"k":"obj","t":"narguile","x":910,"y":188,"s":4883},{"k":"obj","t":"armario","x":886,"y":104,"s":274},{"k":"obj","t":"relogio","x":982,"y":110,"s":8312},{"k":"plat","t":"andaime","x":671,"y":260,"w":202},{"k":"obj","t":"armarios","x":802,"y":188,"s":8456,"cor":"#772678","fis":0},{"k":"obj","t":"mercadoria","x":618,"y":202,"s":5137},{"k":"obj","t":"ferramentas","x":716,"y":214,"s":1852},{"k":"obj","t":"cofre","x":850,"y":188,"s":7673},{"k":"perk","t":"","x":942,"y":322},{"k":"saida","t":"window","x":148,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"balcao","x":284,"y":322,"s":6025,"w":140,"cor":"#c0392b"},{"k":"obj","t":"geladeira-cerveja","x":376,"y":322,"s":7028},{"k":"obj","t":"jukebox","x":200,"y":322,"s":7357,"fis":0},{"k":"obj","t":"narguile","x":246,"y":284,"s":7137,"fis":0},{"k":"obj","t":"narguile","x":288,"y":284,"s":1227,"fis":0},{"k":"obj","t":"narguile","x":332,"y":284,"s":5562,"fis":0},{"k":"obj","t":"garrafas-prat","x":266,"y":198,"s":2667,"w":170},{"k":"obj","t":"globo","x":242,"y":166,"s":4224,"fio":"fio"},{"k":"obj","t":"globo","x":396,"y":166,"s":2277,"fio":"fio"},{"k":"luz","t":"lampada","x":946,"y":94,"r":285,"cor":"#ffa200","fio":""},{"k":"obj","t":"lousa","x":792,"y":112,"s":1925,"txt":"BREJA NA PROMO","fio":"fio"},{"k":"obj","t":"vaso","x":346,"y":284,"s":4846,"fis":0},{"k":"obj","t":"cano","x":362,"y":150,"s":8742,"w":408,"cor":"#6a6e76","dy":-81,"bar":0},{"k":"obj","t":"luzinhas","x":666,"y":70,"s":3559,"w":200,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"luzinhas","x":862,"y":72,"s":5125,"w":200,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"cano","x":570,"y":80,"s":4967,"w":84,"cor":"#6a6e76","dy":114,"bar":5},{"k":"obj","t":"cano","x":784,"y":202,"s":1514,"w":432,"cor":"#6a6e76","dy":0,"bar":0},{"k":"luz","t":"lampada","x":436,"y":176,"r":370,"cor":"#ffd58a","fio":""},{"k":"obj","t":"geladeira-dupla","x":666,"y":188,"s":6625,"cor":"#c0262a","txt":"GELADA","fis":0},{"k":"obj","t":"mesa-bistro","x":614,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":664,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":714,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":764,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":814,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":864,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":914,"y":322,"s":8493,"pf":28},{"k":"obj","t":"tv-jogo","x":504,"y":144,"s":4070,"fio":"corrente","pf":1},{"k":"obj","t":"sangue-parede","x":892,"y":212,"s":1543},{"k":"obj","t":"sangue-parede","x":758,"y":240,"s":8129},{"k":"obj","t":"rachadura","x":168,"y":232,"s":1657},{"k":"obj","t":"rachadura","x":242,"y":66,"s":3000},{"k":"obj","t":"rachadura","x":582,"y":66,"s":5802},{"k":"perk","t":"","x":736,"y":188},{"k":"obj","t":"torre-som","x":80,"y":322,"s":8886,"pf":34},{"k":"obj","t":"torre-som","x":498,"y":322,"s":8886,"pf":34},{"k":"obj","t":"torre-som","x":908,"y":322,"s":8886,"pf":34},{"k":"obj","t":"v-laser","x":280,"y":72,"s":8943,"w":240,"h":260,"pf":1},{"k":"obj","t":"letreiro-chapa","x":177,"y":150,"s":9215,"w":260,"cor":"#8a1f1c","txt":"ADEGA DO MARCÃO"}]},{"base":"","nome":"QUINTAL","w":1190,"fora":1,"parede":{"tipo":"grade","cor":"#ddc79d","rodape":0,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"concrete","cor":"#8a857c","cor2":"#5a564e"},"fundo":"favela","fd":{"longe":"favelona","meio":"morro","perto":"lajes","s":2076,"itens":[{"t":"pipas","x":40,"y":104,"n":1,"s":1}]},"itens":[{"k":"saida","t":"gap","x":122,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"poste","x":258,"y":322,"s":1,"pf":34},{"k":"arma","t":"","x":200,"y":322,"preco":0},{"k":"obj","t":"churrasqueira","x":48,"y":196,"s":1},{"k":"obj","t":"paredao","x":836,"y":322,"s":2056},{"k":"obj","t":"paredao","x":622,"y":322,"s":1231},{"k":"obj","t":"pneus","x":378,"y":322,"s":3705},{"k":"obj","t":"pneus","x":410,"y":322,"s":525},{"k":"obj","t":"cano","x":476,"y":278,"s":2335,"w":226,"cor":"#6a6e76","dy":0,"bar":0},{"k":"obj","t":"fios","x":532,"y":278,"s":9367,"w":200,"cor":"#141414","dy":0,"bar":12},{"k":"frente","t":"pole","x":490,"y":322},{"k":"frente","t":"pole","x":130,"y":322},{"k":"perk","t":"","x":282,"y":322},{"k":"perk","t":"","x":60,"y":322},{"k":"obj","t":"ilha-gelo","x":58,"y":322,"s":1183,"w":84,"cor":"#3f74b0","txt":"GELADÃO","pf":26},{"k":"obj","t":"mesa-dj","x":720,"y":322,"s":5451,"cor":"#ff3d8b","txt":"DJ DO MORRO","fis":0,"pf":25},{"k":"piso","t":"laje","x":174,"y":196,"w":348,"cor":"#8a857c","grade":"","pilar":0},{"k":"escada","t":"laje","x":422,"y":196,"w":152,"lado":"esq","cor":"#8a857c","grade":"ferro","cheia":0},{"k":"obj","t":"telao","x":730,"y":158,"s":152,"w":83,"h":30,"cor":"#b0286a","txt":"H26","pf":1},{"k":"obj","t":"copos-chao","x":180,"y":322,"s":9054,"w":90},{"k":"obj","t":"grade-contencao","x":302,"y":322,"s":535,"w":152,"pf":34},{"k":"obj","t":"grade-contencao","x":392,"y":322,"s":535,"w":152,"pf":34},{"k":"obj","t":"grade-contencao","x":475,"y":322,"s":535,"w":126,"pf":34},{"k":"obj","t":"tenda-fluxo","x":198,"y":196,"s":8972,"w":267,"cor":"#c0262a","txt":"KESHUA"},{"k":"obj","t":"bar-caixote","x":196,"y":196,"s":5782,"w":120},{"k":"obj","t":"torre-som","x":22,"y":196,"s":1469},{"k":"obj","t":"isopor","x":298,"y":196,"s":5454},{"k":"saida","t":"gap","x":974,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"mesa-domino-rua","x":864,"y":322,"s":4497,"pf":28},{"k":"obj","t":"mesa-domino-rua","x":938,"y":322,"s":4497,"pf":28},{"k":"obj","t":"mesa-domino-rua","x":1012,"y":322,"s":4497,"pf":28},{"k":"perk","t":"","x":1082,"y":322},{"k":"obj","t":"bicicleta","x":1154,"y":322,"s":3744,"cor":"#c0262a"},{"k":"obj","t":"primavera","x":904,"y":148,"s":6873,"w":80,"cor":"#d0387a","pf":1},{"k":"obj","t":"primavera","x":554,"y":148,"s":6873,"w":80,"cor":"#d0387a","pf":1},{"k":"obj","t":"sangue-parede","x":814,"y":190,"s":2715,"pf":1},{"k":"obj","t":"v-holofote","x":802,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":782,"y":148,"s":7190,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":1000,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":584,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-laser","x":730,"y":148,"s":718,"w":240,"h":180,"pf":1},{"k":"obj","t":"v-bandeira","x":954,"y":154,"s":1335,"cor":"#c0262a","cor2":"#efe6d2","fis":0},{"k":"obj","t":"v-neblina","x":595,"y":316,"s":1750,"w":1191,"cor":"#c8d4d8"},{"k":"perk","t":"","x":94,"y":196},{"k":"obj","t":"v-luz-piscando","x":326,"y":226,"s":4460,"fio":"fio"},{"k":"expl","t":"gas","x":238,"y":322},{"k":"expl","t":"gas","x":1036,"y":322}]},{"base":"","nome":"SALA","w":480,"fora":0,"parede":{"tipo":"reboco","cor":"#c9a86a","rodape":32,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"checker","cor":"#d8d2c4","cor2":"#3a3a40"},"fundo":"favela","itens":[{"k":"luz","t":"lampada","x":170,"y":206,"r":100,"cor":"#ffd58a","fio":""},{"k":"luz","t":"lampada","x":360,"y":206,"r":100,"cor":"#ffd58a","fio":""},{"k":"obj","t":"prateleira-mercado","x":158,"y":322,"s":9589},{"k":"obj","t":"prateleira-mercado","x":224,"y":322,"s":774},{"k":"obj","t":"prateleira-mercado","x":288,"y":322,"s":2336},{"k":"obj","t":"prateleira-mercado","x":354,"y":322,"s":9833},{"k":"obj","t":"placa-preco","x":160,"y":212,"s":1285,"txt":"R$ 5,00"},{"k":"obj","t":"placa-preco","x":352,"y":210,"s":3879,"txt":"R$ 5,69"},{"k":"obj","t":"letreiro-chapa","x":256,"y":200,"s":9215,"w":130,"cor":"#8a1f1c","txt":"MERCADINHO"},{"k":"obj","t":"caixa-registradora","x":92,"y":322,"s":4400,"cor":"#8a5a34","pf":27},{"k":"obj","t":"prateleira-mercado","x":174,"y":322,"s":335,"pf":32},{"k":"obj","t":"prateleira-mercado","x":224,"y":322,"s":335,"pf":31},{"k":"obj","t":"prateleira-mercado","x":276,"y":322,"s":335,"pf":32},{"k":"obj","t":"prateleira-mercado","x":330,"y":322,"s":335,"pf":32},{"k":"obj","t":"cartaz-baile","x":28,"y":212,"s":2938,"cor":"#c8307a","txt":"BAILE"},{"k":"obj","t":"tag-z","x":442,"y":96,"s":5032,"cor":"#c0262a"},{"k":"obj","t":"lambe-varios","x":436,"y":222,"s":1935},{"k":"obj","t":"pichacao","x":250,"y":96,"s":9881,"cor":"#16121a","txt":"FELAS Z"},{"k":"obj","t":"mancha-umidade","x":100,"y":72,"s":7154,"w":194},{"k":"obj","t":"ferrugem","x":406,"y":162,"s":2630,"w":30},{"k":"obj","t":"sangue-parede","x":98,"y":244,"s":2262},{"k":"obj","t":"sangue-parede","x":450,"y":256,"s":9597},{"k":"obj","t":"rachadura","x":42,"y":68,"s":5714},{"k":"obj","t":"rachadura","x":404,"y":268,"s":4168},{"k":"obj","t":"ventilador-coluna","x":58,"y":322,"s":7866,"pf":28},{"k":"loja","x":66,"y":322},{"k":"perk","t":"","x":420,"y":322}]}]});
++/*MODULOS*/MAPA.campanha("adega", {"qzmapa":2,"id":"mmxyhpajuyf","nome":"ADEGA DO MARCÃO","sub":"Segura a adega.","semente":40323,"visual":"adega","periodo":"noite","pontas":["adega","adega"],"inicio":0,"portas":[{"tipo":"door","cor":"#595959","placa":"","preco":0},{"tipo":"door","cor":"#a3a3a3","placa":"","preco":0},{"tipo":"door","cor":"#bababa","placa":"","preco":0}],"salas":[{"base":"","nome":"RUA","w":820,"fora":1,"parede":{"tipo":"tijolo","cor":"#b8b0a0","rodape":0,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"wave","cor":"#d9d4c7","cor2":"#2f2e32"},"fundo":"favela","fd":{"longe":"favelona","meio":"morro","perto":"baile","s":7976,"itens":[{"t":"fogos","x":-60,"y":130,"n":0,"s":1}]},"itens":[{"k":"saida","t":"gap","x":152,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"poste","x":314,"y":322,"s":1},{"k":"perk","t":"","x":340,"y":322},{"k":"arma","t":"shotgun","x":512,"y":322,"preco":0},{"k":"loja","x":60,"y":322},{"k":"obj","t":"carro-queimado","x":474,"y":322,"s":9737},{"k":"obj","t":"pipoca","x":248,"y":322,"s":4695},{"k":"obj","t":"cone","x":200,"y":322,"s":3936},{"k":"obj","t":"carrinho-mao","x":598,"y":322,"s":9632},{"k":"obj","t":"domino","x":666,"y":322,"s":1061},{"k":"obj","t":"domino","x":774,"y":322,"s":4871},{"k":"saida","t":"gap","x":720,"y":322,"h":0,"placa":"","kind":""},{"k":"frente","t":"plant","x":676,"y":322},{"k":"frente","t":"bike","x":412,"y":322},{"k":"frente","t":"grassTall","x":196,"y":322},{"k":"frente","t":"grassTall","x":388,"y":322},{"k":"frente","t":"plant","x":88,"y":322},{"k":"frente","t":"pole","x":16,"y":322},{"k":"frente","t":"pole","x":750,"y":309},{"k":"frente","t":"wires","x":136,"y":322},{"k":"frente","t":"pole","x":260,"y":322},{"k":"frente","t":"wires","x":380,"y":322},{"k":"frente","t":"pole","x":502,"y":322},{"k":"obj","t":"toldo","x":414,"y":230,"s":4182,"w":80,"cor":"#3b82c4"},{"k":"obj","t":"toldo","x":610,"y":230,"s":4586,"w":80,"cor":"#c0262a"},{"k":"obj","t":"porta-loja","x":610,"y":314,"s":6561,"w":70,"h":76},{"k":"obj","t":"porta-loja","x":416,"y":314,"s":8409,"w":70,"h":76},{"k":"obj","t":"varal","x":520,"y":236,"s":435,"w":130,"dy":0,"bar":4},{"k":"obj","t":"bandeirinhas","x":734,"y":236,"s":1922,"w":170,"dy":0,"bar":6},{"k":"obj","t":"letreiro","x":610,"y":210,"s":9184,"cor":"#1a4a8a","txt":"BAR DO ZÉ"},{"k":"expl","t":"gas","x":298,"y":322},{"k":"obj","t":"v-esporos","x":416,"y":120,"s":3783,"w":816}],"nev":2},{"base":"","nome":"BAR","w":1000,"fora":0,"parede":{"tipo":"tijolo","cor":"#605239","rodape":32,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"tile","cor":"#f3e0b4","cor2":"#3a3a40"},"fundo":"favela","itens":[{"k":"piso","t":"laje","x":785,"y":188,"w":430,"cor":"#8a857c","grade":"","pilar":0},{"k":"escada","t":"laje","x":495,"y":188,"w":150,"lado":"dir","cor":"#8a857c","grade":"ferro","cheia":0},{"k":"luz","t":"lampada","x":614,"y":98,"r":295,"cor":"#ffd58a","fio":""},{"k":"arma","t":"fiveseven","x":818,"y":322,"preco":0},{"k":"loja","x":70,"y":322},{"k":"perk","t":"","x":716,"y":322},{"k":"obj","t":"neon","x":66,"y":202,"s":1,"cor":"#ff3d8b","txt":"ABERTO 24H"},{"k":"expl","t":"gas","x":588,"y":322},{"k":"luz","t":"lampada","x":66,"y":186,"r":370,"cor":"#ffd58a","fio":""},{"k":"saida","t":"door","x":882,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"luzinhas","x":260,"y":94,"s":3839,"w":520,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"luzinhas","x":758,"y":94,"s":3839,"w":482,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"cano","x":80,"y":150,"s":3336,"w":160,"cor":"#6a6e76","dy":0,"bar":0},{"k":"obj","t":"engradados","x":608,"y":188,"s":2250},{"k":"obj","t":"engradados","x":654,"y":188,"s":7504},{"k":"obj","t":"engradados","x":696,"y":188,"s":7504},{"k":"obj","t":"engradados","x":742,"y":169,"s":7504,"fis":0},{"k":"obj","t":"engradados","x":742,"y":188,"s":7504},{"k":"obj","t":"engradados","x":696,"y":168,"s":7504,"fis":0},{"k":"obj","t":"mesa-baixa","x":954,"y":188,"s":1323},{"k":"obj","t":"sofa-l","x":908,"y":188,"s":6839,"w":84,"cor":"#5a1a4a"},{"k":"obj","t":"caixas-som","x":982,"y":188,"s":4173},{"k":"obj","t":"narguile","x":910,"y":188,"s":4883},{"k":"obj","t":"armario","x":886,"y":104,"s":274},{"k":"obj","t":"relogio","x":982,"y":110,"s":8312},{"k":"plat","t":"andaime","x":671,"y":260,"w":202},{"k":"obj","t":"armarios","x":802,"y":188,"s":8456,"cor":"#772678","fis":0},{"k":"obj","t":"mercadoria","x":618,"y":202,"s":5137},{"k":"obj","t":"ferramentas","x":716,"y":214,"s":1852},{"k":"obj","t":"cofre","x":850,"y":188,"s":7673},{"k":"perk","t":"","x":942,"y":322},{"k":"saida","t":"window","x":148,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"balcao","x":284,"y":322,"s":6025,"w":140,"cor":"#c0392b"},{"k":"obj","t":"geladeira-cerveja","x":376,"y":322,"s":7028},{"k":"obj","t":"jukebox","x":200,"y":322,"s":7357,"fis":0},{"k":"obj","t":"narguile","x":246,"y":284,"s":7137,"fis":0},{"k":"obj","t":"narguile","x":288,"y":284,"s":1227,"fis":0},{"k":"obj","t":"narguile","x":332,"y":284,"s":5562,"fis":0},{"k":"obj","t":"garrafas-prat","x":266,"y":198,"s":2667,"w":170},{"k":"obj","t":"globo","x":242,"y":166,"s":4224,"fio":"fio"},{"k":"obj","t":"globo","x":396,"y":166,"s":2277,"fio":"fio"},{"k":"luz","t":"lampada","x":946,"y":94,"r":285,"cor":"#ffa200","fio":""},{"k":"obj","t":"lousa","x":792,"y":112,"s":1925,"txt":"BREJA NA PROMO","fio":"fio"},{"k":"obj","t":"vaso","x":346,"y":284,"s":4846,"fis":0},{"k":"obj","t":"cano","x":362,"y":150,"s":8742,"w":408,"cor":"#6a6e76","dy":-81,"bar":0},{"k":"obj","t":"luzinhas","x":666,"y":70,"s":3559,"w":200,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"luzinhas","x":862,"y":72,"s":5125,"w":200,"cor":"#ffd27a","dy":0,"bar":8},{"k":"obj","t":"cano","x":570,"y":80,"s":4967,"w":84,"cor":"#6a6e76","dy":114,"bar":5},{"k":"obj","t":"cano","x":784,"y":202,"s":1514,"w":432,"cor":"#6a6e76","dy":0,"bar":0},{"k":"luz","t":"lampada","x":436,"y":176,"r":370,"cor":"#ffd58a","fio":""},{"k":"obj","t":"geladeira-dupla","x":666,"y":188,"s":6625,"cor":"#c0262a","txt":"GELADA","fis":0},{"k":"obj","t":"mesa-bistro","x":614,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":664,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":714,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":764,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":814,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":864,"y":322,"s":8493,"pf":28},{"k":"obj","t":"mesa-bistro","x":914,"y":322,"s":8493,"pf":28},{"k":"obj","t":"tv-jogo","x":504,"y":144,"s":4070,"fio":"corrente","pf":1},{"k":"obj","t":"sangue-parede","x":892,"y":212,"s":1543},{"k":"obj","t":"sangue-parede","x":758,"y":240,"s":8129},{"k":"obj","t":"rachadura","x":168,"y":232,"s":1657},{"k":"obj","t":"rachadura","x":242,"y":66,"s":3000},{"k":"obj","t":"rachadura","x":582,"y":66,"s":5802},{"k":"perk","t":"","x":736,"y":188},{"k":"obj","t":"torre-som","x":80,"y":322,"s":8886,"pf":34},{"k":"obj","t":"torre-som","x":498,"y":322,"s":8886,"pf":34},{"k":"obj","t":"torre-som","x":908,"y":322,"s":8886,"pf":34},{"k":"obj","t":"v-laser","x":280,"y":72,"s":8943,"w":240,"h":260,"pf":1},{"k":"obj","t":"letreiro-chapa","x":177,"y":150,"s":9215,"w":260,"cor":"#8a1f1c","txt":"ADEGA DO MARCÃO"}]},{"base":"","nome":"QUINTAL","w":1190,"fora":1,"parede":{"tipo":"grade","cor":"#ddc79d","rodape":0,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"concrete","cor":"#8a857c","cor2":"#5a564e"},"fundo":"favela","fd":{"longe":"favelona","meio":"morro","perto":"lajes","s":2076,"itens":[{"t":"pipas","x":40,"y":104,"n":1,"s":1}]},"itens":[{"k":"saida","t":"gap","x":122,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"poste","x":258,"y":322,"s":1,"pf":34},{"k":"arma","t":"","x":200,"y":322,"preco":0},{"k":"obj","t":"churrasqueira","x":48,"y":196,"s":1},{"k":"obj","t":"paredao","x":836,"y":322,"s":2056},{"k":"obj","t":"paredao","x":622,"y":322,"s":1231},{"k":"obj","t":"pneus","x":378,"y":322,"s":3705},{"k":"obj","t":"pneus","x":410,"y":322,"s":525},{"k":"obj","t":"cano","x":476,"y":278,"s":2335,"w":226,"cor":"#6a6e76","dy":0,"bar":0},{"k":"obj","t":"fios","x":532,"y":278,"s":9367,"w":200,"cor":"#141414","dy":0,"bar":12},{"k":"frente","t":"pole","x":490,"y":322},{"k":"frente","t":"pole","x":130,"y":322},{"k":"perk","t":"","x":282,"y":322},{"k":"perk","t":"","x":60,"y":322},{"k":"obj","t":"ilha-gelo","x":58,"y":322,"s":1183,"w":84,"cor":"#3f74b0","txt":"GELADÃO","pf":26},{"k":"obj","t":"mesa-dj","x":720,"y":322,"s":5451,"cor":"#ff3d8b","txt":"DJ DO MORRO","fis":0,"pf":25},{"k":"piso","t":"laje","x":174,"y":196,"w":348,"cor":"#8a857c","grade":"","pilar":0},{"k":"escada","t":"laje","x":422,"y":196,"w":152,"lado":"esq","cor":"#8a857c","grade":"ferro","cheia":0},{"k":"obj","t":"telao","x":730,"y":158,"s":152,"w":83,"h":30,"cor":"#b0286a","txt":"H26","pf":1},{"k":"obj","t":"copos-chao","x":180,"y":322,"s":9054,"w":90},{"k":"obj","t":"grade-contencao","x":302,"y":322,"s":535,"w":152,"pf":34},{"k":"obj","t":"grade-contencao","x":392,"y":322,"s":535,"w":152,"pf":34},{"k":"obj","t":"grade-contencao","x":475,"y":322,"s":535,"w":126,"pf":34},{"k":"obj","t":"tenda-fluxo","x":198,"y":196,"s":8972,"w":267,"cor":"#c0262a","txt":"KESHUA"},{"k":"obj","t":"bar-caixote","x":196,"y":196,"s":5782,"w":120},{"k":"obj","t":"torre-som","x":22,"y":196,"s":1469},{"k":"obj","t":"isopor","x":298,"y":196,"s":5454},{"k":"saida","t":"gap","x":974,"y":322,"h":0,"placa":"","kind":""},{"k":"obj","t":"mesa-domino-rua","x":864,"y":322,"s":4497,"pf":28},{"k":"obj","t":"mesa-domino-rua","x":938,"y":322,"s":4497,"pf":28},{"k":"obj","t":"mesa-domino-rua","x":1012,"y":322,"s":4497,"pf":28},{"k":"perk","t":"","x":1082,"y":322},{"k":"obj","t":"bicicleta","x":1154,"y":322,"s":3744,"cor":"#c0262a"},{"k":"obj","t":"primavera","x":904,"y":148,"s":6873,"w":80,"cor":"#d0387a","pf":1},{"k":"obj","t":"primavera","x":554,"y":148,"s":6873,"w":80,"cor":"#d0387a","pf":1},{"k":"obj","t":"sangue-parede","x":814,"y":190,"s":2715,"pf":1},{"k":"obj","t":"v-holofote","x":802,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":782,"y":148,"s":7190,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":1000,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-holofote","x":584,"y":148,"s":5298,"w":160,"h":180,"cor":"#fff0c0","pf":1},{"k":"obj","t":"v-laser","x":730,"y":148,"s":718,"w":240,"h":180,"pf":1},{"k":"obj","t":"v-bandeira","x":954,"y":154,"s":1335,"cor":"#c0262a","cor2":"#efe6d2","fis":0},{"k":"obj","t":"v-neblina","x":595,"y":316,"s":1750,"w":1191,"cor":"#c8d4d8"},{"k":"perk","t":"","x":94,"y":196},{"k":"obj","t":"v-luz-piscando","x":326,"y":226,"s":4460,"fio":"fio"},{"k":"expl","t":"gas","x":238,"y":322},{"k":"expl","t":"gas","x":1036,"y":322}]},{"base":"","nome":"SALA","w":480,"fora":0,"parede":{"tipo":"reboco","cor":"#c9a86a","rodape":32,"r1":"#e9edf2","r2":"#6d9cc7"},"chao":{"tipo":"checker","cor":"#d8d2c4","cor2":"#3a3a40"},"fundo":"favela","itens":[{"k":"luz","t":"lampada","x":170,"y":206,"r":100,"cor":"#ffd58a","fio":""},{"k":"luz","t":"lampada","x":360,"y":206,"r":100,"cor":"#ffd58a","fio":""},{"k":"obj","t":"prateleira-mercado","x":158,"y":322,"s":9589},{"k":"obj","t":"prateleira-mercado","x":224,"y":322,"s":774},{"k":"obj","t":"prateleira-mercado","x":288,"y":322,"s":2336},{"k":"obj","t":"prateleira-mercado","x":354,"y":322,"s":9833},{"k":"obj","t":"placa-preco","x":160,"y":212,"s":1285,"txt":"R$ 5,00"},{"k":"obj","t":"placa-preco","x":352,"y":210,"s":3879,"txt":"R$ 5,69"},{"k":"obj","t":"letreiro-chapa","x":256,"y":200,"s":9215,"w":130,"cor":"#8a1f1c","txt":"MERCADINHO"},{"k":"obj","t":"caixa-registradora","x":92,"y":322,"s":4400,"cor":"#8a5a34","pf":27},{"k":"obj","t":"prateleira-mercado","x":174,"y":322,"s":335,"pf":32},{"k":"obj","t":"prateleira-mercado","x":224,"y":322,"s":335,"pf":31},{"k":"obj","t":"prateleira-mercado","x":276,"y":322,"s":335,"pf":32},{"k":"obj","t":"prateleira-mercado","x":330,"y":322,"s":335,"pf":32},{"k":"obj","t":"cartaz-baile","x":28,"y":212,"s":2938,"cor":"#c8307a","txt":"BAILE"},{"k":"obj","t":"tag-z","x":442,"y":96,"s":5032,"cor":"#c0262a"},{"k":"obj","t":"lambe-varios","x":436,"y":222,"s":1935},{"k":"obj","t":"pichacao","x":250,"y":96,"s":9881,"cor":"#16121a","txt":"FELAS Z"},{"k":"obj","t":"mancha-umidade","x":100,"y":72,"s":7154,"w":194},{"k":"obj","t":"ferrugem","x":406,"y":162,"s":2630,"w":30},{"k":"obj","t":"sangue-parede","x":98,"y":244,"s":2262},{"k":"obj","t":"sangue-parede","x":450,"y":256,"s":9597},{"k":"obj","t":"rachadura","x":42,"y":68,"s":5714},{"k":"obj","t":"rachadura","x":404,"y":268,"s":4168},{"k":"obj","t":"ventilador-coluna","x":58,"y":322,"s":7866,"pf":28},{"k":"loja","x":66,"y":322},{"k":"perk","t":"","x":420,"y":322}]}]});
+ </script>
+ <script>
+ /* ==== GRANADAS v29.66 ==== as cinco granadas do dono (arte em tools/granadas/folha) no lugar da GRANADA e do MOLOTOV antigos.
