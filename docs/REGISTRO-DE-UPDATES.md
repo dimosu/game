@@ -48,7 +48,7 @@
 
 ### 2026-12-23 — protótipo de luz volumétrica no jogo original (sem versão de jogo)
 - Quem: amigo (Diego)
-- Status: mesclado na main em 23/12 a pedido do dono (PR #121), só como protótipo; o visual NÃO está no jogo. Conferido em cima da v29.92: abre nos 7 mapas sem erro. Falta o dono decidir se vira versão.
+- Status: mesclado na main em 23/12 a pedido do dono (PR #121), só como protótipo; o visual NÃO está no jogo. Conferido em cima da v29.93: abre nos 7 mapas sem erro. Falta o dono decidir se vira versão.
 - O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/luz/` que abre o jogo do repositório com luz dinâmica, ar com volume, fumaça que guarda o clarão, poças na rua, piso interno polido, reflexo leve em vidro e lataria, contorno de luz no tiro e skins que iluminam o cenário. Nenhum desenho foi alterado. Tecla L compara com o visual de hoje.
 - Arquivos principais: prototypes/luz/ (README com como abrir, como funciona e o caminho para virar patch); prévias em prototypes/luz/previa/
 - SQL: nenhum
