@@ -1,5 +1,4 @@
-/* Mapa de demonstração: rua montada só com peças noir. Aparece em MEUS MAPAS como "RUA DA NENA NOIR".
-   Com ?luz no endereço, a partida usa também a luz dinâmica de prototypes/luz. */
+/* Mapa de demonstração: rua montada só com peças noir. Aparece em MEUS MAPAS como "RUA DA NENA NOIR". */
 (async () => {
   while (!(window.NOIR && NOIR.pronto)) await new Promise((r) => setTimeout(r, 100));
   const O = MAPA.O, B = 314, G = 322;

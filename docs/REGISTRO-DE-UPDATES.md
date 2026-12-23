@@ -28,11 +28,11 @@
 ### 2026-12-23 — protótipo: peças noir para o criador de mapas (sem versão de jogo)
 - Quem: amigo (Diego)
 - Status: ABERTO (PR #125, branch claude/pecas-noir-editor), para o dono analisar
-- O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/noir-assets/` que abre o criador de mapas com 106 peças do jogo redesenhadas em pixel art realista, 73 peças novas, 37 fundos e o mapa de demonstração "RUA DA NENA NOIR". Com `?luz` junta a luz do protótipo `prototypes/luz/`. Tecla N compara com o desenho de hoje.
-- Arquivos principais: prototypes/noir-assets/ (README com como abrir, o que tem e o que falta); prévias em prototypes/noir-assets/previa/
+- O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/noir-assets/` que abre o criador de mapas com 426 peças do jogo redesenhadas em pixel art realista, 133 novas, 7 paredes em módulos, 14 saídas de zumbi, 37 fundos, 37 cômodos prontos e os 7 mapas da campanha (versão da v30.00), mais o mapa de demonstração "RUA DA NENA NOIR". Usa a luz nova do jogo. Tecla N compara com o desenho de hoje.
+- Arquivos principais: prototypes/noir-assets/ (README com como abrir e o que tem); prévias em prototypes/noir-assets/previa/
 - SQL: nenhum
-- Versão: não muda (QZ_VERSION e CACHE iguais aos da main, v29.96)
-- Pendências / cuidados: primeira leva. Faltam muros e grades em módulos, os 7 mapas recriados e o resto das peças. Mapa com peça `nr-` ou `nz-` só abre neste protótipo. O protótipo troca trechos do index.html em memória: se um patch mudar esses trechos, o console avisa "noir: trecho não achado". Não testado em celular, Firefox, Safari, app de PC nem online.
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main, v30.00)
+- Pendências / cuidados: **defeito do jogo publicado achado no teste:** `altar-velas`, `memorial`, `barraca-militar`, `barraca-comando`, `barraca-enfermaria`, `torre-holofote`, `cozinha-campanha` e `guarita-militar` têm `luz` sem o quinto valor (força); com a luz nova ligada vira NaN e abre um buraco preto na tela (visto no PEDESTAL do CRISTO REDENTOR). Falta um patch de produção. 45 armas, 4 veículos militares e o tapete estão só escurecidos, sem desenho novo. Mapa com peça `nr-` ou `nz-` só abre neste protótipo. O protótipo troca trechos do index.html em memória: se um patch mudar esses trechos, o console avisa "noir: trecho não achado". Não testado em celular, Firefox, Safari, app de PC nem online.
 
 ### v30.00 — 2026-12-23 — capítulos 2 a 7 da campanha refeitos: mapas, missões, quadrinhos, rádio e cenas
 - Quem: dono (thread "Refazer mapas 2 a 7 da campanha")

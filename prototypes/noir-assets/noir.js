@@ -13,6 +13,9 @@
   const FU = {}; await Promise.all(planos.map(async (n) => { for (const p of ["dia", "noite"]) FU[n + "-" + p] = await img(B + "fundos/" + n + "-" + p + ".png"); }));
   const Q = new Map(cat.pecas.map((q) => [q.id, q])), O = MAPA.O, ORIG = {};
 
+  // 8 peças do jogo (altar de velas, memorial, barracas e torre militares...) não dizem a força da luz; sem ela a luz nova recebe NaN e abre um buraco preto na tela
+  for (const D of Object.values(O)) if (Array.isArray(D.luz) && !(D.luz[4] >= 0)) D.luz[4] = .7;
+
   /** Desenha o recorte q em (x, y) = canto de cima. Peça que muda de tamanho repete o miolo; as pontas não deformam. */
   function poe(c, q, x, y, w, h) {
     const [X, Y, W, H] = q.r; w = Math.max(2, Math.round(w || W)); h = Math.max(2, Math.round(h || H)); x = Math.round(x); y = Math.round(y);
@@ -119,16 +122,33 @@
   const [SALAS, SOLTAS] = await Promise.all(["mapas.json", "itens.json"].map((f) => fetch(B + f).then((r) => r.ok ? r.json() : f[0] === "m" ? [] : {}))), CASCA = {}, MPS = {};
   await Promise.all(SALAS.map(async (k) => { CASCA[k] = await img(B + "mapas/" + k + ".png"); }));
   const noir1 = (L) => L.map((o, i) => o.k === "obj" && O["nr-" + o.t] ? Object.assign({}, o, { t: o.t === "casinha" ? CASAS[(i * 3 + Math.round(o.x / 60)) % CASAS.length] : "nr-" + o.t }) : o);
-  LEVELS.forEach((L) => MAPA.daCampanha(L.id).salas.forEach((s, i, T) => {
-    MPS[L.id] = MPS[L.id] || []; if (!s.base) { MPS[L.id].push(Object.assign({}, s, { itens: noir1(s.itens) })); return; }
-    const im = CASCA[L.id + "_" + i], z = "nr-" + L.id + "-" + i; if (!im) return;
-    const Z0 = ZONES[s.base], Z = ZONES[z] = Object.assign({}, Z0, { noir: z, noir0: s.base, draw(c, R, q) { c.imageSmoothingEnabled = false; c.drawImage(im, q.x0, 0); }, itens: noir1((SOLTAS[L.id + "_" + i] || []).concat(MAPA.itensDe(s.base))) });
-    MAPA.PRONTOS[z] = { z, mapa: L.id, mapaNome: L.name, nome: Z0.name, w: Z.w, fora: Z.out ? 1 : 0, noir: 1 }; MPS[L.id].push({ base: z, nome: s.nome, itens: Z.itens });
-  }));
+  // cada pintura é de um cômodo pronto do jogo, na ordem em que ele aparece no mapa dele
+  const DE = {}, conta = {}; for (const q of Object.values(MAPA.PRONTOS)) if (q.mapa !== "adega") { const i = conta[q.mapa] = (conta[q.mapa] || 0) + 1; DE[q.z] = q.mapa + "_" + (i - 1); }
+  for (const b in DE) {
+    const im = CASCA[DE[b]], z = "nr-" + b, Z0 = ZONES[b], p = MAPA.PRONTOS[b]; if (!im || !Z0) continue;
+    const Z = ZONES[z] = Object.assign({}, Z0, { noir: z, noir0: b, draw(c, R, q) { c.imageSmoothingEnabled = false; c.drawImage(im, q.x0, 0); }, itens: noir1((SOLTAS[DE[b]] || []).concat(MAPA.itensDe(b))) });
+    MAPA.PRONTOS[z] = { z, mapa: p.mapa, mapaNome: p.mapaNome, nome: Z0.name, w: Z.w, fora: Z.out ? 1 : 0, noir: 1 };
+  }
+  // os mapas seguem os da campanha de hoje: cômodo pronto usa a pintura, cômodo montado no criador troca parede e peças pelas noir
+  LEVELS.forEach((L) => { MPS[L.id] = MAPA.daCampanha(L.id).salas.map((s) => Object.assign({}, s, ZONES["nr-" + s.base] ? { base: "nr-" + s.base, itens: noir1((SOLTAS[DE[s.base]] || []).concat(s.itens)) } : { itens: noir1(s.itens) })); });
   const itens0 = MAPA.itensDe; MAPA.itensDe = (z) => ZONES[z] && ZONES[z].noir ? JSON.parse(JSON.stringify(ZONES[z].itens)) : itens0(z);
+  // céu do Cristo: no lugar das nuvens chapadas, a estátua em contraluz, alinhada com o pedestal quando ele existe no mapa
+  const CEU_CRISTO = (LEVELS.find((L) => L.id === "cristo") || {}).skyDraw;
+  N.ceu = (m, c, w) => {
+    if (!N.on || !m.skyDraw || m.skyDraw !== CEU_CRISTO) return false;
+    const i = m.criador ? m.criador.salas.findIndex((q) => /cr_pedestal$/.test(q.base || "")) : -1, r = m.rooms[i], xc = r ? (r.x0 + r.x1) / 2 : m.w / 2;
+    const cx = Math.round(Math.max(0, Math.min(w - VW, (xc - VW / 2) * (w - VW) / Math.max(1, m.w - VW))) + VW / 2), S0 = 1.3, y0 = 100;
+    const forma = (dx, cor) => { c.fillStyle = cor; for (const L of [[[-15, 18], [15, 18], [13, 60], [15, 92], [25, 232], [-25, 232], [-15, 92], [-13, 60]], [[-14, 17], [-70, 18], [-104, 20], [-116, 21], [-116, 25], [-104, 27], [-98, 31], [-84, 28], [-64, 30], [-52, 37], [-40, 36], [-26, 46], [-13, 52]], [[14, 17], [70, 18], [104, 20], [116, 21], [116, 25], [104, 27], [98, 31], [84, 28], [64, 30], [52, 37], [40, 36], [26, 46], [13, 52]], [[-5, 8], [5, 8], [8, 19], [-8, 19]], [[-6, -1], [-3, -5], [3, -5], [6, -1], [6, 8], [4, 12], [-4, 12], [-6, 8]]]) { // varre linha a linha, para a borda ficar em pixel duro
+      const P = L.map(([x, y]) => [cx + dx + x * S0, y0 + y * S0]), a = Math.floor(Math.min(...P.map((q) => q[1]))), b = Math.ceil(Math.max(...P.map((q) => q[1])));
+      for (let y = a; y < b; y++) { const X = []; P.forEach((q, k) => { const z = P[(k + 1) % P.length], v = y + .5; if ((q[1] <= v) !== (z[1] <= v)) X.push(q[0] + (v - q[1]) / (z[1] - q[1]) * (z[0] - q[0])); }); X.sort((u, v) => u - v); for (let k = 0; k + 1 < X.length; k += 2) c.fillRect(Math.round(X[k]), y, Math.max(1, Math.round(X[k + 1]) - Math.round(X[k])), 1); }
+    } };
+    c.save(); forma(-1, "#a8463c"); forma(0, "#17101c"); // fio de luz de um lado, corpo escuro
+    c.fillStyle = "#2a1a28"; for (let k = -3; k <= 3; k++) for (let y = 66; y < 230; y += 1) if ((y * 7 + k * 13) % 11 > 3) c.fillRect(Math.round(cx + k * (3 + y / 60) * S0), Math.round(y0 + y * S0), 1, 1); // pregas do manto
+    c.restore(); return true;
+  };
   // paisagem de cada mapa, nos três planos remasterizados; sem isto o jogo usaria o fundo automático antigo
   const PAISAGEM = { adega: ["cristo", "morro", "casas"], lava: ["skyline", "conjunto", "lajes"], quadra: ["morros", "predios", "campo"], laje: ["pao", "morro", "lajes"], cristo: ["mar", "mata", "arvores"], copa: ["pao", "orla", "palmeiras"], lapa: ["morros", "arcos", "sobrados"] };
-  const poeFundo = (j, id) => { const t = PAISAGEM[id]; if (t) j.salas.forEach((q) => { if (MAPA.ehFora(q)) q.fd = FUNDO.limpa({ longe: t[0], meio: t[1], perto: t[2], s: 7 }); }); return j; };
+  const poeFundo = (j, id) => { const t = PAISAGEM[id]; j.salas.forEach((q) => { q.nev = 0; }); /* sem a neblina roxa: o ar é da luz */ if (t) j.salas.forEach((q) => { if (MAPA.ehFora(q)) q.fd = FUNDO.limpa({ longe: t[0], meio: t[1], perto: t[2], s: 7 }); }); return j; };
   N.MAPAS = LEVELS.filter((L) => SALAS.length && MPS[L.id].length === MAPA.daCampanha(L.id).salas.length).map((L) => ({ id: L.id, nome: L.name, copia() { if (!N.on) N.liga(true); const j = MAPA.daCampanha(L.id); j.nome = (L.name + " NOIR").slice(0, 28); j.salas = JSON.parse(JSON.stringify(MPS[L.id])); return MAPA.limpa(poeFundo(j, L.id)); } }));
 
   const ARMAS = []; // [recorte do jogo, desenho original, remaster]
