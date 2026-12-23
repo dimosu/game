@@ -6,6 +6,7 @@
 //   passa pelo Realtime falso.
 // --so-armas: para depois da parte das armas novas do estúdio de armas (v29.68).
 // --criador: a sala usa um mapa do criador de mapas (v29.54) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
+// --longe: só a parte da horda dividida (v29.92): jogadores em pontas opostas do mapa. Com --three entra um terceiro jogador, junto do convidado.
 // Uso: node tools/qa/multi.js <pasta-saida> [index.html] [--relay] [--old]  (--old: só mede rede/quadro, pra comparar com a versão antiga)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -195,8 +196,8 @@ async function player(b, uid, size, mobile) {
   await ctx.route(SUPA + '/**', (r) => supa(r, uid));
   await ctx.routeWebSocket(/realtime\/v1\/websocket/, rtMock);
   const p = await ctx.newPage();
-  p.errs = 0;
-  p.on('pageerror', (e) => { p.errs++; console.log(uid, 'ERR', e.message, (e.stack || '').split('\n')[1]); });
+  p.errs = 0; p.novos = 0; // novos: fora o erro "reading 'items'" da loja do dia com o servidor falso, que já existe na main
+  p.on('pageerror', (e) => { p.errs++; if (!/reading 'items'/.test(e.message)) p.novos++; console.log(uid, 'ERR', e.message, (e.stack || '').split('\n')[1]); });
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) console.log(uid, 'console:', m.text().slice(0, 200)); });
   await p.goto('http://localhost/', { waitUntil: 'load' });
   await p.waitForTimeout(2500);
@@ -210,7 +211,8 @@ async function player(b, uid, size, mobile) {
   const ok = (cond, msg) => { console.log((cond ? 'ok  ' : 'FALHOU ') + msg); if (!cond) bad++; };
   const A = await player(b, 'alfa', { width: 1366, height: 768 });
   const B = await player(b, 'bravo', flags.includes('--small') ? { width: 667, height: 375 } : { width: 844, height: 390 }, true);
-  const all = [A, B];
+  const C = THREE ? await player(b, 'charlie', { width: 844, height: 390 }, true) : null;
+  const all = [A, B].concat(C ? [C] : []);
   // --cpu4: celular simulado (processador 4x mais lento no convidado)
   if (flags.includes('--cpu4')) { const cdp = await B.context().newCDPSession(B); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); }
   // sala: A cria, B entra pelo código, os dois prontos, começa
@@ -219,6 +221,7 @@ async function player(b, uid, size, mobile) {
   const code = await A.evaluate(() => ONL.st.L.code);
   await B.evaluate((c) => { UI.show('lobbyScr'); ONL.join(c); }, code);
   await B.waitForFunction(() => ONL.st.L && ONL.st.L.members.length === 2, null, { timeout: 10000 });
+  if (C) { await C.evaluate((c) => { UI.show('lobbyScr'); ONL.join(c); }, code); await C.waitForFunction(() => ONL.st.L && ONL.st.L.members.length === 3, null, { timeout: 10000 }); }
   await wait(RELAY ? 3000 : 6000);
   const CRIA = flags.includes('--criador');
   if (CRIA) {
@@ -249,6 +252,7 @@ async function player(b, uid, size, mobile) {
     await B.evaluate(() => { ONL.st.cm = null; ONL.st.cmId = ''; ONL.st.cmT = performance.now() + 1500; });
   }
   await B.click('#lbGo');
+  if (C) await C.click('#lbGo');
   await A.waitForFunction(() => !$('lbGo').disabled, null, { timeout: 10000 });
   // v29.78: no capítulo 1 da campanha o quadrinho abre antes da partida; o anfitrião pula
   await A.evaluate(() => { const iv = setInterval(() => { const q = document.querySelector('#hiHq .hqSkip'); if (q) { q.click(); clearInterval(iv); } }, 100); setTimeout(() => clearInterval(iv), 15000); });
@@ -256,9 +260,57 @@ async function player(b, uid, size, mobile) {
   for (const p of all) await p.waitForFunction(() => S.mode === 'play', null, { timeout: 30000 });
   await wait(1500);
   for (const p of all) await p.evaluate(() => { hurtPlayer = ((h) => function (d, kb) { window.__hits = (window.__hits || 0) + 1; if (window.__god) return; return h(d, kb); })(hurtPlayer); window.__god = 1; });
-  await A.evaluate(() => skipPause());
-  await B.evaluate(() => skipPause());
+  for (const p of all) await p.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
+  // v29.92: anfitrião numa ponta do mapa e o resto na outra. Ninguém pode ver zumbi sumir da tela, e a horda se divide por pessoa
+  if (flags.includes('--longe')) {
+    for (const p of all) await p.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; });
+    const fica = (p, ponta, dx) => p.evaluate(([ponta, dx]) => { clearInterval(window.__fica); window.__fica = setInterval(() => { const m = M(), q = S.player; q.x = (ponta ? m.inner[1] - 260 : m.inner[0] + 260) + dx; q.y = q.gy = G0; q.vy = 0; q.plat = null; }, 30); }, [ponta, dx]);
+    // na tela de cada um: conta zumbi vivo que estava bem dentro da tela e, de um quadro para o outro, sumiu ou foi parar longe
+    const vigia = (p) => p.evaluate(() => { let antes = new Map(), cam = S.cam.x; window.__sumiu = []; const f = () => { const ag = new Map(); for (const z of S.zs) ag.set(z.nid, [z.x, z.state]);
+      for (const [n, a] of antes) { const b = ag.get(n), dentro = a[0] > cam + 40 && a[0] < cam + VW - 40; if (a[1] !== 'dead' && dentro && (!b || Math.abs(b[0] - a[0]) > 200)) window.__sumiu.push([n, Math.round(a[0]), b ? Math.round(b[0]) : null]); }
+      antes = ag; cam = S.cam.x; requestAnimationFrame(f); }; f(); });
+    const rodada = async (nome, pontas, segs) => {
+      for (let i = 0; i < all.length; i++) await fica(all[i], pontas[i], i * 40);
+      await A.evaluate(() => { S.zs.length = 0; startRound(9); S.toSpawn = 9999; S.spawnT = 0; S.respawned = 0;
+        clearInterval(window.__luta); window.__luta = setInterval(() => { // quem encosta num jogador fica 10 s vivo na frente dele (a reciclagem age entre 4 e 6 s) e morre, como numa luta
+          for (const z of S.zs) { if (z.state !== 'in' || z.boss) continue; if (S.players.some((a) => Math.abs(a.x - z.x) < 70)) { z.__t = (z.__t || 0) + 0.25; if (z.__t > 10) { z.hp = 0; z.state = 'dead'; z.deadT = 0; z.anim = 'Dead'; } } } }, 250); });
+      await wait(4000);
+      for (const p of all) await vigia(p);
+      const soma = all.map(() => 0); let n = 0;
+      for (let i = 0; i < segs; i++) {
+        await wait(1000);
+        const c = await A.evaluate(() => S.players.map((a) => S.zs.filter((z) => z.state !== 'dead' && Math.abs(z.x - a.x) < VW * 1.1).length));
+        if (i >= 12) { n++; c.forEach((v, k) => { soma[k] += v; }); }
+        if (i === segs - 5) for (let k = 0; k < all.length; k++) await all[k].screenshot({ path: path.join(OUT, 'longe-' + nome + '-' + ['anfitriao', 'convidado', 'terceiro'][k] + '.png') });
+      }
+      const med = soma.map((v) => Math.round(v / n * 10) / 10), sum = await Promise.all(all.map((p) => p.evaluate(() => window.__sumiu)));
+      const rec = await A.evaluate(() => S.respawned || 0);
+      console.log(nome, 'média de zumbis perto de cada um', med.join(' / '), '| sumiram da tela', sum.map((q) => q.length).join(' / '), JSON.stringify(sum.map((q) => q.slice(0, 3))), '| reciclados', rec);
+      return { med, sum: sum.map((q) => q.length) };
+    };
+    const r1 = await rodada('separados', [0, 1, 1], 50);
+    ok(r1.sum.every((v) => !v), 'separados: nenhum zumbi some da tela de ninguém (' + r1.sum.join(' / ') + ')');
+    const cota = r1.med[0] / (r1.med[0] + r1.med[1]), quer = 1 / all.length;
+    ok(Math.abs(cota - quer) < 0.17, 'separados: horda dividida por pessoa (anfitrião com ' + Math.round(cota * 100) + '% dos zumbis, o certo é perto de ' + Math.round(quer * 100) + '%)');
+    // zumbis lutando com o convidado, com o anfitrião parado onde a saída mais perto dele está fora da tela (é quando a reciclagem age)
+    const px = await A.evaluate(() => { clearInterval(window.__fica); clearInterval(window.__luta); S.toSpawn = S.spawned; S.zs.length = 0; const m = M(), q = S.player, c0 = S.cam.x, x0 = q.x; let r = null;
+      for (let x = m.inner[0] + 60; x < m.inner[1] - VW * 2 && r === null; x += 20) { q.x = x; S.cam.x = clamp(x - VW / 2, 0, Math.max(0, m.w - VW)); const b = nearestSpawn(), p = b && spawnPos(b); if (p && !onScreen(p.x, p.y, 24)) r = x; }
+      q.x = x0; S.cam.x = c0; return r; });
+    ok(px !== null, 'achou lugar do anfitrião para a reciclagem agir (x = ' + px + ')');
+    await A.evaluate((x) => { window.__fica = setInterval(() => { const q = S.player; q.x = x; q.y = q.gy = G0; q.vy = 0; q.plat = null; }, 30); }, px);
+    await wait(2500);
+    await A.evaluate(() => { const b = S.bots[0]; for (let i = 0; i < 6; i++) { const z = spawnZombie({ x: b.x - 60 - i * 12, y: G0 }, 'in', 'ze'); z.hp = z.maxHp = 1e6; } S.respawned = 0; });
+    await wait(1000);
+    await B.evaluate(() => { window.__sumiu = []; });
+    await wait(6500); await B.screenshot({ path: path.join(OUT, 'longe-luta-convidado.png') }); await wait(5500);
+    const lt = await A.evaluate(() => [S.respawned || 0, S.zs.filter((z) => z.state !== 'dead' && Math.abs(z.x - S.bots[0].x) < VW / 2).length]), sb = await B.evaluate(() => window.__sumiu);
+    ok(!lt[0] && lt[1] === 6 && !sb.length, 'luta longe do anfitrião: os 6 zumbis ficam com o convidado (ficaram ' + lt[1] + ', reciclados ' + lt[0] + ', sumiram da tela dele ' + sb.length + ' ' + JSON.stringify(sb.slice(0, 3)) + ')');
+    const r2 = await rodada('juntos', [1, 1, 1], 25);
+    ok(r2.sum.every((v) => !v) && r2.med.every((v) => v >= 3), 'juntos: a horda vem inteira para a tropa e nada some (' + r2.med.join(' / ') + ')');
+    for (const p of all) ok(p.novos === 0, 'sem erro de página novo');
+    console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0);
+  }
   if (CRIA) {
     const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([m.criador && m.criador.nome, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.mesa, m.doors.map((d) => d.price), S.period]); })));
     ok(m[0] === m[1] && /BECO DO TESTE/.test(m[0]), 'os dois jogam o mesmo mapa do criador, com perks, armas, geladeira e portas iguais');

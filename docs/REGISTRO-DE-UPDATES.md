@@ -27,14 +27,23 @@
 
 ### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
 - Quem: dono (thread "Separar mesa de upgrade da loja")
-- Status: ABERTO (PR #120, branch claude/project-thread-413kvs), esperando ok do dono
+- Status: NO AR (PR #120, 23/12), publicado com ok do dono
 - O que mudou: **vale para todos os jogadores:** a MESA DE UPGRADE não aparece mais na frente de saída de zumbi, perk, geladeira, arma da parede, loja, porta, interruptor, rádio, antena ou gerador, e o botão de usar dela não se cruza com o de nenhum deles. Na v29.86 ela ignorava as passagens de beco: em LAJE, CRISTO, COPA e LAPA caía na frente de uma em 37% a 65% dos sorteios.
 - Criador de mapas: mesa marcada em cima de uma dessas coisas avisa na conferência, e na partida o jogo sorteia outro lugar para ela.
 - Online: nada novo na rede; os dois continuam vendo a mesa no mesmo lugar.
 - Arquivos principais: tools/patches/v29.93-mesa-livre.js; QA tools/qa/mesa.js <saida> [--celular] (7 mapas x 150 sorteios + mapa novo); prints production/qa/evidence/mesa-livre-v29.93/
 - SQL: nenhum
 - Versão: QZ_VERSION 29.93, CACHE qz-v29.93 (29.92 é dos zumbis no online)
-- Pendências / cuidados: roda depois da v29.91. A regra é `usaveis(m, y)` + `mesaFolga`, lida do mapa montado, então vale sozinha em mapa novo, sem marcar lugar; **coisa nova de usar no mapa: acrescentar em `usaveis`**. Deixar chão livre: a mesa precisa de uns 140 px entre duas coisas; o CRISTO de hoje só tem isso em 2 dos 6 cômodos. Se um mapa não tiver nenhum lugar livre, ela vai para o ponto mais afastado. A geladeira sorteada continua com a regra dela. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+- Pendências / cuidados: roda depois da v29.92. A regra é `usaveis(m, y)` + `mesaFolga`, lida do mapa montado, então vale sozinha em mapa novo, sem marcar lugar; **coisa nova de usar no mapa: acrescentar em `usaveis`**. Deixar chão livre: a mesa precisa de uns 140 px entre duas coisas; o CRISTO de hoje só tem isso em 2 dos 6 cômodos. Se um mapa não tiver nenhum lugar livre, ela vai para o ponto mais afastado. A geladeira sorteada continua com a regra dela. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
+### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
+- Quem: dono (thread "Corrigir zumbis sumindo no online")
+- Status: NO AR (PR #119, 23/12), publicado com ok do dono
+- O que mudou: **vale para todas as partidas online:** com os jogadores longe um do outro, os zumbis perto dos amigos sumiam e voltavam perto do anfitrião, e quase toda a horda nascia perto dele (90% no teste). Agora os zumbis se dividem por pessoa (2 separados = metade para cada; 1 sozinho e 2 juntos = um terço e dois terços), zumbi que está na tela de alguém nunca é reposicionado, e o que se perde fora da tela de todos volta perto de quem ele caça. O total de zumbis da onda não muda. Sozinho e com bots nada muda.
+- Arquivos principais: tools/patches/v29.92-horda-dividida.js (módulo TROPA); QA `tools/qa/multi.js <saida> --longe [--three]` (--three também é novo no multi.js); prints production/qa/evidence/horda-dividida-v29.92/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.92, CACHE qz-v29.92 (29.91 é o PR #117)
+- Pendências / cuidados: roda depois do patch da v29.90. Quem criar regra nova de nascer ou tirar zumbi deve usar TROPA.foco() (quem recebe) e telaDeAlguem(x, y) (alguém está vendo?), não S.player e onScreen. A mensagem "P" do convidado leva "v" = [câmera, largura da tela]; com convidado em versão antiga vale uma tela em volta dele. ZDYN ganhou "bar" no fim da lista: campo novo ali vai sempre no fim (e cabe só mais um, a máscara tem 32 bits). O chefe continua nascendo perto do anfitrião. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em aparelhos de verdade.
 
 ### v29.91 — 2026-12-23 — botão de fechar o jogo no app de PC
 - Quem: dono (thread "Criar launcher do jogo para PC")
