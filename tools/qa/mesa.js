@@ -1,4 +1,4 @@
-// QA da mesa de upgrade solta (v29.86): uma por mapa, sozinha, em lugar sorteado que nem a geladeira do fiado.
+// QA da mesa de upgrade solta (v29.86 e v29.93): uma por mapa, sozinha, em lugar sorteado que nem a geladeira do fiado.
 // Uso: node tools/qa/mesa.js <saida> [index.html] [--celular]
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const A = process.argv.slice(2).filter((a) => !a.startsWith('--')), CEL = process.argv.includes('--celular'), N = CEL ? 'celular-' : 'pc-';
@@ -23,6 +23,19 @@ const ok = (c, t) => { console.log((c ? 'ok     ' : 'FALHOU ') + t); if (!c) bad
   // 1. sorteio: 7 fases x 150 sementes, com a loja andando 10 vezes em cada partida
   const R = await p.evaluate(() => {
     const pl0 = S.player, out = [], bate = (a, b, c, d) => a < d && b > c;
+    // v29.93: nada de usar nem saída de zumbi atrás da mesa, e o botão dela não cruza com o de mais ninguém (medido direto no mapa, sem usar a regra do jogo)
+    window.perto = (m, z, E, s) => {
+      const c = z.x + 28, y = z.y, no = (v) => Math.abs(v - y) < 10, t = (k, x, h, a) => { const d = Math.abs(c - x); if (d < 28 + h) E('na frente: ' + k, s); else if (d < 34 + a) E('botão cruza: ' + k, s); };
+      for (const q of m.spawns) if (no(q.y)) t(q.open ? 'passagem de zumbi' : 'saída', q.x, 20, 34);
+      for (const q of m.openings) if (q.kind !== 'escada' && no(q.y + q.h)) t('abertura', q.x + q.w / 2, q.w / 2, 34);
+      for (const q of m.perks) if (no(q.y)) t('perk', q.x + 14, 16, 30);
+      if (no(m.box.y)) t('geladeira', m.box.x + 19, 19, 30);
+      for (const q of m.buys) if (no(q.y) || q.cy < y && q.cy > y - 150) t('arma', q.x, 20, 26);
+      for (const q of m.doors) t('porta', q.x, 10, 44);
+      for (const q of m.chaves || []) if (no(q.pe)) t('interruptor', q.x, 10, 24);
+      if (m.criador) for (const q of m.stallSpots) if (no(q.y)) t('loja', q.x + 40, 40, 44);
+      if (HIST.CAP[m.id]) for (const q of Object.values(HIST.lugares(m))) if (no(q.y)) t('rádio/gerador', q.x, 16, 40);
+    };
     for (let mi = 0; mi < 7; mi++) {
       const m = MAPS[mi], q = { id: m.id, salas: {}, xs: new Set(), erro: {}, nSalas: m.rooms.length, junto: 0, semLoja: 0 }, E = (k, v) => { (q.erro[k] = q.erro[k] || []).push(v); };
       S.mi = mi; S.period = 'noite'; buildMap(mi);
@@ -33,13 +46,8 @@ const ok = (c, t) => { console.log((c ? 'ok     ' : 'FALHOU ') + t); if (!c) bad
         q.xs.add(x0); q.salas[z.room] = (q.salas[z.room] || 0) + 1;
         if (!r || r.i !== z.room) E('fora do cômodo', s);
         if (z.room === S.boxRoom) q.junto++;
-        if (bate(x0, x1, m.box.x, m.box.x + 38)) E('em cima da geladeira', s);
-        for (const k of m.perks) if (k.y === G0 && bate(x0, x1, k.x, k.x + 28)) E('em cima do perk', s);
-        for (const k of m.buys) if (k.y === G0 && bate(x0, x1, k.x - 16, k.x + 16)) E('em cima da arma', s);
+        perto(m, z, E, s);
         for (const k of m.frentes || []) if (k.h > 64 && k.o.pf > 3 && bate(x0, x1, k.x - k.w / 2, k.x + k.w / 2)) E('escondida por peça alta da frente', s);
-        for (const k of m.doors) if (bate(x0, x1, k.x - 20, k.x + 20)) E('em cima da porta', s);
-        for (const k of m.barricades) if (k.y === G0 && k.dir === 0 && bate(x0, x1, k.x - 16, k.x + 16)) E('em cima da saída', s);
-        for (const k of Object.values(HIST.lugares(m))) if (k.y === G0 && bate(x0, x1, k.x - 16, k.x + 16)) E('em cima do rádio/gerador', s);
         for (let n = 2; n < 22; n += 2) { const t = pickStall(n); if (!t) { q.semLoja++; break; } S.stall = t; if ((t.y || G0) === G0 && bate(x0, x1, t.x, t.x + 80)) E('loja em cima', s); if (m.mesa !== z || z.x !== x0) E('a mesa andou', s); }
       }
       // mesma semente, mesmo lugar
@@ -49,7 +57,7 @@ const ok = (c, t) => { console.log((c ? 'ok     ' : 'FALHOU ') + t); if (!c) bad
     S.stall = null; S.mi = 0; S.player = pl0;
     return out;
   });
-  for (const q of R) ok(!Object.keys(q.erro).length && !q.semLoja && Object.keys(q.salas).length >= Math.min(3, q.nSalas), q.id + ': 150 partidas, ' + q.xs + ' lugares em ' + Object.keys(q.salas).length + ' de ' + q.nSalas + ' cômodos, no cômodo da geladeira ' + q.junto + 'x ' + JSON.stringify(q.erro) + (q.semLoja ? ' SEM LOJA ' + q.semLoja : ''));
+  for (const q of R) ok(!Object.keys(q.erro).length && !q.semLoja && Object.keys(q.salas).length >= 2, q.id + ': 150 partidas, ' + q.xs + ' lugares em ' + Object.keys(q.salas).length + ' de ' + q.nSalas + ' cômodos, no cômodo da geladeira ' + q.junto + 'x ' + JSON.stringify(q.erro) + (q.semLoja ? ' SEM LOJA ' + q.semLoja : ''));
 
   // 2. partida de verdade em cada fase: a mesa está lá desde a 1ª onda, inspeciona e evolui
   await p.evaluate(() => { MAPA.editor.fecha && MAPA.editor.fecha(); try { TUT.on = 0; TUT.start = () => {}; } catch (e) {} try { COOP.setWant(0); } catch (e) {} SAVE.push = () => {}; for (const k of ['startRun', 'endRun']) NET[k] = () => Promise.resolve(null); });
@@ -83,6 +91,22 @@ const ok = (c, t) => { console.log((c ? 'ok     ' : 'FALHOU ') + t); if (!c) bad
     return { x: m.mesa.x + 28 - m.rooms[0].x0, fixo: m.mesaFixo, aviso, solto: !m2.mesaFixo, n };
   });
   ok(c.x === 400 && c.fixo && c.aviso && c.solto && !c.n, 'criador: lugar marcado vale, segunda mesa avisa, sem mesa o jogo sorteia ' + JSON.stringify(c));
+  // v29.93: mapa novo qualquer. Lugar marcado na frente de outra coisa avisa e o jogo muda; sorteio respeita interruptor e loja marcada
+  const nv = await p.evaluate(() => {
+    const it = [{ k: 'saida', x: 60 }, { k: 'saida', x: 700 }, { k: 'perk', x: 200 }, { k: 'arma', x: 330 }, { k: 'loja', x: 480 }, { k: 'chave', t: 'interruptor', x: 600, y: 270, alvo: 'sala' }, { k: 'teto', t: 'alley', x: 880 }];
+    const faz = (mesa) => ({ qzmapa: 2, visual: 'adega', nome: 'NOVO', inicio: 0, salas: [{ nome: 'A', w: 1200, itens: it.concat(mesa ? [{ k: 'mesa', x: mesa }] : []) }, { nome: 'B', w: 1200, itens: it.slice() }] });
+    const guarda = [S.mi, S.matchSeed, S.boxRoom, S.stallOrder], out = {}, velho = MAPS[0];
+    for (const [nome, x] of [['saida', 75], ['perk', 215], ['arma', 320], ['loja', 500], ['interruptor', 610], ['beco', 870], ['livre', 1040], ['sorteio', 0]]) {
+      const j = MAPA.limpa(faz(x)), av = MAPA.confere(j).filter((e) => /mesa de upgrade está na frente/.test(e.msg)).length, erros = {}, xs = new Set(); let fixo = 0;
+      for (let s = 1; s <= 40; s++) { const m = MAPA.compila(j); MAPS[0] = m; S.mi = 0; S.matchSeed = s * 7919; rollMatch(); window.perto(m, m.mesa, (k) => { erros[k] = (erros[k] || 0) + 1; }, s); xs.add(m.mesa.x); if (m.mesaFixo) fixo++; out.nch = m.chaves.length; }
+      out[nome] = { av, fixo, erros, xs: xs.size };
+    }
+    MAPS[0] = velho; [S.mi, S.matchSeed, S.boxRoom, S.stallOrder] = guarda;
+    return out;
+  });
+  for (const k of ['saida', 'perk', 'arma', 'loja', 'interruptor', 'beco']) ok(nv[k].av === 1 && !nv[k].fixo && !Object.keys(nv[k].erros).length, 'mapa novo: mesa marcada em cima de ' + k + ' avisa no criador e o jogo muda de lugar ' + JSON.stringify(nv[k]));
+  ok(!nv.livre.av && nv.livre.fixo === 40 && nv.nch === 2, 'mapa novo: lugar marcado livre continua valendo ' + JSON.stringify(nv.livre));
+  ok(!Object.keys(nv.sorteio.erros).length && nv.sorteio.xs > 3, 'mapa novo: sorteio nunca cai na frente de nada ' + JSON.stringify(nv.sorteio));
   await p.evaluate(() => { toMenu(); MAPA.editor.abre(); MAPA.editor.importa(JSON.stringify({ qzmapa: 2, visual: 'adega', nome: 'TESTE', inicio: 0, salas: [{ nome: 'BAR', w: 900, itens: [{ k: 'saida', x: 60 }, { k: 'saida', x: 850 }, { k: 'luz', x: 400, y: 200 }, { k: 'mesa', x: 400 }] }, { nome: 'FUNDOS', w: 800, itens: [{ k: 'saida', x: 60 }] }] })); const E = MAPA.editor.E; E.sala = 0; E.sel = { k: 'item', s: 0, i: 3 }; document.getElementById('mzZa').click(); });
   await p.waitForTimeout(500);
   await p.evaluate(() => { [...document.querySelectorAll('#mzPAbas button')].find((b) => /PE.A/.test(b.textContent)).click(); });

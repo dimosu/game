@@ -34,7 +34,27 @@
 - Arquivos principais: tools/patches/v29.94-armario-sala.js + tools/patches/v29.94-armario-sala/modulo.js; QA `tools/qa/multi.js <saida> --so-sala [--relay] [--small]`; prints production/qa/evidence/armario-sala-v29.94/
 - SQL: nenhum
 - Versão: QZ_VERSION 29.94, CACHE qz-v29.94 (29.93 é o PR #120)
-- Pendências / cuidados: roda depois do v29.92-horda-dividida.js. ONL.st.vest = 1 enquanto a pessoa está no personagem vindo da sala: nesse estado UI.show("title") volta para a sala. COOP.lookAs agora refaz o boneco "net:" quando a roupa muda. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+- Pendências / cuidados: roda depois do patch da v29.93. ONL.st.vest = 1 enquanto a pessoa está no personagem vindo da sala: nesse estado UI.show("title") volta para a sala. COOP.lookAs agora refaz o boneco "net:" quando a roupa muda. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
+- Quem: dono (thread "Separar mesa de upgrade da loja")
+- Status: NO AR (PR #120, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** a MESA DE UPGRADE não aparece mais na frente de saída de zumbi, perk, geladeira, arma da parede, loja, porta, interruptor, rádio, antena ou gerador, e o botão de usar dela não se cruza com o de nenhum deles. Na v29.86 ela ignorava as passagens de beco: em LAJE, CRISTO, COPA e LAPA caía na frente de uma em 37% a 65% dos sorteios.
+- Criador de mapas: mesa marcada em cima de uma dessas coisas avisa na conferência, e na partida o jogo sorteia outro lugar para ela.
+- Online: nada novo na rede; os dois continuam vendo a mesa no mesmo lugar.
+- Arquivos principais: tools/patches/v29.93-mesa-livre.js; QA tools/qa/mesa.js <saida> [--celular] (7 mapas x 150 sorteios + mapa novo); prints production/qa/evidence/mesa-livre-v29.93/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.93, CACHE qz-v29.93 (29.92 é dos zumbis no online)
+- Pendências / cuidados: roda depois da v29.92. A regra é `usaveis(m, y)` + `mesaFolga`, lida do mapa montado, então vale sozinha em mapa novo, sem marcar lugar; **coisa nova de usar no mapa: acrescentar em `usaveis`**. Deixar chão livre: a mesa precisa de uns 140 px entre duas coisas; o CRISTO de hoje só tem isso em 2 dos 6 cômodos. Se um mapa não tiver nenhum lugar livre, ela vai para o ponto mais afastado. A geladeira sorteada continua com a regra dela. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
+### 2026-12-23 — passe de skins para contas escolhidas pelo dono (sem versão de jogo)
+- Quem: dono (thread "Liberar todas as skins para três contas")
+- Status: NO AR (PR #118, 23/12), mesclado com ok do dono; já valia no servidor antes, o PR só guarda o SQL, o teste e o registro
+- O que mudou: contas na lista skin_vip têm todas as skins (roupa, arma e granada), inclusive as que forem lançadas depois. Três contas liberadas pelo dono. Para os outros jogadores nada muda. Não dá Z-Coin, moedas, nível, passe premium nem admin.
+- Online: as skins entram em items_owned, então o parceiro vê como qualquer skin comprada; nada novo vai pela rede.
+- Arquivos principais: supabase/migrations/passe_skins.sql; teste tests/integration/passe-skins/run.sh
+- SQL: supabase/migrations/passe_skins.sql — APLICADO em 2026-12-23 a pedido do dono (conferido: as três contas têm as 614 skins do jogo e as 4 do estúdio; jogador não lê nem escreve na lista)
+- Versão: não muda
+- Pendências / cuidados: gatilho skin_vip_sync em coin_prices, shop_items, pass_rewards, studio_items e arm_skins entrega a skin nova sozinho. Roupa que só existe no index.html (de nível ou de fase, sem preço no servidor) precisa ser inserida em skin_extras. Dar e tirar acesso é por SQL, comandos no começo do arquivo; os nomes não entram no repositório.
 
 ### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
 - Quem: dono (thread "Corrigir zumbis sumindo no online")
