@@ -27,7 +27,7 @@
 
 ### v30.00 — 2026-12-23 — capítulos 2 a 7 da campanha refeitos: mapas, missões, quadrinhos, rádio e cenas
 - Quem: dono (thread "Refazer mapas 2 a 7 da campanha")
-- Status: ABERTO (PR #NN, branch claude/project-thread-372b2n); o dono liberou publicar direto
+- Status: NO AR (PR #129, 23/12), publicado com ok do dono (liberou publicar direto)
 - O que mudou: **vale para todos os jogadores:** LAVA-RÁPIDO, QUADRA, LAJE, CRISTO, COPACABANA e LAPA são mapas novos no jeito da Adega (5 cômodos, coisas na frente do personagem, 3 lojas ou mais e os 9 perks). Cada capítulo tem quadrinho de abertura, falas no walkie-talkie, dica embaixo do objetivo, missões próprias e cena final. **Cap 2:** soltar o vigia, levar 3 peças do motor, defender o carro no elevador e empurrar até o portão. **Cap 3:** ligar os refletores (deixam a horda lenta), segurar o meio de campo, pegar a chave do CAMISA 10 e soltar a Luana. **Cap 4:** levar os cabos, defender o paredão enquanto os moradores fogem e segurar a porta da Dona Neném. **Cap 5:** achar o sinal com a antena, rádio militar, 3 pontos de sinal e 2 bloqueadores. **Cap 6:** a maré sobe e desce; cavar os destroços, proteger a caixa-preta e seguir o rastro. **Cap 7:** ligar e defender o bonde, enfrentar o mensageiro e escolher o que fazer com ele. Alavancas que machucam ou param a horda: DUCHA, GRAVE, SINO e BONDE.
 - No modo infinito os 6 mapas também são os novos, sem as missões. Recorde e fase vencida continuam valendo.
 - Online: tudo aparece para os dois e qualquer um faz qualquer missão; só o anfitrião passa o quadrinho e escolhe o final.
