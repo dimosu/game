@@ -2578,7 +2578,7 @@ body.stuOn #stuOpen{display:none}
 }
 @media (min-width:1000px) and (min-height:700px){#armScr{zoom:var(--auto,1)}}
 @media (prefers-reduced-motion:reduce){.arGun,.arShine.go{animation:none}}
-/* ---- estúdio de armas v29.68 (só admin; mesma cara do estúdio de pixel) ---- */
+/* ---- estúdio de armas v29.74 (só admin; mesma cara do estúdio de pixel) ---- */
 #armScr .arEstB { margin-right: 8px; }
 #arEst{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#0c0a11;color:#f3ead8;font-family:var(--fz);
   --tape:#d9c99b;--ink:#0b0910;--line:#2c2636;--hi:#ffd84a;--go:#8be04e;--bad:#e0283a;--dim:#a79db8}
@@ -2635,10 +2635,23 @@ body.stuOn #stuOpen{display:none}
 #arEst .aeFerr button,#arEst .aeAcoes button{font-size:11px;padding:6px 8px}
 .aeFerr i{width:2px;height:22px;background:var(--line);margin:0 3px}
 #arEst .aeFerr .marca{border-bottom-color:var(--m)}
-.aeGr{display:flex;gap:3px;margin-right:6px}
+.aeGr{flex:none;display:flex;flex-wrap:wrap;max-width:100%;gap:3px;margin-right:6px}
 .aeTela{flex:1;min-height:140px;overflow:auto;background:#1a1d23;border:2px solid var(--line);scrollbar-width:thin;scrollbar-color:#4a4256 transparent;touch-action:none}
 .aePad{min-width:100%;min-height:100%;width:max-content;display:flex;align-items:center;justify-content:center}
 .aeCv{display:block;cursor:crosshair;touch-action:none;flex:none}
+.aeTempo{display:flex;flex-direction:column;gap:5px;border:2px solid var(--line);background:#15121c;padding:5px}
+.aeTempo.fora{display:none}
+.aeQs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4a4256 transparent;position:relative}
+#arEst .aeQd{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;padding:4px 5px 3px;min-width:58px;min-height:46px;background:#262b33}
+#arEst .aeQd.on{background:#3d4450;color:var(--hi);border-color:var(--hi)}
+#arEst .aeTempo select{width:auto;padding:4px;font-size:11px}
+#arEst .aeTempo input[type=range]{width:90px;padding:0;border:0;background:none;accent-color:var(--hi)}
+.aeTempo .aeGr{align-items:center}
+.aeTempo .aeGr small{color:var(--dim);min-width:72px}
+#arEst .gA{border-bottom-color:#ff4a4a}#arEst .gD{border-bottom-color:#4a9bff}
+.aeProntas{display:flex;flex-direction:column;gap:5px}
+.aeCmO{display:flex;gap:3px;margin:-2px 0 3px}
+#arEst .aeCmO button{flex:1;padding:4px 3px;font-size:9px}
 .aeCor{display:flex;flex-direction:column;gap:6px}
 .aeC1{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .aeC1>small{color:var(--dim)}
@@ -2676,12 +2689,14 @@ body.stuOn #stuOpen{display:none}
   .aeCol{display:none;height:100%}
   #arEst[data-aba=meus] .aeEsq,#arEst[data-aba=desenho] .aeMeio,#arEst[data-aba=sai] .aeDir{display:flex}
   /* desenho: ferramentas numa fila que rola, tela no meio, cores numa coluna à direita */
-  #arEst[data-aba=desenho] .aeMeio{display:grid;grid-template-columns:minmax(0,1fr) 172px;grid-template-rows:auto minmax(0,1fr) auto;gap:5px}
+  #arEst[data-aba=desenho] .aeMeio{display:grid;grid-template-columns:minmax(0,1fr) 172px;grid-template-rows:auto minmax(0,1fr) auto auto;gap:5px}
   .aeFerr,.aeAcoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .aeFerr{grid-column:1/3}.aeAcoes{grid-column:1}
-  .aeFerr button,.aeAcoes button{flex:none}
+  .aeFerr{grid-column:1/3}.aeAc0{grid-column:1;grid-row:4}.aeTempo{grid-column:1;grid-row:3;padding:3px;gap:3px;min-width:0}
+  #arEst .aeQd{min-height:34px;min-width:46px;padding:2px 3px}.aeQd canvas{max-height:20px;max-width:60px;object-fit:contain}
+  .aeFerr button,.aeAcoes button,.aeAcoes select,.aeAcoes input{flex:none}
+  .aeGr{flex-wrap:nowrap;max-width:none}
   .aeTela{min-height:0;grid-column:1;grid-row:2}
-  .aeCor{grid-column:2;grid-row:2/4;overflow:auto;min-height:0;scrollbar-width:none}
+  .aeCor{grid-column:2;grid-row:2/5;overflow:auto;min-height:0;scrollbar-width:none}
   .aeRps{max-height:none;overflow:visible;flex-wrap:wrap}
   .aeRp{flex-wrap:wrap}.aeRp small{width:100%}
   #arEst .aeAm{width:23px;height:23px}
@@ -31976,6 +31991,7 @@ function paintIcon(c, id, maxW, maxH) {
   x.imageSmoothingEnabled = false;
   x.clearRect(0, 0, w2, h);
   x.drawImage(im, 0, 0);
+  if (window.ARM && ARM.espelha) ARM.espelha(c, im);
   c.style.width = w2 * s + "px";
   c.style.height = h * s + "px";
 }
@@ -41568,6 +41584,7 @@ document.addEventListener("visibilitychange", () => {
     const x = c.getContext("2d");
     x.imageSmoothingEnabled = false;
     x.drawImage(im, 0, 0);
+    if (ARM.espelha) ARM.espelha(c, im);
     c.style.width = im.width * s + "px";
     c.style.height = im.height * s + "px";
   }
@@ -41662,7 +41679,7 @@ document.addEventListener("visibilitychange", () => {
   } catch (e) {}
 })();
 
-/* ==== ESTÚDIO DE ARMAS v29.68 (núcleo): skin de arma e arma nova feitas no jogo ====
+/* ==== ESTÚDIO DE ARMAS v29.74 (núcleo): skin de arma e arma nova feitas no jogo, com ou sem animação ====
    Só admin cria e publica (o banco decide: studio_is_admin / crm_admins). A tela fica no bloco AEST, no fim do arquivo.
    Um desenho serve para duas coisas:
    - SKIN: receita guardada em arm_skins. A antiga (v29.43) é cor em cima da arte de fábrica; a nova leva a arte inteira em receita.arte.
@@ -41671,8 +41688,13 @@ document.addEventListener("visibilitychange", () => {
    arte = { w, h, d, pal: ["#rrggbb"], px: ["linha", ...], pega, ponta, apoio }
      d = 1: 1 pixel do desenho = 1 pixel do jogo. d = 2: o desenho tem o dobro do detalhe (loja mostra inteiro, na mão sai pela metade).
      px: uma letra por pixel (posição na paleta, "." = vazio). pega = mão, ponta = boca do cano ou ponta da lâmina, apoio = segunda mão.
+     anim (opcional) = { ms, modo, t: [duração de cada quadro, 1 a 9], q: [quadro 2, quadro 3...] }; cada quadro são as h linhas, "=" = igual à do 1º.
+       modo: sempre | vaivem (vai e volta) | tiro (toca uma vez a cada tiro ou golpe) | recarga (acompanha a recarga).
+   A arma animada é um canvas "vivo" (canvas.__an): o conteúdo dele troca de quadro no lugar, então mão, chão, HUD e parceiro
+   mostram a animação sem saber que ela existe. Quem COPIA a imagem uma vez só (tela em DOM) chama ARM.espelha(copia, imagem).
+   Nada disso vai pela rede: a rede manda o id da arma ou da skin, e cada aparelho anima com o catálogo dele.
    Tudo que chega de arquivo ou do servidor passa por limpaArte / limpaArma.
-   Banco: supabase/migrations/v29_43_estudio_armas.sql e v29_68_arma_nova.sql. */
+   Banco: supabase/migrations/v29_43_estudio_armas.sql, v29_68_arma_nova.sql e v29_74_arma_animada.sql. */
 (function () {
   "use strict";
   const ARM = window.ARM;
@@ -41745,7 +41767,21 @@ document.addEventListener("visibilitychange", () => {
   };
 
   // ---------- arte livre ----------
-  const LIM = { w: 128, h: 64, cores: 62 };
+  const LIM = { w: 128, h: 64, cores: 62, quadros: 12, ms: [50, 1000] };
+  const MODOS = ["sempre", "vaivem", "tiro", "recarga"];
+  /** Confere a animação. Torta ou com quadro a mais vira null: a arte continua valendo parada. */
+  function limpaAnim(n, w, hh, cores) {
+    if (!n || typeof n !== "object" || !Array.isArray(n.q) || !n.q.length || n.q.length >= LIM.quadros || MODOS.indexOf(n.modo) < 0) return null;
+    for (const f of n.q) {
+      if (!Array.isArray(f) || f.length !== hh) return null;
+      for (const r of f) {
+        if (r === "=") continue;
+        if (typeof r !== "string" || r.length !== w) return null;
+        for (const ch of r) if (ch !== ".") { const i = AB.indexOf(ch); if (i < 0 || i >= cores) return null; }
+      }
+    }
+    return { ms: Math.round(clampN(n.ms, LIM.ms[0], LIM.ms[1], 120)), modo: n.modo, t: Array.from({ length: n.q.length + 1 }, (_, i) => Math.round(clampN((n.t || [])[i], 1, 9, 1))), q: n.q.map((f) => f.slice()) };
+  }
   /** Confere a arte e devolve uma cópia limpa, ou null se não presta. */
   function limpaArte(a) {
     if (!a || typeof a !== "object" || !Array.isArray(a.pal) || !Array.isArray(a.px)) return null;
@@ -41760,11 +41796,14 @@ document.addEventListener("visibilitychange", () => {
     }
     if (n < 6) return null;
     const pt = (p, d) => Array.isArray(p) && p.length === 2 ? [Math.round(clampN(p[0], 0, w - 1, d[0])), Math.round(clampN(p[1], 0, hh - 1, d[1]))] : d;
-    return { w, h: hh, d: a.d === 2 ? 2 : 1, pal, px: a.px.slice(), pega: pt(a.pega, [w >> 2, hh >> 1]), ponta: pt(a.ponta, [w - 1, hh >> 2]), apoio: Array.isArray(a.apoio) ? pt(a.apoio, [w >> 1, hh >> 1]) : null };
+    const anim = limpaAnim(a.anim, w, hh, pal.length);
+    return Object.assign(anim ? { anim } : {}, { w, h: hh, d: a.d === 2 ? 2 : 1, pal, px: a.px.slice(), pega: pt(a.pega, [w >> 2, hh >> 1]), ponta: pt(a.ponta, [w - 1, hh >> 2]), apoio: Array.isArray(a.apoio) ? pt(a.apoio, [w >> 1, hh >> 1]) : null });
   }
-  function arteCanvas(a) {
+  /** Linhas de cada quadro da arte, o primeiro incluído. */
+  const quadros = (a) => a.anim ? [a.px].concat(a.anim.q.map((f) => f.map((r, y) => r === "=" ? a.px[y] : r))) : [a.px];
+  function arteCanvas(a, px) {
     const [c, x] = tela(a.w, a.h), id = x.createImageData(a.w, a.h), d = id.data, P = a.pal.map(hex);
-    a.px.forEach((r, y) => { for (let i = 0; i < a.w; i++) if (r[i] !== ".") { const p = P[AB.indexOf(r[i])], o = (y * a.w + i) * 4; d[o] = p[0]; d[o + 1] = p[1]; d[o + 2] = p[2]; d[o + 3] = 255; } });
+    (px || a.px).forEach((r, y) => { for (let i = 0; i < a.w; i++) if (r[i] !== ".") { const p = P[AB.indexOf(r[i])], o = (y * a.w + i) * 4; d[o] = p[0]; d[o + 1] = p[1]; d[o + 2] = p[2]; d[o + 3] = 255; } });
     x.putImageData(id, 0, 0);
     return c;
   }
@@ -41787,14 +41826,90 @@ document.addEventListener("visibilitychange", () => {
     return o;
   }
   function dobro(c) { const [o, x] = tela(c.width * 2, c.height * 2); x.drawImage(c, 0, 0, o.width, o.height); return o; }
-  /** Arte -> { um: tamanho do jogo, dois: o dobro (loja e armário), pt: pontos no tamanho do jogo }. */
+  /** Arte -> { um: tamanho do jogo, dois: o dobro (loja e armário), cheio: 1º quadro no tamanho do desenho, pt: pontos no tamanho do jogo }. */
   function figuras(a) {
-    const c = arteCanvas(a), d = a.d, um = d === 2 ? metade(c) : c;
-    let dois = d === 2 ? c : dobro(c);
-    if (d === 2 && (c.width & 1 || c.height & 1)) { const [o, x] = tela(um.width * 2, um.height * 2); x.drawImage(c, 0, 0); dois = o; }
+    const d = a.d;
+    const F = quadros(a).map((px) => {
+      const c = arteCanvas(a, px), um = d === 2 ? metade(c) : c;
+      let dois = d === 2 ? c : dobro(c);
+      if (d === 2 && (c.width & 1 || c.height & 1)) { const [o, x] = tela(um.width * 2, um.height * 2); x.drawImage(c, 0, 0); dois = o; }
+      return { c, um, dois };
+    });
+    const um = a.anim ? ARM.vivo(F.map((f) => f.um), a.anim) : F[0].um, dois = a.anim ? ARM.vivo(F.map((f) => f.dois), a.anim) : F[0].dois;
     const p = (q) => q && [Math.min(um.width - 1, Math.round(q[0] / d)), Math.min(um.height - 1, Math.round(q[1] / d))];
-    return { um, dois, cheio: c, pt: { grip: p(a.pega), muz: p(a.ponta), fore: p(a.apoio) } };
+    return { um, dois, cheio: F[0].c, quadros: F.map((f) => f.c), pt: { grip: p(a.pega), muz: p(a.ponta), fore: p(a.apoio) } };
   }
+
+  // ---------- arma animada ----------
+  let temVivo = false;
+  /** Junta quadros do mesmo tamanho num canvas que troca de conteúdo. an = { ms, modo, t }. */
+  ARM.vivo = function (q, an) {
+    const [c, x] = tela(q[0].width, q[0].height), seq = q.map((_, i) => i), fim = [];
+    if (an.modo === "vaivem") for (let i = q.length - 2; i > 0; i--) seq.push(i);
+    let s = 0;
+    for (const i of seq) fim.push(s += an.ms * ((an.t || [])[i] || 1));
+    x.drawImage(q[0], 0, 0);
+    c.__an = { q, ms: an.ms, modo: an.modo, t: an.t, seq, fim, total: s, i: 0 };
+    temVivo = true;
+    return c;
+  };
+  /** Quadro que aparece t ms depois do começo (dá a volta). */
+  const quadroEm = (A, t) => { t = ((t % A.total) + A.total) % A.total; let k = 0; while (A.fim[k] <= t) k++; return A.seq[k]; };
+  function mostra(c, i) {
+    const A = c.__an;
+    if (A.i === i) return;
+    A.i = i;
+    const x = c.getContext("2d");
+    x.clearRect(0, 0, c.width, c.height);
+    x.drawImage(A.q[i], 0, 0);
+  }
+  const solta = (A) => A.modo === "sempre" || A.modo === "vaivem"; // anda sozinha; as outras dependem de quem segura
+  const espelhos = new Map(); // cópia na tela -> { de, i }
+  /** Copia a imagem para um canvas de tela e, se ela for animada, segue animando enquanto a cópia existir. */
+  ARM.espelha = (para, de) => { if (de && de.__an) espelhos.set(para, { de, i: de.__an.i, n: 0 }); else espelhos.delete(para); };
+  function anda(t) {
+    requestAnimationFrame(anda);
+    if (!temVivo) return;
+    const v = (c) => { if (c && c.__an && solta(c.__an)) mostra(c, quadroEm(c.__an, t)); };
+    for (const k in GUNS) { v(GUNS[k].img); v(GUNS[k].hd); }
+    if (ARM.GF) for (const k in ARM.GF) { v(ARM.GF[k].img); v(ARM.GF[k].hd); }
+    for (const k in MELEE) if (MELEE[k].mao) { v(MELEE[k].mao.im); v(ICONS[k]); }
+    for (const [c, e] of espelhos) {
+      if (!c.isConnected) { if (++e.n > 120) espelhos.delete(c); continue; }
+      const A = e.de.__an, x = t % (A.total + 900), i = solta(A) ? quadroEm(A, t) : x < A.total ? quadroEm(A, x) : 0; // no menu a de tiro toca com uma pausa
+      if (i === e.i || c.width !== e.de.width) continue;
+      e.i = i;
+      const g = c.getContext("2d");
+      g.clearRect(0, 0, c.width, c.height); g.drawImage(A.q[i], 0, 0);
+    }
+  }
+  requestAnimationFrame(anda);
+  // tiro, golpe e recarga: o quadro sai de quem está segurando, só enquanto ele é desenhado (vale para o jogador, os bots e o parceiro)
+  const DONO = new WeakMap();
+  function naMao(p) {
+    const w = curW(p), G = w && GUNS[w.id], M = MELEE[p.melee], L = [], agora = performance.now();
+    let e = DONO.get(p);
+    if (!e) DONO.set(p, e = { f: 0, t0: -1e9 });
+    const g = G && G.img && G.img.__an, m = M && M.mao && M.mao.im.__an;
+    if (g && !solta(g)) {
+      let i = 0;
+      if (g.modo === "tiro") {
+        if (p.flashT > e.f + 1e-4 && agora - e.t0 >= g.total) e.t0 = agora; // tiro rápido não corta a animação no meio
+        const el = p.aniT == null ? agora - e.t0 : p.aniT;
+        i = el >= 0 && el < g.total ? quadroEm(g, el) : 0;
+      } else if (p.relT > 0) i = quadroEm(g, Math.min(0.999, Math.max(0, 1 - p.relT / (p.relMax || 1))) * g.total);
+      mostra(G.img, i); L.push(G.img);
+    }
+    e.f = p.flashT || 0;
+    if (m && !solta(m)) { mostra(M.mao.im, m.modo === "tiro" && p.melT > 0 ? quadroEm(m, Math.min(0.999, 1 - p.melT / (p.melMax || 1)) * m.total) : 0); L.push(M.mao.im); }
+    return L;
+  }
+  const dp0 = drawPlayer;
+  drawPlayer = function (c, p) {
+    let L = null;
+    if (temVivo && p) try { L = naMao(p); } catch (e) {}
+    try { return dp0.apply(this, arguments); } finally { if (L) for (const v of L) mostra(v, 0); }
+  };
   const FIG = new WeakMap();
   const figurasDe = (rc) => { let f = FIG.get(rc); if (!f) { const a = limpaArte(rc.arte); f = a ? figuras(a) : null; FIG.set(rc, f); } return f; };
 
@@ -41974,7 +42089,7 @@ document.addEventListener("visibilitychange", () => {
     if (admin !== null) return Promise.resolve(admin);
     return NET.rpc("studio_is_admin", {}).then((v) => (admin = v === true), () => false);
   };
-  ARM.NOVA = { AB, LIM, CAMPOS, limpaArte, limpaArma, nomeLimpo, fichaDe, modelos, brancas: () => BRANCAS.slice(), figuras, metade, dobro, tela, poe, tira, poeSkin, novas, baixa, monta, catalogo: () => catalogo };
+  ARM.NOVA = { AB, LIM, MODOS, quadros, quadroEm, CAMPOS, limpaArte, limpaArma, nomeLimpo, fichaDe, modelos, brancas: () => BRANCAS.slice(), figuras, metade, dobro, tela, poe, tira, poeSkin, novas, baixa, monta, catalogo: () => catalogo };
 })();
 </script>
 <script>
@@ -42060,12 +42175,16 @@ document.addEventListener("visibilitychange", () => {
       x1 = Math.max(x1, (o[0] + p.c.width) * esc); y1 = Math.max(y1, (o[1] + p.c.height) * esc);
       if (p.m.muz) muz = p.m.muz;
     }
-    const c = document.createElement("canvas");
-    c.width = x1 - x0; c.height = y1 - y0;
-    const x = c.getContext("2d");
-    x.imageSmoothingEnabled = false;
-    x.drawImage(im, -x0, -y0);
-    for (const p of pecas) x.drawImage(p.c, p.m.o[0] * esc - x0, p.m.o[1] * esc - y0, p.c.width * esc, p.c.height * esc);
+    const monta = (im) => {
+      const c = document.createElement("canvas");
+      c.width = x1 - x0; c.height = y1 - y0;
+      const x = c.getContext("2d");
+      x.imageSmoothingEnabled = false;
+      x.drawImage(im, -x0, -y0);
+      for (const p of pecas) x.drawImage(p.c, p.m.o[0] * esc - x0, p.m.o[1] * esc - y0, p.c.width * esc, p.c.height * esc);
+      return c;
+    };
+    const c = im.__an ? ARM.vivo(im.__an.q.map(monta), im.__an) : monta(im);
     return CMP[key] = { im: c, off: [-x0 / esc, -y0 / esc], muz };
   }
   const img0 = ARM.img;
@@ -50653,8 +50772,10 @@ const GRAN = window.GRAN = (() => {
   addEventListener("keydown", (e) => { if (e.code === "KeyH" && !e.repeat && S.mode === "play" && !S.shopOpen) prox(); });
   return { IDS, update, draw, joga, prox, rede, hud, icones, barras, skin, mini };
 })();
-/* ==== AEST v29.68: a tela do ESTÚDIO DE ARMAS ====
+/* ==== AEST v29.74: a tela do ESTÚDIO DE ARMAS ====
    Editor de pixel com cor livre, camadas, zoom, seleção, paletas, peças tiradas das armas do jogo e três marcas (mão, segunda mão, ponta).
+   ANIMAÇÃO: st.P.nq quadros; cada camada guarda um desenho por quadro (Cam.q) ou o mesmo para todos (Cam.fx). st.F = quadro aberto.
+   Ghost: os quadros vizinhos aparecem transparentes, vermelho = antes, azul = depois; a arma original também pode ficar de ghost.
    O mesmo desenho sai como SKIN DE ARMA ou como ARMA NOVA (painel da direita). Só admin entra. Núcleo e formato: ARM.NOVA. */
 (function () {
   "use strict";
@@ -50693,14 +50814,24 @@ const GRAN = window.GRAN = (() => {
 
   // ---------- estado ----------
   const novoId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  const camada = (n, w, hh, px) => ({ n, vis: 1, px: px || new Uint32Array(w * hh) });
-  const st = { P: null, L: 0, cor: deHex("#727476"), ferr: "lapis", tam: 1, z: 0, grade: 1, marcas: 1, sel: null, solto: null, clip: null, undo: [], redo: [], lista: [], armas: [], aba: "desenho", fant: "", hov: null, on: 0, srv: "" };
-  const W = () => st.P.w, H = () => st.P.h, cam = () => st.P.cam[st.L];
+  // Os desenhos (q) nunca são mudados sem guarda() antes: ela troca o do quadro aberto por uma cópia, e os outros podem ser divididos com o desfazer.
+  class Cam {
+    constructor(n, q, o) { this.n = n; this.vis = 1; this.op = 4; this.tr = 0; this.fx = 0; this.q = q; if (o) for (const k of ["vis", "op", "tr", "fx"]) this[k] = o[k]; }
+    em(f) { return this.q[this.fx ? 0 : f] || this.q[0]; }
+    get px() { return this.em(st.F); }
+    set px(v) { this.q[this.fx ? 0 : st.F] = v; }
+    clone() { return new Cam(this.n, this.q.slice(), this); }
+  }
+  const camada = (n, w, hh, px) => new Cam(n, [px || new Uint32Array(w * hh)]);
+  const camNova = (n, q) => new Cam(n, q || Array.from({ length: NQ() }, () => new Uint32Array(W() * H())));
+  const st = { P: null, L: 0, F: 0, vF: 0, toca: 0, ghost: 1, gA: 1, gD: 1, gF: 0, todos: 0, tempo: innerWidth > 900 && innerHeight > 500 ? 1 : 0, cor: deHex("#727476"), ferr: "lapis", tam: 1, z: 0, grade: 1, marcas: 1, sel: null, solto: null, clip: null, undo: [], redo: [], lista: [], armas: [], aba: "desenho", fant: "", hov: null, on: 0, srv: "" };
+  const W = () => st.P.w, H = () => st.P.h, NQ = () => st.P.nq, cam = () => st.P.cam[st.L];
   const dentro = (x, y) => x >= 0 && y >= 0 && x < W() && y < H();
   const naSel = (x, y) => !st.sel || x >= st.sel.x && y >= st.sel.y && x < st.sel.x + st.sel.w && y < st.sel.y + st.sel.h;
   const skinNova = (alvo) => ({ alvo: alvo || "rifle", n: "", r: 1, preco: 600, slug: "", id: null, status: "rascunho" });
   const armaNova = (modelo) => Object.assign({ nome: "", id: "", srv: 0, loja: 1, geladeira: 0, status: "rascunho" }, N.fichaDe(modelo || "rifle"));
-  function projeto(o) { return Object.assign({ id: novoId(), nome: "SEM NOME", modo: "skin", w: 48, h: 20, d: 1, cam: [camada("Desenho", 48, 20)], pega: [12, 10], ponta: [46, 5], apoio: [30, 9], skin: skinNova(), arma: armaNova() }, o); }
+  function projeto(o) { return Object.assign({ id: novoId(), nome: "SEM NOME", modo: "skin", w: 48, h: 20, d: 1, cam: [camada("Desenho", 48, 20)], pega: [12, 10], ponta: [46, 5], apoio: [30, 9], nq: 1, an: animNova(), skin: skinNova(), arma: armaNova() }, o); }
+  const animNova = () => ({ ms: 120, modo: "sempre", t: [1] });
 
   // ---------- canvas <-> camada ----------
   function deCanvas(c, corte) {
@@ -50714,12 +50845,16 @@ const GRAN = window.GRAN = (() => {
     x.putImageData(id, 0, 0);
     return c;
   }
-  function junto(tudo) {
+  const mescla = (a, b, k) => { const m = (d) => Math.round((a >> d & 255) * (1 - k) + (b >> d & 255) * k); return 0x1000000 | m(16) << 16 | m(8) << 8 | m(0); };
+  /** As camadas visíveis (ou todas) de um quadro num desenho só. */
+  function junto(tudo, f) {
     const o = new Uint32Array(W() * H());
+    if (f == null) f = st.F;
     st.P.cam.forEach((L, i) => {
       if (!L.vis && !tudo) return;
-      for (let k = 0; k < o.length; k++) if (L.px[k]) o[k] = L.px[k];
-      if (st.solto && i === st.L) cola(o, st.solto);
+      const px = L.em(f), k = L.op / 4;
+      for (let j = 0; j < o.length; j++) if (px[j]) o[j] = k < 1 && o[j] ? mescla(o[j], px[j], k) : px[j];
+      if (st.solto && i === st.L && (f === st.F || L.fx)) cola(o, st.solto);
     });
     return o;
   }
@@ -50733,27 +50868,31 @@ const GRAN = window.GRAN = (() => {
     for (const c of L.slice(max)) { let m = fica[0], md = 1e9; for (const f of fica) { const v = dd(c, f); if (v < md) { md = v; m = f; } } troca.set(c, m); }
     return px.map((c) => troca.get(c) || c);
   }
-  /** O desenho como arte do jogo: junta as camadas visíveis e corta a sobra. */
+  /** O desenho como arte do jogo: junta as camadas visíveis de cada quadro e corta a sobra (a mesma para todos). */
   function arte() {
-    const w = W(), hh = H(), px = enxuga(junto(), N.LIM.cores), d = st.P.d;
+    const w = W(), hh = H(), n = NQ(), d = st.P.d, tudo = new Uint32Array(w * hh * n);
+    for (let f = 0; f < n; f++) tudo.set(junto(0, f), f * w * hh);
+    const px = enxuga(tudo, N.LIM.cores), Q = Array.from({ length: n }, (_, f) => px.subarray(f * w * hh, (f + 1) * w * hh));
     let x0 = w, y0 = hh, x1 = -1, y1 = -1;
-    for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (px[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    for (const q of Q) for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (q[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     if (x1 < 0) return null;
     if (d === 2) { x0 -= x0 & 1; y0 -= y0 & 1; }
     const cw = Math.max(4, x1 - x0 + 1), ch = Math.max(4, y1 - y0 + 1);
     if (x0 + cw > w) x0 = Math.max(0, w - cw);
     if (y0 + ch > hh) y0 = Math.max(0, hh - ch);
-    const pal = [], ix = new Map(), linhas = [];
-    for (let y = y0; y < y0 + ch; y++) { let r = ""; for (let x = x0; x < x0 + cw; x++) { const c = x < w && y < hh ? px[y * w + x] : 0; if (!c) { r += "."; continue; } if (!ix.has(c)) { ix.set(c, pal.length); pal.push(praHex(c)); } r += AB[ix.get(c)]; } linhas.push(r); }
-    const p = (q) => q && [lim(q[0] - x0, 0, cw - 1), lim(q[1] - y0, 0, ch - 1)];
-    return N.limpaArte({ w: cw, h: ch, d, pal, px: linhas, pega: p(st.P.pega), ponta: p(st.P.ponta), apoio: p(st.P.apoio) });
+    const pal = [], ix = new Map();
+    const linhas = (q) => { const L = []; for (let y = y0; y < y0 + ch; y++) { let r = ""; for (let x = x0; x < x0 + cw; x++) { const c = x < w && y < hh ? q[y * w + x] : 0; if (!c) { r += "."; continue; } if (!ix.has(c)) { ix.set(c, pal.length); pal.push(praHex(c)); } r += AB[ix.get(c)]; } L.push(r); } return L; };
+    const T = Q.map(linhas), an = st.P.an, p = (q) => q && [lim(q[0] - x0, 0, cw - 1), lim(q[1] - y0, 0, ch - 1)];
+    const anim = n > 1 ? { ms: an.ms, modo: an.modo === "recarga" && branca() ? "tiro" : an.modo, t: an.t, q: T.slice(1).map((L) => L.map((r, y) => r === T[0][y] ? "=" : r)) } : null;
+    return N.limpaArte({ w: cw, h: ch, d, pal, px: T[0], anim, pega: p(st.P.pega), ponta: p(st.P.ponta), apoio: p(st.P.apoio) });
   }
+  const branca = () => st.P.modo === "arma" && st.P.arma.tipo === "branca";
   /** Projeto a partir de uma arte, com folga em volta para desenhar. */
   function deArte(a, extra) {
-    const c = N.figuras(a).cheio, F = a.d === 2 ? 8 : 6, w = lim(a.w + F * 2, 24, N.LIM.w), hh = lim(a.h + F * 2, 20, N.LIM.h), ox = Math.floor((w - a.w) / 2), oy = Math.floor((hh - a.h) / 2), [t, x] = N.tela(w, hh);
-    x.drawImage(c, ox, oy);
+    const L = N.figuras(a).quadros, F = a.d === 2 ? 8 : 6, w = lim(a.w + F * 2, 24, N.LIM.w), hh = lim(a.h + F * 2, 20, N.LIM.h), ox = Math.floor((w - a.w) / 2), oy = Math.floor((hh - a.h) / 2);
+    const Q = L.map((c) => { const [t, x] = N.tela(w, hh); x.drawImage(c, ox, oy); return deCanvas(t); });
     const p = (q) => q && [q[0] + ox, q[1] + oy];
-    return projeto(Object.assign({ w, h: hh, d: a.d, cam: [camada("Desenho", w, hh, deCanvas(t))], pega: p(a.pega), ponta: p(a.ponta), apoio: p(a.apoio) }, extra));
+    return projeto(Object.assign({ w, h: hh, d: a.d, cam: [new Cam("Desenho", Q)], nq: Q.length, an: a.anim ? { ms: a.anim.ms, modo: a.anim.modo, t: a.anim.t.slice() } : animNova(), pega: p(a.pega), ponta: p(a.ponta), apoio: p(a.apoio) }, extra));
   }
   /** Arte de uma arma do jogo (com a skin pedida) no formato do estúdio. */
   function arteDoJogo(id, skin) {
@@ -50773,18 +50912,20 @@ const GRAN = window.GRAN = (() => {
   }
 
   // ---------- desfazer ----------
-  const foto = () => ({ w: st.P.w, h: st.P.h, d: st.P.d, L: st.L, pega: st.P.pega.slice(), ponta: st.P.ponta.slice(), apoio: st.P.apoio && st.P.apoio.slice(), cam: st.P.cam.map((c) => ({ n: c.n, vis: c.vis, px: c.px.slice() })) });
-  function guarda() { st.undo.push(foto()); if (st.undo.length > 60) st.undo.shift(); st.redo.length = 0; }
-  function volta(de, pra) { if (st.solto) { fixa(); if (de === st.redo) return; } const f = de.pop(); if (!f) return; pra.push(foto()); const z = f.w !== W() || f.h !== H(); Object.assign(st.P, { w: f.w, h: f.h, d: f.d, pega: f.pega, ponta: f.ponta, apoio: f.apoio, cam: f.cam }); st.L = Math.min(f.L, f.cam.length - 1); st.sel = null; if (z) cabe(1); mudou(1); }
+  const foto = () => ({ w: st.P.w, h: st.P.h, d: st.P.d, L: st.L, F: st.F, nq: st.P.nq, an: Object.assign({}, st.P.an, { t: st.P.an.t.slice() }), pega: st.P.pega.slice(), ponta: st.P.ponta.slice(), apoio: st.P.apoio && st.P.apoio.slice(), cam: st.P.cam.map((c) => c.clone()) });
+  function guarda() { st.undo.push(foto()); if (st.undo.length > 60) st.undo.shift(); st.redo.length = 0; solo(); }
+  const solo = () => st.P.cam.forEach((c) => { c.px = c.px.slice(); });
+  function volta(de, pra) { if (st.solto) { fixa(); if (de === st.redo) return; } const f = de.pop(); if (!f) return; pra.push(foto()); const z = f.w !== W() || f.h !== H(); Object.assign(st.P, { w: f.w, h: f.h, d: f.d, nq: f.nq, an: f.an, pega: f.pega, ponta: f.ponta, apoio: f.apoio, cam: f.cam }); st.L = Math.min(f.L, f.cam.length - 1); st.F = Math.min(f.F, f.nq - 1); st.sel = null; if (z) cabe(1); mudou(1); }
 
   // ---------- guardar no aparelho (sozinho, a cada mudança) ----------
   const LS = "qz_aest";
   const rle = (px) => { const o = []; let i = 0; while (i < px.length) { let n = 1; while (i + n < px.length && px[i + n] === px[i]) n++; o.push(n, px[i]); i += n; } return o; };
   const unrle = (o, n) => { const px = new Uint32Array(n); let i = 0; for (let k = 0; k + 1 < o.length && i < n; k += 2) { const q = Math.min(n - i, Math.max(0, o[k] | 0)), c = o[k + 1] ? 0x1000000 | o[k + 1] & 0xffffff : 0; px.fill(c, i, i + q); i += q; } return px; };
-  const empacota = (P) => Object.assign({ qzarma: 1 }, P, { cam: P.cam.map((c) => ({ n: c.n, vis: c.vis, px: rle(c.px) })) });
+  const empacota = (P) => Object.assign({ qzarma: 1 }, P, { cam: P.cam.map((c) => ({ n: c.n, vis: c.vis, op: c.op, tr: c.tr, fx: c.fx, q: c.q.map((p, i) => i && igual(p, c.q[i - 1]) ? 0 : rle(p)) })) }); // 0 = igual ao quadro anterior
+  const igual = (a, b) => { if (a === b) return true; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
   function desempacota(o) {
     if (!o || o.qzarma !== 1 || !Array.isArray(o.cam) || !o.cam.length) throw new Error("Este arquivo n\xE3o \xE9 do est\xFAdio de armas.");
-    const w = o.w | 0, hh = o.h | 0;
+    const w = o.w | 0, hh = o.h | 0, nq = lim(o.nq | 0 || 1, 1, N.LIM.quadros), an = o.an || {};
     if (w < 4 || hh < 4 || w > N.LIM.w || hh > N.LIM.h) throw new Error("Tamanho de desenho inv\xE1lido.");
     const pt = (p, d) => Array.isArray(p) ? [lim(p[0] | 0, 0, w - 1), lim(p[1] | 0, 0, hh - 1)] : d, sk = skinNova(), ar = armaNova(), s = o.skin || {}, a = o.arma || {};
     if (WEAP[s.alvo]) sk.alvo = s.alvo;
@@ -50795,7 +50936,11 @@ const GRAN = window.GRAN = (() => {
       for (const k in CAMPOS[ar.tipo]) { const v = a.n && Number(a.n[k]); if (Number.isFinite(v)) ar.n[k] = lim(v, CAMPOS[ar.tipo][k][1], CAMPOS[ar.tipo][k][2]); }
       Object.assign(ar, { nome: N.nomeLimpo(a.nome), id: /^n[a-z0-9]{2,11}$/.test(a.id) ? a.id : "", srv: a.srv ? 1 : 0, preco: lim(a.preco | 0, 50, 35000), loja: a.loja ? 1 : 0, geladeira: a.geladeira ? 1 : 0, status: /^(publicado|fora)$/.test(a.status) ? a.status : "rascunho" });
     }
-    return projeto({ id: /^d[a-z0-9]{4,20}$/.test(o.id) ? o.id : novoId(), nome: N.nomeLimpo(o.nome) || "SEM NOME", modo: o.modo === "arma" ? "arma" : "skin", w, h: hh, d: o.d === 2 ? 2 : 1, cam: o.cam.slice(0, 8).map((c, i) => ({ n: String(c.n || "Camada " + (i + 1)).slice(0, 24), vis: c.vis ? 1 : 0, px: unrle(Array.isArray(c.px) ? c.px : [], w * hh) })), pega: pt(o.pega, [w >> 2, hh >> 1]), ponta: pt(o.ponta, [w - 1, hh >> 2]), apoio: pt(o.apoio, null), skin: sk, arma: ar });
+    return projeto({ id: /^d[a-z0-9]{4,20}$/.test(o.id) ? o.id : novoId(), nome: N.nomeLimpo(o.nome) || "SEM NOME", modo: o.modo === "arma" ? "arma" : "skin", w, h: hh, d: o.d === 2 ? 2 : 1, cam: o.cam.slice(0, 8).map((c, i) => {
+      const L = Array.isArray(c.q) && c.q.length ? c.q : [c.px], q = [], fx = nq > 1 && c.fx ? 1 : 0; // arquivo da v29.68 tem só px
+      for (let f = 0; f < (fx ? 1 : nq); f++) q.push(Array.isArray(L[f]) ? unrle(L[f], w * hh) : f ? q[f - 1] : new Uint32Array(w * hh));
+      return new Cam(String(c.n || "Camada " + (i + 1)).slice(0, 24), q, { vis: c.vis ? 1 : 0, op: lim(c.op == null ? 4 : c.op | 0, 1, 4), tr: c.tr ? 1 : 0, fx });
+    }), nq, an: { ms: lim(an.ms | 0 || 120, N.LIM.ms[0], N.LIM.ms[1]), modo: N.MODOS.indexOf(an.modo) >= 0 ? an.modo : "sempre", t: Array.from({ length: nq }, (_, i) => lim((an.t || [])[i] | 0 || 1, 1, 9)) }, pega: pt(o.pega, [w >> 2, hh >> 1]), ponta: pt(o.ponta, [w - 1, hh >> 2]), apoio: pt(o.apoio, null), skin: sk, arma: ar });
   }
   const guardados = () => { try { const o = JSON.parse(localStorage.getItem(LS) || "{}"); return o && o.p ? o : { cur: "", p: {} }; } catch (e) { return { cur: "", p: {} }; } };
   let salvaT = 0;
@@ -50819,14 +50964,14 @@ const GRAN = window.GRAN = (() => {
   // id curto: começo do nome + sorteio, para dois nomes parecidos não baterem
   const idArma = (n) => "n" + slug(n).replace(/-/g, "").slice(0, 7) + Math.floor(Math.random() * 1679616).toString(36).padStart(4, "0");
 
-  const FERR = [["lapis", "L\xC1PIS", "B"], ["borracha", "BORRACHA", "E"], ["balde", "BALDE", "G"], ["gota", "CONTA-GOTAS", "I"], ["linha", "LINHA", "N"], ["ret", "RET\xC2NGULO", "R"], ["luz", "LUZ", "L"], ["sombra", "SOMBRA", "S"], ["troca", "TROCAR COR", "T"], ["sel", "SELECIONAR", "M"]];
+  const FERR = [["lapis", "L\xC1PIS", "B"], ["borracha", "BORRACHA", "E"], ["balde", "BALDE", "G"], ["gota", "CONTA-GOTAS", "I"], ["linha", "LINHA", "N"], ["ret", "RET\xC2NGULO", "R"], ["elipse", "ELIPSE", "C"], ["pont", "PONTILHADO", "D"], ["luz", "LUZ", "L"], ["sombra", "SOMBRA", "S"], ["troca", "TROCAR COR", "T"], ["sel", "SELECIONAR", "M"]];
   const MARCA = [["pega", "M\xC3O", "#8be04e"], ["apoio", "2\xAA M\xC3O", "#3ea6ff"], ["ponta", "PONTA", "#ff5a5a"]];
   function monta() {
     if (E) return;
     E = h("div", "hidden"); E.id = "arEst";
     E.innerHTML = '<div class="aeTop"><b>EST\xDADIO DE ARMAS</b><span class="aeNome"></span><span class="aeMsg" role="status"></span><button type="button" class="aeAj" title="Atalhos">?</button><button type="button" class="aeX">FECHAR</button></div>' +
       '<div class="aeAbas"><button type="button" data-a="meus">ABRIR</button><button type="button" data-a="desenho">DESENHAR</button><button type="button" data-a="sai">EXPORTAR</button></div>' +
-      '<div class="aeBody"><aside class="aeCol aeEsq"></aside><main class="aeCol aeMeio"><div class="aeFerr"></div><div class="aeTela"><div class="aePad"><canvas class="aeCv"></canvas></div></div><div class="aeAcoes"></div><div class="aeCor"></div></main><aside class="aeCol aeDir"></aside></div>' +
+      '<div class="aeBody"><aside class="aeCol aeEsq"></aside><main class="aeCol aeMeio"><div class="aeFerr"></div><div class="aeTela"><div class="aePad"><canvas class="aeCv"></canvas></div></div><div class="aeTempo"></div><div class="aeAcoes aeAc0"></div><div class="aeCor"></div></main><aside class="aeCol aeDir"></aside></div>' +
       '<input type="file" class="aeFile" accept="image/png,image/*,.json,application/json" multiple hidden>';
     document.body.append(E);
     cv = q(".aeCv"); cx = cv.getContext("2d"); cw = q(".aeTela");
@@ -50878,6 +51023,9 @@ const GRAN = window.GRAN = (() => {
       else if (k === "a") { sim(); fixa(); st.sel = { x: 0, y: 0, w: W(), h: H() }; st.ferr = "sel"; uiFerr(); desenha(); } else if (k === "d") { sim(); fixa(); st.sel = null; desenha(); } else if (k === "s") { sim(); st.sujo = 1; salvaLocal(); uiMeus(); diz("Guardado neste aparelho."); }
       return;
     }
+    if (k === "," || k === ".") return vaiQ(st.F + (k === "." ? 1 : -1));
+    if (k === "p") return toca(!st.toca);
+    if (k === "o") { st.ghost = st.ghost ? 0 : 1; desenha(); return uiTempo(); }
     if (TEC[k]) { fixa(); st.ferr = TEC[k]; uiFerr(); return desenha(); }
     if (e.key === "Escape") { sim(); if (st.solto) { st.solto.tirado ? volta0() : st.solto = null; return mudou(); } if (st.sel) { st.sel = null; return desenha(); } return fecha(); }
     if (e.key === "Enter") { sim(); return fixa(); }
@@ -50913,11 +51061,13 @@ const GRAN = window.GRAN = (() => {
       const i = Y * w + X;
       if (f === "borracha") px[i] = 0;
       else if (f === "lapis") px[i] = st.cor;
+      else if (f === "pont") { if ((X + Y) & 1) px[i] = st.cor; }
       else if (px[i] && !ar.feito.has(i)) { ar.feito.add(i); px[i] = tom(px[i], f === "luz" ? 1 : -1); }
     }));
   }
   function comeca(e) {
     const p = cel(e), dir = e.button === 2;
+    if (st.toca) toca(0);
     // marcas: arrastar o quadradinho colorido
     if (st.marcas && !dir) for (const [k] of MARCA) { const m = st.P[k]; if (m && Math.abs(m[0] - p[0]) <= (st.z < 9 ? 1 : 0) && Math.abs(m[1] - p[1]) <= (st.z < 9 ? 1 : 0) && st.ferr === "marca") { guarda(); ar = { marca: k }; return; } }
     if (st.ferr === "marca") { if (!dentro(p[0], p[1])) return; guarda(); ar = { marca: st.marca }; st.P[st.marca] = p; return mudou(); }
@@ -50927,16 +51077,16 @@ const GRAN = window.GRAN = (() => {
       const s = st.solto;
       if (s && p[0] >= s.x && p[1] >= s.y && p[0] < s.x + s.w && p[1] < s.y + s.h) { ar = { mv: [p[0] - s.x, p[1] - s.y] }; return; }
       if (s) { fixa(); st.sel = null; }
-      if (st.sel && naSel(p[0], p[1])) { levanta(); ar = { mv: [p[0] - st.solto.x, p[1] - st.solto.y] }; return mudou(); }
+      if (st.sel && naSel(p[0], p[1])) { if (!livre()) return; levanta(); ar = { mv: [p[0] - st.solto.x, p[1] - st.solto.y] }; return mudou(); }
       ar = { sel: p, p1: p }; st.sel = null; return desenha();
     }
     fixa();
-    if (!dentro(p[0], p[1]) && !/linha|ret/.test(f)) { if (!/lapis|borracha|luz|sombra/.test(f)) return; }
-    if (!cam().vis) return diz("A camada est\xE1 escondida: mostre antes de desenhar.", 1);
+    if (!dentro(p[0], p[1]) && !/linha|ret|elipse/.test(f)) { if (!/lapis|pont|borracha|luz|sombra/.test(f)) return; }
+    if (!livre()) return;
     guarda();
     if (f === "balde") { balde(p); return mudou(); }
-    if (f === "troca") { const c = dentro(p[0], p[1]) && cam().px[p[1] * W() + p[0]]; if (c) { const px = cam().px; for (let i = 0; i < px.length; i++) if (px[i] === c && naSel(i % W(), Math.floor(i / W()))) px[i] = st.cor; } return mudou(); }
-    ar = { ferr: f, ult: p, p0: p, feito: new Set(), base: /linha|ret/.test(f) ? cam().px.slice() : null };
+    if (f === "troca") { const c = dentro(p[0], p[1]) && cam().px[p[1] * W() + p[0]]; if (c) cadaQ(() => { const px = cam().px; for (let i = 0; i < px.length; i++) if (px[i] === c && naSel(i % W(), Math.floor(i / W()))) px[i] = st.cor; }); return mudou(1); }
+    ar = { ferr: f, ult: p, p0: p, feito: new Set(), base: /linha|ret|elipse/.test(f) ? cam().px.slice() : null };
     move(e);
   }
   function move(e) {
@@ -50949,7 +51099,10 @@ const GRAN = window.GRAN = (() => {
       cam().px.set(ar.base);
       const c = e.button === 2 ? 0 : st.cor;
       if (ar.ferr === "linha") reta(ar.p0, p, (x, y) => pincel(x, y, (X, Y) => bota(X, Y, c)));
-      else for (let y = Math.min(p[1], ar.p0[1]); y <= Math.max(p[1], ar.p0[1]); y++) for (let x = Math.min(p[0], ar.p0[0]); x <= Math.max(p[0], ar.p0[0]); x++) bota(x, y, c);
+      else if (ar.ferr === "elipse") {
+        const x0 = Math.min(p[0], ar.p0[0]), y0 = Math.min(p[1], ar.p0[1]), a = (Math.abs(p[0] - ar.p0[0]) + 1) / 2, b = (Math.abs(p[1] - ar.p0[1]) + 1) / 2;
+        for (let y = 0; y < b * 2; y++) for (let x = 0; x < a * 2; x++) if (((x + 0.5 - a) / a) ** 2 + ((y + 0.5 - b) / b) ** 2 <= 1) bota(x0 + x, y0 + y, c);
+      } else for (let y = Math.min(p[1], ar.p0[1]); y <= Math.max(p[1], ar.p0[1]); y++) for (let x = Math.min(p[0], ar.p0[0]); x <= Math.max(p[0], ar.p0[0]); x++) bota(x, y, c);
       return mudou();
     }
     traco(ar.ult, p); ar.ult = p; mudou();
@@ -50967,6 +51120,15 @@ const GRAN = window.GRAN = (() => {
     if (de === st.cor) return;
     while (F.length) { const [x, y] = F.pop(); if (!dentro(x, y) || !naSel(x, y) || px[y * w + x] !== de) continue; px[y * w + x] = st.cor; F.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
   }
+  // camada escondida ou trancada não muda
+  function livre() { if (!cam().vis) return diz("A camada est\xE1 escondida: mostre antes de desenhar.", 1), false; if (cam().tr) return diz("A camada est\xE1 trancada: toque em TRANCADA para soltar.", 1), false; return true; }
+  /** Faz a mudança no quadro aberto ou, com TODOS OS QUADROS ligado, em cada um deles. Chamar depois de guarda(). */
+  function cadaQ(fn) {
+    if (!st.todos || NQ() < 2 || cam().fx) return fn();
+    const f0 = st.F;
+    for (st.F = 0; st.F < NQ(); st.F++) { cam().px = cam().px.slice(); fn(); }
+    st.F = f0;
+  }
   // ---------- seleção ----------
   function recorta(s) { const px = new Uint32Array(s.w * s.h); for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) px[j * s.w + i] = cam().px[(s.y + j) * W() + s.x + i]; return px; }
   function limpaSel() { const px = cam().px; for (let i = 0; i < px.length; i++) if (naSel(i % W(), Math.floor(i / W()))) px[i] = 0; }
@@ -50976,39 +51138,39 @@ const GRAN = window.GRAN = (() => {
     if (st.solto) { st.clip = Object.assign({}, st.solto); if (corta) st.solto = null; diz("Copiado."); return mudou(); }
     const s = st.sel || { x: 0, y: 0, w: W(), h: H() };
     st.clip = Object.assign({}, s, { px: recorta(s) });
-    if (corta) { guarda(); limpaSel(); mudou(1); }
+    if (corta && livre()) { guarda(); limpaSel(); mudou(1); }
     diz(corta ? "Recortado." : "Copiado.");
   }
   function solta(px, w, hh, x, y) { fixa(); st.sel = null; st.solto = { px, w, h: hh, x: x == null ? (W() - w) >> 1 : x, y: y == null ? (H() - hh) >> 1 : y }; st.ferr = "sel"; uiFerr(); mudou(); diz("Arraste para o lugar. Enter ou FIXAR prende."); }
   function colar() { const c = st.clip; if (!c) return diz("Nada copiado ainda.", 1); solta(c.px.slice(), c.w, c.h, lim(c.x, 0, W() - 1), lim(c.y, 0, H() - 1)); }
-  function apagaSel() { if (!st.sel) return; guarda(); limpaSel(); mudou(1); }
-  function desloca(dx, dy) { guarda(); if (st.sel) { levanta(); st.undo.pop(); st.solto.x += dx; st.solto.y += dy; return mudou(); } const a = cam().px, b = new Uint32Array(a.length); for (let y = 0; y < H(); y++) for (let x = 0; x < W(); x++) if (dentro(x - dx, y - dy)) b[y * W() + x] = a[(y - dy) * W() + x - dx]; cam().px = b; mudou(1); }
+  function apagaSel() { if (!st.sel || !livre()) return; guarda(); cadaQ(limpaSel); mudou(1); }
+  function desloca(dx, dy) { if (!livre()) return; guarda(); if (st.sel) { levanta(); st.undo.pop(); st.solto.x += dx; st.solto.y += dy; return mudou(); } cadaQ(() => { const a = cam().px, b = new Uint32Array(a.length); for (let y = 0; y < H(); y++) for (let x = 0; x < W(); x++) if (dentro(x - dx, y - dy)) b[y * W() + x] = a[(y - dy) * W() + x - dx]; cam().px = b; }); mudou(1); }
   // vira ou gira o que está solto, o selecionado ou o desenho todo (com as marcas)
   function transforma(tipo) {
     const f = (px, w, hh) => { const g = tipo === "gira", nw = g ? hh : w, nh = g ? w : hh, o = new Uint32Array(px.length); for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const [X, Y] = tipo === "h" ? [w - 1 - x, y] : tipo === "v" ? [x, hh - 1 - y] : [hh - 1 - y, x]; o[Y * nw + X] = px[y * w + x]; } return [o, nw, nh]; };
-    if (st.sel) levanta();
+    if (st.sel) { if (!livre()) return; levanta(); }
     if (st.solto) { const s = st.solto; [s.px, s.w, s.h] = f(s.px, s.w, s.h); return mudou(); }
     if (tipo === "gira" && (H() > N.LIM.w || W() > N.LIM.h)) return diz("Largo demais para girar: selecione s\xF3 a parte.", 1);
     guarda();
     const w = W(), hh = H(), p = (m) => m && (tipo === "h" ? [w - 1 - m[0], m[1]] : tipo === "v" ? [m[0], hh - 1 - m[1]] : [hh - 1 - m[1], m[0]]);
-    st.P.cam.forEach((c) => { c.px = f(c.px, w, hh)[0]; });
+    st.P.cam.forEach((c) => { c.q = c.q.map((px) => f(px, w, hh)[0]); }); // as marcas são uma só: o desenho vira em todos os quadros
     if (tipo === "gira") { st.P.w = hh; st.P.h = w; }
     for (const [k] of MARCA) st.P[k] = p(st.P[k]);
     cabe(1); mudou(1);
   }
   // contorno de 1 pixel em volta da silhueta
   function contorno() {
-    fixa(); guarda();
-    const a = junto(), w = W(), k = deHex("#050403"), px = cam().px;
+    fixa(); if (!livre()) return; guarda();
     let n = 0;
-    for (let y = 0; y < H(); y++) for (let x = 0; x < w; x++) { if (a[y * w + x]) continue; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = dentro(x + i, y + j) && a[(y + j) * w + x + i]; if (c && c !== k) { px[y * w + x] = k; n++; break; } } }
+    cadaQ(() => { const a = junto(), w = W(), k = deHex("#050403"), px = cam().px;
+    for (let y = 0; y < H(); y++) for (let x = 0; x < w; x++) { if (a[y * w + x]) continue; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = dentro(x + i, y + j) && a[(y + j) * w + x + i]; if (c && c !== k) { px[y * w + x] = k; n++; break; } } } });
     mudou(1); diz(n ? "Contorno posto." : "J\xE1 tem contorno em volta.");
   }
   function redimensiona(w, hh) {
     w = lim(w | 0, 8, N.LIM.w); hh = lim(hh | 0, 8, N.LIM.h);
     fixa(); guarda();
     const ox = (w - W()) >> 1, oy = (hh - H()) >> 1, W0 = W(), H0 = H();
-    st.P.cam.forEach((c) => { const o = new Uint32Array(w * hh); for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const X = x + ox, Y = y + oy; if (X >= 0 && Y >= 0 && X < w && Y < hh) o[Y * w + X] = c.px[y * W0 + x]; } c.px = o; });
+    st.P.cam.forEach((c) => { c.q = c.q.map((px) => { const o = new Uint32Array(w * hh); for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const X = x + ox, Y = y + oy; if (X >= 0 && Y >= 0 && X < w && Y < hh) o[Y * w + X] = px[y * W0 + x]; } return o; }); });
     st.P.w = w; st.P.h = hh;
     for (const [k] of MARCA) if (st.P[k]) st.P[k] = [lim(st.P[k][0] + ox, 0, w - 1), lim(st.P[k][1] + oy, 0, hh - 1)];
     st.sel = null; cabe(1); mudou(1);
@@ -51021,16 +51183,132 @@ const GRAN = window.GRAN = (() => {
     x.imageSmoothingEnabled = false;
     for (let j = 0; j < hh; j++) for (let i = 0; i < w; i++) { x.fillStyle = (i + j) & 1 ? "#4b525c" : "#535b66"; x.fillRect(i * z, j * z, z, z); }
     if (st.fant && ARM.corta(st.fant + ".padrao")) { const c = ARM.corta(st.fant + ".padrao"), d = st.P.d, g = ARM.pts[st.fant + ".padrao"].grip; x.globalAlpha = 0.35; x.drawImage(c, (st.P.pega[0] - g[0] * d) * z, (st.P.pega[1] - g[1] * d) * z, c.width * d * z, c.height * d * z); x.globalAlpha = 1; }
-    x.drawImage(pinta(junto(), w, hh), 0, 0, w * z, hh * z);
+    const f = st.toca ? Math.min(st.vF, NQ() - 1) : st.F, vis = () => x.drawImage(pinta(junto(0, f), w, hh), 0, 0, w * z, hh * z);
+    if (st.gF) vis();
+    // ghost: quanto mais longe do quadro aberto, mais fraco
+    if (st.ghost && !st.toca) for (const [n, s, cor] of [[st.gA, -1, "#ff4a4a"], [st.gD, 1, "#4a9bff"]]) for (let k = n; k > 0; k--) {
+      const g = f + s * k;
+      if (g < 0 || g >= NQ()) continue;
+      const c = pinta(junto(0, g), w, hh), y = c.getContext("2d");
+      y.globalCompositeOperation = "source-atop"; y.globalAlpha = 0.55; y.fillStyle = cor; y.fillRect(0, 0, w, hh);
+      x.globalAlpha = 0.5 / k; x.drawImage(c, 0, 0, w * z, hh * z); x.globalAlpha = 1;
+    }
+    if (!st.gF) vis();
     if (st.grade && z >= 6) { x.fillStyle = "rgba(0,0,0,.16)"; for (let i = 1; i < w; i++) x.fillRect(i * z, 0, 1, hh * z); for (let j = 1; j < hh; j++) x.fillRect(0, j * z, w * z, 1); x.fillStyle = "rgba(0,0,0,.28)"; for (let i = 8; i < w; i += 8) x.fillRect(i * z, 0, 1, hh * z); for (let j = 8; j < hh; j += 8) x.fillRect(0, j * z, w * z, 1); }
-    if (st.marcas) for (const [k, , cor] of MARCA) { const m = st.P[k]; if (!m) continue; x.strokeStyle = "#000"; x.lineWidth = 4; x.strokeRect(m[0] * z + 1, m[1] * z + 1, z - 2, z - 2); x.strokeStyle = cor; x.lineWidth = 2; x.strokeRect(m[0] * z + 1, m[1] * z + 1, z - 2, z - 2); }
+    if (st.marcas && !st.toca) for (const [k, , cor] of MARCA) { const m = st.P[k]; if (!m) continue; x.strokeStyle = "#000"; x.lineWidth = 4; x.strokeRect(m[0] * z + 1, m[1] * z + 1, z - 2, z - 2); x.strokeStyle = cor; x.lineWidth = 2; x.strokeRect(m[0] * z + 1, m[1] * z + 1, z - 2, z - 2); }
     const caixa = (s, c) => { x.setLineDash([4, 3]); x.lineWidth = 1.5; x.strokeStyle = "#000"; x.strokeRect(s.x * z + 1, s.y * z + 1, s.w * z - 2, s.h * z - 2); x.strokeStyle = c; x.lineDashOffset = 3.5; x.strokeRect(s.x * z + 1, s.y * z + 1, s.w * z - 2, s.h * z - 2); x.lineDashOffset = 0; x.setLineDash([]); };
     if (ar && ar.sel) caixa({ x: Math.min(ar.sel[0], ar.p1[0]), y: Math.min(ar.sel[1], ar.p1[1]), w: Math.abs(ar.sel[0] - ar.p1[0]) + 1, h: Math.abs(ar.sel[1] - ar.p1[1]) + 1 }, "#fff");
     else if (st.solto) caixa(st.solto, "#8be04e"); else if (st.sel) caixa(st.sel, "#fff");
-    if (st.hov && !ar) { const s = /lapis|borracha|luz|sombra|linha/.test(st.ferr) ? st.tam : 1, o = (s - 1) >> 1; x.strokeStyle = "#fff"; x.lineWidth = 1; x.strokeRect((st.hov[0] - o) * z + 0.5, (st.hov[1] - o) * z + 0.5, s * z - 1, s * z - 1); }
+    if (st.hov && !ar && !st.toca) { const s = /lapis|pont|borracha|luz|sombra|linha/.test(st.ferr) ? st.tam : 1, o = (s - 1) >> 1; x.strokeStyle = "#fff"; x.lineWidth = 1; x.strokeRect((st.hov[0] - o) * z + 0.5, (st.hov[1] - o) * z + 0.5, s * z - 1, s * z - 1); }
   }
   let miT = 0;
-  function mudou(fim) { desenha(); st.previa = null; sujou(); if (fim) { clearTimeout(miT); miT = setTimeout(() => { uiCamadas(); uiUsadas(); uiTamanho(); }, 60); } }
+  function mudou(fim) { desenha(); st.previa = null; sujou(); if (fim) { clearTimeout(miT); miT = setTimeout(() => { uiCamadas(); uiUsadas(); uiTamanho(); uiTempo(); }, 60); } }
+
+  // ---------- animação: quadros ----------
+  /** Abre um quadro (dá a volta nas pontas). */
+  function vaiQ(f) { if (st.toca) toca(0); fixa(); st.F = (f + NQ()) % NQ(); desenha(); uiCamadas(); uiUsadas(); uiTempo(); }
+  function maisQ(vazio) {
+    if (NQ() >= N.LIM.quadros) return diz("No m\xE1ximo " + N.LIM.quadros + " quadros.", 1);
+    if (st.toca) toca(0);
+    fixa(); guarda();
+    for (const c of st.P.cam) if (!c.fx) c.q.splice(st.F + 1, 0, vazio ? new Uint32Array(W() * H()) : c.px.slice());
+    st.P.an.t.splice(st.F + 1, 0, 1); st.P.nq++; st.F++; mudou(1);
+    if (NQ() === 2) diz("Quadro 2 criado. Mude alguma coisa nele e aperte TOCAR.");
+  }
+  function tiraQ() {
+    if (NQ() < 2) return diz("Este \xE9 o \xFAnico quadro.", 1);
+    if (st.toca) toca(0);
+    fixa(); guarda();
+    for (const c of st.P.cam) if (!c.fx) c.q.splice(st.F, 1);
+    st.P.an.t.splice(st.F, 1); st.P.nq--; st.F = Math.min(st.F, NQ() - 1);
+    if (NQ() < 2) st.P.cam.forEach((c) => { c.fx = 0; });
+    mudou(1);
+  }
+  function moveQ(d) {
+    const a = st.F, b = a + d;
+    if (b < 0 || b >= NQ()) return;
+    if (st.toca) toca(0);
+    fixa(); guarda();
+    for (const L of st.P.cam.filter((c) => !c.fx).map((c) => c.q).concat([st.P.an.t])) [L[a], L[b]] = [L[b], L[a]];
+    st.F = b; mudou(1);
+  }
+  let t0 = 0;
+  function toca(on) {
+    if (on && NQ() < 2) return diz("Crie outro quadro com + QUADRO, ou use uma ANIMA\xC7\xC3O PRONTA.", 1);
+    fixa(); st.toca = on ? 1 : 0; t0 = performance.now(); st.vF = st.F; desenha(); uiTempo();
+  }
+  function passo(t) {
+    const an = st.P.an, n = NQ(), seq = Array.from({ length: n }, (_, i) => i);
+    if (an.modo === "vaivem") for (let i = n - 2; i > 0; i--) seq.push(i);
+    let tot = 0; const fim = seq.map((i) => tot += an.ms * an.t[i]), f = N.quadroEm({ seq, fim, total: tot }, t - t0);
+    if (f === st.vF) return;
+    st.vF = f; desenha();
+    E.querySelectorAll(".aeQd").forEach((b, i) => b.classList.toggle("on", i === f));
+  }
+  const MODO = () => branca() ? [["sempre", "SEMPRE"], ["vaivem", "VAI E VOLTA"], ["tiro", "S\xD3 NO GOLPE"]] : [["sempre", "SEMPRE"], ["vaivem", "VAI E VOLTA"], ["tiro", "QUANDO ATIRA"], ["recarga", "QUANDO RECARREGA"]];
+  function uiTempo() {
+    const B = E && q(".aeTempo");
+    if (!B) return;
+    B.classList.toggle("fora", !st.tempo);
+    const antes = B.querySelector(".aeQs"), rol = antes ? antes.scrollLeft : 0, an = st.P.an;
+    if (B.contains(document.activeElement) && document.activeElement.type === "range") return pintaQs();
+    B.innerHTML = "";
+    if (!st.tempo) return;
+    const L = h("div", "aeQs"), C = h("div", "aeAcoes"), g = (...b) => { const d = h("span", "aeGr"); d.append(...b); C.append(d); };
+    g(bot(st.toca ? "PARAR" : "TOCAR", () => toca(!st.toca), st.toca ? "on" : "go", "P"), bot("+ QUADRO", () => maisQ(0), "", "Copia o quadro aberto para o seguinte"), bot("+ VAZIO", () => maisQ(1)), bot("APAGAR QUADRO", tiraQ));
+    if (NQ() > 1) {
+      g(bot("\u25C0", () => moveQ(-1), "", "Mover o quadro para antes"), bot("\u25B6", () => moveQ(1), "", "Mover o quadro para depois"), bot("DURA " + an.t[st.F] + "x", () => { guarda(); an.t[st.F] = an.t[st.F] % 9 + 1; mudou(1); }, an.t[st.F] > 1 ? "on" : "", "Quanto tempo este quadro fica na tela"));
+      const m = h("select"); MODO().forEach(([k, n]) => { const o = h("option", "", n); o.value = k; m.append(o); }); m.value = an.modo === "recarga" && branca() ? "tiro" : an.modo; m.setAttribute("aria-label", "Quando a anima\xE7\xE3o toca"); m.onchange = () => { guarda(); st.P.an.modo = m.value; m.blur(); mudou(1); };
+      const v = h("input"), r = h("small", "", Math.round(1000 / an.ms) + " por segundo"); v.type = "range"; v.min = 1; v.max = 20; v.value = Math.round(1000 / an.ms); v.title = "Velocidade"; v.setAttribute("aria-label", "Quadros por segundo"); v.oninput = () => { st.P.an.ms = lim(Math.round(1000 / v.value), N.LIM.ms[0], N.LIM.ms[1]); r.textContent = v.value + " por segundo"; st.previa = null; sujou(); }; v.onchange = () => v.blur();
+      g(m, v, r);
+      g(bot("GHOST", () => { st.ghost = st.ghost ? 0 : 1; desenha(); uiTempo(); }, st.ghost ? "on" : "", "Mostra os quadros vizinhos transparentes (O)"));
+      if (st.ghost) g(bot("ANTES " + st.gA, () => { st.gA = (st.gA + 1) % 4; desenha(); uiTempo(); }, "gA", "Quantos quadros de antes (vermelho)"), bot("DEPOIS " + st.gD, () => { st.gD = (st.gD + 1) % 4; desenha(); uiTempo(); }, "gD", "Quantos quadros de depois (azul)"), bot(st.gF ? "NA FRENTE" : "ATR\xC1S", () => { st.gF = st.gF ? 0 : 1; desenha(); uiTempo(); }, "", "Ghost na frente ou atr\xE1s do desenho"));
+      g(bot("MEXER EM TODOS", () => { st.todos = st.todos ? 0 : 1; uiTempo(); }, st.todos ? "on" : "", "Trocar cor, contorno, pintura r\xE1pida, empurrar com as setas e apagar sele\xE7\xE3o valem em todos os quadros"));
+    }
+    B.append(L, C); pintaQs(); L.scrollLeft = rol;
+    if (st.tinhaQ !== NQ() > 1) { st.tinhaQ = NQ() > 1; cabe(1); desenha(); } // a linha do tempo cresceu ou encolheu
+    const on = L.children[st.F]; if (on && (on.offsetLeft + on.offsetWidth > L.scrollLeft + L.clientWidth || on.offsetLeft < L.scrollLeft)) L.scrollLeft = on.offsetLeft - 20;
+  }
+  function pintaQs() {
+    const L = q(".aeQs"); if (!L) return;
+    L.innerHTML = "";
+    for (let f = 0; f < NQ(); f++) { const b = bot("", () => vaiQ(f), "aeQd" + (f === (st.toca ? st.vF : st.F) ? " on" : ""), "Quadro " + (f + 1)); b.append(mini(pinta(junto(0, f), W(), H()), 84, 34), h("small", "", (f + 1) + (st.P.an.t[f] > 1 ? " \xB7 " + st.P.an.t[f] + "x" : ""))); L.append(b); }
+  }
+
+  // ---------- animação pronta: cria uma camada com o efeito; com seleção, só mexe dentro dela ----------
+  const semente = (x, y, k) => { let v = Math.imul(x * 73 + y * 179 + k * 283 + 11, 2654435761) >>> 0; v ^= v >>> 15; return (Math.imul(v, 2246822519) >>> 0) / 4294967296; };
+  const claro = (c) => ((c >> 16 & 255) * 0.299 + (c >> 8 & 255) * 0.587 + (c & 255) * 0.114) / 255;
+  const PRONTAS = {
+    brilho: { n: "BRILHO QUE PASSA", q: 8, ms: 70, modo: "sempre", t: [9, 1, 1, 1, 1, 1, 1, 1], f: (c, x, y, k, B) => { if (!k || claro(c) < 0.09) return 0; const d = Math.abs(x + (B.y1 - y) * 0.6 - B.x0 + 4 - (k - 0.5) / 7 * (B.x1 - B.x0 + (B.y1 - B.y0) * 0.6 + 8)); return d < 1.6 ? tom(c, 4) : d < 3.4 ? tom(c, 2) : 0; } },
+    cores: { n: "ARCO-\xCDRIS", q: 8, ms: 110, modo: "sempre", f: (c, x, y, k, B, n) => { const v = hsv(c)[2]; /* 12 cores x 4 tons: cabe na paleta */ return claro(c) < 0.09 ? 0 : deHsv(Math.round((x * 7 + y * 4 - k * 360 / n) / 30) * 30, 0.72, Math.min(1, Math.ceil(v * 4) / 4 * 0.85 + 0.15)); } },
+    pulsar: { n: "PULSAR", q: 4, ms: 130, modo: "vaivem", f: (c, x, y, k) => k && claro(c) >= 0.09 ? tom(c, k) : 0 },
+    faisca: { n: "FA\xCDSCAS", q: 6, ms: 110, modo: "sempre", f: (c, x, y, k, B, n) => { const v = semente(x, y, 1); if (v > 0.035 || claro(c) < 0.09) return 0; const fase = (Math.floor(semente(x, y, 2) * n) - k + n) % n; return fase === 0 ? 0x1ffffff : fase === 1 ? 0x1ffe9a0 : 0; } },
+    energia: { n: "ENERGIA CORRENDO", q: 6, ms: 80, modo: "sempre", f: (c, x, y, k, B, n) => { if (claro(c) < 0.09) return 0; const d = (((x - B.x0) - k * 12 / n) % 12 + 12) % 12, [kk, s] = hsv(st.cor); return d < 2 ? tom(st.cor, 2) : d < 5 ? deHsv(kk, s, Math.max(0.35, hsv(c)[2])) : 0; } }
+  };
+  function pronta(id) {
+    const E0 = PRONTAS[id], P = st.P;
+    if (P.cam.length >= 8) return diz("No m\xE1ximo 8 camadas: junte ou apague uma.", 1);
+    if (st.toca) toca(0);
+    fixa();
+    if (!junto(0, 0).some((c) => c)) return diz("Desenhe a arma primeiro.", 1);
+    guarda();
+    if (NQ() < 2) { // o desenho fica parado em todos os quadros e só a camada do efeito anda
+      P.nq = E0.q; P.an = { ms: E0.ms, modo: E0.modo, t: (E0.t || Array(E0.q).fill(1)).slice() };
+      P.cam.forEach((c) => { c.fx = 1; });
+    }
+    const n = NQ(), w = W(), S0 = st.sel, B = { x0: w, y0: H(), x1: 0, y1: 0 }, bases = Array.from({ length: n }, (_, f) => junto(0, f));
+    for (const b of bases) b.forEach((c, i) => { const x = i % w, y = Math.floor(i / w); if (c && naSel(x, y)) { B.x0 = Math.min(B.x0, x); B.x1 = Math.max(B.x1, x); B.y0 = Math.min(B.y0, y); B.y1 = Math.max(B.y1, y); } });
+    const q0 = bases.map((b, f) => b.map((c, i) => c && naSel(i % w, Math.floor(i / w)) ? E0.f(c, i % w, Math.floor(i / w), f * E0.q / n | 0, B, E0.q) : 0));
+    P.cam.push(camNova(E0.n, q0)); st.L = P.cam.length - 1; st.tempo = 1;
+    mudou(1); uiFerr(); cabe(1); toca(1);
+    diz(S0 ? "Pronto, s\xF3 na parte selecionada. DESFAZER volta." : "Pronto numa camada nova. Selecione uma parte antes para animar s\xF3 ela.");
+  }
+  function uiProntas() {
+    const B = q(".aeProntas"); if (!B) return;
+    B.innerHTML = "";
+    const g = h("div", "aeBts"); for (const k in PRONTAS) g.append(bot(PRONTAS[k].n, () => { pronta(k); if (innerWidth <= 900 || innerHeight <= 500) aba("desenho"); })); B.append(g);
+    B.append(h("p", "aeNota", "Entra numa camada nova: d\xE1 para retocar quadro por quadro. ENERGIA usa a cor escolhida."), bot("ABRIR FOLHA DE QUADROS (PNG)", janFolha));
+  }
 
   // ---------- prévia: o personagem de verdade segurando a arma ----------
   let raf = 0;
@@ -51040,6 +51318,7 @@ const GRAN = window.GRAN = (() => {
     raf = requestAnimationFrame(previa);
     if (t - (previa.t || 0) < 33) return;
     previa.t = t;
+    if (st.toca) passo(t);
     if (!pv || !pv.isConnected || pv.offsetWidth < 10) return;
     try {
       if (!st.previa) {
@@ -51050,15 +51329,16 @@ const GRAN = window.GRAN = (() => {
           N.tira(PV);
           const o = N.limpaArma({ id: "nprev", nome: "PREVIA", tipo: ar0.tipo, modelo: ar0.modelo, n: ar0.n, arte: a });
           o.id = PV; N.poe(o); if (WEAP[PV]) WEAP[PV].cat = "fora"; if (MELEE[PV]) MELEE[PV].fora = 1;
-          st.previa = { branca: ar0.tipo === "branca", kind: WEAP[PV] && WEAP[PV].kind, time: MELEE[PV] && MELEE[PV].time, rate: WEAP[PV] && WEAP[PV].rate };
+          st.previa = { branca: ar0.tipo === "branca", kind: WEAP[PV] && WEAP[PV].kind, time: MELEE[PV] && MELEE[PV].time, rate: WEAP[PV] && WEAP[PV].rate, rel: WEAP[PV] && WEAP[PV].rel, an: a.anim && (GUNS[PV] ? GUNS[PV].img : MELEE[PV].mao.im).__an };
         }
       }
       const x = pv.getContext("2d"), w = pv.width, hh = pv.height, p = st.previa, s = t / 1000;
       x.imageSmoothingEnabled = false;
       x.fillStyle = "#39404a"; x.fillRect(0, 0, w, hh); x.fillStyle = "#2a2f37"; x.fillRect(0, hh - 8, w, 8);
       if (p.vazio) return;
-      const c = Math.max(0.9, (p.time || 0.4) + 0.6), f = s % c, tiro = Math.max(0.35, p.rate || 0.3), g = s % tiro;
-      const j = { x: 34, y: hh - 8, gy: hh - 8, vx: 0, vy: 0, onGround: true, face: 1, aim: p.branca ? 0 : p.kind === "pistol" ? 0.1 : 0.04, anim: "Idle", at: s * 7, ws: [null, { id: p.branca ? "pistol" : PV, mag: 1, res: 0, rk: "blue" }], cur: p.branca ? 2 : 1, melee: PV, melT: p.branca && f < p.time ? p.time - f : 0, melMax: p.time || 1, relT: 0, swapT: 0, kick: !p.branca && g < 0.08 ? 2 : 0, flashT: 0, land: 0, dead: false, hurtT: 0, armor: 0, maxArmor: 100, preview: 1, perks: {}, nades: {} };
+      const c = Math.max(0.9, (p.time || 0.4) + 0.6), f = s % c, tiro = Math.max(0.35, p.rate || 0.3, p.an && p.an.modo === "tiro" ? p.an.total / 1000 + 0.4 : 0), g = s % tiro;
+      const rm = Math.max(0.6, p.rel || 1), rg = p.an && p.an.modo === "recarga" ? s % (rm + 0.8) : -1, relT = rg >= 0 && rg < rm ? rm - rg : 0;
+      const j = { x: 34, y: hh - 8, gy: hh - 8, vx: 0, vy: 0, onGround: true, face: 1, aim: p.branca ? 0 : p.kind === "pistol" ? 0.1 : 0.04, anim: "Idle", at: s * 7, ws: [null, { id: p.branca ? "pistol" : PV, mag: 1, res: 0, rk: "blue" }], cur: p.branca ? 2 : 1, melee: PV, melT: p.branca && f < p.time ? p.time - f : 0, melMax: p.time || 1, relT, relMax: rm, aniT: g * 1000, swapT: 0, kick: !p.branca && !relT && g < 0.08 ? 2 : 0, flashT: 0, land: 0, dead: false, hurtT: 0, armor: 0, maxArmor: 100, preview: 1, perks: {}, nades: {} };
       drawPlayer(x, j);
     } catch (e) { if (!previa.erro) { previa.erro = 1; console.warn("est\xFAdio de armas: pr\xE9via", e); } }
   }
@@ -51070,13 +51350,17 @@ const GRAN = window.GRAN = (() => {
     for (const [k, n, t] of FERR) F.append(bot(n, () => { fixa(); st.ferr = k; uiFerr(); desenha(); }, st.ferr === k ? "on" : "", n + " (" + t + ")"));
     F.append(h("i"));
     for (const [k, n, c] of MARCA) { if (k === "apoio" && st.P.modo === "arma" && st.P.arma.tipo === "branca") continue; const b = bot(n, () => { fixa(); if (k === "apoio" && st.ferr === "marca" && st.marca === k && st.P.apoio) { guarda(); st.P.apoio = null; mudou(1); diz("Sem segunda m\xE3o: a arma \xE9 segurada com uma s\xF3."); st.ferr = "lapis"; return uiFerr(); } st.ferr = "marca"; st.marca = k; st.marcas = 1; uiFerr(); desenha(); diz({ pega: "Toque onde a m\xE3o segura.", apoio: "Toque onde a segunda m\xE3o apoia. Toque no bot\xE3o de novo para tirar.", ponta: "Toque na boca do cano (ou na ponta da l\xE2mina)." }[k]); }, "marca" + (st.ferr === "marca" && st.marca === k ? " on" : "")); b.style.setProperty("--m", c); F.append(b); }
-    const A = q(".aeAcoes"); A.innerHTML = "";
+    const A = q(".aeAc0"); A.innerHTML = "";
     const g = (...b) => { const d = h("span", "aeGr"); d.append(...b); A.append(d); };
     g(bot("DESFAZER", () => volta(st.undo, st.redo), "", "Ctrl+Z"), bot("REFAZER", () => volta(st.redo, st.undo), "", "Ctrl+Y"));
-    if (/lapis|borracha|linha|luz|sombra/.test(st.ferr)) g(...[1, 2, 3, 4].map((s) => bot(s + "px", () => { st.tam = s; uiFerr(); }, st.tam === s ? "on" : "", "Tamanho do pincel")));
+    if (/lapis|pont|borracha|linha|luz|sombra/.test(st.ferr)) g(...[1, 2, 3, 4].map((s) => bot(s + "px", () => { st.tam = s; uiFerr(); }, st.tam === s ? "on" : "", "Tamanho do pincel")));
     if (st.ferr === "sel") g(bot("COPIAR", () => copia(0)), bot("COLAR", colar), bot("FIXAR", fixa), bot("APAGAR", () => { if (st.solto) { st.solto = null; mudou(1); } else apagaSel(); }));
     g(bot("ESPELHAR", () => transforma("h")), bot("VIRAR", () => transforma("v")), bot("GIRAR", () => transforma("gira")), bot("CONTORNO", contorno, "", "P\xF5e a linha preta em volta"));
     g(bot("\u2212", () => zoom(-1), "", "Diminuir zoom"), bot("+", () => zoom(1), "", "Aumentar zoom"), bot("CABER", () => { cabe(1); desenha(); }), bot("GRADE", () => { st.grade = !st.grade; uiFerr(); desenha(); }, st.grade ? "on" : ""));
+    g(bot("ANIMAR", () => { st.tempo = st.tempo ? 0 : 1; if (st.toca) toca(0); uiFerr(); uiTempo(); cabe(1); desenha(); }, st.tempo ? "on" : "", "Quadros da anima\xE7\xE3o"));
+    const mo = st.P.modo === "skin" ? st.P.skin.alvo : st.P.arma.modelo;
+    if (!branca() && ARM.q[mo + ".padrao"]) g(bot("GHOST DA ORIGINAL", () => { st.fant = st.fant ? "" : mo; uiFerr(); desenha(); }, st.fant ? "on" : "", "A arma do jogo transparente atr\xE1s, encaixada pela marca M\xC3O"));
+    if (st.fant && st.fant !== mo) st.fant = branca() ? "" : mo;
   }
   function uiCor() {
     const C = q(".aeCor"); C.innerHTML = "";
@@ -51094,7 +51378,7 @@ const GRAN = window.GRAN = (() => {
     C.append(L1, L2);
     tons(); uiUsadas(); marcaCor();
   }
-  function am(c, dica) { const b = bot("", () => { st.cor = c; if (!/lapis|balde|linha|ret|troca/.test(st.ferr)) { fixa(); st.ferr = "lapis"; uiFerr(); } uiCor(); }, "aeAm", dica + " " + praHex(c)); b.dataset.c = c; b.style.background = praHex(c); return b; }
+  function am(c, dica) { const b = bot("", () => { st.cor = c; if (!/lapis|pont|balde|linha|ret|elipse|troca/.test(st.ferr)) { fixa(); st.ferr = "lapis"; uiFerr(); } uiCor(); }, "aeAm", dica + " " + praHex(c)); b.dataset.c = c; b.style.background = praHex(c); return b; }
   const marcaCor = () => E.querySelectorAll(".aeAm").forEach((b) => b.classList.toggle("on", +b.dataset.c === st.cor));
   function uiUsadas() { const U = q(".aeUsadas"); if (!U) return; const n = new Map(); for (const c of junto(1)) if (c) n.set(c, (n.get(c) || 0) + 1); U.innerHTML = ""; [...n].sort((a, b) => hsv(a[0])[2] - hsv(b[0])[2]).slice(0, 40).forEach((e) => U.append(am(e[0], "usada " + e[1] + "x"))); marcaCor(); }
 
@@ -51107,10 +51391,11 @@ const GRAN = window.GRAN = (() => {
     L.append(nv);
     const a = secao("MEUS DESENHOS", 1), b = h("div", "aeMeus"); a.append(b); L.append(a);
     const c = secao("CAMADAS", 1), d = h("div", "aeCam"); c.append(d); L.append(c);
+    const an = secao("ANIMA\xC7\xC3O PRONTA", 1), ab = h("div", "aeProntas"); an.append(ab); L.append(an);
     const e = secao("PE\xC7AS PARA MONTAR", 0), f = h("div", "aePecas"); e.append(f); e.ontoggle = () => { if (e.open && !f.children.length) uiPecas(); }; L.append(e);
     const g = secao("PINTURA R\xC1PIDA", 0), i = h("div", "aeRap"); g.append(i); g.ontoggle = () => { if (g.open) uiRapida(); }; L.append(g);
     const t = secao("TAMANHO DO QUADRO", 0), u = h("div", "aeTam"); t.append(u); L.append(t);
-    uiMeus(); uiCamadas(); uiTamanho();
+    uiMeus(); uiCamadas(); uiTamanho(); uiProntas();
   }
   function uiMeus() {
     const B = q(".aeMeus"); if (!B) return;
@@ -51118,8 +51403,8 @@ const GRAN = window.GRAN = (() => {
     const G = guardados(), L = Object.values(G.p).sort((a, b) => b.t - a.t);
     for (const o of L) {
       const r = h("div", "aeIt" + (o.id === st.P.id ? " on" : "")), b = bot("", () => { salvaLocal(); try { carrega(desempacota(guardados().p[o.id])); } catch (e) { diz(e.message, 1); } }, "aeItB");
-      try { const P = desempacota(o), px = new Uint32Array(P.w * P.h); P.cam.forEach((c) => { if (c.vis) c.px.forEach((v, i) => { if (v) px[i] = v; }); }); b.append(mini(pinta(px, P.w, P.h), 76, 34)); } catch (e) { continue; }
-      const t = h("span"); t.append(h("b", "", o.nome), h("small", "", o.modo === "arma" ? "ARMA NOVA" : "SKIN" )); b.append(t);
+      try { const P = desempacota(o), px = new Uint32Array(P.w * P.h); P.cam.forEach((c) => { if (c.vis) c.q[0].forEach((v, i) => { if (v) px[i] = v; }); }); b.append(mini(pinta(px, P.w, P.h), 76, 34)); } catch (e) { continue; }
+      const t = h("span"); t.append(h("b", "", o.nome), h("small", "", (o.modo === "arma" ? "ARMA NOVA" : "SKIN") + (o.nq > 1 ? " \xB7 " + o.nq + " QUADROS" : ""))); b.append(t);
       const x = bot("\xD7", () => { if (!x.dataset.ok) { x.dataset.ok = 1; x.textContent = "APAGAR?"; setTimeout(() => { if (x.isConnected) { delete x.dataset.ok; x.textContent = "\xD7"; } }, 2500); return; } const g = guardados(); delete g.p[o.id]; try { localStorage.setItem(LS, JSON.stringify(g)); } catch (e) {} if (o.id === st.P.id) { st.sujo = 0; clearTimeout(salvaT); carrega(padrao()); } else uiMeus(); }, "aeXis", "Apagar deste aparelho");
       r.append(b, x); B.append(r);
     }
@@ -51145,12 +51430,22 @@ const GRAN = window.GRAN = (() => {
       const sobe = (d) => { const j = i + d; if (j < 0 || j >= P.cam.length) return; fixa(); guarda(); [P.cam[i], P.cam[j]] = [P.cam[j], P.cam[i]]; st.L = j; mudou(1); };
       r.append(olho, n, bot("\u25B2", () => sobe(1), "", "Subir"), bot("\u25BC", () => sobe(-1), "", "Descer"));
       B.append(r);
+      if (i !== st.L) { if (c.tr) n.append(h("small", "", "TRANCADA")); continue; }
+      const m = h("div", "aeCmO");
+      m.append(bot(c.tr ? "TRANCADA" : "TRANCAR", () => { fixa(); c.tr = c.tr ? 0 : 1; sujou(); uiCamadas(); }, c.tr ? "on" : "", "Trancada n\xE3o muda sem querer"),
+        bot("FOR\xC7A " + c.op * 25 + "%", () => { fixa(); guarda(); cam().op = cam().op % 4 + 1; mudou(1); }, c.op < 4 ? "on" : "", "Mistura com as camadas de baixo"));
+      if (NQ() > 1) m.append(bot(c.fx ? "IGUAL EM TODOS" : "POR QUADRO", () => {
+        fixa(); guarda(); const k = cam(), px = k.px;
+        if (k.fx) { k.fx = 0; k.q = Array.from({ length: NQ() }, () => px); } else { k.q = [px]; k.fx = 1; }
+        solo(); mudou(1); diz(cam().fx ? "O desenho deste quadro agora vale para todos nesta camada." : "Cada quadro tem o seu desenho nesta camada.");
+      }, c.fx ? "on" : "", "Camada com o mesmo desenho em todos os quadros, ou um desenho por quadro"));
+      B.append(m);
     }
     const g = h("div", "aeBts");
-    g.append(bot("+ CAMADA", () => { if (P.cam.length >= 8) return diz("No m\xE1ximo 8 camadas.", 1); fixa(); guarda(); P.cam.splice(st.L + 1, 0, camada("Camada " + (P.cam.length + 1), P.w, P.h)); st.L++; mudou(1); }),
-      bot("DUPLICAR", () => { if (P.cam.length >= 8) return diz("No m\xE1ximo 8 camadas.", 1); fixa(); guarda(); P.cam.splice(st.L + 1, 0, camada((cam().n + " 2").slice(0, 24), P.w, P.h, cam().px.slice())); st.L++; mudou(1); }),
-      bot("JUNTAR", () => { if (!st.L) return diz("N\xE3o tem camada embaixo desta.", 1); fixa(); guarda(); const a = P.cam[st.L].px, b = P.cam[st.L - 1].px; a.forEach((v, i) => { if (v) b[i] = v; }); P.cam.splice(st.L, 1); st.L--; mudou(1); }, "", "Junta com a de baixo"),
-      bot("APAGAR", () => { fixa(); guarda(); if (P.cam.length < 2) cam().px.fill(0); else { P.cam.splice(st.L, 1); st.L = Math.max(0, st.L - 1); } mudou(1); }));
+    g.append(bot("+ CAMADA", () => { if (P.cam.length >= 8) return diz("No m\xE1ximo 8 camadas.", 1); fixa(); guarda(); P.cam.splice(st.L + 1, 0, camNova("Camada " + (P.cam.length + 1))); st.L++; mudou(1); }),
+      bot("DUPLICAR", () => { if (P.cam.length >= 8) return diz("No m\xE1ximo 8 camadas.", 1); fixa(); guarda(); const c = cam().clone(); c.n = (c.n + " 2").slice(0, 24); c.tr = 0; P.cam.splice(st.L + 1, 0, c); st.L++; solo(); mudou(1); }),
+      bot("JUNTAR", () => { if (!st.L) return diz("N\xE3o tem camada embaixo desta.", 1); fixa(); if (P.cam[st.L].tr || P.cam[st.L - 1].tr) return diz("Solte a camada trancada antes de juntar.", 1); guarda(); const a = P.cam[st.L], b = P.cam[st.L - 1], fx = a.fx && b.fx, k = a.op / 4; b.q = Array.from({ length: fx ? 1 : NQ() }, (_, f) => { const o = b.em(f).slice(); a.em(f).forEach((v, i) => { if (v) o[i] = k < 1 && o[i] ? mescla(o[i], v, k) : v; }); return o; }); b.fx = fx ? 1 : 0; P.cam.splice(st.L, 1); st.L--; mudou(1); }, "", "Junta com a de baixo"),
+      bot("APAGAR", () => { fixa(); if (cam().tr) return livre(); guarda(); if (P.cam.length < 2) cam().px.fill(0); else { P.cam.splice(st.L, 1); st.L = Math.max(0, st.L - 1); } mudou(1); }));
     B.append(g);
   }
   // peças: coronha, corpo e cano tirados das armas do jogo e dos sprites extras
@@ -51182,10 +51477,10 @@ const GRAN = window.GRAN = (() => {
     sel("COR 1 DO DESENHO", RAP.cores[0], R, (v) => { RAP.cores[0] = v; }); sel("COR 2 DO DESENHO", RAP.cores[1], R, (v) => { RAP.cores[1] = v; });
     B.append(bot("PINTAR A CAMADA", () => {
       if (!Object.keys(RAP.slots).length && !RAP.padrao) return diz("Escolha uma cor primeiro.", 1);
-      fixa(); guarda();
-      const [w, hh] = [W(), H()], c = pinta(cam().px, w, hh), x = c.getContext("2d"), id = x.getImageData(0, 0, w, hh);
+      fixa(); if (!livre()) return; guarda();
+      cadaQ(() => { const [w, hh] = [W(), H()], c = pinta(cam().px, w, hh), x = c.getContext("2d"), id = x.getImageData(0, 0, w, hh);
       ARM.pinta(id.data, w, hh, { slots: RAP.slots, padrao: RAP.padrao ? { tipo: RAP.padrao, em: ["corpo"], cores: RAP.cores } : null }, st.P.modo === "skin" ? st.P.skin.alvo : "", st.P.d, naSel);
-      x.putImageData(id, 0, 0); cam().px = deCanvas(c); mudou(1); diz("Pintado. DESFAZER volta.");
+      x.putImageData(id, 0, 0); cam().px = deCanvas(c); }); mudou(1); diz("Pintado. DESFAZER volta.");
     }, "go"));
   }
   function uiTamanho() {
@@ -51215,10 +51510,10 @@ const GRAN = window.GRAN = (() => {
     if (st0.status === "rascunho" && (P.modo === "arma" ? P.arma.srv : P.skin.id)) B.append(bot("APAGAR DA CONTA", apagaConta));
     F.append(B);
     D.append(h("h4", "", "ARQUIVO"));
-    const A = h("div", "aeBts"); A.append(bot("BAIXAR ARQUIVO", baixaArq, "", "Com camadas e n\xFAmeros: abre de novo aqui"), bot("BAIXAR PNG", () => baixaPng(1)), bot("PNG GRANDE", () => baixaPng(8), "", "8 vezes maior, sem borrar")); D.append(A);
+    const A = h("div", "aeBts"); A.append(bot("BAIXAR ARQUIVO", baixaArq, "", "Com camadas e n\xFAmeros: abre de novo aqui"), bot("BAIXAR PNG", () => baixaPng(1)), bot("PNG GRANDE", () => baixaPng(8), "", "8 vezes maior, sem borrar")); if (NQ() > 1) A.append(bot("FOLHA DE QUADROS", baixaFolha, "", "PNG com os quadros lado a lado")); D.append(A);
   }
   function dens(d) { if (st.P.d === d) return; guarda(); st.P.d = d; mudou(1); uiDir(); uiPecas(); }
-  function modo(m) { if (st.P.modo === m) return; st.P.modo = m; mudou(1); uiFerr(); uiDir(); }
+  function modo(m) { if (st.P.modo === m) return; if (st.toca) toca(0); st.P.modo = m; mudou(1); uiFerr(); uiDir(); }
   const campo = (F, n, el) => { const l = h("label", "", n); l.append(el); F.append(l); return el; };
   const texto = (v, max, f) => { const i = h("input"); i.value = v; i.maxLength = max; i.oninput = () => { f(i.value); sujou(); }; return i; };
   function escolhe(v, grupos, f) { const s = h("select"); for (const [n, L] of grupos) { const g = document.createElement("optgroup"); g.label = n; for (const [k, t] of L) { const o = h("option", "", t); o.value = k; g.append(o); } if (L.length) s.append(g); } s.value = v; s.onchange = () => { f(s.value); st.previa = null; sujou(); }; return s; }
@@ -51279,7 +51574,7 @@ const GRAN = window.GRAN = (() => {
   }
   function ajuda() {
     const J = janela("ATALHOS"), t = h("table");
-    [["B  E  G  I", "l\xE1pis, borracha, balde, conta-gotas"], ["N  R", "linha, ret\xE2ngulo"], ["L  S", "clarear, escurecer"], ["T", "troca uma cor pela atual na camada toda"], ["M", "selecionar (arraste dentro para mover)"], ["[  ]", "tamanho do pincel"], ["Ctrl+Z / Y", "desfazer, refazer"], ["Ctrl+C / X / V", "copiar, recortar, colar (cola imagem do computador tamb\xE9m)"], ["Enter / Esc", "fixar, cancelar"], ["Setas", "empurra a sele\xE7\xE3o ou a camada"], ["Roda / + \u2212 0", "zoom; espa\xE7o + arrastar move a vista"], ["Bot\xE3o direito", "apaga"], ["Alt + clique", "pega a cor"]].forEach(([a, b]) => { const r = h("tr"); r.append(h("td", "", a), h("td", "", b)); t.append(r); });
+    [["B  E  G  I", "l\xE1pis, borracha, balde, conta-gotas"], ["N  R  C", "linha, ret\xE2ngulo, elipse"], ["D", "pontilhado (um pixel sim, um n\xE3o)"], [",  .", "quadro anterior, quadro seguinte"], ["P", "tocar ou parar a anima\xE7\xE3o"], ["O", "ghost: quadros vizinhos transparentes"], ["L  S", "clarear, escurecer"], ["T", "troca uma cor pela atual na camada toda"], ["M", "selecionar (arraste dentro para mover)"], ["[  ]", "tamanho do pincel"], ["Ctrl+Z / Y", "desfazer, refazer"], ["Ctrl+C / X / V", "copiar, recortar, colar (cola imagem do computador tamb\xE9m)"], ["Enter / Esc", "fixar, cancelar"], ["Setas", "empurra a sele\xE7\xE3o ou a camada"], ["Roda / + \u2212 0", "zoom; espa\xE7o + arrastar move a vista"], ["Bot\xE3o direito", "apaga"], ["Alt + clique", "pega a cor"]].forEach(([a, b]) => { const r = h("tr"); r.append(h("td", "", a), h("td", "", b)); t.append(r); });
     J.append(t);
   }
 
@@ -51288,9 +51583,35 @@ const GRAN = window.GRAN = (() => {
   const nomeArq = () => "quebrada-z-" + (st.P.modo === "arma" ? "arma-" : "skin-") + (slug(st.P.nome) || "sem-nome");
   function baixaArq() { fixa(); baixaBlob(new Blob([JSON.stringify(empacota(st.P))], { type: "application/json" }), nomeArq() + ".json"); diz("Arquivo baixado. Ele abre de novo em ABRIR ARQUIVO."); }
   function baixaPng(k) { fixa(); const a = arte(); if (!a) return diz("O desenho est\xE1 vazio.", 1); const c = N.figuras(a).cheio, [o, x] = N.tela(c.width * k, c.height * k); x.drawImage(c, 0, 0, o.width, o.height); o.toBlob((b) => baixaBlob(b, nomeArq() + (k > 1 ? "-" + k + "x" : "") + ".png"), "image/png"); }
+  function baixaFolha() { fixa(); const a = arte(); if (!a) return diz("O desenho est\xE1 vazio.", 1); const L = N.figuras(a).quadros, [o, x] = N.tela(a.w * L.length, a.h); L.forEach((c, i) => x.drawImage(c, i * a.w, 0)); o.toBlob((b) => baixaBlob(b, nomeArq() + "-" + L.length + "-quadros.png"), "image/png"); }
+  // folha de quadros: PNG com os quadros do mesmo tamanho lado a lado vira um desenho novo animado
+  function janFolha() {
+    const J = janela("FOLHA DE QUADROS"), n = h("input"), f = h("input"), l = h("label", "", "QUANTOS QUADROS LADO A LADO");
+    n.type = "number"; n.min = 2; n.max = N.LIM.quadros; n.value = 4; l.append(n); f.type = "file"; f.accept = "image/png,image/*"; f.className = "aeFolha";
+    J.append(h("p", "aeNota", "Uma imagem com os quadros em fila, todos da mesma largura. Cada um at\xE9 " + N.LIM.w + " x " + N.LIM.h + "."), l, f);
+    f.onchange = () => { const a = f.files[0]; if (a) folha(a, lim(n.value | 0, 2, N.LIM.quadros)); };
+  }
+  function folha(arq, n) {
+    const u = URL.createObjectURL(arq), im = new Image();
+    im.onerror = () => { URL.revokeObjectURL(u); diz("N\xE3o consegui abrir a imagem.", 1); };
+    im.onload = () => {
+      URL.revokeObjectURL(u); fechaJan();
+      const w = im.width / n;
+      if (w % 1) return diz("A largura da imagem (" + im.width + ") n\xE3o divide por " + n + " quadros iguais.", 1);
+      if (w < 4 || im.height < 4 || w > N.LIM.w || im.height > N.LIM.h) return diz("Cada quadro tem " + w + " x " + im.height + ": o m\xE1ximo \xE9 " + N.LIM.w + " x " + N.LIM.h + ".", 1);
+      const W2 = lim(w + 8, 24, N.LIM.w), H2 = lim(im.height + 8, 20, N.LIM.h), ox = (W2 - w) >> 1, oy = (H2 - im.height) >> 1, Q = [];
+      for (let i = 0; i < n; i++) { const [c, x] = N.tela(W2, H2); x.drawImage(im, i * w, 0, w, im.height, ox, oy, w, im.height); Q.push(deCanvas(c)); }
+      if (!Q[0].some((v) => v)) return diz("O primeiro quadro est\xE1 vazio.", 1);
+      salvaLocal();
+      const P = st.P, dobra = w > 64 ? 2 : 1;
+      carrega(projeto({ nome: N.nomeLimpo(arq.name.replace(/\.\w+$/, "").replace(/[_-]+/g, " ")) || "ANIMADA", modo: P.modo, w: W2, h: H2, d: dobra, cam: [new Cam("Desenho", Q)], nq: n, an: { ms: 120, modo: "sempre", t: Array(n).fill(1) }, pega: [ox + Math.round(w * 0.25), oy + (im.height >> 1)], ponta: [ox + w - 1, oy + Math.round(im.height * 0.25)], apoio: w > 40 ? [ox + Math.round(w * 0.6), oy + (im.height >> 1)] : null, skin: skinNova(P.skin.alvo), arma: Object.assign(armaNova(P.arma.modelo)) }));
+      st.tempo = 1; uiFerr(); uiTempo(); st.sujo = 1; sujou(); aba("desenho"); diz(n + " quadros abertos. Confira as marcas M\xC3O e PONTA.");
+    };
+    im.src = u;
+  }
   function importa(L) {
     for (const f of L) {
-      if (/json$/i.test(f.name) || f.type === "application/json") { if (f.size > 2e6) { diz("Arquivo grande demais.", 1); continue; } f.text().then((t) => { const P = desempacota(JSON.parse(t)); salvaLocal(); if (guardados().p[P.id] && P.id !== st.P.id) P.id = novoId(); carrega(P); st.sujo = 1; sujou(); diz("Arquivo aberto."); }).catch((e) => diz(e instanceof SyntaxError ? "Este arquivo n\xE3o \xE9 do est\xFAdio de armas." : e.message, 1)); }
+      if (/json$/i.test(f.name) || f.type === "application/json") { if (f.size > 8e6) { diz("Arquivo grande demais.", 1); continue; } f.text().then((t) => { const P = desempacota(JSON.parse(t)); salvaLocal(); if (guardados().p[P.id] && P.id !== st.P.id) P.id = novoId(); carrega(P); st.sujo = 1; sujou(); diz("Arquivo aberto."); }).catch((e) => diz(e instanceof SyntaxError ? "Este arquivo n\xE3o \xE9 do est\xFAdio de armas." : e.message, 1)); }
       else if (/^image\//.test(f.type)) imagem(f, 0);
       else diz("Use uma imagem PNG ou um arquivo do est\xFAdio.", 1);
     }
@@ -51334,7 +51655,7 @@ const GRAN = window.GRAN = (() => {
   function abreSkin(o) {
     const rc = o.receita || {}, B = arteDoJogo(o.arma);
     let a = rc.arte && N.limpaArte(rc.arte);
-    if (!a && B) { const c = ARM.receita(o.arma, rc, 1), px = deCanvas(c, 41), P0 = deArte(B); a = null; const P = projeto({ nome: o.n, modo: "skin", w: P0.w, h: P0.h, d: 1, pega: P0.pega, ponta: P0.ponta, apoio: P0.apoio, cam: [camada("Desenho", P0.w, P0.h)] }), ox = P0.pega[0] - B.pega[0], oy = P0.pega[1] - B.pega[1]; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) P.cam[0].px[(y + oy) * P.w + x + ox] = px[y * c.width + x]; return fim(P); }
+    if (!a && B) { const c = ARM.receita(o.arma, rc, 1), px = deCanvas(c, 41), P0 = deArte(B); a = null; const P = projeto({ nome: o.n, modo: "skin", w: P0.w, h: P0.h, d: 1, pega: P0.pega, ponta: P0.ponta, apoio: P0.apoio, cam: [camada("Desenho", P0.w, P0.h)] }), ox = P0.pega[0] - B.pega[0], oy = P0.pega[1] - B.pega[1]; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) P.cam[0].q[0][(y + oy) * P.w + x + ox] = px[y * c.width + x]; return fim(P); }
     if (!a) return diz("N\xE3o consegui abrir essa skin.", 1);
     fim(deArte(a, { nome: o.n, modo: "skin" }));
     function fim(P) { P.skin = { alvo: o.arma, n: o.n, r: o.r | 0, preco: o.preco | 0, slug: o.skin.replace(/^e-/, ""), id: o.id, status: o.status }; if (WEAP[o.arma] && !WEAP[o.arma].estudio) P.arma = armaNova(o.arma); carrega(P); }
@@ -51362,7 +51683,7 @@ const GRAN = window.GRAN = (() => {
       diz("Enviando...");
       return NET.rpc("arm_studio_save", { p: { arma: s.alvo, slug: s.slug, n: s.n, r: s.r, preco: s.preco, status, receita: { arte: a } } }).then((o) => {
         if (!o || !o.receita || !o.receita.arte) return diz("O banco ainda n\xE3o guarda skin de desenho livre (SQL v29.68). O desenho est\xE1 guardado neste aparelho.", 1);
-        s.id = o.id; s.status = o.status; feito(status, "A skin");
+        s.id = o.id; s.status = o.status; feito(status, "A skin", a.anim && !o.receita.arte.anim);
       }, (e) => diz(falha(e), 1));
     }
     const r = P.arma, nome = N.nomeLimpo(r.nome), id = r.id || idArma(nome);
@@ -51370,9 +51691,9 @@ const GRAN = window.GRAN = (() => {
     const l = N.limpaArma(Object.assign({}, r, { id, nome, status, arte: a }));
     if (!l) return diz("Confira o nome e os n\xFAmeros da arma.", 1);
     diz("Enviando...");
-    return NET.rpc("arm_weapon_save", { p: { id, nome, status, nova: !r.srv, def: { tipo: l.tipo, modelo: l.modelo, preco: l.preco, loja: l.loja, geladeira: l.geladeira, n: l.n, arte: l.arte } } }).then((o) => { r.id = o.id; r.srv = 1; r.status = o.status; feito(status, "A arma"); }, (e) => diz(falha(e), 1));
+    return NET.rpc("arm_weapon_save", { p: { id, nome, status, nova: !r.srv, def: { tipo: l.tipo, modelo: l.modelo, preco: l.preco, loja: l.loja, geladeira: l.geladeira, n: l.n, arte: l.arte } } }).then((o) => { r.id = o.id; r.srv = 1; r.status = o.status; feito(status, "A arma", a.anim && !(o.def && o.def.arte && o.def.arte.anim)); }, (e) => diz(falha(e), 1));
   }
-  function feito(status, q0) { sfx("buy"); st.sujo = 1; salvaLocal(); uiDir(); listas(); N.baixa(); diz(q0 + (status === "publicado" ? " est\xE1 no jogo, para todos." : status === "fora" ? " saiu de venda. Quem j\xE1 tem continua usando." : " ficou guardada na conta como rascunho.")); }
+  function feito(status, q0, semAnim) { sfx("buy"); st.sujo = 1; salvaLocal(); uiDir(); listas(); N.baixa(); diz(q0 + (status === "publicado" ? " est\xE1 no jogo, para todos." : status === "fora" ? " saiu de venda. Quem j\xE1 tem continua usando." : " ficou guardada na conta como rascunho.")); if (semAnim) diz(q0 + " foi, mas parada: o banco ainda n\xE3o guarda anima\xE7\xE3o (SQL v29.74). O desenho com os quadros est\xE1 neste aparelho.", 1); }
   function ganha() { NET.rpc("arm_studio_give_me", { p_id: st.P.skin.id }).then((r) => { try { ECO.items = Array.from(new Set((ECO.items || []).concat(r.items || []))); } catch (e) {} sfx("buy"); diz("A skin \xE9 sua: equipe no ARM\xC1RIO."); }, (e) => diz(falha(e), 1)); }
   function apagaConta() { const P = st.P, ok = () => { if (P.modo === "arma") { P.arma.srv = 0; P.arma.id = ""; } else P.skin.id = null; sujou(); uiDir(); listas(); diz("Rascunho apagado da conta. O desenho continua neste aparelho."); }; (P.modo === "arma" ? NET.rpc("arm_weapon_delete", { p_id: P.arma.id }) : NET.rpc("arm_studio_delete", { p_id: P.skin.id })).then(ok, (e) => diz(falha(e), 1)); }
 
@@ -51404,10 +51725,10 @@ const GRAN = window.GRAN = (() => {
   // ---------- abrir e fechar ----------
   const padrao = () => { const a = arteDoJogo("rifle"); return a ? deArte(a, { nome: "SEM NOME", modo: "skin", skin: skinNova("rifle"), arma: armaNova("rifle") }) : projeto(); };
   function carrega(P) {
-    Object.assign(st, { P, L: 0, undo: [], redo: [], sel: null, solto: null, previa: null, sujo: 0 });
+    Object.assign(st, { P, L: 0, F: 0, vF: 0, toca: 0, fant: "", undo: [], redo: [], sel: null, solto: null, previa: null, sujo: 0 });
     if (!ARM.q[P.skin.alvo + ".padrao"]) P.skin.alvo = "rifle";
     q(".aeNome").textContent = P.nome;
-    uiFerr(); uiCor(); uiEsq(); uiDir(); cabe(1); desenha(); diz("");
+    uiFerr(); uiCor(); uiEsq(); uiDir(); uiTempo(); cabe(1); desenha(); diz("");
   }
   /** Abre o estúdio. arma: começa uma skin dessa arma (se não tem nada em andamento). */
   function abre(arma) {
@@ -51426,10 +51747,10 @@ const GRAN = window.GRAN = (() => {
       cancelAnimationFrame(raf); raf = requestAnimationFrame(previa);
     });
   }
-  function some() { fechaJan(); st.on = 0; cancelAnimationFrame(raf); N.tira(PV); E.classList.add("hidden"); document.body.classList.remove("aeOn"); }
+  function some() { fechaJan(); st.on = 0; st.toca = 0; cancelAnimationFrame(raf); N.tira(PV); E.classList.add("hidden"); document.body.classList.remove("aeOn"); }
   function fecha() { fixa(); salvaLocal(); some(); N.monta(); sfx("swap"); }
   ARM.estudio = abre;
-  window.AEST = { st, abre, fecha, arte, carrega, deArte, arteDoJogo, arteBranca, desempacota, empacota, envia, testa, modo, EXTRAS, importa };
+  window.AEST = { st, abre, fecha, arte, carrega, deArte, arteDoJogo, arteBranca, desempacota, empacota, envia, testa, modo, EXTRAS, importa, folha, vaiQ, maisQ, tiraQ, moveQ, toca, pronta, junto };
 })();
 </script>
 </body>
