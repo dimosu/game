@@ -4,6 +4,7 @@
 // - Realtime falso (WebSocket do Phoenix) repassa o broadcast entre as páginas;
 // - a conexão direta (WebRTC) é de verdade, entre as páginas do Chromium. Com --relay o WebRTC é desligado e tudo
 //   passa pelo Realtime falso.
+// --so-armas: para depois da parte das armas novas do estúdio de armas (v29.68).
 // --criador: a sala usa um mapa do criador de mapas (v29.54) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
 // Uso: node tools/qa/multi.js <pasta-saida> [index.html] [--relay] [--old]  (--old: só mede rede/quadro, pra comparar com a versão antiga)
 const { chromium } = require('playwright');
@@ -28,7 +29,10 @@ let invN = 0;
 const byName = (n) => Object.keys(U).find((k) => U[k].name.toLowerCase() === String(n || '').trim().toLowerCase());
 const memberOf = (uid) => Object.values(lobbies).find((l) => l.state !== 'closed' && l.members.some((m) => m.uid === uid));
 function E(code) { const e = new Error(code); e.code = code; throw e; }
+const ARMAS = [], SKINS = []; // catálogo do estúdio de armas (v29.68): começa vazio, a arma é publicada no meio da partida
 const RPC = {
+  arm_weapon_catalog: () => ARMAS,
+  arm_catalog: () => SKINS,
   studio_is_admin: (uid) => uid === 'alfa' && process.argv.includes('--criador'), // só o anfitrião pode criar mapas
   online_ping(uid, a) {
     online[uid] = { at: Date.now(), state: a.p_state };
@@ -327,6 +331,55 @@ async function player(b, uid, size, mobile) {
   const wk = await B.evaluate(() => ({ net: JSON.stringify(ARM.net[0] || null), minha: GUNS.rifle.skin }));
   ok(/pente-duplo/.test(wk.net) && wk.minha !== 'pente-duplo', 'skin de arma do anfitrião chegou no convidado (' + wk.net + ', a do convidado segue ' + wk.minha + ')');
 
+  // v29.68: arma nova e skin do estúdio publicadas no meio da partida. O anfitrião usa; o convidado, que não conhece, busca e vê
+  {
+    const pub = await A.evaluate(() => {
+      const X = (n) => AEST.EXTRAS.find((e) => e.nome === n), F = (id, n, x) => ({ id, nome: n, status: 'publicado', def: Object.assign({ loja: 1, geladeira: 1, arte: X(x).arte }, ARM.NOVA.fichaDe(X(x).modelo)) });
+      return { a: [F('nqaespinga', 'ESPINGARDA QA', 'ESPINGARDA DE CANO'), F('nqataco', 'TACO QA', 'TACO COM PREGOS')], s: { id: 'wsk_rifle_e-qa-livre', arma: 'rifle', skin: 'e-qa-livre', n: 'QA LIVRE', r: 1, preco: 600, status: 'publicado', receita: { arte: X('RIFLE DE CAÇA').arte } } };
+    });
+    ARMAS.push(...pub.a); SKINS.push(pub.s);
+    await wait(10500); // o aparelho só busca o catálogo de novo a cada 10 s
+    ok(await B.evaluate(() => !WEAP.nqaespinga), 'convidado ainda não conhece a arma nova');
+    await A.evaluate(async () => { await ARM.NOVA.baixa(); S.player.ws[0] = null; giveWeapon('nqaespinga', 'purple', 0); S.player.cur = 0; const p = S.player; p.face = 1; p.aim = 0; SAVE.d.wsk.push('wsk_rifle_e-qa-livre'); SAVE.d.weq.rifle = 'e-qa-livre'; ARM.aplicar(); });
+    await wait(3000);
+    const v = await B.evaluate(() => { const b = S.bots[0], w = b.ws[b.cur]; return { id: w && w.id, img: !!(GUNS.nqaespinga && GUNS.nqaespinga.img.width), loja: Object.keys(WEAP).filter((k) => WEAP[k].estudio).join() }; });
+    ok(v.id === 'nqaespinga' && v.img, 'convidado vê a arma nova na mão do anfitrião ' + JSON.stringify(v));
+    // zumbi colado vira coronhada e tapa o print: vão para longe
+    const longe = () => A.evaluate(() => { for (const z of S.zs) z.x = S.player.x + 700; });
+    await B.evaluate(() => { S.player.x = S.bots[0].x - 60; });
+    await longe(); await wait(500);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'arma-nova-' + n + '.png') });
+    // tiro do anfitrião com ela: o convidado vê o clarão da arma certa
+    await B.evaluate(() => { window.__mf = []; const m0 = muzzleFlash; muzzleFlash = function (id) { __mf.push(id); return m0.apply(this, arguments); }; });
+    await A.evaluate(() => { const p = S.player; p.ws[0].mag = 6; p.relT = 0; p.swapT = 0; p.fireT = 0; fire(p); });
+    await wait(120); await B.screenshot({ path: path.join(OUT, 'arma-nova-tiro-convidado.png') });
+    await wait(600);
+    ok(await B.evaluate(() => __mf.includes('nqaespinga')), 'tiro da arma nova aparece no convidado');
+    // skin de desenho livre do parceiro (o parceiro repete as skins a cada 8 s)
+    await wait(9000);
+    const sk = await B.evaluate(() => ({ net: ARM.net[0] && ARM.net[0].rifle, w: ARM.gunFor('rifle', 'e-qa-livre').img.width, eu: GUNS.rifle.skin }));
+    ok(sk.net === 'e-qa-livre' && sk.w === 43 && sk.eu !== 'e-qa-livre', 'skin feita no estúdio aparece no parceiro ' + JSON.stringify(sk));
+    // largar no chão e o convidado pegar
+    await A.evaluate(() => { const p = S.player; spawnItem('nqaespinga', 'purple', p.x + 20, p.y - 20, { mag: 5, res: 30 }); });
+    await wait(1500);
+    const ch = await B.evaluate(() => (S.items || []).filter((i) => i.id === 'nqaespinga').length);
+    ok(ch === 1, 'arma nova largada no chão aparece no convidado (' + ch + ')');
+    await B.evaluate(() => { const i = S.items.find((q) => q.id === 'nqaespinga'); S.player.x = i.x; takeItem(i); });
+    await wait(1500);
+    ok(await B.evaluate(() => S.player.ws.some((w) => w && w.id === 'nqaespinga')) && await A.evaluate(() => S.bots[0].ws.some((w) => w && w.id === 'nqaespinga')), 'convidado pega a arma nova do chão e o anfitrião vê');
+    // arma branca nova
+    await B.evaluate(() => { const p = S.player; p.melee = 'nqataco'; p.cur = 2; });
+    await wait(900);
+    ok(await A.evaluate(() => S.bots[0].melee === 'nqataco'), 'arma branca nova do convidado aparece no anfitrião');
+    await longe(); await wait(400);
+    await B.evaluate(() => { melee(); });
+    await wait(170);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'branca-nova-' + n + '.png') });
+    await wait(600);
+    for (const p of all) await p.evaluate(() => { const p = S.player; p.melee = 'soco'; giveWeapon('rifle', 'blue', 0); p.cur = 0; });
+    await wait(400);
+    if (flags.includes('--so-armas')) { console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0); }
+  }
   // v29.69: VAI FALAR COM DEUS com o desenho novo na mão do anfitrião aparece igual na tela do convidado
   await A.evaluate(() => { const p = S.player; window.__ws0 = p.ws[0]; window.__cur0 = p.cur; p.ws[0] = { id: 'deus', rk: 'blue', mag: 750, res: 0 }; p.cur = 0; });
   await B.evaluate(() => { const b = S.bots[0]; S.player.x = b.x + 90; S.player.face = -1; });
