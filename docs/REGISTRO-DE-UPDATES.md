@@ -27,12 +27,12 @@
 
 ### v29.95 — 2026-12-23 — letras e números novos e troca de rodada pintada de spray
 - Quem: dono (thread "Refazer as fontes ilegíveis do jogo")
-- Status: ABERTO (PR #123, branch claude/project-thread-lsxzvr)
+- Status: NO AR (PR #123, 23/12), publicado com ok do dono
 - O que mudou: **vale para todos os jogadores:** a letra gótica saiu do jogo (entrada da onda, porta da loja, avisos, LOJA, horário da partida, fim de jogo) e entrou uma letra de pixel própria, grossa, com todos os acentos. O 8 do dinheiro, da vida e da munição parecia G: os números foram refeitos no HUD, nos preços, nos botões e nos textos. A entrada da onda virou uma pincelada com letra de spray escorrendo e uma fita amarela com o aviso; a porta de aço da loja ganhou o mesmo spray, faixa de perigo e ferrugem.
 - Online: os dois veem o mesmo letreiro (sai da rodada que o anfitrião já manda); nada novo vai pela rede.
 - Arquivos principais: tools/patches/v29.95-fontes.js + tools/patches/v29.95-fontes/ (letra.js = window.LETRA, letra.css, glifos.json); tools/fontes/glifos.py (desenho das letras) e gerar.py -> media/fontes/*.ttf; QA tools/qa/fontes.js <saida> e checagem nova em tools/qa/multi.js; prints production/qa/evidence/fontes-v29.95/
 - SQL: nenhum
-- Versão: QZ_VERSION 29.95, CACHE qz-v29.95 (29.93 é o PR #120, mesa de upgrade; 29.94 fica para o PR #121)
+- Versão: QZ_VERSION 29.95, CACHE qz-v29.95 (29.93 é o PR #120, mesa de upgrade; 29.94 foi reservada pelo PR #124, que renumera se entrar depois)
 - Pendências / cuidados: roda depois da v29.93. Para mudar uma letra: editar glifos.py, rodar gerar.py e o patch. --fg = letreiro (só caixa alta; minúscula sai maiúscula) e --fo = números do HUD. Os algarismos da Yoster e da Pixelzone são trocados por unicode-range, então quem escreve com elas já ganha o número novo; o da Pixelzone é 1 px mais largo. A Oxygene (licença não comercial) e a GothicByte foram apagadas de media/a. UI.toast agora escapa HTML. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular de verdade.
 
 ### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
@@ -55,6 +55,15 @@
 - SQL: supabase/migrations/passe_skins.sql — APLICADO em 2026-12-23 a pedido do dono (conferido: as três contas têm as 614 skins do jogo e as 4 do estúdio; jogador não lê nem escreve na lista)
 - Versão: não muda
 - Pendências / cuidados: gatilho skin_vip_sync em coin_prices, shop_items, pass_rewards, studio_items e arm_skins entrega a skin nova sozinho. Roupa que só existe no index.html (de nível ou de fase, sem preço no servidor) precisa ser inserida em skin_extras. Dar e tirar acesso é por SQL, comandos no começo do arquivo; os nomes não entram no repositório.
+
+### 2026-12-23 — protótipo de luz volumétrica no jogo original (sem versão de jogo)
+- Quem: amigo (Diego)
+- Status: mesclado na main em 23/12 a pedido do dono (PR #121), só como protótipo; o visual NÃO está no jogo. Conferido em cima da v29.93: abre nos 7 mapas sem erro. Falta o dono decidir se vira versão.
+- O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/luz/` que abre o jogo do repositório com luz dinâmica, ar com volume, fumaça que guarda o clarão, poças na rua, piso interno polido, reflexo leve em vidro e lataria, contorno de luz no tiro e skins que iluminam o cenário. Nenhum desenho foi alterado. Tecla L compara com o visual de hoje.
+- Arquivos principais: prototypes/luz/ (README com como abrir, como funciona e o caminho para virar patch); prévias em prototypes/luz/previa/
+- SQL: nenhum
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main)
+- Pendências / cuidados: não testado em celular, placa integrada, Firefox, Safari, app de PC nem online. Só abre no servidor local (`node tools/serve.js`). Para ir ao jogo precisa ser reescrito como patch, ligado aos perfis de aparelho e com opção em AJUSTES.
 
 ### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
 - Quem: dono (thread "Corrigir zumbis sumindo no online")
