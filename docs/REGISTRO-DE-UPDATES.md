@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.00 — 2026-12-23 — capítulos 2 a 7 da campanha refeitos: mapas, missões, quadrinhos, rádio e cenas
+- Quem: dono (thread "Refazer mapas 2 a 7 da campanha")
+- Status: ABERTO (PR #NN, branch claude/project-thread-372b2n); o dono liberou publicar direto
+- O que mudou: **vale para todos os jogadores:** LAVA-RÁPIDO, QUADRA, LAJE, CRISTO, COPACABANA e LAPA são mapas novos no jeito da Adega (5 cômodos, coisas na frente do personagem, 3 lojas ou mais e os 9 perks). Cada capítulo tem quadrinho de abertura, falas no walkie-talkie, dica embaixo do objetivo, missões próprias e cena final. **Cap 2:** soltar o vigia, levar 3 peças do motor, defender o carro no elevador e empurrar até o portão. **Cap 3:** ligar os refletores (deixam a horda lenta), segurar o meio de campo, pegar a chave do CAMISA 10 e soltar a Luana. **Cap 4:** levar os cabos, defender o paredão enquanto os moradores fogem e segurar a porta da Dona Neném. **Cap 5:** achar o sinal com a antena, rádio militar, 3 pontos de sinal e 2 bloqueadores. **Cap 6:** a maré sobe e desce; cavar os destroços, proteger a caixa-preta e seguir o rastro. **Cap 7:** ligar e defender o bonde, enfrentar o mensageiro e escolher o que fazer com ele. Alavancas que machucam ou param a horda: DUCHA, GRAVE, SINO e BONDE.
+- No modo infinito os 6 mapas também são os novos, sem as missões. Recorde e fase vencida continuam valendo.
+- Online: tudo aparece para os dois e qualquer um faz qualquer missão; só o anfitrião passa o quadrinho e escolhe o final.
+- Arquivos principais: tools/patches/v29.94-capitulos.js + tools/patches/v29.94-capitulos/ (missao.js = MIS, o motor; missoes.js = CAPS, textos e missões; mapas.js e gerar.js fazem mapas/*.json); QA tools/qa/capitulos.js <saida> [--celular] [--so=id] e tools/qa/capitulos-multi.js <saida> --so=id; prints production/qa/evidence/capitulos-v30.00/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.00, CACHE qz-v30.00 (feita como v29.94; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do patch da v29.99 (`node tools/patches/v29.94-capitulos.js index.html 30.00`). Mudar fala, missão ou lugar = missoes.js; mudar mapa = mapas.js e rodar gerar.js. Na rede vai na mensagem "hi" (s = ["mx", estado], u = "p<i>", "car" ou "arm", e = escolha, c = cena). MIS.usar(m) diz os lugares de usar da missão e a mesa de upgrade foge deles. Na Lapa a mesa só cabe em 2 dos 5 cômodos. As peças da missão são desenho em código, provisórias. A história trata como fato a morte da Dona Neném (cap 4) e o Observador ser o Rafael (cap 7), que o dono ainda não confirmou. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade; dificuldade das missões não medida com gente jogando.
+
 ### v29.99 — 2026-12-23 — menus certos em todo monitor e rolagem em todos os menus
 - Quem: dono (thread "Ajustar menus para todos os monitores")
 - Status: NO AR (PR #127, 23/12), publicado com ok do dono
