@@ -1,7 +1,7 @@
 // v29.89: botão para fechar o jogo no app de PC (módulo em v29.89-sair-pc/sair.js).
-// Roda depois do v29.88-mira.js. Uso: node tools/patches/v29.89-sair-pc.js index.html [versão-nova]
+// Roda depois do v29.90-chefe-parede.js. Uso: node tools/patches/v29.89-sair-pc.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.89';
+const F = process.argv[2], V = process.argv[3] || '29.91';
 let s = fs.readFileSync(F, 'utf8');
 const rep = (a, b) => {
   const n = s.split(a).length - 1;
