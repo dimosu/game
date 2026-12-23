@@ -34,6 +34,16 @@
 - Versão: não muda (QZ_VERSION e CACHE iguais aos da main, v29.95)
 - Pendências / cuidados: primeira leva. Faltam muros e grades em módulos, os 7 mapas recriados e o resto das peças. Mapa com peça `nr-` ou `nz-` só abre neste protótipo. O protótipo troca trechos do index.html em memória: se um patch mudar esses trechos, o console avisa "noir: trecho não achado". Não testado em celular, Firefox, Safari, app de PC nem online.
 
+### v29.95 — 2026-12-23 — letras e números novos e troca de rodada pintada de spray
+- Quem: dono (thread "Refazer as fontes ilegíveis do jogo")
+- Status: NO AR (PR #123, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** a letra gótica saiu do jogo (entrada da onda, porta da loja, avisos, LOJA, horário da partida, fim de jogo) e entrou uma letra de pixel própria, grossa, com todos os acentos. O 8 do dinheiro, da vida e da munição parecia G: os números foram refeitos no HUD, nos preços, nos botões e nos textos. A entrada da onda virou uma pincelada com letra de spray escorrendo e uma fita amarela com o aviso; a porta de aço da loja ganhou o mesmo spray, faixa de perigo e ferrugem.
+- Online: os dois veem o mesmo letreiro (sai da rodada que o anfitrião já manda); nada novo vai pela rede.
+- Arquivos principais: tools/patches/v29.95-fontes.js + tools/patches/v29.95-fontes/ (letra.js = window.LETRA, letra.css, glifos.json); tools/fontes/glifos.py (desenho das letras) e gerar.py -> media/fontes/*.ttf; QA tools/qa/fontes.js <saida> e checagem nova em tools/qa/multi.js; prints production/qa/evidence/fontes-v29.95/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.95, CACHE qz-v29.95 (29.93 é o PR #120, mesa de upgrade; 29.94 foi reservada pelo PR #124, que renumera se entrar depois)
+- Pendências / cuidados: roda depois da v29.93. Para mudar uma letra: editar glifos.py, rodar gerar.py e o patch. --fg = letreiro (só caixa alta; minúscula sai maiúscula) e --fo = números do HUD. Os algarismos da Yoster e da Pixelzone são trocados por unicode-range, então quem escreve com elas já ganha o número novo; o da Pixelzone é 1 px mais largo. A Oxygene (licença não comercial) e a GothicByte foram apagadas de media/a. UI.toast agora escapa HTML. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular de verdade.
+
 ### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
 - Quem: dono (thread "Separar mesa de upgrade da loja")
 - Status: NO AR (PR #120, 23/12), publicado com ok do dono
