@@ -1,7 +1,7 @@
 // v29.74: criador de mapas (sem música, cor em toda peça, grafites refeitos e 59 peças novas).
 // tinta.js = troca de cor (TINTA); grafite.js = grafites (GRA), com o atlas de tools/grafite/atlas.json; pecas.js = peças novas.
 // mudancas.diff são as trocas no index: cada trecho é trocado pelo texto exato, que tem que aparecer uma vez só.
-// Uso: node tools/patches/v29.74-cores.js index.html [versão-nova]   (roda depois dos patches da v29.73)
+// Uso: node tools/patches/v29.74-cores.js index.html [versão-nova]   (roda depois dos patches da v29.74)
 const fs = require('fs'), path = require('path');
 const F = process.argv[2], V = process.argv[3] || '29.76', DIR = path.join(__dirname, 'v29.74-cores');
 let s = fs.readFileSync(F, 'utf8');

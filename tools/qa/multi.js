@@ -336,8 +336,10 @@ async function player(b, uid, size, mobile) {
   // v29.68: arma nova e skin do estúdio publicadas no meio da partida. O anfitrião usa; o convidado, que não conhece, busca e vê
   {
     const pub = await A.evaluate(() => {
-      const X = (n) => AEST.EXTRAS.find((e) => e.nome === n), F = (id, n, x) => ({ id, nome: n, status: 'publicado', def: Object.assign({ loja: 1, geladeira: 1, arte: X(x).arte }, ARM.NOVA.fichaDe(X(x).modelo)) });
-      return { a: [F('nqaespinga', 'ESPINGARDA QA', 'ESPINGARDA DE CANO'), F('nqataco', 'TACO QA', 'TACO COM PREGOS')], s: { id: 'wsk_rifle_e-qa-livre', arma: 'rifle', skin: 'e-qa-livre', n: 'QA LIVRE', r: 1, preco: 600, status: 'publicado', receita: { arte: X('RIFLE DE CAÇA').arte } } };
+      // v29.74: a espingarda anima ao atirar e a skin da AK anima sempre (quadros = o desenho com uma linha apagada que desce)
+      const viva = (a, modo) => Object.assign({}, a, { anim: { ms: 90, modo, t: [1, 1, 1, 1], q: [1, 2, 3].map((k) => a.px.map((r, y) => y % 4 === k ? '.'.repeat(a.w) : '=')) } });
+      const X = (n) => AEST.EXTRAS.find((e) => e.nome === n), F = (id, n, x) => ({ id, nome: n, status: 'publicado', def: Object.assign({ loja: 1, geladeira: 1, arte: viva(X(x).arte, 'tiro') }, ARM.NOVA.fichaDe(X(x).modelo)) });
+      return { a: [F('nqaespinga', 'ESPINGARDA QA', 'ESPINGARDA DE CANO'), F('nqataco', 'TACO QA', 'TACO COM PREGOS')], s: { id: 'wsk_rifle_e-qa-livre', arma: 'rifle', skin: 'e-qa-livre', n: 'QA LIVRE', r: 1, preco: 600, status: 'publicado', receita: { arte: viva(X('RIFLE DE CAÇA').arte, 'sempre') } } };
     });
     ARMAS.push(...pub.a); SKINS.push(pub.s);
     await wait(10500); // o aparelho só busca o catálogo de novo a cada 10 s
@@ -352,15 +354,23 @@ async function player(b, uid, size, mobile) {
     await longe(); await wait(500);
     for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'arma-nova-' + n + '.png') });
     // tiro do anfitrião com ela: o convidado vê o clarão da arma certa
-    await B.evaluate(() => { window.__mf = []; const m0 = muzzleFlash; muzzleFlash = function (id) { __mf.push(id); return m0.apply(this, arguments); }; });
+    await B.evaluate(() => { window.__mf = []; const m0 = muzzleFlash; muzzleFlash = function (id) { __mf.push(id); return m0.apply(this, arguments); };
+      const im = ARM.gunFor('nqaespinga', 'padrao').img, d0 = CanvasRenderingContext2D.prototype.drawImage; window.__qd = [];
+      CanvasRenderingContext2D.prototype.drawImage = function (a) { if (a === im) __qd.push(im.__an.i); return d0.apply(this, arguments); }; });
+    await wait(300);
+    const antes = await B.evaluate(() => [...new Set(__qd.splice(0))]);
     await A.evaluate(() => { const p = S.player; p.ws[0].mag = 6; p.relT = 0; p.swapT = 0; p.fireT = 0; fire(p); });
     await wait(120); await B.screenshot({ path: path.join(OUT, 'arma-nova-tiro-convidado.png') });
     await wait(600);
     ok(await B.evaluate(() => __mf.includes('nqaespinga')), 'tiro da arma nova aparece no convidado');
+    const dep = await B.evaluate(() => [...new Set(__qd)]);
+    ok(antes.join() === '0' && dep.length === 4, 'arma que anima ao atirar: na tela do convidado fica parada (' + antes + ') e anda quando o anfitrião atira (' + dep + ')');
     // skin de desenho livre do parceiro (o parceiro repete as skins a cada 8 s)
     await wait(9000);
     const sk = await B.evaluate(() => ({ net: ARM.net[0] && ARM.net[0].rifle, w: ARM.gunFor('rifle', 'e-qa-livre').img.width, eu: GUNS.rifle.skin }));
     ok(sk.net === 'e-qa-livre' && sk.w === 43 && sk.eu !== 'e-qa-livre', 'skin feita no estúdio aparece no parceiro ' + JSON.stringify(sk));
+    const nq = await B.evaluate(async () => { const im = ARM.gunFor('rifle', 'e-qa-livre').img, v = new Set(); for (let i = 0; i < 12; i++) { v.add(im.__an.i); await new Promise((r) => setTimeout(r, 70)); } return v.size; });
+    ok(nq === 4, 'skin animada do parceiro anda na tela do convidado (' + nq + ' quadros)');
     // largar no chão e o convidado pegar
     await A.evaluate(() => { const p = S.player; spawnItem('nqaespinga', 'purple', p.x + 20, p.y - 20, { mag: 5, res: 30 }); });
     await wait(1500);
