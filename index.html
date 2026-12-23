@@ -3171,7 +3171,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
       <div><h4>PORTAS</h4><p>Portas fechadas mostram o preço (500, 750, 1000, 1500). Abrir libera mais cômodos, armas e perks, mas também mais entradas de zumbi.</p></div>
       <div><h4>ARMAS DA PAREDE</h4><p>Desenho de giz na parede = arma à venda. Comprar de novo a mesma arma <b>recarrega a munição</b> pela metade do preço.</p></div>
       
-      <div><h4>GELADEIRA DO FIADO</h4><p>Solta uma arma aleatória (R$1250). Cada partida ela está num cômodo sorteado, às vezes atrás de uma porta.</p></div><div><h4>PERKS</h4><p>As geladeiras grandes e coloridas vendem bebidas: vida extra, recarga, cadência, tábua dupla, regeneração, dano na cabeça e velocidade.</p></div>
+      <div><h4>GELADEIRA DO FIADO</h4><p>Solta uma arma aleatória (R$1250). Cada partida ela está num cômodo sorteado, às vezes atrás de uma porta.</p></div><div><h4>MESA DE UPGRADE</h4><p>Sobe a cor da arma que está na mão: azul, roxa, dourada, diamante. Tem uma por mapa, em um lugar sorteado a cada partida.</p></div><div><h4>PERKS</h4><p>As geladeiras grandes e coloridas vendem bebidas: vida extra, recarga, cadência, tábua dupla, regeneração, dano na cabeça e velocidade.</p></div>
       <div><h4>CORRER</h4><p>Empurre o analógico esquerdo até a <b>borda lateral</b> (o anel fica laranja): o personagem corre. Atirar, recarregar ou bater interrompe a corrida.</p></div><div><h4>MELEE</h4><p>Soco, faca, taco, facão, <b>vergalhão</b> (alcance longo), machado, <b>katana</b> (arco largo) e <b>marreta</b>. Cada um tem dano de verdade: os baratos precisam de vários golpes, os caros derrubam em menos. Compre na loja.</p></div><div><h4>EXPLOSIVOS</h4><p>Barris e galões explodem em área: limpam a horda, derrubam em cadeia e <b>machucam você</b> se estiver perto.</p></div><div><h4>SEU HUD</h4><p>Ajustes ▸ <b>Editar HUD</b>: arraste qualquer botão, mude tamanho e transparência, esconda a barra de baixo e salve layouts (Padrão, Canhoto, Compacto ou os seus).</p></div>
       <div><h4>SLOT 3 · MELEE</h4><p>A arma branca fica no <b>slot 3</b> (tecla 3 ou TROCAR). Com ela na mão você anda mais rápido e <b>corre sem cansar</b>; atirar vira golpe. O botão de melee bate sem trocar de arma.</p></div>
       <div><h4>FÔLEGO E CHUTE</h4><p>Correr com arma de fogo gasta a <b>barra azul</b> embaixo da vida; vazia, só volta a correr quando recuperar um pouco. O <b>CHUTE</b> (botão ou F) empurra os zumbis bem longe, mas faz pouco dano.</p></div>
@@ -3614,8 +3614,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.85';
-const QZ_NOTE='Modo história no online, dificuldade na campanha e rádio novo nas falas';
+const QZ_VERSION='29.86';
+const QZ_NOTE='A mesa de upgrade saiu da loja: agora é uma por mapa, em lugar sorteado';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -16179,15 +16179,21 @@ function newPlayer() {
     boltT: 0
   };
 }
-function freeFloorSlots(m, room) {
-  const r = m.rooms[room], occ = [[r.x0, r.x0 + 24], [r.x1 - 30, r.x1]];
+/** Chão livre do cômodo para uma peça de largura larg (geladeira ou mesa de upgrade). evita = [[x0, x1], ...] a mais.
+    soFrente = 1: móvel pintado no fundo não conta, só o que fica no mesmo plano (a loja também para na frente deles). */
+function freeFloorSlots(m, room, larg = BOX_W, evita = [], soFrente = 0) {
+  const r = m.rooms[room], occ = [[r.x0, r.x0 + 24], [r.x1 - 30, r.x1]].concat(evita);
   for (const p of m.perks) if (p.y === G0) occ.push([p.x - 8, p.x + 36]);
   for (const b of m.barricades) if (b.y === G0 && b.dir === 0) occ.push([b.x - 22, b.x + 22]);
-  for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 158]);
+  for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 96]);
+  if (r.stall != null) occ.push([r.stall - 14, r.stall + 96]);
+  if (soFrente) for (const f of m.frentes || []) if (f.h > 64 && f.o.pf > 3 && f.x > r.x0 && f.x < r.x1) occ.push([f.x - f.w / 2 - 6, f.x + f.w / 2 + 6]); // peça alta do criador na frente do personagem esconderia a mesa; a baixa só conta em tapa()
+  if (m.mesaFixo && m.mesa.y === G0) occ.push([m.mesa.x - 6, m.mesa.x + MESA_W + 6]);
+  if (window.HIST) for (const q of Object.values(HIST.lugares(m))) if (q.y === G0) occ.push([q.x - 30, q.x + 30]);
   for (const f of m.inkFrente || []) if (f.w) occ.push([f.x - f.w / 2 - 8, f.x + f.w / 2 + 8]);
   for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);
   for (const pl of m.plats) if (pl !== m.floor && !pl.st && pl.y > G0 - 60) occ.push([pl.x1 - 4, pl.x2 + 4]);
-  for (const f2 of m.foot || []) occ.push([f2[0] - 4, f2[1] + 4]);
+  if (!soFrente) for (const f2 of m.foot || []) occ.push([f2[0] - 4, f2[1] + 4]);
   for (const b of m.buys) if (b.y === G0) {
     const G = GUNSPR[b.w], hw = Math.round(G.w * (G.w > 28 ? 1 : 2) / 2) + 12;
     occ.push([b.x - hw, b.x + hw]);
@@ -16196,7 +16202,7 @@ function freeFloorSlots(m, room) {
   for (const st of (r.escs || []).concat(r.stair || [])) if (st.yb == null || st.yb === G0) occ.push([Math.min(st.fx, st.tx) - 6, Math.max(st.fx, st.tx) + 6]);
   const out = [];
   for (let x = r.x0 + 30; x < r.x1 - 70; x += 6) {
-    if (!occ.some(([a, b]) => x < b && x + BOX_W + 6 > a)) out.push(x);
+    if (!occ.some(([a, b]) => x < b && x + larg + 6 > a)) out.push(x);
   }
   return out;
 }
@@ -16225,10 +16231,25 @@ function rollMatch() {
       }
     }
   }
+  sorteiaMesa(m);
 }
-function boxReachable(m, ri, x) {
+/** Mesa de upgrade: uma por mapa. Fica onde o autor marcou ou num lugar sorteado pela semente da partida, longe da geladeira. */
+function sorteiaMesa(m) {
+  if (m.mesaFixo) return;
+  const R = RNG((S.matchSeed ^ 0x6d657361) >>> 0), gel = m.box.y === G0 ? [[m.box.x - 10, m.box.x + BOX_W + 10]] : [];
+  // quanto a mesa taparia dos móveis do fundo: em cada cômodo valem os lugares que tapam menos
+  const cobre = (x, a, b) => Math.max(0, Math.min(b, x + MESA_W) - Math.max(a, x));
+  const tapa = (x) => (m.foot || []).reduce((n, f) => n + cobre(x, f[0], f[1]), 0) + (m.frentes || []).reduce((n, f) => n + (f.h > 24 && f.o.pf > 3 ? cobre(x, f.x - f.w / 2, f.x + f.w / 2) : 0), 0);
+  const L = m.rooms.map((r) => {
+    const xs = freeFloorSlots(m, r.i, MESA_W, gel, 1).filter((x) => boxReachable(m, r.i, x, MESA_W)), min = Math.min(...xs.map(tapa));
+    return { i: r.i, xs: xs.filter((x) => tapa(x) <= min + 20) };
+  }).filter((q) => q.xs.length);
+  const outra = L.filter((q) => q.i !== S.boxRoom), q = L.length ? R.p(outra.length > 2 ? outra : L) : null;
+  m.mesa = q ? { x: q.xs[R.i(0, q.xs.length - 1)], y: G0, room: q.i } : { x: Math.round(m.start[0] + 60), y: G0, room: roomIdx(m, m.start[0]) };
+}
+function boxReachable(m, ri, x, larg = BOX_W) {
   const r = m.rooms[ri];
-  return x > r.x0 + 8 && x + BOX_W < r.x1 - 8 && !m.walls.some((w2) => !w2.door && w2.x > x - 4 && w2.x < x + BOX_W + 4 && w2.y2 >= G0 - 10);
+  return x > r.x0 + 8 && x + larg < r.x1 - 8 && !m.walls.some((w2) => !w2.door && w2.x > x - 4 && w2.x < x + larg + 4 && w2.y2 >= G0 - 10);
 }
 function resetWorld(attract) {
   S.queda0 = null;
@@ -16890,7 +16911,7 @@ function gateXs(m) {
   }
   return out;
 }
-function stallSlots(m, ri, gd, wide) {
+function stallSlots(m, ri, gd) {
   const r = m.rooms[ri], occ = [[r.x0 - 1e4, r.x0 + 16], [r.x1 - 16, r.x1 + 1e4]];
   for (const p of m.perks) if (p.y === G0) occ.push([p.x - 12, p.x + 40]);
   for (const b of m.barricades) if (b.y === G0) occ.push([b.x - 26, b.x + 26]);
@@ -16901,9 +16922,10 @@ function stallSlots(m, ri, gd, wide) {
   for (const st of (r.escs || []).concat(r.stair || [])) if (st.yb == null || st.yb === G0) occ.push([Math.min(st.fx, st.tx) - 10, Math.max(st.fx, st.tx) + 10]);
   for (const b of m.buys) if (b.cy > G0 - 140) occ.push([b.x - 34, b.x + 34]);
   occ.push([m.box.x - 8, m.box.x + BOX_W + 8]);
+  if (m.mesa && m.mesa.y === G0) occ.push([m.mesa.x - 8, m.mesa.x + MESA_W + 8]);
   const gates = gateXs(m), out = [];
-  for (let x = r.x0 + 20; x < r.x1 - (wide ? 154 : 96); x += 8) {
-    const a = x - 10, b = x + (wide ? 150 : 90);
+  for (let x = r.x0 + 20; x < r.x1 - 96; x += 8) {
+    const a = x - 10, b = x + 90;
     if (occ.some(([p, q]) => a < q && b > p)) continue;
     if (gates.some((g2) => Math.abs(g2 - (x + 40)) < gd)) continue;
     out.push(x);
@@ -16923,7 +16945,7 @@ function pickStall(n2) {
   if (m.criador && m.stallSpots.length) {
     // a loja só para onde o autor marcou
     const aqui = S.stall, L = m.stallSpots.filter((q) => !aqui || q.x !== aqui.x || q.y !== aqui.y), ab = L.filter((q) => !m.rooms[q.room].req || S.opened[m.rooms[q.room].req]), q = R.p(ab.length ? ab : L.length ? L : m.stallSpots);
-    return { room: q.room, x: q.x, y: q.y, q: aqui ? 0 : q.q, open: 0, target: 0, pw: q.pw };
+    return { room: q.room, x: q.x, y: q.y, q: aqui ? 0 : q.q, open: 0, target: 0 };
   }
   if (m.criador && m.lojaSalas.length) {
     const L = m.lojaSalas.filter((i) => !S.stall || i !== S.stall.room), ab = L.filter((i) => !m.rooms[i].req || S.opened[m.rooms[i].req]);
@@ -16935,12 +16957,12 @@ function pickStall(n2) {
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   const all = m.rooms.map((r) => r.i).filter((i) => !pool.includes(i)).sort((a, b) => Math.abs(a - S0) - Math.abs(b - S0));
-  for (const wide of [1, 0]) for (const [gd, P_] of [[C.gateDist, pool], [C.gateDist * 0.6, pool], [C.gateDist * 0.6, all], [60, pool], [60, all], [0, pool], [0, all]]) for (const ri of P_) {
-    const xs = stallSlots(m, ri, gd, wide);
+  for (const [gd, P_] of [[C.gateDist, pool], [C.gateDist * 0.6, pool], [C.gateDist * 0.6, all], [60, pool], [60, all], [0, pool], [0, all]]) for (const ri of P_) {
+    const xs = stallSlots(m, ri, gd);
     if (xs.length) {
       const pref = m.rooms[ri].stall != null ? xs.filter((x) => Math.abs(x - (m.criador ? 0 : m.rooms[ri].x0) - m.rooms[ri].stall) < (m.criador ? 9 : 40)) : [];
       const L = pref.length ? pref : xs;
-      return { room: ri, x: L[R.i(0, L.length - 1)], open: 0, target: 0, pw: wide };
+      return { room: ri, x: L[R.i(0, L.length - 1)], open: 0, target: 0 };
     }
   }
   return null;
@@ -16960,11 +16982,10 @@ function updateStall(dt) {
     SFX.plank && SFX.plank((st.x - S.cam.x) / VW * 2 - 1);
   }
 }
-// v26.6: mesa de upgrade ao lado da loja — fica sempre disponível, mesmo com a loja fechada
+// v29.86: a mesa de upgrade fica sozinha no mapa (m.mesa), disponível a partida inteira
 function papX() {
-  const st = S.stall, m = M();
-  if (!st) return 0;
-  return st.pw === 0 && st.x - 60 > m.inner[0] + 8 ? st.x - 60 : st.x + 100;
+  const q = M().mesa;
+  return q ? q.x : 0;
 }
 function papBase(c) {
   const O = "#080c12";
@@ -16996,7 +17017,7 @@ function papBase(c) {
   P.r(c, 38, 46, 6, 4, "#ffcf3a");
 }
 function drawPap(c) {
-  const st = S.stall;
+  const st = M().mesa;
   if (!st) return;
   const CH = (st.y || G0) - (st.q ? Math.round(MAPA.altura0(st)) : 0);
   const x = Math.round(papX()), act = S.pap && S.t < S.pap.until;
@@ -18352,7 +18373,7 @@ const FXP = (() => {
       else if (!a || a.out) continue;
       else if (k === "s") { if (Object.prototype.hasOwnProperty.call(MELEE, q)) vaiCorte(a, f, q); }
       else if (k === "p") { if (Object.prototype.hasOwnProperty.call(PERKS, p)) vaiBebida(a, p); }
-      else if (k === "u") { if (Object.prototype.hasOwnProperty.call(RANKS, p)) vaiEvolui(a, p); }
+      else if (k === "u") { if (Object.prototype.hasOwnProperty.call(RANKS, p)) { vaiEvolui(a, p); S.pap = { until: S.t + 2.2 }; } }
       else if (k === "r") vaiLevanta(a);
       else if (k === "c") vaiCura(a);
       else if (k === "o") {
@@ -19195,7 +19216,7 @@ function nearInteract() {
     const dd = Math.abs(p.x - (S.stall.x + 40));
     if (dd < 44) cand({ k: "shop" }, dd - 6);
   }
-  if (S.stall && lvl(S.stall.y || G0)) {
+  if (m.mesa && lvl(m.mesa.y)) {
     const dd = Math.abs(p.x - (papX() + 28));
     if (dd < 34) cand({ k: "pap" }, dd - 6);
   }
@@ -19427,7 +19448,7 @@ function doInteract(it, held, dt) {
     }
   }
 }
-const BOX_PRICE = CONFIG.boxPrice, BOX_W = 38, BOX_H = 74;
+const BOX_PRICE = CONFIG.boxPrice, BOX_W = 38, BOX_H = 74, MESA_W = 56;
 function ammoPrice(b) {
   return Math.round(b.price * CONFIG.ammoFrac / 50) * 50;
 }
@@ -21486,6 +21507,12 @@ const ONL = (function () {
     }
     if (d.bp && S.buyPhase.active) { S.buyPhase.t = d.bp[0]; S.buyPhase.duration = d.bp[1]; }
     if (d.o) for (const id of d.o) if (!S.opened[id]) openDoor(id);
+    // mesa e geladeira sorteadas: valem as do anfitrião, se o cenário deste aparelho deu outro chão livre
+    if (d.mg) {
+      const m = M(), [mx, mr, bx, br] = d.mg, vale = (x, r) => Number.isFinite(x) && m.rooms[r];
+      if (m.mesa && !m.mesaFixo && vale(mx, mr)) { m.mesa.x = mx; m.mesa.room = mr; }
+      if (!m.boxFixo && m.box.x !== bx && S.box.state === "idle" && vale(bx, br)) { m.box = { x: bx, y: G0 }; S.boxRoom = br; }
+    }
     // raio e marca do pulo do chefe
     if (d.bm) S.beam = { x0: d.bm[0], y0: d.bm[1], x1: d.bm[2], y1: d.bm[3], on: d.bm[4] };
     else { S.beam = null; st.beamHit = 0; }
@@ -21901,6 +21928,7 @@ const ONL = (function () {
         const bs = S.bars.map((b) => b.planks), bk = bs.join(","), ok = Object.keys(S.opened);
         if (key || bk !== st.barsK) { snap.b = bs; st.barsK = bk; }
         if (key || ok.length !== st.openN) { snap.o = ok; st.openN = ok.length; }
+        if (key && M().mesa) snap.mg = [M().mesa.x, M().mesa.room, M().box.x, S.boxRoom];
         if (key) { snap.pg = []; for (const k in st.links) snap.pg.push([+k, st.links[k].rtt || 0]); }
         if (S.beam) { const B = S.beam; snap.bm = [Math.round(B.x0), Math.round(B.y0), Math.round(B.x1), Math.round(B.y1), B.on ? 1 : 0]; }
         if (S.bmark) snap.mk = [Math.round(S.bmark.x), Math.round(S.bmark.y), Math.round(S.bmark.t * 100) / 100];
@@ -24099,6 +24127,7 @@ const INK = (() => {
     }
     for (const f of m.foot || []) add(f[0] - 4, f[1] + 4);
     if (m.box && m.box.y === G0) add(m.box.x - 10, m.box.x + BOX_W + 10);
+    if (m.mesa && m.mesa.y === G0) add(m.mesa.x - 10, m.mesa.x + MESA_W + 10);
     for (const d of m.dynp) if (d.y >= G0 - 2) add(d.x - 6, d.x + 40);
     for (const w of m.walls) if (!w.door && w.y2 >= G0 - 10) add(w.x - 6, w.x + 6);
     for (const f of m.front || []) add(f.x - 22, f.x + 22);
@@ -24179,6 +24208,7 @@ const INK = (() => {
     for (const op of m.openings) if (op.y + op.h > G0 - 8) occF.push([op.x - 6, op.x + op.w + 6]);
     for (const d of m.doors) occF.push([d.x - 30, d.x + 30]);
     if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);
+    if (m.mesa && m.mesa.y === G0) occF.push([m.mesa.x - 8, m.mesa.x + MESA_W + 8]);
     // v29.36: carro e coisa grande do cenário (no chão de trás) não ganham prop na frente tapando (moto em cima do carro)
     for (const f of m.foot || []) if (f[1] - f[0] > 90 || /car/i.test(f[2] || "")) occF.push([f[0] - 6, f[1] + 6]);
     const nDyn = occF.length, nD = m.dynp.filter((d) => d.y >= G0 - 2).length;
@@ -25128,6 +25158,7 @@ const PORTA = (() => {
     for (const b of m.buys) if (b.y === G0) ocup.push([b.x - 22, b.x + 22]);
     for (const sp of m.stallSpots || []) ocup.push([sp.x - 6, sp.x + 150]);
     if (m.box && m.box.y === G0) ocup.push([m.box.x - 4, m.box.x + BOX_W + 4]);
+    if (m.mesa && m.mesa.y === G0) ocup.push([m.mesa.x - 4, m.mesa.x + MESA_W + 4]);
     let d = max;
     for (const [a, b] of ocup) {
       if (L > 0 && b > cx && a < cx + 2 + max) d = Math.min(d, a - cx - 2);
@@ -26407,6 +26438,7 @@ const CARTAZ = (() => {
     for (const p of m.plats) if (p.st) add(Math.min(p.x1, p.x2) - 10, Math.max(p.x1, p.x2) + 10);
     for (const w of m.walls) if (!w.door && w.y2 >= G0 - 10) add(w.x - 8, w.x + 8);
     if (m.box && m.box.y === G0) add(m.box.x - 6, m.box.x + BOX_W + 6);
+    if (m.mesa && m.mesa.y === G0) add(m.mesa.x - 6, m.mesa.x + MESA_W + 6);
     for (const r of m.rooms) {
       if (r.stair) add(Math.min(r.stair.fx, r.stair.tx) - 12, Math.max(r.stair.fx, r.stair.tx) + 12);
       if (r.stall != null) add(r.stall - 10, r.stall + 112);
@@ -31988,6 +32020,7 @@ const UI = {
       }
     }
     for (const pk of m.perks) px(sx(pk.x + 14), sy(G0) - 3, 1, 2);
+    if (m.mesa) { const X2 = sx(m.mesa.x + 28), Y = sy(m.mesa.y); px(X2, Y - 6, 1, 5); px(X2 - 1, Y - 5, 3, 1); }
     if (S.stall) {
       const X2 = sx(S.stall.x + 40);
       if (!S.buyPhase.active || (S.t * 4 | 0) % 2) {
@@ -32175,6 +32208,15 @@ const UI = {
         const Y = sy(G0) - 14;
         px(X - 4, Y, 9, 11, "#e9e4d8");
         T(x, "?", X - 2, Y + 2, "#b22a20");
+      }
+    }
+    if (m.mesa) {
+      const X = sx(m.mesa.x + 28);
+      if (X > 0 && X < W) {
+        const Y = sy(G0) - 14;
+        px(X - 4, Y, 9, 11, "#2fb8cc");
+        for (let i = 0; i < 3; i++) px(X - i, Y + 2 + i, i * 2 + 1, 1, "#fff");
+        px(X, Y + 5, 1, 4, "#fff");
       }
     }
     if (S.stall) {
@@ -44051,7 +44093,7 @@ const BUYPOP = (() => {
       if (k === "buy") return [it.b.x, (it.b.cy != null ? it.b.cy : it.b.y - 60) - 9];
       if (k === "door") return [it.d.x, it.d.y - (G0 - DOORTOP) - 10];
       if (k === "box") return [m.box.x + BOX_W / 2, m.box.y - BOX_H - 6];
-      if (k === "pap") return [papX() + 28, (S.stall.y || G0) - 58];
+      if (k === "pap") return [papX() + 28, m.mesa.y - 84];
       if (k === "shop") return [S.stall.x + 40, (S.stall.y || G0) - 96];
       if (k === "bar") return [it.b.x + (it.b.dir ? it.b.dir * 12 : 0), it.b.y - (it.b.h || 44) - 6];
       if (k === "revive") return [it.b.x, it.b.y - 62];
@@ -44818,7 +44860,9 @@ const MAPA = window.MAPA = (() => {
   /** Peça que é fogo aberto: sempre cai e queima no piso, nunca presa no ar. */
   const FOGO = (id) => /^v-(fogo|fogueira|tambor-fogo)$/.test(id);
   const caiDe = (D) => FOGO(D.id) ? 1 : D.parede || D.tras || D.atras || D.linha ? 0 : 1;
-  const cai = (o) => o.k === "obj" ? o.fis != null && !FOGO(o.t) ? o.fis : caiDe(O[o.t]) : /^(perk|loja|geladeira|expl|frente)$/.test(o.k) ? 1 : 0;
+  const cai = (o) => o.k === "obj" ? o.fis != null && !FOGO(o.t) ? o.fis : caiDe(O[o.t]) : /^(perk|loja|geladeira|mesa|expl|frente)$/.test(o.k) ? 1 : 0;
+  /** Peça que só existe uma vez no mapa: pôr outra tira a primeira. */
+  const unico = (o) => o.k === "geladeira" || o.k === "mesa";
   // v29.58, profundidade (pf): quantos px à frente da linha dos pés a peça está. 0 = na linha, atrás do personagem;
   // acima de 0 ela é desenhada na frente dele. Até SO_FRENTE ela só passa para a frente, sem andar no chão (parede e andar de cima)
   const PF_MAX = VH - G0 - 4, SO_FRENTE = 3;
@@ -44859,6 +44903,7 @@ const MAPA = window.MAPA = (() => {
       case "escada": return { k: "escada", t: mat, x, y: num(i.y, 100, G0 - 16, UP), w: num(i.w, 20, 800, 150), lado: i.lado === "esq" ? "esq" : "dir", cor: cor1(i.cor, ANDAR.COR[mat]), grade: um(i.grade, chaves(GRADES), ""), cheia: i.cheia ? 1 : 0 };
       case "loja": return { k: "loja", x, y: num(i.y, 60, G0, G0) };
       case "geladeira": return { k: "geladeira", x, y: num(i.y, 60, G0, G0) };
+      case "mesa": return { k: "mesa", x, y: num(i.y, 60, G0, G0) };
       case "expl": {
         const o = { k: "expl", t: um(i.t, chaves(EXPL), "gas"), x, y: num(i.y, 90, G0, G0) };
         if (o.t === "bottles") { o.n = num(i.n, 1, 8, 3); if (Array.isArray(i.cores)) o.cores = i.cores.slice(0, 8).map((c) => cor1(c, "#2e6b2f")); }
@@ -45510,8 +45555,9 @@ const MAPA = window.MAPA = (() => {
           b.mede = () => { const G = larguraArma(id), bh = G.h * G.sc + 30; b.cx = X + o.x - Math.round(G.w * G.sc / 2); b.cy = o.cy || Math.max(s.fora ? 60 : lo, (y < G0 ? y - 8 : 266) - bh + 7); };
           b.mede();
           m.buys.push(b);
-        } else if (o.k === "loja") { r.stall = X + o.x - 42; m.stallSpots.push({ room: i, x: r.stall, y, q: o.q || 0, pw: papLado(s, o) }); if (m.lojaSalas.indexOf(i) < 0) m.lojaSalas.push(i); }
+        } else if (o.k === "loja") { r.stall = X + o.x - 42; m.stallSpots.push({ room: i, x: r.stall, y, q: o.q || 0 }); if (m.lojaSalas.indexOf(i) < 0) m.lojaSalas.push(i); }
         else if (o.k === "geladeira" && !caixa) caixa = { x: X + o.x - BOX_W / 2, y, q: o.q || 0, room: i };
+        else if (o.k === "mesa" && !m.mesaFixo) { m.mesa = { x: X + o.x - MESA_W / 2, y, q: o.q || 0, room: i }; m.mesaFixo = 1; }
       });
     });
     j.salas.forEach((s, i) => {
@@ -45535,8 +45581,6 @@ const MAPA = window.MAPA = (() => {
     else m.box = { x: m.rooms[S0].fx(0.2), y: G0 };
     return m;
   }
-  /** De que lado da loja a mesa de upgrade cabe pisando no mesmo andar: 1 direita, 0 esquerda. */
-  function papLado(s, o) { const ok = (a) => a - 26 >= 0 && a + 26 <= s.w && [a - 20, a + 20].every((x) => pisos(s, x, o).some((y) => Math.abs(y - o.y) < 3)); return ok(o.x + 86) || !ok(o.x - 74) ? 1 : 0; }
   /** Camada em que a peça está: "fundo", "" (normal), "coisas" ou "gente" (na frente do personagem). */
   const camada = (o) => o.pf || o.cam === 2 ? "gente" : o.cam ? "coisas" : o.z <= Z_LIM ? "fundo" : "";
   function poeCamada(o, v) {
@@ -45647,7 +45691,7 @@ const MAPA = window.MAPA = (() => {
       if (novo.k === "loja") ordem.sort((a, b) => c(j.salas[a]) - c(j.salas[b]) || a - b);
       for (const i of ordem) {
         const s = j.salas[i], cheio = s.itens.filter((o) => o.k !== "obj" && o.k !== "luz" && o.k !== "piso" && o.k !== "teto" || o.k === "obj" && !o.pf && !O[o.t].parede && !O[o.t].tras && !O[o.t].atras && !O[o.t].soChao)
-          .map((o) => { const w = o.k === "obj" ? figObj(o).w / 2 : o.k === "loja" ? 44 : o.k === "geladeira" ? BOX_W / 2 : o.k === "arma" ? 50 : (o.w || 40) / 2; return [o.x - w, o.x + w]; });
+          .map((o) => { const w = o.k === "obj" ? figObj(o).w / 2 : o.k === "loja" ? 44 : o.k === "geladeira" ? BOX_W / 2 : o.k === "mesa" ? MESA_W / 2 : o.k === "arma" ? 50 : (o.w || 40) / 2; return [o.x - w, o.x + w]; });
         for (let x = 60 + meia; x < s.w - 60 - meia; x += 14) {
           if (cheio.some((q) => x + meia + 6 > q[0] && x - meia - 6 < q[1])) continue;
           s.itens.push(limpaItem(Object.assign({ x }, novo), s.w));
@@ -45678,6 +45722,7 @@ const MAPA = window.MAPA = (() => {
     if (!total("arma")) A(-1, -1, "O mapa não tem arma de parede.");
     if (total("perk") > Object.keys(PERKS).length) A(-1, -1, "Tem mais máquina do que perk (são " + Object.keys(PERKS).length + "). As que sobram não aparecem.");
     if (total("geladeira") > 1) A(-1, -1, "Só a primeira geladeira vale.");
+    if (total("mesa") > 1) A(-1, -1, "Só a primeira mesa de upgrade vale.");
     // porta trancada: a chave dela tem que estar num cômodo aonde dá para chegar antes
     const chs = []; j.salas.forEach((s, i) => s.itens.forEach((o, n) => { if (o.k === "chave" && o.alvo === "porta") { const d = j.portas.findIndex((p) => p.id && p.id === o.porta); if (d < 0) A(i, n, s.nome + ": este interruptor não abre nenhuma porta. Escolha qual."); else { chs.push([i, d]); if (!j.portas[d].trava) A(i, n, s.nome + ": a porta deste interruptor também abre pagando. Para obrigar a achar, marque a porta como trancada."); } } }));
     { let a = j.inicio, b = j.inicio; const livre = (d) => !j.portas[d].trava || chs.some((c) => c[1] === d && c[0] >= a && c[0] <= b); for (let foi = 1; foi;) { foi = 0; if (a > 0 && livre(a - 1)) { a--; foi = 1; } if (b < j.salas.length - 1 && livre(b)) { b++; foi = 1; } }
@@ -45698,6 +45743,7 @@ const MAPA = window.MAPA = (() => {
         else if (o.k === "arma") { const G = larguraArma(o.t || "shotgun"); mw = G.w * G.sc / 2 + 8; nm = "a arma de parede"; }
         else if (o.k === "saida") { mw = 18; nm = "a saída de zumbi"; }
         else if (o.k === "geladeira") { mw = BOX_W / 2; nm = "a geladeira"; }
+        else if (o.k === "mesa") { mw = MESA_W / 2; nm = "a mesa de upgrade"; }
         else if (o.k === "loja") { mw = 44; nm = "a loja"; }
         if (o.k === "obj" && !o.pf && !O[o.t].parede && !O[o.t].tras && !O[o.t].atras && !O[o.t].soChao && pisos(s, o.x, o).indexOf(o.y) >= 0) { caixas.push({ a: o.x - figObj(o).w / 2 + 3, b: o.x + figObj(o).w / 2 - 3, u: o.y, nm: "a peça " + O[o.t].nome, n, obj: 1 }); return; }
         if (!mw) return;
@@ -45716,7 +45762,8 @@ const MAPA = window.MAPA = (() => {
       });
     });
     if (!m.boxFixo && !m.rooms.some((r) => freeFloorSlots(m, r.i).length)) E(-1, -1, "Não sobrou chão livre para a geladeira. Tire móveis ou marque o lugar dela.");
-    if (!m.stallSpots.length && !m.rooms.some((r) => stallSlots(m, r.i, 0, 0).length)) E(-1, -1, "Não sobrou chão livre para a loja. Tire móveis de algum cômodo.");
+    if (!m.mesaFixo && !m.rooms.some((r) => freeFloorSlots(m, r.i, MESA_W, m.boxFixo && m.box.y === G0 ? [[m.box.x - 10, m.box.x + BOX_W + 10]] : [], 1).length)) E(-1, -1, "Não sobrou chão livre para a mesa de upgrade. Tire móveis ou marque o lugar dela.");
+    if (!m.stallSpots.length && !m.rooms.some((r) => stallSlots(m, r.i, 0).length)) E(-1, -1, "Não sobrou chão livre para a loja. Tire móveis de algum cômodo.");
     if (JSON.stringify(j).length > LIM.json) E(-1, -1, "O arquivo ficou grande demais. Tire alguns enfeites.");
     return out;
   }
@@ -45816,7 +45863,7 @@ const MAPA = window.MAPA = (() => {
     Object.assign(S, { mi, zs: [], player: null, bars: m.barricades.map((b) => Object.assign({}, b, { planks: 6, max: 6 })), opened: {}, box: { state: "static", t: 0 }, pows: [], parts: [], projs: [], tracers: [], stall: null, queda0: -1e4, mz: null }); // a foto é de depois da queda
     S.dyn = m.dynp.map((d) => Object.assign({}, d, { hp: 1, broken: Array(d.n || 0).fill(0), tip: 0 }));
     const l = m.criador && m.stallSpots[0];
-    if (l) S.stall = { room: l.room, x: l.x, y: l.y, open: 1, target: 1, pw: l.pw };
+    if (l) S.stall = { room: l.room, x: l.x, y: l.y, open: 1, target: 1 };
     S.cam.x = camX;
     low = c;
     g = x;
@@ -45916,7 +45963,7 @@ const MAPA = window.MAPA = (() => {
 
   return { ehFora, ID, LIM, PULO, VIS, FUNDOS, CHAOS, chaoDe, PAREDE_D, PAREDE_F, PORTAS, SAIDAS, FRENTES, EXPL, PLATS, MATS, GRADES, FIOS, CATS, O, def, PRONTOS, GUARDA, MEUS, ACESSO, ST,
     limpa, limpaItem, limpaSala, daCampanha, comeco, salaNova, itensDe, compila, confere, falta, completa, instala, campanha, quadro, calado, tingivel, mediaPronta, testa, online, previa, saiu, chips, armas, precoArma, larguraArma, novoId, idSala,
-    pisos, assenta, pisoAbaixo, escadas, tetoEm, altura, cai, pe, pousos, paradas, altura0, drawSoltos, drawMeios, drawFrentes, poeFrente, camada, poeCamada, poeOrdem, poeFogo, FOGO, poeVivo, drawAcima, soPassa, comTamanho, miolo, fios, figNu, noFundo, temFundo, andaFundo, fundoEm, fundoDe, espelha, PF_MAX, SO_FRENTE, sacode, peDaPlat, figObj, topoObj, poeObj, penduraObj, poePlat, poePiso, poeLuz, poeFio, texChao, texPronto, folhaChao, recorta, ordem, el, set soBase(v) { soBase = v; } };
+    pisos, assenta, pisoAbaixo, escadas, tetoEm, altura, cai, unico, pe, pousos, paradas, altura0, drawSoltos, drawMeios, drawFrentes, poeFrente, camada, poeCamada, poeOrdem, poeFogo, FOGO, poeVivo, drawAcima, soPassa, comTamanho, miolo, fios, figNu, noFundo, temFundo, andaFundo, fundoEm, fundoDe, espelha, PF_MAX, SO_FRENTE, sacode, peDaPlat, figObj, topoObj, poeObj, penduraObj, poePlat, poePiso, poeLuz, poeFio, texChao, texPronto, folhaChao, recorta, ordem, el, set soBase(v) { soBase = v; } };
 })();
 </script>
 <script>
@@ -48404,6 +48451,7 @@ const FUNDO = window.FUNDO = (() => {
     for (const p of m.perks) if (p.room === i) seguro(c, () => perkMachine(c, R, p.x, p.y, p.id));
     for (const o of m.criador.salas[i].itens) if (o.k === "chave") seguro(c, () => V.desenhaChave(c, o.t, r.x0 + o.x, o.y, !o.apagada && o.alvo !== "porta"));
     if (m.boxFixo && m.boxSala === i) seguro(c, () => drawBox0(c, m.box, { state: "static", t: 0 }));
+    if (m.mesaFixo && m.mesa.room === i) seguro(c, () => c.drawImage(cached("papTbl", 56, 70, papBase), Math.round(m.mesa.x), m.mesa.y - 68));
     for (const d of m.dynp) if (d.x >= r.x0 - 20 && d.x < r.x1) seguro(c, () => drawDynp0(c, Object.assign({ broken: Array(d.n || 0).fill(0), hp: 1 }, d)));
     if (T.fg) seguro(c, () => T.fg(c, RNG(m.seed * 3 + i), r, m));
     for (const s of m.stallSpots) if (s.room === i) seguro(c, () => { c.globalAlpha = 0.9; stallBase(c, RNG(77), s.x, s.y); stallTop(c, s.x, s.y, 0, 1); });
@@ -48455,6 +48503,7 @@ const FUNDO = window.FUNDO = (() => {
       case "arma": { const b = E.mm.buys.find((q) => q.room === i && q.item === n), G = MAPA.larguraArma(b ? b.w : "shotgun"); return [X - G.w * G.sc / 2 - 9, (b ? b.cy : 200) - 9, G.w * G.sc + 18, G.h * G.sc + 32]; }
       case "loja": return [X - 46, y - 88, 92, 88];
       case "geladeira": return [X - BOX_W / 2, y - BOX_H, BOX_W, BOX_H];
+      case "mesa": return [X - MESA_W / 2, y - 68, MESA_W, 68];
       case "expl": { const w = o.t === "bottles" ? o.n * 7 : o.t === "barrel" ? 30 : 22; return [X - w / 2 - 3, o.y - (o.t === "barrel" ? 40 : 30), w + 6, o.t === "barrel" ? 40 : 30]; }
       case "frente": { const f = frente(o.t); return [X - (f.ox || 0), (f.top ? 0 : VH - f.img.height * 0.8) - (G0 - o.y), f.img.width, f.img.height * 0.8]; }
     }
@@ -48569,7 +48618,7 @@ const FUNDO = window.FUNDO = (() => {
     cx.restore();
     marcas();
   }
-  const chaveSala = (s, i, m) => JSON.stringify([s, E.j.periodo, E.j.semente, i === E.j.inicio ? 1 : 0, m.perks.filter((p) => p.room === i).map((p) => p.id), m.buys.filter((b) => b.room === i).map((b) => b.w), i, m.boxFixo ? m.boxSala : -1]);
+  const chaveSala = (s, i, m) => JSON.stringify([s, E.j.periodo, E.j.semente, i === E.j.inicio ? 1 : 0, m.perks.filter((p) => p.room === i).map((p) => p.id), m.buys.filter((b) => b.room === i).map((b) => b.w), i, m.boxFixo ? m.boxSala : -1, m.mesaFixo ? m.mesa.room : -1]);
   function folhaPonta(l) {
     const id = E.j.pontas[l], ch = "ponta|" + l + "|" + id + "|" + E.j.semente + "|" + E.j.periodo;
     let f = COM.get(ch);
@@ -48614,6 +48663,7 @@ const FUNDO = window.FUNDO = (() => {
       else if (o.k === "arma") { const b = m.buys.find((q) => q.room === i && q.item === n); if (b) chalkGun(cx, R, b.w, b.cx, b.cy, b.price); }
       else if (o.k === "loja") { stallBase(cx, RNG(77), r.x0 + o.x - 42, o.y); stallTop(cx, r.x0 + o.x - 42, o.y, 0, 1); }
       else if (o.k === "geladeira") drawBox0(cx, { x: r.x0 + o.x - BOX_W / 2, y: o.y }, { state: "static", t: 0 });
+      else if (o.k === "mesa") cx.drawImage(cached("papTbl", 56, 70, papBase), Math.round(r.x0 + o.x - MESA_W / 2), o.y - 68);
       else if (o.k === "expl") { const d = r.T.dyn[s.itens.slice(0, n).filter((t) => t.k === "expl").length]; if (d) drawDynp0(cx, Object.assign({ broken: Array(d.n || 0).fill(0), hp: 1 }, d, { x: r.x0 + d.x })); }
       else if (o.k === "frente") { const f = frente(o.t); cx.globalAlpha = 0.85; cx.drawImage(f.img, r.x0 + o.x - (f.ox || 0), (f.top ? 0 : VH - f.img.height + (f.full ? 0 : Math.round(f.img.height * 0.2))) - (G0 - o.y)); }
     });
@@ -48846,14 +48896,14 @@ const FUNDO = window.FUNDO = (() => {
     const o = MAPA.limpaItem(Object.assign({ x: 0 }, s.est ? { est: s.est } : null, t, { s: 1 + (Math.random() * 9999 | 0) }), s.w);
     E.sel = E.grp = null;
     muda(() => {
-      if (o.k === "geladeira") for (const q of E.j.salas) q.itens = q.itens.filter((k) => k.k !== "geladeira");
+      if (MAPA.unico(o)) for (const q of E.j.salas) q.itens = q.itens.filter((k) => k.k !== o.k);
       const D = o.k === "obj" && O[o.t];
       // escada nova já nasce ligada no andar mais perto
       const X = p.x - r.x0, perto = o.k === "escada" && topos(s).sort((a, b) => Math.hypot(Math.max(0, Math.abs(X - a.x) - a.w / 2), p.y - a.y) - Math.hypot(Math.max(0, Math.abs(X - b.x) - b.w / 2), p.y - b.y))[0];
       const pronta = perto && !E.livre && (escadaPara(s, perto, X < perto.x ? "esq" : "dir") || escadaPara(s, perto, X < perto.x ? "dir" : "esq"));
       const pf = MAPA.andaFundo(o) ? MAPA.fundoEm(p.y, E.livre) : 0;
       s.itens.push(pronta || encaixa(o, s, pf ? MAPA.noFundo(p.x, pf, ...persp(), 1) - r.x0 : X, D && D.parede ? p.y - 4 : p.y, 26)); // ao pôr, o ímã do piso puxa de mais longe
-      if (E.sim && o.k !== "geladeira" && Math.abs(s.itens[s.itens.length - 1].x - s.w / 2) > 6 && s.itens.length < MAPA.LIM.itens) { const e = MAPA.espelha(s.itens[s.itens.length - 1], s.w / 2, s.w); if (e.k === "perk") e.t = ""; s.itens.splice(s.itens.length - 1, 0, e); }
+      if (E.sim && !MAPA.unico(o) && Math.abs(s.itens[s.itens.length - 1].x - s.w / 2) > 6 && s.itens.length < MAPA.LIM.itens) { const e = MAPA.espelha(s.itens[s.itens.length - 1], s.w / 2, s.w); if (e.k === "perk") e.t = ""; s.itens.splice(s.itens.length - 1, 0, e); }
       E.sala = i;
       E.sel = { k: "item", s: i, i: s.itens.length - 1 };
       E.painel = "peca";
@@ -48861,7 +48911,7 @@ const FUNDO = window.FUNDO = (() => {
     diz("");
     sfx("swap");
   }
-  const NM = { perk: "Máquina de perk", arma: "Arma de parede", loja: "Lugar da loja", geladeira: "Geladeira do fiado", saida: "Saída de zumbi", teto: "Saída de zumbi", expl: "Coisa que quebra ou explode", plat: "Plataforma", piso: "Andar", escada: "Escada", luz: "Luz", frente: "Enfeite na frente", chave: "Interruptor" };
+  const NM = { perk: "Máquina de perk", arma: "Arma de parede", loja: "Lugar da loja", geladeira: "Geladeira do fiado", mesa: "Mesa de upgrade", saida: "Saída de zumbi", teto: "Saída de zumbi", expl: "Coisa que quebra ou explode", plat: "Plataforma", piso: "Andar", escada: "Escada", luz: "Luz", frente: "Enfeite na frente", chave: "Interruptor" };
   const nomeDe = (o) => o.k === "obj" ? O[o.t].nome : o.k === "luz" ? LZ.TIPOS[o.t].nome : o.k === "perk" && o.t ? PERKS[o.t].name : NM[o.k];
   const ALFA = new WeakMap();
   /** O ponto p do mapa cai em cima do desenho da peça (e não num vazio em volta dela)? */
@@ -49128,8 +49178,8 @@ const FUNDO = window.FUNDO = (() => {
   /** Põe cópias das peças no cômodo, deslocadas do original, e já deixa escolhidas. */
   function junta(i, L, dx, dy) {
     const s = E.j.salas[i], n0 = s.itens.length;
-    if (L.some((o) => o.k === "geladeira")) for (const q of E.j.salas) if (q !== s) q.itens = q.itens.filter((k) => k.k !== "geladeira");
-    const N = clone(L).filter((o) => o.k !== "geladeira" || !s.itens.some((q) => q.k === "geladeira"));
+    for (const o of L) if (MAPA.unico(o)) for (const q of E.j.salas) if (q !== s) q.itens = q.itens.filter((k) => k.k !== o.k);
+    const N = clone(L).filter((o) => !MAPA.unico(o) || !s.itens.some((q) => q.k === o.k));
     s.itens.push(...N);
     const I = N.map((_, n) => n0 + n);
     if (N.length) anda(s, I, dx, dy);
@@ -49154,7 +49204,7 @@ const FUNDO = window.FUNDO = (() => {
 
   // ---------------------------------------------------------------- paleta
   const JOGO = [
-    [{ k: "perk", t: "" }, "Máquina de perk"], [{ k: "arma", t: "" }, "Arma de parede"], [{ k: "loja" }, "Lugar da loja"], [{ k: "geladeira" }, "Geladeira do fiado"],
+    [{ k: "perk", t: "" }, "Máquina de perk"], [{ k: "arma", t: "" }, "Arma de parede"], [{ k: "loja" }, "Lugar da loja"], [{ k: "geladeira" }, "Geladeira do fiado"], [{ k: "mesa" }, "Mesa de upgrade"],
     ...MAPA.SAIDAS.map((q) => [{ k: "saida", t: q[0] }, "Zumbi: " + q[1].toLowerCase()]), [{ k: "teto", t: "roof" }, "Zumbi pula do teto"], [{ k: "teto", t: "alley" }, "Zumbi vem do beco"],
     ...MAPA.EXPL.map((q) => [{ k: "expl", t: q[0] }, q[1]]), [{ k: "luz", t: "lampada" }, "Lâmpada"], [{ k: "luz", t: "fluoro", fio: "corrente" }, "Luz branca"], [{ k: "luz", t: "brilho", cor: "#ff3d8b", r: 80 }, "Brilho colorido"], ...V.CHAVES.map((q) => [{ k: "chave", t: q[0] }, q[1]])
   ];
@@ -49177,6 +49227,7 @@ const FUNDO = window.FUNDO = (() => {
         else if (o.k === "arma") { const id = o.t || "rifle", G = MAPA.larguraArma(id); chalkGun(c, RR, id, 200 - G.w * G.sc / 2, 200, MAPA.precoArma(id)); }
         else if (o.k === "loja") { stallBase(c, RNG(77), 158, 320); stallTop(c, 158, 320, 0, 1); }
         else if (o.k === "geladeira") drawBox0(c, { x: 181, y: 320 }, { state: "static", t: 0 });
+        else if (o.k === "mesa") c.drawImage(cached("papTbl", 56, 70, papBase), 172, 252);
         else if (o.k === "saida") SAI.icone(c, RR, o.t);
         else if (o.k === "teto") { P.r(c, 180, 250, 40, 70, "#1a1620"); P.r(c, 180, 250, 40, 2, "#ff5a4a"); for (let i = 0; i < 12; i++) P.r(c, 200 - i, 290 - i, i * 2 + 1, 1, "#e0283a"); }
         else if (o.k === "expl") drawDynp0(c, { k: o.t, x: 190, y: 320, n: 3, broken: [0, 0, 0], cols: ["#2e6b2f", "#7a4a12", "#c9a227"], col: o.cor || "#c0262a", hp: 1 });
@@ -49385,6 +49436,7 @@ const FUNDO = window.FUNDO = (() => {
     }
     if (o.k === "loja") B.append(h("p", "mzNota", "A LOJA DA QUEBRADA para aqui. Ela muda de lugar durante a partida, então ponha uma em mais de um cômodo."));
     if (o.k === "geladeira") B.append(h("p", "mzNota", "Fica sempre aqui. Sem ela no mapa, o jogo sorteia um lugar a cada partida."));
+    if (o.k === "mesa") B.append(h("p", "mzNota", "Evolui a cor da arma. Só tem uma por mapa e ela fica sempre aqui. Sem ela no mapa, o jogo sorteia um lugar a cada partida."));
     if (o.k === "saida") { if (o.t !== "ladder") B.append(campo("Tipo", escolha(MAPA.SAIDAS, o.t, set("t")))); B.append(campo("Placa", texto(o.placa, 6, set("placa")))); B.append(h("p", "mzNota", "O zumbi vem andando do fundo e entra por aqui. O jogador pode pregar tábuas. " + (o.t === "hole" ? "A automática escolhe pela parede do cômodo. Agora: " + SAI.nomeDe((E.mm.rooms[E.sel.s].wins[E.j.salas[E.sel.s].itens.filter((q) => q.k === "saida").indexOf(o)] || {}).look) + "." : "O modelo que você escolher aparece em qualquer parede."))); }
     if (o.k === "teto") { B.append(campo("Tipo", escolha([["roof", "Pula do teto"], ["alley", "Vem do beco"]], o.t, set("t")))); B.append(h("p", "mzNota", "Entrada aberta: não dá para tapar com tábua.")); }
     if (o.k === "expl") { B.append(campo("Tipo", escolha(MAPA.EXPL, o.t, set("t")))); if (o.t === "bottles") B.append(campo("Quantas", regua(o.n, 1, 8, 1, vivo("n")))); if (o.t === "barrel") B.append(campo("Cor", cores(o.cor, "", set("cor"), ["#b0242a", "#2a5aa8", "#3a9a48", "#e0a820", "#6a3418"]))); }
@@ -49611,7 +49663,7 @@ const FUNDO = window.FUNDO = (() => {
     });
     diz(nomeDe(E.j.salas[i].itens[n]) + ": " + CAMADA[c].toLowerCase() + ".");
   }
-  const unico = (o) => o.k === "geladeira";
+  const unico = MAPA.unico;
   /** Botões de simetria das peças escolhidas. */
   function simetrias(G) {
     const l = h("div", "mzLinha");
@@ -49629,7 +49681,7 @@ const FUNDO = window.FUNDO = (() => {
   }
   /** O cômodo inteiro: de = 0 espelha tudo; 1 repete o lado esquerdo no direito; 2 o direito no esquerdo. */
   function espelhaSala(de) {
-    const s = sala(), m = s.w / 2, lado = (o) => o.k === "geladeira" || Math.abs(o.x - m) <= 3 ? 0 : o.x < m ? 1 : 2;
+    const s = sala(), m = s.w / 2, lado = (o) => unico(o) || Math.abs(o.x - m) <= 3 ? 0 : o.x < m ? 1 : 2;
     if (de && s.itens.filter((o) => lado(o) === de).length * 2 > MAPA.LIM.itens) return diz("Não cabe: este cômodo vai até " + MAPA.LIM.itens + " peças.", 1);
     E.sel = E.grp = null;
     muda(() => {
@@ -50585,7 +50637,7 @@ var HIST = (() => {
   }
 
   // ---------- lugares do capítulo no mapa ----------
-  function sala(m, nome) {
+  function comodo(m, nome) {
     const r = (m.rooms || []).find((q) => q.T && q.T.name === nome);
     return r || null;
   }
@@ -50609,7 +50661,7 @@ var HIST = (() => {
   function lugaresBase(m) {
     const R = m.rooms || [], r0 = R[0] || { x0: 0, x1: m.w }, rN = R[Math.min(R.length - 1, 1)] || r0, rG = R[Math.min(R.length - 1, 2)] || rN;
     if (m.id === "adega" && m.criador) {
-      const bar = sala(m, "BAR") || rN, q = sala(m, "QUINTAL") || rG;
+      const bar = comodo(m, "BAR") || rN, q = comodo(m, "QUINTAL") || rG;
       return { radio: { x: bar.x0 + 440, y: G0 }, antena: { x: q.x0 + 140, y: 196 }, gerador: { x: q.x0 + 556, y: G0 } };
     }
     // genérico (provisório até o dono marcar no criador): rádio no 1º cômodo, antena na plataforma mais alta, gerador no 3º cômodo
@@ -51265,7 +51317,7 @@ var HIST = (() => {
     }
   } catch (e) { console.warn("HIST criador", e); }
 
-  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, get h() { return h; }, get cena() { return CENA.on; },
+  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, lugares, get h() { return h; }, get cena() { return CENA.on; },
     rede, salaPinta, go, sala, antesOn, get netRun() { return netRun; } };
 })();
 

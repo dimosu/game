@@ -45,6 +45,8 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   for (const p of all) await p.evaluate(() => { hurtPlayer = ((h) => function (d, kb) { if (window.__god) return; return h(d, kb); })(hurtPlayer); window.__god = 1; QUAL.tier = 1; });
   const md = await ambos(() => [HIST.modo(), !!HIST.h, HIST.h && HIST.h.fase]);
   ok(md[0][0] === 'camp' && md[1][0] === 'camp' && md[1][1], 'os dois estão no capítulo (campanha) ' + JSON.stringify(md));
+  const nr = await ambos(() => HIST.netRun && HIST.netRun.modo + ' ' + HIST.netRun.dif);
+  ok(nr[0] === 'camp normal' && nr[1] === nr[0], 'modo e dificuldade do anfitrião continuam valendo nos dois durante a partida ' + JSON.stringify(nr));
   await A.evaluate(() => skipPause()); await B.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
   // ---------- antena: depois do chefe da onda 7 ----------

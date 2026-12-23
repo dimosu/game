@@ -34,6 +34,28 @@
 - Versão: não muda
 - Pendências / cuidados: falas que ainda estão na fila quando o capítulo acaba não tocam (vale para os dois); no jogo de verdade as ondas dão tempo de sobra, no teste é preciso esperar o rádio calar antes de instalar a placa.
 
+### v29.86 — 2026-12-23 — mesa de upgrade solta da loja, uma por mapa em lugar sorteado
+- Quem: dono (thread "Separar mesa de upgrade da loja")
+- Status: NO AR (PR #113, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** a MESA DE UPGRADE saiu do lado da loja. Agora existe uma só em cada mapa, sozinha no chão, num lugar sorteado a cada partida como a geladeira do fiado. Fica ali a partida inteira, funciona desde a 1ª onda e aparece marcada no Nokia e no mapa. A loja continua mudando de lugar, sem a mesa. Preço e cores não mudam, e a aba EVOLUIR da loja continua.
+- Criador de mapas: peça nova "Mesa de upgrade" (uma por mapa). Se o autor puser, ela fica no lugar marcado; se não puser, o jogo sorteia.
+- Online: os dois veem a mesa no mesmo lugar (sai da semente da sala e o anfitrião confirma) e ela acende nos dois quando um evolui a arma.
+- Corrigido junto (v29.85): na campanha online da Adega a dificuldade escolhida pelo anfitrião se perdia quando a partida começava (duas funções `sala` no módulo HIST; a primeira virou `comodo`).
+- Arquivos principais: tools/patches/v29.86-mesa-solta.js; QA tools/qa/mesa.js <saida> [--celular] (7 mapas x 150 sorteios) e trecho novo em tools/qa/multi.js; prints production/qa/evidence/mesa-solta-v29.86/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.86, CACHE qz-v29.86
+- Pendências / cuidados: roda depois do v29.78-historia-online.js (v29.85). O lugar é `m.mesa` = {x, y, room}, feito por sorteiaMesa(m) no fim do rollMatch; `m.mesaFixo` = marcado pelo autor (item `k:"mesa"`). Foge de portas, saídas, perks, armas, geladeira, rádio, antena, gerador e de peça alta na frente do personagem; na Adega sai na RUA, no BAR ou no QUINTAL (o MERCADINHO não tem chão livre à vista). HIST passou a expor `lugares`. A foto completa da rede leva `mg` (mesa e geladeira do anfitrião). tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main; "chefe caça quem está mais perto" falhou em algumas rodadas durante o trabalho e passou nas últimas. Já existia na v29.85 e não foi mexido: se o convidado descobre pelo servidor que a partida começou antes de chegar a mensagem "go" do anfitrião (refresh da sala chama goMatch sem hm/hd), ele entra sem o modo história; aconteceu em 1 de 5 rodadas do tools/qa/historia-multi.js. Não testado em celular nem em dois aparelhos de verdade.
+
+### desktop 1.1.0 — 2026-12-23 — launcher do app de PC: conta, novidades, pastas, atalhos e painel admin (sem versão de jogo)
+- Quem: dono (thread "Criar launcher do jogo para PC")
+- Status: NO AR (PR #66, 23/12), mesclado com ok do dono; instalador v1.1.0 no rascunho de release até o dono publicar
+- O que mudou: o app de PC (desktop/) abre um LAUNCHER antes do jogo, com a cara do menu: novidades em cards, conta Google (login pelo navegador), versão do jogo e do launcher e o JOGAR. Se o jogo mudou, mostra a nota da versão e baixa tudo antes de liberar o JOGAR; se o launcher tem versão nova, avisa e oferece reiniciar. O launcher roda sempre em janela; JOGAR abre o jogo numa janela própria, em tela cheia (vem ligado, dá para desmarcar "Jogo em tela cheia"; F11 alterna), e o launcher volta em janela quando o jogo fecha. AJUSTES: conta (sair, trocar), pastas (jogo, dados, imagens, com MUDAR a das imagens), atalhos na Área de Trabalho e no Menu Iniciar, abrir com o computador, reparar (baixa o jogo de novo sem apagar conta e progresso), desinstalar, tela cheia e fechar tudo ao sair do jogo. PAINEL ADMIN (só para crm_admins): resumo do CRM (jogadores, ativos, partidas, pedidos, Z-Coin do mês), abrir o CRIADOR DE MAPAS e o ESTÚDIO direto, CRM, painel e registro de updates, editar as novidades. Quem só tem o criador de mapas (map_creators) vê só o botão CRIADOR DE MAPAS.
+- Site: pasta nova `launcher/` (index.html, launcher.js, news.json, img/) servida em https://quebradaz.github.io/game/launcher/. Não muda nada no jogo; aberta num navegador comum, manda para o jogo.
+- Arquivos principais: launcher/*; desktop/main.js, preload.js, settings.js (atalhos e pastas), login.js; testes `cd desktop && npm test`; prints production/qa/evidence/launcher-desktop-1.1/
+- SQL: nenhum (usa studio_is_admin, map_can_create e crm_resumo que já existem; o servidor confere a permissão)
+- Versão: jogo não muda (QZ_VERSION e CACHE da main); app desktop 1.0.0 → 1.1.0
+- Pendências / cuidados: novidades = editar launcher/news.json e mesclar (não precisa de app novo). O launcher lê a versão do jogo no CACHE do sw.js e as mídias pelo texto "media/..." do index.html: manter esses formatos. Depois do merge o workflow `desktop` cria o rascunho v1.1.0 no GitHub Releases; **quem publica é o dono** (esta sessão não pode mexer em releases). Mudar a pasta de instalação no Windows = reinstalar. Mac fora (precisa de conta Apple). Não testado no Windows de verdade (só o build no Actions).
+
 ### v29.85 — 2026-12-23 — modo história no online, dificuldade na campanha, rádio novo e entrega das peças
 - Quem: dono (thread "Sugerir mecânicas e história da campanha")
 - Status: NO AR (PR #110, 23/12), publicado com ok do dono
@@ -358,7 +380,7 @@
 
 ### PRs abertos em 21/12/2026 (ainda não estão no ar) — revisto às 06:20 depois da 29.48
 - **#77** (era v29.45) — prévia limpa no estúdio, ARMÁRIO e EVOLUIR na loja da partida, skins de arma no online. Esperando ok do dono. Sem SQL. **Agora conflita com a main e precisa virar v29.49** (a main foi para 29.48 com os PRs do amigo em 21/12).
-- **#66 desktop 1.1.0** — launcher do app de PC (novidades, conta, atualização). Esperando ok.
+- **#66 desktop 1.1.0** — MESCLADO 23/12; ver a entrada desktop 1.1.0 no topo.
 - **#48** evoluir arma na loja + HUD (antigo, conflita; boa parte já entrou por outros PRs).
 - **#44** termos de uso/LGPD/aceite/baú 18+ (antigo, precisa renumerar e juntar com a main).
 - **#30** foto de perfil com roupa equipada (antigo).
