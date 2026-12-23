@@ -1,6 +1,6 @@
 // v29.67: efeitos visuais em sprite (explosão, fogo, clarão, sangue, golpe, poeira, bebida, bônus, upgrade), iguais no online.
 // Arte: Super Pixel Effects Gigapack, Will Tice / unTied Games. Atlas: tools/efeitos/gerar.py -> media/fx/efeitos.webp + atlas.json.
-// Publicada como v29.75 (v29.69 a v29.73 entraram antes; a v29.74 é do PR #105); os arquivos guardam o número antigo. Roda depois do v29.73-armas-novas.js.
+// Publicada como v29.75 (v29.69 a v29.73 entraram antes; a v29.74 é do PR #105); os arquivos guardam o número antigo. Roda depois do v29.74-arma-animada.js.
 // Uso: node tools/patches/v29.67-efeitos.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
 const F = process.argv[2], V = process.argv[3] || '29.75', DIR = path.join(__dirname, 'v29.67-efeitos');
