@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.97 — 2026-12-23 — personagem sem o cinto marrom
+- Quem: dono (thread "Remover cinto marrom do personagem")
+- Status: NO AR (PR #126, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** o corpo não vem mais com o cinto marrom desenhado por cima da roupa. Cinto só aparece se o jogador equipar um acessório de CINTURA; esses (cinto de utilidades, pochete, coldre e os de baú) continuam iguais. Vale na partida, menu, vestiário, foto, bots e parceiro.
+- Online: nada novo na rede; cada aparelho desenha o parceiro sem o cinto.
+- Arquivos principais: tools/patches/v29.97-sem-cinto.js; QA tools/qa/cinto.js <saida> [index.html] [index-antigo.html] e checagem nova em tools/qa/multi.js; prints production/qa/evidence/sem-cinto-v29.97/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.97, CACHE qz-v29.97 (29.96 é o PR #124)
+- Pendências / cuidados: roda depois do v29.94-armario-sala.js. O item "cinto" segue em RIG_ITEMS, sem uso. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main; as checagens de LEVANTAR falharam em 1 de 4 rodadas e passaram nas outras. Não testado em celular de verdade. Quem estiver com versão antiga ainda vê o cinto até atualizar.
+
 ### v29.96 — 2026-12-23 — personagem dentro da sala online e ARMÁRIO no meio da partida
 - Quem: dono (thread "Abrir armário e personagem no online")
 - Status: NO AR (PR #124, 23/12), publicado com ok do dono
