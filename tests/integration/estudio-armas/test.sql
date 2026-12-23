@@ -68,6 +68,27 @@ begin
   assert r->>'id' = 'wsk_ngarrucha_e-do-dono', r::text;
   assert (select count(*) from public.crm_audit where action like 'estudio_arma_nova_%') = 5, 'auditoria';
 
+  -- animação: guarda os quadros conhecidos, recusa a torta e não mexe na arte parada
+  declare an jsonb := jsonb_build_object('ms', 120, 'modo', 'tiro', 't', '[1,3]'::jsonb, 'lixo', 1,
+      'q', jsonb_build_array((select jsonb_agg(case when i = 1 then to_jsonb(repeat('0', (sk->'receita'->'arte'->>'w')::int)) else '"="'::jsonb end) from generate_series(1, (sk->'receita'->'arte'->>'h')::int) i)));
+    ska jsonb; ruim jsonb;
+  begin
+    ska := jsonb_set(sk || '{"slug":"viva"}', '{receita,arte,anim}', an);
+    r := public.arm_studio_save(ska);
+    assert r->'receita'->'arte'->'anim' = an - 'lixo', r::text;
+    foreach ruim in array array['{"ms":10}', '{"modo":"pisca"}', '{"t":[1]}', '{"t":[1,0]}', '{"q":[]}', '{"q":[["="]]}', '{"q":"x"}', '{"ms":null}', '{"t":null}']::jsonb[] loop
+      assert pg_temp.erro(format('select public.arm_studio_save(%L)', jsonb_set(ska, '{receita,arte,anim}', an || ruim))) = 'ARTE_INVALIDA', 'animação torta passou: ' || ruim::text;
+    end loop;
+    assert pg_temp.erro(format('select public.arm_studio_save(%L)', jsonb_set(ska, '{receita,arte,anim,q,0,0}', to_jsonb(repeat('z', (sk->'receita'->'arte'->>'w')::int))))) = 'ARTE_INVALIDA', 'cor fora da paleta';
+    assert pg_temp.erro(format('select public.arm_studio_save(%L)', jsonb_set(ska, '{receita,arte,anim,q,0,0}', '"0="'))) = 'ARTE_INVALIDA', 'linha torta';
+    r := public.arm_studio_save(sk || '{"slug":"parada"}');
+    assert not (r->'receita'->'arte' ? 'anim'), 'arte parada ganhou anim';
+    r := public.arm_weapon_save(jsonb_set(arma || '{"id":"nviva","nome":"Viva"}', '{def,arte,anim}', jsonb_set(an, '{q}', jsonb_build_array((select jsonb_agg('"="'::jsonb) from generate_series(1, (arma->'def'->'arte'->>'h')::int))))));
+    assert r->'def'->'arte'->'anim'->>'modo' = 'tiro', r::text;
+    perform public.arm_weapon_delete('nviva');
+    assert not has_function_privilege('authenticated', 'public.arm_anim_ok(jsonb, int, int, text)', 'execute'), 'arm_anim_ok aberta';
+  end;
+
   -- permissões
   assert has_function_privilege('anon', 'public.arm_weapon_catalog()', 'execute'), 'anon lê o catálogo';
   assert not has_function_privilege('anon', 'public.arm_weapon_save(jsonb)', 'execute') and not has_function_privilege('anon', 'public.arm_studio_save(jsonb)', 'execute')

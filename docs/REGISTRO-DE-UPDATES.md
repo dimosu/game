@@ -25,9 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.73 — 2026-12-23 — ESTÚDIO DE ARMAS com animação, ghost e camadas mais completas
+- Quem: dono (thread "Criar estúdio de armas e skins")
+- Status: ABERTO (PR #NUM, branch claude/project-thread-u4cv1r), esperando ok do dono
+- O que mudou: no ESTÚDIO DE ARMAS (só admin, como antes): linha do tempo com até 12 quadros (copiar, vazio, mover, apagar, duração de cada um, velocidade, TOCAR); GHOST dos quadros vizinhos (vermelho = antes, azul = depois, atrás ou na frente) e da arma original; 5 animações prontas (brilho que passa, arco-íris, pulsar, faíscas, energia correndo), no desenho todo ou só na seleção; abrir e baixar folha de quadros em PNG; elipse e pontilhado; camada com TRANCAR, FORÇA e IGUAL EM TODOS os quadros. A animação toca sempre, vai e volta, só quando atira (ou golpeia) ou acompanha a recarga.
+- **Vale para todos os jogadores:** skin e arma nova publicadas com animação aparecem se mexendo na mão, no chão, na loja, no ARMÁRIO e na tela do parceiro online. Nada muda nas armas e skins que já existem.
+- Arquivos principais: tools/patches/v29.73-arma-animada.js + tools/patches/v29.73-arma-animada/ (nucleo.js, tela.js, estudio.css no lugar dos da v29.68; extras.json continua lá); QA tools/qa/arma-animada.js <saida> [--celular] e tools/qa/multi.js --so-armas; SQL testado em tests/integration/estudio-armas/run.sh; prints production/qa/evidence/arma-animada-v29.73/
+- SQL: supabase/migrations/v29_73_arma_animada.sql — PENDENTE (quem aplica: dono). Só ensina arm_arte_ok e arm_arte_so sobre o campo anim. Aplicar ANTES de mesclar: sem ele a animação é publicada parada (o estúdio avisa).
+- Versão: QZ_VERSION 29.73, CACHE qz-v29.73 (a 29.72 é o PR #100, efeitos; o patch foi rodado em cima dele e encaixa)
+- Pendências / cuidados: roda depois do v29.68-estudio-armas.js. Arma animada é um canvas que troca de conteúdo no lugar (canvas.__an, ARM.vivo): quem desenha GUNS[id].img todo quadro já anima; quem copia a imagem uma vez para a tela deve chamar ARM.espelha(copia, imagem). Animação de tiro e recarga sai de drawPlayer, por quem segura; nada novo vai pela rede. A sombra da segunda pistola (akimbo) e a arma pintada na parede ficam no 1º quadro. Limites (12 quadros, 50 a 1000 ms) ficam em LIM (nucleo.js) e no SQL: mudar nos dois. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.71 — 2026-12-22 — ESTÚDIO DE ARMAS novo: skin de desenho livre e ARMA NOVA feita no jogo
 - Quem: dono (thread "Criar estúdio de armas e skins")
-- Status: NO AR (PR #103, 22/12), publicado com ok do dono
+- Status: NO AR (PR #103, merge 1d50905, 22/12), publicado com ok do dono
 - O que mudou: o ESTÚDIO DE ARMAS (só admin; botão no ARMÁRIO e aba ARMAS do ESTÚDIO) foi refeito no nível do estúdio de roupa: cor livre, camadas, zoom, seleção, linha, luz e sombra, contorno, desfazer, 31 paletas do jogo e 3 tiradas dos sprites do dono. Começa do zero, de qualquer arma do jogo ou de um dos 9 sprites extras do dono; dá para montar com coronha, corpo e cano de armas diferentes e importar PNG. O mesmo desenho sai como SKIN DE ARMA ou como ARMA NOVA (de fogo ou corpo a corpo), com nome, números, preço, loja e geladeira. TESTAR NO JOGO abre uma partida que não vale moeda. Exporta arquivo (.json com camadas) e PNG.
 - **Vale para todos os jogadores:** arma nova publicada aparece na loja da partida, na geladeira (se marcada), na mesa de upgrade, no ARMÁRIO e no online, sem publicar versão nova do jogo. Corrigido: skin feita no estúdio não aparecia para o parceiro no online.
 - Arquivos principais: tools/patches/v29.68-estudio-armas.js + tools/patches/v29.68-estudio-armas/ (nucleo.js = ARM.NOVA, tela.js = AEST, estudio.css, extras.json); QA tools/qa/estudio-armas.js <saida> [--celular] e tools/qa/multi.js --so-armas; SQL testado em tests/integration/estudio-armas/run.sh; prints production/qa/evidence/estudio-armas-v29.68/
