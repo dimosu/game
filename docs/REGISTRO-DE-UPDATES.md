@@ -27,7 +27,7 @@
 
 ### v29.88 — 2026-12-23 — cursor do mouse vira mira
 - Quem: dono (thread "Trocar cursor do mouse por mira")
-- Status: ABERTO (PR #115, branch claude/project-thread-yuksts), esperando ok do dono
+- Status: NO AR (PR #115, 23/12), publicado com ok do dono
 - O que mudou: no PC a seta e a mãozinha viraram uma mira em pixel. Menus: mira redonda, que fecha e fica amarela em cima do que dá para clicar. Partida: cruz clara, vermelha em cima do zumbi e amarela na cabeça; abre quando atira e mostra um X quando a bala acerta. Campos de texto, criador de mapas e os dois estúdios ficam com o cursor normal. Com controle a mira some da partida. No celular nada muda.
 - Online: cada um vê a sua mira, nada vai pela rede; ela acende também no zumbi que o convidado recebe do anfitrião (checado em tools/qa/multi.js, direto e --relay).
 - Arquivos principais: tools/patches/v29.88-mira.js + tools/patches/v29.88-mira/mira.js (window.MIRA); QA tools/qa/mira.js <saida>; prints production/qa/evidence/mira-v29.88/
