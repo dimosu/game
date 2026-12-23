@@ -1,0 +1,68 @@
+/* ==== TELAS EM TODO MONITOR v29.98 ====
+   --auto (escala da interface) agora é contínua e sai de rola.js: usa o lado que aperta primeiro, largura ou altura, então
+   21:9, 32:9, 16:10, 4:3, 4K e janela do navegador seguem a mesma régua. 1080p continua em 1,75.
+   --auto3: a mesma escala para telas que foram desenhadas direto em 1080p menor (popups, sala, vestiário). */
+:root{--auto3:1;--vz:1}
+/* título e botões finais do painel ficam sempre à vista; o meio rola */
+.shadeFull .panel{overflow-x:hidden!important;scroll-padding:52px 0 76px}
+.shadeFull .panel>h3,.shadeFull .panel>.overT{position:sticky;top:-18px;z-index:4}
+#how .panel>h3{top:-12px}
+@media (max-height:500px){.shadeFull .panel>h3{top:-10px}}
+:is(#settings,#how,#profile,#sim,#over) .panel>.row:last-child{position:sticky;bottom:0;z-index:4;background:#141118;padding:6px 0 2px;box-shadow:0 0 0 24px #141118;clip-path:inset(0 -24px -24px -24px)}
+#nameScr .panel>h3,#login .panel>h3{position:static}
+/* campanhas e mapas: rolam quando a janela é baixa, e nada fica preso fora da tela */
+#campaign,#select{overflow-y:auto;overflow-x:hidden;justify-content:safe center}
+#campaign>*,#select>:not(#mapZoom){flex-shrink:0}
+.cpList{justify-content:safe center}
+@media (orientation:landscape){.cpCard{flex:0 1 auto;min-width:0}}
+/* tela do mapa: o .mzTop do criador de mapas entortava este título; a coluna rola e os botões ficam no pé */
+#mapZoom .mzTop{display:block;padding:0;background:none;border:0}
+#mapZoom .mzPanel{left:max(16px,env(safe-area-inset-left),calc(50vw / var(--auto) - 560px));justify-content:safe center;overflow-y:auto;overflow-x:hidden;scroll-padding:10px 0 80px}
+#mapZoom .mzPanel>*{flex-shrink:0}
+#mapZoom .mzFoot{position:sticky;bottom:-12px;z-index:2;padding:8px 0 12px}
+#mapZoom .mzPanel.rola .mzFoot{background:linear-gradient(transparent,rgba(7,5,12,.96) 10px)}
+/* personagem › habilidades: o mapa e o detalhe rolam por dentro, os botões não ficam mais por cima */
+.lkPanel.skMode .lkBody{align-items:stretch}
+.lkBody>.lkRight{align-self:stretch}
+.lkBody>.lkLeft{max-height:100%;overflow-y:auto;overflow-x:hidden}
+/* sala online: cresce com a tela e o TÔ PRONTO / COMEÇAR fica sempre à vista */
+.lbWrap{zoom:var(--auto3);width:100%;scroll-padding:60px 0 70px;padding-left:max(16px,env(safe-area-inset-left),calc(50vw / var(--auto3) - 504px));padding-right:max(16px,env(safe-area-inset-right),calc(50vw / var(--auto3) - 504px))}
+.lbHead{position:sticky;top:-8px;z-index:4;padding:6px 0;margin-top:-8px;background:#0a0810;box-shadow:0 0 0 100vmax #0a0810;clip-path:inset(0 -100vmax)}
+#lobbyScr .lbFoot{position:sticky;bottom:-8px;z-index:4;padding:8px 0 10px}
+#lobbyScr .lbWrap.rola .lbFoot{background:#0a0810;box-shadow:0 0 0 100vmax #0a0810;clip-path:inset(0 0 -30px -100vmax)}
+.lbFriends{max-height:calc(44vh / var(--auto3))}
+/* popups */
+#pfOther .poCard,#zhOv .zhBox,#zpOv .zpBox{zoom:var(--auto3);max-height:calc((100vh - 24px) / var(--auto3))}
+#zpOv .zpBox{overflow-y:auto}
+#dyOv .dyBox{zoom:var(--auto3);width:min(760px,calc(96vw / var(--auto3)));max-height:calc(96vh / var(--auto3))}
+#dsOv .dsBox{zoom:var(--auto3);width:min(980px,calc(97vw / var(--auto3)));max-height:calc(96vh / var(--auto3))}
+#shOv .shBox{zoom:var(--auto3);max-width:calc(96vw / var(--auto3));max-height:calc(94vh / var(--auto3));overflow-y:auto}
+@media (min-height:481px){#shOv .shPrev{height:min(calc(80vh / var(--auto3)),560px)}}
+.ntPanel{zoom:var(--auto3);width:min(460px,calc(96vw / var(--auto3)))}
+#onInv,#stuOpen,#mzOpen{zoom:var(--auto3)}
+/* vestiário: as medidas da tela crescem juntas; em tela larga as barras vêm para perto do personagem */
+#vstScr :is(.vsTop,.vsBot,.vsCol,.vsRail,.vsDrawer,.vsHint){zoom:var(--vz)}
+#vstScr .vsStage{top:calc(var(--top) * var(--vz));bottom:calc(var(--bot) * var(--vz))}
+#vstScr .vsDrawer{--dw:min(520px,calc(38vw / var(--vz)))}
+#vstScr .vsCol.L{left:max(14px,var(--sal),calc(50vw / var(--vz) - 560px))}
+#vstScr .vsCol.R{right:max(14px,var(--sar),calc(50vw / var(--vz) - 560px))}
+#vstScr .vsTop,#vstScr .vsBot{padding-left:max(14px,var(--sal),calc(50vw / var(--vz) - 820px));padding-right:max(14px,var(--sar),calc(50vw / var(--vz) - 820px))}
+#vstScr .vsRail{left:max(10px,var(--sal),calc(50vw / var(--vz) - 820px))}
+#vstScr .vsDrawer{right:max(12px,var(--sar),calc(50vw / var(--vz) - 820px))}
+@media (max-height:500px){#vstScr .vsDrawer{--dw:min(390px,50vw)}}
+/* armário: em tela muito larga as três colunas não se espalham */
+@media (min-width:1000px){#armScr{padding-left:max(12px,var(--sal),calc(50vw / var(--auto) - 760px));padding-right:max(12px,var(--sar),calc(50vw / var(--auto) - 760px))}}
+/* ==== ROLAGEM ==== barra à vista na cor do jogo, e a rolagem para no fim da lista (não puxa a tela de trás) */
+.rola{scrollbar-width:thin!important;scrollbar-color:#e8862a #1b1725!important;overscroll-behavior:contain}
+.rolaB{position:fixed;z-index:9300;width:calc(64px * var(--auto3));height:calc(24px * var(--auto3));margin:0;padding:0;display:grid;place-items:center;background:#e8862a;border:2px solid #000;box-shadow:inset 0 2px 0 #ffd9a8,0 2px 0 rgba(0,0,0,.6);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.rolaB::after{content:"";width:calc(14px * var(--auto3));height:calc(8px * var(--auto3));background:#1a0d00;clip-path:polygon(0 0,100% 0,50% 100%)}
+.rolaB.cima::after{transform:scaleY(-1)}
+.rolaB:hover{filter:brightness(1.12)}
+.rolaB.hidden{display:none}
+@media (max-height:500px){.rolaB{width:52px;height:20px}}
+/* em 32:9 a gaveta fechada do vestiário aparecia vazia na direita */
+#vstScr:not(.edit) .vsDrawer{visibility:hidden;opacity:0;transition:transform .45s cubic-bezier(.2,.75,.2,1),opacity .25s,visibility 0s .3s}
+/* estúdio de roupa em tela baixa: a coluna do meio também rola */
+@media (max-height:500px){.stuBody>:not(.stuL):not(.stuR){min-height:0;overflow-y:auto}.stuBody>:not(.stuL):not(.stuR)>*{flex-shrink:0}}
+/* estúdio de armas em janela baixa: a coluna do meio rola */
+@media (min-width:901px) and (min-height:501px){.aeBody>.aeMeio{min-height:0;overflow-y:auto;overflow-x:hidden}}

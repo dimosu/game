@@ -2885,6 +2885,76 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 </style>
 </head>
 <body>
+<style id="monCss">
+/* ==== TELAS EM TODO MONITOR v29.98 ====
+   --auto (escala da interface) agora é contínua e sai de rola.js: usa o lado que aperta primeiro, largura ou altura, então
+   21:9, 32:9, 16:10, 4:3, 4K e janela do navegador seguem a mesma régua. 1080p continua em 1,75.
+   --auto3: a mesma escala para telas que foram desenhadas direto em 1080p menor (popups, sala, vestiário). */
+:root{--auto3:1;--vz:1}
+/* título e botões finais do painel ficam sempre à vista; o meio rola */
+.shadeFull .panel{overflow-x:hidden!important;scroll-padding:52px 0 76px}
+.shadeFull .panel>h3,.shadeFull .panel>.overT{position:sticky;top:-18px;z-index:4}
+#how .panel>h3{top:-12px}
+@media (max-height:500px){.shadeFull .panel>h3{top:-10px}}
+:is(#settings,#how,#profile,#sim,#over) .panel>.row:last-child{position:sticky;bottom:0;z-index:4;background:#141118;padding:6px 0 2px;box-shadow:0 0 0 24px #141118;clip-path:inset(0 -24px -24px -24px)}
+#nameScr .panel>h3,#login .panel>h3{position:static}
+/* campanhas e mapas: rolam quando a janela é baixa, e nada fica preso fora da tela */
+#campaign,#select{overflow-y:auto;overflow-x:hidden;justify-content:safe center}
+#campaign>*,#select>:not(#mapZoom){flex-shrink:0}
+.cpList{justify-content:safe center}
+@media (orientation:landscape){.cpCard{flex:0 1 auto;min-width:0}}
+/* tela do mapa: o .mzTop do criador de mapas entortava este título; a coluna rola e os botões ficam no pé */
+#mapZoom .mzTop{display:block;padding:0;background:none;border:0}
+#mapZoom .mzPanel{left:max(16px,env(safe-area-inset-left),calc(50vw / var(--auto) - 560px));justify-content:safe center;overflow-y:auto;overflow-x:hidden;scroll-padding:10px 0 80px}
+#mapZoom .mzPanel>*{flex-shrink:0}
+#mapZoom .mzFoot{position:sticky;bottom:-12px;z-index:2;padding:8px 0 12px}
+#mapZoom .mzPanel.rola .mzFoot{background:linear-gradient(transparent,rgba(7,5,12,.96) 10px)}
+/* personagem › habilidades: o mapa e o detalhe rolam por dentro, os botões não ficam mais por cima */
+.lkPanel.skMode .lkBody{align-items:stretch}
+.lkBody>.lkRight{align-self:stretch}
+.lkBody>.lkLeft{max-height:100%;overflow-y:auto;overflow-x:hidden}
+/* sala online: cresce com a tela e o TÔ PRONTO / COMEÇAR fica sempre à vista */
+.lbWrap{zoom:var(--auto3);width:100%;scroll-padding:60px 0 70px;padding-left:max(16px,env(safe-area-inset-left),calc(50vw / var(--auto3) - 504px));padding-right:max(16px,env(safe-area-inset-right),calc(50vw / var(--auto3) - 504px))}
+.lbHead{position:sticky;top:-8px;z-index:4;padding:6px 0;margin-top:-8px;background:#0a0810;box-shadow:0 0 0 100vmax #0a0810;clip-path:inset(0 -100vmax)}
+#lobbyScr .lbFoot{position:sticky;bottom:-8px;z-index:4;padding:8px 0 10px}
+#lobbyScr .lbWrap.rola .lbFoot{background:#0a0810;box-shadow:0 0 0 100vmax #0a0810;clip-path:inset(0 0 -30px -100vmax)}
+.lbFriends{max-height:calc(44vh / var(--auto3))}
+/* popups */
+#pfOther .poCard,#zhOv .zhBox,#zpOv .zpBox{zoom:var(--auto3);max-height:calc((100vh - 24px) / var(--auto3))}
+#zpOv .zpBox{overflow-y:auto}
+#dyOv .dyBox{zoom:var(--auto3);width:min(760px,calc(96vw / var(--auto3)));max-height:calc(96vh / var(--auto3))}
+#dsOv .dsBox{zoom:var(--auto3);width:min(980px,calc(97vw / var(--auto3)));max-height:calc(96vh / var(--auto3))}
+#shOv .shBox{zoom:var(--auto3);max-width:calc(96vw / var(--auto3));max-height:calc(94vh / var(--auto3));overflow-y:auto}
+@media (min-height:481px){#shOv .shPrev{height:min(calc(80vh / var(--auto3)),560px)}}
+.ntPanel{zoom:var(--auto3);width:min(460px,calc(96vw / var(--auto3)))}
+#onInv,#stuOpen,#mzOpen{zoom:var(--auto3)}
+/* vestiário: as medidas da tela crescem juntas; em tela larga as barras vêm para perto do personagem */
+#vstScr :is(.vsTop,.vsBot,.vsCol,.vsRail,.vsDrawer,.vsHint){zoom:var(--vz)}
+#vstScr .vsStage{top:calc(var(--top) * var(--vz));bottom:calc(var(--bot) * var(--vz))}
+#vstScr .vsDrawer{--dw:min(520px,calc(38vw / var(--vz)))}
+#vstScr .vsCol.L{left:max(14px,var(--sal),calc(50vw / var(--vz) - 560px))}
+#vstScr .vsCol.R{right:max(14px,var(--sar),calc(50vw / var(--vz) - 560px))}
+#vstScr .vsTop,#vstScr .vsBot{padding-left:max(14px,var(--sal),calc(50vw / var(--vz) - 820px));padding-right:max(14px,var(--sar),calc(50vw / var(--vz) - 820px))}
+#vstScr .vsRail{left:max(10px,var(--sal),calc(50vw / var(--vz) - 820px))}
+#vstScr .vsDrawer{right:max(12px,var(--sar),calc(50vw / var(--vz) - 820px))}
+@media (max-height:500px){#vstScr .vsDrawer{--dw:min(390px,50vw)}}
+/* armário: em tela muito larga as três colunas não se espalham */
+@media (min-width:1000px){#armScr{padding-left:max(12px,var(--sal),calc(50vw / var(--auto) - 760px));padding-right:max(12px,var(--sar),calc(50vw / var(--auto) - 760px))}}
+/* ==== ROLAGEM ==== barra à vista na cor do jogo, e a rolagem para no fim da lista (não puxa a tela de trás) */
+.rola{scrollbar-width:thin!important;scrollbar-color:#e8862a #1b1725!important;overscroll-behavior:contain}
+.rolaB{position:fixed;z-index:9300;width:calc(64px * var(--auto3));height:calc(24px * var(--auto3));margin:0;padding:0;display:grid;place-items:center;background:#e8862a;border:2px solid #000;box-shadow:inset 0 2px 0 #ffd9a8,0 2px 0 rgba(0,0,0,.6);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.rolaB::after{content:"";width:calc(14px * var(--auto3));height:calc(8px * var(--auto3));background:#1a0d00;clip-path:polygon(0 0,100% 0,50% 100%)}
+.rolaB.cima::after{transform:scaleY(-1)}
+.rolaB:hover{filter:brightness(1.12)}
+.rolaB.hidden{display:none}
+@media (max-height:500px){.rolaB{width:52px;height:20px}}
+/* em 32:9 a gaveta fechada do vestiário aparecia vazia na direita */
+#vstScr:not(.edit) .vsDrawer{visibility:hidden;opacity:0;transition:transform .45s cubic-bezier(.2,.75,.2,1),opacity .25s,visibility 0s .3s}
+/* estúdio de roupa em tela baixa: a coluna do meio também rola */
+@media (max-height:500px){.stuBody>:not(.stuL):not(.stuR){min-height:0;overflow-y:auto}.stuBody>:not(.stuL):not(.stuR)>*{flex-shrink:0}}
+/* estúdio de armas em janela baixa: a coluna do meio rola */
+@media (min-width:901px) and (min-height:501px){.aeBody>.aeMeio{min-height:0;overflow-y:auto;overflow-x:hidden}}
+</style>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
 <style>#qlZ{width:min(30vw,22vh,150px);height:auto;image-rendering:pixelated;filter:drop-shadow(4px 5px 0 #000);animation:qlZ 1.3s cubic-bezier(.3,1.6,.5,1) infinite;transform-origin:50% 70%}
 @keyframes qlZ{0%,55%,100%{transform:scale(1) rotate(0)}62%{transform:scale(1.08) rotate(-2deg)}72%{transform:scale(.97) rotate(1deg)}}
@@ -3617,8 +3687,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.97';
-const QZ_NOTE='O personagem não vem mais com o cinto marrom: cinto agora só se você equipar um na CINTURA';
+const QZ_VERSION='29.98';
+const QZ_NOTE='Menus ajustados para todo monitor, do ultrawide ao 4K, e rolagem em todos os menus';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -38454,7 +38524,7 @@ document.addEventListener("visibilitychange", () => {
   function mu() {
     let ui = 1;
     try { ui = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ui")) || 1; } catch (e) {}
-    const m = Math.max(0.6, Math.min(2.4, Math.min(innerWidth / 1280, innerHeight / 640))) * ui;
+    const m = Math.max(0.6, Math.min(4, Math.min(innerWidth / 1280, innerHeight / 640))) * ui;
     document.documentElement.style.setProperty("--mu", m.toFixed(3));
   }
   mu();
@@ -38892,7 +38962,7 @@ document.addEventListener("visibilitychange", () => {
     place() {
       const b = this.el, N = document.querySelector("#title .tNow");
       if (!b) return;
-      const k = Math.max(0.74, Math.min(2.2, Math.min(innerWidth / 1280, innerHeight / 640) * 1.12));
+      const k = Math.max(0.74, Math.min(3.8, Math.min(innerWidth / 1280, innerHeight / 640) * 1.12));
       b.style.setProperty("--dk", k.toFixed(3));
       if (!N || !N.offsetParent) { b.style.right = "12px"; b.style.top = "40%"; b.style.bottom = ""; return; }
       const r = N.getBoundingClientRect();
@@ -40424,7 +40494,7 @@ document.addEventListener("visibilitychange", () => {
     place() {
       const b = this.el;
       if (!b) return;
-      const k = Math.max(0.74, Math.min(2.2, Math.min(innerWidth / 1280, innerHeight / 640) * 1.12));
+      const k = Math.max(0.74, Math.min(3.8, Math.min(innerWidth / 1280, innerHeight / 640) * 1.12));
       b.style.setProperty("--dk", k.toFixed(3));
       const D = $q("dyPlaca"), N = document.querySelector("#title .tNow");
       const A = D && !D.classList.contains("hidden") && D.offsetParent ? D : N && N.offsetParent ? N : null;
@@ -53637,6 +53707,125 @@ document.head.insertAdjacentHTML("beforeend", "<style id=\"ltCss\">" + "/* ==== 
   $("bResume").onclick = function () { if (naPausa()) return ARM.fechar(); return volta0.apply(this, arguments); };
   // M (celular do jogo) não abre por baixo do armário
   addEventListener("keydown", (e) => { if (naPausa() && (e.code === "KeyM" || e.code === "Tab")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+})();
+
+// ==== TELAS EM TODO MONITOR v29.98 ====
+// 1) escala: --auto, --auto2, --auto3 e --vz contínuas, pela área do jogo (resolução / escala do Windows / janela).
+// 2) ROLA: todo menu com mais coisa do que cabe ganha barra, setas ▲▼ (clicar rola, segurar continua) e roda do mouse,
+//    mesmo com o ponteiro fora do painel. As setas somem no começo e no fim: esse é o limite.
+// Só muda a tela de quem joga, nada vai pela rede.
+window.ROLA = (() => {
+  // referência: 1920 x 1080 = 1,75. Vale o lado que aperta primeiro, então ultrawide não estoura a altura.
+  const LARG = 1097, ALT = 617, TETO = 4;
+  function escala() {
+    const w = innerWidth, h = innerHeight, cel = h <= 500 || w < 1000;
+    const a = cel ? 1 : Math.max(1, Math.min(TETO, w / LARG, h / ALT)), R = document.documentElement.style;
+    R.setProperty("--auto", a.toFixed(3));
+    R.setProperty("--auto2", (1 + (a - 1) * 0.467).toFixed(3));
+    R.setProperty("--auto3", Math.max(1, a / 1.25).toFixed(3));
+    R.setProperty("--vz", Math.max(1, a / 1.35).toFixed(3));
+  }
+  escala();
+  addEventListener("resize", escala);
+
+  // telas que podem rolar; os três editores (mapas, armas, roupas) têm rolagem própria
+  const RAIZ = ".screen,#shop,#vstScr,#armScr,#ntScr,#zhOv,#zpOv,#pfOther,#dyOv,#dsOv,#shOv,#lootFx,#perkMenu";
+  const FORA = "#mzScr,#stuScr,#arEst,#hudEdit,#game";
+  const MIN = 90, FOLGA = 6; // altura mínima da lista e sobra mínima para valer uma seta
+  const rolaY = (e) => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight - e.clientHeight > FOLGA;
+  const rolaX = (e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth - e.clientWidth > FOLGA;
+  /** Listas que rolam para cima e para baixo na tela que está na frente. */
+  function listas() {
+    const L = [];
+    for (const r of document.querySelectorAll(RAIZ)) {
+      if (!r.clientHeight) continue;
+      for (const e of [r, ...r.querySelectorAll("*")]) {
+        if (e.scrollHeight - e.clientHeight <= FOLGA || e.clientHeight < 40 || !rolaY(e)) continue;
+        const b = e.getBoundingClientRect();
+        if (b.height < MIN || b.width < MIN) continue;
+        const t = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, b.left + b.width / 2)), Math.min(innerHeight - 2, Math.max(1, b.top + b.height / 2)));
+        if (t && (e.contains(t) || t.classList.contains("rolaB"))) L.push([e, b]);
+      }
+    }
+    return L;
+  }
+
+  const setas = []; // [▲, ▼] por lista, reaproveitadas
+  let atuais = [];
+  function seta(cima) {
+    const b = document.createElement("button");
+    b.type = "button"; b.tabIndex = -1; b.className = "rolaB hidden" + (cima ? " cima" : "");
+    b.setAttribute("aria-label", cima ? "Subir" : "Descer");
+    // animação própria: no celular o fim do toque cortava a rolagem suave do navegador
+    let falta = 0, preso = 0, quadro = 0;
+    const passo = () => {
+      quadro = 0;
+      const e = b.alvo;
+      if (!e) { falta = preso = 0; return; }
+      if (preso && performance.now() - preso > 300) falta = Math.max(falta, 90);
+      const d = Math.min(falta, Math.max(2, falta * 0.2)), antes = e.scrollTop;
+      e.scrollTop = antes + (cima ? -d : d); falta -= d;
+      if (Math.abs(e.scrollTop - antes) < 0.5) falta = 0; // chegou no limite
+      if (falta > 1 || preso) quadro = requestAnimationFrame(passo);
+    };
+    const anda = () => { if (!b.alvo) return; falta += Math.max(60, b.alvo.clientHeight * 0.6); if (!quadro) quadro = requestAnimationFrame(passo); };
+    const solta = () => { preso = 0; };
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); preso = performance.now(); anda(); });
+    for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, solta);
+    b.addEventListener("click", (e) => { e.stopPropagation(); if (!e.detail) anda(); });
+    document.body.append(b);
+    return b;
+  }
+  function pinta() {
+    for (const [e] of atuais) if (e.scrollHeight - e.clientHeight <= FOLGA) e.classList.remove("rola"); // passou a caber tudo
+    atuais = S.mode === "play" && !S.shopOpen ? [] : listas();
+    atuais.forEach(([e, r], i) => {
+      e.classList.add("rola");
+      const p = setas[i] = setas[i] || [seta(1), seta(0)], sobra = e.scrollHeight - e.clientHeight - e.scrollTop;
+      // cabeçalho e botões presos no painel: a seta fica na beira do que rola, sem tampar os dois
+      let topo = r.top, pe = r.bottom;
+      for (const f of e.querySelectorAll("h3,.overT,.row,.lbHead,.lbFoot,.mzFoot")) {
+        if (getComputedStyle(f).position !== "sticky") continue;
+        const q = f.getBoundingClientRect();
+        if (q.top + q.height / 2 < r.top + r.height / 2) topo = Math.max(topo, q.bottom); else pe = Math.min(pe, q.top);
+      }
+      p[0].classList.toggle("hidden", e.scrollTop <= FOLGA);
+      p[1].classList.toggle("hidden", sobra <= FOLGA);
+      for (const b of p) { b.alvo = e; b.style.left = Math.round(r.left + r.width / 2 - b.offsetWidth / 2) + "px"; }
+      p[0].style.top = Math.round(Math.max(0, topo)) + "px";
+      p[1].style.top = Math.round(Math.min(innerHeight, pe) - p[1].offsetHeight) + "px";
+    });
+    for (let i = atuais.length; i < setas.length; i++) for (const b of setas[i]) { b.classList.add("hidden"); b.alvo = null; }
+  }
+  let ped = 0;
+  const pede = () => { if (!ped) ped = requestAnimationFrame(() => { ped = 0; try { pinta(); } catch (e) {} }); };
+  document.addEventListener("scroll", pede, { capture: true, passive: true });
+  addEventListener("resize", pede);
+  for (const ev of ["click", "keyup"]) document.addEventListener(ev, () => { pede(); setTimeout(pede, 350); }, true);
+  setInterval(() => { if (!document.hidden && !(S.mode === "play" && !S.shopOpen && !atuais.length)) pede(); }, 500);
+
+  // roda do mouse
+  document.addEventListener("wheel", (e) => {
+    if (e.defaultPrevented || e.ctrlKey || !e.deltaY || S.mode === "play" && !S.shopOpen) return;
+    const t = e.target;
+    if (!t.closest || t.closest(FORA)) return;
+    const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight * 0.8 : e.deltaY;
+    let lado = null;
+    for (let x = t; x && x !== document.body; x = x.parentElement) {
+      if (rolaY(x)) return; // o navegador já rola
+      if (!lado && rolaX(x)) lado = x;
+    }
+    // fileira que só anda para o lado: a roda anda nela
+    if (lado) {
+      const max = lado.scrollWidth - lado.clientWidth;
+      if (d > 0 ? lado.scrollLeft < max - 2 : lado.scrollLeft > 2) { e.preventDefault(); lado.scrollBy({ left: Math.sign(d) * Math.max(Math.abs(d), lado.clientWidth * 0.4), behavior: "smooth" }); }
+      return;
+    }
+    // ponteiro fora do painel: rola a maior lista da tela
+    const L = listas().sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0];
+    if (L) { e.preventDefault(); L[0].scrollTop += d; }
+  }, { passive: false });
+  return { escala, listas, pinta };
 })();
 </script>
 </body>
