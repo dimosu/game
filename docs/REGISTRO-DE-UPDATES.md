@@ -27,7 +27,7 @@
 
 ### v29.81 — 2026-12-23 — modo história e infinito também no online
 - Quem: dono (thread "Sugerir mecânicas e história da campanha")
-- Status: ABERTO (branch claude/project-thread-4ukdvm), esperando ok do dono
+- Status: ABERTO (PR #110, branch claude/project-thread-4ukdvm), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** na SALA o anfitrião escolhe MODO: CAMPANHA ou INFINITO (e a dificuldade, no infinito); o convidado vê a escolha. Na campanha online os dois jogam o capítulo inteiro: qualquer um pega a antena, a chave e a placa, liga o gerador, persegue o técnico (ele foge de quem estiver mais perto) e segura AÇÃO no rádio. O quadrinho do capítulo 1 abre nos dois e só o anfitrião passa as páginas; a cena do Instituto Butantan passa nos dois. Gerador caiu = o capítulo acaba para todos. Capítulo vencido conta para todos da sala. Infinito online sem o limite da onda 20, com a dificuldade do anfitrião.
 - Arquivos principais: tools/patches/v29.78-historia-online.js + tools/patches/v29.78-historia-online/{hist.js,online.css} (troca o módulo HIST da v29.72); QA tools/qa/historia-multi.js <saida> [--relay] (30 checagens com dois jogadores); tools/qa/multi.js, multi-efeitos.js e coop-online.js agora pulam o quadrinho; prints production/qa/evidence/historia-online-v29.78/
 - SQL: nenhum (o da v29.77 já vale para o online)
