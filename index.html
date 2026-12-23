@@ -2843,6 +2843,11 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 .hiCap{position:absolute;left:6px;top:6px;padding:2px 6px;background:rgba(0,0,0,.75);color:#ffd84a;font-family:var(--fy,inherit);font-size:11px;letter-spacing:1px}
 @media (max-height:420px){.hqTx{font-size:14px}.hqTop b{font-size:18px}#hiRadio{font-size:12.5px;bottom:calc(var(--sab,0px) + 80px)}.ceSub{font-size:15px}}
 </style>
+<style>
+#hiSala .hiSV { color: #ffd84a; letter-spacing: 1px; }
+#hiSala .lbNote { margin: 2px 0 4px; }
+.hqEsp { flex: 1; text-align: right; color: #ffd84a; letter-spacing: 1px; font-size: 11px; }
+</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -3046,6 +3051,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
       <div class="lbLeft">
         <div class="lbMapBox"><small id="lbCamp">HELL DE JANEIRO</small><b class="yo" id="lbMap">ADEGA</b><p id="lbLore"></p></div>
         <div id="lbPick"><div class="lbRow"><span class="mzK">CAMPANHA</span><div id="lbCamps" class="lbChips"></div></div><div class="lbRow"><span class="mzK">FASE</span><div id="lbMaps" class="lbChips"></div></div></div>
+        <div id="hiSala" class="hidden"></div>
         <p id="lbHostNote" class="lbNote hidden">O anfitrião escolhe a campanha e a fase. O horário sai na roleta, igual para todos.</p>
         <div class="lbSlots" id="lbSlots"></div>
         <p class="mzDiff" id="lbDiff"></p>
@@ -3574,8 +3580,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.77';
-const QZ_NOTE='Modo história: campanha com o rádio do Marcos e modo infinito sem limite';
+const QZ_VERSION='29.78';
+const QZ_NOTE='Modo história e infinito também no online';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -20359,6 +20365,7 @@ const ONL = (function () {
       case "dyn": try { dynIn(m.d, who); } catch (e) { console.warn("dyn", e); } break;
       case "gr": try { GRAN.rede(m.d, who); } catch (e) { console.warn("granada online", e); } break;
       case "mz": try { MAPA.VIDA.rede(m.d, who); } catch (e) { console.warn("mapa online", e); } break;
+      case "hi": try { if (window.HIST) HIST.rede(m.d, who); } catch (e) { console.warn("historia online", e); } break;
       case "rdy": pollSoon(); break;
       case "map": if (!isHost() && m.src == null && from === 0) cmRecebe(m); break;
       case "mapq": if (isHost() && st.cm) cmManda(from); break;
@@ -20495,6 +20502,7 @@ const ONL = (function () {
     $("lbGo").disabled = true;
     NET.rpc("lobby_start", { p_lobby: st.id, p_seed: seed }).then((gen) => {
       const d = { seed, map: st.L.map, camp: st.L.camp, gen };
+      try { if (window.HIST) Object.assign(d, HIST.go(st.L.map)); } catch (e) {}
       send(-1, { k: "go", d });
       goMatch(d);
     }, (e) => { $("lbGo").disabled = false; lobbyMsg(err(e)); });
@@ -20520,12 +20528,14 @@ const ONL = (function () {
     st.members = (st.L ? st.L.members : []).slice();
     curCamp = cmE(d.map) ? 0 : d.camp | 0;
     S.mi = mi;
-    countdown(() => {
+    try { if (window.HIST) HIST.sala(d); } catch (e) {}
+    const vai = () => countdown(() => {
       st.match = d.gen;
       st.nid = 0; st.zq = []; st.zmap = {}; st.votes = {}; st.ev = {}; st.iid = 0; st.imap = {}; st.pid = 0; st.pwDone = {}; st.snapT = 0; st.stateT = 0; st.lastSnapAt = now(); st.lostT = 0; st.warned = 0; st.shot0 = 0; st.over = 0;
       try { SFX.init(); SFX.resume(); } catch (e) {}
       roulette();
     });
+    if (!(window.HIST && HIST.antesOn(d, vai))) vai();
   }
   function countdown(done) {
     const ov = $("lbCount");
@@ -20634,6 +20644,7 @@ const ONL = (function () {
     $("lbCode").textContent = L ? L.code : st.code || "·····";
     if (!L) { $("lbSlots").innerHTML = '<p class="lbWait">Abrindo a sala...</p>'; return; }
     paintMap();
+    try { if (window.HIST) HIST.salaPinta(L, isHost()); } catch (e) {}
     const box = $("lbSlots");
     box.innerHTML = "";
     for (let s = 0; s < L.max; s++) {
@@ -21629,6 +21640,7 @@ const ONL = (function () {
     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
     grSend: (d) => { if (live()) send(-1, { k: "gr", d }); },
     wskSend: (d) => { if (live()) send(-1, { k: "wsk", d }); },
+    hiSend: (d, solta) => { if (st.id) send(-1, { k: "hi", d }, solta); },
     // v29.56: peças, interruptores e quebras do mapa do criador
     mz(d, solta) { if (live()) send(-1, { k: "mz", d }, solta); },
     dynKick, dynHitOut, dynLit, dynWait, dynBlew, dynSync,
@@ -49851,7 +49863,17 @@ var HIST = (() => {
   let modoRun = null, finalBak = null, h = null;
   const sel = { modo: null, dif: null };
   const D = () => SAVE.d.hist || (SAVE.d.hist = { cap: {}, modo: {}, dif: "normal" });
-  const off = () => !!(S.attract || S.lab || (typeof ONL !== "undefined" && ONL.live()));
+  const off = () => !!(S.attract || S.lab);
+  // ---------- online: o anfitrião manda; os convidados mostram o que ele manda ----------
+  const net = () => typeof ONL !== "undefined" && ONL.live();
+  const conv = () => net() && ONL.guest();
+  const anf = () => net() && ONL.host();
+  const limpa = (t) => String(t == null ? "" : t).replace(/[<>&"]/g, "").slice(0, 200);
+  let netRun = null; // escolha do anfitrião que veio no "go": { modo, dif }
+  const salaSel = { map: null, modo: null, dif: null, envT: 0, env: "" }; // escolha do anfitrião na sala
+  let salaRec = null; // o que o convidado recebeu do anfitrião na sala
+  function manda(d, solta) { try { ONL.hiSend(d, solta); } catch (e) {} }
+  function aviso(t, c) { UI.toast(t, c); if (anf()) manda(["t", t, c]); }
 
   /** mapa liberado no INFINITO: vencido na campanha (ou aberto pelas regras antigas) */
   function infOk(m) {
@@ -49869,7 +49891,7 @@ var HIST = (() => {
   const camp = () => modoRun === "camp" && !!h;
   function dif(k) {
     if (modoRun !== "inf") return 1;
-    const q = DIF[D().dif] || DIF.normal, v = q[k] || 1;
+    const q = DIF[net() && netRun ? netRun.dif : D().dif] || DIF.normal, v = q[k] || 1;
     if (k === "hp" && S.round > 20) return v * (1 + RAMPA * (S.round - 20));
     return v;
   }
@@ -49902,8 +49924,9 @@ var HIST = (() => {
   function fala(chave) {
     const m = M(), F = FALA[m.id] && FALA[m.id][chave] || FALA.geral[chave];
     if (F) for (const f of F) fila.push(f);
+    if (F && anf()) manda(["f", chave]);
   }
-  function diz(quem, txt) { fila.push([quem, txt]); }
+  function diz(quem, txt) { fila.push([limpa(quem), limpa(txt)]); if (anf()) manda(["d", quem, txt]); }
   function falaTick(dt) {
     const el = $("hiRadio");
     if (!el) return;
@@ -49939,14 +49962,21 @@ var HIST = (() => {
     if (el) el.classList.add("hidden");
     if (off()) { modoRun = null; objetivo(); return; }
     const m = M();
-    modoRun = sel.modo || modoDe(m);
-    if (modoRun === "inf" && !infOk(m)) modoRun = "camp";
+    if (net()) {
+      // online: vale o que o anfitrião escolheu na sala (mapa do criador ou anfitrião com versão antiga = jogo de sempre)
+      modoRun = netRun && netRun.modo || null;
+      if (!modoRun) { objetivo(); return; }
+    } else {
+      modoRun = sel.modo || modoDe(m);
+      if (modoRun === "inf" && !infOk(m)) modoRun = "camp";
+    }
     if (modoRun === "inf") {
       finalBak = CONFIG.boss.final;
       CONFIG.boss.final = 9999;
     } else {
       h = { fase: "ondas", got: {}, itens: [], L: lugares(m), gen: null, tec: null, inst: 0, fim: 0 };
-      setTimeout(() => { if (camp()) fala(1); }, 1200);
+      estS = ""; remH = -9;
+      if (!conv()) setTimeout(() => { if (camp()) fala(1); }, 1200);
     }
     objetivo();
   }
@@ -49954,14 +49984,14 @@ var HIST = (() => {
     if (finalBak != null) { CONFIG.boss.final = finalBak; finalBak = null; }
   }
   function ronda(n) {
-    if (!camp()) return;
+    if (!camp() || conv()) return;
     if (FALA[M().id] && FALA[M().id][n] && n !== 1) fala(n);
     if (n === 15 && !h.got.placa) { h.fase = "tecnico"; if (!(FALA[M().id] && FALA[M().id][15])) fala(15); }
     objetivo();
   }
   /** chamado quando a pausa entre ondas começa */
   function pausa() {
-    if (!camp()) return;
+    if (!camp() || conv()) return;
     if (S.round === 7 && !h.got.antena && h.fase === "ondas") {
       h.fase = "antena";
       h.itens.push({ k: "antena", x: h.L.antena.x, y: h.L.antena.y, t: 0 });
@@ -49972,7 +50002,7 @@ var HIST = (() => {
       h.gen.on = 0;
       fala("bateria");
       try { SFX.perk(); } catch (e) {}
-      UI.toast("BATERIA CARREGADA", "#7dff6a");
+      aviso("BATERIA CARREGADA", "#7dff6a");
     }
     objetivo();
   }
@@ -49985,6 +50015,7 @@ var HIST = (() => {
   }
   function solta() {
     libera = 1;
+    S.buyPhase.t = Math.max(S.buyPhase.t, (S.buyPhase.duration || 0) - 0.01); // online: não espera o voto da tropa
     try { skipPause(); } finally { libera = 0; }
   }
 
@@ -49993,6 +50024,7 @@ var HIST = (() => {
   function chefe(z) {
     if (modoRun === "inf") return false;
     if (!camp()) return false;
+    if (conv()) return true;
     if (S.round >= 14 && !h.got.chave && h.fase === "ondas") {
       h.fase = "chave";
       h.itens.push({ k: "chave", x: z.x, y: chao(z.x, z.y), t: 0 });
@@ -50005,7 +50037,7 @@ var HIST = (() => {
     try { return groundBelow(x, y - 4); } catch (e) { return y; }
   }
   function morte(z) {
-    if (!camp() || z.state === "dead") return;
+    if (!camp() || conv() || z.state === "dead") return;
     if (z.tec) {
       h.tec = null;
       h.itens.push({ k: "placa", x: z.x, y: chao(z.x, z.y), t: 0 });
@@ -50016,7 +50048,9 @@ var HIST = (() => {
   }
   /** o técnico foge do jogador; quando encurralado treme e pode ser pego */
   function tec(z, dt) {
-    const p = S.player, m = M(), I = m.inner || [0, m.w];
+    const m = M(), I = m.inner || [0, m.w];
+    let p = S.player, bd = 1e9;
+    for (const a of jogadores()) { const d = Math.abs(a.x - z.x) + Math.abs(a.y - z.y) * 2; if (d < bd) { bd = d; p = a; } }
     if (!p || z.hurtT > 0) return false;
     const dx = z.x - p.x, perto = Math.abs(dx) < 300 && Math.abs(p.y - z.y) < 90;
     let dir = perto ? Math.sign(dx) || 1 : (Math.sin(S.t * 0.7 + z.x * 0.01) > 0 ? 1 : -1);
@@ -50037,7 +50071,7 @@ var HIST = (() => {
     return h.genA;
   }
   function genHit(d) {
-    if (!camp() || !h.gen || h.fim) return;
+    if (!camp() || conv() || !h.gen || h.fim) return;
     h.gen.hp -= d;
     h.gen.hitT = 0.15;
     if (h.gen.hp <= 0) {
@@ -50045,7 +50079,7 @@ var HIST = (() => {
       h.fim = -1;
       try { SFX.explode(0); } catch (e) {}
       try { boom(h.gen.x, h.gen.y - 14, 60, true); } catch (e) {}
-      UI.toast("O GERADOR CAIU", "#ff5a4a");
+      aviso("O GERADOR CAIU", "#ff5a4a");
       diz("DUDA", "O gerador! Perdemos a bateria... a gente tem que começar tudo de novo.");
       setTimeout(() => { if (S.mode === "play") UI.over(false); }, 2600);
     }
@@ -50085,6 +50119,11 @@ var HIST = (() => {
     return { icon: "hammer", top: "RÁDIO DO MARCOS", main: "SEGURE PRA INSTALAR A PLACA", price: null, hold: 1 };
   }
   function usa(it, held, dt) {
+    if (conv()) {
+      if (it.o === "gerador") { if (held === "edge") { manda(["u", "g"]); try { SFX.click(); } catch (e) {} } }
+      else if (held && S.t - envU > 0.12) { envU = S.t; manda(["u", "r"], 1); }
+      return;
+    }
     if (it.o === "gerador") {
       if (held !== "edge") return;
       h.fase = "defesa";
@@ -50098,7 +50137,7 @@ var HIST = (() => {
       return;
     }
     if (it.o === "radio") {
-      if (!held) { h.inst = Math.max(0, h.inst - dt * 2); return; }
+      if (!held) { if (S.t - remH > 0.35) h.inst = Math.max(0, h.inst - dt * 2); return; }
       h.inst += dt;
       if (Math.random() < dt * 6) S.parts.push({ x: h.L.radio.x + rnd(-8, 8), y: h.L.radio.y - 22, vx: rnd(-30, 30), vy: rnd(-60, -10), life: 0.3, max: 0.3, col: "#ffd84a", sz: 1, g: 200 });
       if (h.inst >= INST_T) instalou();
@@ -50111,16 +50150,16 @@ var HIST = (() => {
     if (o.k === "antena") {
       h.got.antena = 1; h.fase = "ondas";
       fala("antenaOk");
-      UI.toast("ANTENA NO RÁDIO", "#7dff6a");
+      aviso("ANTENA NO RÁDIO", "#7dff6a");
       objetivo();
       setTimeout(() => { if (camp() && S.buyPhase.active) solta(); }, 900);
     } else if (o.k === "chave") {
       h.got.chave = 1; h.fase = "gerador";
-      UI.toast("CHAVE DO GERADOR", "#ffd84a");
+      aviso("CHAVE DO GERADOR", "#ffd84a");
     } else if (o.k === "placa") {
       h.got.placa = 1; h.fase = "instalar";
       fala("placa");
-      UI.toast("PLACA DE MEMÓRIA", "#7dff6a");
+      aviso("PLACA DE MEMÓRIA", "#7dff6a");
     }
     objetivo();
   }
@@ -50128,11 +50167,16 @@ var HIST = (() => {
   function update(dt) {
     falaTick(dt);
     if (!camp() || S.mode !== "play") return;
-    const p = S.player;
+    for (const o of h.itens) o.t += dt;
+    if (conv()) {
+      if (h.tecN && (!h.tec || h.tec.state === "dead")) h.tec = S.zs.find((z) => z.nid === h.tecN && z.state !== "dead") || null;
+      if (h.gen && h.gen.hitT > 0) h.gen.hitT -= dt;
+      return;
+    }
+    const J = jogadores();
     for (const o of h.itens) {
       if (o.got) continue;
-      o.t += dt;
-      if (p && !p.dead && Math.abs(p.x - o.x) < 20 && Math.abs(p.y - o.y) < 34) pegou(o);
+      for (const a of J) if (Math.abs(a.x - o.x) < 20 && Math.abs(a.y - o.y) < 34) { pegou(o); break; }
     }
     h.itens = h.itens.filter((o) => !o.got);
     if (h.gen && h.gen.hitT > 0) h.gen.hitT -= dt;
@@ -50143,10 +50187,13 @@ var HIST = (() => {
       if (z) {
         z.tec = 1; z.v = z.v; z.hp = z.maxHp = Math.max(z.maxHp, zHP(15) * 1.6); z.elite = 0;
         h.tec = z;
-        UI.toast("O TÉCNICO ESTÁ FUGINDO!", "#ffd84a");
+        aviso("O TÉCNICO ESTÁ FUGINDO!", "#ffd84a");
       }
     }
     if (h.tec && h.tec.state === "dead") h.tec = null;
+    // parceiro segurando AÇÃO no rádio (chega a cada ~0,12 s)
+    if (h.fase === "instalar" && S.t - remH < 0.35) { h.inst += dt; if (h.inst >= INST_T) instalou(); }
+    if (anf()) envia(dt);
   }
 
   // ---------- desenho no mundo (peças provisórias em pixel) ----------
@@ -50235,8 +50282,10 @@ var HIST = (() => {
 
   // ---------- fim do capítulo ----------
   function instalou() {
+    if (conv()) return;
     h.fase = "fim"; h.fim = 1; h.inst = 0;
     objetivo();
+    if (anf()) { envia(0, 1); manda(["c"]); }
     try { SFX.perk(); } catch (e) {}
     for (const z of S.zs) if (z.state !== "dead") { z.hp = 0; killZ(z, false, "nuke"); }
     S.toSpawn = S.spawned;
@@ -50257,7 +50306,10 @@ var HIST = (() => {
   /** relatório: depois do capítulo 1 vencido avisa o que liberou */
   function fim(win) {
     const m = M();
+    if (CENA.on) CENA.fecha();
     if (modoRun === "camp" && win) {
+      D().cap[m.id] = 1;
+      try { SAVE.save(); } catch (e) {}
       setTimeout(() => {
         const ord = campMaps(curCamp), k = ord.indexOf(S.mi), nx = ord[k + 1] != null ? MAPS[ord[k + 1]] : null;
         UI.toast((nx ? "CAPÍTULO " + (k + 2) + " LIBERADO \xB7 " : "") + "INFINITO: " + m.name, "#7dff6a");
@@ -50268,6 +50320,134 @@ var HIST = (() => {
     if (el) el.classList.add("hidden");
     sai();
     modoRun = null;
+  }
+
+  // ---------- online ----------
+  let estS = "", estT = 0, estK = 0, remH = -9, envU = -9;
+  /** quem pode pegar peça: o jogador daqui e os parceiros de verdade (bot não pega) */
+  function jogadores() {
+    const L = S.players && S.players.length ? S.players : [S.player];
+    return L.filter((a) => a && !a.dead && !a.out && !(a.down > 0) && (a === S.player || a.remote));
+  }
+  function estado() {
+    return [h.fase, Object.keys(h.got).join(","), h.itens.filter((o) => !o.got).map((o) => [o.k, Math.round(o.x), Math.round(o.y)]),
+      h.gen ? [Math.max(0, Math.round(h.gen.hp)), h.gen.max, h.gen.on ? 1 : 0] : 0, h.tec && h.tec.nid || 0, Math.round(h.inst * 10) / 10, h.fim];
+  }
+  /** anfitrião: manda o estado do capítulo quando muda (no máximo ~8 por segundo) e a cada 2 s de garantia */
+  function envia(dt, ja) {
+    estT -= dt; estK -= dt;
+    if (!ja && estT > 0) return;
+    estT = 0.12;
+    const s = estado(), j = JSON.stringify(s);
+    if (!ja && j === estS && estK > 0) return;
+    estS = j; estK = 2;
+    manda(["s", s]);
+  }
+  /** convidado: aplica o estado que o anfitrião mandou */
+  function aplica(s) {
+    if (!camp() || !Array.isArray(s)) return;
+    const f0 = h.fase, n0 = h.itens.length;
+    h.fase = OBJ[s[0]] != null || s[0] === "ondas" || s[0] === "fim" ? s[0] : h.fase;
+    h.got = {};
+    for (const k of String(s[1] || "").split(",")) if (/^(antena|chave|placa|bateria)$/.test(k)) h.got[k] = 1;
+    const old = h.itens;
+    h.itens = (Array.isArray(s[2]) ? s[2] : []).slice(0, 6).filter((q) => /^(antena|chave|placa)$/.test(q[0])).map((q) => {
+      const o = old.find((p) => p.k === q[0]);
+      return { k: q[0], x: +q[1] || 0, y: +q[2] || G0, t: o ? o.t : 0 };
+    });
+    if (h.itens.length < n0) { try { SFX.buy(); } catch (e) {} }
+    if (Array.isArray(s[3])) {
+      const L = h.L.gerador;
+      h.gen = h.gen || { x: L.x, y: L.y, hp: GEN_HP, max: GEN_HP, on: 0, hitT: 0 };
+      if (+s[3][0] < h.gen.hp) h.gen.hitT = 0.15;
+      h.gen.hp = +s[3][0] || 0; h.gen.max = +s[3][1] || GEN_HP; h.gen.on = s[3][2] ? 1 : 0;
+    } else h.gen = null;
+    h.tecN = s[4] | 0;
+    if (!h.tecN) h.tec = null;
+    h.inst = +s[5] || 0; h.fim = s[6] | 0;
+    if (f0 !== h.fase && h.fase === "defesa") {
+      // rodada extra no convidado: só a tela (os zumbis vêm do anfitrião)
+      S.buyPhase.active = false; S.buyPhase.t = 0; S.inter = 0;
+      if (S.shopOpen) { S.shopOpen = false; try { UI.shopClose(() => {}); } catch (e) {} }
+      UI.round(S.round, "RODADA EXTRA \xB7 DEFENDA O GERADOR");
+      try { SFX.round(); SFX.power(); } catch (e) {}
+    }
+    objetivo();
+  }
+  /** anfitrião: o convidado apertou o gerador ("g") ou está segurando no rádio ("r") */
+  function usaRem(o, who) {
+    const a = (S.players || []).find((q) => q.remote && q.slot === who);
+    if (!a || a.dead || a.down > 0) return;
+    if (o === "g" && h.fase === "gerador" && Math.abs(a.x - h.L.gerador.x) < 60) usa({ k: "hist", o: "gerador" }, "edge", 0);
+    if (o === "r" && h.fase === "instalar" && Math.abs(a.x - h.L.radio.x) < 60) remH = S.t;
+  }
+  /** mensagens "hi" da rede */
+  function rede(d, who) {
+    if (!Array.isArray(d)) return;
+    const t = d[0];
+    if (t === "m") { if (!ONL.isHost()) { salaRec = { modo: d[1] === "inf" ? "inf" : d[1] === "camp" ? "camp" : null, dif: DIF[d[2]] ? d[2] : "normal" }; salaPinta(); } return; }
+    if (t === "q") { if (!ONL.isHost()) HQ.rede(d[1] | 0); return; }
+    if (t === "u") { if (anf() && camp()) usaRem(d[1], who); return; }
+    if (!conv()) return;
+    if (t === "s") aplica(d[1]);
+    else if (t === "f") { if (camp() && typeof d[1] !== "object") { const k = d[1]; const F = FALA[M().id] && FALA[M().id][k] || FALA.geral[k]; if (F) for (const f of F) fila.push(f); } }
+    else if (t === "d") fila.push([limpa(d[1]), limpa(d[2])]);
+    else if (t === "t") UI.toast(limpa(d[1]), /^#[0-9a-f]{3,6}$/i.test(d[2]) ? d[2] : "#ffd84a");
+    else if (t === "c" && camp()) { h.fase = "fim"; h.fim = 1; objetivo(); if (M().id === "adega") CENA.butantan(() => {}); }
+  }
+  /** sala: o anfitrião escolhe CAMPANHA ou INFINITO (e a dificuldade); o convidado vê */
+  function salaPinta(L, host) {
+    const box = $("hiSala");
+    if (!box) return;
+    if (L === undefined) { L = ONL.st.L; host = ONL.isHost(); }
+    const m = L && MAPS.find((q) => q.id === L.map);
+    if (!m || !CAP[m.id]) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+    box.classList.remove("hidden");
+    const c = CAP[m.id];
+    if (host) {
+      if (salaSel.map !== m.id) { salaSel.map = m.id; salaSel.modo = modoDe(m); salaSel.dif = D().dif || "normal"; }
+      if (salaSel.modo === "inf" && !infOk(m)) salaSel.modo = "camp";
+      const ok = infOk(m), k = salaSel.modo + "|" + salaSel.dif + "|" + m.id + "|" + ok;
+      if (box._k !== k) {
+        box._k = k;
+        box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><div class="lbChips hiSM">
+          <button class="lbChip${salaSel.modo === "camp" ? " sel" : ""}" data-m="camp">CAMPANHA \xB7 CAP. ${c.n}</button>
+          <button class="lbChip${salaSel.modo === "inf" ? " sel" : ""}${ok ? "" : " lock"}" data-m="inf" ${ok ? "" : "disabled"}>${ok ? "INFINITO" : "🔒 INFINITO"}</button></div></div>` +
+          (salaSel.modo === "inf" ? `<div class="lbRow"><span class="mzK">DIFICULDADE</span><div class="lbChips hiSM">` + Object.keys(DIF).map((q) => `<button class="lbChip${salaSel.dif === q ? " sel" : ""}" data-d="${q}">${DIF[q].n}</button>`).join("") + `</div></div>` : "") +
+          `<p class="lbNote">${salaSel.modo === "camp" ? "Capítulo da história: antena, gerador e técnico, com o rádio do Marcos." : DIF[salaSel.dif].d + " Sem limite de onda."}${ok ? "" : " Vença este capítulo pra liberar o infinito."}</p>`;
+        box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { if (b.disabled) return; salaSel.modo = b.dataset.m; D().modo[m.id] = salaSel.modo; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
+        box.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { salaSel.dif = D().dif = b.dataset.d; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
+      }
+      const t = performance.now();
+      if (salaSel.env !== k || t - salaSel.envT > 3000) { salaSel.env = k; salaSel.envT = t; manda(["m", salaSel.modo, salaSel.dif]); }
+    } else {
+      const r = salaRec, k = r ? r.modo + "|" + r.dif + "|" + m.id : "?|" + m.id;
+      if (box._k === k) return;
+      box._k = k;
+      box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><b class="hiSV">${!r ? "..." : r.modo === "inf" ? "INFINITO \xB7 " + DIF[r.dif].n : r.modo === "camp" ? "CAMPANHA \xB7 CAP. " + c.n : "O DE SEMPRE"}</b></div><p class="lbNote">O anfitrião escolhe o modo.</p>`;
+    }
+  }
+  /** anfitrião: o que vai junto no "go" */
+  function go(map) {
+    if (/^cm_/.test(map || "")) return {};
+    const m = MAPS.find((q) => q.id === map);
+    if (!m || !CAP[m.id]) return {};
+    let modo = salaSel.map === m.id && salaSel.modo || modoDe(m);
+    if (modo === "inf" && !infOk(m)) modo = "camp";
+    return { hm: modo, hd: salaSel.map === m.id && salaSel.dif || D().dif || "normal" };
+  }
+  /** todos: guarda a escolha que veio no "go" */
+  function sala(d) {
+    netRun = d && (d.hm === "camp" || d.hm === "inf") ? { modo: d.hm, dif: DIF[d.hd] ? d.hd : "normal" } : null;
+    HQ.rede(null);
+  }
+  /** online: quadrinho do capítulo 1 antes da contagem, o anfitrião passa as páginas para todos */
+  function antesOn(d, seguir) {
+    if (!netRun || netRun.modo !== "camp" || !d || d.map !== "adega") return false;
+    const i = MAPS.findIndex((q) => q.id === d.map);
+    if (i < 0) return false;
+    HQ.abre(MAPS[i], seguir, ONL.isHost() ? "anf" : "conv");
+    return true;
   }
 
   // ---------- painel do mapa: CAMPANHA / INFINITO e dificuldade ----------
@@ -50317,7 +50497,8 @@ var HIST = (() => {
     return `<span class="hiCap">CAP. ${CAP[m.id].n}${D().cap[m.id] ? " ✔" : ""}</span>`;
   }
 
-  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, get h() { return h; }, get cena() { return CENA.on; } };
+  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, get h() { return h; }, get cena() { return CENA.on; },
+    rede, salaPinta, go, sala, antesOn, get netRun() { return netRun; } };
 })();
 
 // ---------- quadrinho de abertura do capítulo 1 (provisório: cena do mapa + texto) ----------
@@ -50329,25 +50510,42 @@ var HQ = (() => {
       { t: "Até que a Duda bate na porta: \"Marcos! O vigia da laje sumiu... e tem barulho na rua.\"", ox: 0.8 }
     ]
   };
-  function abre(m, seguir) {
+  let vivo = null, pend = null;
+  /** online: o anfitrião mandou ir para a página i (-1 = fechar) */
+  function rede(i) {
+    if (i == null) { pend = null; return; }
+    if (vivo) vivo(i); else pend = i;
+  }
+  function abre(m, seguir, rd) {
     const L = Q[m.id], el = $("hiHq");
     if (!L || !el) return seguir();
-    let i = 0, url = "";
+    let i = 0, url = "", feito = 0, tmo = 0;
     try { url = scenePreview(S.mi, 960, 540).toDataURL("image/jpeg", 0.85); } catch (e) {}
-    const fecha = () => { el.classList.add("hidden"); el.innerHTML = ""; seguir(); };
+    const fecha = () => {
+      if (feito) return;
+      feito = 1; vivo = null; clearTimeout(tmo);
+      if (rd === "anf") { try { ONL.hiSend(["q", -1]); } catch (e) {} }
+      el.classList.add("hidden"); el.innerHTML = ""; seguir();
+    };
+    if (rd === "conv") {
+      vivo = (k) => { if (k < 0 || k >= L.length) fecha(); else { i = k; pinta(); } };
+      tmo = setTimeout(fecha, 60000); // se o aviso do anfitrião se perder, não prende o convidado
+    }
     const pinta = () => {
       const q = L[i];
       el.innerHTML = `<div class="hqBox"><div class="hqTop"><small>CAPÍTULO ${HIST.CAP[m.id].n}</small><b>${HIST.CAP[m.id].t}</b></div>
         <div class="hqQ" style="background-image:url(${url});background-position:${Math.round(q.ox * 100)}% 60%"><div class="hqTx">${q.t}</div></div>
-        <div class="hqFoot"><span>${i + 1}/${L.length}</span><button class="btn alt yo hqSkip">PULAR</button><button class="btn yo hqGo">${i < L.length - 1 ? "CONTINUA" : "BORA"}</button></div></div>`;
+        <div class="hqFoot"><span>${i + 1}/${L.length}</span>${rd === "conv" ? `<span class="hqEsp">O ANFITRIÃO PASSA A HISTÓRIA</span>` : `<button class="btn alt yo hqSkip">PULAR</button><button class="btn yo hqGo">${i < L.length - 1 ? "CONTINUA" : "BORA"}</button>`}</div></div>`;
+      if (rd === "conv") return;
       el.querySelector(".hqSkip").onclick = (e) => { e.stopPropagation(); fecha(); };
-      el.querySelector(".hqGo").onclick = (e) => { e.stopPropagation(); try { SFX.swap(); } catch (er) {} if (++i >= L.length) fecha(); else pinta(); };
+      el.querySelector(".hqGo").onclick = (e) => { e.stopPropagation(); try { SFX.swap(); } catch (er) {} if (++i >= L.length) fecha(); else { if (rd === "anf") { try { ONL.hiSend(["q", i]); } catch (er) {} } pinta(); } };
     };
     el.classList.remove("hidden");
     pinta();
+    if (rd === "conv" && pend != null) { const k = pend; pend = null; vivo(k); }
     setTimeout(() => { try { el.querySelector(".hqGo").focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
-  return { abre };
+  return { abre, rede };
 })();
 
 // ---------- cena do capítulo 1: transmissão do Instituto Butantan (pixel desenhado em código, provisório) ----------
@@ -50455,7 +50653,7 @@ var CENA = (() => {
     if (t >= FIM) return acaba();
     raf = requestAnimationFrame(passo);
   }
-  return { butantan, get on() { return on; } };
+  return { butantan, fecha: () => { if (on) acaba(); }, get on() { return on; } };
 })();
 
 /* ==== v29.65: fases da campanha feitas no criador de mapas (depois de todos os módulos MAPA) ==== */
