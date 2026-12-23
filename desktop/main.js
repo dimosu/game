@@ -7,7 +7,9 @@
 // O app em si se atualiza pelo GitHub Releases do quebradaz/game (electron-updater), com aviso no launcher.
 const { app, BrowserWindow, shell, session, dialog, Menu, nativeTheme, ipcMain } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const login = require('./login');
+const cfg = require('./settings');
 
 const DEV = !app.isPackaged;
 // QZ_GAME_URL (só fora do instalador) serve para testar com o jogo em http://localhost
@@ -147,8 +149,11 @@ function createLauncher() {
 }
 
 // ---------------------------------------------------------------- jogo
+// telas do jogo que o launcher abre direto (só admin/criador as usam; o servidor confere a permissão)
+const OPENS = { mapas: '?mapas', estudio: '?estudio' };
 function openGame(o) {
-  if (alive(game)) return front(game);
+  const url = GAME + ((o && OPENS[o.open]) || '');
+  if (alive(game)) { front(game); if (o && OPENS[o.open]) game.loadURL(url); return; }
   game = newWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 450 });
   game.once('ready-to-show', () => {
     game.maximize();
@@ -159,12 +164,12 @@ function openGame(o) {
   guard(game, GAME);
   game.on('closed', () => {
     game = null;
-    if (quitting || !alive(launcher)) return app.quit();
+    if (quitting || !alive(launcher) || getConf().closeOnPlay) return app.quit();
     front(launcher);
     launcher.webContents.send('qz:refresh');
     if (lastUpd) launcher.webContents.send('qz:update', lastUpd);
   });
-  game.loadURL(GAME);
+  game.loadURL(url);
 }
 
 // ---------------------------------------------------------------- pedidos do launcher
@@ -186,15 +191,93 @@ ipcMain.handle('qz:install-update', (e) => {
   updater.quitAndInstall();
 });
 
+// ---------------------------------------------------------------- ajustes da instalação (tela AJUSTES do launcher)
+const CFG = () => path.join(app.getPath('userData'), 'launcher.json');
+let conf = null;
+function getConf() { if (!conf) conf = cfg.load(CFG()); return conf; }
+function setConf(k, v) { getConf()[k] = v; cfg.save(CFG(), conf); }
+function imagesDir() {
+  const d = getConf().imagesDir;
+  return d && fs.existsSync(d) ? d : app.getPath('downloads');
+}
+function exePath() { return process.env.APPIMAGE || process.execPath; }
+function sc() {
+  return cfg.shortcutPaths(process.platform, { desktop: app.getPath('desktop'), appData: app.getPath('appData'), home: app.getPath('home') });
+}
+function iconFile() {
+  // Linux: o atalho precisa de um ícone fora do pacote
+  const f = path.join(app.getPath('userData'), 'icon.png');
+  if (!fs.existsSync(f)) fs.copyFileSync(path.join(__dirname, 'assets', 'icon.png'), f);
+  return f;
+}
+function state() {
+  const p = sc();
+  const login = process.platform === 'linux' ? null : app.getLoginItemSettings().openAtLogin;
+  return {
+    platform: process.platform,
+    version: app.getVersion(),
+    packaged: !DEV,
+    installDir: path.dirname(exePath()),
+    dataDir: app.getPath('userData'),
+    imagesDir: imagesDir(),
+    shortcuts: p ? { desktop: fs.existsSync(p.desktop), startMenu: fs.existsSync(p.startMenu) } : null,
+    autostart: login,
+    closeOnPlay: !!getConf().closeOnPlay,
+  };
+}
+const OPEN = { install: () => path.dirname(exePath()), data: () => app.getPath('userData'), images: imagesDir };
+ipcMain.handle('qz:settings', (e) => (fromLauncher(e) ? state() : null));
+ipcMain.handle('qz:open-dir', (e, k) => {
+  if (!fromLauncher(e) || !OPEN[k]) return;
+  return shell.openPath(OPEN[k]());
+});
+ipcMain.handle('qz:pick-images', async (e) => {
+  if (!fromLauncher(e)) return null;
+  const r = await dialog.showOpenDialog(launcher, { title: 'Pasta das imagens do Quebrada Z', defaultPath: imagesDir(), properties: ['openDirectory', 'createDirectory'] });
+  if (!r.canceled && r.filePaths[0]) setConf('imagesDir', r.filePaths[0]);
+  return state();
+});
+ipcMain.handle('qz:set', (e, k, v) => {
+  if (!fromLauncher(e)) return null;
+  v = !!v;
+  const p = sc();
+  try {
+    if ((k === 'desktop' || k === 'startMenu') && p) {
+      cfg.setShortcut(process.platform, p[k], v, { exec: exePath(), icon: process.platform === 'linux' ? iconFile() : '', appId: 'io.github.quebradaz.game', writeShortcutLink: shell.writeShortcutLink });
+    } else if (k === 'autostart' && process.platform !== 'linux') {
+      app.setLoginItemSettings({ openAtLogin: v });
+    } else if (k === 'closeOnPlay') {
+      setConf('closeOnPlay', v);
+    } else if (k === 'imagesDefault') {
+      setConf('imagesDir', null);
+    }
+  } catch (err) {
+    return Object.assign(state(), { error: String(err && err.message || err) });
+  }
+  return state();
+});
+// "Reparar": limpa o cache de rede do Chromium; o launcher apaga o cache do jogo e baixa tudo de novo.
+// Conta e progresso (localStorage) ficam.
+ipcMain.handle('qz:clear-http-cache', async (e) => {
+  if (!fromLauncher(e)) return;
+  await session.defaultSession.clearCache();
+});
+// Desinstalar: abre a tela do sistema (o desinstalador oficial), nada é apagado daqui.
+ipcMain.handle('qz:uninstall', (e) => {
+  if (!fromLauncher(e)) return;
+  if (process.platform === 'win32') shell.openExternal('ms-settings:appsfeatures');
+  else shell.openPath(path.dirname(exePath()));
+});
+
 // ---------------------------------------------------------------- permissões e downloads
 function setupSession() {
   const ses = session.defaultSession;
   const ok = new Set(['fullscreen', 'pointerLock', 'clipboard-sanitized-write', 'notifications']);
   ses.setPermissionRequestHandler((wc, perm, cb, d) => cb(ok.has(perm) && isGame(d.requestingUrl || wc.getURL())));
   ses.setPermissionCheckHandler((wc, perm, origin) => ok.has(perm) && isGame(origin));
-  // "BAIXAR IMAGEM" do compartilhar vai direto para a pasta Downloads
+  // "BAIXAR IMAGEM" do compartilhar vai direto para a pasta das imagens (Downloads, ou a escolhida no launcher)
   ses.on('will-download', (e, item) => {
-    item.setSavePath(path.join(app.getPath('downloads'), item.getFilename()));
+    item.setSavePath(path.join(imagesDir(), item.getFilename()));
   });
 }
 

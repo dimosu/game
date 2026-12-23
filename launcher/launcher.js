@@ -82,7 +82,7 @@
   $("bLogout").onclick = () => {
     const at = ses && ses.at; store(null);
     if (at) fetch(SB + "/auth/v1/logout", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + at } }).catch(() => {});
-    showAccount();
+    showAccount(); checkAdmin();
   };
 
   // ---------------------------------------------------------------- novidades
@@ -172,14 +172,17 @@
       if (note) banner(local ? "ATUALIZAÇÃO DO JOGO v" + remote : "BAIXANDO O JOGO v" + remote, note);
       // 2) sons e mídia que o jogo usa
       const media = new Set(list.filter((u) => u !== "./").map((u) => new URL(u, GAME).href));
-      html.replace(/["'(](media\/[^"')\s?#]+\.(?:png|webp|jpg|mp3|ttf|woff2?|mp4|webm))/g, (m, u) => media.add(new URL(u, GAME).href));
+      html.replace(/["'(](media\/[^"')\s?#*]+\.(?:png|webp|jpg|mp3|ttf|woff2?|mp4|webm))/g, (m, u) => media.add(new URL(u, GAME).href));
       const urls = [...media];
       const sizes = await Promise.all(urls.map((u) => fetch(u, { method: "HEAD" }).then((r) => +r.headers.get("content-length") || 0, () => 0)));
       total = got + sizes.reduce((a, b) => a + b, 0) || got + 1;
       for (let i = 0; i < urls.length; i += 4) {
         await Promise.all(urls.slice(i, i + 4).map(async (u) => {
-          const b = await getBytes(u, tick);
-          await cache.put(u, new Response(b.blob, { headers: { "Content-Type": b.type } }));
+          // arquivo que falhou (ou nome montado que não existe) não trava: o jogo baixa na hora se precisar
+          try {
+            const b = await getBytes(u, tick);
+            await cache.put(u, new Response(b.blob, { headers: { "Content-Type": b.type } }));
+          } catch (e) { S.miss = (S.miss || 0) + 1; }
         }));
       }
       // 3) service worker novo assume (ele apaga os caches de versões velhas)
@@ -214,6 +217,158 @@
     else if (u.state === "downloaded") { S.appUpd = u; stat("sApp", "wait", "v" + u.version + " pronta · reinicie"); appBanner(); }
   });
 
+  // ---------------------------------------------------------------- AJUSTES e PAINEL ADMIN (gaveta à direita)
+  // Ajustes = o jogador cuida da própria instalação (pastas, atalhos, reparar).
+  // Admin = só para contas do crm_admins (ou do map_creators, que vê só o criador de mapas).
+  //   O servidor confere tudo de novo: esconder aqui é só para não mostrar botão que não serve.
+  async function rpc(fn, args) {
+    const s = await fresh();
+    if (!s) throw new Error("SEM_LOGIN");
+    const r = await fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.at, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  }
+  const ADM = { admin: false, mapas: false };
+  async function checkAdmin() {
+    ADM.admin = ADM.mapas = false;
+    if (ses) {
+      try { ADM.admin = (await rpc("studio_is_admin")) === true; } catch (e) {}
+      try { ADM.mapas = ADM.admin || (await rpc("map_can_create")) === true; } catch (e) {}
+    }
+    $("bAdmin").hidden = !ADM.mapas;
+    $("bAdmin").textContent = ADM.admin ? "PAINEL ADMIN" : "CRIADOR DE MAPAS";
+    if (DR.tab === "admin" && !ADM.mapas) closeDrawer();
+  }
+
+  const DR = { tab: null };
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  function sec(title) { const d = el("div", "sec"); d.append(el("h3", "", title)); $("dBody").append(d); return d; }
+  function row(parent, label, small, right) {
+    const r = el("div", "row"), l = el("div", "l", label);
+    if (small) l.append(el("small", "", small));
+    r.append(l); [].concat(right || []).forEach((x) => x && r.append(x)); parent.append(r); return r;
+  }
+  function btn(txt, fn, cls) { const b = el("button", "btn" + (cls ? " " + cls : ""), txt); b.onclick = fn; return b; }
+  function sw(on, fn, dis) {
+    const i = el("input", "sw"); i.type = "checkbox"; i.checked = !!on; i.disabled = !!dis;
+    i.onchange = async () => { i.disabled = true; try { await fn(i.checked); } finally { i.disabled = !!dis; } };
+    return i;
+  }
+  function tabsFor() {
+    const t = [["conta", "CONTA"], ["instalacao", "INSTALAÇÃO"], ["jogo", "JOGO"]];
+    if (ADM.mapas) t.push(["admin", ADM.admin ? "ADMIN" : "MAPAS"]);
+    return t;
+  }
+  function openDrawer(tab) {
+    DR.tab = tab; $("drawer").classList.add("on"); $("veil").classList.add("on"); $("drawer").setAttribute("aria-hidden", "false");
+    render();
+  }
+  function closeDrawer() { DR.tab = null; $("drawer").classList.remove("on"); $("veil").classList.remove("on"); $("drawer").setAttribute("aria-hidden", "true"); }
+  $("bSet").onclick = () => openDrawer("conta");
+  $("bAdmin").onclick = () => openDrawer("admin");
+  $("dClose").onclick = $("veil").onclick = closeDrawer;
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && DR.tab) closeDrawer(); });
+
+  async function render() {
+    const tabs = tabsFor(), tb = $("dTabs"); tb.textContent = "";
+    if (!tabs.some((t) => t[0] === DR.tab)) DR.tab = "conta";
+    tabs.forEach(([k, n]) => { const b = el("button", k === DR.tab ? "on" : "", n); b.onclick = () => { DR.tab = k; render(); }; tb.append(b); });
+    $("dTitle").textContent = DR.tab === "admin" ? (ADM.admin ? "PAINEL ADMIN" : "CRIADOR DE MAPAS") : "AJUSTES";
+    $("dBody").textContent = "";
+    const tab = DR.tab;
+    if (tab === "conta") return paneConta();
+    if (tab === "instalacao") return paneInstalacao();
+    if (tab === "jogo") return paneJogo();
+    if (tab === "admin") return paneAdmin();
+  }
+  const still = (t) => DR.tab === t; // a aba mudou enquanto esperava?
+
+  function paneConta() {
+    const s = sec("CONTA GOOGLE");
+    if (!ses) {
+      row(s, "Você está como visitante", "O progresso fica só neste computador até você entrar.", btn("ENTRAR COM GOOGLE", () => { D.login(); toast("Abrimos o login no seu navegador. Depois volte aqui."); }, "red"));
+    } else {
+      const md = claims(ses.at), um = md.user_metadata || {};
+      row(s, $("aNm").textContent, (um.email || md.email || "conta Google") + (ADM.admin ? " · admin" : ADM.mapas ? " · criador de mapas" : ""), btn("SAIR", () => { $("bLogout").click(); checkAdmin(); render(); }));
+      row(s, "Trocar de conta", "Sai desta conta e abre o login do Google de novo.", btn("TROCAR", () => { $("bLogout").click(); D.login(); toast("Abrimos o login no seu navegador."); }));
+    }
+    const p = sec("PRIVACIDADE");
+    row(p, "Termos de uso", "", btn("ABRIR", () => window.open("https://quebradaz.github.io/game/termos.html")));
+    row(p, "Privacidade (LGPD)", "", btn("ABRIR", () => window.open("https://quebradaz.github.io/game/privacidade.html")));
+  }
+
+  async function paneInstalacao() {
+    const st = await D.settings();
+    if (!still("instalacao") || !st) return;
+    const show = (r) => { if (r && r.error) toast("Não deu: " + r.error); render(); };
+    const pa = sec("PASTAS");
+    row(pa, "Pasta do jogo", st.installDir, btn("ABRIR", () => D.openDir("install")));
+    row(pa, "Pasta dos dados", st.dataDir + " (conta, ajustes e cache)", btn("ABRIR", () => D.openDir("data")));
+    row(pa, "Pasta das imagens", st.imagesDir + " (prints e imagens de compartilhar)", [btn("ABRIR", () => D.openDir("images")), btn("MUDAR", async () => show(await D.pickImages()))]);
+    pa.append(el("p", "note", st.platform === "win32"
+      ? "Para instalar em outra pasta: desinstale e rode o instalador de novo, escolhendo a pasta. A conta e o progresso ficam salvos."
+      : "No Linux o jogo é um arquivo .AppImage: a pasta do jogo é onde esse arquivo está. Mova o arquivo para mudar."));
+    const at = sec("ATALHOS");
+    if (st.shortcuts) {
+      row(at, "Atalho na Área de Trabalho", "", sw(st.shortcuts.desktop, async (v) => show(await D.set("desktop", v))));
+      row(at, st.platform === "win32" ? "Atalho no Menu Iniciar" : "Atalho no menu de aplicativos", "", sw(st.shortcuts.startMenu, async (v) => show(await D.set("startMenu", v))));
+    } else at.append(el("p", "note", "Atalhos não disponíveis neste sistema."));
+    if (st.autostart != null) row(at, "Abrir o launcher quando o computador ligar", "", sw(st.autostart, async (v) => show(await D.set("autostart", v))));
+    const rp = sec("MANUTENÇÃO");
+    row(rp, "Reparar o jogo", "Apaga os arquivos do jogo guardados e baixa tudo de novo. Conta e progresso não são apagados.", btn("REPARAR", repair));
+    row(rp, "Desinstalar", st.platform === "win32" ? "Abre Aplicativos instalados do Windows (procure Quebrada Z)." : "Apague o arquivo .AppImage.", btn("DESINSTALAR", () => D.uninstall()));
+    rp.append(el("p", "note", "Launcher v" + st.version + (st.packaged ? "" : " (modo de teste)") + (S.gameVer ? " · jogo v" + S.gameVer : "")));
+  }
+  async function repair() {
+    if (S.busy) return toast("Espere terminar o download.");
+    for (const k of await caches.keys().catch(() => [])) if (/^qz-v/.test(k)) await caches.delete(k);
+    localStorage.removeItem("qz_launcher_ver");
+    await D.clearHttpCache();
+    closeDrawer(); toast("Baixando o jogo de novo...");
+    checkGame();
+  }
+
+  function paneJogo() {
+    const s = sec("AO JOGAR");
+    row(s, "Abrir o jogo em tela cheia", "F11 liga e desliga durante o jogo.", sw($("fs").checked, (v) => { $("fs").checked = v; $("fs").onchange(); }));
+    D.settings().then((st) => {
+      if (!still("jogo") || !st) return;
+      row(s, "Fechar tudo quando sair do jogo", "Desligado: o launcher volta quando você fecha o jogo.", sw(st.closeOnPlay, async (v) => { await D.set("closeOnPlay", v); }));
+    });
+    const n = sec("NOVIDADES E VERSÕES");
+    row(n, "Procurar atualização agora", "Do jogo e do launcher.", btn("PROCURAR", () => { closeDrawer(); D.checkUpdate(); checkGame(); news(); toast("Procurando..."); }));
+    row(n, "Ajustes do jogo (som, gráfico, controles)", "Ficam dentro do jogo, em AJUSTES no menu.", btn("JOGAR", () => $("play").click()));
+  }
+
+  const BRL = (c) => "R$ " + ((+c || 0) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  async function paneAdmin() {
+    if (ADM.admin) {
+      const r = sec("AGORA NA QUEBRADA");
+      const k = el("div", "kpis"); r.append(k);
+      k.append(el("p", "note", "Carregando..."));
+      rpc("crm_resumo").then((x) => {
+        if (!still("admin")) return;
+        k.textContent = "";
+        [["jogadores", "jogadores"], ["ativos_hoje", "ativos hoje"], ["novos_7d", "novos em 7 dias"], ["partidas_7d", "partidas em 7 dias"], ["pendentes", "pedidos pendentes"], ["receita_mes", "Z-Coin no mês", BRL]].forEach(([f, t, fmt]) => {
+          const d = el("div", "kpi"); d.append(el("b", "", fmt ? fmt(x[f]) : String(x[f] ?? 0)), el("span", "", t)); k.append(d);
+        });
+      }, () => { if (still("admin")) k.textContent = "Não deu para ler o resumo (sem internet ou sem acesso)."; });
+    }
+    const t = sec("FERRAMENTAS");
+    const g = el("div", "tools"); t.append(g);
+    const tool = (n, d, fn, cls) => { const b = btn(n, fn, cls); b.append(el("small", "", d)); g.append(b); };
+    tool("CRIADOR DE MAPAS", "abre o jogo direto no criador", () => { closeDrawer(); D.play({ fullscreen: $("fs").checked, open: "mapas" }); }, "red");
+    if (ADM.admin) {
+      tool("ESTÚDIO", "roupas, acessórios e armas", () => { closeDrawer(); D.play({ fullscreen: $("fs").checked, open: "estudio" }); }, "red");
+      tool("CRM DOS JOGADORES", "abre no navegador", () => window.open("https://quebradaz.github.io/game/crm/"));
+      tool("PAINEL DE UPDATES", "versões e PRs, no navegador", () => window.open("https://quebradaz.github.io/game/painel/"));
+      tool("EDITAR NOVIDADES", "news.json do launcher no GitHub", () => window.open("https://github.com/quebradaz/game/edit/main/launcher/news.json"));
+      tool("REGISTRO DE UPDATES", "o que entrou em cada versão", () => window.open("https://github.com/quebradaz/game/blob/main/docs/REGISTRO-DE-UPDATES.md"));
+      t.append(el("p", "note", "O CRM pede login de novo no navegador (ele guarda a sessão dele separada). Dar e tirar admin ou criador de mapas continua sendo pelo banco."));
+    }
+  }
+
   // ---------------------------------------------------------------- jogar
   $("fs").checked = localStorage.getItem("qz_launcher_fs") === "1";
   $("fs").onchange = () => localStorage.setItem("qz_launcher_fs", $("fs").checked ? "1" : "0");
@@ -223,12 +378,12 @@
   // o jogo fechou: confere tudo de novo (conta pode ter mudado lá dentro)
   D.onRefresh(() => {
     try { ses = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) {}
-    fromHash(); showAccount(); news(); checkGame();
+    fromHash(); showAccount().then(checkAdmin); news(); checkGame();
   });
 
   D.info().then((i) => { S.appVer = i.version; if (!S.appUpd) stat("sApp", "ok", "v" + i.version); D.checkUpdate(); });
   fromHash();
-  showAccount();
+  showAccount().then(checkAdmin);
   news();
   checkGame();
 })();
