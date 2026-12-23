@@ -5,6 +5,7 @@
 // - a conexão direta (WebRTC) é de verdade, entre as páginas do Chromium. Com --relay o WebRTC é desligado e tudo
 //   passa pelo Realtime falso.
 // --so-armas: para depois da parte das armas novas do estúdio de armas (v29.68).
+// --so-sala: para depois do PERSONAGEM na sala, do ARMÁRIO na pausa e de uma segunda partida com a roupa trocada (v29.94).
 // --criador: a sala usa um mapa do criador de mapas (v29.54) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
 // --longe: só a parte da horda dividida (v29.92): jogadores em pontas opostas do mapa. Com --three entra um terceiro jogador, junto do convidado.
 // Uso: node tools/qa/multi.js <pasta-saida> [index.html] [--relay] [--old]  (--old: só mede rede/quadro, pra comparar com a versão antiga)
@@ -198,6 +199,7 @@ async function player(b, uid, size, mobile) {
   const p = await ctx.newPage();
   p.errs = 0; p.novos = 0; // novos: fora o erro "reading 'items'" da loja do dia com o servidor falso, que já existe na main
   p.on('pageerror', (e) => { p.errs++; if (!/reading 'items'/.test(e.message)) p.novos++; console.log(uid, 'ERR', e.message, (e.stack || '').split('\n')[1]); });
+  p.setDefaultTimeout(8000);
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) console.log(uid, 'console:', m.text().slice(0, 200)); });
   await p.goto('http://localhost/', { waitUntil: 'load' });
   await p.waitForTimeout(2500);
@@ -250,6 +252,47 @@ async function player(b, uid, size, mobile) {
     ok(t[0] === t[1] && /^BECO DO TESTE\|cm_/.test(t[0]), 'convidado recebeu o mapa do anfitrião na sala (' + t.join(' / ') + ')');
     // convidado que perdeu o mapa (reabriu a página, por exemplo) pede de novo na hora de começar
     await B.evaluate(() => { ONL.st.cm = null; ONL.st.cmId = ''; ONL.st.cmT = performance.now() + 1500; });
+  }
+  // v29.94: cada um abre o PERSONAGEM dentro da sala, troca e volta; o outro vê a troca, com a tinta, sem ninguém sair da sala
+  const naSala = (p) => p.evaluate(() => ({ sala: !$('lobbyScr').classList.contains('hidden'), n: ONL.st.L.members.length, vest: VST.ui.on, id: ONL.st.id, pronto: ONL.st.L.members.map((m) => !!m.ready) }));
+  const visto = (p, slot) => p.evaluate((slot) => { const m = ONL.st.L.members.find((q) => q.slot === slot); return JSON.stringify([m.look.hairColor, m.eq.chest, m.tint]); }, slot);
+  const veste = async (p, cor, peca, tinta) => {
+    await p.evaluate(([cor, peca, tinta]) => { if (!SAVE.d.inv.includes(peca)) SAVE.d.inv.push(peca); VST.ui.look.hairColor = cor; VST.ui.eq.chest = peca; VST.ui.tint = tinta ? { [peca]: LOOK.SPRAY[tinta][0] } : {}; }, [cor, peca, tinta]);
+    await wait(300);
+  };
+  const pronto = (p) => p.evaluate(() => [...document.querySelectorAll('#vstScr .vsEnd .btn')].pop().click());
+  if (!OLD) {
+    const nome = [[A, 'anfitriao', 0, B], [B, 'convidado', 1, A]];
+    await B.click('#lbGo');
+    await A.waitForFunction(() => ONL.st.L.members[1].ready, null, { timeout: 5000 });
+    const id0 = (await naSala(A)).id;
+    for (const [p, n, slot, outro] of nome) {
+      await p.screenshot({ path: path.join(OUT, 'sala-' + n + '-antes.png') });
+      await p.click('#lbPers');
+      await wait(1500);
+      let e = await naSala(p);
+      ok(e.vest && !e.sala && e.id === id0, n + ' abre o PERSONAGEM sem sair da sala');
+      if (slot) ok(!(await naSala(A)).pronto[1], 'convidado que estava pronto deixa de estar enquanto se troca');
+      await veste(p, 4 + slot, slot ? 'camisa_time' : 'jaqueta_jeans', slot ? 0 : 3);
+      await p.screenshot({ path: path.join(OUT, 'sala-' + n + '-vestiario.png') });
+      await pronto(p);
+      await wait(600);
+      e = await naSala(p);
+      const v = [await visto(p, slot), await visto(outro, slot)];
+      ok(e.sala && !e.vest && e.n === 2 && e.id === id0, n + ' volta para a mesma sala');
+      ok(v[0] === v[1] && JSON.parse(v[1])[0] === 4 + slot && (slot || /#/.test(v[1])), 'o outro vê a troca do ' + n + ' em menos de 1 s ' + v.join(' / '));
+      await wait(1500);
+      ok(await visto(outro, slot) === v[0], 'e a troca não volta atrás quando a sala atualiza pelo servidor');
+    }
+    for (const [p, n] of nome) await p.screenshot({ path: path.join(OUT, 'sala-' + n + '-depois.png') });
+    // tocar no próprio boneco também abre; HABILIDADES e ESC voltam para a sala
+    await A.click('.lbSlot.me .lbChar', { force: true });
+    await wait(400);
+    await A.evaluate(() => { const t = [...document.querySelectorAll('#vstScr .vsTab')].find((b) => b.dataset.t === 'skill'); t.click(); });
+    await wait(400);
+    const hab = await A.evaluate(() => !$('creator').classList.contains('hidden'));
+    await A.click('#lkOk');
+    ok(hab && (await naSala(A)).sala, 'tocar no próprio boneco abre o personagem, e PRONTO em HABILIDADES volta para a sala');
   }
   await B.click('#lbGo');
   if (C) await C.click('#lbGo');
@@ -405,6 +448,62 @@ async function player(b, uid, size, mobile) {
   const wk = await B.evaluate(() => ({ net: JSON.stringify(ARM.net[0] || null), minha: GUNS.rifle.skin }));
   ok(/pente-duplo/.test(wk.net) && wk.minha !== 'pente-duplo', 'skin de arma do anfitrião chegou no convidado (' + wk.net + ', a do convidado segue ' + wk.minha + ')');
 
+  // v29.94: ARMÁRIO na pausa, no meio da partida: o jogo segue, a skin troca nos dois e ESC volta para a pausa
+  if (!OLD) {
+    const bon = await Promise.all(all.map((p) => p.evaluate(() => JSON.stringify([S.bots[0].lk.sig.length > 10, S.bots[0].lk.E.chest || S.bots[0].lk.E.torso]))));
+    console.log('bonecos', bon.join(' | '));
+    for (const [p, n, slot, outro] of [[A, 'anfitriao', 0, B], [B, 'convidado', 1, A]]) {
+      await p.evaluate(() => { SAVE.d.wsk = (SAVE.d.wsk || []).concat('wsk_pistol_' + ARM.skins('pistol')[1].id, 'wsk_pistol_' + ARM.skins('pistol')[2].id); S.player.hp = S.player.maxHp; });
+      await p.evaluate(() => $('pauseBtn').onclick());
+      await wait(200);
+      await p.screenshot({ path: path.join(OUT, 'pausa-' + n + '.png') });
+      await p.click('#bArmP');
+      await wait(400);
+      const t0 = await p.evaluate(() => S.t);
+      const sk = await p.evaluate((i) => { ARM.ui.cls = 'pistolas'; ARM.ui.arma = 'pistol'; ARM.ui.skin = ARM.skins('pistol')[i].id; ARM.repinta(); document.querySelector('#armScr .arGo').click(); return ARM.eq('pistol'); }, slot + 1);
+      await wait(1500);
+      await p.screenshot({ path: path.join(OUT, 'armario-' + n + '.png') });
+      const e = await p.evaluate(() => ({ on: ARM.ui.on, t: S.t, sub: document.querySelector('#armScr .arSub').textContent, acc: getComputedStyle(document.querySelector('#armScr .arSeg[data-k="2"]')).display, minha: GUNS.pistol.skin }));
+      const la = await outro.evaluate((s) => (ARM.net[s] || {}).pistol, slot);
+      ok(e.on && e.minha === sk && la === sk, n + ' troca a skin no meio da partida e o outro recebe (' + sk + ' / ' + la + ')');
+      ok(e.t > t0 + 1 && /VIDA \d+/.test(e.sub) && e.acc === 'none', 'a partida não para, a vida aparece no armário e ACESSÓRIOS não aparece (' + e.sub + ')');
+      await p.keyboard.press('KeyM');
+      await p.keyboard.press('Escape');
+      const v = await p.evaluate(() => [ARM.ui.on, S.mode, !$('pause').classList.contains('hidden'), $('phone').classList.contains('hidden')].join());
+      await p.keyboard.press('Escape');
+      ok(v === '0,pause,true,true' && await p.evaluate(() => S.mode === 'play' && $('pause').classList.contains('hidden')), 'ESC volta do armário para a pausa e da pausa para o jogo (' + v + ')');
+    }
+    await A.evaluate(() => { S.player.cur = 1; S.player.x = S.bots[0].x + 60; });
+    await wait(700);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'skin-partida-' + n + '.png') });
+  }
+  if (flags.includes('--so-sala')) {
+    // segunda partida na mesma sala, com o convidado ainda no PERSONAGEM quando ela começa
+    await A.evaluate(() => UI.over(false));
+    await wait(2500);
+    for (const p of all) await p.evaluate(() => { if (S.mode !== 'menu') ONL.backToLobby(); });
+    await A.waitForFunction(() => ONL.st.L.state === 'open' && ONL.st.L.members.length === 2, null, { timeout: 10000 });
+    await B.waitForFunction(() => ONL.st.L.state === 'open', null, { timeout: 10000 });
+    // ITENS RECEBIDOS do fim de partida: passa com Enter, como o jogador
+    for (const p of all) for (let i = 0; i < 12 && await p.evaluate(() => { const e = document.getElementById('lootFx'); return !!e && e.getClientRects().length > 0; }); i++) { await p.keyboard.press('Enter'); await wait(250); }
+    await B.click('#lbPers');
+    await wait(500);
+    await veste(B, 7, 'jaqueta_jeans', 2);
+    lobbies[await A.evaluate(() => ONL.st.id)].members.forEach((m) => m.ready = true); // força o caso raro: começou com ele no vestiário
+    await A.waitForFunction(() => !$('lbGo').disabled, null, { timeout: 5000 });
+    await A.evaluate(() => { const iv = setInterval(() => { const q = document.querySelector('#hiHq .hqSkip'); if (q) { q.click(); clearInterval(iv); } }, 100); setTimeout(() => clearInterval(iv), 15000); });
+    await A.click('#lbGo');
+    for (const p of all) await p.waitForFunction(() => S.mode === 'play', null, { timeout: 30000 });
+    await wait(2500);
+    const q = await A.evaluate(() => { const b = S.bots[0]; return [b.lk.sig, b.lk.pending.length]; });
+    const meu = await B.evaluate(() => { const e = LOOK.eqItems(SAVE.d.eq, SAVE.d.look, SAVE.d.tint); return JSON.stringify([LOOK.rigLook(SAVE.d.look), e]); });
+    ok(await B.evaluate(() => !VST.ui.on && SAVE.d.eq.chest === 'jaqueta_jeans') && /jaqueta_jeans/.test(q[0]) && q[0] === meu, 'partida começou com o convidado no PERSONAGEM: guarda, entra, e o anfitrião vê a roupa nova na 2ª partida');
+    await A.evaluate(() => { S.player.x = S.bots[0].x + 50; });
+    await wait(1200);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'segunda-partida-' + n + '.png') });
+    for (const p of all) ok(p.novos === 0, 'sem erro de página novo');
+    console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0);
+  }
   // v29.68: arma nova e skin do estúdio publicadas no meio da partida. O anfitrião usa; o convidado, que não conhece, busca e vê
   {
     const pub = await A.evaluate(() => {

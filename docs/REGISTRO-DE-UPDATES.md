@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.96 — 2026-12-23 — personagem dentro da sala online e ARMÁRIO no meio da partida
+- Quem: dono (thread "Abrir armário e personagem no online")
+- Status: NO AR (PR #124, 23/12), publicado com ok do dono
+- O que mudou: 1) SALA ONLINE: botão PERSONAGEM (ou tocar no próprio boneco) abre o vestiário e volta para a sala, sem sair dela. Os outros veem a troca na hora, com a tinta spray. Convidado que estava PRONTO deixa de estar enquanto se troca. Durante a partida o personagem não muda. 2) PARTIDA: a pausa tem ARMÁRIO, para trocar skin e kit das armas a qualquer hora. No online o jogo não para, e a vida aparece no topo do armário. ACESSÓRIOS não aparece ali: continua só no menu e na loja.
+- Corrigido junto: na segunda partida com a mesma pessoa, o boneco dela saía com a roupa da primeira; a tinta spray do parceiro não aparecia para os outros; em HABILIDADES os botões PRONTO e CANCELAR não recebiam o clique, porque a grade ficava por cima.
+- Online: mensagem nova "lk" (visual e tinta de cada um, na sala, quando muda e a cada 8 s); a skin de arma segue pela "wsk" da v29.49. Quem está em versão antiga vê a troca quando o save sobe para o servidor.
+- Arquivos principais: tools/patches/v29.94-armario-sala.js + tools/patches/v29.94-armario-sala/modulo.js; QA `tools/qa/multi.js <saida> --so-sala [--relay] [--small]`; prints production/qa/evidence/armario-sala-v29.94/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.96, CACHE qz-v29.96 (feita como v29.94 e renumerada: a 29.95 entrou antes; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do patch da v29.95 (`node tools/patches/v29.94-armario-sala.js index.html 29.96`). ONL.st.vest = 1 enquanto a pessoa está no personagem vindo da sala: nesse estado UI.show("title") volta para a sala. COOP.lookAs agora refaz o boneco "net:" quando a roupa muda. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.95 — 2026-12-23 — letras e números novos e troca de rodada pintada de spray
 - Quem: dono (thread "Refazer as fontes ilegíveis do jogo")
 - Status: NO AR (PR #123, 23/12), publicado com ok do dono

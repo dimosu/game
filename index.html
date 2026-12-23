@@ -3081,7 +3081,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 <div id="lobbyScr" class="screen hidden">
   <div class="lbBg" id="lbBg"></div><div class="lbShade"></div>
   <div class="lbWrap">
-    <div class="lbHead"><div class="lbTitle"><small class="yo">RÁDIO DA QUEBRADA · SALA</small><b class="yo" id="lbCode">·····</b><button class="btn alt yo" id="lbCopy">COPIAR CÓDIGO</button></div><button class="btn alt yo" id="lbBack">SAIR DA SALA</button></div>
+    <div class="lbHead"><div class="lbTitle"><small class="yo">RÁDIO DA QUEBRADA · SALA</small><b class="yo" id="lbCode">·····</b><button class="btn alt yo" id="lbCopy">COPIAR CÓDIGO</button></div><div class="lbTopo"><button class="btn yo" id="lbPers">PERSONAGEM</button><button class="btn alt yo" id="lbBack">SAIR DA SALA</button></div></div>
     <div class="lbMain">
       <div class="lbLeft">
         <div class="lbMapBox"><small id="lbCamp">HELL DE JANEIRO</small><b class="yo" id="lbMap">ADEGA</b><p id="lbLore"></p></div>
@@ -3617,8 +3617,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.95';
-const QZ_NOTE='Letras e números novos, fáceis de ler, e a troca de rodada pintada de spray';
+const QZ_VERSION='29.96';
+const QZ_NOTE='Troque o personagem dentro da sala online e a skin das armas no meio da partida, na pausa';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -20018,10 +20018,11 @@ const COOP = (function () {
   }
   // v29.11: o mesmo visual para qualquer boneco (bot ou parceiro online): id, visual e roupas no formato do rig
   function lookAs(id, lk, eq) {
-    if (LK[id]) return LK[id];
+    const sig = /^net:/.test(id) ? JSON.stringify([lk, eq]) : "";
+    if (LK[id] && LK[id].sig === sig) return LK[id];
     if (typeof rigBuildSheet !== "function" || typeof RIG_ANIMS === "undefined") return null;
     const L = rigNormLook(lk), E = rigNormEq(eq);
-    const c = { sheets: {}, img: {}, L, E, key: "bot:" + id, pending: Object.keys(RIG_ANIMS).map((n) => [n, 0]) };
+    const c = { sheets: {}, img: {}, L, E, key: "bot:" + id + sig, sig, pending: Object.keys(RIG_ANIMS).map((n) => [n, 0]) };
     try { if (AURA.has(AURA.parts(E))) c.pending.push(...Object.keys(RIG_ANIMS).filter((n) => n !== "Dead").map((n) => [n, "aura"])); } catch (e) {}
     const up = rigArmCols(E.chest, L, false);
     c.arm = { up: up.up.base, upD: up.up.shade, fore: up.fore.base, foreD: up.fore.shade, sl: up.sl, cuff: up.cuff || null, skin: L.skinP.base, skinD: L.skinP.shade };
@@ -20926,6 +20927,7 @@ const ONL = (function () {
       case "ping": send(from, { k: "pong", d: m.d }); break;
       case "pong": { const l = st.links[from]; if (l) l.rtt = Math.round(now() - m.d); paint(); break; }
       case "say": showSay(who, m.d); break;
+      case "lk": try { lkRecebe(who, m.d); } catch (e) { console.warn("visual online", e); } break;
       case "wsk": try { window.ARM && ARM.netSkin && ARM.netSkin(who, m.d); } catch (e) {} break;
       case "dyn": try { dynIn(m.d, who); } catch (e) { console.warn("dyn", e); } break;
       case "gr": try { GRAN.rede(m.d, who); } catch (e) { console.warn("granada online", e); } break;
@@ -20976,6 +20978,65 @@ const ONL = (function () {
     st.cm = l; st.cmId = MAPA.idSala(l); st.bgFor = "";
     NET.rpc("lobby_update", { p_lobby: st.id, p_map: st.cmId, p_camp: 9 }).then(() => { cmManda(-1); send(-1, { k: "rdy" }); refresh(); }, (e) => lobbyMsg(err(e)));
   }
+  // ================================================================ visual na sala (v29.96)
+  const LKT = 8000; // repete de tempos em tempos para quem acabou de entrar
+  function lkLimpa(d) {
+    const o = { n: String(d.n || "").slice(0, 32), look: {}, eq: {}, tint: {} }, L = d.look || {}, Q = d.eq || {}, C = d.tint || {};
+    for (const k of ["skin", "eyes", "hairStyle", "hairColor", "body"]) o.look[k] = L[k] | 0;
+    for (const s of LOOK.SLOTS) {
+      const k = Q[s];
+      if (typeof k !== "string" || k.length > 48) continue;
+      o.eq[s] = k;
+      if (typeof C[k] === "string" && LOOK.tintOk(k, C[k])) o.tint[k] = C[k];
+    }
+    return o;
+  }
+  const lkMeu = (n) => lkLimpa({ n, look: SAVE.d.look, eq: SAVE.d.eq, tint: SAVE.d.tint });
+  /** Põe em cada pessoa da lista o visual mais novo que este aparelho conhece. */
+  function lkVeste(M) {
+    for (const m of M || []) {
+      const o = m.slot === st.me ? SAVE.d.look && SAVE.d.eq && lkMeu(m.name) : (st.lk || {})[m.slot];
+      if (o && o.n === m.name) { m.look = o.look; m.eq = o.eq; m.tint = o.tint; }
+    }
+  }
+  function lkRecebe(who, d) {
+    if (who == null || who === st.me || !d || typeof d !== "object") return;
+    (st.lk = st.lk || {})[who] = lkLimpa(d);
+    if (st.L) lkVeste(st.L.members);
+    lkVeste(st.members); // partida começando: os bonecos saem desta lista
+    paint();
+  }
+  function lkManda(ja) {
+    const me = st.L && st.L.members.find((m) => m.slot === st.me);
+    if (!me || st.L.members.length < 2 || !SAVE.d.look) return;
+    const d = lkMeu(me.name), j = JSON.stringify([d, st.L.members.map((m) => m.slot + m.name)]);
+    if (!ja && j === st.lkJ && now() - st.lkT < LKT) return;
+    st.lkJ = j; st.lkT = now();
+    send(-1, { k: "lk", d });
+  }
+  /** Abre o personagem sem sair da sala. Quem estava pronto deixa de estar, para a partida não começar no meio da troca. */
+  function vestiario() {
+    if (!st.id || !st.L || S.mode !== "menu" || !window.VST || !$("lbCount").classList.contains("hidden")) return;
+    try { SFX.swap && SFX.swap(); } catch (e) {}
+    const me = st.L.members.find((m) => m.slot === st.me);
+    if (!isHost() && me && me.ready) setReady(false);
+    st.vest = 1;
+    VST.open("lobby");
+  }
+  /** Voltou do personagem: mostra e manda o visual novo. */
+  function trocou() {
+    if (st.L) lkVeste(st.L.members);
+    lkManda(1);
+    paint();
+  }
+  // a partida começou com a tela do personagem aberta: guarda o que foi vestido e volta para a sala
+  function lkFecha() {
+    if (!st.vest) return;
+    if (VST.ui.on) VST.close(true);
+    else if (!$("creator").classList.contains("hidden")) $("lkOk").click();
+    st.vest = 0;
+    UI.show("lobbyScr");
+  }
   // ================================================================ sala
   function pollSoon() { st.pollT = Math.min(st.pollT, now() + 120); }
   function enter(L, quiet) {
@@ -21004,6 +21065,7 @@ const ONL = (function () {
       if (!st.rt || prevSecret !== L.secret) { if (st.rt) st.rt.close(); st.rt = RT(L.secret); st.rt.onmsg = onRT; }
       onSignals(L.signals);
       keepLinks();
+      try { lkVeste(L.members); if (S.mode === "menu") lkManda(); } catch (e) { console.warn("visual online", e); }
       if (L.state === "playing" && L.gen > (st.started[st.id] || 0) && !isHost()) goMatch({ seed: L.seed, map: L.map, camp: L.camp, gen: L.gen });
       paint();
     }, (e) => {
@@ -21019,6 +21081,7 @@ const ONL = (function () {
     st.rt = null;
     st.L = null; st.id = null; st.me = -1; st.open = false; st.match = 0; st.role = null;
     st.cm = null; st.cmId = "";
+    st.lk = {}; st.lkJ = ""; st.vest = 0;
     if (S.mode === "menu") try { MAPA.saiu(); } catch (e) {}
   }
   function create() {
@@ -21087,6 +21150,7 @@ const ONL = (function () {
       return;
     }
     st.started[st.id] = d.gen;
+    try { lkFecha(); } catch (e) { console.warn("personagem na sala", e); }
     const mi = cmE(d.map) ? MAPA.online(st.cm) : MAPS.findIndex((m) => m.id === d.map);
     if (mi < 0) return toastMenu(cmE(d.map) ? "Esse mapa do criador tem erro e não abre." : "Esse mapa não existe nesta versão do jogo. Atualiza o jogo.");
     st.seed = d.seed;
@@ -21159,12 +21223,12 @@ const ONL = (function () {
       const eq = {};
       for (const k in m.eq || {}) { const v = m.eq[k]; if (typeof v === "string" && LOOK.ITEMS[v]) eq[k] = v; }
       L = LOOK.rigLook(sl);
-      E = LOOK.eqItems(eq, sl);
+      E = LOOK.eqItems(eq, sl, m.tint);
     } catch (e) {}
     return [L, E];
   }
   function charCanvas(m, scale) {
-    const key = (m.name || "?") + "|" + JSON.stringify(m.look || {}) + JSON.stringify(m.eq || {}) + "|" + scale;
+    const key = (m.name || "?") + "|" + JSON.stringify(m.look || {}) + JSON.stringify(m.eq || {}) + JSON.stringify(m.tint || {}) + "|" + scale;
     if (LKC[key]) return LKC[key];
     const cv = document.createElement("canvas");
     cv.width = 40 * scale; cv.height = 64 * scale;
@@ -21222,7 +21286,8 @@ const ONL = (function () {
         d.append(charCanvas(mb, 2));
         d.insertAdjacentHTML("beforeend", '<div class="lbBub" id="lbBub' + s + '"></div><b>' + esc(mb.name) + "</b><small>" + (s === 0 ? "ANFITRIÃO · " : "") + "NÍVEL " + (mb.level || 1) + " · recorde " + (mb.best || 0) + "</small>" +
           '<i class="lbRdy' + (mb.ready ? " on" : "") + '">' + (mb.ready ? "PRONTO" : "ESPERANDO") + '</i><em class="lbNet">' + net + "</em>");
-        d.onclick = () => { if (!mb.me) PROFILE.open(mb.name); };
+        d.onclick = () => { if (mb.me) vestiario(); else PROFILE.open(mb.name); };
+        if (mb.me) d.title = "Trocar o personagem";
         if (isHost() && !mb.me) {
           const k = document.createElement("button");
           k.className = "lbKick"; k.textContent = "TIRAR"; k.title = "Tirar da sala";
@@ -22211,7 +22276,7 @@ const ONL = (function () {
   return {
     T, SAY, st, live, guest, host, isHost, create, join, leave, invite, answer, setReady, setMap, setCM, start, say, paint, refresh, ping, banner,
     kickOut, rttOf, hazTick, netStats: () => ({ tx: st.tx || 0, rx: st.rx || 0, txN: st.txN || 0 }),
-    puppets, tickRemote, zNew, zTick, hitOut, killOut, hurtRemote, revOut, barFix, round, cleared, paused, skipOk, anyUp, keepWatching, camP,
+    vestiario, trocou, puppets, tickRemote, zNew, zTick, hitOut, killOut, hurtRemote, revOut, barFix, round, cleared, paused, skipOk, anyUp, keepWatching, camP,
     over, quit, backToLobby, guestRounds, tick, begin, drawSays, toastMenu, lobbyMsg,
     petSend: (d) => { if (live()) send(-1, { k: "pet", d }, true); },
     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
@@ -42156,14 +42221,14 @@ document.addEventListener("visibilitychange", () => {
     ui.on = 1;
     document.body.classList.add("armOn");
     pinta();
-    try { ARM.admin && ARM.admin().then((a) => R.querySelector(".arEstB").classList.toggle("hidden", !a || ui.from === "shop")); } catch (e) {}
+    try { ARM.admin && ARM.admin().then((a) => R.querySelector(".arEstB").classList.toggle("hidden", !a || ui.from === "shop" || ui.from === "pause")); } catch (e) {}
   }
   function fechar() {
     ui.on = 0;
     document.body.classList.remove("armOn");
     R.classList.add("hidden");
     ARM.aplicar();
-    if (ui.from === "shop") { try { UI.shopRender(); } catch (e) {} } else UI.show(ui.from === "profile" ? "profile" : "title");
+    if (ui.from === "shop") { try { UI.shopRender(); } catch (e) {} } else UI.show(ui.from === "pause" ? S.mode === "pause" ? "pause" : null : ui.from === "profile" ? "profile" : "title");
   }
   ARM.abrir = abrir;
   ARM.fechar = () => { if (ui.on) fechar(); };
@@ -53502,6 +53567,77 @@ window.LETRA = (() => {
   return { arte, onda, porta, mede, TEMA };
 })();
 document.head.insertAdjacentHTML("beforeend", "<style id=\"ltCss\">" + "/* ==== v29.95 LETRA: letreiro de spray na troca de rodada e na porta de aço ==== */\n.ltArte{display:block;margin:0 auto;image-rendering:pixelated}\n.ltOnda{animation:ltSai .3s steps(4) 2.65s forwards}\n.ltOnda .ltArte{animation:ltPinta .42s steps(9)}\n@keyframes ltPinta{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0);transform:none}}\n@keyframes ltSai{to{opacity:0;transform:translateY(-10px)}}\n.ltFita{display:inline-block;font-family:var(--fg);font-size:16px;line-height:16px;letter-spacing:1px;color:#1a0d00;background:#ffc93c;padding:7px 14px 5px;border:solid #1a0d00;border-width:0 8px;border-image:repeating-linear-gradient(135deg,#1a0d00 0 4px,#ffc93c 4px 8px) 0 8;box-shadow:0 0 0 2px #0a0710,4px 4px 0 2px rgba(0,0,0,.45);transform:rotate(-1deg);max-width:92vw}\n.ltOnda .ltFita{margin-top:-22px;animation:ltFita .3s steps(4) .38s backwards}\n@keyframes ltFita{from{opacity:0;transform:translateX(30px) rotate(-1deg)}}\n#shutter .sTxt{top:46%;transform:translateY(-50%);text-shadow:none;letter-spacing:0}\n#shutter .ltFita{font-size:16px;margin-top:-16px;letter-spacing:1px}\n@media (min-width:1000px) and (min-height:700px){#shutter .ltFita{font-size:32px;line-height:32px;padding:12px 22px 8px}}\n/* porta: luz de cima, ferrugem nos cantos e faixa de perigo na barra de baixo */\n#shutter::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,226,170,.16),rgba(12,8,18,.62) 88%),linear-gradient(90deg,rgba(92,44,20,.5),transparent 9%,transparent 91%,rgba(92,44,20,.5))}\n#shutter::after{content:'';position:absolute;left:0;right:0;bottom:18px;height:16px;background:repeating-linear-gradient(135deg,#ffc93c 0 14px,#15101c 14px 28px);box-shadow:0 -2px 0 #000,inset 0 -4px 0 rgba(0,0,0,.35)}\n#shutter .sTxt,#shutter .lock{z-index:1}\n/* avisos compridos cabem na tela */\n#banner .toast{padding:0 12px;line-height:1.15}\n#banner .toast.lt2{font-size:32px}\n@media (max-height:420px){#banner .toast{font-size:32px}#banner .toast.lt2{font-size:16px;line-height:1.5}#banner .stamp{font-size:32px}\n  /* no celular o rádio da história fica embaixo no meio: o letreiro sobe */\n  #banner{top:22%}#banner .toast{padding:0 180px}.ltOnda .ltFita{margin-top:-34px}#shutter .sTxt{top:37%}}\n#cash small{font-family:var(--fo)}\n#banner .stamp small{margin-bottom:8px}#banner .stamp em{margin-top:8px}\n#banner .toast.lt2{text-shadow:2px 0 0 #0a0710,-2px 0 0 #0a0710,0 2px 0 #0a0710,0 -2px 0 #0a0710,2px 2px 0 #0a0710,-2px 2px 0 #0a0710,3px 3px 0 #0a0710!important}\n" + "</style>");
+
+/* ==== v29.94: PERSONAGEM na sala online e ARMÁRIO na pausa da partida ====
+   - sala: botão PERSONAGEM (ou tocar no próprio boneco) abre o vestiário e volta para a sala, sem sair dela;
+     a troca vai para os outros pela mensagem "lk" (ONL.trocou). Partida começou no meio: guarda e volta sozinho.
+   - pausa: botão ARMÁRIO troca skin e kit no meio da partida. No online o jogo não para (a vida aparece no topo)
+     e os outros recebem a skin pela mensagem "wsk" da v29.49. Acessório continua só fora do combate (menu e loja). */
+(function () {
+  "use strict";
+  const ARM = window.ARM;
+  const css = document.createElement("style");
+  css.textContent = ".lbTopo{display:flex;gap:6px}@media (max-height:430px){.lbTopo .btn{font-size:14px;padding:5px 8px}}@media (max-height:430px) and (max-width:760px){.lbHead{flex-wrap:nowrap}.lbTitle{gap:6px}.lbTitle small{display:none}.lbTopo .btn{font-size:12px;padding:5px 7px}}" +
+    "#armScr.naPausa .arSeg[data-k=\"2\"]{display:none!important}" +
+    "#armScr.naPausa.aoVivo .arSub{display:block;color:#ffb15a}#armScr.naPausa.aoVivo.fraco .arSub{color:#ff5a5a}" +
+    "@media (max-height:500px){#armScr.naPausa.aoVivo .arSub{font-size:10px}}";
+  document.head.append(css);
+  // HABILIDADES: a grade cobria PRONTO e CANCELAR e o clique não pegava, a pessoa ficava presa na tela
+  css.textContent += ".lkPanel.skMode .lkFoot{position:relative;z-index:3}";
+
+  // ---------- sala: toda tela aberta a partir do PERSONAGEM volta para a sala, não para o menu ----------
+  $("lbPers").onclick = () => ONL.vestiario();
+  const show0 = UI.show;
+  UI.show = function (id) {
+    const st = ONL.st;
+    if (id === "title" && st.vest && ONL.inLobby() && S.mode === "menu") {
+      st.vest = 0;
+      const r = show0.call(this, "lobbyScr");
+      ONL.trocou();
+      return r;
+    }
+    if (id === "title" || id === "lobbyScr") st.vest = 0;
+    return show0.apply(this, arguments);
+  };
+
+  // ---------- pausa: ARMÁRIO ----------
+  if (!ARM || !ARM.abrir) return;
+  const naPausa = () => !!(ARM.ui && ARM.ui.on && ARM.ui.from === "pause");
+  const b = document.createElement("button");
+  b.className = "btn alt yo";
+  b.id = "bArmP";
+  b.textContent = "ARMÁRIO";
+  $("bResume").after(b);
+  let txt0 = null;
+  function topo() {
+    const R = $("armScr");
+    if (!R) return;
+    const on = naPausa(), vivo = on && !!ONL.live(), p = S.player, sub = R.querySelector(".arSub");
+    R.classList.toggle("naPausa", on);
+    R.classList.toggle("aoVivo", vivo);
+    if (txt0 == null) txt0 = sub.textContent;
+    const vida = p ? Math.max(0, Math.round(p.hp)) : 0;
+    R.classList.toggle("fraco", vivo && !!p && (p.down > 0 || p.dead || vida < p.maxHp * 0.4));
+    const t = !vivo || !p ? txt0 : "A PARTIDA CONTINUA · " + (p.dead ? "VOCÊ CAIU DE VEZ" : p.down > 0 ? "VOCÊ CAIU" : "VIDA " + vida);
+    if (sub.textContent !== t) sub.textContent = t;
+  }
+  b.onclick = () => {
+    if (S.mode !== "pause") return;
+    try { SFX.swap(); } catch (e) {}
+    if (ARM.ui.kits === 2) ARM.ui.kits = 0;
+    ARM.abrir("pause");
+    topo();
+  };
+  setInterval(() => { if (ARM.ui.on) topo(); }, 200);
+  // o menu e a loja abrem o mesmo armário: tira as marcas da pausa na hora
+  const abrir0 = ARM.abrir;
+  ARM.abrir = function () { const r = abrir0.apply(this, arguments); topo(); return r; };
+  // ESC, P e a bolinha do controle passam pelo VOLTAR da pausa: com o armário aberto, voltam para a pausa
+  const volta0 = $("bResume").onclick;
+  $("bResume").onclick = function () { if (naPausa()) return ARM.fechar(); return volta0.apply(this, arguments); };
+  // M (celular do jogo) não abre por baixo do armário
+  addEventListener("keydown", (e) => { if (naPausa() && (e.code === "KeyM" || e.code === "Tab")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+})();
 </script>
 </body>
 </html>
