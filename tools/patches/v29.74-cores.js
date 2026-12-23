@@ -3,7 +3,7 @@
 // mudancas.diff são as trocas no index: cada trecho é trocado pelo texto exato, que tem que aparecer uma vez só.
 // Uso: node tools/patches/v29.74-cores.js index.html [versão-nova]   (roda depois dos patches da v29.73)
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.74', DIR = path.join(__dirname, 'v29.74-cores');
+const F = process.argv[2], V = process.argv[3] || '29.76', DIR = path.join(__dirname, 'v29.74-cores');
 let s = fs.readFileSync(F, 'utf8');
 if (s.includes('const TINTA = ')) throw new Error('v29.74 já aplicado');
 const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('esperava 1 ocorrência (' + n + '): ' + a.slice(0, 200)); s = s.replace(a, () => b); };
