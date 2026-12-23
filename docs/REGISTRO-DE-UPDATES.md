@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.80 — 2026-12-23 — permissão separada só para o CRIADOR DE MAPAS
+- Quem: dono (thread "Liberar só criador de mapas para OGJAMENY")
+- Status: NO AR (PR #108, 23/12), publicado com ok do dono
+- O que mudou: o dono pode liberar o CRIADOR DE MAPAS para uma conta sem fazer dela admin. Quem recebe vê o botão no menu, o endereço com `?mapas` e MEUS MAPAS na sala online. ESTÚDIO, ESTÚDIO DE ARMAS, loja do dia e CRM continuam só para admin. Admin continua com tudo; para os outros jogadores nada muda.
+- Online: quem tem a permissão é anfitrião com um mapa dele e o convidado recebe o mapa como antes, sem precisar de permissão.
+- Arquivos principais: tools/patches/v29.80-criador-acesso.js; QA tools/qa/mapas.js [--celular] (jogador, criador e admin) e tools/qa/multi.js --criador (o anfitrião do teste agora não é admin); SQL testado em tests/integration/criador-mapas/run.sh; prints production/qa/evidence/criador-acesso-v29.80/
+- SQL: supabase/migrations/v29_80_criador_mapas.sql (tabela map_creators e função map_can_create) — APLICADO em 2026-12-23 com ok do dono (conferido: a conta liberada abre só o criador, admins continuam com tudo, RLS ligada, anon sem acesso)
+- Versão: QZ_VERSION 29.80, CACHE qz-v29.80
+- Pendências / cuidados: roda depois da v29.79. Dar e tirar acesso é por SQL, os comandos estão no começo da migração; o nome de quem recebe não entra no repositório. Quem perde o acesso deixa de ver o criador na próxima vez que abrir o jogo. Mapa do criador segue só no aparelho e não dá moeda, XP nem recorde. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular de verdade.
+
 ### v29.79 — 2026-12-23 — criador de mapas: sem música, cor em toda peça, grafites refeitos e 86 peças novas
 - Quem: dono (thread "Criar editor de mapas do zero")
 - Status: NO AR (PR #106, 22/12 22h35 de Brasília), publicado com ok do dono
