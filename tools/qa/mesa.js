@@ -34,7 +34,7 @@ const ok = (c, t) => { console.log((c ? 'ok     ' : 'FALHOU ') + t); if (!c) bad
       for (const q of m.doors) t('porta', q.x, 10, 44);
       for (const q of m.chaves || []) if (no(q.pe)) t('interruptor', q.x, 10, 24);
       if (m.criador) for (const q of m.stallSpots) if (no(q.y)) t('loja', q.x + 40, 40, 44);
-      if (HIST.CAP[m.id]) for (const q of Object.values(HIST.lugares(m))) if (no(q.y)) t('rádio/gerador', q.x, 16, 40);
+      if (HIST.CAP[m.id]) for (const q of window.MIS && MIS.usar(m) || Object.values(HIST.lugares(m))) if (no(q.y)) t('rádio/gerador', q.x, 16, 40);
     };
     for (let mi = 0; mi < 7; mi++) {
       const m = MAPS[mi], q = { id: m.id, salas: {}, xs: new Set(), erro: {}, nSalas: m.rooms.length, junto: 0, semLoja: 0 }, E = (k, v) => { (q.erro[k] = q.erro[k] || []).push(v); };

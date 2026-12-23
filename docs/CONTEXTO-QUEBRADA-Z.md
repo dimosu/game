@@ -41,4 +41,4 @@ Campanha com 7 mapas em 2.5D (Adega foi o piloto), 15 tipos de zumbi e chefes, a
 - PRs abertos: ver o topo do registro.
 - Acessórios do parceiro ainda não vão pela rede no online.
 - Lista do dono para mapas: portas/portões pagos, vegetação, física extra, ragdoll.
-- História da campanha: 25 ideias propostas, dono ainda escolhe.
+- História da campanha: os 7 capítulos têm missões (cap 1 no módulo HIST; caps 2 a 7 no MIS, dados em tools/patches/v29.94-capitulos/missoes.js).
