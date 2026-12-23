@@ -282,13 +282,14 @@ const FXP = (() => {
   function abriu(d, m, f) {
     const y = d.y - 38, x = d.x - f * 3, md = madeira(d), forte = m === 1 || m === 2;
     if (S.cam) S.cam.shake = Math.max(S.cam.shake, forte ? 4.5 : 1.5);
-    if (m === 0) { som(md ? "k_range" : "k_portao", d.x, 0.8); poeira(d.x, d.y, f); }
+    if (m === 0) { if (md) som("k_range", d.x, 0.8); poeira(d.x, d.y, f); }
     else if (m === 3) {
       for (const q of [-1, 1]) toca("faisca", d.x + q * 14, d.y - 68, { fps: 18, s: 0.5, atraso: 0.12 + (q > 0 ? 0.1 : 0) });
       poeira(d.x - 8, d.y, -1); poeira(d.x + 8, d.y, 1);
     } else {
-      som(m === 1 ? "k_pe" : "k_ombro", d.x, 1);
-      som(md ? "k_lasca" : "k_ferro", d.x, md ? 0.9 : 0.6, { delay: 0.03 });
+      // ferro: a pancada nova por baixo do som de sempre do portão e da porta que enrola (PORTA toca)
+      som(md ? "porta_madeira_chute" : m === 1 ? "porta_lata_chute" : "porta_lata_ombro", d.x, md ? 0.8 : 0.6, { cat: "pancada", max: 1 });
+      if (md) som("k_lasca", d.x, 0.7, { delay: 0.03 });
       toca("impacto", m === 1 ? x : d.x + f * 5, m === 1 ? y + 14 : y - 8, { fps: 28, s: 0.42 });
       if (md) toca("fumo", d.x + f * 12, d.y - 16, { fps: 20, s: 0.55, atraso: 0.04, chao: 1 });
       else for (let i = 0; i < 2; i++) toca("faisca", d.x + f * 4, y + 12 - i * 26, { fps: 20, s: 0.8, atraso: i * 0.05 });

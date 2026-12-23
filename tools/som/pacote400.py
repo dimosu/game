@@ -14,17 +14,11 @@ import sys
 SAI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "media", "sfx")
 # chave: (arquivos do pacote, segundos no máximo)
 LISTA = {
-    # portas
-    "k_pe": (["Combat and Gore/kick", "Weapons/harsh_thud"], .6),
-    "k_ombro": (["Combat and Gore/punch", "Materials/clothing_thud"], .7),
+    # portas (a pancada no ferro e na madeira vem do ComfyUI: tools/som/armas.py)
     "k_lasca": (["Materials/wood_small_drop", "Materials/bamboo_drop", "Materials/cardboard_drop"], .8),
     "k_tranca": (["Environment/lock_unlock", "Environment/lock_quick"], .9),
     "k_range": (["Environment/creaky_door_short", "Environment/door_open"], 1.6),
-    "k_encosta": (["Environment/door_close"], .9),
     "k_chaves": (["Items/keys_jingling"], .7),
-    "k_portao": (["Machines/industrial_door_open"], 1.2),
-    "k_ferro": (["Materials/metal_clang", "Machines/industrial_door_close"], 1),
-    "k_ergue": (["Machines/hydraulic_up"], 1.2),
     "k_trancada": (["Environment/lock_lock"], .9),
     # golpes e corpo
     "k_corta": (["Weapons/sword_light", "Weapons/sword_slice"], .7),
@@ -64,7 +58,7 @@ def main(pac):
             corta = f"aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,atrim=0:{seg},areverse,afade=d=0.04,areverse"
             ent = os.path.join(pac, a + ".wav")
             r = subprocess.run(["ffmpeg", "-hide_banner", "-i", ent, "-af", corta + ",volumedetect", "-f", "null", "-"], capture_output=True, text=True, check=True)
-            ganho = -1.5 - float(re.search(r"max_volume: (-?[\d.]+)", r.stderr)[1])
+            ganho = -4 - float(re.search(r"max_volume: (-?[\d.]+)", r.stderr)[1])
             sai = os.path.join(SAI, f"{k}_{i}.mp3")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ent, "-af", corta + f",volume={ganho:.1f}dB", "-ar", "44100", "-b:a", "64k", sai], check=True)
             tot += os.path.getsize(sai)

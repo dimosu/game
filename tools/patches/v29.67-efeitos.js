@@ -56,7 +56,7 @@ rep("      S.cam.shake = 3;\n      for (let i = 0; i < 20; i++) S.parts.push({ x
 rep("    const d = (M().doors || []).find((x) => x.id === id);\n    if (d) {\n      S.cam.shake", "    const d = (M().doors || []).find((x) => x.id === id);\n    if (d) {\n      FXP.portaRede(d);\n      S.cam.shake");
 rep("      f.ini = f.fim = f.bateu = 0;\n      return;\n    }\n", "      f.ini = f.fim = f.bateu = 0;\n      f.em = f.ladoP = 0;\n      f.modo = void 0;\n      return;\n    }\n    if (!f.ini && f.em > S.t && f.em < S.t + 1) return; // o personagem ainda está no gesto\n    const calma = f.modo !== 1 && f.modo !== 2;\n");
 rep("        f.lado = p && p.x > d.x ? -1 : 1;", "        f.lado = f.ladoP || (p && p.x > d.x ? -1 : 1);");
-rep("        f.v = 2;\n        som(st === \"door\" ? \"range\" : \"corre\", d);", "        f.v = calma ? 2 : 15; // chute e ombro escancaram\n        if (f.modo === void 0) som(st === \"door\" ? \"range\" : \"corre\", d);");
+rep("        f.v = 2;\n        som(st === \"door\" ? \"range\" : \"corre\", d);", "        f.v = calma ? 2 : 15; // chute e ombro escancaram\n        const portaoFerro = st !== \"door\";\n        if (f.modo === void 0 || portaoFerro) som(portaoFerro ? \"corre\" : \"range\", d);");
 rep("      f.v += ((1 - f.a) * C.k - f.v * C.amort) * dt;", "      f.v += ((1 - f.a) * C.k * (f.modo === 0 ? 0.4 : 1) - f.v * C.amort) * dt;");
 rep("      if (!f.ini) { f.ini = 1; som(\"enrola\", d); }\n      if (!f.fim) f.v = Math.min(C.max, f.v + C.acel * dt);", "      if (!f.ini) { f.ini = 1; som(\"enrola\", d); if (!calma) f.v = 170; }\n      if (!f.fim) f.v = Math.min(calma ? C.max : 280, f.v + C.acel * dt);");
 rep("  return { CFG, draw, boom };\n})();\n\n// ===== GIB", "  /** Marca como a porta vai abrir: modo (0 mão, 1 chute, 2 ombro, 3 erguer), lado e segundos até ceder. */\n  function abre(d, modo, lado, seg) { const f = fx(d); if (f.ini) return; f.modo = modo; f.ladoP = lado; f.em = S.t + seg; }\n  return { CFG, draw, boom, abre };\n})();\n\n// ===== GIB");
@@ -96,8 +96,8 @@ rep("  S.shopOpen = false;\n  equipLastBought();\n  UI.shopExit();", "  S.shopOp
 rep('    if (it.k === "trava") { SFX.deny(); return; }', '    if (it.k === "trava") { SFX.deny(); FXP.som("k_trancada", it.d.x, 1); return; }');
 rep('c.t === "alavanca" ? SFX.clang() : SFX.click ? SFX.click() : SFX.nail(); }', 'FXP.som(c.t === "alavanca" ? "k_alavanca" : c.t === "botao" ? "k_botao" : "k_liga", c.x, 1); if (c.t === "alavanca") SFX.clang(); }');
 rep("  SFX.whoosh(false);\n  for (let i = 0; i < 6; i++)", "  SFX.whoosh(false);\n  FXP.som(\"k_pulo\", p.x, 0.35);\n  for (let i = 0; i < 6; i++)");
-rep("  const LOGO = /^(passo_", "  const LOGO = /^(k_|passo_");
-rep('  // zumbi arrancando tábua da barricada\n', '  // portas: o som gravado por cima do sintetizado (que fica de reserva)\n  const porta0 = SFX.porta;\n  SFX.porta = function (k, pan) { const o = { pan, cat: "porta", max: 3 }; if (k === "enrola") porta0.call(SFX, k, pan); if (!play({ range: "k_range", corre: "k_portao", bate: "k_encosta", enrola: "k_ergue" }[k], Object.assign(o, { vol: k === "bate" ? 0.6 : 0.8, gap: 0.2 }))) porta0.call(SFX, k, pan); };\n  // zumbi arrancando tábua da barricada\n');
+rep("  const LOGO = /^(passo_", "  const LOGO = /^(k_|porta_|tiro_|arma_|passo_");
+rep('  // zumbi arrancando tábua da barricada\n', '  // portas: só a de madeira range com som gravado; portão de ferro e porta de aço ficam com o som de sempre\n  const porta0 = SFX.porta;\n  SFX.porta = function (k, pan) { if (k !== "range" || !play("k_range", { pan, cat: "porta", max: 3, vol: 0.8, gap: 0.2 })) porta0.call(SFX, k, pan); };\n  // zumbi arrancando tábua da barricada\n');
 
 rep("  function equip(k) {\n", "  function equip(k) {\n    if (window.SOM) SOM.play(\"k_veste\", { max: 1, vol: 0.8, rev: 0 });\n");
 // rede
@@ -107,22 +107,16 @@ rep('      case "mz": try {', '      case "fx": try { FXP.rede(m.d, pup(who)); }
 // créditos (a licença do pacote pede)
 rep('<p>Desenvolvimento e visuais: <b>Amplitude Lab</b></p>', '<p>Desenvolvimento e visuais: <b>Amplitude Lab</b></p>\n      <p>Efeitos em pixel: <b>Super Pixel Effects Gigapack</b>, Will Tice / unTied Games (untiedgames.com)</p>\n      <p>Sons de porta, golpe e bônus: <b>400 Sounds Pack</b>, Chequered Ink (CC0)</p>');
 
-// novidades: vídeo da atualização na tela inicial e no aviso de versão nova
-rep('  <button id="bFeed" class="yo">FEEDBACK</button>', '  <button id="bNov" class="yo hidden" type="button">NOVIDADES</button>\n  <button id="bFeed" class="yo">FEEDBACK</button>');
-rep('for (const id of ["bHelp", "bFeed", "ntBell"]) { const b = $q(id); if (b) TR.append(b); }', 'for (const id of ["bNov", "bHelp", "bFeed", "ntBell"]) { const b = $q(id); if (b) TR.append(b); }');
-rep('<button id="qzUpdGo">ATUALIZAR AGORA</button>', '<button id="qzUpdNov" class="hidden" type="button">VER NOVIDADES</button><button id="qzUpdGo">ATUALIZAR AGORA</button>');
-rep('    $("qzUpdGo").onclick = () => qzReload(m[1]);', '    $("qzUpdGo").onclick = () => qzReload(m[1]);\n    if (window.NOVI) NOVI.aviso(m[1]);');
-rep('      if (this.want !== k || document.hidden) return 0;', '      if (this.want !== k || document.hidden || this.cala) return 0;');
-rep('    duck(v, sec) {', '    // música calada enquanto o vídeo de novidades toca\n    calaMusica(v) { MUS.cala = !!v; MUS.apply(); },\n    volGeral: () => MIX.g,\n    duck(v, sec) {');
-{
-  const i = s.lastIndexOf('</body>'), j = s.lastIndexOf('</head>', i);
-  if (i < 0 || j < 0) throw new Error('fim do index não achado');
-  s = s.slice(0, j) + '<style>\n' + fs.readFileSync(path.join(DIR, 'novidades.css'), 'utf8') + '</style>\n' + s.slice(j, i) + fs.readFileSync(path.join(DIR, 'novidades.js'), 'utf8') + s.slice(i);
-}
+// armas: tiro, recarga e cápsula gravados (media/sfx/tiro_*, arma_*) entram no lugar dos feitos por código, que ficam de reserva
+rep('      BUF = R;\n      ready = 1;', '      BUF = Object.assign(R, BANCO);\n      ready = 1;');
+rep('    duck(v, sec) {', '    /** Troca um som do banco (ex.: "shot_rifle") por gravações. */\n    banco(k, L) { BANCO[k] = L; if (BUF) BUF[k] = L; },\n    duck(v, sec) {');
+rep('  const PROF = {\n', '  const BANCO = {};\n  const PROF = {\n');
+rep('.then(() => { if (--left === 0 && L.length) SOM.buf[k] = L; });', '.then(() => { if (--left === 0 && L.length) { SOM.buf[k] = L; const b = k.indexOf("tiro_") === 0 ? "shot_" + k.slice(5) : ARMA[k]; if (b) SFX.banco(b, L); } });');
+rep('  function load(k) {\n    if (!SOM.idx', '  const ARMA = { arma_pente_sai: "magOut", arma_pente_entra: "magIn", arma_ferrolho: "rack", arma_cartucho: "shell", arma_bomba: "pump", arma_seca: "dry", arma_capsula: "casing" };\n  function load(k) {\n    if (!SOM.idx')
 
 const m = s.match(/QZ_VERSION='([\d.]+)'/);
 s = s.split("QZ_VERSION='" + m[1] + "'").join("QZ_VERSION='" + V + "'");
-s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Efeitos e sons novos, e portas no chute, no ombro ou na mão'");
+s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Efeitos novos, som de arma novo e portas no chute, no ombro ou na mão'");
 fs.writeFileSync(F, s);
 const sw = path.join(path.dirname(F), 'sw.js');
 if (fs.existsSync(sw)) fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const CACHE = "qz-v[\d.]+";/, 'const CACHE = "qz-v' + V + '";'));
