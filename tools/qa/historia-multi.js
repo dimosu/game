@@ -19,6 +19,9 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   ok(sa.vis && /CAMPANHA/.test(sa.sel) && sa.inf, 'sala do anfitrião: MODO com CAMPANHA escolhida e INFINITO trancado ' + JSON.stringify(sa));
   await B.waitForFunction(() => /CAMPANHA/.test($('hiSala').textContent), null, { timeout: 6000 }).catch(() => {});
   ok(await B.evaluate(() => /CAMPANHA \xB7 CAP\. 1/.test($('hiSala').textContent)), 'sala do convidado mostra o modo que o anfitrião escolheu');
+  // corrida: o convidado soube da partida pela atualização da sala antes do "go" (sem hm/hd)
+  const rc = await B.evaluate(() => { HIST.sala({ map: 'adega', seed: 1, camp: 0, gen: 1 }); const r = HIST.netRun && HIST.netRun.modo; HIST.sala(null); return r; });
+  ok(rc === 'camp', 'convidado que entra pela sala antes do "go" também fica na campanha (' + rc + ')');
   await foto(A, '1-sala'); await foto(B, '1-sala');
   // ---------- começa: quadrinho nos dois, o anfitrião passa ----------
   await B.click('#lbGo');
