@@ -172,7 +172,7 @@
   /** O jogo guarda cada peça desenhada; a memória dele só esvazia quando chega mídia nova. */
   N.limpa = () => { const g = GRA.ok; GRA.ok = !g; MAPA.recorta("noir-limpa", 4, 4, 1, 1, () => {}); GRA.ok = g; MAPA.recorta("noir-limpa", 4, 4, 1, 1, () => {}); };
   bt.onclick = () => { N.liga(!N.on); bt.blur(); }; document.body.appendChild(bt);
-  addEventListener("keydown", (e) => { if (e.code === "KeyN" && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || "")) N.liga(!N.on); });
+  window.noirTecla = () => N.liga(!N.on); // quem escuta a tecla N é o index.html, antes do criador, que segura as teclas dele
   // o céu pintado já tem nuvens: as animadas, de desenho chapado, não entram por cima
   const nuv0 = FXV.cloudSpr, vazio = document.createElement("canvas"); vazio.width = vazio.height = 8; FXV.cloudSpr = function () { const q = nuv0.apply(this, arguments); return N.on ? Array.isArray(q) ? q.map(() => vazio) : vazio : q; };
   N.liga(true); N.pronto = { remaster: n, novas: cat.pecas.filter((q) => q.nova).length, armas: ARMAS.length, comodos: SALAS.length, paredes: Object.keys(PAR).length, saidas: Object.keys(SAI_N).length, mapas: N.MAPAS.length }; console.log("noir pronto", JSON.stringify(N.pronto));

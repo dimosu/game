@@ -21,7 +21,7 @@ fetch("/index.html").then((r) => r.text()).then((t) => {
   poe("      c.append(h(\"h4\", \"\", \"COMEÇAR DE UM MAPA DO JOGO\"));\n", "      if (window.NOIR && NOIR.MAPAS && NOIR.MAPAS.length) { c.append(h(\"h4\", \"\", \"COMEÇAR DE UM MAPA NOIR\")); const gn = h(\"div\", \"mzLinha\"); for (const v of NOIR.MAPAS) gn.append(botao(v.nome, () => { fechaJ(); if (carrega(v.copia(), 1)) diz(v.nome + \" noir aberto para editar.\"); }, \"go\")); c.append(gn); }\n      c.append(h(\"h4\", \"\", \"COMEÇAR DE UM MAPA DO JOGO\"));\n");
   const i = t.lastIndexOf("</body>"), s = '<script src="/prototypes/noir-assets/noir.js"><\/script><script src="/prototypes/noir-assets/demo.js"><\/script>';
   t = i > 0 ? t.slice(0, i) + s + t.slice(i) : t + s;
-  t = t.replace(/<head>/i, '<head><base href="/">');
+  t = t.replace(/<head>/i, '<head><base href="/"><script>addEventListener("keydown",function(e){if(e.code==="KeyN"&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&window.noirTecla&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))noirTecla()},true)<\/script>');
   document.open(); document.write(t); document.close();
 });
 </script></body></html>
