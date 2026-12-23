@@ -25,17 +25,27 @@
 
 ## Entradas (mais nova primeiro)
 
-### v29.66 — 2026-12-22 — cinco granadas novas com a arte do dono e skins no ARMÁRIO
+### v29.70 — 2026-12-22 — cinco granadas novas com a arte do dono e skins no ARMÁRIO
 - Quem: dono (thread "Adicionar granadas novas e skins")
-- Status: ABERTO (PR #101, branch claude/project-thread-pmyflj), esperando ok do dono e o SQL
+- Status: NO AR (PR #101, 22/12), publicado com ok do dono
 - O que mudou: **vale para todos os jogadores:** a GRANADA e o MOLOTOV antigos saíram e entraram cinco, com a arte que o dono mandou. ABACAXI (R$ 600, mesmos números da antiga), MOLOTOV (R$ 500, igual ao antigo), QUICANTE (R$ 800, pula e explode ao tocar no zumbi), TÉRMICA (R$ 1.500, gruda no zumbi ou no chão e queima 7 s) e CACHO (R$ 1.800, explode e solta 6 bombinhas). O HUD só mostra as que o jogador tem.
 - ARMÁRIO: aba GRANADAS, cada uma com 5 skins e mais o kit SÃO JOÃO (30 skins). 300, 600 ou 1.200 moedas; kit 1.000. Lendária deixa rastro colorido.
 - Controles: G, botão JOGAR ou L1 joga; H, tocar na fileira de granadas ou segurar L1 troca de tipo. **O L1 agora joga ao soltar**, não ao apertar.
 - Online: o parceiro vê a granada certa, com a skin de quem jogou, voando e estourando no mesmo lugar; o dano conta uma vez só.
 - Arquivos principais: tools/patches/v29.66-granadas.js + tools/patches/v29.66-granadas/ (GRAN); tools/granadas/ (folha do dono, granadas.json e gerar.py, que faz o atlas e o SQL); QA tools/qa/granadas.js <saida> [index.html] [--so=pc|celular], tools/qa/granadas-multi.js [--relay], tests/integration/granadas/run.sh; prints production/qa/evidence/granadas-v29.66/
-- SQL: supabase/migrations/v29_66_granadas.sql — PENDENTE (quem aplica: dono). Só preços e o kit. **Aplicar antes de mesclar**, senão a compra das skins dá erro.
-- Versão: QZ_VERSION 29.66, CACHE qz-v29.66 (29.67 é o PR #100)
-- Pendências / cuidados: roda depois do v29.65-adega.js. Tipos em `NADES`; granada entra em ARM.meta.classes, GUNS e ARM.cut como se fosse arma, então quem percorre essas listas pode precisar pular os ids de NADES. Mensagem nova na rede "gr" (t = jogou, a = térmica acendeu, x = estourou). `S.fires[].fx` = fogo só de desenho, não machuca. Parceiro com versão antiga não vê as granadas. A mesa de upgrade no tools/qa/hub-armas.js falhava na main desde a v29.59 (o 1º aperto só inspeciona): teste corrigido. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular, controle nem em dois aparelhos de verdade.
+- SQL: supabase/migrations/v29_66_granadas.sql — APLICADO em 2026-12-22 com ok do dono (30 preços e o kit conferidos no banco)
+- Versão: QZ_VERSION 29.70, CACHE qz-v29.70 (feita como v29.66; renumerada porque a v29.69 entrou antes. Os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do v29.69-deus-loja.js, com o número como 2º argumento: `node tools/patches/v29.66-granadas.js index.html 29.70`. Tipos em `NADES`; granada entra em ARM.meta.classes, GUNS e ARM.cut como se fosse arma, então quem percorre essas listas pode precisar pular os ids de NADES. Mensagem nova na rede "gr" (t = jogou, a = térmica acendeu, x = estourou). `S.fires[].fx` = fogo só de desenho, não machuca. Parceiro com versão antiga não vê as granadas. A mesa de upgrade no tools/qa/hub-armas.js falhava na main desde a v29.59 (o 1º aperto só inspeciona): teste corrigido. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular, controle nem em dois aparelhos de verdade.
+
+### v29.69 — 2026-12-22 — VAI FALAR COM DEUS igual às outras armas (loja e desenho)
+- Quem: dono (thread "Corrigir VAI FALAR COM DEUS na loja")
+- Status: NO AR (PR #102, 22/12), publicado com ok do dono
+- O que mudou: na LOJA DA QUEBRADA a arma fica apagada e com o preço vermelho enquanto falta dinheiro, como as outras (antes ficava acesa sempre). Desenho refeito no traço da folha de armas: mesmas cores, sem contorno preto, mesmo comprimento das outras pesadas. Vale na loja, na mão, no HUD e no parceiro online. O cano continua girando e avermelhando.
+- Só visual: preço, dano, giro, calor, munição e sons da v29.48 (do amigo) não mudam.
+- Arquivos principais: tools/patches/v29.69-deus-loja.js + tools/patches/v29.69-deus-loja/sprite.js; QA tools/qa/deus-loja.js e checagem nova em tools/qa/multi.js; prints production/qa/evidence/deus-loja-v29.69/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.69, CACHE qz-v29.69 (29.66 granadas, 29.67 efeitos e 29.68 estúdio de armas são de outras threads do dono; se a ordem de publicação mudar, renumerar)
+- Pendências / cuidados: troca o bloco do sprite dentro do módulo DEUS (roda em qualquer ordem com 29.66 a 29.68, depois do v29.48). shopState pode devolver `semGrana: 1` junto com `dis` para o cartão apagar mesmo com o botão travado. O giro e o calor do cano do parceiro não vão pela rede (já era assim). tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
 
 ### v29.65 — 2026-12-22 — ADEGA DO MARCÃO nova: a primeira fase agora é o mapa que o dono fez no criador
 - Quem: dono (thread "Trocar Adega do Marcão na campanha")
