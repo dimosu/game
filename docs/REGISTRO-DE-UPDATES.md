@@ -27,13 +27,34 @@
 
 ### v29.95 — 2026-12-23 — letras e números novos e troca de rodada pintada de spray
 - Quem: dono (thread "Refazer as fontes ilegíveis do jogo")
-- Status: ABERTO (PR #NN, branch claude/project-thread-lsxzvr)
+- Status: ABERTO (PR #123, branch claude/project-thread-lsxzvr)
 - O que mudou: **vale para todos os jogadores:** a letra gótica saiu do jogo (entrada da onda, porta da loja, avisos, LOJA, horário da partida, fim de jogo) e entrou uma letra de pixel própria, grossa, com todos os acentos. O 8 do dinheiro, da vida e da munição parecia G: os números foram refeitos no HUD, nos preços, nos botões e nos textos. A entrada da onda virou uma pincelada com letra de spray escorrendo e uma fita amarela com o aviso; a porta de aço da loja ganhou o mesmo spray, faixa de perigo e ferrugem.
 - Online: os dois veem o mesmo letreiro (sai da rodada que o anfitrião já manda); nada novo vai pela rede.
 - Arquivos principais: tools/patches/v29.95-fontes.js + tools/patches/v29.95-fontes/ (letra.js = window.LETRA, letra.css, glifos.json); tools/fontes/glifos.py (desenho das letras) e gerar.py -> media/fontes/*.ttf; QA tools/qa/fontes.js <saida> e checagem nova em tools/qa/multi.js; prints production/qa/evidence/fontes-v29.95/
 - SQL: nenhum
 - Versão: QZ_VERSION 29.95, CACHE qz-v29.95 (29.93 é o PR #120, mesa de upgrade; 29.94 fica para o PR #121)
-- Pendências / cuidados: roda depois da v29.92. Para mudar uma letra: editar glifos.py, rodar gerar.py e o patch. --fg = letreiro (só caixa alta; minúscula sai maiúscula) e --fo = números do HUD. Os algarismos da Yoster e da Pixelzone são trocados por unicode-range, então quem escreve com elas já ganha o número novo; o da Pixelzone é 1 px mais largo. A Oxygene (licença não comercial) e a GothicByte foram apagadas de media/a. UI.toast agora escapa HTML. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular de verdade.
+- Pendências / cuidados: roda depois da v29.93. Para mudar uma letra: editar glifos.py, rodar gerar.py e o patch. --fg = letreiro (só caixa alta; minúscula sai maiúscula) e --fo = números do HUD. Os algarismos da Yoster e da Pixelzone são trocados por unicode-range, então quem escreve com elas já ganha o número novo; o da Pixelzone é 1 px mais largo. A Oxygene (licença não comercial) e a GothicByte foram apagadas de media/a. UI.toast agora escapa HTML. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular de verdade.
+
+### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
+- Quem: dono (thread "Separar mesa de upgrade da loja")
+- Status: NO AR (PR #120, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** a MESA DE UPGRADE não aparece mais na frente de saída de zumbi, perk, geladeira, arma da parede, loja, porta, interruptor, rádio, antena ou gerador, e o botão de usar dela não se cruza com o de nenhum deles. Na v29.86 ela ignorava as passagens de beco: em LAJE, CRISTO, COPA e LAPA caía na frente de uma em 37% a 65% dos sorteios.
+- Criador de mapas: mesa marcada em cima de uma dessas coisas avisa na conferência, e na partida o jogo sorteia outro lugar para ela.
+- Online: nada novo na rede; os dois continuam vendo a mesa no mesmo lugar.
+- Arquivos principais: tools/patches/v29.93-mesa-livre.js; QA tools/qa/mesa.js <saida> [--celular] (7 mapas x 150 sorteios + mapa novo); prints production/qa/evidence/mesa-livre-v29.93/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.93, CACHE qz-v29.93 (29.92 é dos zumbis no online)
+- Pendências / cuidados: roda depois da v29.92. A regra é `usaveis(m, y)` + `mesaFolga`, lida do mapa montado, então vale sozinha em mapa novo, sem marcar lugar; **coisa nova de usar no mapa: acrescentar em `usaveis`**. Deixar chão livre: a mesa precisa de uns 140 px entre duas coisas; o CRISTO de hoje só tem isso em 2 dos 6 cômodos. Se um mapa não tiver nenhum lugar livre, ela vai para o ponto mais afastado. A geladeira sorteada continua com a regra dela. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
+### 2026-12-23 — passe de skins para contas escolhidas pelo dono (sem versão de jogo)
+- Quem: dono (thread "Liberar todas as skins para três contas")
+- Status: NO AR (PR #118, 23/12), mesclado com ok do dono; já valia no servidor antes, o PR só guarda o SQL, o teste e o registro
+- O que mudou: contas na lista skin_vip têm todas as skins (roupa, arma e granada), inclusive as que forem lançadas depois. Três contas liberadas pelo dono. Para os outros jogadores nada muda. Não dá Z-Coin, moedas, nível, passe premium nem admin.
+- Online: as skins entram em items_owned, então o parceiro vê como qualquer skin comprada; nada novo vai pela rede.
+- Arquivos principais: supabase/migrations/passe_skins.sql; teste tests/integration/passe-skins/run.sh
+- SQL: supabase/migrations/passe_skins.sql — APLICADO em 2026-12-23 a pedido do dono (conferido: as três contas têm as 614 skins do jogo e as 4 do estúdio; jogador não lê nem escreve na lista)
+- Versão: não muda
+- Pendências / cuidados: gatilho skin_vip_sync em coin_prices, shop_items, pass_rewards, studio_items e arm_skins entrega a skin nova sozinho. Roupa que só existe no index.html (de nível ou de fase, sem preço no servidor) precisa ser inserida em skin_extras. Dar e tirar acesso é por SQL, comandos no começo do arquivo; os nomes não entram no repositório.
 
 ### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
 - Quem: dono (thread "Corrigir zumbis sumindo no online")

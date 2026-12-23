@@ -16187,10 +16187,10 @@ function freeFloorSlots(m, room, larg = BOX_W, evita = [], soFrente = 0) {
   const r = m.rooms[room], occ = [[r.x0, r.x0 + 24], [r.x1 - 30, r.x1]].concat(evita);
   for (const p of m.perks) if (p.y === G0) occ.push([p.x - 8, p.x + 36]);
   for (const b of m.barricades) if (b.y === G0 && b.dir === 0) occ.push([b.x - 22, b.x + 22]);
-  for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 96]);
-  if (r.stall != null) occ.push([r.stall - 14, r.stall + 96]);
+  if (!soFrente || m.criador) for (const s of m.stallSpots) occ.push([s.x - 14, s.x + 96]);
+  if (r.stall != null && (!soFrente || m.criador)) occ.push([r.stall - 14, r.stall + 96]);
   if (soFrente) for (const f of m.frentes || []) if (f.h > 64 && f.o.pf > 3 && f.x > r.x0 && f.x < r.x1) occ.push([f.x - f.w / 2 - 6, f.x + f.w / 2 + 6]); // peça alta do criador na frente do personagem esconderia a mesa; a baixa só conta em tapa()
-  if (m.mesaFixo && m.mesa.y === G0) occ.push([m.mesa.x - 6, m.mesa.x + MESA_W + 6]);
+  if (m.mesaFixo && m.mesa.y === G0) occ.push([m.mesa.x - 20, m.mesa.x + MESA_W + 20]);
   if (window.HIST) for (const q of Object.values(HIST.lugares(m))) if (q.y === G0) occ.push([q.x - 30, q.x + 30]);
   for (const f of m.inkFrente || []) if (f.w) occ.push([f.x - f.w / 2 - 8, f.x + f.w / 2 + 8]);
   for (const d of m.dynp) if (d.y >= G0 - 2) occ.push([d.x - 6, d.x + 24]);
@@ -16235,19 +16235,54 @@ function rollMatch() {
   }
   sorteiaMesa(m);
 }
-/** Mesa de upgrade: uma por mapa. Fica onde o autor marcou ou num lugar sorteado pela semente da partida, longe da geladeira. */
+/** Tudo que o jogador usa ou por onde zumbi entra no piso de altura y: [{ x: meio, w: meia largura do desenho, a: alcance do botão, n: nome }]. */
+function usaveis(m, y) {
+  const L = [], no = (v) => Math.abs(v - y) < 10, poe = (x, w, a, n) => L.push({ x, w, a, n });
+  for (const o of m.openings || []) if (o.kind !== "escada" && (no(o.y + o.h) || o.y < y && o.y + o.h > y - 80)) poe(o.x + o.w / 2, o.w / 2 + 8, 34, "uma saída de zumbi");
+  for (const q of m.spawns) { const b = q.b != null && m.barricades[q.b]; if (no(q.y)) poe(b ? b.x + b.dir * 24 : q.x, 28, 34, "uma saída de zumbi"); }
+  for (const p of m.perks) if (no(p.y)) poe(p.x + 14, 18, 30, "um perk");
+  for (const b of m.buys) if (no(b.y) || b.cy < y && b.cy > y - 150) { const G = GUNSPR[b.w] || GUNS[b.w]; poe(b.x, G.w * (G.w > 28 ? 1 : 2) / 2 + 8, 26, "uma arma da parede"); }
+  if (m.criador) for (const q of m.stallSpots || []) if (no(q.y == null ? G0 : q.y)) poe(q.x + 40, 44, 44, "um lugar da loja");
+  for (const d of m.doors) if (no(d.y == null ? G0 : d.y)) poe(d.x, 14, 44, "uma porta");
+  for (const c of m.chaves || []) if (no(c.pe)) poe(c.x, 10, 24, "um interruptor");
+  if (m.box && no(m.box.y) && (m.boxFixo || S.boxRoom != null)) poe(m.box.x + BOX_W / 2, BOX_W / 2, 30, "a geladeira");
+  if (window.HIST && HIST.CAP[m.id]) for (const q of Object.values(HIST.lugares(m))) if (no(q.y)) poe(q.x, 18, 40, "uma peça da história");
+  return L;
+}
+/** Espaço que sobra entre a mesa em x e a coisa mais perto dela (negativo = na frente). botao = 1: os dois botões de usar também não se cruzam. */
+function mesaFolga(L, x, botao) {
+  let f = 1e9, n = "";
+  for (const q of L) { const d = Math.abs(x + MESA_W / 2 - q.x) - Math.max(MESA_W / 2 + q.w + 8, botao ? 34 + q.a : 0); if (d < f) { f = d; n = q.n; } }
+  return { f, n };
+}
+/** Mesa de upgrade: uma por mapa. Fica onde o autor marcou ou num lugar sorteado pela semente da partida, nunca na frente de outra coisa. */
 function sorteiaMesa(m) {
-  if (m.mesaFixo) return;
-  const R = RNG((S.matchSeed ^ 0x6d657361) >>> 0), gel = m.box.y === G0 ? [[m.box.x - 10, m.box.x + BOX_W + 10]] : [];
+  // lugar marcado em cima de outra coisa não vale: aí o jogo sorteia
+  if (m.mesaFixo && mesaFolga(usaveis(m, m.mesa.y), m.mesa.x).f >= 0) return;
+  m.mesaFixo = 0; m.mesa = null;
+  const R = RNG((S.matchSeed ^ 0x6d657361) >>> 0), usa = usaveis(m, G0), gel = m.box.y === G0 ? [[m.box.x - 10, m.box.x + BOX_W + 10]] : [];
   // quanto a mesa taparia dos móveis do fundo: em cada cômodo valem os lugares que tapam menos
   const cobre = (x, a, b) => Math.max(0, Math.min(b, x + MESA_W) - Math.max(a, x));
   const tapa = (x) => (m.foot || []).reduce((n, f) => n + cobre(x, f[0], f[1]), 0) + (m.frentes || []).reduce((n, f) => n + (f.h > 24 && f.o.pf > 3 ? cobre(x, f.x - f.w / 2, f.x + f.w / 2) : 0), 0);
   const L = m.rooms.map((r) => {
-    const xs = freeFloorSlots(m, r.i, MESA_W, gel, 1).filter((x) => boxReachable(m, r.i, x, MESA_W)), min = Math.min(...xs.map(tapa));
+    let xs = freeFloorSlots(m, r.i, MESA_W, gel, 1).filter((x) => boxReachable(m, r.i, x, MESA_W) && mesaFolga(usa, x).f >= 0);
+    const lon = xs.filter((x) => mesaFolga(usa, x, 1).f >= 0); // de preferência sem cruzar os botões
+    if (lon.length) xs = lon;
+    const min = Math.min(...xs.map(tapa));
     return { i: r.i, xs: xs.filter((x) => tapa(x) <= min + 20) };
   }).filter((q) => q.xs.length);
   const outra = L.filter((q) => q.i !== S.boxRoom), q = L.length ? R.p(outra.length > 2 ? outra : L) : null;
-  m.mesa = q ? { x: q.xs[R.i(0, q.xs.length - 1)], y: G0, room: q.i } : { x: Math.round(m.start[0] + 60), y: G0, room: roomIdx(m, m.start[0]) };
+  m.mesa = q ? { x: q.xs[R.i(0, q.xs.length - 1)], y: G0, room: q.i } : mesaApertada(m, usa);
+}
+/** Mapa sem lugar bom: o ponto do chão mais longe de tudo, mesmo tapando móvel. */
+function mesaApertada(m, usa) {
+  let b = null, bf = -1e9;
+  for (const r of m.rooms) for (let x = r.x0 + 12; x + MESA_W < r.x1 - 8; x += 4) {
+    if (!boxReachable(m, r.i, x, MESA_W)) continue;
+    const f = mesaFolga(usa, x).f;
+    if (f > bf) { bf = f; b = { x, y: G0, room: r.i }; }
+  }
+  return b || { x: Math.round(m.start[0] + 60), y: G0, room: roomIdx(m, m.start[0]) };
 }
 function boxReachable(m, ri, x, larg = BOX_W) {
   const r = m.rooms[ri];
@@ -45858,7 +45893,8 @@ const MAPA = window.MAPA = (() => {
       });
     });
     if (!m.boxFixo && !m.rooms.some((r) => freeFloorSlots(m, r.i).length)) E(-1, -1, "Não sobrou chão livre para a geladeira. Tire móveis ou marque o lugar dela.");
-    if (!m.mesaFixo && !m.rooms.some((r) => freeFloorSlots(m, r.i, MESA_W, m.boxFixo && m.box.y === G0 ? [[m.box.x - 10, m.box.x + BOX_W + 10]] : [], 1).length)) E(-1, -1, "Não sobrou chão livre para a mesa de upgrade. Tire móveis ou marque o lugar dela.");
+    if (m.mesaFixo) { const g = m.box; if (!m.boxFixo) m.box = null; const q = mesaFolga(usaveis(m, m.mesa.y), m.mesa.x); m.box = g; if (q.f < 0) A(m.mesa.room, j.salas[m.mesa.room].itens.findIndex((o) => o.k === "mesa"), j.salas[m.mesa.room].nome + ": a mesa de upgrade está na frente ou colada em " + q.n + ". Na partida o jogo vai pôr ela em outro lugar."); }
+    if (!m.mesaFixo && !m.rooms.some((r) => freeFloorSlots(m, r.i, MESA_W, m.boxFixo && m.box.y === G0 ? [[m.box.x - 10, m.box.x + BOX_W + 10]] : [], 1).some((x) => mesaFolga(usaveis(m, G0).filter((q) => m.boxFixo || q.n !== "a geladeira"), x).f >= 0))) E(-1, -1, "Não sobrou chão livre para a mesa de upgrade. Tire móveis ou marque o lugar dela.");
     if (!m.stallSpots.length && !m.rooms.some((r) => stallSlots(m, r.i, 0).length)) E(-1, -1, "Não sobrou chão livre para a loja. Tire móveis de algum cômodo.");
     if (JSON.stringify(j).length > LIM.json) E(-1, -1, "O arquivo ficou grande demais. Tire alguns enfeites.");
     return out;
