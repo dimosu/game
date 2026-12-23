@@ -27,13 +27,22 @@
 
 ### 2026-12-23 — passe de skins para contas escolhidas pelo dono (sem versão de jogo)
 - Quem: dono (thread "Liberar todas as skins para três contas")
-- Status: JÁ VALE no servidor desde 23/12; este PR só guarda o SQL, o teste e o registro
+- Status: NO AR (PR #118, 23/12), mesclado com ok do dono; já valia no servidor antes, o PR só guarda o SQL, o teste e o registro
 - O que mudou: contas na lista skin_vip têm todas as skins (roupa, arma e granada), inclusive as que forem lançadas depois. Três contas liberadas pelo dono. Para os outros jogadores nada muda. Não dá Z-Coin, moedas, nível, passe premium nem admin.
 - Online: as skins entram em items_owned, então o parceiro vê como qualquer skin comprada; nada novo vai pela rede.
 - Arquivos principais: supabase/migrations/passe_skins.sql; teste tests/integration/passe-skins/run.sh
 - SQL: supabase/migrations/passe_skins.sql — APLICADO em 2026-12-23 a pedido do dono (conferido: as três contas têm as 614 skins do jogo e as 4 do estúdio; jogador não lê nem escreve na lista)
 - Versão: não muda
 - Pendências / cuidados: gatilho skin_vip_sync em coin_prices, shop_items, pass_rewards, studio_items e arm_skins entrega a skin nova sozinho. Roupa que só existe no index.html (de nível ou de fase, sem preço no servidor) precisa ser inserida em skin_extras. Dar e tirar acesso é por SQL, comandos no começo do arquivo; os nomes não entram no repositório.
+
+### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
+- Quem: dono (thread "Corrigir zumbis sumindo no online")
+- Status: NO AR (PR #119, 23/12), publicado com ok do dono
+- O que mudou: **vale para todas as partidas online:** com os jogadores longe um do outro, os zumbis perto dos amigos sumiam e voltavam perto do anfitrião, e quase toda a horda nascia perto dele (90% no teste). Agora os zumbis se dividem por pessoa (2 separados = metade para cada; 1 sozinho e 2 juntos = um terço e dois terços), zumbi que está na tela de alguém nunca é reposicionado, e o que se perde fora da tela de todos volta perto de quem ele caça. O total de zumbis da onda não muda. Sozinho e com bots nada muda.
+- Arquivos principais: tools/patches/v29.92-horda-dividida.js (módulo TROPA); QA `tools/qa/multi.js <saida> --longe [--three]` (--three também é novo no multi.js); prints production/qa/evidence/horda-dividida-v29.92/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.92, CACHE qz-v29.92 (29.91 é o PR #117)
+- Pendências / cuidados: roda depois do patch da v29.90. Quem criar regra nova de nascer ou tirar zumbi deve usar TROPA.foco() (quem recebe) e telaDeAlguem(x, y) (alguém está vendo?), não S.player e onScreen. A mensagem "P" do convidado leva "v" = [câmera, largura da tela]; com convidado em versão antiga vale uma tela em volta dele. ZDYN ganhou "bar" no fim da lista: campo novo ali vai sempre no fim (e cabe só mais um, a máscara tem 32 bits). O chefe continua nascendo perto do anfitrião. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em aparelhos de verdade.
 
 ### v29.91 — 2026-12-23 — botão de fechar o jogo no app de PC
 - Quem: dono (thread "Criar launcher do jogo para PC")
