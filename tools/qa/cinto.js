@@ -1,4 +1,4 @@
-// v29.96: o corpo não vem com cinto e os acessórios de CINTURA continuam iguais.
+// v29.97: o corpo não vem com cinto e os acessórios de CINTURA continuam iguais.
 // Uso: node tools/qa/cinto.js <pasta-saida> [index.html] [index-antigo.html]
 // Com o arquivo antigo: compara pixel a pixel os acessórios de cintura e monta a folha antes/depois.
 const { chromium } = require('playwright');
