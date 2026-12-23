@@ -34,6 +34,47 @@
 - Versão: não muda (QZ_VERSION e CACHE iguais aos da main, v29.96)
 - Pendências / cuidados: primeira leva. Faltam muros e grades em módulos, os 7 mapas recriados e o resto das peças. Mapa com peça `nr-` ou `nz-` só abre neste protótipo. O protótipo troca trechos do index.html em memória: se um patch mudar esses trechos, o console avisa "noir: trecho não achado". Não testado em celular, Firefox, Safari, app de PC nem online.
 
+### v30.00 — 2026-12-23 — capítulos 2 a 7 da campanha refeitos: mapas, missões, quadrinhos, rádio e cenas
+- Quem: dono (thread "Refazer mapas 2 a 7 da campanha")
+- Status: NO AR (PR #129, 23/12), publicado com ok do dono (liberou publicar direto)
+- O que mudou: **vale para todos os jogadores:** LAVA-RÁPIDO, QUADRA, LAJE, CRISTO, COPACABANA e LAPA são mapas novos no jeito da Adega (5 cômodos, coisas na frente do personagem, 3 lojas ou mais e os 9 perks). Cada capítulo tem quadrinho de abertura, falas no walkie-talkie, dica embaixo do objetivo, missões próprias e cena final. **Cap 2:** soltar o vigia, levar 3 peças do motor, defender o carro no elevador e empurrar até o portão. **Cap 3:** ligar os refletores (deixam a horda lenta), segurar o meio de campo, pegar a chave do CAMISA 10 e soltar a Luana. **Cap 4:** levar os cabos, defender o paredão enquanto os moradores fogem e segurar a porta da Dona Neném. **Cap 5:** achar o sinal com a antena, rádio militar, 3 pontos de sinal e 2 bloqueadores. **Cap 6:** a maré sobe e desce; cavar os destroços, proteger a caixa-preta e seguir o rastro. **Cap 7:** ligar e defender o bonde, enfrentar o mensageiro e escolher o que fazer com ele. Alavancas que machucam ou param a horda: DUCHA, GRAVE, SINO e BONDE.
+- No modo infinito os 6 mapas também são os novos, sem as missões. Recorde e fase vencida continuam valendo.
+- Online: tudo aparece para os dois e qualquer um faz qualquer missão; só o anfitrião passa o quadrinho e escolhe o final.
+- Arquivos principais: tools/patches/v29.94-capitulos.js + tools/patches/v29.94-capitulos/ (missao.js = MIS, o motor; missoes.js = CAPS, textos e missões; mapas.js e gerar.js fazem mapas/*.json); QA tools/qa/capitulos.js <saida> [--celular] [--so=id] e tools/qa/capitulos-multi.js <saida> --so=id; prints production/qa/evidence/capitulos-v30.00/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.00, CACHE qz-v30.00 (feita como v29.94; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do patch da v29.99 (`node tools/patches/v29.94-capitulos.js index.html 30.00`). Mudar fala, missão ou lugar = missoes.js; mudar mapa = mapas.js e rodar gerar.js. Na rede vai na mensagem "hi" (s = ["mx", estado], u = "p<i>", "car" ou "arm", e = escolha, c = cena). MIS.usar(m) diz os lugares de usar da missão e a mesa de upgrade foge deles. Na Lapa a mesa só cabe em 2 dos 5 cômodos. As peças da missão são desenho em código, provisórias. A história trata como fato a morte da Dona Neném (cap 4) e o Observador ser o Rafael (cap 7), que o dono ainda não confirmou. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade; dificuldade das missões não medida com gente jogando.
+
+### v29.99 — 2026-12-23 — menus certos em todo monitor e rolagem em todos os menus
+- Quem: dono (thread "Ajustar menus para todos os monitores")
+- Status: NO AR (PR #127, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** 1) os menus acompanham a tela em qualquer formato (21:9, 32:9, 16:10, 4:3, 4K, janela do navegador, escala do Windows). Em ultrawide baixo o COMEÇAR / TÔ PRONTO da sala online ficava escondido embaixo: agora fica sempre à vista, assim como o título e os botões finais de AJUSTES, PERFIL, AJUDA e do painel do mapa. HABILIDADES não corta mais o MELHORAR. Em 1440p e 4K a sala, o vestiário e os popups cresceram (ficavam minúsculos). 2) Todo menu com mais coisa do que cabe tem barra laranja, setas ▲▼ (clicar rola, segurar continua) e roda do mouse, mesmo com o ponteiro fora do painel. Nas pontas a seta some e a lista para.
+- Online: só muda a tela de cada um, nada vai pela rede.
+- Arquivos principais: tools/patches/v29.98-monitores.js + tools/patches/v29.98-monitores/ (monitores.css, rola.js = window.ROLA); QA tools/qa/monitores.js <saida> [index.html] [--so=uw,suw] [--telas=sala] (28 tamanhos x 43 telas, confere cada botão; uns 15 min inteiro) e tools/qa/rolagem.js; prints production/qa/evidence/monitores-v29.98/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.99, CACHE qz-v29.99 (feita como v29.98 e renumerada: a 29.98 é a luz nova; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do patch da v29.98 (`node tools/patches/v29.98-monitores.js index.html 29.99`). --auto, --auto2, --auto3 e --vz agora vêm do JS (ROLA.escala), não dos @media: tela nova usa `zoom:var(--auto3)` e divide 100vh/100vw pela mesma variável. Lista nova com overflow-y:auto dentro de uma .screen ganha barra e setas sozinha; outra raiz entra em RAIZ (rola.js). Os três editores têm rolagem própria. O launcher foi conferido em 16:9, 21:9, 32:9 e 4:3 e já estava certo. Dentro da partida, em 32:9 a câmera mostra menos altura do cenário (já era assim). Não testado em monitor de verdade.
+
+### v29.98 — 2026-12-23 — luz nova na partida (do protótipo do Diego)
+- Quem: ideia e protótipo do amigo (Diego, PR #121); posto no jogo pelo dono (thread "Publicar o PR do Dimo")
+- Status: NO AR (PR #128, 23/12), publicado com ok do dono
+- O que mudou: a partida ganhou luz com volume: tiro, explosão, fogo, poste, máquina de bebida e roupa rara iluminam parede, chão e gente; reflexo no chão molhado, no piso polido, em vidro e em lataria; fundo desfocado. Nenhum desenho mudou. **Vem ligada no computador e desligada no celular e em vídeo integrado antigo.** Botão novo em AJUSTES > Luz nova. Se pesar por uns 4 s, desliga sozinha e avisa ali, sem baixar a qualidade do resto. Sem WebGL2 fica o visual de sempre.
+- Online: nada vai pela rede; cada aparelho usa a sua escolha, e a roupa rara, o tiro e a granada do parceiro também iluminam.
+- Arquivos principais: tools/patches/v29.98-luz.js + tools/patches/v29.98-luz/ (luz.js = window.LUZ3, vidro.js = window.VIDRO); QA tools/qa/luz.js <saida> [--so=regras|mapas] [--mapas=0,1] e trecho novo em tools/qa/multi.js; prints production/qa/evidence/luz-v29.98/. prototypes/luz/ ficou como estava.
+- SQL: nenhum
+- Versão: QZ_VERSION 29.98, CACHE qz-v29.98
+- Pendências / cuidados: roda depois do patch da v29.97. render() agora chama cena(luz), e dentro dela `V(camada, t)` troca a camada: 0 céu, 1 fundo, 2 cenário, 3 gente e coisas, 4 frente, 5 brilho, 6 mira e texto. **Desenho novo em cena() tem que ficar depois do V() da camada certa.** Vidro, espelho ou lataria nova: marcar com VIDRO.ret. A escolha fica no aparelho em localStorage `qz_luz` (1, 0 ou p = desligou sozinha). O botão LUZ do criador de mapas continua mostrando a luz de antes. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Testado só no Chromium com vídeo por software: falta placa de vídeo de verdade (desempenho), celular, Firefox, Safari e app de PC.
+
+### v29.97 — 2026-12-23 — personagem sem o cinto marrom
+- Quem: dono (thread "Remover cinto marrom do personagem")
+- Status: NO AR (PR #126, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** o corpo não vem mais com o cinto marrom desenhado por cima da roupa. Cinto só aparece se o jogador equipar um acessório de CINTURA; esses (cinto de utilidades, pochete, coldre e os de baú) continuam iguais. Vale na partida, menu, vestiário, foto, bots e parceiro.
+- Online: nada novo na rede; cada aparelho desenha o parceiro sem o cinto.
+- Arquivos principais: tools/patches/v29.97-sem-cinto.js; QA tools/qa/cinto.js <saida> [index.html] [index-antigo.html] e checagem nova em tools/qa/multi.js; prints production/qa/evidence/sem-cinto-v29.97/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.97, CACHE qz-v29.97 (29.96 é o PR #124)
+- Pendências / cuidados: roda depois do v29.94-armario-sala.js. O item "cinto" segue em RIG_ITEMS, sem uso. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main; as checagens de LEVANTAR falharam em 1 de 4 rodadas e passaram nas outras. Não testado em celular de verdade. Quem estiver com versão antiga ainda vê o cinto até atualizar.
+
 ### v29.96 — 2026-12-23 — personagem dentro da sala online e ARMÁRIO no meio da partida
 - Quem: dono (thread "Abrir armário e personagem no online")
 - Status: NO AR (PR #124, 23/12), publicado com ok do dono
@@ -78,7 +119,7 @@
 
 ### 2026-12-23 — protótipo de luz volumétrica no jogo original (sem versão de jogo)
 - Quem: amigo (Diego)
-- Status: mesclado na main em 23/12 a pedido do dono (PR #121), só como protótipo; o visual NÃO está no jogo. Conferido em cima da v29.93: abre nos 7 mapas sem erro. Falta o dono decidir se vira versão.
+- Status: mesclado na main em 23/12 a pedido do dono (PR #121), só como protótipo; conferido em cima da v29.93, abre nos 7 mapas sem erro. Entrou no jogo na v29.98.
 - O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/luz/` que abre o jogo do repositório com luz dinâmica, ar com volume, fumaça que guarda o clarão, poças na rua, piso interno polido, reflexo leve em vidro e lataria, contorno de luz no tiro e skins que iluminam o cenário. Nenhum desenho foi alterado. Tecla L compara com o visual de hoje.
 - Arquivos principais: prototypes/luz/ (README com como abrir, como funciona e o caminho para virar patch); prévias em prototypes/luz/previa/
 - SQL: nenhum

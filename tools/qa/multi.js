@@ -305,6 +305,8 @@ async function player(b, uid, size, mobile) {
   for (const p of all) await p.evaluate(() => { window.__ondas = []; if (!window.LETRA) return; const o = LETRA.onda; LETRA.onda = (n, t) => { o(n, t); __ondas.push(n + (t || '') + ' ' + document.querySelector('#banner .ltArte').getAttribute('aria-label')); }; });
   await wait(1500);
   for (const p of all) await p.evaluate(() => { hurtPlayer = ((h) => function (d, kb) { window.__hits = (window.__hits || 0) + 1; if (window.__god) return; return h(d, kb); })(hurtPlayer); window.__god = 1; });
+  // v29.97: ninguém vem com o cinto marrom no corpo, nem na própria tela nem na do parceiro
+  for (const p of all) ok(await p.evaluate(() => !RIG_CUR.eq.belt && ONL.st.L.members.every((m) => !LOOK.eqItems(m.eq || {}, SAVE.d.look).belt)), 'sem cinto no corpo do jogador e do parceiro');
   for (const p of all) await p.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
   // v29.92: anfitrião numa ponta do mapa e o resto na outra. Ninguém pode ver zumbi sumir da tela, e a horda se divide por pessoa
@@ -676,6 +678,20 @@ async function player(b, uid, size, mobile) {
   const posB = await B.evaluate((L) => L.map(([n]) => { const z = S.zs.find((q) => q.nid === n); return z ? Math.round(z.x) : null; }), pos);
   console.log('posições anfitrião x convidado', JSON.stringify(pos.map((p, i) => [p[1], posB[i]])));
   ok(pos.every((p, i) => posB[i] != null && Math.abs(p[1] - posB[i]) < 60), 'zumbis no mesmo lugar nos dois aparelhos');
+  // ------------------------------------------------ v29.98: luz nova ligada nos dois, com tiro, granada e roupa que brilha do parceiro
+  if (await A.evaluate(() => !!window.LUZ3)) {
+    const antes = await Promise.all(all.map((p) => p.evaluate(() => { window.__lz = [localStorage.getItem('qz_luz'), LUZ3.vigia, LUZ3.erros]; LUZ3.vigia = () => {}; LUZ3.liga(1); return S.zs.filter((z) => z.state !== 'dead').length; })));
+    await B.evaluate(() => { const b = S.bots[0]; S.player.x = b.x + 90; S.player.face = 1; S.input.fire = true; });
+    await wait(1500);
+    await A.evaluate(() => { const p = S.player; explode(p.x + 160, p.y, 90, 1, false); });
+    await wait(500);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: `${OUT}/luz-${n}.png` });
+    const lz = await Promise.all(all.map((p) => p.evaluate(() => { S.input.fire = false; return { ativa: LUZ3.ativa, tela: LUZ3.tela, erros: LUZ3.erros - __lz[2], par: S.bots.length, z: S.zs.filter((z) => z.state !== 'dead').length }; })));
+    ok(lz.every((l) => l.ativa && !l.erros && l.par >= 1), 'luz nova ligada nos dois, sem erro ' + JSON.stringify([antes, lz]));
+    ok(Math.abs(lz[0].z - lz[1].z) <= 3, 'com a luz nova os zumbis seguem iguais nos dois');
+    await Promise.all(all.map((p) => p.evaluate(() => { LUZ3.liga(0); LUZ3.vigia = __lz[1]; __lz[0] == null ? localStorage.removeItem('qz_luz') : localStorage.setItem('qz_luz', __lz[0]); })));
+    await wait(500);
+  }
   // ------------------------------------------------ v29.28: zumbi sem afundar, reflexo, esquiva/chute do parceiro, chute na rede, ping
   const yy = await Promise.all(all.map((p) => p.evaluate(async () => {
     const out = {}; for (let i = 0; i < 40; i++) { for (const z of S.zs) if (z.nid && z.state === 'in' && !z.boss) (out[z.nid] = out[z.nid] || []).push(z.y); await new Promise((r) => setTimeout(r, 50)); }
