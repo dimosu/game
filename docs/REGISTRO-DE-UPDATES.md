@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.86 — 2026-12-23 — mesa de upgrade solta da loja, uma por mapa em lugar sorteado
+- Quem: dono (thread "Separar mesa de upgrade da loja")
+- Status: ABERTO (PR #NN, branch claude/project-thread-413kvs), esperando ok do dono
+- O que mudou: **vale para todos os jogadores:** a MESA DE UPGRADE saiu do lado da loja. Agora existe uma só em cada mapa, sozinha no chão, num lugar sorteado a cada partida como a geladeira do fiado. Fica ali a partida inteira, funciona desde a 1ª onda e aparece marcada no Nokia e no mapa. A loja continua mudando de lugar, sem a mesa. Preço e cores não mudam, e a aba EVOLUIR da loja continua.
+- Criador de mapas: peça nova "Mesa de upgrade" (uma por mapa). Se o autor puser, ela fica no lugar marcado; se não puser, o jogo sorteia.
+- Online: os dois veem a mesa no mesmo lugar (sai da semente da sala e o anfitrião confirma) e ela acende nos dois quando um evolui a arma.
+- Arquivos principais: tools/patches/v29.86-mesa-solta.js; QA tools/qa/mesa.js <saida> [--celular] (7 mapas x 150 sorteios) e trecho novo em tools/qa/multi.js; prints production/qa/evidence/mesa-solta-v29.86/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.86, CACHE qz-v29.86 (29.85 é o PR #110; se a ordem mudar, renumerar com o 2º argumento do patch)
+- Pendências / cuidados: roda depois do v29.84-termica.js. O lugar é `m.mesa` = {x, y, room}, feito por sorteiaMesa(m) no fim do rollMatch; `m.mesaFixo` = marcado pelo autor (item `k:"mesa"`). Foge de portas, saídas, perks, armas, geladeira, rádio, antena, gerador e de peça alta na frente do personagem; na Adega sai na RUA, no BAR ou no QUINTAL (o MERCADINHO não tem chão livre à vista). HIST passou a expor `lugares`. A foto completa da rede leva `mg` (mesa e geladeira do anfitrião). tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main; "chefe caça quem está mais perto" falhou em algumas rodadas durante o trabalho e passou nas últimas. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.84 — 2026-12-23 — TÉRMICA explode e espalha fogo; MOLOTOV quebra no zumbi e na parede
 - Quem: dono (thread "Adicionar granadas novas e skins")
 - Status: NO AR (PR #112, 23/12), publicado com ok do dono

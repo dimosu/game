@@ -258,7 +258,7 @@ async function player(b, uid, size, mobile) {
   await B.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
   if (CRIA) {
-    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([m.criador && m.criador.nome, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.doors.map((d) => d.price), S.period]); })));
+    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([m.criador && m.criador.nome, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.mesa, m.doors.map((d) => d.price), S.period]); })));
     ok(m[0] === m[1] && /BECO DO TESTE/.test(m[0]), 'os dois jogam o mesmo mapa do criador, com perks, armas, geladeira e portas iguais');
     ok(await A.evaluate(() => MAPA_ON) && await B.evaluate(() => MAPA_ON) && !calls.start_run, 'partida do criador não conta para a conta de ninguém');
     const an = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([JSON.stringify(m.criador).length, m.plats.map((q) => [q.x1, q.x2, q.y, q.s]), m.rooms.map((r) => r.escs.length), m.spawns, m.soltos.map((o) => [o.x, o.y]), m.stallSpots, m.dynp.map((o) => [o.x, o.y])]); })));
@@ -311,8 +311,23 @@ async function player(b, uid, size, mobile) {
   }
   // v29.65: a Adega da campanha é um mapa do criador: igual nos dois, mas valendo (moeda, XP e recorde)
   if (!CRIA && !OLD) {
-    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return { q: JSON.stringify([m.id, m.name, m.w, m.criador && m.criador.salas.length, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.doors.map((d) => d.price), m.stallSpots, S.stall && [S.stall.x, S.stall.room], m.plats.map((q) => [q.x1, q.x2, q.y]), m.spawns.map((q) => [q.x, q.y]), m.dynp.map((o) => [o.x, o.y]), S.period]), vale: !MAPA_ON }; })));
+    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return { q: JSON.stringify([m.id, m.name, m.w, m.criador && m.criador.salas.length, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.mesa, m.doors.map((d) => d.price), m.stallSpots, S.stall && [S.stall.x, S.stall.room], m.plats.map((q) => [q.x1, q.x2, q.y]), m.spawns.map((q) => [q.x, q.y]), m.dynp.map((o) => [o.x, o.y]), S.period]), vale: !MAPA_ON }; })));
     ok(m[0].q === m[1].q && /^\["adega","ADEGA DO MARC.O",3\d\d\d,4,/.test(m[0].q), 'Adega nova igual nos dois: perks, armas, loja, geladeira, portas, andares e saídas');
+    // v29.86: mesa de upgrade sorteada. Se um aparelho sortear outro lugar, vale o do anfitrião; quem evolui acende a mesa nos dois
+    const mesa = () => Promise.all(all.map((p) => p.evaluate(() => JSON.stringify([M().mesa.x, M().mesa.room, M().box.x, S.boxRoom]))));
+    const m0 = await mesa();
+    await B.evaluate(() => { M().mesa.x += 40; M().mesa.room = 0; M().box.x += 30; });
+    await wait(1500);
+    const m1 = await mesa(); ok(m0[0] === m0[1] && m1[1] === m0[0], 'mesa de upgrade e geladeira no mesmo lugar nos dois, e o anfitrião corrige quem sair do lugar ' + m0 + ' / ' + m1);
+    await B.evaluate(() => { window.__m = [S.player.x, S.player.cash, S.player.ws.map((w) => w && Object.assign({}, w)), S.player.cur]; const p = S.player; p.cash = 20000; p.ws[0] = null; giveWeapon('rifle', 'blue', 0); p.cur = 0; p.x = papX() + 28; p.y = p.gy = M().mesa.y; p.plat = null; });
+    await wait(700);
+    await B.evaluate(() => { nearInteract(); if (S.near && INSP.precisa(S.near)) INSP.abre(S.near); doInteract(S.near, 'edge', 0); });
+    await wait(500);
+    const ev = await Promise.all(all.map((p) => p.evaluate(() => !!(S.pap && S.pap.until > S.t)))), rk = await A.evaluate(() => { const w = S.bots[0].ws[1]; return w.id + ' ' + w.rk; });
+    await A.evaluate(() => { S.player.x = papX() + 110; }); await wait(400);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'mesa-' + n + '.png') });
+    ok(ev[0] && ev[1] && rk === 'rifle purple', 'convidado evolui a arma na mesa, ela acende nos dois e o anfitrião vê a arma roxa ' + ev + ' ' + rk);
+    await B.evaluate(() => { const p = S.player; [p.x, p.cash, p.ws, p.cur] = window.__m; });
     ok(m[0].vale && m[1].vale && calls.start_run === 2, 'partida na Adega nova conta para os dois (' + calls.start_run + ' partidas abertas no servidor)');
     // convidado abre a porta do bar e o anfitrião vê aberta; cada um num andar
     await B.evaluate(() => { const d = M().doors[0], p = S.player; p.cash = 5000; p.x = d.x - 26; });
@@ -578,6 +593,7 @@ async function player(b, uid, size, mobile) {
   await B.evaluate(() => { const z = S.boss; S.player.x = z.x + 60; });
   await wait(900);
   const tg = await A.evaluate(() => { const z = S.boss; return bossTgt(z) === S.bots[0] ? 'convidado' : 'anfitrião'; });
+  if (tg !== 'convidado') console.log('chefe', await A.evaluate(() => { const z = S.boss, f = (a) => [a.x, a.y, a.hp, a.down, a.dead, a.out, a.gone].map((v) => typeof v === 'number' ? Math.round(v) : v); return JSON.stringify({ z: [Math.round(z.x), Math.round(z.y), z.bs], t: S.t - z.btgT, A: f(S.player), B: f(S.bots[0]) }); }), await B.evaluate(() => JSON.stringify([S.player.x, S.player.y, S.player.hp, S.player.down, S.boss && S.boss.x])));
   ok(tg === 'convidado', 'chefe caça quem está mais perto (' + tg + ')');
   // morre: barra some no convidado
   await A.evaluate(() => { const z = S.boss; z.immune = 0; z.hp = 1; killZ(z, false, 'gun'); });
