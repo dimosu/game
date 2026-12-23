@@ -59,7 +59,12 @@ fs.mkdirSync(OUT, { recursive: true });
   const an = a1.itens[0];
   await poe(an[1] - 90, 322); await p.waitForTimeout(1500); await foto('5b-antena-perto');
   await poe(an[1], an[2]); await p.waitForTimeout(1600);
-  ok(await p.evaluate(() => HIST.h.got.antena && S.round === 8 && !S.buyPhase.active), 'pegar a antena começa a onda 8');
+  const a2 = await p.evaluate(() => ({ fase: HIST.h.fase, got: !!HIST.h.got.antena, pausa: S.buyPhase.active, obj: $('hiObj').textContent }));
+  ok(a2.fase === 'entregaA' && !a2.got && a2.pausa && /RÁDIO/.test(a2.obj), 'pegou a antena: a pausa espera levar até o rádio ' + JSON.stringify(a2));
+  await foto('5c-leva-antena');
+  await p.evaluate(() => { const R = HIST.h.L.radio, q = S.player; q.x = R.x; q.y = q.gy = R.y; q.plat = null; });
+  await p.waitForTimeout(1800);
+  ok(await p.evaluate(() => HIST.h.got.antena && S.round === 8 && !S.buyPhase.active), 'entregar a antena no rádio começa a onda 8');
   await p.waitForTimeout(800); await foto('6-onda-8');
 
   // fase 2: 2º chefe solta a chave, gerador, rodada de defesa
@@ -85,11 +90,19 @@ fs.mkdirSync(OUT, { recursive: true });
   await poe(g0.L.gerador.x - 120, 322); await p.waitForTimeout(2500); await foto('9-defesa');
   await p.evaluate(() => { S.toSpawn = S.spawned; }); await limpa();
   await p.waitForFunction(() => S.buyPhase.active, null, { timeout: 15000 }).catch(() => {});
-  ok(await p.evaluate(() => HIST.h.got.bateria && HIST.h.fase === 'ondas' && !HIST.segura()), 'gerador aguentou: bateria carregada, pausa normal');
+  const b1 = await p.evaluate(() => ({ fase: HIST.h.fase, segura: HIST.segura(), it: HIST.h.itens.map((o) => [o.k, o.x | 0, o.y]) }));
+  ok(b1.fase === 'bateria' && b1.segura && b1.it[0] && b1.it[0][0] === 'bateria', 'gerador aguentou: bateria aparece no gerador e a pausa espera ' + JSON.stringify(b1));
   await p.waitForTimeout(600); await foto('10-bateria');
+  await poe(b1.it[0][1], b1.it[0][2]); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => HIST.h.fase === 'entregaB' && S.buyPhase.active), 'pegou a bateria: falta levar ao rádio');
+  await p.evaluate(() => { const R = HIST.h.L.radio, q = S.player; q.x = R.x; q.y = q.gy = R.y; q.plat = null; });
+  await p.waitForTimeout(500);
+  ok(await p.evaluate(() => HIST.h.got.bateria && HIST.h.fase === 'ondas'), 'bateria entregue no rádio');
+  await foto('10b-bateria-radio');
 
   // fase 3: onda 15, técnico foge com a placa
-  await p.evaluate(() => { skipPause(); });
+  await p.waitForTimeout(1500);
+  await p.evaluate(() => { if (S.buyPhase.active) skipPause(); });
   await p.waitForTimeout(300);
   ok(await p.evaluate(() => S.round === 15 && HIST.h.fase === 'tecnico'), 'onda 15 abre a caça ao técnico');
   await p.waitForFunction(() => HIST.h.tec, null, { timeout: 30000 }).catch(() => {});
@@ -103,6 +116,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await p.waitForTimeout(300);
   const pl = await p.evaluate(() => ({ fase: HIST.h.fase, it: HIST.h.itens.map((o) => [o.k, o.x | 0, o.y]) }));
   ok(pl.fase === 'placa' && pl.it[0] && pl.it[0][0] === 'placa', 'técnico caído deixa a placa ' + JSON.stringify(pl));
+  await poe(pl.it[0][1] - 70, pl.it[0][2]); await p.waitForTimeout(600); await foto('11b-placa-chao');
   await poe(pl.it[0][1], pl.it[0][2]); await p.waitForTimeout(500);
   ok(await p.evaluate(() => HIST.h.fase === 'instalar'), 'placa na mão: vai pro rádio');
   await limpa(); await p.evaluate(() => { S.toSpawn = S.spawned; });

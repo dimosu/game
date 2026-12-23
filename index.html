@@ -2844,6 +2844,42 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 .hiCap{position:absolute;left:6px;top:6px;padding:2px 6px;background:rgba(0,0,0,.75);color:#ffd84a;font-family:var(--fy,inherit);font-size:11px;letter-spacing:1px}
 @media (max-height:420px){.hqTx{font-size:14px}.hqTop b{font-size:18px}#hiRadio{font-size:12.5px;bottom:calc(var(--sab,0px) + 80px)}.ceSub{font-size:15px}}
 </style>
+<style>
+#hiSala .hiSV { color: #ffd84a; letter-spacing: 1px; }
+#hiSala .lbNote { margin: 2px 0 4px; }
+.hqEsp { flex: 1; text-align: right; color: #ffd84a; letter-spacing: 1px; font-size: 11px; }
+
+/* v29.82: rádio das falas = walkie-talkie (arte do dono) com chiado de sintonia */
+#hiRadio{display:flex;align-items:flex-start;gap:10px;padding:0;background:none;border:0;box-shadow:none;max-width:min(430px,62vw);pointer-events:none}
+#hiRadio::before,#hiRadio::after{display:none}
+#hiRadio .hrWt{flex:0 0 auto;width:42px;height:78px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAaCAYAAACHD21cAAAB/klEQVR4nJ2UPWgTYRzGf/ex2IQUCR4J2KolMbmEQBctgoOhQys42UEcKw5+TUWwKkgGRemQya/NwUGkOKtDuFm3krZJFYzU1Ih4tJSktkONw/m+uTdfVh847ut5/s/z/t//nQZgGHqTf8Du7i9NMwy9eXpqku2NHQCuD4U7iJ/cTZ7/WAcgMBDEKTiY4qVTcLzzX9yy41kAT7i9sUMyYxMKBvcc1wS4dW6UC3dfMn3lfF/ys8cvuDd9EqfgoAPk35aUl90EAk/erwJ4QoDA4GBPJ3+S4QNWK2ov0sP7T2XB9mWYAPv2B7o6Xbt5qWeKDsd2p/YkKx8qvYX9nBTHn+sNAG5cvtOXfPzEMVU4M2Fz+6srp6KxVVcEgYHWYMxM2Lx+9cYb8PRoumkY+p4OwTUBUmMpysUSyYzN1cNDXWM++vyFcrEkuTrA8rtlAKJWhLmFRSquy0g4xEg4RMV1mVtYJGpF8HMVR4BYPMH8xxXmqzXpFosn5LXgmv4q3YjtEFwdYPLMqVbXcg86yP5nqbEUAJph6M1kxpbNEWv1o/b9G4DkyOaIKkeOHiJqRZR9bGzViVoRWUxwla6KWJv1lrC2tqZErS75vkdRBSCfm1WixuIJ8rlZeX8wPQz82Y7q0irZ8aw3Sn1w9uKUdJTNEfC7++FfTrlYQoP/+yH/Bg1ewrWi7jDmAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;image-rendering:pixelated;position:relative;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.55));animation:hrBalanca 2.4s ease-in-out infinite;transform-origin:50% 100%}
+#hiRadio .hrWt i{position:absolute;left:9px;top:9px;width:24px;height:21px;background:var(--hc,#7dff6a);mix-blend-mode:screen;opacity:.35;animation:hrTela .18s steps(2) infinite}
+#hiRadio.fim .hrWt i{opacity:.12;animation:none}
+#hiRadio .hrWt::after{content:"";position:absolute;left:18px;top:-9px;width:3px;height:10px;background:#2a2e36;box-shadow:0 0 0 1px #000}
+#hiRadio .hrBox{position:relative;flex:1;min-width:0;padding:5px 10px 8px;background:rgba(8,12,9,.92);border:2px solid #000;box-shadow:inset 0 0 0 1px var(--hc,#7dff6a),4px 4px 0 rgba(0,0,0,.5);overflow:hidden}
+#hiRadio .hrTop{display:flex;justify-content:space-between;align-items:center;font:700 9px/1 var(--fy,monospace);letter-spacing:1px;color:#6f8a72;margin-bottom:3px}
+#hiRadio .hrTop em{display:flex;gap:2px;align-items:flex-end;height:9px}
+#hiRadio .hrTop s{display:block;width:3px;background:var(--hc,#7dff6a);text-decoration:none;animation:hrSinal .5s steps(3) infinite}
+#hiRadio .hrTop s:nth-child(1){height:3px}#hiRadio .hrTop s:nth-child(2){height:5px;animation-delay:.1s}#hiRadio .hrTop s:nth-child(3){height:7px;animation-delay:.2s}#hiRadio .hrTop s:nth-child(4){height:9px;animation-delay:.3s}
+#hiRadio.longe .hrTop s:nth-child(4),#hiRadio.longe .hrTop s:nth-child(3){opacity:.25}
+#hiRadio b{display:block;font-family:var(--fy,inherit);font-size:12px;letter-spacing:1px}
+#hiRadio .hrTx{margin:2px 0 0;min-height:1.3em;color:#e8f8e0;text-shadow:0 0 6px color-mix(in srgb,var(--hc,#7dff6a) 35%,transparent)}
+#hiRadio .hrSt{position:absolute;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);animation:hrRolo 1s linear infinite}
+#hiRadio.longe .hrSt{opacity:.13}
+#hiRadio.sint .hrSt{opacity:.55;background:repeating-linear-gradient(0deg,#cfe 0 1px,transparent 1px 2px),repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 2px,transparent 2px 5px);animation:hrRolo .12s steps(3) infinite}
+#hiRadio.sint .hrWt{animation:hrTreme .08s steps(2) infinite}
+#hiRadio.sint .hrTx::before{content:"KSSHHH...";color:#8a9a8c;letter-spacing:2px}
+@keyframes hrTela{50%{opacity:.5}}
+@keyframes hrSinal{50%{opacity:.35}}
+@keyframes hrRolo{to{background-position:0 6px,8px 0}}
+@keyframes hrTreme{50%{transform:translate(1px,-1px)}}
+@keyframes hrBalanca{50%{transform:rotate(-2deg)}}
+@media (max-height:420px){#hiRadio .hrWt{width:32px;height:59px}#hiRadio .hrWt i{left:7px;top:7px;width:18px;height:16px}#hiRadio .hrWt::after{left:14px}}
+@media (prefers-reduced-motion:reduce){#hiRadio .hrWt,#hiRadio .hrWt i,#hiRadio .hrSt,#hiRadio .hrTop s{animation:none}}
+
+/* celular deitado: o rádio fica no meio de baixo, entre o direcional e os botões (não cobre o ANDAR) */
+@media (max-height:420px){#hiRadio{left:50%;transform:translateX(-50%);bottom:calc(var(--sab,0px) + 74px);width:min(400px,47vw);max-width:none}}
+</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -3047,6 +3083,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
       <div class="lbLeft">
         <div class="lbMapBox"><small id="lbCamp">HELL DE JANEIRO</small><b class="yo" id="lbMap">ADEGA</b><p id="lbLore"></p></div>
         <div id="lbPick"><div class="lbRow"><span class="mzK">CAMPANHA</span><div id="lbCamps" class="lbChips"></div></div><div class="lbRow"><span class="mzK">FASE</span><div id="lbMaps" class="lbChips"></div></div></div>
+        <div id="hiSala" class="hidden"></div>
         <p id="lbHostNote" class="lbNote hidden">O anfitrião escolhe a campanha e a fase. O horário sai na roleta, igual para todos.</p>
         <div class="lbSlots" id="lbSlots"></div>
         <p class="mzDiff" id="lbDiff"></p>
@@ -16599,7 +16636,7 @@ function spawnZombie(sp, state, vid) {
     z.atk = Math.round(z.atk * EL.atk);
   }
   if (v.ab === "regen") z.elite = z.elite || 2;
-  if (window.HIST && HIST.modo() === "inf") { z.hp *= HIST.dif("hp"); z.atk = Math.round((z.atk || 25) * HIST.dif("atk")); }
+  if (window.HIST && HIST.modo()) { z.hp *= HIST.dif("hp"); z.atk = Math.round((z.atk || 25) * HIST.dif("atk")); }
   z.maxHp = z.hp;
   S.zs.push(z);
   ONL.zNew(z);
@@ -20806,6 +20843,7 @@ const ONL = (function () {
       case "gr": try { GRAN.rede(m.d, who); } catch (e) { console.warn("granada online", e); } break;
       case "fx": try { FXP.rede(m.d, pup(who)); } catch (e) { console.warn("fx", e); } break;
       case "mz": try { MAPA.VIDA.rede(m.d, who); } catch (e) { console.warn("mapa online", e); } break;
+      case "hi": try { if (window.HIST) HIST.rede(m.d, who); } catch (e) { console.warn("historia online", e); } break;
       case "rdy": pollSoon(); break;
       case "map": if (!isHost() && m.src == null && from === 0) cmRecebe(m); break;
       case "mapq": if (isHost() && st.cm) cmManda(from); break;
@@ -20942,6 +20980,7 @@ const ONL = (function () {
     $("lbGo").disabled = true;
     NET.rpc("lobby_start", { p_lobby: st.id, p_seed: seed }).then((gen) => {
       const d = { seed, map: st.L.map, camp: st.L.camp, gen };
+      try { if (window.HIST) Object.assign(d, HIST.go(st.L.map)); } catch (e) {}
       send(-1, { k: "go", d });
       goMatch(d);
     }, (e) => { $("lbGo").disabled = false; lobbyMsg(err(e)); });
@@ -20967,12 +21006,14 @@ const ONL = (function () {
     st.members = (st.L ? st.L.members : []).slice();
     curCamp = cmE(d.map) ? 0 : d.camp | 0;
     S.mi = mi;
-    countdown(() => {
+    try { if (window.HIST) HIST.sala(d); } catch (e) {}
+    const vai = () => countdown(() => {
       st.match = d.gen;
       st.nid = 0; st.zq = []; st.zmap = {}; st.votes = {}; st.ev = {}; st.iid = 0; st.imap = {}; st.pid = 0; st.pwDone = {}; st.snapT = 0; st.stateT = 0; st.lastSnapAt = now(); st.lostT = 0; st.warned = 0; st.shot0 = 0; st.over = 0;
       try { SFX.init(); SFX.resume(); } catch (e) {}
       roulette();
     });
+    if (!(window.HIST && HIST.antesOn(d, vai))) vai();
   }
   function countdown(done) {
     const ov = $("lbCount");
@@ -21081,6 +21122,7 @@ const ONL = (function () {
     $("lbCode").textContent = L ? L.code : st.code || "·····";
     if (!L) { $("lbSlots").innerHTML = '<p class="lbWait">Abrindo a sala...</p>'; return; }
     paintMap();
+    try { if (window.HIST) HIST.salaPinta(L, isHost()); } catch (e) {}
     const box = $("lbSlots");
     box.innerHTML = "";
     for (let s = 0; s < L.max; s++) {
@@ -22085,6 +22127,7 @@ const ONL = (function () {
     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
     grSend: (d) => { if (live()) send(-1, { k: "gr", d }); },
     wskSend: (d) => { if (live()) send(-1, { k: "wsk", d }); },
+    hiSend: (d, solta) => { if (st.id) send(-1, { k: "hi", d }, solta); },
     // v29.56: peças, interruptores e quebras do mapa do criador
     fx(d) { if (live()) send(-1, { k: "fx", d }); },
     fxDireto: () => !viaRelay(),
@@ -45402,7 +45445,7 @@ const MAPA = window.MAPA = (() => {
   /** compila(j, 1): para a tela do criador, com cada peça onde o autor pôs, sem cair. */
   function compila(j, tela) {
     const autor = j;
-    if (!tela) j = Object.assign({}, j, { salas: j.salas.map(assentada) });
+    if (!tela) j = Object.assign({}, j, { salas: j.salas.map(assentada).map((s) => Object.assign({}, s, { itens: s.itens.filter((o) => !(o.k === "obj" && O[o.t] && O[o.t].marca)) })) });
     const lv = LEVELS.find((q) => q.id === j.visual), chs = [], V = MAPA.VIDA;
     // o que sai do cenário pintado: quem empurra ou quebra, o que está apoiado nele e a luz que muda
     const comanda = j.salas.map((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "luz") ? 1 : 0), tudo = j.salas.some((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "tudo"));
@@ -50416,6 +50459,86 @@ window.RK_MAX = RK_MAX;
 //  Só vale fora do online (no online a partida segue como antes). Mapas do infinito: só os vencidos na campanha.
 //  Desenhos das peças são provisórios (pixel feito aqui), até chegarem os assets do dono.
 // =====================================================================
+// ---------- som do radinho (walkie-talkie): chiado sintonizando, voz no rádio, câmbio. Tudo sintetizado, no volume de efeitos ----------
+var RADIO = (() => {
+  let ruido = null, chiado = null;
+  const ctx = () => { try { const c = SFX.ctx; return c && c.state !== "closed" ? c : null; } catch (e) { return null; } };
+  const saida = () => { try { return SFX.buses.fx; } catch (e) { return null; } };
+  function buf(c) {
+    if (ruido && ruido.sampleRate === c.sampleRate) return ruido;
+    const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return (ruido = b);
+  }
+  // ruído passando por um filtro; f0 -> f1 em dur segundos
+  function chia(c, t, dur, f0, f1, q, vol, tipo) {
+    const o = saida(); if (!o) return;
+    const s = c.createBufferSource(); s.buffer = buf(c); s.loop = true; s.loopStart = Math.random();
+    const f = c.createBiquadFilter(); f.type = tipo || "bandpass"; f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.setValueAtTime(vol, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + dur + 0.05);
+  }
+  function bip(c, t, fq, dur, vol, tipo) {
+    const o = saida(); if (!o) return;
+    const s = c.createOscillator(); s.type = tipo || "square"; s.frequency.setValueAtTime(fq, t);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.005); g.gain.setValueAtTime(vol, t + dur - 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(g); g.connect(o); s.start(t); s.stop(t + dur + 0.02);
+  }
+  /** começo da fala: aperta o botão (clique), procura o canal (chiado com assobio que varia) e abre o som */
+  function sintoniza(longe) {
+    const c = ctx(); if (!c) return;
+    para();
+    const t = c.currentTime + 0.01;
+    bip(c, t, 2600, 0.025, 0.05);
+    chia(c, t + 0.02, 0.48, 3200, 700, 1.4, longe ? 0.2 : 0.14);
+    chia(c, t + 0.1, 0.32, 900, 2400, 6, 0.08);
+    // assobio de sintonia (sobe e desce)
+    const o = saida();
+    if (o) {
+      const s = c.createOscillator(); s.type = "sine";
+      s.frequency.setValueAtTime(1900, t + 0.05); s.frequency.exponentialRampToValueAtTime(520, t + 0.28); s.frequency.exponentialRampToValueAtTime(1100, t + 0.42);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+      s.connect(g); g.connect(o); s.start(t); s.stop(t + 0.5);
+    }
+    // chiado de fundo enquanto a pessoa fala (mais forte quando vem de longe)
+    if (o) {
+      const s = c.createBufferSource(); s.buffer = buf(c); s.loop = true;
+      const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2200; f.Q.value = 0.7;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(longe ? 0.045 : 0.028, t + 0.5);
+      s.connect(f); f.connect(g); g.connect(o); s.start(t);
+      chiado = { s, g };
+    }
+  }
+  /** cada letra que aparece: um pedacinho de "voz" abafada de rádio (só nas vogais, pra soar como fala) */
+  let ultima = 0;
+  function voz(ch) {
+    const c = ctx(); if (!c || !ch || !/[aeiouáéíóúãõâêôà]/i.test(ch)) return;
+    const t = c.currentTime;
+    if (t - ultima < 0.055) return;
+    ultima = t;
+    const o = saida(); if (!o) return;
+    const s = c.createOscillator(); s.type = "sawtooth"; s.frequency.setValueAtTime(130 + Math.random() * 70, t);
+    const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 700; f.Q.value = 2.2;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + 0.09);
+  }
+  /** fim da fala: "câmbio" (bipe duplo) e o rabo do chiado */
+  function cala() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime + 0.05;
+    bip(c, t, 1400, 0.06, 0.035, "sine"); bip(c, t + 0.08, 1000, 0.07, 0.035, "sine");
+    chia(c, t + 0.15, 0.18, 2800, 1800, 1, 0.1);
+    if (chiado) { try { chiado.g.gain.setTargetAtTime(0.0001, t + 0.15, 0.05); chiado.s.stop(t + 0.5); } catch (e) {} chiado = null; }
+  }
+  function para() {
+    if (!chiado) return;
+    try { const c = ctx(); chiado.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.03); chiado.s.stop(c.currentTime + 0.2); } catch (e) {}
+    chiado = null;
+  }
+  return { sintoniza, voz, cala, para };
+})();
+
 var HIST = (() => {
   // ---------- capítulos ----------
   const CAP = {
@@ -50457,6 +50580,9 @@ var HIST = (() => {
   };
   const OBJ = {
     antena: "PEGUE A ANTENA DO RÁDIO",
+    entregaA: "LEVE A ANTENA ATÉ O RÁDIO",
+    bateria: "PEGUE A BATERIA NO GERADOR",
+    entregaB: "LEVE A BATERIA ATÉ O RÁDIO",
     chave: "PEGUE A CHAVE DO GERADOR",
     gerador: "LIGUE O GERADOR",
     defesa: "DEFENDA O GERADOR",
@@ -50466,7 +50592,7 @@ var HIST = (() => {
   };
   const DIF = {
     facil: { n: "FÁCIL", hp: 0.75, count: 0.8, atk: 0.75, d: "Horda menor e mais fraca." },
-    normal: { n: "NORMAL", hp: 1, count: 1, atk: 1, d: "O jogo de sempre, sem fim." },
+    normal: { n: "NORMAL", hp: 1, count: 1, atk: 1, d: "Vida e horda de sempre." },
     dificil: { n: "DIFÍCIL", hp: 1.3, count: 1.2, atk: 1.15, d: "Zumbis +30% de vida e horda +20%." },
     pesadelo: { n: "PESADELO", hp: 1.7, count: 1.4, atk: 1.3, d: "Zumbis +70% de vida, horda +40%, batem mais forte." }
   };
@@ -50477,7 +50603,17 @@ var HIST = (() => {
   let modoRun = null, finalBak = null, h = null;
   const sel = { modo: null, dif: null };
   const D = () => SAVE.d.hist || (SAVE.d.hist = { cap: {}, modo: {}, dif: "normal" });
-  const off = () => !!(S.attract || S.lab || (typeof ONL !== "undefined" && ONL.live()));
+  const off = () => !!(S.attract || S.lab);
+  // ---------- online: o anfitrião manda; os convidados mostram o que ele manda ----------
+  const net = () => typeof ONL !== "undefined" && ONL.live();
+  const conv = () => net() && ONL.guest();
+  const anf = () => net() && ONL.host();
+  const limpa = (t) => String(t == null ? "" : t).replace(/[<>&"]/g, "").slice(0, 200);
+  let netRun = null; // escolha do anfitrião que veio no "go": { modo, dif }
+  const salaSel = { map: null, modo: null, dif: null, envT: 0, env: "" }; // escolha do anfitrião na sala
+  let salaRec = null; // o que o convidado recebeu do anfitrião na sala
+  function manda(d, solta) { try { ONL.hiSend(d, solta); } catch (e) {} }
+  function aviso(t, c) { UI.toast(t, c); if (anf()) manda(["t", t, c]); }
 
   /** mapa liberado no INFINITO: vencido na campanha (ou aberto pelas regras antigas) */
   function infOk(m) {
@@ -50494,21 +50630,38 @@ var HIST = (() => {
   const modo = () => modoRun;
   const camp = () => modoRun === "camp" && !!h;
   function dif(k) {
-    if (modoRun !== "inf") return 1;
-    const q = DIF[D().dif] || DIF.normal, v = q[k] || 1;
-    if (k === "hp" && S.round > 20) return v * (1 + RAMPA * (S.round - 20));
+    if (!modoRun) return 1;
+    const q = DIF[net() && netRun ? netRun.dif : D().dif] || DIF.normal, v = q[k] || 1;
+    if (k === "hp" && modoRun === "inf" && S.round > 20) return v * (1 + RAMPA * (S.round - 20));
     return v;
   }
 
   // ---------- lugares do capítulo no mapa ----------
-  function sala(m, nome) {
+  function comodo(m, nome) {
     const r = (m.rooms || []).find((q) => q.T && q.T.name === nome);
     return r || null;
   }
+  /** onde o dono pôs RÁDIO, ANTENA e GERADOR no criador de mapas (aba HISTÓRIA). Só vale o que estiver no mapa. */
+  function marcados(m) {
+    const o = {}, J = m.criador, R = m.rooms || [];
+    if (!J || !Array.isArray(J.salas)) return o;
+    J.salas.forEach((s, i) => {
+      const r = R[i];
+      if (!r || !s || !Array.isArray(s.itens)) return;
+      for (const q of s.itens) {
+        const k = q && q.k === "obj" && MARCA[q.t];
+        if (k && !o[k]) o[k] = { x: Math.round(r.x0 + q.x), y: Math.round(q.y) };
+      }
+    });
+    return o;
+  }
   function lugares(m) {
+    return Object.assign(lugaresBase(m), marcados(m));
+  }
+  function lugaresBase(m) {
     const R = m.rooms || [], r0 = R[0] || { x0: 0, x1: m.w }, rN = R[Math.min(R.length - 1, 1)] || r0, rG = R[Math.min(R.length - 1, 2)] || rN;
     if (m.id === "adega" && m.criador) {
-      const bar = sala(m, "BAR") || rN, q = sala(m, "QUINTAL") || rG;
+      const bar = comodo(m, "BAR") || rN, q = comodo(m, "QUINTAL") || rG;
       return { radio: { x: bar.x0 + 440, y: G0 }, antena: { x: q.x0 + 140, y: 196 }, gerador: { x: q.x0 + 556, y: G0 } };
     }
     // genérico (provisório até o dono marcar no criador): rádio no 1º cômodo, antena na plataforma mais alta, gerador no 3º cômodo
@@ -50524,28 +50677,36 @@ var HIST = (() => {
 
   // ---------- falas do rádio (balão no HUD) ----------
   const fila = [];
+  const SINT = 0.5; // tempo do chiado sintonizando antes da fala
+  const COR = { MARCOS: "#7dff6a", DUDA: "#ff8ad0", "RÁDIO": "#ff9a3c", "DR. OTÁVIO": "#7ad8ff" };
   let falaT = 0, falaOn = null;
   function fala(chave) {
     const m = M(), F = FALA[m.id] && FALA[m.id][chave] || FALA.geral[chave];
     if (F) for (const f of F) fila.push(f);
+    if (F && anf()) manda(["f", chave]);
   }
-  function diz(quem, txt) { fila.push([quem, txt]); }
+  function diz(quem, txt) { fila.push([limpa(quem), limpa(txt)]); if (anf()) manda(["d", quem, txt]); }
   function falaTick(dt) {
     const el = $("hiRadio");
     if (!el) return;
     if (falaOn) {
       falaT -= dt;
-      const n = Math.min(falaOn[1].length, Math.floor((falaOn.d - falaT) * 45));
-      el.querySelector("p").textContent = falaOn[1].slice(0, n);
-      if (falaT <= 0) { falaOn = null; el.classList.add("hidden"); }
+      const t = falaOn.d - falaT, n = Math.max(0, Math.min(falaOn[1].length, Math.floor((t - SINT) * 45)));
+      if (t >= SINT && el.classList.contains("sint")) el.classList.remove("sint");
+      if (n !== falaOn.n) { falaOn.n = n; el.querySelector(".hrTx").textContent = falaOn[1].slice(0, n); if (n < falaOn[1].length) RADIO.voz(falaOn[1][n - 1]); }
+      if (n >= falaOn[1].length && !falaOn.ok) { falaOn.ok = 1; RADIO.cala(); el.classList.add("fim"); }
+      if (falaT <= 0) { falaOn = null; el.classList.add("hidden"); RADIO.para(); }
       return;
     }
     if (!fila.length) return;
     falaOn = fila.shift();
-    falaOn.d = falaT = 2.4 + falaOn[1].length / 22;
-    el.innerHTML = `<b>${falaOn[0]}</b><p></p>`;
-    el.className = falaOn[0] === "RÁDIO" ? "radio" : "";
-    try { SFX.click(); } catch (e) {}
+    falaOn.n = -1;
+    falaOn.d = falaT = SINT + 2.2 + falaOn[1].length / 22;
+    const q = falaOn[0], cor = COR[q] || "#7dff6a";
+    el.innerHTML = `<div class="hrWt"><i></i></div><div class="hrBox"><div class="hrTop"><span>CANAL 7 \xB7 LAJE</span><em><s></s><s></s><s></s><s></s></em></div><b style="color:${cor}">${q}</b><p class="hrTx"></p><div class="hrSt"></div></div>`;
+    el.className = "sint" + (q === "RÁDIO" || q === "DR. OTÁVIO" ? " longe" : "");
+    el.style.setProperty("--hc", cor);
+    RADIO.sintoniza(q === "RÁDIO" || q === "DR. OTÁVIO");
   }
   function objetivo() {
     const el = $("hiObj");
@@ -50560,19 +50721,26 @@ var HIST = (() => {
   function start() {
     sai();
     h = null;
-    fila.length = 0; falaOn = null;
+    fila.length = 0; falaOn = null; RADIO.para();
     const el = $("hiRadio");
     if (el) el.classList.add("hidden");
     if (off()) { modoRun = null; objetivo(); return; }
     const m = M();
-    modoRun = sel.modo || modoDe(m);
-    if (modoRun === "inf" && !infOk(m)) modoRun = "camp";
+    if (net()) {
+      // online: vale o que o anfitrião escolheu na sala (mapa do criador ou anfitrião com versão antiga = jogo de sempre)
+      modoRun = netRun && netRun.modo || null;
+      if (!modoRun) { objetivo(); return; }
+    } else {
+      modoRun = sel.modo || modoDe(m);
+      if (modoRun === "inf" && !infOk(m)) modoRun = "camp";
+    }
     if (modoRun === "inf") {
       finalBak = CONFIG.boss.final;
       CONFIG.boss.final = 9999;
     } else {
       h = { fase: "ondas", got: {}, itens: [], L: lugares(m), gen: null, tec: null, inst: 0, fim: 0 };
-      setTimeout(() => { if (camp()) fala(1); }, 1200);
+      estS = ""; remH = -9;
+      if (!conv()) setTimeout(() => { if (camp()) fala(1); }, 1200);
     }
     objetivo();
   }
@@ -50580,30 +50748,29 @@ var HIST = (() => {
     if (finalBak != null) { CONFIG.boss.final = finalBak; finalBak = null; }
   }
   function ronda(n) {
-    if (!camp()) return;
+    if (!camp() || conv()) return;
     if (FALA[M().id] && FALA[M().id][n] && n !== 1) fala(n);
     if (n === 15 && !h.got.placa) { h.fase = "tecnico"; if (!(FALA[M().id] && FALA[M().id][15])) fala(15); }
     objetivo();
   }
   /** chamado quando a pausa entre ondas começa */
   function pausa() {
-    if (!camp()) return;
+    if (!camp() || conv()) return;
     if (S.round === 7 && !h.got.antena && h.fase === "ondas") {
       h.fase = "antena";
       h.itens.push({ k: "antena", x: h.L.antena.x, y: h.L.antena.y, t: 0 });
       fala("antena");
     } else if (h.fase === "defesa") {
-      h.fase = "ondas";
-      h.got.bateria = 1;
+      h.fase = "bateria";
       h.gen.on = 0;
-      fala("bateria");
+      h.itens.push({ k: "bateria", x: h.L.gerador.x + 22, y: h.L.gerador.y, t: 0 });
       try { SFX.perk(); } catch (e) {}
-      UI.toast("BATERIA CARREGADA", "#7dff6a");
+      aviso("BATERIA CARREGADA: LEVE ATÉ O RÁDIO", "#7dff6a");
     }
     objetivo();
   }
   /** a pausa fica parada (sem relógio, sem adiantar) enquanto a fase pede uma ação */
-  const segura = () => camp() && ["antena", "chave", "gerador", "placa", "instalar"].includes(h.fase);
+  const segura = () => camp() && ["antena", "entregaA", "chave", "gerador", "bateria", "entregaB", "placa", "instalar"].includes(h.fase);
   let libera = 0;
   function avisa() {
     try { SFX.deny(); } catch (e) {}
@@ -50611,6 +50778,7 @@ var HIST = (() => {
   }
   function solta() {
     libera = 1;
+    S.buyPhase.t = Math.max(S.buyPhase.t, (S.buyPhase.duration || 0) - 0.01); // online: não espera o voto da tropa
     try { skipPause(); } finally { libera = 0; }
   }
 
@@ -50619,6 +50787,7 @@ var HIST = (() => {
   function chefe(z) {
     if (modoRun === "inf") return false;
     if (!camp()) return false;
+    if (conv()) return true;
     if (S.round >= 14 && !h.got.chave && h.fase === "ondas") {
       h.fase = "chave";
       h.itens.push({ k: "chave", x: z.x, y: chao(z.x, z.y), t: 0 });
@@ -50631,7 +50800,7 @@ var HIST = (() => {
     try { return groundBelow(x, y - 4); } catch (e) { return y; }
   }
   function morte(z) {
-    if (!camp() || z.state === "dead") return;
+    if (!camp() || conv() || z.state === "dead") return;
     if (z.tec) {
       h.tec = null;
       h.itens.push({ k: "placa", x: z.x, y: chao(z.x, z.y), t: 0 });
@@ -50642,7 +50811,9 @@ var HIST = (() => {
   }
   /** o técnico foge do jogador; quando encurralado treme e pode ser pego */
   function tec(z, dt) {
-    const p = S.player, m = M(), I = m.inner || [0, m.w];
+    const m = M(), I = m.inner || [0, m.w];
+    let p = S.player, bd = 1e9;
+    for (const a of jogadores()) { const d = Math.abs(a.x - z.x) + Math.abs(a.y - z.y) * 2; if (d < bd) { bd = d; p = a; } }
     if (!p || z.hurtT > 0) return false;
     const dx = z.x - p.x, perto = Math.abs(dx) < 300 && Math.abs(p.y - z.y) < 90;
     let dir = perto ? Math.sign(dx) || 1 : (Math.sin(S.t * 0.7 + z.x * 0.01) > 0 ? 1 : -1);
@@ -50663,7 +50834,7 @@ var HIST = (() => {
     return h.genA;
   }
   function genHit(d) {
-    if (!camp() || !h.gen || h.fim) return;
+    if (!camp() || conv() || !h.gen || h.fim) return;
     h.gen.hp -= d;
     h.gen.hitT = 0.15;
     if (h.gen.hp <= 0) {
@@ -50671,7 +50842,7 @@ var HIST = (() => {
       h.fim = -1;
       try { SFX.explode(0); } catch (e) {}
       try { boom(h.gen.x, h.gen.y - 14, 60, true); } catch (e) {}
-      UI.toast("O GERADOR CAIU", "#ff5a4a");
+      aviso("O GERADOR CAIU", "#ff5a4a");
       diz("DUDA", "O gerador! Perdemos a bateria... a gente tem que começar tudo de novo.");
       setTimeout(() => { if (S.mode === "play") UI.over(false); }, 2600);
     }
@@ -50711,6 +50882,11 @@ var HIST = (() => {
     return { icon: "hammer", top: "RÁDIO DO MARCOS", main: "SEGURE PRA INSTALAR A PLACA", price: null, hold: 1 };
   }
   function usa(it, held, dt) {
+    if (conv()) {
+      if (it.o === "gerador") { if (held === "edge") { manda(["u", "g"]); try { SFX.click(); } catch (e) {} } }
+      else if (held && S.t - envU > 0.12) { envU = S.t; manda(["u", "r"], 1); }
+      return;
+    }
     if (it.o === "gerador") {
       if (held !== "edge") return;
       h.fase = "defesa";
@@ -50724,7 +50900,7 @@ var HIST = (() => {
       return;
     }
     if (it.o === "radio") {
-      if (!held) { h.inst = Math.max(0, h.inst - dt * 2); return; }
+      if (!held) { if (S.t - remH > 0.35) h.inst = Math.max(0, h.inst - dt * 2); return; }
       h.inst += dt;
       if (Math.random() < dt * 6) S.parts.push({ x: h.L.radio.x + rnd(-8, 8), y: h.L.radio.y - 22, vx: rnd(-30, 30), vy: rnd(-60, -10), life: 0.3, max: 0.3, col: "#ffd84a", sz: 1, g: 200 });
       if (h.inst >= INST_T) instalou();
@@ -50735,32 +50911,52 @@ var HIST = (() => {
     try { SFX.buy(); } catch (e) {}
     for (let i = 0; i < 12; i++) S.parts.push({ x: o.x, y: o.y - 10, vx: rnd(-70, 70), vy: rnd(-120, -30), life: 0.5, max: 0.5, col: "#7dff6a", sz: 1, g: 260 });
     if (o.k === "antena") {
-      h.got.antena = 1; h.fase = "ondas";
-      fala("antenaOk");
-      UI.toast("ANTENA NO RÁDIO", "#7dff6a");
-      objetivo();
-      setTimeout(() => { if (camp() && S.buyPhase.active) solta(); }, 900);
+      h.fase = "entregaA";
+      aviso("LEVE A ANTENA ATÉ O RÁDIO", "#ffd84a");
+    } else if (o.k === "bateria") {
+      h.fase = "entregaB";
+      aviso("LEVE A BATERIA ATÉ O RÁDIO", "#ffd84a");
     } else if (o.k === "chave") {
       h.got.chave = 1; h.fase = "gerador";
-      UI.toast("CHAVE DO GERADOR", "#ffd84a");
+      aviso("CHAVE DO GERADOR", "#ffd84a");
     } else if (o.k === "placa") {
       h.got.placa = 1; h.fase = "instalar";
       fala("placa");
-      UI.toast("PLACA DE MEMÓRIA", "#7dff6a");
+      aviso("PLACA DE MEMÓRIA", "#7dff6a");
     }
     objetivo();
   }
 
+  /** a peça chegou no rádio: só agora a onda seguinte começa */
+  function entregou() {
+    try { SFX.buy(); } catch (e) {}
+    const R = h.L.radio;
+    for (let i = 0; i < 14; i++) S.parts.push({ x: R.x, y: R.y - 24, vx: rnd(-70, 70), vy: rnd(-120, -30), life: 0.5, max: 0.5, col: "#7dff6a", sz: 1, g: 260 });
+    if (h.fase === "entregaA") { h.got.antena = 1; fala("antenaOk"); aviso("ANTENA NO RÁDIO", "#7dff6a"); }
+    else { h.got.bateria = 1; fala("bateria"); aviso("BATERIA NO RÁDIO", "#7dff6a"); }
+    h.fase = "ondas";
+    objetivo();
+    setTimeout(() => { if (camp() && S.buyPhase.active) solta(); }, 900);
+  }
   function update(dt) {
     falaTick(dt);
     if (!camp() || S.mode !== "play") return;
-    const p = S.player;
+    for (const o of h.itens) o.t += dt;
+    if (conv()) {
+      if (h.tecN && (!h.tec || h.tec.state === "dead")) h.tec = S.zs.find((z) => z.nid === h.tecN && z.state !== "dead") || null;
+      if (h.gen && h.gen.hitT > 0) h.gen.hitT -= dt;
+      return;
+    }
+    const J = jogadores();
     for (const o of h.itens) {
       if (o.got) continue;
-      o.t += dt;
-      if (p && !p.dead && Math.abs(p.x - o.x) < 20 && Math.abs(p.y - o.y) < 34) pegou(o);
+      for (const a of J) if (Math.abs(a.x - o.x) < 20 && Math.abs(a.y - o.y) < 34) { pegou(o); break; }
     }
     h.itens = h.itens.filter((o) => !o.got);
+    if (h.fase === "entregaA" || h.fase === "entregaB") {
+      const R = h.L.radio;
+      if (J.some((a) => Math.abs(a.x - R.x) < 28 && Math.abs(a.y - R.y) < 40)) entregou();
+    }
     if (h.gen && h.gen.hitT > 0) h.gen.hitT -= dt;
     if (h.fase === "defesa") objetivo();
     // técnico: o primeiro apagado que entra na onda 15
@@ -50769,10 +50965,13 @@ var HIST = (() => {
       if (z) {
         z.tec = 1; z.v = z.v; z.hp = z.maxHp = Math.max(z.maxHp, zHP(15) * 1.6); z.elite = 0;
         h.tec = z;
-        UI.toast("O TÉCNICO ESTÁ FUGINDO!", "#ffd84a");
+        aviso("O TÉCNICO ESTÁ FUGINDO!", "#ffd84a");
       }
     }
     if (h.tec && h.tec.state === "dead") h.tec = null;
+    // parceiro segurando AÇÃO no rádio (chega a cada ~0,12 s)
+    if (h.fase === "instalar" && S.t - remH < 0.35) { h.inst += dt; if (h.inst >= INST_T) instalou(); }
+    if (anf()) envia(dt);
   }
 
   // ---------- desenho no mundo (peças provisórias em pixel) ----------
@@ -50789,6 +50988,19 @@ var HIST = (() => {
     P.r(c, ex - d * 10 - 4, yy + 1, 8, 5, col);
     drawTxt(c, Math.round(Math.abs(x - ex) / 30) + " m", ex - 10 - d * 4, yy + 14, col, "#000");
   }
+  // placa de memória = arte do dono (placa de vídeo 35x31); sem a imagem, o desenho de antes
+  const PLACA = new Image();
+  PLACA.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAfCAYAAABtYXSPAAADDklEQVR4AexWTWgTQRT+rBIVYknbpEhaJfEgLdRDi1iQXqy2VSl4qGCRtAUPUcGTYkXBiweLeBER1B681IOKPQiiTSsIWi8ielDpRU3AH8RULSWgBLXON8msk83sEkNSczDkmzfvZ+Z9++bNslWooN9/Mk6HUfmVmboXW0AV/sDpUUpsz6+MINHV3YNAQwBTk7ESp3PfLp/MLyyBQPJ9Eg8fPHJfXWJvPhktQePaBk0r/9SVTPnT52YojIzoo5yGLpWey0WksBl0NRwK6ao1j5wdAHHgwkEQnOvoPbYL3ft2SOh2xipYm2mTgirDW6Wg1l49OoZLhy5K0Ja4EwfxaWYWjWuC8AQ8qG/248fXtETs3ASiTUGMj9xkuBEFkTGuFMaOLR1ihEwW2hlGS98GqXNIJ9MUOegZOp+j25WiyPBp7RuxKi/Gn2NdWwhvniaknJudhy9YK0P7ju/G1qFOUEqDYSiKzLIaj9xq+v60lNRZGYJHN3nlrjy+22duScmgd28/IPXzOyipm1AQGb6RFbgJK8MmVaBNB49PgXaSYB9xfqprI4URBZHhzeCt6D+xBwQ3Z094l66Az18NHocCDD/G8OjiEzMYODJmiMiYzGT4Hsn45ciy8/ZcO31dlnru8Wdp//JxHrw9TKYgHbbBu9IL3qzw9ma0RtqR+payRWRUMxnhGx29LMbMXy85Lb5NdXgWe2KByfTKsJcUGM8+UaSpO8GRjNMCZa/31+D1y1doj2yWTcnK0MfjVMeqJH2sDAkRJM9YO4omw5LvHRm09mMSNimlSqwkG56Vo84Ff3dM4hMiGt2PeCLBtdBLzutqAhPxOLiAySlJoHZ1NdhrXMO+45tZ+Rmjw7Uy4VAoEyvI8RtHKmquS+E43Loe/XXLMdi0CsOdLVLyGpOIcEOtp63XtyBN9sGVjBXM20VYhvxJ27aTiAzfkFBzSnskbYyz26m7klHHJJ9KVYKr7FA+N8k1dj9tGlzJaHGLMnUlwyZeFBbZJM5k9JJmg8stnMmUO7Nh/ywZg+cfmCqKzG8AAAD//+W5TN8AAAAGSURBVAMA8WdpTuB7e3AAAAAASUVORK5CYII=";
+  function placa(c, x, y, k) {
+    k = k || 1;
+    if (PLACA.complete && PLACA.naturalWidth) {
+      const w = Math.round(PLACA.naturalWidth * k), a = Math.round(PLACA.naturalHeight * k), s0 = c.imageSmoothingEnabled;
+      c.imageSmoothingEnabled = false; c.drawImage(PLACA, Math.round(x - w / 2), Math.round(y - a), w, a); c.imageSmoothingEnabled = s0;
+      return;
+    }
+    P.r(c, x - 7, y - 9, 14, 9, "#1f7a3a"); P.r(c, x - 7, y - 9, 14, 1, "#3ac46a");
+    P.r(c, x - 4, y - 7, 4, 3, "#111"); P.r(c, x + 1, y - 7, 4, 3, "#111");
+  }
   function desenhaPeca(c, o) {
     const x = Math.round(o.x), y = Math.round(o.y - 6 - Math.abs(Math.sin(o.t * 3)) * 4);
     c.globalAlpha = 0.35 + 0.2 * Math.sin(o.t * 5);
@@ -50802,12 +51014,12 @@ var HIST = (() => {
     } else if (o.k === "chave") {
       P.r(c, x - 5, y - 8, 6, 6, "#ffd84a"); P.r(c, x - 3, y - 6, 2, 2, "#3a2400");
       P.r(c, x + 1, y - 6, 7, 2, "#ffd84a"); P.r(c, x + 5, y - 4, 1, 2, "#ffd84a"); P.r(c, x + 7, y - 4, 1, 3, "#ffd84a");
-    } else if (o.k === "placa") {
-      P.r(c, x - 7, y - 9, 14, 9, "#1f7a3a"); P.r(c, x - 7, y - 9, 14, 1, "#3ac46a");
-      P.r(c, x - 4, y - 7, 4, 3, "#111"); P.r(c, x + 1, y - 7, 4, 3, "#111");
-      for (let i = 0; i < 6; i++) P.r(c, x - 6 + i * 2, y, 1, 2, "#e8c050");
-    }
-    drawTxt(c, o.k === "antena" ? "ANTENA" : o.k === "chave" ? "CHAVE" : "PLACA", x - 14, y - 36, "#7dff6a", "#000");
+    } else if (o.k === "bateria") {
+      P.r(c, x - 7, y - 12, 14, 12, "#3a3f48"); P.r(c, x - 7, y - 12, 14, 1, "#5a606a");
+      P.r(c, x - 5, y - 14, 3, 2, "#c8ccd4"); P.r(c, x + 2, y - 14, 3, 2, "#ff4a3a");
+      P.r(c, x - 4, y - 8, 8, 3, (S.t * 3 | 0) % 2 ? "#7dff6a" : "#2a7a3a");
+    } else if (o.k === "placa") placa(c, x, y);
+    drawTxt(c, o.k === "antena" ? "ANTENA" : o.k === "chave" ? "CHAVE" : o.k === "bateria" ? "BATERIA" : "PLACA", x - 14, y - 36, "#7dff6a", "#000");
     seta(c, x, y - 30, "#7dff6a");
   }
   function desenhaRadio(c) {
@@ -50818,7 +51030,7 @@ var HIST = (() => {
     P.r(c, x + 4, y - 25, 3, 3, "#c8ccd4"); P.r(c, x + 4, y - 20, 3, 2, "#c8ccd4");
     if (h.got.antena) { P.r(c, x + 8, y - 48, 1, 20, "#c8ccd4"); P.r(c, x + 7, y - 50, 3, 2, (S.t * 3 | 0) % 2 ? "#ff4a3a" : "#7a1a14"); }
     if (h.got.bateria) { P.r(c, x - 26, y - 10, 9, 10, "#3a3f48"); P.r(c, x - 24, y - 8, 5, 2, "#7dff6a"); }
-    if (h.fase === "instalar") {
+    if (h.fase === "instalar" || h.fase === "entregaA" || h.fase === "entregaB") {
       seta(c, x, y - 52, "#ffd84a");
       drawTxt(c, "RÁDIO", x - 12, y - 70, "#ffd84a", "#000");
       if (h.inst > 0) { P.r(c, x - 16, y - 34, 32, 3, "#000"); P.r(c, x - 16, y - 34, Math.round(32 * Math.min(1, h.inst / INST_T)), 3, "#7dff6a"); }
@@ -50845,7 +51057,7 @@ var HIST = (() => {
     for (const o of h.itens) if (!o.got) desenhaPeca(c, o);
     if (h.tec && h.tec.state !== "dead") {
       const z = h.tec, x = Math.round(z.x), y = Math.round(z.y - z.h - 16);
-      P.r(c, x - 4, y, 8, 5, "#1f7a3a"); P.r(c, x - 4, y, 8, 1, "#3ac46a");
+      placa(c, x, y + 6, 0.5);
       drawTxt(c, "TÉCNICO", x - 16, y - 12, "#ffd84a", "#000");
     }
     // seta na borda da tela até o próximo alvo
@@ -50853,7 +51065,7 @@ var HIST = (() => {
     const it = h.itens.find((o) => !o.got);
     if (it) alvo2 = it;
     else if (h.fase === "gerador") alvo2 = h.L.gerador;
-    else if (h.fase === "instalar") alvo2 = h.L.radio;
+    else if (h.fase === "instalar" || h.fase === "entregaA" || h.fase === "entregaB") alvo2 = h.L.radio;
     else if (h.fase === "tecnico" && h.tec) alvo2 = h.tec;
     else if (h.fase === "defesa" && h.gen) alvo2 = h.gen;
     if (alvo2) setaBorda(c, alvo2.x, alvo2.y, h.fase === "defesa" ? "#ff9a3c" : "#7dff6a");
@@ -50861,8 +51073,10 @@ var HIST = (() => {
 
   // ---------- fim do capítulo ----------
   function instalou() {
+    if (conv()) return;
     h.fase = "fim"; h.fim = 1; h.inst = 0;
     objetivo();
+    if (anf()) { envia(0, 1); manda(["c"]); }
     try { SFX.perk(); } catch (e) {}
     for (const z of S.zs) if (z.state !== "dead") { z.hp = 0; killZ(z, false, "nuke"); }
     S.toSpawn = S.spawned;
@@ -50883,7 +51097,10 @@ var HIST = (() => {
   /** relatório: depois do capítulo 1 vencido avisa o que liberou */
   function fim(win) {
     const m = M();
+    if (CENA.on) CENA.fecha();
     if (modoRun === "camp" && win) {
+      D().cap[m.id] = 1;
+      try { SAVE.save(); } catch (e) {}
       setTimeout(() => {
         const ord = campMaps(curCamp), k = ord.indexOf(S.mi), nx = ord[k + 1] != null ? MAPS[ord[k + 1]] : null;
         UI.toast((nx ? "CAPÍTULO " + (k + 2) + " LIBERADO \xB7 " : "") + "INFINITO: " + m.name, "#7dff6a");
@@ -50892,8 +51109,137 @@ var HIST = (() => {
     objetivo();
     const el = $("hiRadio");
     if (el) el.classList.add("hidden");
+    RADIO.para();
     sai();
     modoRun = null;
+  }
+
+  // ---------- online ----------
+  let estS = "", estT = 0, estK = 0, remH = -9, envU = -9;
+  /** quem pode pegar peça: o jogador daqui e os parceiros de verdade (bot não pega) */
+  function jogadores() {
+    const L = S.players && S.players.length ? S.players : [S.player];
+    return L.filter((a) => a && !a.dead && !a.out && !(a.down > 0) && (a === S.player || a.remote));
+  }
+  function estado() {
+    return [h.fase, Object.keys(h.got).join(","), h.itens.filter((o) => !o.got).map((o) => [o.k, Math.round(o.x), Math.round(o.y)]),
+      h.gen ? [Math.max(0, Math.round(h.gen.hp)), h.gen.max, h.gen.on ? 1 : 0] : 0, h.tec && h.tec.nid || 0, Math.round(h.inst * 10) / 10, h.fim];
+  }
+  /** anfitrião: manda o estado do capítulo quando muda (no máximo ~8 por segundo) e a cada 2 s de garantia */
+  function envia(dt, ja) {
+    estT -= dt; estK -= dt;
+    if (!ja && estT > 0) return;
+    estT = 0.12;
+    const s = estado(), j = JSON.stringify(s);
+    if (!ja && j === estS && estK > 0) return;
+    estS = j; estK = 2;
+    manda(["s", s]);
+  }
+  /** convidado: aplica o estado que o anfitrião mandou */
+  function aplica(s) {
+    if (!camp() || !Array.isArray(s)) return;
+    const f0 = h.fase, n0 = h.itens.length;
+    h.fase = OBJ[s[0]] != null || s[0] === "ondas" || s[0] === "fim" ? s[0] : h.fase;
+    h.got = {};
+    for (const k of String(s[1] || "").split(",")) if (/^(antena|chave|placa|bateria)$/.test(k)) h.got[k] = 1;
+    const old = h.itens;
+    h.itens = (Array.isArray(s[2]) ? s[2] : []).slice(0, 6).filter((q) => /^(antena|chave|placa|bateria)$/.test(q[0])).map((q) => {
+      const o = old.find((p) => p.k === q[0]);
+      return { k: q[0], x: +q[1] || 0, y: +q[2] || G0, t: o ? o.t : 0 };
+    });
+    if (h.itens.length < n0) { try { SFX.buy(); } catch (e) {} }
+    if (Array.isArray(s[3])) {
+      const L = h.L.gerador;
+      h.gen = h.gen || { x: L.x, y: L.y, hp: GEN_HP, max: GEN_HP, on: 0, hitT: 0 };
+      if (+s[3][0] < h.gen.hp) h.gen.hitT = 0.15;
+      h.gen.hp = +s[3][0] || 0; h.gen.max = +s[3][1] || GEN_HP; h.gen.on = s[3][2] ? 1 : 0;
+    } else h.gen = null;
+    h.tecN = s[4] | 0;
+    if (!h.tecN) h.tec = null;
+    h.inst = +s[5] || 0; h.fim = s[6] | 0;
+    if (f0 !== h.fase && h.fase === "defesa") {
+      // rodada extra no convidado: só a tela (os zumbis vêm do anfitrião)
+      S.buyPhase.active = false; S.buyPhase.t = 0; S.inter = 0;
+      if (S.shopOpen) { S.shopOpen = false; try { UI.shopClose(() => {}); } catch (e) {} }
+      UI.round(S.round, "RODADA EXTRA \xB7 DEFENDA O GERADOR");
+      try { SFX.round(); SFX.power(); } catch (e) {}
+    }
+    objetivo();
+  }
+  /** anfitrião: o convidado apertou o gerador ("g") ou está segurando no rádio ("r") */
+  function usaRem(o, who) {
+    const a = (S.players || []).find((q) => q.remote && q.slot === who);
+    if (!a || a.dead || a.down > 0) return;
+    if (o === "g" && h.fase === "gerador" && Math.abs(a.x - h.L.gerador.x) < 60) usa({ k: "hist", o: "gerador" }, "edge", 0);
+    if (o === "r" && h.fase === "instalar" && Math.abs(a.x - h.L.radio.x) < 60) remH = S.t;
+  }
+  /** mensagens "hi" da rede */
+  function rede(d, who) {
+    if (!Array.isArray(d)) return;
+    const t = d[0];
+    if (t === "m") { if (!ONL.isHost()) { salaRec = { modo: d[1] === "inf" ? "inf" : d[1] === "camp" ? "camp" : null, dif: DIF[d[2]] ? d[2] : "normal" }; salaPinta(); } return; }
+    if (t === "q") { if (!ONL.isHost()) HQ.rede(d[1] | 0); return; }
+    if (t === "u") { if (anf() && camp()) usaRem(d[1], who); return; }
+    if (!conv()) return;
+    if (t === "s") aplica(d[1]);
+    else if (t === "f") { if (camp() && typeof d[1] !== "object") { const k = d[1]; const F = FALA[M().id] && FALA[M().id][k] || FALA.geral[k]; if (F) for (const f of F) fila.push(f); } }
+    else if (t === "d") fila.push([limpa(d[1]), limpa(d[2])]);
+    else if (t === "t") UI.toast(limpa(d[1]), /^#[0-9a-f]{3,6}$/i.test(d[2]) ? d[2] : "#ffd84a");
+    else if (t === "c" && camp()) { h.fase = "fim"; h.fim = 1; objetivo(); if (M().id === "adega") CENA.butantan(() => {}); }
+  }
+  /** sala: o anfitrião escolhe CAMPANHA ou INFINITO (e a dificuldade); o convidado vê */
+  function salaPinta(L, host) {
+    const box = $("hiSala");
+    if (!box) return;
+    if (L === undefined) { L = ONL.st.L; host = ONL.isHost(); }
+    const m = L && MAPS.find((q) => q.id === L.map);
+    if (!m || !CAP[m.id]) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+    box.classList.remove("hidden");
+    const c = CAP[m.id];
+    if (host) {
+      if (salaSel.map !== m.id) { salaSel.map = m.id; salaSel.modo = modoDe(m); salaSel.dif = D().dif || "normal"; }
+      if (salaSel.modo === "inf" && !infOk(m)) salaSel.modo = "camp";
+      const ok = infOk(m), k = salaSel.modo + "|" + salaSel.dif + "|" + m.id + "|" + ok;
+      if (box._k !== k) {
+        box._k = k;
+        box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><div class="lbChips hiSM">
+          <button class="lbChip${salaSel.modo === "camp" ? " sel" : ""}" data-m="camp">CAMPANHA \xB7 CAP. ${c.n}</button>
+          <button class="lbChip${salaSel.modo === "inf" ? " sel" : ""}${ok ? "" : " lock"}" data-m="inf" ${ok ? "" : "disabled"}>${ok ? "INFINITO" : "🔒 INFINITO"}</button></div></div>` +
+          `<div class="lbRow"><span class="mzK">DIFICULDADE</span><div class="lbChips hiSM">` + Object.keys(DIF).map((q) => `<button class="lbChip${salaSel.dif === q ? " sel" : ""}" data-d="${q}">${DIF[q].n}</button>`).join("") + `</div></div>` +
+          `<p class="lbNote">${DIF[salaSel.dif].d} ${salaSel.modo === "camp" ? "Capítulo da história, com o rádio do Marcos." : "Sem limite de onda."}${ok ? "" : " Vença este capítulo pra liberar o infinito."}</p>`;
+        box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { if (b.disabled) return; salaSel.modo = b.dataset.m; D().modo[m.id] = salaSel.modo; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
+        box.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { salaSel.dif = D().dif = b.dataset.d; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
+      }
+      const t = performance.now();
+      if (salaSel.env !== k || t - salaSel.envT > 3000) { salaSel.env = k; salaSel.envT = t; manda(["m", salaSel.modo, salaSel.dif]); }
+    } else {
+      const r = salaRec, k = r ? r.modo + "|" + r.dif + "|" + m.id : "?|" + m.id;
+      if (box._k === k) return;
+      box._k = k;
+      box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><b class="hiSV">${!r ? "..." : r.modo === "inf" ? "INFINITO \xB7 " + DIF[r.dif].n : r.modo === "camp" ? "CAMPANHA \xB7 CAP. " + c.n + " \xB7 " + DIF[r.dif].n : "O DE SEMPRE"}</b></div><p class="lbNote">O anfitrião escolhe o modo.</p>`;
+    }
+  }
+  /** anfitrião: o que vai junto no "go" */
+  function go(map) {
+    if (/^cm_/.test(map || "")) return {};
+    const m = MAPS.find((q) => q.id === map);
+    if (!m || !CAP[m.id]) return {};
+    let modo = salaSel.map === m.id && salaSel.modo || modoDe(m);
+    if (modo === "inf" && !infOk(m)) modo = "camp";
+    return { hm: modo, hd: salaSel.map === m.id && salaSel.dif || D().dif || "normal" };
+  }
+  /** todos: guarda a escolha que veio no "go" */
+  function sala(d) {
+    netRun = d && (d.hm === "camp" || d.hm === "inf") ? { modo: d.hm, dif: DIF[d.hd] ? d.hd : "normal" } : null;
+    HQ.rede(null);
+  }
+  /** online: quadrinho do capítulo 1 antes da contagem, o anfitrião passa as páginas para todos */
+  function antesOn(d, seguir) {
+    if (!netRun || netRun.modo !== "camp" || !d || d.map !== "adega") return false;
+    const i = MAPS.findIndex((q) => q.id === d.map);
+    if (i < 0) return false;
+    HQ.abre(MAPS[i], seguir, ONL.isHost() ? "anf" : "conv");
+    return true;
   }
 
   // ---------- painel do mapa: CAMPANHA / INFINITO e dificuldade ----------
@@ -50910,8 +51256,8 @@ var HIST = (() => {
       box.innerHTML = `<div class="mzRow"><span class="mzK">MODO</span><div class="mzBots">
         <button role="radio" data-m="camp" aria-checked="${sel.modo === "camp"}">CAMPANHA \xB7 CAP. ${c.n}${D().cap[m.id] ? " ✔" : ""}</button>
         <button role="radio" data-m="inf" aria-checked="${sel.modo === "inf"}" ${ok ? "" : "disabled"}>${ok ? "INFINITO" : "🔒 INFINITO"}</button></div></div>` +
-        (sel.modo === "inf" ? `<div class="mzRow"><span class="mzK">DIFICULDADE</span><div class="mzBots hiDif">` + Object.keys(DIF).map((k) => `<button role="radio" data-d="${k}" aria-checked="${sel.dif === k}">${DIF[k].n}</button>`).join("") + `</div></div><div class="mzDiff hiDD">${DIF[sel.dif].d} Sem limite de onda: depois da 20 fica mais difícil a cada onda.</div>` :
-        `<div class="mzDiff hiDD">${ok ? "" : "Vença este capítulo na campanha pra liberar o modo infinito deste mapa."}</div>`);
+        `<div class="mzRow"><span class="mzK">DIFICULDADE</span><div class="mzBots hiDif">` + Object.keys(DIF).map((k) => `<button role="radio" data-d="${k}" aria-checked="${sel.dif === k}">${DIF[k].n}</button>`).join("") + `</div></div>` +
+        `<div class="mzDiff hiDD">${DIF[sel.dif].d}${sel.modo === "inf" ? " Sem limite de onda: depois da 20 fica mais difícil a cada onda." : ok ? "" : " Vença este capítulo na campanha pra liberar o modo infinito deste mapa."}</div>`;
       box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => {
         if (b.disabled) return;
         sel.modo = b.dataset.m; D().modo[m.id] = sel.modo;
@@ -50943,7 +51289,36 @@ var HIST = (() => {
     return `<span class="hiCap">CAP. ${CAP[m.id].n}${D().cap[m.id] ? " ✔" : ""}</span>`;
   }
 
-  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, lugares, get h() { return h; }, get cena() { return CENA.on; } };
+  // ---------- peças do criador de mapas (aba HISTÓRIA): marcam o lugar; na partida o desenho é o do capítulo ----------
+  const MARCA = { "hist-radio": "radio", "hist-antena": "antena", "hist-gerador": "gerador" };
+  try {
+    if (window.MAPA && MAPA.def && MAPA.CATS) {
+      MAPA.CATS.push(["historia", "HISTÓRIA"]);
+      const tag = (c, x, y, cor) => { P.r(c, x - 15, y + 3, 30, 3, cor); P.r(c, x - 1, y + 1, 2, 2, cor); };
+      MAPA.def("historia", "hist-radio", "Rádio do Marcos (história)", (c, R, x, y) => {
+        P.r(c, x - 18, y - 16, 36, 3, "#6b4426"); P.r(c, x - 16, y - 13, 2, 13, "#4a2e18"); P.r(c, x + 14, y - 13, 2, 13, "#4a2e18");
+        P.r(c, x - 12, y - 28, 24, 12, "#2a2e36"); P.r(c, x - 12, y - 28, 24, 1, "#4a5060");
+        P.r(c, x - 9, y - 25, 10, 6, "#1a3a24"); P.r(c, x + 4, y - 25, 3, 3, "#c8ccd4"); P.r(c, x + 4, y - 20, 3, 2, "#c8ccd4");
+        P.r(c, x + 8, y - 48, 1, 20, "#c8ccd4"); P.r(c, x + 7, y - 50, 3, 2, "#ff4a3a");
+        tag(c, x, y, "#7dff6a");
+      }, { marca: 1 });
+      MAPA.def("historia", "hist-antena", "Antena (história)", (c, R, x, y) => {
+        P.r(c, x - 1, y - 25, 2, 22, "#c8ccd4"); P.r(c, x, y - 25, 1, 22, "#ffffff");
+        P.r(c, x - 7, y - 21, 14, 1, "#9aa0aa"); P.r(c, x - 5, y - 15, 10, 1, "#9aa0aa"); P.r(c, x - 3, y - 9, 6, 1, "#9aa0aa");
+        P.r(c, x - 1, y - 28, 3, 3, "#ff4a3a"); P.r(c, x - 4, y - 3, 9, 3, "#3a3f48");
+        tag(c, x, y, "#7dff6a");
+      }, { marca: 1 });
+      MAPA.def("historia", "hist-gerador", "Gerador (história)", (c, R, x, y) => {
+        P.r(c, x - 16, y - 20, 32, 20, "#c8a020"); P.r(c, x - 16, y - 20, 32, 2, "#ffe070");
+        P.r(c, x - 12, y - 16, 12, 10, "#3a3a3a"); P.r(c, x + 4, y - 15, 8, 3, "#5a5a5a"); P.r(c, x + 4, y - 10, 8, 3, "#5a5a5a");
+        P.r(c, x - 18, y - 2, 36, 2, "#222");
+        tag(c, x, y, "#ffd84a");
+      }, { marca: 1 });
+    }
+  } catch (e) { console.warn("HIST criador", e); }
+
+  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, lugares, get h() { return h; }, get cena() { return CENA.on; },
+    rede, salaPinta, go, sala, antesOn, get netRun() { return netRun; } };
 })();
 
 // ---------- quadrinho de abertura do capítulo 1 (provisório: cena do mapa + texto) ----------
@@ -50955,25 +51330,42 @@ var HQ = (() => {
       { t: "Até que a Duda bate na porta: \"Marcos! O vigia da laje sumiu... e tem barulho na rua.\"", ox: 0.8 }
     ]
   };
-  function abre(m, seguir) {
+  let vivo = null, pend = null;
+  /** online: o anfitrião mandou ir para a página i (-1 = fechar) */
+  function rede(i) {
+    if (i == null) { pend = null; return; }
+    if (vivo) vivo(i); else pend = i;
+  }
+  function abre(m, seguir, rd) {
     const L = Q[m.id], el = $("hiHq");
     if (!L || !el) return seguir();
-    let i = 0, url = "";
+    let i = 0, url = "", feito = 0, tmo = 0;
     try { url = scenePreview(S.mi, 960, 540).toDataURL("image/jpeg", 0.85); } catch (e) {}
-    const fecha = () => { el.classList.add("hidden"); el.innerHTML = ""; seguir(); };
+    const fecha = () => {
+      if (feito) return;
+      feito = 1; vivo = null; clearTimeout(tmo);
+      if (rd === "anf") { try { ONL.hiSend(["q", -1]); } catch (e) {} }
+      el.classList.add("hidden"); el.innerHTML = ""; seguir();
+    };
+    if (rd === "conv") {
+      vivo = (k) => { if (k < 0 || k >= L.length) fecha(); else { i = k; pinta(); } };
+      tmo = setTimeout(fecha, 60000); // se o aviso do anfitrião se perder, não prende o convidado
+    }
     const pinta = () => {
       const q = L[i];
       el.innerHTML = `<div class="hqBox"><div class="hqTop"><small>CAPÍTULO ${HIST.CAP[m.id].n}</small><b>${HIST.CAP[m.id].t}</b></div>
         <div class="hqQ" style="background-image:url(${url});background-position:${Math.round(q.ox * 100)}% 60%"><div class="hqTx">${q.t}</div></div>
-        <div class="hqFoot"><span>${i + 1}/${L.length}</span><button class="btn alt yo hqSkip">PULAR</button><button class="btn yo hqGo">${i < L.length - 1 ? "CONTINUA" : "BORA"}</button></div></div>`;
+        <div class="hqFoot"><span>${i + 1}/${L.length}</span>${rd === "conv" ? `<span class="hqEsp">O ANFITRIÃO PASSA A HISTÓRIA</span>` : `<button class="btn alt yo hqSkip">PULAR</button><button class="btn yo hqGo">${i < L.length - 1 ? "CONTINUA" : "BORA"}</button>`}</div></div>`;
+      if (rd === "conv") return;
       el.querySelector(".hqSkip").onclick = (e) => { e.stopPropagation(); fecha(); };
-      el.querySelector(".hqGo").onclick = (e) => { e.stopPropagation(); try { SFX.swap(); } catch (er) {} if (++i >= L.length) fecha(); else pinta(); };
+      el.querySelector(".hqGo").onclick = (e) => { e.stopPropagation(); try { SFX.swap(); } catch (er) {} if (++i >= L.length) fecha(); else { if (rd === "anf") { try { ONL.hiSend(["q", i]); } catch (er) {} } pinta(); } };
     };
     el.classList.remove("hidden");
     pinta();
+    if (rd === "conv" && pend != null) { const k = pend; pend = null; vivo(k); }
     setTimeout(() => { try { el.querySelector(".hqGo").focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
-  return { abre };
+  return { abre, rede };
 })();
 
 // ---------- cena do capítulo 1: transmissão do Instituto Butantan (pixel desenhado em código, provisório) ----------
@@ -51081,7 +51473,7 @@ var CENA = (() => {
     if (t >= FIM) return acaba();
     raf = requestAnimationFrame(passo);
   }
-  return { butantan, get on() { return on; } };
+  return { butantan, fecha: () => { if (on) acaba(); }, get on() { return on; } };
 })();
 
 /* ==== v29.65: fases da campanha feitas no criador de mapas (depois de todos os módulos MAPA) ==== */

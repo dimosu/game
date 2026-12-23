@@ -1,7 +1,7 @@
 // v29.86: a mesa de upgrade saiu do lado da loja. Agora é uma por mapa, sozinha, em lugar sorteado a cada partida como a
 // geladeira do fiado, e fica no mesmo lugar a partida inteira. No criador de mapas ela pode ter lugar marcado (item k:"mesa").
 // Online: o lugar sai da semente da sala e o anfitrião confirma o dele (e o da geladeira) na foto completa ("mg").
-// Uso: node tools/patches/v29.86-mesa-solta.js index.html [versão-nova]   (roda depois do v29.84-termica.js)
+// Uso: node tools/patches/v29.86-mesa-solta.js index.html [versão-nova]   (roda depois do v29.78-historia-online.js, da v29.85)
 const fs = require('fs'), path = require('path');
 const F = process.argv[2], V = process.argv[3] || '29.86';
 let s = fs.readFileSync(F, 'utf8');
@@ -98,6 +98,10 @@ rep('    if (m.box && m.box.y === G0) add(m.box.x - 10, m.box.x + BOX_W + 10);',
 rep('    if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);', '    if (m.box && m.box.y === G0) occF.push([m.box.x - 8, m.box.x + BOX_W + 8]);\n    if (m.mesa && m.mesa.y === G0) occF.push([m.mesa.x - 8, m.mesa.x + MESA_W + 8]);');
 rep('    if (m.box && m.box.y === G0) ocup.push([m.box.x - 4, m.box.x + BOX_W + 4]);', '    if (m.box && m.box.y === G0) ocup.push([m.box.x - 4, m.box.x + BOX_W + 4]);\n    if (m.mesa && m.mesa.y === G0) ocup.push([m.mesa.x - 4, m.mesa.x + MESA_W + 4]);');
 rep('    if (m.box && m.box.y === G0) add(m.box.x - 6, m.box.x + BOX_W + 6);', '    if (m.box && m.box.y === G0) add(m.box.x - 6, m.box.x + BOX_W + 6);\n    if (m.mesa && m.mesa.y === G0) add(m.mesa.x - 6, m.mesa.x + MESA_W + 6);');
+// v29.85 tinha duas funções "sala" no HIST e a segunda ganhava: procurar o BAR/QUINTAL da Adega apagava a escolha de modo e
+// dificuldade que veio do anfitrião (e a mesa procura esses lugares antes de a história começar)
+rep('  function sala(m, nome) {', '  function comodo(m, nome) {');
+rep('const bar = sala(m, "BAR") || rN, q = sala(m, "QUINTAL") || rG;', 'const bar = comodo(m, "BAR") || rN, q = comodo(m, "QUINTAL") || rG;');
 rep('infOk, cardTag, CAP, DIF, get h()', 'infOk, cardTag, CAP, DIF, lugares, get h()');
 
 // ---------- online ----------
