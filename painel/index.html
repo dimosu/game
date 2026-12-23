@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel de updates · Quebrada Z</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Painel de updates da dupla (dono + amigo). Página separada do jogo: quebradaz.github.io/game/painel/
+  Não guarda segredo nenhum e não escreve nada. Lê só dados públicos:
+   - versão no ar: ../sw.js deste mesmo site (CACHE) e o último "pages build and deployment";
+   - updates: pull requests do repositório (API pública do GitHub, 60 pedidos por hora por rede);
+   - registro: docs/REGISTRO-DE-UPDATES.md da main (raw.githubusercontent, não gasta a cota).
+  Quem fez: a linha "Requested by" que o Claude põe no topo de todo PR; sem ela, quem abriu o PR.
+  Para o amigo aparecer como "Amigo", nada a fazer: todo login que não está em DONO vira Amigo.
+-->
+<style>
+:root{
+  --bg:#0A0F1C;--bg2:#0F1626;--panel:#131B2E;--panel2:#18223A;--line:#222C44;
+  --fg:#E9EEF7;--muted:#9AA5BB;--dim:#6B7690;
+  --ok:#3FCF9B;--warn:#F5B547;--bad:#FF7A7A;--info:#7AB8FF;--on-accent:#140C00;
+  --accent:#F5A524;--accent-soft:#F5A52426;--friend:#B58CFF;--friend-soft:#B58CFF26;
+  --shadow:0 18px 40px -24px #000c;
+  --f-sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{
+  --bg:#F2F5FA;--bg2:#E8EDF5;--panel:#FFFFFF;--panel2:#F6F8FC;--line:#D5DDEA;
+  --fg:#0A0F1C;--muted:#46526D;--dim:#5D6983;--ok:#0B7F57;--warn:#8F5600;--bad:#C0392B;--info:#1F5FB8;--on-accent:#FFFFFF;
+  --accent:#B86E00;--accent-soft:#B86E001A;--friend:#6B3FC4;--friend-soft:#6B3FC41A;--shadow:0 18px 36px -26px #0A0F1C55;color-scheme:light}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--f-sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+a{color:var(--accent)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+header.top img{width:40px;height:40px;border-radius:10px}
+header.top h1{font-size:22px}
+header.top .sub{color:var(--muted);font-size:13px}
+header.top .sp{flex:1}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .d{font-size:13px;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer;color:var(--muted);font-weight:600}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.filters .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.filters input{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.day{font-size:13px;color:var(--muted);font-weight:600;margin:18px 0 8px}
+.day::first-letter{text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.card>button.head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 14px;cursor:pointer}
+.card>button.head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--panel2);border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;color:var(--accent);overflow:hidden;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.amigo{color:var(--friend)}
+.av.amigo{border-color:var(--friend)}
+.ttl{font-weight:600;line-height:1.3}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;align-items:center}
+.who{font-weight:600;color:var(--accent)}
+.who.amigo{color:var(--friend)}
+.role{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:1px 6px;background:var(--accent-soft);color:var(--accent)}
+.role.amigo{background:var(--friend-soft);color:var(--friend)}
+.ver{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--fg)}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.noar{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.st.aberto{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.st.rasc{background:color-mix(in srgb,var(--dim) 25%,transparent);color:var(--muted)}
+.st.fechado{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.body{border-top:1px solid var(--line);padding:14px 16px;background:var(--bg2)}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;font-size:13px;margin-bottom:12px}
+.times b{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.md{font-size:14px;overflow-wrap:anywhere}
+.md h2,.md h3,.md h4{font-size:15px;margin:12px 0 4px}
+.md ul{margin:4px 0;padding-left:20px}
+.md p{margin:6px 0}
+.md code{font-family:var(--f-mono);font-size:12.5px;background:var(--panel2);border-radius:4px;padding:0 4px}
+.md pre{background:var(--panel2);border-radius:8px;padding:10px;overflow:auto;font-size:12.5px}
+.md pre code{background:none;padding:0}
+.commits{margin-top:12px;font-size:13px}
+.commits h4{font-size:13px;margin:0 0 6px;color:var(--muted)}
+.commits li{margin:3px 0}
+.commits .h{font-family:var(--f-mono);color:var(--muted)}
+.links{margin-top:12px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.empty,.msg{color:var(--muted);text-align:center;padding:30px 10px}
+.msg.err{color:var(--bad)}
+.foot{color:var(--dim);font-size:12px;margin-top:24px;text-align:center}
+.reg h3{font-size:16px;margin:22px 0 6px}
+.reg blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--warn);background:var(--panel);border-radius:8px}
+.reg .entry{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:10px}
+.reg .entry h3{margin:0 0 6px}
+@media (max-width:560px){.card>button.head{grid-template-columns:auto 1fr}.card>button.head .st{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="../icons/icon-192.png" alt="">
+    <div>
+      <h1>Painel de updates da dupla</h1>
+      <div class="sub">Quebrada Z · o que está no ar, o que está aberto e quem fez cada coisa</div>
+    </div>
+    <div class="sp"></div>
+    <button class="btn" id="reload" type="button">Atualizar</button>
+  </header>
+
+  <section class="stats" aria-label="Resumo">
+    <div class="stat"><div class="k">Versão no ar</div><div class="v" id="sVer">…</div><div class="d" id="sVerD">carregando</div></div>
+    <div class="stat"><div class="k">Último update publicado</div><div class="v" id="sLast" style="font-size:18px">…</div><div class="d" id="sLastD"></div></div>
+    <div class="stat"><div class="k">Abertos agora</div><div class="v" id="sOpen">…</div><div class="d" id="sOpenD"></div></div>
+    <div class="stat"><div class="k">Quem mais publicou (30 dias)</div><div class="v" id="sWho" style="font-size:18px">…</div><div class="d" id="sWhoD"></div></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="lista" type="button">Updates</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="registro" type="button">Registro escrito</button>
+  </div>
+
+  <section id="tabLista">
+    <div class="filters" role="group" aria-label="Filtros">
+      <button class="chip" data-st="todos" aria-pressed="true" type="button">Todos</button>
+      <button class="chip" data-st="noar" aria-pressed="false" type="button">No ar</button>
+      <button class="chip" data-st="aberto" aria-pressed="false" type="button">Abertos</button>
+      <button class="chip" data-st="fechado" aria-pressed="false" type="button">Fechados</button>
+      <span class="sep"></span>
+      <button class="chip" data-who="todos" aria-pressed="true" type="button">Todo mundo</button>
+      <button class="chip" data-who="dono" aria-pressed="false" type="button">Dono</button>
+      <button class="chip" data-who="amigo" aria-pressed="false" type="button">Amigo</button>
+      <input id="q" type="search" placeholder="Buscar por versão, título ou palavra…" aria-label="Buscar">
+    </div>
+    <div id="list"><div class="msg">Carregando updates…</div></div>
+  </section>
+
+  <section id="tabRegistro" class="reg" hidden>
+    <div id="reg"><div class="msg">Carregando o registro…</div></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const REPO = 'quebradaz/game';
+const API = 'https://api.github.com/repos/' + REPO;
+const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
+const DONO = ['symbiozyy'];           // logins do dono; qualquer outro login é o amigo
+const TZ = 'America/Sao_Paulo';
+const TTL = 3 * 60 * 1000;            // guarda as respostas 3 min para não gastar a cota de 60/h
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fData = new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric'});
+const fHora = new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, hour: '2-digit', minute: '2-digit'});
+const fDia = new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+const quando = (iso) => iso ? fData.format(new Date(iso)) + ' às ' + fHora.format(new Date(iso)) : '—';
+const ha = (iso) => {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 1) return 'agora';
+  if (m < 60) return 'há ' + m + ' min';
+  const h = Math.round(m / 60);
+  if (h < 24) return 'há ' + h + ' h';
+  const d = Math.round(h / 24);
+  return 'há ' + d + (d === 1 ? ' dia' : ' dias');
+};
+let rate = '';
+
+async function gh(path, opts = {}) {
+  const key = 'qzp:' + path;
+  if (!opts.fresh) {
+    try {
+      const c = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (c && Date.now() - c.t < TTL) return c.v;
+    } catch (_) {}
+  }
+  const r = await fetch(path.startsWith('http') ? path : API + path, {headers: {Accept: 'application/vnd.github+json'}});
+  const left = r.headers.get('x-ratelimit-remaining');
+  if (left !== null) {
+    const reset = r.headers.get('x-ratelimit-reset');
+    rate = 'Pedidos ao GitHub sobrando nesta hora: ' + left + (reset ? ' (renova às ' + fHora.format(new Date(reset * 1000)) + ')' : '');
+  }
+  if (!r.ok) {
+    const e = new Error(r.status === 403 || r.status === 429 ? 'LIMITE' : 'HTTP ' + r.status);
+    e.status = r.status; throw e;
+  }
+  const v = await r.json();
+  try { sessionStorage.setItem(key, JSON.stringify({t: Date.now(), v})); } catch (_) {}
+  return v;
+}
+
+// Quem pediu o update: linha de atribuição do Claude no topo do PR; sem ela, quem abriu o PR.
+function autor(pr) {
+  const b = pr.body || '';
+  const mLogin = b.match(/claude-projects-attribution:\s*(\{[^}]*\})/);
+  let login = pr.user?.login || '';
+  if (mLogin) { try { login = JSON.parse(mLogin[1]).github_login || login; } catch (_) {} }
+  const mNome = b.match(/_Requested by \*\*([^*]+)\*\*/);
+  const nome = mNome ? mNome[1].split(',')[0].trim() : login;
+  const amigo = !DONO.includes(String(login).toLowerCase());
+  return {login, nome, amigo, papel: amigo ? 'Amigo' : 'Dono', avatar: 'https://github.com/' + encodeURIComponent(login) + '.png?size=72'};
+}
+function versao(pr) {
+  const re = /\bv(\d{2}\.\d{1,2}(?:\.\d+)?)\b/i;
+  const m = pr.title.match(re) || ((pr.body || '').match(/^#+ .*$/m) || [''])[0].match(re);
+  return m ? m[1] : '';
+}
+function status(pr) {
+  if (pr.merged_at) return {k: 'noar', t: 'NO AR'};
+  if (pr.state === 'open') return pr.draft ? {k: 'aberto', t: 'RASCUNHO'} : {k: 'aberto', t: 'ABERTO'};
+  return {k: 'fechado', t: 'FECHADO'};
+}
+const dataRef = (pr) => pr.merged_at || pr.closed_at || pr.created_at;
+
+// Markdown mínimo e seguro: escapa tudo antes; links só https.
+function md(src) {
+  const lines = esc(src || '').replace(/\r/g, '').split('\n');
+  let out = '', inList = false, inCode = false, code = '', inQuote = false, quote = '';
+  const inline = (s) => s
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])_([^_]+)_(?=[\s).,]|$)/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  const closeList = () => { if (inList) { out += '</ul>'; inList = false; } };
+  const closeQuote = () => { if (inQuote) { out += '<blockquote>' + md(quote.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')) + '</blockquote>'; inQuote = false; quote = ''; } };
+  for (const l of lines) {
+    if (/^```/.test(l)) {
+      if (inCode) { out += '<pre><code>' + code + '</code></pre>'; inCode = false; code = ''; }
+      else { closeList(); closeQuote(); inCode = true; }
+      continue;
+    }
+    if (inCode) { code += l + '\n'; continue; }
+    const q = l.match(/^&gt;\s?(.*)$/);
+    if (q) { closeList(); inQuote = true; quote += q[1] + '\n'; continue; }
+    closeQuote();
+    const h = l.match(/^(#{1,4})\s+(.*)$/);
+    const li = l.match(/^\s*(?:[-*]|\d+\.)\s+(.*)$/);
+    if (h) { closeList(); const n = Math.min(4, h[1].length + 1); out += `<h${n}>${inline(h[2])}</h${n}>`; }
+    else if (li) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + inline(li[1]) + '</li>'; }
+    else if (/^\s*(---+)?\s*$/.test(l)) { closeList(); }
+    else { closeList(); out += '<p>' + inline(l) + '</p>'; }
+  }
+  if (inCode) out += '<pre><code>' + code + '</code></pre>';
+  closeList(); closeQuote();
+  return out;
+}
+const limpaCorpo = (b) => (b || '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^_Requested by.*$/m, '')
+  .replace(/🤖 Generated with[\s\S]*$/, '')
+  .replace(/^.*Generated by \[Claude Code\].*$/gm, '')
+  .replace(/^https:\/\/claude\.ai\/code\/session_\S+$/gm, '')
+  .trim();
+
+// ---------- estado ----------
+let PRS = [], filtroSt = 'todos', filtroWho = 'todos', busca = '';
+const abertos = new Set();
+
+async function carregar(fresh) {
+  $('#list').innerHTML = '<div class="msg">Carregando updates…</div>';
+  try {
+    const [p1, p2] = await Promise.all([
+      gh('/pulls?state=all&per_page=100&page=1&sort=created&direction=desc', {fresh}),
+      gh('/pulls?state=all&per_page=100&page=2&sort=created&direction=desc', {fresh}).catch(() => [])
+    ]);
+    PRS = [...p1, ...p2].map((pr) => ({pr, a: autor(pr), v: versao(pr), s: status(pr)}));
+    PRS.sort((x, y) => new Date(dataRef(y.pr)) - new Date(dataRef(x.pr)));
+    resumo();
+    lista();
+  } catch (e) {
+    $('#list').innerHTML = '<div class="msg err">' + (e.message === 'LIMITE'
+      ? 'O GitHub limita a 60 consultas por hora nesta rede. Espere uns minutos e toque em Atualizar.'
+      : 'Não deu para ler os updates agora (' + esc(e.message) + '). Confira a internet e toque em Atualizar.') + '</div>';
+  }
+  noAr(fresh);
+  $('#foot').textContent = rate;
+}
+
+async function noAr(fresh) {
+  let cache = '';
+  try {
+    const t = await (await fetch('../sw.js', {cache: 'no-store'})).text();
+    cache = (t.match(/CACHE\s*=\s*["']qz-v([^"']+)["']/) || [])[1] || '';
+  } catch (_) {}
+  if (!cache) {
+    try {
+      const t = await (await fetch(RAW + 'sw.js', {cache: 'no-store'})).text();
+      cache = (t.match(/CACHE\s*=\s*["']qz-v([^"']+)["']/) || [])[1] || '';
+    } catch (_) {}
+  }
+  $('#sVer').textContent = cache ? 'v' + cache : '—';
+  try {
+    const runs = await gh('/actions/runs?per_page=10', {fresh});
+    const r = (runs.workflow_runs || []).find((w) => /pages/i.test(w.name));
+    if (r) {
+      const ok = r.status === 'completed' && r.conclusion === 'success';
+      const andamento = r.status !== 'completed';
+      const pr = PRS.find((x) => x.pr.merge_commit_sha && x.pr.merge_commit_sha === r.head_sha);
+      $('#sVerD').innerHTML = (andamento ? '<span style="color:var(--warn)">publicando agora…</span>'
+        : ok ? '<span style="color:var(--ok)">publicado</span>' : '<span style="color:var(--bad)">publicação falhou</span>')
+        + ' ' + esc(quando(r.updated_at)) + (pr ? ' · PR #' + pr.pr.number : '');
+    } else $('#sVerD').textContent = 'site do GitHub Pages';
+  } catch (_) { $('#sVerD').textContent = 'lido do sw.js do site'; }
+  $('#foot').textContent = rate;
+}
+
+function resumo() {
+  const noar = PRS.filter((x) => x.s.k === 'noar');
+  const last = noar.sort((a, b) => new Date(b.pr.merged_at) - new Date(a.pr.merged_at))[0];
+  if (last) {
+    $('#sLast').textContent = (last.v ? 'v' + last.v + ' · ' : '') + 'PR #' + last.pr.number;
+    $('#sLastD').textContent = last.a.nome + ' (' + last.a.papel.toLowerCase() + ') · ' + quando(last.pr.merged_at);
+  }
+  const ab = PRS.filter((x) => x.pr.state === 'open');
+  $('#sOpen').textContent = ab.length;
+  const dono = ab.filter((x) => !x.a.amigo).length;
+  $('#sOpenD').textContent = dono + ' do dono · ' + (ab.length - dono) + ' do amigo';
+  const lim = Date.now() - 30 * 864e5;
+  const recentes = PRS.filter((x) => x.pr.merged_at && new Date(x.pr.merged_at) > lim);
+  const nD = recentes.filter((x) => !x.a.amigo).length, nA = recentes.length - nD;
+  $('#sWho').textContent = recentes.length ? (nD >= nA ? 'Dono' : 'Amigo') : '—';
+  $('#sWhoD').textContent = 'Dono ' + nD + ' · Amigo ' + nA + ' publicados';
+}
+
+function lista() {
+  const q = busca.toLowerCase();
+  const itens = PRS.filter((x) => {
+    if (filtroSt !== 'todos' && x.s.k !== filtroSt) return false;
+    if (filtroWho === 'dono' && x.a.amigo) return false;
+    if (filtroWho === 'amigo' && !x.a.amigo) return false;
+    if (q && !(x.pr.title + ' ' + x.v + ' #' + x.pr.number + ' ' + x.a.nome + ' ' + (x.pr.body || '')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!itens.length) { $('#list').innerHTML = '<div class="empty">Nada com esses filtros.</div>'; return; }
+  let html = '', dia = '';
+  for (const x of itens) {
+    const d = fDia.format(new Date(dataRef(x.pr)));
+    if (d !== dia) { html += '<div class="day">' + esc(d) + '</div>'; dia = d; }
+    const {pr, a, s, v} = x;
+    const ac = a.amigo ? ' amigo' : '';
+    const verbo = s.k === 'noar' ? 'publicado' : s.k === 'aberto' ? 'aberto' : 'fechado';
+    html += `<article class="card" data-n="${pr.number}">
+      <button class="head" type="button" aria-expanded="${abertos.has(pr.number)}">
+        <span class="av${ac}" aria-hidden="true">${esc((a.nome || '?').trim()[0].toUpperCase())}<img src="${esc(a.avatar)}" alt="" loading="lazy"></span>
+        <div>
+          <div class="ttl">${esc(pr.title)}</div>
+          <div class="meta">
+            <span class="who${ac}">${esc(a.nome)}</span><span class="role${ac}">${a.papel}</span>
+            ${v ? `<span class="ver">v${esc(v)}</span>` : ''}
+            <span>PR #${pr.number}</span>
+            <span>${verbo} ${esc(quando(dataRef(pr)))} · ${esc(ha(dataRef(pr)))}</span>
+          </div>
+        </div>
+        <span class="st ${s.k}">${s.t}</span>
+      </button>
+      <div class="body" ${abertos.has(pr.number) ? '' : 'hidden'}></div>
+    </article>`;
+  }
+  $('#list').innerHTML = html;
+  for (const n of abertos) { const c = document.querySelector(`.card[data-n="${n}"]`); if (c) detalhe(c, n); }
+}
+
+async function detalhe(card, n) {
+  const box = card.querySelector('.body');
+  const x = PRS.find((y) => y.pr.number === n);
+  if (!x) return;
+  const {pr, a} = x;
+  box.innerHTML = `<div class="times">
+      <div><b>Quem pediu</b>${esc(a.nome)} (${a.papel.toLowerCase()}, @${esc(a.login)})</div>
+      <div><b>Aberto em</b>${esc(quando(pr.created_at))}</div>
+      <div><b>${pr.merged_at ? 'Publicado (mesclado) em' : pr.closed_at ? 'Fechado em' : 'Última mexida'}</b>${esc(quando(pr.merged_at || pr.closed_at || pr.updated_at))}</div>
+      <div><b>Branch</b><code>${esc(pr.head?.ref || '')}</code></div>
+      <div id="mx${n}"><b>Tamanho</b>…</div>
+      <div id="mb${n}"><b>Quem mesclou</b>${pr.merged_at ? '…' : '—'}</div>
+    </div>
+    <div class="md">${md(limpaCorpo(pr.body)) || '<p style="color:var(--muted)">Sem descrição.</p>'}</div>
+    <div class="commits" id="cm${n}"><h4>Commits</h4><div style="color:var(--muted)">carregando…</div></div>
+    <div class="links"><a href="${esc(pr.html_url)}" target="_blank" rel="noopener noreferrer">Abrir o PR no GitHub</a>
+      ${pr.merge_commit_sha && pr.merged_at ? `<a href="https://github.com/${REPO}/commit/${esc(pr.merge_commit_sha)}" target="_blank" rel="noopener noreferrer">Ver o merge ${esc(pr.merge_commit_sha.slice(0, 7))}</a>` : ''}</div>`;
+  try {
+    const full = await gh('/pulls/' + n);
+    const mx = document.getElementById('mx' + n);
+    if (mx) mx.innerHTML = '<b>Tamanho</b>' + full.changed_files + ' arquivos · +' + full.additions + ' / −' + full.deletions + ' linhas';
+    const mb = document.getElementById('mb' + n);
+    if (mb && full.merged_by) mb.innerHTML = '<b>Quem mesclou</b>@' + esc(full.merged_by.login) + (DONO.includes(full.merged_by.login.toLowerCase()) ? ' (dono)' : ' (amigo)');
+  } catch (_) {}
+  try {
+    const cs = await gh('/pulls/' + n + '/commits?per_page=100');
+    const el = document.getElementById('cm' + n);
+    if (el) el.innerHTML = '<h4>Commits (' + cs.length + ')</h4><ul>' + cs.map((c) => {
+      const t = c.commit.author?.date || c.commit.committer?.date;
+      const msg = (c.commit.message || '').split('\n')[0];
+      return `<li><span class="h">${esc(c.sha.slice(0, 7))}</span> ${esc(msg)} <span style="color:var(--muted)">· ${esc(quando(t))}</span></li>`;
+    }).join('') + '</ul>';
+  } catch (e) {
+    const el = document.getElementById('cm' + n);
+    if (el) el.innerHTML = '<h4>Commits</h4><div style="color:var(--muted)">' + (e.message === 'LIMITE' ? 'limite do GitHub nesta hora; tente daqui a pouco' : 'não deu para carregar') + '</div>';
+  }
+  $('#foot').textContent = rate;
+}
+
+async function registro() {
+  try {
+    const r = await fetch(RAW + 'docs/REGISTRO-DE-UPDATES.md', {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    const t = await r.text();
+    // Cada "### " vira um cartão; o que vem antes (regra e modelo) fica no topo.
+    const i = t.indexOf('\n## Entradas');
+    const partes = (i < 0 ? t : t.slice(i)).split(/\n(?=### )/);
+    let html = (i < 0 ? '' : md(t.slice(0, i))) + md(partes.shift());
+    for (const p of partes) html += '<div class="entry">' + md(p) + '</div>';
+    $('#reg').innerHTML = html;
+  } catch (_) {
+    $('#reg').innerHTML = '<div class="msg">O arquivo <code>docs/REGISTRO-DE-UPDATES.md</code> ainda não está na main. Ele aparece aqui assim que for mesclado.</div>';
+  }
+}
+
+// ---------- eventos ----------
+document.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
+  filtroSt = b.dataset.st;
+  document.querySelectorAll('[data-st]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+  lista();
+}));
+document.querySelectorAll('[data-who]').forEach((b) => b.addEventListener('click', () => {
+  filtroWho = b.dataset.who;
+  document.querySelectorAll('[data-who]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+  lista();
+}));
+$('#q').addEventListener('input', (e) => { busca = e.target.value.trim(); lista(); });
+// avatar que não carrega some e deixa a inicial do nome
+document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG' && e.target.closest('.av')) e.target.remove(); }, true);
+$('#list').addEventListener('click', (e) => {
+  const head = e.target.closest('button.head');
+  if (!head) return;
+  const card = head.closest('.card'), n = +card.dataset.n, box = card.querySelector('.body');
+  const abrir = box.hidden;
+  box.hidden = !abrir;
+  head.setAttribute('aria-expanded', abrir);
+  if (abrir) { abertos.add(n); detalhe(card, n); } else abertos.delete(n);
+});
+let regFeito = false;
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((o) => o.setAttribute('aria-selected', o === t));
+  const reg = t.dataset.tab === 'registro';
+  $('#tabLista').hidden = reg; $('#tabRegistro').hidden = !reg;
+  if (reg && !regFeito) { regFeito = true; registro(); }
+}));
+$('#reload').addEventListener('click', () => { regFeito = false; carregar(true); if (!$('#tabRegistro').hidden) { regFeito = true; registro(); } });
+
+carregar(false);
+})();
+</script>
+</body>
+</html>

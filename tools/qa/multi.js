@@ -4,6 +4,8 @@
 // - Realtime falso (WebSocket do Phoenix) repassa o broadcast entre as páginas;
 // - a conexão direta (WebRTC) é de verdade, entre as páginas do Chromium. Com --relay o WebRTC é desligado e tudo
 //   passa pelo Realtime falso.
+// --so-armas: para depois da parte das armas novas do estúdio de armas (v29.68).
+// --criador: a sala usa um mapa do criador de mapas (v29.54) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
 // Uso: node tools/qa/multi.js <pasta-saida> [index.html] [--relay] [--old]  (--old: só mede rede/quadro, pra comparar com a versão antiga)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -27,7 +29,12 @@ let invN = 0;
 const byName = (n) => Object.keys(U).find((k) => U[k].name.toLowerCase() === String(n || '').trim().toLowerCase());
 const memberOf = (uid) => Object.values(lobbies).find((l) => l.state !== 'closed' && l.members.some((m) => m.uid === uid));
 function E(code) { const e = new Error(code); e.code = code; throw e; }
+const ARMAS = [], SKINS = []; // catálogo do estúdio de armas (v29.68): começa vazio, a arma é publicada no meio da partida
 const RPC = {
+  arm_weapon_catalog: () => ARMAS,
+  arm_catalog: () => SKINS,
+  studio_is_admin: () => false,
+  map_can_create: (uid) => uid === 'alfa' && process.argv.includes('--criador'), // só o anfitrião pode criar mapas, e sem ser admin
   online_ping(uid, a) {
     online[uid] = { at: Date.now(), state: a.p_state };
     const inv = invites.filter((i) => i.to === uid && i.status === 'pending' && lobbies[i.lobby].state === 'open' && !lobbies[i.lobby].members.some((m) => m.uid === uid))
@@ -213,6 +220,34 @@ async function player(b, uid, size, mobile) {
   await B.evaluate((c) => { UI.show('lobbyScr'); ONL.join(c); }, code);
   await B.waitForFunction(() => ONL.st.L && ONL.st.L.members.length === 2, null, { timeout: 10000 });
   await wait(RELAY ? 3000 : 6000);
+  const CRIA = flags.includes('--criador');
+  if (CRIA) {
+    await A.waitForFunction(() => MAPA.ACESSO.pode(), null, { timeout: 10000 });
+    ok(!(await B.evaluate(() => { MAPA.GUARDA.grava(MAPA.comeco()); const d = document.createElement('div'); MAPA.chips(d, null, () => {}); return MAPA.ACESSO.pode() || d.children.length; })), 'quem não tem acesso não vê MEUS MAPAS');
+    await A.evaluate(() => { const j = MAPA.comeco(); j.nome = 'BECO DO TESTE';
+      // v29.54: sobrado de três pisos e uma sala cheia, para o mapa ir em vários pedaços pela rede
+      const it = [{ k: 'piso', x: 150, y: 200, w: 300, grade: 'ferro' }, { k: 'escada', x: 376, y: 200, w: 152, lado: 'esq' }, { k: 'piso', t: 'madeira', x: 90, y: 112, w: 180 }, { k: 'escada', t: 'madeira', x: 235, y: 112, w: 110, lado: 'esq' }, { k: 'saida', t: 'hole', x: 900 }, { k: 'perk', t: 'jug', x: 40, y: 112 }, { k: 'luz', x: 600, y: 180 }, { k: 'obj', t: 'sofa', x: 200, y: 140 }, { k: 'obj', t: 'bancada', x: 700, y: 260 }, { k: 'obj', t: 'tv', x: 700, y: 200 }, { k: 'loja', x: 330, y: 170 }, { k: 'expl', t: 'gas', x: 420, y: 150 }];
+      // v29.55: peças da biblioteca de cenários, cada uma num estado
+      ['a', 'b', 'c', 'd'].forEach((e, i) => it.push({ k: 'obj', t: 'casa-bloco', x: 560 + i * 170, y: 314, w: 150, s: 40 + i, est: e }));
+      for (let i = 0; i < 260; i++) it.push({ k: 'obj', t: 'cartaz', x: 480 + (i * 37) % 700, y: 80 + (i * 13) % 90, txt: 'QUEBRADA ' + i });
+      // v29.57: fundo próprio, céu, saída que combina com a grade, peça que se mexe e placa comprida
+      Object.assign(j.salas[0], { parede: { tipo: 'grade' }, fd: { longe: 'cristo', meio: 'predios', perto: 'baile', nevoa: 30 } }); j.ceu = FUNDO.CEUS[2][0];
+      j.salas[0].itens.push({ k: 'saida', t: 'hole', x: 200 }, { k: 'obj', t: 'v-fogueira', x: 640, y: 314 }, { k: 'obj', t: 'v-laser', x: 500, y: 100 }, { k: 'obj', t: 'lousa', x: 420, y: 200, txt: 'CHURRASCO E CERVEJA GELADA' });
+      // v29.56: sala com luz viva, interruptor, alavanca que abre a porta trancada, peças que empurram e quebram, clima, neblina e zumbis do mapa
+      j.salas.push({ nome: 'VIDA', w: 1200, som: 'chuva', nev: 2, esc: 70, tom: '#3a1a4a', itens: [{ k: 'obj', t: 'led', x: 400, y: 150, w: 300, anim: 'cores', vel: 3 }, { k: 'chave', t: 'interruptor', x: 200, y: 278, alvo: 'luz' }, { k: 'chave', t: 'alavanca', x: 330, y: 278, alvo: 'porta', porta: 'pvida' }, { k: 'obj', t: 'sofa', x: 600, y: 314, mec: 'empurra' }, { k: 'obj', t: 'vaso', x: 860, y: 314, mec: 'quebra' }, { k: 'obj', t: 'neon', x: 1000, y: 150, mec: 'quebra' }, { k: 'obj', t: 'quadro-negro', x: 250, y: 150, c1: '#7a3df0', c2: '#ffd84a' }, { k: 'obj', t: 'casa-bloco', x: 760, y: 314, cor: '#2ab0a0', c2: '#ff3d8b' }, { k: 'obj', t: 'gr-bolha', x: 620, y: 150, txt: 'DUPLA', cor: '#ffd84a' }, { k: 'obj', t: 'viatura', x: 1040, y: 314 }, { k: 'obj', t: 'blindado-pm', x: 900, y: 314, cor: '#2f5a9a', txt: 'DUPLA' }, { k: 'obj', t: 'barraca-militar', x: 300, y: 314, w: 200 }, { k: 'obj', t: 'arquivo', x: 460, y: 314, pf: 22 }, { k: 'obj', t: 'garrafao', x: 460, y: 200 },
+        // v29.63: luz nova, peça esticada, camadas, ordem, peça parada na frente de uma animada e fogo posto no ar
+        { k: 'luz', t: 'refletor', x: 700, y: 70, cor: '#ff3d8b', ang: -20 }, { k: 'luz', t: 'giro', x: 1100, y: 90 }, { k: 'obj', t: 'poste', x: 1140, y: 314, eh: 1500, z: 3 }, { k: 'obj', t: 'quadro', x: 1040, y: 230, cam: 1, vira: 1 }, { k: 'obj', t: 'v-ventilador', x: 90, y: 180, vira: 1, fio: 'cano', nf: 1 }, { k: 'obj', t: 'quadro', x: 90, y: 180, z: 1 }, { k: 'obj', t: 'v-fogo', x: 1000, y: 120 }] }); j.portas.push({ tipo: 'shutter' });
+      Object.assign(j, { clima: 'tempestade', neblina: 2, ondas: { tipos: { corredor: 2 }, qtd: 80, vida: 100, vel: 100, chefe1: 4, cada: 3, final: 30 } });
+      j.salas.push({ nome: 'SOBRADO', w: 1300, est: 'c', chao: { tipo: 'taco' }, itens: it }); j.portas.push({ tipo: 'shutter', id: 'pvida', trava: 1 }); MAPA.GUARDA.grava(MAPA.limpa(j)); ONL.paint(); });
+    await A.click('#lbMaps .mzChip');
+    await B.waitForFunction(() => $('lbMap').textContent === 'BECO DO TESTE', null, { timeout: 15000 }).catch(() => {});
+    await wait(800);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-sala-' + n + '.png') });
+    const t = await Promise.all(all.map((p) => p.evaluate(() => $('lbMap').textContent + '|' + ONL.st.cmId + '|' + ONL.st.L.map)));
+    ok(t[0] === t[1] && /^BECO DO TESTE\|cm_/.test(t[0]), 'convidado recebeu o mapa do anfitrião na sala (' + t.join(' / ') + ')');
+    // convidado que perdeu o mapa (reabriu a página, por exemplo) pede de novo na hora de começar
+    await B.evaluate(() => { ONL.st.cm = null; ONL.st.cmId = ''; ONL.st.cmT = performance.now() + 1500; });
+  }
   await B.click('#lbGo');
   await A.waitForFunction(() => !$('lbGo').disabled, null, { timeout: 10000 });
   await A.click('#lbGo');
@@ -222,6 +257,170 @@ async function player(b, uid, size, mobile) {
   await A.evaluate(() => skipPause());
   await B.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
+  if (CRIA) {
+    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([m.criador && m.criador.nome, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.doors.map((d) => d.price), S.period]); })));
+    ok(m[0] === m[1] && /BECO DO TESTE/.test(m[0]), 'os dois jogam o mesmo mapa do criador, com perks, armas, geladeira e portas iguais');
+    ok(await A.evaluate(() => MAPA_ON) && await B.evaluate(() => MAPA_ON) && !calls.start_run, 'partida do criador não conta para a conta de ninguém');
+    const an = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return JSON.stringify([JSON.stringify(m.criador).length, m.plats.map((q) => [q.x1, q.x2, q.y, q.s]), m.rooms.map((r) => r.escs.length), m.spawns, m.soltos.map((o) => [o.x, o.y]), m.stallSpots, m.dynp.map((o) => [o.x, o.y])]); })));
+    ok(an[0] === an[1] && +an[0].slice(1).split(',')[0] > 20000, 'mapa grande chega inteiro em pedaços, com andares, escadas e peças que caem iguais (' + an[0].slice(1).split(',')[0] + ' caracteres)');
+    const es = await Promise.all(all.map((p) => p.evaluate(() => { const s = M().criador.salas.find((q) => q.nome === 'SOBRADO'); return s.est + ' ' + s.itens.filter((o) => o.t === 'casa-bloco').map((o) => (o.est || 'a') + MAPA.figObj(o).c.toDataURL().length).join(' '); })));
+    ok(es[0] === es[1] && /^c a\d+ b\d+ c\d+ d\d+$/.test(es[0]), 'cenário e estado de cada peça chegam iguais no convidado (' + es[0] + ')');
+    const fu = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(), s = m.criador.salas[0], l = s.itens.find((o) => o.t === 'lousa'); return JSON.stringify([m.criador.ceu, s.fd, m.vivos.map((v) => [v.it.t, v.x, v.y, v.w]), m.acima.map((e) => [e.o.t, e.x, e.y]), m.rooms[0].T.sai, S.bars.map((b) => [b.x, b.look, b.vz, b.livre]), MAPA.figObj(l).w]); })));
+    ok(fu[0] === fu[1] && /cristo/.test(fu[0]) && /v-fogueira/.test(fu[0]), 'fundo, céu, saídas de zumbi, peças que se mexem e placas iguais nos dois (' + fu[0].length + ')');
+    // o zumbi que vem do fundo: os dois veem o mesmo zumbi chegando pela mesma saída
+    const vem = await Promise.all(all.map((p) => p.evaluate(() => new Promise((f) => { const t = performance.now(), v = new Set(), g = () => { for (const z of S.zs) if (z.emerge > 0) v.add(z.id != null ? z.id : z.nid); v.size > 1 || performance.now() - t > 25000 ? f(v.size) : requestAnimationFrame(g); }; g(); }))));
+    ok(vem[0] > 0 && vem[1] > 0, 'zumbi chega andando do fundo na tela dos dois (' + vem.join(' e ') + ')');
+    // convidado no terceiro piso: o anfitrião vê ele lá em cima
+    await B.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 120; p.y = p.gy = 112; p.vy = 0; p.plat = null; });
+    await A.evaluate(() => { for (const d of M().doors) S.opened[d.id] = 1; const r = M().rooms[M().rooms.length - 1], p = S.player; window.__volta = [p.x, p.y]; p.x = r.x0 + 250; p.y = p.gy = 200; p.vy = 0; p.plat = null; });
+    await wait(1500);
+    const pos = await A.evaluate(() => { const q = (S.bots || []).concat(S.mates || []).find((b) => b && b.x != null); return { par: q && [Math.round(q.x - M().rooms[M().rooms.length - 1].x0), Math.round(q.y)], eu: Math.round(S.player.y) }; });
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-andares-' + n + '.png') });
+    ok(pos.par && Math.abs(pos.par[1] - 112) < 3 && pos.eu === 200, 'cada um num andar e um vê o outro no lugar certo ' + JSON.stringify(pos));
+    // ---- v29.56
+    const V = (fn, a) => Promise.all(all.map((p) => p.evaluate(fn, a)));
+    const v0 = await V(() => { const m = M(); return JSON.stringify([m.chaves, (m.luzes || []).length, m.moveis.map((d) => [d.o.t, Math.round(d.x), d.y, d.emp, d.que]), m.criador.clima, m.criador.neblina, m.criador.ondas, S.fx && S.fx.kind, CONFIG.boss.final]); });
+    ok(v0[0] === v0[1] && /pvida/.test(v0[0]) && /tempestade/.test(v0[0]), 'luzes, chaves, peças que se mexem, clima e zumbis do mapa iguais nos dois ' + v0[0].slice(0, 700));
+    const fr = await V(() => JSON.stringify(M().frentes.map((e) => [e.o.t, Math.round(e.x), e.o.y, e.o.pf]))); ok(fr[0] === fr[1] && /arquivo.*garrafao|garrafao.*arquivo/.test(fr[0]), 'peças na frente do personagem iguais nos dois ' + fr[0]);
+    const n63 = await V(() => { const m = M(), r = m.rooms[m.criador.salas.findIndex((q) => q.nome === 'VIDA')], F = (L) => L.map((e) => [e.o.t, Math.round(e.x), e.o.y, e.h, e.w, e.o.z || 0, e.o.vira || 0]); return JSON.stringify([m.lights.filter((l) => l.lz).map((l) => [l.lz, l.x, l.y, l.r, l.c, l.i, l.cheio]), m.criador.salas[r.i].esc, m.criador.salas[r.i].tom, F(m.meios), F(m.acima), m.vivos.filter((v) => /vent|v-fogo/.test(v.it.t)).map((v) => [v.it.t, v.it.y + MAPA.pe(v.it), v.it.vira || 0, v.it.nf || 0]), MAPA.figObj(m.criador.salas[r.i].itens.find((o) => o.t === 'poste')).h]); });
+    ok(n63[0] === n63[1] && /refletor|"ang"/.test(n63[0]) && /"v-fogo",322/.test(n63[0]) && JSON.parse(n63[0])[3].length === 1 && JSON.parse(n63[0])[4].some((e) => e[0] === "quadro"), 'luzes novas, camadas, tamanho e fogo no chão iguais nos dois ' + n63[0].slice(0, 900));
+    const tin = await V(async () => { while (!GRA.ok) await new Promise((r) => setTimeout(r, 50)); return JSON.stringify(M().criador.salas.find((q) => q.nome === 'VIDA').itens.filter((o) => /quadro-negro|casa-bloco|gr-bolha|viatura|blindado-pm|barraca-militar/.test(o.t)).map((o) => { const u = MAPA.figObj(o).c.toDataURL(); let h = 0; for (let i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) | 0; return [o.t, o.cor, o.c1, o.c2, h]; })); });
+    ok(tin[0] === tin[1] && JSON.parse(tin[0]).length === 6 && /"#7a3df0","#ffd84a"/.test(tin[0]), 'cor trocada, grafite e peça nova iguais nos dois ' + tin[0]);
+    const cor = await V(() => MAPA.VIDA.corDaVez('#ff0000', '#00ff00', 100)); ok(JSON.stringify(cor[0]) === JSON.stringify(cor[1]), 'mesma regra de cor nos dois');
+    const la = await V(() => { delete S.opened[M().doors[M().doors.length - 1].id]; const m = M(), r = m.rooms.find((q) => q.name === 'VIDA') || m.rooms[m.rooms.length - 2]; window.__v = r.x0; const p = S.player; p.y = p.gy = 322; p.vy = 0; p.plat = null; p.x = r.x0 + 200; S.zs.length = 0; S.spawnLeft = 0; return r.x0; });
+    await wait(500);
+    const est = () => V(() => { const E = S.mz || {}; return JSON.stringify({ off: Object.keys(E.off || {}).filter((k) => E.off[k]), porta: S.opened[M().doors[M().doors.length - 1].id] || 0, P: (E.P || []).map((e) => [e.d.o.t, e.vivo ? 1 : 0, Math.round(e.x - window.__v), Math.round(e.y)]) }); });
+    const aperta = async (p) => { await p.evaluate(() => { nearInteract(); const n = S.near; if (n && window.INSP && INSP.precisa(n)) INSP.abre(n); /* v29.59: 1º aperto só inspeciona */ S.input.actEdge = true; if (n) doInteract(n); }); await wait(700); };
+    await aperta(B); let e1 = await est(); ok(e1[0] === e1[1] && JSON.parse(e1[0]).off.length === 1, 'convidado apaga a luz e o anfitrião vê apagada ' + e1[0]);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-vida-apagada-' + n + '.png') });
+    await aperta(A); e1 = await est(); ok(e1[0] === e1[1] && !JSON.parse(e1[0]).off.length, 'anfitrião acende de novo nos dois');
+    await B.evaluate(() => { S.player.x = window.__v + 330; }); await wait(300); await aperta(B); e1 = await est(); ok(e1[0] === e1[1] && JSON.parse(e1[0]).porta, 'alavanca do convidado abre a porta trancada nos dois');
+    for (const [p, quem, lado] of [[B, 'convidado', 1], [A, 'anfitrião', -1]]) {
+      const antes = JSON.parse((await est())[0]).P[0][2];
+      await p.evaluate(([l, x]) => { const p = S.player; p.x = window.__v + x - l * 90; p.y = p.gy = 322; p.face = l; window.__mv = setInterval(() => { S.input.move = l; }, 10); }, [lado, antes]);
+      await wait(1500); await p.evaluate(() => { clearInterval(window.__mv); S.input.move = 0; }); await wait(900);
+      const q = (await est()).map((t) => JSON.parse(t).P[0]); ok(Math.abs(q[0][2] - q[1][2]) <= 2 && q[0][3] === q[1][3] && (q[0][2] - antes) * lado > 15, quem + ' empurra o sofá e ele anda igual nos dois (' + antes + ' -> ' + q.map((o) => o[2]) + ')');
+    }
+    await B.evaluate(() => { const p = S.player; p.x = window.__v + 830; p.face = 1; MAPA.VIDA.chute(p); }); await wait(2500);
+    e1 = (await est()).map((t) => JSON.parse(t).P[1]); await A.evaluate(() => { const e = S.mz.P[1]; S.player.x = e.x - 25; S.player.face = 1; MAPA.VIDA.chute(S.player); }); await wait(1500);
+    const e2 = (await est()).map((t) => JSON.parse(t).P[1]); ok(!e2[0][1] && !e2[1][1], 'vaso apanha do convidado e do anfitrião e quebra nos dois ' + JSON.stringify([e1, e2]));
+    await A.evaluate(() => { const e = S.mz.P[2]; explode(e.x, e.y - 10, 90, 300); }); await wait(900);
+    const e3 = (await est()).map((t) => JSON.parse(t).P[2]); ok(!e3[0][1] && !e3[1][1], 'neon quebrado por explosão some nos dois');
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'criador-vida-' + n + '.png') });
+    for (const p of all) await p.evaluate(() => { const p = S.player; [p.x, p.y] = window.__volta; p.gy = p.y; p.plat = null; for (const d of M().doors) delete S.opened[d.id]; });
+  }
+  // v29.65: a Adega da campanha é um mapa do criador: igual nos dois, mas valendo (moeda, XP e recorde)
+  if (!CRIA && !OLD) {
+    const m = await Promise.all(all.map((p) => p.evaluate(() => { const m = M(); return { q: JSON.stringify([m.id, m.name, m.w, m.criador && m.criador.salas.length, m.perks, m.buys.map((b) => [b.w, b.x, b.price]), m.box, S.boxRoom, m.doors.map((d) => d.price), m.stallSpots, S.stall && [S.stall.x, S.stall.room], m.plats.map((q) => [q.x1, q.x2, q.y]), m.spawns.map((q) => [q.x, q.y]), m.dynp.map((o) => [o.x, o.y]), S.period]), vale: !MAPA_ON }; })));
+    ok(m[0].q === m[1].q && /^\["adega","ADEGA DO MARC.O",3\d\d\d,4,/.test(m[0].q), 'Adega nova igual nos dois: perks, armas, loja, geladeira, portas, andares e saídas');
+    ok(m[0].vale && m[1].vale && calls.start_run === 2, 'partida na Adega nova conta para os dois (' + calls.start_run + ' partidas abertas no servidor)');
+    // convidado abre a porta do bar e o anfitrião vê aberta; cada um num andar
+    await B.evaluate(() => { const d = M().doors[0], p = S.player; p.cash = 5000; p.x = d.x - 26; });
+    await wait(500);
+    for (let i = 0; i < 2; i++) { await B.evaluate(() => { nearInteract(); const n = S.near; if (n && window.INSP && INSP.precisa(n)) INSP.abre(n); S.input.actEdge = true; if (n) doInteract(n); }); await wait(900); }
+    const dr = await Promise.all(all.map((p) => p.evaluate(() => !!S.opened[M().doors[0].id])));
+    ok(dr[0] && dr[1], 'convidado compra a porta do bar e ela abre nos dois ' + dr);
+    await B.evaluate(() => { const r = M().rooms[1], p = S.player; p.x = r.x0 + 700; p.y = p.gy = 188; p.vy = 0; p.plat = null; });
+    await A.evaluate(() => { const r = M().rooms[1], p = S.player; p.x = r.x0 + 560; });
+    await wait(1500);
+    const an = await A.evaluate(() => { const b = S.bots[0], r = M().rooms[1]; return [Math.round(b.x - r.x0), Math.round(b.y)]; });
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'adega-' + n + '.png') });
+    ok(Math.abs(an[0] - 700) < 6 && Math.abs(an[1] - 188) < 3, 'anfitrião vê o convidado no andar de cima do bar ' + an);
+    for (const p of all) await p.evaluate(() => { const p = S.player; p.x = M().start[0]; p.y = p.gy = G0; p.plat = null; });
+  }
+  // v29.45: skin de arma de cada um chega no outro (mensagem "wsk") e o parceiro é desenhado com a dele
+  await A.evaluate(() => { SAVE.d.wsk = (SAVE.d.wsk || []).concat('wsk_rifle_pente-duplo'); SAVE.d.weq.rifle = 'pente-duplo'; ARM.aplicar(); });
+  await wait(2500);
+  const wk = await B.evaluate(() => ({ net: JSON.stringify(ARM.net[0] || null), minha: GUNS.rifle.skin }));
+  ok(/pente-duplo/.test(wk.net) && wk.minha !== 'pente-duplo', 'skin de arma do anfitrião chegou no convidado (' + wk.net + ', a do convidado segue ' + wk.minha + ')');
+
+  // v29.68: arma nova e skin do estúdio publicadas no meio da partida. O anfitrião usa; o convidado, que não conhece, busca e vê
+  {
+    const pub = await A.evaluate(() => {
+      // v29.74: a espingarda anima ao atirar e a skin da AK anima sempre (quadros = o desenho com uma linha apagada que desce)
+      const viva = (a, modo) => Object.assign({}, a, { anim: { ms: 90, modo, t: [1, 1, 1, 1], q: [1, 2, 3].map((k) => a.px.map((r, y) => y % 4 === k ? '.'.repeat(a.w) : '=')) } });
+      const X = (n) => AEST.EXTRAS.find((e) => e.nome === n), F = (id, n, x) => ({ id, nome: n, status: 'publicado', def: Object.assign({ loja: 1, geladeira: 1, arte: viva(X(x).arte, 'tiro') }, ARM.NOVA.fichaDe(X(x).modelo)) });
+      return { a: [F('nqaespinga', 'ESPINGARDA QA', 'ESPINGARDA DE CANO'), F('nqataco', 'TACO QA', 'TACO COM PREGOS')], s: { id: 'wsk_rifle_e-qa-livre', arma: 'rifle', skin: 'e-qa-livre', n: 'QA LIVRE', r: 1, preco: 600, status: 'publicado', receita: { arte: viva(X('RIFLE DE CAÇA').arte, 'sempre') } } };
+    });
+    ARMAS.push(...pub.a); SKINS.push(pub.s);
+    await wait(10500); // o aparelho só busca o catálogo de novo a cada 10 s
+    ok(await B.evaluate(() => !WEAP.nqaespinga), 'convidado ainda não conhece a arma nova');
+    await A.evaluate(async () => { await ARM.NOVA.baixa(); S.player.ws[0] = null; giveWeapon('nqaespinga', 'purple', 0); S.player.cur = 0; const p = S.player; p.face = 1; p.aim = 0; SAVE.d.wsk.push('wsk_rifle_e-qa-livre'); SAVE.d.weq.rifle = 'e-qa-livre'; ARM.aplicar(); });
+    await wait(3000);
+    const v = await B.evaluate(() => { const b = S.bots[0], w = b.ws[b.cur]; return { id: w && w.id, img: !!(GUNS.nqaespinga && GUNS.nqaespinga.img.width), loja: Object.keys(WEAP).filter((k) => WEAP[k].estudio).join() }; });
+    ok(v.id === 'nqaespinga' && v.img, 'convidado vê a arma nova na mão do anfitrião ' + JSON.stringify(v));
+    // zumbi colado vira coronhada e tapa o print: vão para longe
+    const longe = () => A.evaluate(() => { for (const z of S.zs) z.x = S.player.x + 700; });
+    await B.evaluate(() => { S.player.x = S.bots[0].x - 60; });
+    await longe(); await wait(500);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'arma-nova-' + n + '.png') });
+    // tiro do anfitrião com ela: o convidado vê o clarão da arma certa
+    await B.evaluate(() => { window.__mf = []; const m0 = muzzleFlash; muzzleFlash = function (id) { __mf.push(id); return m0.apply(this, arguments); };
+      const im = ARM.gunFor('nqaespinga', 'padrao').img, d0 = CanvasRenderingContext2D.prototype.drawImage; window.__qd = [];
+      CanvasRenderingContext2D.prototype.drawImage = function (a) { if (a === im) __qd.push(im.__an.i); return d0.apply(this, arguments); }; });
+    await wait(300);
+    const antes = await B.evaluate(() => [...new Set(__qd.splice(0))]);
+    await A.evaluate(() => { const p = S.player; p.ws[0].mag = 6; p.relT = 0; p.swapT = 0; p.fireT = 0; fire(p); });
+    await wait(120); await B.screenshot({ path: path.join(OUT, 'arma-nova-tiro-convidado.png') });
+    await wait(600);
+    ok(await B.evaluate(() => __mf.includes('nqaespinga')), 'tiro da arma nova aparece no convidado');
+    const dep = await B.evaluate(() => [...new Set(__qd)]);
+    ok(antes.join() === '0' && dep.length === 4, 'arma que anima ao atirar: na tela do convidado fica parada (' + antes + ') e anda quando o anfitrião atira (' + dep + ')');
+    // skin de desenho livre do parceiro (o parceiro repete as skins a cada 8 s)
+    await wait(9000);
+    const sk = await B.evaluate(() => ({ net: ARM.net[0] && ARM.net[0].rifle, w: ARM.gunFor('rifle', 'e-qa-livre').img.width, eu: GUNS.rifle.skin }));
+    ok(sk.net === 'e-qa-livre' && sk.w === 43 && sk.eu !== 'e-qa-livre', 'skin feita no estúdio aparece no parceiro ' + JSON.stringify(sk));
+    const nq = await B.evaluate(async () => { const im = ARM.gunFor('rifle', 'e-qa-livre').img, v = new Set(); for (let i = 0; i < 12; i++) { v.add(im.__an.i); await new Promise((r) => setTimeout(r, 70)); } return v.size; });
+    ok(nq === 4, 'skin animada do parceiro anda na tela do convidado (' + nq + ' quadros)');
+    // largar no chão e o convidado pegar
+    await A.evaluate(() => { const p = S.player; spawnItem('nqaespinga', 'purple', p.x + 20, p.y - 20, { mag: 5, res: 30 }); });
+    await wait(1500);
+    const ch = await B.evaluate(() => (S.items || []).filter((i) => i.id === 'nqaespinga').length);
+    ok(ch === 1, 'arma nova largada no chão aparece no convidado (' + ch + ')');
+    await B.evaluate(() => { const i = S.items.find((q) => q.id === 'nqaespinga'); S.player.x = i.x; takeItem(i); });
+    await wait(1500);
+    ok(await B.evaluate(() => S.player.ws.some((w) => w && w.id === 'nqaespinga')) && await A.evaluate(() => S.bots[0].ws.some((w) => w && w.id === 'nqaespinga')), 'convidado pega a arma nova do chão e o anfitrião vê');
+    // arma branca nova
+    await B.evaluate(() => { const p = S.player; p.melee = 'nqataco'; p.cur = 2; });
+    await wait(900);
+    ok(await A.evaluate(() => S.bots[0].melee === 'nqataco'), 'arma branca nova do convidado aparece no anfitrião');
+    await longe(); await wait(400);
+    await B.evaluate(() => { melee(); });
+    await wait(170);
+    for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'branca-nova-' + n + '.png') });
+    await wait(600);
+    for (const p of all) await p.evaluate(() => { const p = S.player; p.melee = 'soco'; giveWeapon('rifle', 'blue', 0); p.cur = 0; });
+    await wait(400);
+    if (flags.includes('--so-armas')) { console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0); }
+  }
+  // v29.69: VAI FALAR COM DEUS com o desenho novo na mão do anfitrião aparece igual na tela do convidado
+  await A.evaluate(() => { const p = S.player; window.__ws0 = p.ws[0]; window.__cur0 = p.cur; p.ws[0] = { id: 'deus', rk: 'blue', mag: 750, res: 0 }; p.cur = 0; });
+  await B.evaluate(() => { const b = S.bots[0]; S.player.x = b.x + 90; S.player.face = -1; });
+  await wait(1500);
+  const dz = await Promise.all(all.map((p, i) => p.evaluate((i) => { const q = i ? S.bots[0] : S.player, w = curW(q), g = GUNS[w.id]; return [w.id, g.w, g.h, g.img.toDataURL().length].join(' '); }, i)));
+  ok(dz[0] === dz[1] && /^deus 66 20 /.test(dz[0]), 'VAI FALAR COM DEUS do anfitrião aparece com o desenho novo no convidado (' + dz.join(' / ') + ')');
+  for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'deus-' + n + '.png') });
+  // v29.73: armas novas, GLOCK redesenhada e fuzil com a cor da AK na mão do anfitrião aparecem iguais na tela do convidado, atirando
+  for (const id of ['fal', 'g3', 'ia2', 'galil', 'akcurta', 'caca', 'mosquetao', 'papo', 'dragunov', 'glock', 'm4']) {
+    await A.evaluate((id) => { const p = S.player; p.ws[0] = { id, rk: 'blue', mag: WEAP[id].mag, res: 50 }; p.cur = 0; S.input.fire = true; }, id);
+    await wait(900);
+    const v = await Promise.all(all.map((p, i) => p.evaluate((i) => { const q = i ? S.bots[0] : S.player, w = curW(q), g = GUNS[w.id]; return [w.id, g.w, g.h, ARM.corta(w.id + '.padrao').toDataURL().length].join(' '); }, i)));
+    ok(v[0] === v[1] && v[0].startsWith(id + ' '), id + ' do anfitrião aparece igual no convidado (' + v.join(' / ') + ')');
+    if (id === 'fal' || id === 'dragunov') await B.screenshot({ path: path.join(OUT, 'nova-' + id + '-convidado.png') });
+    await A.evaluate(() => { S.input.fire = false; });
+  }
+  // o convidado atira com arma nova e o dano chega no anfitrião
+  await A.waitForFunction(() => S.zs.some((z) => z.nid && z.state === 'in' && !z.boss && !(z.emerge > 0)), null, { timeout: 40000 });
+  const zi = await A.evaluate(() => { const b = S.bots[0], z = S.zs.find((z) => z.nid && z.state === 'in' && !z.boss && !(z.emerge > 0)); window.__z = z; window.__zh = z.hp; z.hp = 9e4; z.x = b.x + 80; z.y = z.gy = b.y; z.plat = null; return [z.nid, z.hp]; });
+  await B.evaluate(() => { const p = S.player; window.__wb = p.ws[0]; window.__cb = p.cur; p.ws[0] = { id: 'dragunov', rk: 'blue', mag: 10, res: 50 }; p.cur = 0; });
+  await wait(500);
+  await B.evaluate((n) => { const p = S.player; window.__ti = setInterval(() => { const z = S.zs.find((q) => q.nid === n); if (z) { p.face = z.x > p.x ? 1 : -1; p.aim = Math.atan2(z.y - 26 - (p.y - 30), Math.abs(z.x - p.x)); } S.input.fire = true; }, 16); }, zi[0]);
+  await wait(2500);
+  const zd = await A.evaluate(() => { const z = window.__z, r = [curW(S.bots[0]).id, z.hp]; z.hp = Math.min(z.hp, window.__zh); return r; });
+  await B.evaluate(() => { clearInterval(window.__ti); S.input.fire = false; S.player.ws[0] = window.__wb; S.player.cur = window.__cb; });
+  ok(zd[0] === 'dragunov' && zd[1] < zi[1], 'tiro da DRAGUNOV do convidado tira vida do zumbi no anfitrião (' + zi[1] + ' -> ' + zd.join(' ') + ')');
+  await A.evaluate(() => { const p = S.player; p.ws[0] = window.__ws0; p.cur = window.__cur0; });
+  await wait(600);
 
   // ------------------------------------------------ --stress: os dois jogam sozinhos (andam, atiram, chutam, esquivam) e conta quadros desenhados por segundo
   if (flags.includes('--stress')) {
@@ -414,7 +613,7 @@ async function player(b, uid, size, mobile) {
   await wait(900);
   const dA = await A.evaluate(() => ({ down: S.player.down, dead: S.player.dead }));
   ok(dA.down > 0 && !dA.dead, 'anfitrião caiu (não morreu)');
-  const hid0 = await B.evaluate(() => { const a = S.bots[0]; S.player.x = a.x - 200; return 0; });
+  const hid0 = await B.evaluate(() => { const a = S.bots[0]; S.player.x = a.x < 300 ? a.x + 200 : a.x - 200; return 0; });
   await wait(500);
   ok(await B.evaluate(() => $('bRev').classList.contains('hidden')), 'botão LEVANTAR escondido longe do parceiro');
   await B.evaluate(() => { const a = S.bots[0]; S.player.x = a.x - 36; S.player.y = a.y; });

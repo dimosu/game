@@ -1,0 +1,13 @@
+/* v29.44: aba ACESSÓRIOS do armário */
+#armScr .arSH { display: flex; gap: 6px; }
+#armScr .arNv { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; padding: 8px 10px; background: #221d29; border: 1px solid #3a3346; border-radius: 4px; margin-bottom: 6px; }
+#armScr .arNv b { color: #ffcf3a; font-size: 15px; }
+#armScr .arNv i { display: block; height: 8px; background: #120f16; border-radius: 4px; overflow: hidden; }
+#armScr .arNv u { display: block; height: 100%; background: linear-gradient(90deg, #ffb13a, #ffe27a); }
+#armScr .arNv small { grid-column: 1 / -1; font-size: 11px; color: #a59db2; }
+#armScr .arA { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; width: 100%; text-align: left; background: #221d29; border: 1px solid #3a3346; border-left: 4px solid #6a6478; color: #fff; padding: 8px; margin-bottom: 6px; cursor: pointer; border-radius: 4px; }
+#armScr .arA canvas { image-rendering: pixelated; justify-self: center; }
+#armScr .arA.on { border-color: #ffcf3a; border-left-color: #ffcf3a; }
+#armScr .arA.lock { opacity: .55; }
+#armScr .arA .arST small { display: block; font-size: 10px; color: #a59db2; }
+#armScr .arInfo span:first-child b { color: #ffcf3a; }

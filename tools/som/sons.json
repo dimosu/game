@@ -1,0 +1,762 @@
+[
+ {
+  "key": "passo_concreto",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.45,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, footstep, sneaker on rough concrete sidewalk, close microphone, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "passo_azulejo",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.45,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, footstep, sneaker on ceramic tile floor indoors, close microphone, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "passo_madeira",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.45,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, footstep, sneaker on old wooden floorboards, slight creak, close microphone, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "passo_terra",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.45,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, footstep, sneaker on dirt and small gravel, close microphone, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "passo_areia",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.45,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, footstep, sneaker on beach sand, soft crunch, close microphone, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "passo_metal",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.45,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, footstep, sneaker on metal sheet and steel stairs, hollow ring, close microphone, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "passo_agua",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.45,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, footstep, sneaker in a shallow rain puddle, wet splash, close microphone, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "pouso_duro",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.5,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, person landing from a jump on concrete, heavy sneaker thud, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "pouso_terra",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.5,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, person landing from a jump on dirt, thud and gravel scatter, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "roupa",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.4,
+  "cat": "passo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, clothing rustle, jacket fabric swish while running, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zpasso_arrasta",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.7,
+  "cat": "zpasso",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, zombie dragging foot on concrete, slow shuffle scrape, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zpasso_corre",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.35,
+  "cat": "zpasso",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, fast running footstep, bare foot slap on concrete, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zpasso_pesado",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.7,
+  "cat": "zpasso",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, giant heavy monster footstep stomp on concrete, deep boom thud, debris, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zpasso_cao",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.3,
+  "cat": "zpasso",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, dog paws claws clicking on concrete, quick trot steps, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zpasso_rasteja",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.8,
+  "cat": "zpasso",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, body crawling and dragging on concrete ground, fabric and flesh scrape, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "imp_carne",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.3,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, bullet impact into flesh, wet thwack, gore foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "imp_cabeca",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.5,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, headshot, skull crack and wet squelch splatter, gore foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "corpo_cai",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.8,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, dead body falling to the concrete floor, heavy thud, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "desmonta",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.6,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, zombie limb torn off, wet gore rip and bone snap, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "soco",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.3,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, hard punch to the face, meaty impact, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "faca",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.4,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, knife slash through flesh, swish and wet cut, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "taco",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.4,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, baseball bat hitting body, heavy blunt crack, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "chute",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.4,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, strong kick to a body, heavy boot thud, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "vidro",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.9,
+  "cat": "imp",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, window glass shattering, shards falling, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_abre",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: soda can opened, pssst fizz and metal tab crack, foley, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_gole",
+  "n": 3,
+  "sec": 1.5,
+  "cut": 1.0,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: person drinking quickly, two big gulps, foley, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_jug",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: heavy armor plate strapped on, metal clank, deep heartbeat thump, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_speed",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: espresso machine steam hiss and coffee pour, fast, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_tap",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: fizzy soda bubbles rising and a quick mechanical ratchet, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_pedreiro",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: hammer hitting a nail into wood, two strikes, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_caldo",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: sugarcane juice press crunch and liquid pouring, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_acai",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: spoon scraping a bowl and a rifle scope click, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_corre",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: sneaker squeak on a court and a fast whoosh, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_rodada",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: handful of bullets and shells clattering into a box, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "perk_dupla",
+  "n": 2,
+  "sec": 2.0,
+  "cut": 1.2,
+  "cat": "perk",
+  "prompt": "Professional sound effects library recording: two pistols cocked at the same time, double metallic rack, foley, clean, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "compra",
+  "n": 2,
+  "sec": 1.5,
+  "cut": 0.8,
+  "cat": "ui",
+  "prompt": "Professional sound effects library recording: old cash register cha-ching, coins, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "nega",
+  "n": 2,
+  "sec": 1.0,
+  "cut": 0.4,
+  "cat": "ui",
+  "prompt": "Professional sound effects library recording: short low error buzzer, game ui deny, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "z_mordida",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.6,
+  "cat": "zgolpe",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, zombie biting flesh, wet crunch and tear, gore foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "z_garra",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.4,
+  "cat": "zgolpe",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, claw swipe through the air and scratch, fast swish, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "z_barricada",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.5,
+  "cat": "zgolpe",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, fists banging hard on wooden boards, barricade, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "z_tabua",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.8,
+  "cat": "zgolpe",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, wooden plank ripped off and cracking, splinters, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_comum",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: male zombie short pained grunt growl, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_vovo",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: old woman zombie short raspy pained wheeze, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_pedreiro",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: big man zombie short grunt, rough throat, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_rastejante",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: crawling zombie short gurgling hiss, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_civil",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: young man zombie short pained snarl, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_pixador",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: skinny zombie short hiss and cough, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_corredor",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: fast zombie short sharp shriek grunt, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_botijao",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: fat zombie short wet bubbling groan, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_selvagem",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: feral zombie short vicious snarl, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_bombeiro",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: zombie in gas mask short muffled grunt, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_motoqueiro",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: zombie inside a helmet short muffled growl, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_hazmat",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: zombie in a hazmat suit short muffled respirator wheeze, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_grita",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: female zombie short high pitched shriek, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_cuspidor",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: zombie short wet gurgle and spit, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_cao",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: zombie dog short yelp and snarl, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_mutante",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: mutant creature short distorted guttural growl, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zdano_choque",
+  "n": 3,
+  "sec": 1.0,
+  "cut": 0.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: riot police zombie short grunt through a visor, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zvoz_torcedor_respirar",
+  "n": 3,
+  "sec": 2.0,
+  "cut": 1.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: football fan zombie, hoarse chanting growl, worn out voice, slow breathing moan, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zvoz_torcedor_ataque",
+  "n": 3,
+  "sec": 1.5,
+  "cut": 1.0,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: football fan zombie, hoarse chanting growl, worn out voice, aggressive attack roar, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zvoz_torcedor_morte",
+  "n": 3,
+  "sec": 2.0,
+  "cut": 1.4,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: football fan zombie, hoarse chanting growl, worn out voice, dying gurgle and collapse, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zvoz_gari_respirar",
+  "n": 3,
+  "sec": 2.0,
+  "cut": 1.6,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: street sweeper zombie, tired dragging moan, slow breathing moan, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zvoz_gari_ataque",
+  "n": 3,
+  "sec": 1.5,
+  "cut": 1.0,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: street sweeper zombie, tired dragging moan, aggressive attack roar, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "zvoz_gari_morte",
+  "n": 3,
+  "sec": 2.0,
+  "cut": 1.4,
+  "cat": "zvoz",
+  "prompt": "Professional sound effects library recording: street sweeper zombie, tired dragging moan, dying gurgle and collapse, creature sound design, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "coracao",
+  "n": 1,
+  "sec": 3.0,
+  "cut": 2.0,
+  "cat": "corpo",
+  "prompt": "Professional sound effects library recording: slow heavy heartbeat, two beats, low thump, close, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "cansado",
+  "n": 3,
+  "sec": 3.0,
+  "cut": 2.5,
+  "cat": "corpo",
+  "prompt": "Professional sound effects library recording: exhausted man heavy breathing after running, panting, close, no words, close-up, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, beep, ringing, hiss, speech, words, talking, low quality, clipping, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "dor",
+  "n": 2,
+  "sec": 6.0,
+  "cut": 0.5,
+  "cat": "corpo",
+  "prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, body hit by a punch, short thud and cloth impact, foley, spaced apart with silence between them, close-up, natural, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "amb_noite",
+  "n": 1,
+  "sec": 20.0,
+  "cut": 20.0,
+  "cat": "amb",
+  "prompt": "Professional field recording: brazilian favela at night ambience, crickets, distant dogs barking, distant traffic, far away city hum, field recording, steady, no music, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "amb_dia",
+  "n": 1,
+  "sec": 20.0,
+  "cut": 20.0,
+  "cat": "amb",
+  "prompt": "Professional field recording: brazilian favela daytime ambience, distant traffic, birds, faraway kids, distant motorbike, field recording, steady, no music, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "amb_interior",
+  "n": 1,
+  "sec": 20.0,
+  "cut": 20.0,
+  "cat": "amb",
+  "prompt": "Professional field recording: quiet indoor room tone, refrigerator hum, faint electrical buzz, muffled street outside, field recording, steady, no music, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "amb_praia",
+  "n": 1,
+  "sec": 20.0,
+  "cut": 20.0,
+  "cat": "amb",
+  "prompt": "Professional field recording: beach ambience, gentle waves on the shore, wind, distant seagulls, field recording, steady, no music, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "longe_cao",
+  "n": 2,
+  "sec": 5.0,
+  "cut": 5.0,
+  "cat": "longe",
+  "prompt": "Professional field recording: dog barking far away in the night, two barks, distant, field recording, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "longe_sirene",
+  "n": 2,
+  "sec": 5.0,
+  "cut": 5.0,
+  "cat": "longe",
+  "prompt": "Professional field recording: police siren far away in the city, distant, fading, field recording, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "longe_moto",
+  "n": 2,
+  "sec": 5.0,
+  "cut": 5.0,
+  "cat": "longe",
+  "prompt": "Professional field recording: motorbike passing far away, distant engine, field recording, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "longe_fogos",
+  "n": 2,
+  "sec": 5.0,
+  "cut": 5.0,
+  "cat": "longe",
+  "prompt": "Professional field recording: fireworks popping far away in the favela, distant crackle, field recording, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ },
+ {
+  "key": "longe_heli",
+  "n": 2,
+  "sec": 5.0,
+  "cut": 5.0,
+  "cat": "longe",
+  "prompt": "Professional field recording: helicopter flying far away, distant rotor, field recording, wide stereo, realistic, high fidelity 48kHz recording",
+  "neg": "music, melody, whistle, whistling, tone, beep, ringing, hiss, synth, speech, talking, voice, low quality, distorted, clipping, noise floor, hum, electronic, lo-fi, noise",
+  "cfg": 6.0
+ }
+]

@@ -1,0 +1,44 @@
+// QA do som v29.52: banco media/sfx carrega, passos por chão (andar/correr), passos de zumbi, perk, compra, coração.
+// Uso: node tools/qa/som.js [pasta-saida] [index.html] [celular]
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const OUT = process.argv[2] || 'out', HTML = process.argv[3] || 'index.html', ROOT = path.dirname(path.resolve(HTML)), html = fs.readFileSync(HTML);
+fs.mkdirSync(OUT, { recursive: true });
+let bad = 0; const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++; };
+(async () => {
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const cel = process.argv[4] === 'celular';
+  const ctx = await b.newContext(cel ? { ...require('playwright').devices['Pixel 7 landscape'] } : { viewport: { width: 1366, height: 768 } });
+  await ctx.addInitScript(() => { try { const d = JSON.parse(localStorage.getItem('qz_save') || '{}'); Object.assign(d, { created: 1, matches: 5, level: 10, tut: 1 }); localStorage.setItem('qz_save', JSON.stringify(d)); } catch (e) {} try { navigator.serviceWorker && (navigator.serviceWorker.register = () => Promise.reject()); } catch (e) {} });
+  await ctx.route('http://localhost/**', (r) => { const u = new URL(r.request().url()); if (u.pathname === '/' ) return r.fulfill({ body: html, contentType: 'text/html' }); const f = path.join(ROOT, decodeURIComponent(u.pathname)); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => { bad++; console.log('ERR', e.message); });
+  await p.goto('http://localhost/', { waitUntil: 'load' });
+  await p.waitForTimeout(2500);
+  await p.mouse.click(5, 5);
+  await p.evaluate(() => { try { SAVE.unlink && SAVE.unlink(); } catch (e) {} try { acctHome(); } catch (e) {} try { TUT.on = 0; TUT.start = () => {}; } catch (e) {} });
+  await p.waitForTimeout(800);
+  await p.evaluate(() => { S.period = 'noite'; startGame(); });
+  await p.waitForFunction(() => S.mode === 'play', null, { timeout: 15000 });
+  await p.evaluate(() => { try { skipPause && skipPause(); } catch (e) {} });
+  await p.waitForTimeout(2500);
+  const st = await p.evaluate(() => ({ on: SOM.on, idx: SOM.idx && Object.keys(SOM.idx).length, buf: Object.keys(SOM.buf).length, err: SOM.err }));
+  console.log('SOM', JSON.stringify(st));
+  ok(st.on && st.idx > 40 && st.buf > 20, 'banco de sons carregou');
+  await p.keyboard.down('d'); await p.waitForTimeout(2500); await p.keyboard.up('d');
+  await p.keyboard.down('a'); await p.keyboard.down('Shift'); await p.waitForTimeout(2000); await p.keyboard.up('Shift'); await p.keyboard.up('a');
+  await p.evaluate(() => { SFX.perk('jug'); SFX.explode(0); SFX.buy(); S.player.hp = 20; });
+  await p.waitForTimeout(6000);
+  const r = await p.evaluate(() => ({ log: SOM.log.join(' '), chao: SOM.chao(S.player), err: SOM.err, amb: SOM.has('amb_noite') }));
+  console.log(r.log);
+  ok(/passo_/.test(r.log), 'jogador faz passos (' + r.chao + ')');
+  if (!cel) ok(/roupa/.test(r.log), 'correr faz barulho de roupa');
+  ok(/zpasso_/.test(r.log), 'zumbis fazem passos');
+  ok(/coracao/.test(r.log), 'coração com pouca vida');
+  ok(/compra/.test(r.log), 'som de compra');
+  ok(!r.err, 'sem erro no laço do som');
+  await p.screenshot({ path: OUT + (cel ? '/celular-partida.png' : '/pc-partida.png') });
+  await b.close();
+  console.log(bad ? bad + ' FALHAS' : 'tudo ok');
+  process.exit(bad ? 1 : 0);
+})();

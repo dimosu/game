@@ -1,0 +1,236 @@
+[
+{
+"key": "tiro_revolver",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, .38 special snub revolver, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_pistol9",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, 9mm Glock semi-automatic pistol, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_supp",
+"n": 4,
+"sec": 5.0,
+"cut": 0.6,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, suppressed 9mm pistol with silencer, soft muffled thump and slide click, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_snappy",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, FN Five-seveN 5.7mm pistol, fast snappy crack, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_heavy",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, .50 Desert Eagle large caliber handgun, very powerful, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_smg",
+"n": 4,
+"sec": 5.0,
+"cut": 0.6,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, MP5 9mm submachine gun single shot, tight and short, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_p90",
+"n": 4,
+"sec": 5.0,
+"cut": 0.55,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, P90 5.7mm submachine gun single shot, light and quick, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_rifle",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, AK-47 7.62x39 assault rifle single shot, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_carbine",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, M4 carbine 5.56 single shot, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_battle",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, FN FAL 7.62x51 battle rifle single shot, powerful, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_lmg",
+"n": 4,
+"sec": 5.0,
+"cut": 1.0,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, M249 light machine gun single shot, heavy mechanical, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_sniper",
+"n": 4,
+"sec": 5.0,
+"cut": 1.6,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, .308 bolt action sniper rifle, big crack with long echo, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_fifty",
+"n": 4,
+"sec": 5.0,
+"cut": 1.9,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, .50 BMG Barrett anti-materiel rifle, enormous deep blast, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_shotgun",
+"n": 4,
+"sec": 5.0,
+"cut": 1.3,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, 12 gauge pump action shotgun, big deep boom, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "tiro_spas",
+"n": 4,
+"sec": 5.0,
+"cut": 1.1,
+"cat": "tiro",
+"prompt": "Professional firearms sound effects library recording: a single isolated gunshot, 12 gauge semi-automatic combat shotgun, deep tight boom, outdoor shooting range, close microphone, sharp transient crack, deep punchy body, short natural tail, then silence, clean, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "porta_lata_chute",
+"n": 4,
+"sec": 5.0,
+"cut": 1.1,
+"cat": "porta",
+"prompt": "Professional foley sound effects library recording: a single isolated heavy impact, a boot kicking a heavy sheet metal gate, big hollow iron bang with loose metal rattle, close microphone, deep weighty body, natural short rattle and decay, then silence, clean, not distorted, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "porta_lata_ombro",
+"n": 4,
+"sec": 5.0,
+"cut": 1.1,
+"cat": "porta",
+"prompt": "Professional foley sound effects library recording: a single isolated heavy impact, a body slamming into a corrugated steel gate, dull heavy iron thud with rattle, close microphone, deep weighty body, natural short rattle and decay, then silence, clean, not distorted, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "porta_madeira_chute",
+"n": 4,
+"sec": 5.0,
+"cut": 1.1,
+"cat": "porta",
+"prompt": "Professional foley sound effects library recording: a single isolated heavy impact, a boot kicking a wooden door open, deep wooden thud with cracking frame, close microphone, deep weighty body, natural short rattle and decay, then silence, clean, not distorted, realistic, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_pente_sai",
+"n": 2,
+"sec": 6.0,
+"cut": 0.4,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, pistol and rifle magazine being released and pulled out of a gun, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_pente_entra",
+"n": 2,
+"sec": 6.0,
+"cut": 0.4,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, rifle magazine being firmly inserted into a gun, solid click, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_ferrolho",
+"n": 2,
+"sec": 6.0,
+"cut": 0.45,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, rifle charging handle being racked, metallic slide back and forward, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_cartucho",
+"n": 2,
+"sec": 6.0,
+"cut": 0.35,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, shotgun shell being pushed into a tube magazine, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_bomba",
+"n": 2,
+"sec": 6.0,
+"cut": 0.5,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, pump action shotgun being pumped, chk-chk, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_trava",
+"n": 2,
+"sec": 6.0,
+"cut": 0.7,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, bolt action rifle bolt being cycled open and closed, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_seca",
+"n": 2,
+"sec": 6.0,
+"cut": 0.2,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, empty gun trigger dry fire click, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+},
+{
+"key": "arma_capsula",
+"n": 2,
+"sec": 6.0,
+"cut": 0.35,
+"cat": "rel",
+"prompt": "Professional foley sound effects library recording: a series of distinct separate sounds, single brass bullet casing dropping on concrete, close microphone, dry, spaced apart with silence between them, natural, realistic, clean, high fidelity 48kHz recording",
+"neg": "music, melody, whistle, tone, beep, ringing, hiss, white noise, static, synth, speech, talking, voice, crowd, low quality, distorted, clipping, overdriven, noise floor, hum, electronic, lo-fi, laser"
+}
+]

@@ -1,0 +1,46 @@
+/* ==== CONTROLE IMERSÃO v29.40: HUD com os botões do controle, ícones PlayStation/Xbox ==== */
+#gpHud{position:fixed;right:max(14px,var(--sar));bottom:calc(54px * var(--auto,1) + var(--sab,0px) + 12px);z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-family:var(--fy,monospace);color:#fff;text-shadow:2px 2px 0 #000;transition:opacity .35s}
+#gpHud.hidden{display:none}
+#gpHud .gr{display:flex;gap:4px;justify-content:flex-end}
+#gpHud .fc{display:grid;grid-template-columns:auto auto auto;grid-template-areas:". t ." "q . o" ". x .";gap:3px 4px;align-items:center;justify-items:center}
+#gpHud .fc [data-k=TRI]{grid-area:t}#gpHud .fc [data-k=SQ]{grid-area:q}#gpHud .fc [data-k=O]{grid-area:o}#gpHud .fc [data-k=X]{grid-area:x}
+.gk{display:inline-flex;align-items:center;gap:2px;background:rgba(10,8,12,.66);border:2px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.45);padding:2px 6px 2px 3px;font-size:10px;line-height:1;letter-spacing:.3px;white-space:nowrap;transition:opacity .3s,border-color .2s,transform .15s}
+.gk em{font-style:normal}
+.gk b{color:#ffd84a;margin-left:3px}
+.gk b:empty{display:none}
+.gk .gpB{margin-right:3px;min-width:18px;height:18px;font-size:11px}
+.gk.off{opacity:.32}
+.gk.cd .gpB{filter:grayscale(1) brightness(.6)}
+.gk.press{transform:translateY(2px) scale(.94);border-color:#fff}
+.gk.hot{opacity:1!important;border-color:#ffd84a;background:rgba(60,44,6,.82);animation:gkHot .8s steps(2) infinite}
+.gk.hot.red{border-color:#ff5a4a;background:rgba(70,10,8,.82)}
+.gk.hot.grn{border-color:#7dff6a;background:rgba(14,50,10,.82)}
+@keyframes gkHot{50%{box-shadow:0 0 12px rgba(255,216,74,.75),2px 2px 0 rgba(0,0,0,.45)}}
+#gpHud.gpDim .gk:not(.hot):not(.press){opacity:.2}
+#gpHud.gpDim .gk.press{opacity:.85}
+#gpHud .tip{font-size:11px;background:rgba(10,8,12,.8);border:2px solid #000;padding:3px 7px;color:#ffd84a}
+#gpHud .tip.no{display:none}
+/* selos nos pedaços do HUD que já existem */
+body.gpHudOn #nadeChip,body.gpHudOn #pauseBtn,body.gpHudOn #nokia,body.gpHudOn .slots{position:relative}
+body.gpHudOn #nadeChip::after,body.gpHudOn #pauseBtn::after,body.gpHudOn #nokia::after,body.gpHudOn .slots::after{position:absolute;top:-9px;right:-6px;z-index:3;font:800 9px/1 system-ui,sans-serif;color:#fff;background:#2a2630;border:2px solid #000;border-radius:4px;padding:2px 4px;pointer-events:none;text-shadow:none}
+body.gpHudOn #nadeChip::after{content:"L1"}
+body.gpHudOn #pauseBtn::after{content:"OPTIONS";right:-4px}
+body.gpHudOn #nokia::after{content:"TOUCHPAD";top:auto;bottom:-8px;right:4px}
+body.gpHudOn .slots::after{content:"△ TROCA";background:#38c890;color:#04140c;right:auto;left:50%;top:-13px;transform:translateX(-50%)}
+body.gpXb.gpHudOn #nadeChip::after{content:"LB"}
+body.gpXb.gpHudOn #pauseBtn::after{content:"MENU"}
+body.gpXb.gpHudOn #nokia::after{content:"SEGURA VIEW"}
+body.gpXb.gpHudOn .slots::after{content:"Y TROCA";background:#f2c230}
+body.gpHudOn #gpHint{display:none!important}
+/* Xbox: A verde, B vermelho, X azul, Y amarelo */
+body.gpXb .gpB.x{background:#3fae49}body.gpXb .gpB.o{background:#e8413c}body.gpXb .gpB.q{background:#3d7bff}body.gpXb .gpB.t{background:#f2c230;color:#1a1400}
+body.gpXb.gpOn #bAct::after{content:"X";background:#3d7bff}
+/* ajustes */
+#gpSet .seg button{min-width:0}
+#gpSet .gpTry{margin-top:8px}
+@media (max-height:520px){
+  #gpHud{gap:2px;bottom:calc(54px * var(--auto,1) + var(--sab,0px) + 6px)}
+  #gpHud .fc{gap:2px 3px}
+  .gk{font-size:8px;padding:1px 3px 1px 1px;border-width:1px}
+  .gk .gpB{min-width:14px;height:14px;font-size:8px;margin-right:2px;border-width:1px}
+}

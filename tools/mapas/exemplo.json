@@ -1,0 +1,413 @@
+{
+ "qzmapa": 2,
+ "id": "mmxyjhr7ywz",
+ "nome": "SOBRADO DO EXEMPLO",
+ "sub": "",
+ "semente": 5,
+ "visual": "adega",
+ "periodo": "tarde",
+ "pontas": [
+  "adega",
+  "adega"
+ ],
+ "inicio": 0,
+ "portas": [
+  {
+   "tipo": "shutter",
+   "cor": "#7a4a2a",
+   "placa": "",
+   "preco": 0
+  },
+  {
+   "tipo": "gate",
+   "cor": "#7a4a2a",
+   "placa": "",
+   "preco": 0
+  }
+ ],
+ "salas": [
+  {
+   "base": "",
+   "nome": "SOBRADO",
+   "w": 900,
+   "fora": 0,
+   "parede": {
+    "tipo": "reboco",
+    "cor": "#c9a86a",
+    "rodape": 40,
+    "r1": "#e9edf2",
+    "r2": "#6d9cc7"
+   },
+   "chao": {
+    "tipo": "hidraulico",
+    "cor": "#d9cfb4",
+    "cor2": "#2f6a7a"
+   },
+   "fundo": "favela",
+   "itens": [
+    {
+     "k": "piso",
+     "t": "laje",
+     "x": 150,
+     "y": 196,
+     "w": 300,
+     "cor": "#8a857c",
+     "grade": "ferro",
+     "pilar": 0
+    },
+    {
+     "k": "escada",
+     "t": "laje",
+     "x": 375,
+     "y": 196,
+     "w": 150,
+     "lado": "esq",
+     "cor": "#8a857c",
+     "grade": "ferro",
+     "cheia": 0
+    },
+    {
+     "k": "piso",
+     "t": "madeira",
+     "x": 90,
+     "y": 112,
+     "w": 180,
+     "cor": "#7a4e2c",
+     "grade": "madeira",
+     "pilar": 0
+    },
+    {
+     "k": "escada",
+     "t": "madeira",
+     "x": 225,
+     "y": 112,
+     "w": 90,
+     "lado": "esq",
+     "cor": "#7a4e2c",
+     "grade": "madeira",
+     "cheia": 0
+    },
+    {
+     "k": "piso",
+     "t": "metal",
+     "x": 760,
+     "y": 230,
+     "w": 280,
+     "cor": "#7d858f",
+     "grade": "ferro",
+     "pilar": 1
+    },
+    {
+     "k": "escada",
+     "t": "metal",
+     "x": 560,
+     "y": 230,
+     "w": 120,
+     "lado": "dir",
+     "cor": "#7d858f",
+     "grade": "ferro",
+     "cheia": 0
+    },
+    {
+     "k": "perk",
+     "t": "jug",
+     "x": 40,
+     "y": 196
+    },
+    {
+     "k": "arma",
+     "t": "",
+     "x": 800,
+     "y": 230,
+     "preco": 0
+    },
+    {
+     "k": "saida",
+     "t": "hole",
+     "x": 120,
+     "y": 196,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "saida",
+     "t": "window",
+     "x": 600,
+     "y": 322,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "saida",
+     "t": "hole",
+     "x": 860,
+     "y": 230,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "obj",
+     "t": "led",
+     "x": 600,
+     "y": 120,
+     "s": 1,
+     "w": 300,
+     "cor": "#3ee6ff",
+     "cor2": "#ff3d8b",
+     "dy": -30,
+     "bar": 20,
+     "fio": "fio"
+    },
+    {
+     "k": "obj",
+     "t": "luzinhas",
+     "x": 430,
+     "y": 100,
+     "s": 1,
+     "w": 200,
+     "cor": "#ffd27a",
+     "dy": 0,
+     "bar": 8
+    },
+    {
+     "k": "obj",
+     "t": "varal",
+     "x": 760,
+     "y": 140,
+     "s": 1,
+     "w": 200,
+     "dy": 20,
+     "bar": 4
+    },
+    {
+     "k": "luz",
+     "t": "lampada",
+     "x": 500,
+     "y": 180,
+     "r": 120,
+     "cor": "#ffd58a",
+     "fio": ""
+    },
+    {
+     "k": "luz",
+     "t": "fluoro",
+     "x": 760,
+     "y": 266,
+     "r": 120,
+     "cor": "#ffd58a",
+     "fio": "corrente"
+    },
+    {
+     "k": "geladeira",
+     "x": 690,
+     "y": 322
+    },
+    {
+     "k": "obj",
+     "t": "balcao",
+     "x": 460,
+     "y": 322,
+     "s": 1,
+     "w": 140,
+     "cor": "#c0392b"
+    },
+    {
+     "k": "obj",
+     "t": "vaso",
+     "x": 255,
+     "y": 170,
+     "s": 1
+    },
+    {
+     "k": "obj",
+     "t": "caixas-papelao",
+     "x": 250,
+     "y": 300,
+     "s": 1
+    },
+    {
+     "k": "obj",
+     "t": "sofa",
+     "x": 760,
+     "y": 300,
+     "s": 1,
+     "cor": "#2b4a6b"
+    },
+    {
+     "k": "expl",
+     "t": "gas",
+     "x": 690,
+     "y": 150
+    }
+   ]
+  },
+  {
+   "base": "",
+   "nome": "RUA",
+   "w": 1000,
+   "fora": 1,
+   "parede": {
+    "tipo": "casas",
+    "cor": "#b8b0a0",
+    "rodape": 0,
+    "r1": "#e9edf2",
+    "r2": "#6d9cc7"
+   },
+   "chao": {
+    "tipo": "wave",
+    "cor": "#d9d4c7",
+    "cor2": "#2f2e32"
+   },
+   "fundo": "favela",
+   "itens": [
+    {
+     "k": "saida",
+     "t": "hole",
+     "x": 200,
+     "y": 322,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "loja",
+     "x": 450,
+     "y": 322
+    },
+    {
+     "k": "piso",
+     "t": "vidro",
+     "x": 500,
+     "y": 220,
+     "w": 300,
+     "cor": "#7fc4d8",
+     "grade": "",
+     "pilar": 1
+    },
+    {
+     "k": "escada",
+     "t": "vidro",
+     "x": 280,
+     "y": 220,
+     "w": 140,
+     "lado": "dir",
+     "cor": "#7fc4d8",
+     "grade": "ferro",
+     "cheia": 0
+    },
+    {
+     "k": "arma",
+     "t": "",
+     "x": 560,
+     "y": 220,
+     "preco": 0
+    },
+    {
+     "k": "obj",
+     "t": "banco",
+     "x": 620,
+     "y": 190,
+     "s": 1
+    },
+    {
+     "k": "loja",
+     "x": 108,
+     "y": 322
+    },
+    {
+     "k": "perk",
+     "t": "speed",
+     "x": 688,
+     "y": 322
+    },
+    {
+     "k": "perk",
+     "t": "tap",
+     "x": 744,
+     "y": 322
+    },
+    {
+     "k": "perk",
+     "t": "acai",
+     "x": 800,
+     "y": 322
+    },
+    {
+     "k": "perk",
+     "t": "rodada",
+     "x": 856,
+     "y": 322
+    }
+   ]
+  },
+  {
+   "base": "",
+   "nome": "QUINTAL",
+   "w": 1000,
+   "fora": 1,
+   "parede": {
+    "tipo": "muro",
+    "cor": "#b8b0a0",
+    "rodape": 0,
+    "r1": "#e9edf2",
+    "r2": "#6d9cc7"
+   },
+   "chao": {
+    "tipo": "grama",
+    "cor": "#4a7a3a",
+    "cor2": "#33592a"
+   },
+   "fundo": "favela",
+   "itens": [
+    {
+     "k": "saida",
+     "t": "hole",
+     "x": 300,
+     "y": 322,
+     "h": 0,
+     "placa": "",
+     "kind": ""
+    },
+    {
+     "k": "perk",
+     "t": "",
+     "x": 450,
+     "y": 322
+    },
+    {
+     "k": "obj",
+     "t": "churrasqueira",
+     "x": 150,
+     "y": 322,
+     "s": 1
+    },
+    {
+     "k": "loja",
+     "x": 374,
+     "y": 322
+    },
+    {
+     "k": "perk",
+     "t": "pedreiro",
+     "x": 86,
+     "y": 322
+    },
+    {
+     "k": "perk",
+     "t": "corre",
+     "x": 212,
+     "y": 322
+    },
+    {
+     "k": "perk",
+     "t": "dupla",
+     "x": 506,
+     "y": 322
+    }
+   ]
+  }
+ ]
+}

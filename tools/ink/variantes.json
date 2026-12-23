@@ -1,0 +1,326 @@
+[
+ {
+  "id": "galao.e",
+  "cena": "galao",
+  "yaw": -0.5
+ },
+ {
+  "id": "tambor.e",
+  "cena": "tambor",
+  "yaw": -0.4
+ },
+ {
+  "id": "engradado.e",
+  "cena": "engradado",
+  "yaw": -0.45
+ },
+ {
+  "id": "banqueta.e",
+  "cena": "banqueta",
+  "yaw": -0.6
+ },
+ {
+  "id": "mesinha.e",
+  "cena": "mesinha",
+  "yaw": -0.4
+ },
+ {
+  "id": "sofa.e",
+  "cena": "sofa",
+  "yaw": -0.35
+ },
+ {
+  "id": "samambaia.p1",
+  "cena": "samambaia",
+  "s": 1.05
+ },
+ {
+  "id": "samambaia.p2",
+  "cena": "samambaia",
+  "s": 1.1,
+  "yaw": -0.6
+ },
+ {
+  "id": "planta.p1",
+  "cena": "planta",
+  "s": 1.05,
+  "yaw": 0.9
+ },
+ {
+  "id": "planta.p2",
+  "cena": "planta",
+  "s": 1.1,
+  "yaw": -0.3
+ },
+ {
+  "id": "galao.p1",
+  "cena": "galao",
+  "s": 1.05,
+  "yaw": 1.1
+ },
+ {
+  "id": "galao.p2",
+  "cena": "galao",
+  "s": 1.1,
+  "yaw": -0.9
+ },
+ {
+  "id": "tambor.p1",
+  "cena": "tambor",
+  "s": 1.05,
+  "yaw": 0.7
+ },
+ {
+  "id": "engradado.p1",
+  "cena": "engradado",
+  "s": 1.05,
+  "yaw": 0.8
+ },
+ {
+  "id": "engradado.p2",
+  "cena": "engradado",
+  "s": 1.1,
+  "yaw": -1.0
+ },
+ {
+  "id": "banqueta.p1",
+  "cena": "banqueta",
+  "s": 1.05,
+  "yaw": 2.4
+ },
+ {
+  "id": "mesinha.p1",
+  "cena": "mesinha",
+  "s": 1.05,
+  "yaw": 2.9
+ },
+ {
+  "id": "mesinha.p2",
+  "cena": "mesinha",
+  "s": 1.1,
+  "yaw": -2.6
+ },
+ {
+  "id": "sofa-costas.p1",
+  "cena": "sofa-costas",
+  "s": 1.05
+ },
+ {
+  "id": "barril.azul",
+  "cena": "tambor",
+  "cor": "azul"
+ },
+ {
+  "id": "barril.vermelho",
+  "cena": "tambor",
+  "cor": "vermelho"
+ },
+ {
+  "id": "barril.verde",
+  "cena": "tambor",
+  "cor": "verde"
+ },
+ {
+  "id": "barril.ferrugem",
+  "cena": "tambor",
+  "cor": "ferrugem"
+ },
+ {
+  "id": "barril.amarelo",
+  "cena": "tambor",
+  "cor": "amarelo"
+ },
+ {
+  "id": "caixa.amarelo",
+  "cena": "caixa",
+  "cor": "amarelo"
+ },
+ {
+  "id": "caixa.vermelho",
+  "cena": "caixa",
+  "cor": "vermelho"
+ },
+ {
+  "id": "caixa.azul",
+  "cena": "caixa",
+  "cor": "azul"
+ },
+ {
+  "id": "caixa.verde",
+  "cena": "caixa",
+  "cor": "verde"
+ },
+ {
+  "id": "cadeira.vermelho",
+  "cena": "cadeira",
+  "cor": "vermelho"
+ },
+ {
+  "id": "cadeira.azul",
+  "cena": "cadeira",
+  "cor": "azul"
+ },
+ {
+  "id": "cadeira.branco",
+  "cena": "cadeira",
+  "cor": "branco"
+ },
+ {
+  "id": "cadeira.amarelo",
+  "cena": "cadeira",
+  "cor": "amarelo"
+ },
+ {
+  "id": "cadeira.verde",
+  "cena": "cadeira",
+  "cor": "verde"
+ },
+ {
+  "id": "sofa.roxo",
+  "cena": "sofa",
+  "cor": "roxo"
+ },
+ {
+  "id": "saco-lixo.e",
+  "cena": "saco-lixo",
+  "yaw": -0.8
+ },
+ {
+  "id": "garrafas-chao.e",
+  "cena": "garrafas-chao",
+  "yaw": 1.4
+ },
+ {
+  "id": "garrafas-chao.p1",
+  "cena": "garrafas-chao",
+  "s": 1.05,
+  "yaw": 0.6
+ },
+ {
+  "id": "saco-lixo.p1",
+  "cena": "saco-lixo",
+  "s": 1.05,
+  "yaw": 0.5
+ },
+ {
+  "id": "pneu.p1",
+  "cena": "pneu",
+  "s": 1.05,
+  "yaw": -0.7
+ },
+ {
+  "id": "cadeira.vermelho.lado",
+  "cena": "cadeira",
+  "cor": "vermelho",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.azul.lado",
+  "cena": "cadeira",
+  "cor": "azul",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.branco.lado",
+  "cena": "cadeira",
+  "cor": "branco",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.amarelo.lado",
+  "cena": "cadeira",
+  "cor": "amarelo",
+  "yaw": 1.5708
+ },
+ {
+  "id": "cadeira.verde.lado",
+  "cena": "cadeira",
+  "cor": "verde",
+  "yaw": 1.5708
+ },
+ {
+  "id": "sofa.lado",
+  "cena": "sofa",
+  "yaw": 1.5708
+ },
+ {
+  "id": "sofa.roxo.lado",
+  "cena": "sofa",
+  "cor": "roxo",
+  "yaw": 1.5708
+ },
+ {
+  "id": "porta.g",
+  "cena": "porta",
+  "s": 1.1
+ },
+ {
+  "id": "porta.roxo.g",
+  "cena": "porta",
+  "cor": "roxo",
+  "s": 1.1
+ },
+ {
+  "id": "porta.lata.g",
+  "cena": "porta",
+  "cor": "lata",
+  "s": 1.1
+ },
+ {
+  "id": "portao.g",
+  "cena": "portao",
+  "s": 1.08
+ },
+ {
+  "id": "porta-aco.g",
+  "cena": "porta-aco",
+  "s": 1.13
+ },
+ {
+  "id": "moto.e",
+  "cena": "moto",
+  "yaw": 3.1416
+ },
+ {
+  "id": "moto.dest",
+  "cena": "moto",
+  "cor": "ferrugem"
+ },
+ {
+  "id": "moto-tombada.p1",
+  "cena": "moto-tombada",
+  "s": 1.05
+ },
+ {
+  "id": "moto-tombada.dest",
+  "cena": "moto-tombada",
+  "cor": "ferrugem"
+ },
+ {
+  "id": "carro-dest.azul",
+  "cena": "carro-dest",
+  "cor": "azul"
+ },
+ {
+  "id": "moto-velha.p1",
+  "cena": "moto",
+  "cor": "ferrugem",
+  "s": 1.05
+ },
+ {
+  "id": "carro.rua",
+  "cena": "carro",
+  "cor": "vermelho",
+  "s": 1.6,
+  "yaw": 0,
+  "pitch": 0
+ },
+ {
+  "id": "carro-dest.rua",
+  "cena": "carro-dest",
+  "cor": "azul",
+  "s": 1.6,
+  "yaw": 0,
+  "pitch": 0
+ }
+]
