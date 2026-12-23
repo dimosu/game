@@ -51,7 +51,7 @@ O estado também funciona nas peças antigas do criador. Fiação não envelhece
 - **Fundo:** `FUNDO` (`fundo.js`), três planos, neblina, cor e itens soltos, botão ESCOLHER FUNDO no painel do cômodo.
 - **Cômodo pronto:** `setores2.js` monta o cômodo por uma fila de peças da esquerda para a direita, sem sobrepor.
 
-- **Cor, grafite e peças da v29.74** (pasta `v29.74-cores`): `TINTA` troca a cor de qualquer peça parada (`c1`, `c2`) guardando luz e sombra; `GRA` desenha os grafites (5 estilos de letra, 17 figuras, 5 murais); `pecas.js` tem 59 peças em 5 abas. Ainda não estão no catálogo abaixo nem em `assets/cenarios/`.
+- **Cor, grafite e peças da v29.74** (pasta `v29.74-cores`): `TINTA` troca a cor de qualquer peça parada (`c1`, `c2`) guardando luz e sombra; `GRA` desenha os grafites (5 estilos de letra, 17 figuras, 5 murais); `pecas.js` tem 59 peças em 5 abas; `militar.js` tem a aba MILITAR (27 peças) e três cômodos prontos. Ainda não estão no catálogo abaixo nem em `assets/cenarios/`.
 
 ## 6. Catálogo
 
