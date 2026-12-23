@@ -1,5 +1,5 @@
 {
- "_leia": "Armas do Quebrada Z a partir da folha de pixel do dono (19/12). gerar.py monta media/armas/ e o SQL de preços. \"folha\": número do recorte em folha/recortes (ou \"extra\"). grip/fore/muz: mão de trás, mão da frente e boca do cano em pixel. Skins: unica por arma + 5 de coleção (temas) + kit da classe.",
+ "_leia": "Armas do Quebrada Z a partir da folha de pixel do dono (19/12). gerar.py monta media/armas/ e o SQL de preços. \"folha\": número do recorte em folha/recortes (ou \"extra\"). grip/fore/muz: mão de trás, mão da frente e boca do cano em pixel. Skins: unica por arma + 5 de coleção (temas) + kit da classe. \"desde\": versão em que a arma entrou (gerar.py --sql f --desde V escreve só os preços novos). \"cor_ak\": parte bege vira a madeira vermelha da AK-74 no padrão. \"faixa\": régua de luz por grupo, travada na v29.73 para arma nova não mudar a cor das skins que já existem.",
  "armas": {
   "m4": {
    "folha": 3,
@@ -14,7 +14,8 @@
    "muz": [
     45,
     4
-   ]
+   ],
+   "cor_ak": 1
   },
   "aug": {
    "folha": 5,
@@ -29,7 +30,8 @@
    "muz": [
     48,
     9
-   ]
+   ],
+   "cor_ak": 1
   },
   "rifle": {
    "folha": 9,
@@ -59,7 +61,8 @@
    "muz": [
     48,
     4
-   ]
+   ],
+   "cor_ak": 1
   },
   "smg": {
    "folha": 15,
@@ -261,14 +264,13 @@
   "glock": {
    "folha": "extra",
    "grip": [
-    4,
+    2,
     6
    ],
    "muz": [
     15,
     2
-   ],
-   "contorno": 0.03
+   ]
   },
   "ray": {
    "folha": "extra",
@@ -298,7 +300,8 @@
     48,
     8
    ],
-   "nova": 1
+   "nova": 1,
+   "cor_ak": 1
   },
   "skorpion": {
    "folha": 21,
@@ -415,6 +418,150 @@
     1
    ],
    "nova": 1
+  },
+  "fal": {
+   "folha": "extra",
+   "grip": [
+    10,
+    8
+   ],
+   "fore": [
+    36,
+    7
+   ],
+   "muz": [
+    56,
+    4
+   ],
+   "desde": "29.73"
+  },
+  "g3": {
+   "folha": "extra",
+   "grip": [
+    10,
+    8
+   ],
+   "fore": [
+    34,
+    8
+   ],
+   "muz": [
+    52,
+    6
+   ],
+   "desde": "29.73"
+  },
+  "ia2": {
+   "folha": "extra",
+   "grip": [
+    12,
+    7
+   ],
+   "fore": [
+    33,
+    8
+   ],
+   "muz": [
+    46,
+    4
+   ],
+   "desde": "29.73"
+  },
+  "galil": {
+   "folha": "extra",
+   "grip": [
+    13,
+    7
+   ],
+   "fore": [
+    33,
+    7
+   ],
+   "muz": [
+    47,
+    4
+   ],
+   "desde": "29.73"
+  },
+  "akcurta": {
+   "folha": "extra",
+   "grip": [
+    11,
+    7
+   ],
+   "fore": [
+    26,
+    6
+   ],
+   "muz": [
+    34,
+    4
+   ],
+   "desde": "29.73"
+  },
+  "caca": {
+   "folha": "extra",
+   "grip": [
+    14,
+    8
+   ],
+   "fore": [
+    34,
+    7
+   ],
+   "muz": [
+    61,
+    3
+   ],
+   "desde": "29.73"
+  },
+  "mosquetao": {
+   "folha": "extra",
+   "grip": [
+    12,
+    7
+   ],
+   "fore": [
+    30,
+    6
+   ],
+   "muz": [
+    67,
+    2
+   ],
+   "desde": "29.73"
+  },
+  "papo": {
+   "folha": "extra",
+   "grip": [
+    10,
+    7
+   ],
+   "fore": [
+    29,
+    7
+   ],
+   "muz": [
+    48,
+    3
+   ],
+   "desde": "29.73"
+  },
+  "dragunov": {
+   "folha": "extra",
+   "grip": [
+    11,
+    10
+   ],
+   "fore": [
+    38,
+    9
+   ],
+   "muz": [
+    72,
+    6
+   ],
+   "desde": "29.73"
   }
  },
  "classes": {
@@ -457,12 +604,21 @@
     "m4",
     "g36",
     "aug",
-    "scar"
+    "scar",
+    "fal",
+    "g3",
+    "ia2",
+    "galil",
+    "akcurta"
    ]
   },
   "precisao": {
    "n": "PRECISÃO",
    "armas": [
+    "caca",
+    "mosquetao",
+    "papo",
+    "dragunov",
     "awp",
     "barrett"
    ]
@@ -913,6 +1069,146 @@
      "amarelo",
      "verde",
      "azul"
+    ]
+   }
+  },
+  "fal": {
+   "id": "paraquedista",
+   "n": "PARAQUEDISTA",
+   "r": 1,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "mata"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "verde",
+     "terra"
+    ]
+   }
+  },
+  "g3": {
+   "id": "farol-baixo",
+   "n": "FAROL BAIXO",
+   "r": 1,
+   "slots": {
+    "corpo": "aco",
+    "acento": "amarelo"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "polimero"
+    ]
+   }
+  },
+  "ia2": {
+   "id": "canarinho",
+   "n": "CANARINHO",
+   "r": 2,
+   "slots": {
+    "corpo": "verde",
+    "acento": "amarelo",
+    "detalhe": "azul"
+   }
+  },
+  "galil": {
+   "id": "mirante",
+   "n": "MIRANTE",
+   "r": 1,
+   "slots": {
+    "corpo": "azul",
+    "acento": "gelo"
+   }
+  },
+  "akcurta": {
+   "id": "mototaxi",
+   "n": "MOTOTÁXI",
+   "r": 1,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "tijolo"
+   },
+   "padrao": {
+    "tipo": "listras",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "amarelo"
+    ]
+   }
+  },
+  "caca": {
+   "id": "mata-fechada",
+   "n": "MATA FECHADA",
+   "r": 1,
+   "slots": {
+    "corpo": "polimero",
+    "acento": "mata"
+   },
+   "padrao": {
+    "tipo": "camo",
+    "em": [
+     "corpo",
+     "acento"
+    ],
+    "cores": [
+     "folha",
+     "terra"
+    ]
+   }
+  },
+  "mosquetao": {
+   "id": "cordel",
+   "n": "CORDEL",
+   "r": 1,
+   "slots": {
+    "corpo": "couro",
+    "acento": "branco"
+   },
+   "padrao": {
+    "tipo": "grafite",
+    "em": [
+     "acento"
+    ],
+    "cores": [
+     "couro"
+    ]
+   }
+  },
+  "papo": {
+   "id": "cangaco",
+   "n": "CANGAÇO",
+   "r": 2,
+   "slots": {
+    "corpo": "cromo",
+    "acento": "couro",
+    "detalhe": "ouro"
+   }
+  },
+  "dragunov": {
+   "id": "lua-cheia",
+   "n": "LUA CHEIA",
+   "r": 2,
+   "slots": {
+    "corpo": "azul",
+    "acento": "cromo"
+   },
+   "padrao": {
+    "tipo": "confete",
+    "em": [
+     "corpo"
+    ],
+    "cores": [
+     "branco"
     ]
    }
   }
@@ -1453,6 +1749,69 @@
    "espelho",
    "limao",
    "brasa"
+  ],
+  "fal": [
+   "arenosa",
+   "oliva",
+   "camuflado-laje",
+   "picho",
+   "banhada-a-ouro"
+  ],
+  "g3": [
+   "blackout",
+   "bandeirante",
+   "enferrujada",
+   "geladao",
+   "brasa"
+  ],
+  "ia2": [
+   "mato-alto",
+   "cinza-de-obra",
+   "tigrada",
+   "baile-funk",
+   "neon-da-madrugada"
+  ],
+  "galil": [
+   "arenosa",
+   "vinho",
+   "limao",
+   "picho",
+   "sambodromo"
+  ],
+  "akcurta": [
+   "blackout",
+   "oliva",
+   "sangue-bom",
+   "espelho",
+   "arco-iris"
+  ],
+  "caca": [
+   "bandeirante",
+   "cinza-de-obra",
+   "enferrujada",
+   "camuflado-laje",
+   "diamante-bruto"
+  ],
+  "mosquetao": [
+   "mato-alto",
+   "vinho",
+   "geladao",
+   "pipa-no-ceu",
+   "banhada-a-ouro"
+  ],
+  "papo": [
+   "mare",
+   "arenosa",
+   "baile-funk",
+   "sangue-bom",
+   "arco-iris"
+  ],
+  "dragunov": [
+   "blackout",
+   "oliva",
+   "tigrada",
+   "espelho",
+   "neon-da-madrugada"
   ]
  },
  "kits": {
@@ -1953,6 +2312,103 @@
   },
   "tatica": {
    "laser": "gen:deagle"
+  },
+  "fal": {
+   "silenciador": "gen:m4",
+   "luneta": {
+    "de": "rifle",
+    "o": [
+     17,
+     -3
+    ]
+   }
+  },
+  "g3": {
+   "silenciador": "gen:m4",
+   "luneta": {
+    "de": "rifle",
+    "o": [
+     15,
+     -2
+    ]
+   }
+  },
+  "ia2": {
+   "silenciador": "gen:m4",
+   "luneta": {
+    "de": "rifle",
+    "o": [
+     14,
+     -3
+    ]
+   }
+  },
+  "galil": {
+   "silenciador": "gen:m4",
+   "luneta": {
+    "de": "rifle",
+    "o": [
+     14,
+     -3
+    ]
+   }
+  },
+  "akcurta": {
+   "silenciador": "gen:m4",
+   "luneta": {
+    "de": "rifle",
+    "o": [
+     10,
+     -3
+    ]
+   }
+  },
+  "dragunov": {
+   "silenciador": "gen:m4"
+  },
+  "caca": {
+   "luneta": {
+    "de": "rifle",
+    "o": [
+     19,
+     -3
+    ]
+   }
+  },
+  "mosquetao": {
+   "luneta": {
+    "de": "rifle",
+    "o": [
+     14,
+     -3
+    ]
+   }
   }
+ },
+ "faixa": {
+  "corpo": [
+   0.0844,
+   0.6262
+  ],
+  "madeira": [
+   0.3876,
+   0.5957
+  ],
+  "tijolo": [
+   0.281,
+   0.4847
+  ],
+  "detalhe": [
+   0.5993,
+   0.703
+  ],
+  "mata": [
+   0.3065,
+   0.7931
+  ],
+  "mira": [
+   0.4342,
+   0.8328
+  ]
  }
 }

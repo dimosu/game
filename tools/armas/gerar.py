@@ -4,10 +4,12 @@
 Lê tools/armas/armas.json e os recortes de tools/armas/folha/recortes/NN.png (ou extra/<arma>.png) e monta:
   media/armas/armas.png   atlas com todas as skins de todas as armas, em 1x (mão) e @2 (loja, armário)
   media/armas/armas.json  {q: recortes, pts: mão de trás/da frente/boca do cano, meta: classes, skins, kits, preços}
-  supabase/migrations/v29_43_armas.sql  preços das skins e dos kits (buy_look / buy_kit)
+  (opcional) --sql arquivo.sql [--desde 29.73]: preços das skins (só das armas novas da versão) e dos kits (buy_look / buy_kit).
+  Migração já aplicada não se reescreve: arma nova pede um arquivo novo em supabase/migrations/
   (opcional) --folha arquivo.png: folha de conferência com todas as skins lado a lado
 
-A skin "padrao" é o recorte da folha sem mudar um pixel. As outras trocam a cor por grupo de tom:
+A skin "padrao" é o recorte da folha sem mudar um pixel (nas armas com "cor_ak" a parte bege vira a madeira da AK-74).
+Arma com folha "extra" vem de extra/<arma>.png, que tools/armas/desenhos.py escreve. As outras skins trocam a cor por grupo de tom:
   corpo   cinza-violeta (quase toda a arma)       skin: "corpo" (ou "cano")
   madeira bege/areia (coronha, guarda-mão)        skin: "acento" (ou "cabo")
   tijolo  madeira avermelhada (AK, escopetas)     skin: "cabo" (ou "acento")
@@ -18,7 +20,7 @@ Cada grupo vira a rampa da skin pela luz do tom (sombra -> degrau escuro, brilho
 armas, então um kit fica com a mesma cara na classe inteira. O padrão (camo, grafite, listras, confete) troca a rampa
 de alguns pixels. O tom mais escuro da folha (quase preto) fica como está: é o contorno.
 
-Uso: python3 tools/armas/gerar.py [--folha conferir.png]
+Uso: python3 tools/armas/gerar.py [--folha conferir.png] [--sql arquivo.sql [--desde versao]]
 """
 import colorsys, json, math, os, sys
 from PIL import Image
@@ -79,8 +81,25 @@ def base(a):
     return im, (Image.open(hd).convert('RGBA') if os.path.exists(hd) else None)
 
 
+# bege da folha -> madeira da AK-74, pela mesma ordem de luz
+COR_AK = {hx('#ab947a'): hx('#c45f51'), hx('#937b5f'): hx('#9e4539'), hx('#755f47'): hx('#813228')}
+
+
+def cor_ak(im):
+    out = im.copy()
+    P = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            c = P[x, y]
+            if c[3] > 40 and c[:3] in COR_AK:
+                P[x, y] = COR_AK[c[:3]] + (255,)
+    return out
+
+
 def faixas():
     """luz mínima e máxima de cada grupo na folha inteira (mesma régua em todas as armas)"""
+    if CFG.get('faixa'):  # travada: arma nova não muda a cor das skins que já estão à venda
+        return {g: tuple(v) for g, v in CFG['faixa'].items()}
     f = {}
     for a in CFG['armas']:
         for im in base(a):
@@ -233,7 +252,7 @@ def acessorios():
         base_jogo = base(a)[0]
         out[a] = {}
         for tp, v in tps.items():
-            if isinstance(v, str):
+            if not isinstance(v, list):
                 continue
             var, pb = _rec(v[0]), _rec(v[1])
             r = _peca(var, pb)
@@ -254,7 +273,10 @@ def acessorios():
     # peças genéricas: mesma posição relativa à boca do cano da arma de onde saíram
     for a, tps in cfg.items():
         for tp, v in tps.items():
-            if not isinstance(v, str):
+            if isinstance(v, list):
+                continue
+            if isinstance(v, dict):  # peça de outra arma pousada num ponto escolhido
+                out.setdefault(a, {})[tp] = (fonte[(v['de'], tp)][0], v['o'])
                 continue
             src = v.split(':')[1]
             im, o = fonte[(src, tp)]
@@ -266,6 +288,8 @@ def acessorios():
     for a, tps in out.items():
         res[a] = {}
         for tp, (im, o) in tps.items():
+            if CFG['armas'][a].get('cor_ak'):
+                im = cor_ak(im)
             muz = None
             if tp == 'silenciador':
                 m = CFG['armas'][a]['muz']
@@ -274,11 +298,45 @@ def acessorios():
     return res
 
 
+def precos(sql, linhas, desde):
+    """preços no servidor. desde = só as armas que entraram nessa versão e os kits das classes delas"""
+    P = CFG['precos']
+    novas = [a for a, _ in linhas if not desde or CFG['armas'][a].get('desde') == desde]
+    rows, kits = [], []
+    for a, ln in linhas:
+        if a not in novas:
+            continue
+        for sid, sk, tp, r, _ in ln:
+            if tp in ('unica', 'colecao'):
+                rows.append((f'wsk_{a}_{sid}', P['r'][r]))
+            elif tp == 'kit':
+                rows.append((f'wsk_{a}_{sid}', P['kit_skin']))
+    for k, kit in CFG['kits'].items():
+        armas = CFG['classes'][kit['classe']]['armas']
+        if set(armas) & set(novas):
+            kits.append((f'wkit_{k}', [f'wsk_{a}_kit-{k}' for a in armas]))
+    with open(sql, 'w') as f:
+        f.write(f'''-- {'v' + desde if desde else 'todas as versões'}: preços de skin de arma do ARMÁRIO{' das armas novas' if desde else ''}. Só dados: a compra usa as funções que já existem
+-- (buy_look para skin avulsa, buy_kit para kit com 20% de desconto sobre o que falta).
+-- Os ids batem com o jogo: wsk_<arma>_<skin> e wkit_<kit>. Gerado por tools/armas/gerar.py (não editar à mão).
+-- Pode rodar de novo: atualiza preço e reativa.
+
+insert into public.coin_prices (item_id, price, active) values
+''')
+        f.write(',\n'.join(f"('{i}', {p}, true)" for i, p in rows))
+        f.write('\non conflict (item_id) do update set price = excluded.price, active = true;\n\n')
+        f.write('insert into public.coin_kits (kit_id, items, active) values\n')
+        f.write(',\n'.join(f"('{k}', array[{', '.join(repr(i) for i in ids)}]::text[], true)" for k, ids in kits))
+        f.write('\non conflict (kit_id) do update set items = excluded.items, active = true;\n')
+    print('sql', len(rows), 'skins,', len(kits), 'kits ->', sql)
+
+
 def main():
     global FAIXA
     arg = lambda n, d: next((sys.argv[i + 1] for i, v in enumerate(sys.argv[:-1]) if v == n), d)
     saida = arg('--saida', os.path.join(RAIZ, 'media/armas'))
-    sql = arg('--sql', os.path.join(RAIZ, 'supabase/migrations/v29_43_armas.sql'))
+    sql = arg('--sql', None)
+    desde = arg('--desde', None)
     folha = arg('--folha', None)
     os.makedirs(saida, exist_ok=True)
     FAIXA = faixas()
@@ -289,7 +347,7 @@ def main():
         b1, bh = base(a)
         linha = []
         for sid, sk, tp, r in lista(a):
-            i1 = pinta(b1, sk, 1, a)
+            i1 = pinta(b1, sk, 1, a) if sk or not v.get('cor_ak') else cor_ak(b1)
             i2 = pinta(bh, sk, 2, a) if bh else i1.resize((i1.width * 2, i1.height * 2), Image.NEAREST)
             imgs[f'{a}.{sid}'] = i1
             imgs[f'{a}.{sid}@2'] = i2
@@ -341,42 +399,8 @@ def main():
     json.dump({'q': q, 'pts': pts, 'meta': meta}, open(os.path.join(saida, 'armas.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     print('atlas', atlas.size, len(q), 'recortes,', sum(len(v) for v in acc_meta.values()), 'acessórios ->', saida)
 
-    # preços no servidor
-    P = CFG['precos']
-    rows, kits = [], []
-    for a, ln in linhas:
-        for sid, sk, tp, r, _ in ln:
-            if tp in ('unica', 'colecao'):
-                rows.append((f'wsk_{a}_{sid}', P['r'][r]))
-            elif tp == 'kit':
-                rows.append((f'wsk_{a}_{sid}', P['kit_skin']))
-    for k, kit in CFG['kits'].items():
-        ids = [f'wsk_{a}_kit-{k}' for a in CFG['classes'][kit['classe']]['armas']]
-        kits.append((f'wkit_{k}', ids))
-    with open(sql, 'w') as f:
-        f.write('''-- v29.43: skins de arma do ARMÁRIO (arte da folha do dono). Só preços: a compra usa as funções que já existem
--- (buy_look para skin avulsa, buy_kit para kit com 20% de desconto sobre o que falta), então valem as mesmas
--- regras da loja de roupa: saldo conferido no servidor, item repetido recusado, moedas descontadas no livro (wallet_add).
--- Os ids batem com o jogo: wsk_<arma>_<skin> e wkit_<kit>. Gerado por tools/armas/gerar.py (não editar à mão).
--- Pode rodar de novo: atualiza preço e reativa.
-
-insert into public.coin_prices (item_id, price, active) values
-''')
-        f.write(',\n'.join(f"('{i}', {p}, true)" for i, p in rows))
-        f.write('\non conflict (item_id) do update set price = excluded.price, active = true;\n\n')
-        f.write('insert into public.coin_kits (kit_id, items, active) values\n')
-        f.write(',\n'.join(f"('{k}', array[{', '.join(repr(i) for i in ids)}]::text[], true)" for k, ids in kits))
-        f.write('\non conflict (kit_id) do update set items = excluded.items, active = true;\n\n')
-        f.write('''-- A loja do dia (v29.31, já no banco) faz buy_look recusar o que não está na vitrine de hoje (FORA_DO_DIA).
--- Skin de arma não entra no sorteio da vitrine: é vendida sempre, no ARMÁRIO. Mesmo corpo de antes + a exceção wsk_.
-create or replace function public.shop_rot_has(p_item text)
-returns boolean language sql stable security definer set search_path to '' as $f$
-  select p_item like 'wsk\\_%'
-    or not (select active from public.shop_rot_cfg where id = 1)
-    or exists (select 1 from public.shop_rot_items() i where i.item_id = p_item)
-$f$;
-''')
-    print('sql', len(rows), 'skins,', len(kits), 'kits ->', sql)
+    if sql:
+        precos(sql, linhas, desde)
 
     if folha:
         from PIL import ImageDraw, ImageFont

@@ -53,7 +53,7 @@ const T = (ms) => new Promise((r) => setTimeout(r, ms));
   const nv = await p.evaluate(() => [...document.querySelectorAll('#aeJan .aePc')].map((x) => x.textContent));
   ok(nv.length > 45 && /PISTOLA ENFERRUJADA/.test(nv.join()) && /MARTELO/.test(nv.join()) && /AK-74/.test(nv.join()), 'NOVO oferece ' + nv.length + ' começos: do zero, os 9 extras e as armas do jogo');
   await foto('2-novo');
-  await p.locator('#aeJan .aePc', { hasText: 'RIFLE DE CAÇA' }).click();
+  await p.locator('#aeJan .aePc', { hasText: 'RIFLE DE CAÇA' }).first().click();
   await T(400);
   ok(await p.evaluate(() => AEST.st.P.d === 2 && AEST.st.P.w > 86), 'rifle de caça aberto com o dobro do detalhe');
   await foto('3-rifle-de-caca');
