@@ -51231,6 +51231,8 @@ var HIST = (() => {
   /** todos: guarda a escolha que veio no "go" */
   function sala(d) {
     netRun = d && (d.hm === "camp" || d.hm === "inf") ? { modo: d.hm, dif: DIF[d.hd] ? d.hd : "normal" } : null;
+    // convidado que soube da partida pela sala, antes do "go": vale o que o anfitrião mostrou na sala
+    if (!netRun && d && !d.hm && !ONL.isHost() && salaRec && salaRec.modo && CAP[d.map]) netRun = { modo: salaRec.modo, dif: salaRec.dif || "normal" };
     HQ.rede(null);
   }
   /** online: quadrinho do capítulo 1 antes da contagem, o anfitrião passa as páginas para todos */

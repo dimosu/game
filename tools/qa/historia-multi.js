@@ -19,6 +19,9 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   ok(sa.vis && /CAMPANHA/.test(sa.sel) && sa.inf, 'sala do anfitrião: MODO com CAMPANHA escolhida e INFINITO trancado ' + JSON.stringify(sa));
   await B.waitForFunction(() => /CAMPANHA/.test($('hiSala').textContent), null, { timeout: 6000 }).catch(() => {});
   ok(await B.evaluate(() => /CAMPANHA \xB7 CAP\. 1/.test($('hiSala').textContent)), 'sala do convidado mostra o modo que o anfitrião escolheu');
+  // corrida: o convidado soube da partida pela atualização da sala antes do "go" (sem hm/hd)
+  const rc = await B.evaluate(() => { HIST.sala({ map: 'adega', seed: 1, camp: 0, gen: 1 }); const r = HIST.netRun && HIST.netRun.modo; HIST.sala(null); return r; });
+  ok(rc === 'camp', 'convidado que entra pela sala antes do "go" também fica na campanha (' + rc + ')');
   await foto(A, '1-sala'); await foto(B, '1-sala');
   // ---------- começa: quadrinho nos dois, o anfitrião passa ----------
   await B.click('#lbGo');
@@ -30,6 +33,14 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   await A.click('#hiHq .hqGo'); await wait(600);
   ok(await B.evaluate(() => /2\/3/.test($('hiHq').textContent)), 'anfitrião passou a página: o convidado foi junto');
   await foto(B, '2-quadrinho');
+  // grava tudo o que cada um vê no rádio (nome + fala inteira) e nas legendas da cena
+  await ambos(() => {
+    window.__falas = []; window.__cena = [];
+    const r = $('hiRadio');
+    new MutationObserver(() => { if (r.classList.contains('fim')) { const t = (r.querySelector('b') || {}).textContent + ': ' + (r.querySelector('.hrTx') || {}).textContent; if (__falas[__falas.length - 1] !== t) __falas.push(t); } }).observe(r, { attributes: true, attributeFilter: ['class'] });
+    const c = $('hiCena');
+    new MutationObserver(() => { const q = c.querySelector('.ceSub'); const t = q && q.textContent.trim(); if (t && __cena[__cena.length - 1] !== t) __cena.push(t); }).observe(c, { subtree: true, childList: true, characterData: true });
+  });
   await A.click('#hiHq .hqGo'); await wait(300); await A.click('#hiHq .hqGo');
   for (const p of all) await p.waitForFunction(() => S.mode === 'play', null, { timeout: 30000 });
   ok(await B.evaluate(() => $('hiHq').classList.contains('hidden')), 'quadrinho fecha no convidado quando o anfitrião fecha');
@@ -115,6 +126,8 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   if (pl[0]) await vai(B, pl[0][1], pl[0][2]);
   await B.waitForFunction(() => HIST.h.fase === 'instalar', null, { timeout: 5000 }).catch(() => {});
   ok(await B.evaluate(() => HIST.h.fase === 'instalar'), 'placa com o convidado: vai pro rádio');
+  // antes da cena, deixa o rádio terminar o que tem na fila nos dois (no jogo de verdade as ondas dão esse tempo)
+  for (let i = 0, quieto = 0; i < 120 && quieto < 2; i++) { await wait(1000); const h = await ambos(() => $('hiRadio').classList.contains('hidden')); quieto = h.every(Boolean) ? quieto + 1 : 0; }
   await A.evaluate(() => { for (const z of S.zs) if (z.state !== 'dead') { z.hp = 0; killZ(z, false, 'nuke'); } S.toSpawn = S.spawned = 9999; });
   const rx = await B.evaluate(() => [HIST.h.L.radio.x, HIST.h.L.radio.y]);
   await vai(B, rx[0] - 10, rx[1]); await wait(500);
@@ -133,6 +146,11 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   const fim = await ambos(() => ({ m: S.mode, cena: !!HIST.cena, cap: SAVE.d.hist.cap.adega, won: !!SAVE.d.won.adega }));
   ok(fim.every((q) => q.m === 'over' && !q.cena && q.cap === 1 && q.won), 'capítulo vencido nos dois: cena fecha, capítulo e infinito liberados ' + JSON.stringify(fim));
   await foto(B, '8-fim');
+  const vis = await ambos(() => ({ f: __falas.slice(), c: __cena.slice() }));
+  console.log('falas anfitrião', vis[0].f.length, 'convidado', vis[1].f.length, '| legendas da cena', vis[0].c.length, vis[1].c.length);
+  const faltaF = vis[0].f.filter((t) => !vis[1].f.includes(t)), faltaC = vis[0].c.filter((t) => !vis[1].c.includes(t));
+  ok(vis[0].f.length >= 8 && vis[1].f.length === vis[0].f.length && !faltaF.length, 'toda fala do rádio que o anfitrião viu o convidado também viu ' + JSON.stringify(faltaF));
+  ok(vis[0].c.length >= 3 && !faltaC.length, 'toda legenda da cena do Butantan que o anfitrião viu o convidado também viu ' + JSON.stringify(faltaC));
   // ---------- gerador caiu no online: acaba para os dois ----------
   for (const p of all) await p.evaluate(() => { try { LOOT.done(); } catch (e) {} ONL.backToLobby(); });
   await wait(2500);
