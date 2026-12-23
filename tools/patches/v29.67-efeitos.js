@@ -116,7 +116,7 @@ rep('  function load(k) {\n    if (!SOM.idx', '  const ARMA = { arma_pente_sai: 
 
 const m = s.match(/QZ_VERSION='([\d.]+)'/);
 s = s.split("QZ_VERSION='" + m[1] + "'").join("QZ_VERSION='" + V + "'");
-s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Efeitos novos, som de arma novo e portas no chute, no ombro ou na mão'");
+s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Efeitos visuais novos e portas no chute, no ombro ou na mão'");
 fs.writeFileSync(F, s);
 const sw = path.join(path.dirname(F), 'sw.js');
 if (fs.existsSync(sw)) fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const CACHE = "qz-v[\d.]+";/, 'const CACHE = "qz-v' + V + '";'));

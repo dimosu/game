@@ -1,5 +1,5 @@
 """v29.67: põe no banco de sons do jogo (media/sfx/) os escolhidos do "400 Sounds Pack" (Chequered Ink, CC0 / domínio público,
-https://ci.itch.io/400-sounds-pack). Cada som vira mono, sem silêncio no começo, no mesmo pico dos outros, em mp3 de 64 kbps.
+https://ci.itch.io/400-sounds-pack). Cada som vira mono, sem silêncio no começo, no mesmo pico dos outros, em mp3 de 96 kbps.
 Só mexe nas chaves "k_*": o resto de media/sfx/ (tools/som/processar.py) fica como está.
 
 Uso: python3 tools/som/pacote400.py <pasta do pacote>
@@ -60,7 +60,14 @@ def main(pac):
             r = subprocess.run(["ffmpeg", "-hide_banner", "-i", ent, "-af", corta + ",volumedetect", "-f", "null", "-"], capture_output=True, text=True, check=True)
             ganho = -4 - float(re.search(r"max_volume: (-?[\d.]+)", r.stderr)[1])
             sai = os.path.join(SAI, f"{k}_{i}.mp3")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ent, "-af", corta + f",volume={ganho:.1f}dB", "-ar", "44100", "-b:a", "64k", sai], check=True)
+            # o mp3 sai com pico maior que o do wav (até 8 dB nos estalos): mede o arquivo pronto e refaz até caber em -3 dB
+            for _ in range(5):
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ent, "-af", corta + f",volume={ganho:.1f}dB", "-ar", "44100", "-b:a", "96k", sai], check=True)
+                m = subprocess.run(["ffmpeg", "-hide_banner", "-i", sai, "-af", "astats=measure_perchannel=none", "-f", "null", "-"], capture_output=True, text=True, check=True)
+                passa = float(re.search(r"Peak level dB: (-?[\d.]+)", m.stderr)[1]) + 3
+                if passa <= 0.2:
+                    break
+                ganho -= passa
             tot += os.path.getsize(sai)
         idx[k] = len(arqs)
     json.dump(idx, open(os.path.join(SAI, "index.json"), "w"), separators=(",", ":"), sort_keys=True)
