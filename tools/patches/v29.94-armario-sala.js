@@ -1,15 +1,15 @@
-// v29.94: PERSONAGEM na sala online (sem sair dela) e ARMÁRIO de armas na pausa da partida.
+// v29.96: PERSONAGEM na sala online (sem sair dela) e ARMÁRIO de armas na pausa da partida.
 // Módulo em v29.94-armario-sala/modulo.js; aqui ficam as trocas na sala (ONL), nos bonecos e no armário.
 // Roda depois do v29.89-sair-pc.js (v29.91). Uso: node tools/patches/v29.94-armario-sala.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.94';
+const F = process.argv[2], V = process.argv[3] || '29.96';
 let s = fs.readFileSync(F, 'utf8');
 const rep = (a, b) => {
   const n = s.split(a).length - 1;
   if (n !== 1) throw new Error(`esperava 1 ocorrência, achei ${n}: ${a.slice(0, 100)}`);
   s = s.replace(a, () => b);
 };
-if (s.includes('id="lbPers"')) throw new Error('a v29.94 já está neste index.html');
+if (s.includes('id="lbPers"')) throw new Error('a v29.96 já está neste index.html');
 
 // ---------- sala ----------
 rep('<button class="btn alt yo" id="lbBack">SAIR DA SALA</button>',
@@ -19,7 +19,7 @@ rep('d.onclick = () => { if (!mb.me) PROFILE.open(mb.name); };',
 
 // visual de cada um: o meu sai do aparelho, o dos outros chega na hora pela mensagem "lk" (o servidor só sabe depois que o save sobe)
 rep('  // ================================================================ sala\n  function pollSoon()',
-`  // ================================================================ visual na sala (v29.94)
+`  // ================================================================ visual na sala (v29.96)
   const LKT = 8000; // repete de tempos em tempos para quem acabou de entrar
   function lkLimpa(d) {
     const o = { n: String(d.n || "").slice(0, 32), look: {}, eq: {}, tint: {} }, L = d.look || {}, Q = d.eq || {}, C = d.tint || {};

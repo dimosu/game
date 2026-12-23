@@ -1,0 +1,25 @@
+/* ==== v29.95 LETRA: letreiro de spray na troca de rodada e na porta de aço ==== */
+.ltArte{display:block;margin:0 auto;image-rendering:pixelated}
+.ltOnda{animation:ltSai .3s steps(4) 2.65s forwards}
+.ltOnda .ltArte{animation:ltPinta .42s steps(9)}
+@keyframes ltPinta{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0);transform:none}}
+@keyframes ltSai{to{opacity:0;transform:translateY(-10px)}}
+.ltFita{display:inline-block;font-family:var(--fg);font-size:16px;line-height:16px;letter-spacing:1px;color:#1a0d00;background:#ffc93c;padding:7px 14px 5px;border:solid #1a0d00;border-width:0 8px;border-image:repeating-linear-gradient(135deg,#1a0d00 0 4px,#ffc93c 4px 8px) 0 8;box-shadow:0 0 0 2px #0a0710,4px 4px 0 2px rgba(0,0,0,.45);transform:rotate(-1deg);max-width:92vw}
+.ltOnda .ltFita{margin-top:-22px;animation:ltFita .3s steps(4) .38s backwards}
+@keyframes ltFita{from{opacity:0;transform:translateX(30px) rotate(-1deg)}}
+#shutter .sTxt{top:46%;transform:translateY(-50%);text-shadow:none;letter-spacing:0}
+#shutter .ltFita{font-size:16px;margin-top:-16px;letter-spacing:1px}
+@media (min-width:1000px) and (min-height:700px){#shutter .ltFita{font-size:32px;line-height:32px;padding:12px 22px 8px}}
+/* porta: luz de cima, ferrugem nos cantos e faixa de perigo na barra de baixo */
+#shutter::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,226,170,.16),rgba(12,8,18,.62) 88%),linear-gradient(90deg,rgba(92,44,20,.5),transparent 9%,transparent 91%,rgba(92,44,20,.5))}
+#shutter::after{content:'';position:absolute;left:0;right:0;bottom:18px;height:16px;background:repeating-linear-gradient(135deg,#ffc93c 0 14px,#15101c 14px 28px);box-shadow:0 -2px 0 #000,inset 0 -4px 0 rgba(0,0,0,.35)}
+#shutter .sTxt,#shutter .lock{z-index:1}
+/* avisos compridos cabem na tela */
+#banner .toast{padding:0 12px;line-height:1.15}
+#banner .toast.lt2{font-size:32px}
+@media (max-height:420px){#banner .toast{font-size:32px}#banner .toast.lt2{font-size:16px;line-height:1.5}#banner .stamp{font-size:32px}
+  /* no celular o rádio da história fica embaixo no meio: o letreiro sobe */
+  #banner{top:22%}#banner .toast{padding:0 180px}.ltOnda .ltFita{margin-top:-34px}#shutter .sTxt{top:37%}}
+#cash small{font-family:var(--fo)}
+#banner .stamp small{margin-bottom:8px}#banner .stamp em{margin-top:8px}
+#banner .toast.lt2{text-shadow:2px 0 0 #0a0710,-2px 0 0 #0a0710,0 2px 0 #0a0710,0 -2px 0 #0a0710,2px 2px 0 #0a0710,-2px 2px 0 #0a0710,3px 3px 0 #0a0710!important}

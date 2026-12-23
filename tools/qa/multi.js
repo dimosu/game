@@ -301,6 +301,8 @@ async function player(b, uid, size, mobile) {
   await A.evaluate(() => { const iv = setInterval(() => { const q = document.querySelector('#hiHq .hqSkip'); if (q) { q.click(); clearInterval(iv); } }, 100); setTimeout(() => clearInterval(iv), 15000); });
   await A.click('#lbGo');
   for (const p of all) await p.waitForFunction(() => S.mode === 'play', null, { timeout: 30000 });
+  // v29.95: letreiro de spray da rodada aparece nos dois (cada um pinta o seu, a rodada vem do anfitrião)
+  for (const p of all) await p.evaluate(() => { window.__ondas = []; if (!window.LETRA) return; const o = LETRA.onda; LETRA.onda = (n, t) => { o(n, t); __ondas.push(n + (t || '') + ' ' + document.querySelector('#banner .ltArte').getAttribute('aria-label')); }; });
   await wait(1500);
   for (const p of all) await p.evaluate(() => { hurtPlayer = ((h) => function (d, kb) { window.__hits = (window.__hits || 0) + 1; if (window.__god) return; return h(d, kb); })(hurtPlayer); window.__god = 1; });
   for (const p of all) await p.evaluate(() => skipPause());
@@ -644,6 +646,12 @@ async function player(b, uid, size, mobile) {
   }
   // ------------------------------------------------ rede e quadro com horda (mesma cena nas duas versões)
   await A.evaluate(() => { startRound(9); S.spawnT = 0; CONFIG.round && 0; });
+  if (await A.evaluate(() => !!window.LETRA)) {
+    await wait(1000);
+    const lt = await Promise.all(all.map((p) => p.evaluate(() => __ondas.filter((t) => /ONDA 9$/.test(t)).join())));
+    ok(lt[0] && lt.every((t) => t === lt[0]), 'letreiro da ONDA 9 igual nos dois ' + JSON.stringify(lt));
+    await B.screenshot({ path: `${OUT}/letreiro-convidado.png` });
+  }
   await wait(9000);
   let prof = null;
   if (flags.includes('--prof')) { prof = await B.context().newCDPSession(B); await prof.send('Profiler.enable'); await prof.send('Profiler.start'); }

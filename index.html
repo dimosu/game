@@ -31,8 +31,11 @@ location.replace("http://127.0.0.1:"+v.p+"/volta?s="+v.s+"&"+h.slice(1));stop("V
 <style>
 @font-face{font-family:'Pixelzone';size-adjust:150%;src:url(media/a/999f05c7bd7b.ttf) format('truetype');font-display:swap}
 @font-face{font-family:'Yoster';src:url(media/a/5cbab352c5f5.ttf) format('truetype');font-display:swap}
-@font-face{font-family:'GothicByte';src:url(media/a/888e3024e8c3.ttf) format('truetype');font-display:swap}
-@font-face{font-family:'Oxygene';src:url(media/a/7f019269c826.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Quebrada Letreiro';src:url(media/fontes/letreiro.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Quebrada Placar';src:url(media/fontes/placar.ttf) format('truetype');font-display:swap}
+/* só os algarismos: trocam os da Yoster e os da Pixelzone no jogo inteiro */
+@font-face{font-family:'Yoster';src:url(media/fontes/yoster-num.ttf) format('truetype');font-display:swap;unicode-range:U+30-39}
+@font-face{font-family:'Pixelzone';size-adjust:150%;src:url(media/fontes/pixelzone-num.ttf) format('truetype');font-display:swap;unicode-range:U+30-39}
 
 :root{
   --bg:#0d0b14; --ink:#f3ead8; --mute:#a59fb4; --red:#e0322b; --red2:#8e1611;
@@ -522,9 +525,9 @@ body.rotL #rotate{display:none!important}
 .labRow button{font-family:var(--fz);padding:6px 8px;background:#24202d;color:#e9e4d8;border:2px solid #000;cursor:pointer}
 .labRow button.on{background:#e01010;color:#fff}
 /* ================= FONTS =================
-   native pixel sizes: Pixelzone 16, Yoster Island 12, GothicByte 16; Oxygene 1 is an outline font (HUD digits only).
+   native pixel sizes: Pixelzone 16, Yoster Island 12, Quebrada Letreiro 16 (titles, caps only), Quebrada Placar 16 (HUD digits). Source: tools/fontes.
    every size below is an integer multiple of the font's native size. Every chain ends in Pixelzone. */
-:root{--fz:'Pixelzone',monospace;--fy:'Yoster','Pixelzone',monospace;--fg:'GothicByte','Pixelzone',monospace;--fo:'Oxygene','Yoster','Pixelzone',monospace}
+:root{--fz:'Pixelzone',monospace;--fy:'Yoster','Pixelzone',monospace;--fg:'Quebrada Letreiro','Pixelzone',monospace;--fo:'Quebrada Placar','Yoster','Pixelzone',monospace}
 html,body{font-family:var(--fz);font-size:16px;line-height:1;-webkit-font-smoothing:none;-moz-osx-font-smoothing:grayscale;font-smooth:never;text-rendering:optimizeSpeed}
 img,canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 button,input{font-family:var(--fz);font-size:16px}
@@ -929,7 +932,7 @@ body.hudEditing #hud *{pointer-events:none!important}
   .xp i,.rlCard{transition:none!important}
 }
 /* match summary fits a landscape phone without scrolling */
-@media (max-height:440px){#over .panel{padding:8px 12px;max-height:calc(100vh - 8px)}#over .overT{font-size:28px;margin:-8px -12px 4px;padding:3px 12px}#overSub{margin:0!important;font-size:12px}
+@media (max-height:440px){#over .panel{padding:8px 12px;max-height:calc(100vh - 8px)}#over .overT{font-size:32px;margin:-8px -12px 4px;padding:3px 12px}#overSub{margin:0!important;font-size:12px}
   #over .stats{margin:4px 0 6px;gap:5px}#over .stat{padding:2px 4px}#over .stat .v{font-size:20px}#over .stat .l{font-size:9px}
   #sumBox{margin-bottom:5px}.sumH{font-size:10px;margin-bottom:3px}.sumG{gap:4px}.sumC{padding:3px 6px}.sumK{font-size:9px;margin-bottom:1px}.sumC .r{font-size:10.5px;line-height:1.28}
   #sumFav{margin-bottom:2px}#over .ovLvl{margin:0 0 5px}#over .ovLvl p{font-size:12px}#over #unlockMsg{font-size:12px;margin-bottom:4px}#over .btn{font-size:18px;padding:4px 18px}#over .row{margin-top:0!important}}
@@ -3614,7 +3617,7 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.94';
+const QZ_VERSION='29.96';
 const QZ_NOTE='Troque o personagem dentro da sala online e a skin das armas no meio da partida, na pausa';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
@@ -3874,8 +3877,7 @@ const CONFIG = {
   decals: true,
   hitStop: 0.045,
   // ---- fonts ----
-  hudDigitsFont: "Oxygene"
-  // switch to 'Yoster' if the game is ever monetised (Oxygene 1 is non-commercial)
+  hudDigitsFont: "Quebrada Placar"
 };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, rnd = (a, b) => a + Math.random() * (b - a), rint = (a, b) => Math.floor(rnd(a, b + 1));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -20976,7 +20978,7 @@ const ONL = (function () {
     st.cm = l; st.cmId = MAPA.idSala(l); st.bgFor = "";
     NET.rpc("lobby_update", { p_lobby: st.id, p_map: st.cmId, p_camp: 9 }).then(() => { cmManda(-1); send(-1, { k: "rdy" }); refresh(); }, (e) => lobbyMsg(err(e)));
   }
-  // ================================================================ visual na sala (v29.94)
+  // ================================================================ visual na sala (v29.96)
   const LKT = 8000; // repete de tempos em tempos para quem acabou de entrar
   function lkLimpa(d) {
     const o = { n: String(d.n || "").slice(0, 32), look: {}, eq: {}, tint: {} }, L = d.look || {}, Q = d.eq || {}, C = d.tint || {};
@@ -31803,7 +31805,7 @@ const UI = {
     r.classList.add("flash");
     UI.emb(n2);
     const show = () => {
-      $("banner").innerHTML = `<div class="big rIn">${gtx("ONDA " + n2)}</div>${sub ? `<div class="sub">${sub}</div>` : ""}`;
+      LETRA.onda(n2, sub);
       clearTimeout(UI.bt);
       UI.bt = setTimeout(() => $("banner").innerHTML = "", 3e3);
     };
@@ -31853,7 +31855,7 @@ const UI = {
     }, 780);
   },
   toast(t, col) {
-    $("banner").innerHTML = `<div class="big toast" style="color:${col};text-shadow:0 0 24px ${col},3px 3px 0 #000">${gtx(t)}</div>`;
+    $("banner").innerHTML = `<div class="big toast${String(t).length > 18 ? " lt2" : ""}" style="color:${col};text-shadow:0 0 24px ${col},3px 3px 0 #000">${gtx(t)}</div>`;
     clearTimeout(UI.bt);
     UI.bt = setTimeout(() => $("banner").innerHTML = "", 1800);
   },
@@ -32451,7 +32453,7 @@ const UI = {
     const p = S.player;
     $("touch").classList.add("hidden");
     UI.last.touch = null;
-    $("shutter").querySelector(".sTxt").innerHTML = S.round ? `FIM DA ONDA ${S.round}<small>LOJA DA QUEBRADA \xB7 ABERTA</small>` : `LOJA DA QUEBRADA<small>ABRE ANTES DA 1\xAA ONDA</small>`;
+    S.round ? LETRA.porta([["FIM DA ONDA ", "osso"], [String(S.round), "verde"]], "LOJA DA QUEBRADA \xB7 ABERTA") : LETRA.porta([["LOJA DA QUEBRADA", "ouro"]], "ABRE ANTES DA PRIMEIRA ONDA");
     UI.shutter(450, () => {
       $("shop").classList.remove("hidden");
       UI.shopRender();
@@ -32463,7 +32465,7 @@ const UI = {
     UI.shopRender();
   },
   shopClose(cb) {
-    $("shutter").querySelector(".sTxt").innerHTML = `ONDA ${S.round + 1}<small>SEGURA A QUEBRADA</small>`;
+    LETRA.porta([["ONDA ", "osso"], [String(S.round + 1), "sangue"]], "SEGURA A QUEBRADA");
     UI.shutter(380, () => {
       $("shop").classList.add("hidden");
       UI.last = {};
@@ -32472,7 +32474,7 @@ const UI = {
   },
   shopExit() {
     const left = Math.ceil(S.buyPhase.duration - S.buyPhase.t);
-    $("shutter").querySelector(".sTxt").innerHTML = `LOJA FECHADA<small>PAUSA \xB7 ${left}s PRA PR\xD3XIMA ONDA</small>`;
+    LETRA.porta([["LOJA FECHADA", "ouro"]], `${left}S PRA PR\xD3XIMA ONDA`);
     UI.shutter(300, () => {
       $("shop").classList.add("hidden");
       UI.last = {};
@@ -32766,7 +32768,7 @@ function scenePreview(mi, w2, h) {
   return o;
 }
 function gtx(t) {
-  return /[ÁÀÂÃÉÊÍÓÔÕÚÇ]/.test(t) ? t.toLowerCase() : t;
+  return String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 }
 const YO_MISS = /[áàâãíóôõúÁÀÂÃÍÓÔÕºª()\/%$·◀▶↑]/;
 function yoFix(el) {
@@ -53482,6 +53484,89 @@ body.gpOn #game{cursor:none!important}`;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
   window.QZ_SAIR = sair;
 })();
+
+/* v29.95 LETRA: letreiro pintado de spray (troca de rodada e porta de aço).
+   As letras são o mesmo desenho da fonte "Quebrada Letreiro" (tools/fontes), pintadas pixel a pixel no canvas. */
+window.LETRA = (() => {
+  const G = {"A":[9,12,"7c fe 1c7 1c7 1c7 1ff 1ff 1c7 1c7 1c7 1c7 c7"],"B":[9,12,"ff 1ff 1c7 1c7 e7 ff 1ff 1c7 1c7 1c7 1ff ff"],"C":[9,12,"fe 1ff 1c7 1c7 7 7 7 7 1c7 1c7 1ff fe"],"D":[9,12,"7f ff 1e7 1c7 1c7 1c7 1c7 1c7 1c7 1e7 ff 7f"],"E":[9,12,"1ff ff 7 7 7 7f 7f 7 7 7 1ff ff"],"F":[9,12,"1ff ff 7 7 7 7f 3f 7 7 7 7 3"],"G":[9,12,"fe 1ff 1c7 7 7 1f7 1f7 1c7 1c7 1c7 1ff fe"],"H":[9,12,"1c6 1c7 1c7 1c7 1c7 1ff 1ff 1c7 1c7 1c7 1c7 c7"],"I":[3,12,"7 7 7 7 7 7 7 7 7 7 7 3"],"J":[8,12,"e0 e0 e0 e0 e0 e0 e0 e0 e7 e7 ff 7e"],"K":[9,12,"1c7 1e7 f7 7f 3f 1f 3f 7f f7 1e7 1c7 c7"],"L":[8,12,"7 7 7 7 7 7 7 7 7 7 ff 7f"],"M":[11,12,"603 707 78f 7df 7ff 777 727 707 707 707 707 307"],"N":[9,12,"1c7 1cf 1cf 1df 1df 1ff 1ff 1f7 1f7 1e7 1e7 c7"],"O":[9,12,"fe 1ff 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1ff fe"],"P":[9,12,"ff 1ff 1c7 1c7 1c7 1c7 1ff ff 7 7 7 3"],"Q":[10,12,"fe 1ff 1c7 1c7 1c7 1c7 1c7 1c7 1d7 1f7 1ff 1fe 380"],"R":[9,12,"ff 1ff 1c7 1c7 1c7 1ff ff 3f 77 e7 1e7 c7"],"S":[9,12,"1fe 1ff 7 7 f 7e fc 1e0 1c0 1c0 1ff ff"],"T":[9,12,"1ff 1ff 38 38 38 38 38 38 38 38 38 18"],"U":[9,12,"1c6 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1ff fe"],"V":[9,12,"1c6 1c7 1c7 1c7 1c7 1c7 1c7 1ef fe fe 7c 38"],"W":[11,12,"706 707 707 707 707 727 777 7ff 7df 78f 707 603"],"X":[9,12,"1c6 1c7 1c7 ee fe 7c 7c fe ee 1c7 1c7 c7"],"Y":[9,12,"1c6 1c7 1c7 1c7 ee fe 7c 38 38 38 38 18"],"Z":[9,12,"1ff 1ff 1c0 1e0 f0 78 3c 1e f 7 1ff 1ff"],"0":[8,12,"7e ff e7 e7 e7 e7 e7 e7 e7 e7 ff 7e"],"1":[5,12,"1c 1e 1f 1f 1c 1c 1c 1c 1c 1c 1c c"],"2":[9,12,"fe 1ff 1c7 1c0 1c0 1e0 f8 3c 1e f 1ff 1ff"],"3":[9,12,"ff 1ff 1c0 1c0 1c0 fc fc 1c0 1c0 1c0 1ff ff"],"4":[9,12,"e0 f0 f8 fc ee e7 e7 1ff 1ff e0 e0 60"],"5":[9,12,"1ff 1ff 7 7 ff 1ff 1c0 1c0 1c0 1c0 1ff ff"],"6":[9,12,"78 3c 1e f ff 1ff 1c7 1c7 1c7 1c7 1ff fe"],"7":[9,12,"1ff 1ff 1c0 1c0 e0 e0 70 70 38 38 1c c"],"8":[9,12,"fe 1ff 1c7 1c7 1ef fe fe 1ef 1c7 1c7 1ff fe"],"9":[9,12,"fe 1ff 1c7 1c7 1c7 1c7 1ff 1fe 1e0 f0 78 3c"],"!":[3,12,"7 7 7 7 7 7 7 2 0 0 7 7"],"?":[9,12,"fe 1ff 1c7 1c0 1c0 f0 78 38 0 0 38 38"],".":[3,2,"7 7"],",":[3,2,"7 7 6 3"],":":[3,9,"7 7 0 0 0 7 7"],"·":[3,7,"7 7"],"-":[6,7,"3f 3f"],"+":[8,9,"18 18 ff ff 18 18"],"/":[8,12,"e0 e0 e0 70 70 38 38 1c 1c e e 7"],"(":[5,12,"1c e 7 7 7 7 7 7 7 7 e 1c"],")":[5,12,"7 e 1c 1c 1c 1c 1c 1c 1c 1c e 7"],"%":[8,12,"c7 e7 67 70 30 38 1c c e e6 e7 e3"],"$":[9,12,"18 1fe 1ff 37 37 ff 1fe 1d8 1d8 1ff ff 18"],"'":[3,12,"7 7 6 3"],"Á":[9,16,"70 38 1c 0 7c fe 1c7 1c7 1c7 1ff 1ff 1c7 1c7 1c7 1c7 c7"],"À":[9,16,"1c 38 70 0 7c fe 1c7 1c7 1c7 1ff 1ff 1c7 1c7 1c7 1c7 c7"],"Â":[9,16,"38 7c ee 0 7c fe 1c7 1c7 1c7 1ff 1ff 1c7 1c7 1c7 1c7 c7"],"Ã":[9,16,"ce ff 73 0 7c fe 1c7 1c7 1c7 1ff 1ff 1c7 1c7 1c7 1c7 c7"],"É":[9,16,"70 38 1c 0 1ff ff 7 7 7 7f 7f 7 7 7 1ff ff"],"Ê":[9,16,"38 7c ee 0 1ff ff 7 7 7 7f 7f 7 7 7 1ff ff"],"Í":[5,16,"1c e 7 0 e e e e e e e e e e e 6"],"Ó":[9,16,"70 38 1c 0 fe 1ff 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1ff fe"],"Ô":[9,16,"38 7c ee 0 fe 1ff 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1ff fe"],"Õ":[9,16,"ce ff 73 0 fe 1ff 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1ff fe"],"Ú":[9,16,"70 38 1c 0 1c6 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1c7 1ff fe"],"Ç":[9,12,"fe 1ff 1c7 1c7 7 7 7 7 1c7 1c7 1ff fe 18 38 1c"]};
+  // l = brilho de cima, a = tinta de cima, b = tinta de baixo, e = sombra dentro da letra
+  const TEMA = {
+    osso: { l: "#ffffff", a: "#f6ecd6", b: "#d3c3a2", e: "#8f7f66" },
+    sangue: { l: "#ff9a7a", a: "#ff3b2e", b: "#d01f1c", e: "#7d0d10" },
+    ouro: { l: "#fff3b0", a: "#ffd23c", b: "#ff9a1f", e: "#a5480a" },
+    verde: { l: "#e4ffc8", a: "#8dff5a", b: "#35c43e", e: "#12692a" },
+  };
+  const TINTA = "#0a0710";
+  const sorte = (n) => () => ((n = (n * 1103515245 + 12345) & 0x7fffffff) >> 8) / 0x7fffff;
+  const letra = (ch) => G[ch] || G[ch.toUpperCase()] || null;
+  /** largura do texto em pixels do desenho */
+  const mede = (t) => { let w = 0; for (const ch of t) { const g = letra(ch); w += g ? g[0] + 1 : 5; } return Math.max(0, w - 1); };
+  /** partes: [[texto, tema], ...]; o: {faixa: pincelada escura atrás, pinga: tinta escorrendo, n: semente}. Devolve um canvas em tamanho 1:1. */
+  function arte(partes, o) {
+    o = o || {};
+    const R = sorte((o.n | 0) * 7919 + 77), px = o.faixa ? 22 : 8, topo = 8, base = topo + 12, tw = mede(partes.map((p) => p[0]).join(""));
+    const W = tw + px * 2, H = base + 16, M = new Array(W * H).fill(null), em = (x, y) => x >= 0 && y >= 0 && x < W && y < H && M[y * W + x];
+    let X = px;
+    for (const [t, tema] of partes) for (const ch of t) {
+      const g = letra(ch);
+      if (!g) { X += 5; continue; }
+      g[2].split(" ").forEach((h, i) => { const v = parseInt(h, 16), y = base - g[1] + i; for (let x = 0; x < g[0]; x++) if (v >> x & 1) M[y * W + X + x] = { t: TEMA[tema], y: y - topo }; });
+      X += g[0] + 1;
+    }
+    // tinta escorrendo dos pés das letras
+    if (o.pinga !== 0) for (let x = px; x < W - px; x++) {
+      if (!em(x, base - 1) || em(x - 1, base) || em(x - 2, base) || R() > 0.24) continue;
+      const n = 2 + (R() * R() * 9 | 0);
+      for (let i = 0; i < n; i++) M[(base + i) * W + x] = { t: em(x, base - 1).t, y: 12 + i, g: 1 };
+    }
+    const c = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = W; c.height = H;
+    const P = (X, Y, cor) => { x.fillStyle = cor; x.fillRect(X, Y, 1, 1); };
+    if (o.faixa) for (let y = 3; y < base + 5; y++) {
+      const k = Math.abs(y - (topo + 6)) / 11, e = 2 + k * k * 9 + R() * 8 | 0, d = 2 + k * k * 9 + R() * 8 | 0;
+      x.fillStyle = "rgba(10,7,16,.86)"; x.fillRect(e, y, W - e - d, 1);
+      if (R() < 0.5) x.fillRect(Math.max(0, e - 3 - (R() * 3 | 0)), y, 2, 1);
+      if (R() < 0.5) x.fillRect(W - d + 1 + (R() * 3 | 0), y, 2, 1);
+    }
+    // respingos
+    for (let i = 0; i < W / 5; i++) { const X = R() * W | 0, Y = R() * (base + 6) | 0, t = partes[X * partes.length / W | 0][1]; if (!em(X, Y)) { x.globalAlpha = 0.35 + R() * 0.4; P(X, Y, TEMA[t].b); } }
+    x.globalAlpha = 1;
+    // contorno + sombra dura
+    for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) if (em(X, y)) { const g = em(X, y).g; x.fillStyle = TINTA; g ? x.fillRect(X - 1, y - 1, 3, 3) : x.fillRect(X - 1, y - 1, 4, 4); }
+    for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
+      const q = em(X, y);
+      if (!q) continue;
+      const t = q.t;
+      P(X, y, q.g ? t.b : !em(X, y - 1) ? t.l : !em(X, y + 1) || em(X, y + 1).g ? t.e : q.y < 6 ? t.a : q.y === 6 ? ((X + y) & 1 ? t.a : t.b) : t.b);
+    }
+    c.className = "ltArte";
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", partes.map((p) => p[0]).join(""));
+    return c;
+  }
+  const poe = (c, k) => { c.style.width = c.width * k + "px"; c.style.height = c.height * k + "px"; return c; };
+  const el = (cls, t) => { const e = document.createElement("div"); e.className = cls; if (t) e.textContent = t; return e; };
+  /** começo da rodada, no meio da partida */
+  function onda(n, sub) {
+    const B = $("banner"), k = innerHeight <= 420 ? 3 : 4, d = el("ltOnda");
+    d.append(poe(arte([["ONDA ", "osso"], [String(n), "sangue"]], { faixa: 1, n }), k));
+    if (sub) d.append(el("ltFita", sub));
+    B.innerHTML = "";
+    B.append(d);
+  }
+  /** pintura na porta de aço da loja */
+  function porta(partes, sub) {
+    const T = $("shutter").querySelector(".sTxt"), c = arte(partes, { n: partes[0][0].length + (S.round | 0) });
+    const k = Math.max(2, Math.min(9, Math.floor(innerWidth * 0.86 / c.width), Math.floor(innerHeight * 0.42 / c.height)));
+    T.innerHTML = "";
+    T.append(poe(c, k));
+    if (sub) T.append(el("ltFita", sub));
+  }
+  // as fontes entram antes do primeiro uso, para o HUD não piscar com outra letra
+  try { ['48px "Quebrada Letreiro"', '16px "Quebrada Placar"', "12px Yoster", "16px Pixelzone"].forEach((f) => document.fonts.load(f, "A8")); } catch (e) {}
+  return { arte, onda, porta, mede, TEMA };
+})();
+document.head.insertAdjacentHTML("beforeend", "<style id=\"ltCss\">" + "/* ==== v29.95 LETRA: letreiro de spray na troca de rodada e na porta de aço ==== */\n.ltArte{display:block;margin:0 auto;image-rendering:pixelated}\n.ltOnda{animation:ltSai .3s steps(4) 2.65s forwards}\n.ltOnda .ltArte{animation:ltPinta .42s steps(9)}\n@keyframes ltPinta{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0);transform:none}}\n@keyframes ltSai{to{opacity:0;transform:translateY(-10px)}}\n.ltFita{display:inline-block;font-family:var(--fg);font-size:16px;line-height:16px;letter-spacing:1px;color:#1a0d00;background:#ffc93c;padding:7px 14px 5px;border:solid #1a0d00;border-width:0 8px;border-image:repeating-linear-gradient(135deg,#1a0d00 0 4px,#ffc93c 4px 8px) 0 8;box-shadow:0 0 0 2px #0a0710,4px 4px 0 2px rgba(0,0,0,.45);transform:rotate(-1deg);max-width:92vw}\n.ltOnda .ltFita{margin-top:-22px;animation:ltFita .3s steps(4) .38s backwards}\n@keyframes ltFita{from{opacity:0;transform:translateX(30px) rotate(-1deg)}}\n#shutter .sTxt{top:46%;transform:translateY(-50%);text-shadow:none;letter-spacing:0}\n#shutter .ltFita{font-size:16px;margin-top:-16px;letter-spacing:1px}\n@media (min-width:1000px) and (min-height:700px){#shutter .ltFita{font-size:32px;line-height:32px;padding:12px 22px 8px}}\n/* porta: luz de cima, ferrugem nos cantos e faixa de perigo na barra de baixo */\n#shutter::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,226,170,.16),rgba(12,8,18,.62) 88%),linear-gradient(90deg,rgba(92,44,20,.5),transparent 9%,transparent 91%,rgba(92,44,20,.5))}\n#shutter::after{content:'';position:absolute;left:0;right:0;bottom:18px;height:16px;background:repeating-linear-gradient(135deg,#ffc93c 0 14px,#15101c 14px 28px);box-shadow:0 -2px 0 #000,inset 0 -4px 0 rgba(0,0,0,.35)}\n#shutter .sTxt,#shutter .lock{z-index:1}\n/* avisos compridos cabem na tela */\n#banner .toast{padding:0 12px;line-height:1.15}\n#banner .toast.lt2{font-size:32px}\n@media (max-height:420px){#banner .toast{font-size:32px}#banner .toast.lt2{font-size:16px;line-height:1.5}#banner .stamp{font-size:32px}\n  /* no celular o rádio da história fica embaixo no meio: o letreiro sobe */\n  #banner{top:22%}#banner .toast{padding:0 180px}.ltOnda .ltFita{margin-top:-34px}#shutter .sTxt{top:37%}}\n#cash small{font-family:var(--fo)}\n#banner .stamp small{margin-bottom:8px}#banner .stamp em{margin-top:8px}\n#banner .toast.lt2{text-shadow:2px 0 0 #0a0710,-2px 0 0 #0a0710,0 2px 0 #0a0710,0 -2px 0 #0a0710,2px 2px 0 #0a0710,-2px 2px 0 #0a0710,3px 3px 0 #0a0710!important}\n" + "</style>");
 
 /* ==== v29.94: PERSONAGEM na sala online e ARMÁRIO na pausa da partida ====
    - sala: botão PERSONAGEM (ou tocar no próprio boneco) abre o vestiário e volta para a sala, sem sair dela;

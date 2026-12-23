@@ -25,7 +25,7 @@
 
 ## Entradas (mais nova primeiro)
 
-### v29.94 — 2026-12-23 — personagem dentro da sala online e ARMÁRIO no meio da partida
+### v29.96 — 2026-12-23 — personagem dentro da sala online e ARMÁRIO no meio da partida
 - Quem: dono (thread "Abrir armário e personagem no online")
 - Status: NO AR (PR #124, 23/12), publicado com ok do dono
 - O que mudou: 1) SALA ONLINE: botão PERSONAGEM (ou tocar no próprio boneco) abre o vestiário e volta para a sala, sem sair dela. Os outros veem a troca na hora, com a tinta spray. Convidado que estava PRONTO deixa de estar enquanto se troca. Durante a partida o personagem não muda. 2) PARTIDA: a pausa tem ARMÁRIO, para trocar skin e kit das armas a qualquer hora. No online o jogo não para, e a vida aparece no topo do armário. ACESSÓRIOS não aparece ali: continua só no menu e na loja.
@@ -33,8 +33,18 @@
 - Online: mensagem nova "lk" (visual e tinta de cada um, na sala, quando muda e a cada 8 s); a skin de arma segue pela "wsk" da v29.49. Quem está em versão antiga vê a troca quando o save sobe para o servidor.
 - Arquivos principais: tools/patches/v29.94-armario-sala.js + tools/patches/v29.94-armario-sala/modulo.js; QA `tools/qa/multi.js <saida> --so-sala [--relay] [--small]`; prints production/qa/evidence/armario-sala-v29.94/
 - SQL: nenhum
-- Versão: QZ_VERSION 29.94, CACHE qz-v29.94 (29.93 é o PR #120)
-- Pendências / cuidados: roda depois do patch da v29.93. ONL.st.vest = 1 enquanto a pessoa está no personagem vindo da sala: nesse estado UI.show("title") volta para a sala. COOP.lookAs agora refaz o boneco "net:" quando a roupa muda. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+- Versão: QZ_VERSION 29.96, CACHE qz-v29.96 (feita como v29.94 e renumerada: a 29.95 entrou antes; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do patch da v29.95 (`node tools/patches/v29.94-armario-sala.js index.html 29.96`). ONL.st.vest = 1 enquanto a pessoa está no personagem vindo da sala: nesse estado UI.show("title") volta para a sala. COOP.lookAs agora refaz o boneco "net:" quando a roupa muda. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
+### v29.95 — 2026-12-23 — letras e números novos e troca de rodada pintada de spray
+- Quem: dono (thread "Refazer as fontes ilegíveis do jogo")
+- Status: NO AR (PR #123, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** a letra gótica saiu do jogo (entrada da onda, porta da loja, avisos, LOJA, horário da partida, fim de jogo) e entrou uma letra de pixel própria, grossa, com todos os acentos. O 8 do dinheiro, da vida e da munição parecia G: os números foram refeitos no HUD, nos preços, nos botões e nos textos. A entrada da onda virou uma pincelada com letra de spray escorrendo e uma fita amarela com o aviso; a porta de aço da loja ganhou o mesmo spray, faixa de perigo e ferrugem.
+- Online: os dois veem o mesmo letreiro (sai da rodada que o anfitrião já manda); nada novo vai pela rede.
+- Arquivos principais: tools/patches/v29.95-fontes.js + tools/patches/v29.95-fontes/ (letra.js = window.LETRA, letra.css, glifos.json); tools/fontes/glifos.py (desenho das letras) e gerar.py -> media/fontes/*.ttf; QA tools/qa/fontes.js <saida> e checagem nova em tools/qa/multi.js; prints production/qa/evidence/fontes-v29.95/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.95, CACHE qz-v29.95 (29.93 é o PR #120, mesa de upgrade; 29.94 foi reservada pelo PR #124, que renumera se entrar depois)
+- Pendências / cuidados: roda depois da v29.93. Para mudar uma letra: editar glifos.py, rodar gerar.py e o patch. --fg = letreiro (só caixa alta; minúscula sai maiúscula) e --fo = números do HUD. Os algarismos da Yoster e da Pixelzone são trocados por unicode-range, então quem escreve com elas já ganha o número novo; o da Pixelzone é 1 px mais largo. A Oxygene (licença não comercial) e a GothicByte foram apagadas de media/a. UI.toast agora escapa HTML. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular de verdade.
 
 ### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
 - Quem: dono (thread "Separar mesa de upgrade da loja")
