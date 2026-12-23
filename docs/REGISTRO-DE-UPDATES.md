@@ -27,7 +27,7 @@
 
 ### 2026-12-23 — protótipo: peças noir para o criador de mapas (sem versão de jogo)
 - Quem: amigo (Diego)
-- Status: ABERTO (PR #PRNUM, branch claude/pecas-noir-editor), para o dono analisar
+- Status: ABERTO (PR #125, branch claude/pecas-noir-editor), para o dono analisar
 - O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/noir-assets/` que abre o criador de mapas com 106 peças do jogo redesenhadas em pixel art realista, 73 peças novas, 37 fundos e o mapa de demonstração "RUA DA NENA NOIR". Com `?luz` junta a luz do protótipo `prototypes/luz/`. Tecla N compara com o desenho de hoje.
 - Arquivos principais: prototypes/noir-assets/ (README com como abrir, o que tem e o que falta); prévias em prototypes/noir-assets/previa/
 - SQL: nenhum
