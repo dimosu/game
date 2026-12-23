@@ -69,7 +69,7 @@ N = {
  ("viatura-batida", "Viatura batida", 48, {}, "crashed old police patrol car, white and dark blue, side view, broken light bar, open hood, no text")]),
 "n8_grande": (2, 2, [
  ("banca-abandonada", "Banca de jornal fechada", 88, {}, "closed Brazilian street newsstand kiosk, dented metal, graffiti, torn magazines"),
- ("altar-rua", "Altar da memória", 64, {}, "street memorial wall with candles, flowers, photos and football shirts, wide"),
+ ("altar-rua", "Altar da memória", 64, {}, "street memorial wall with candles, flowers, photos and three football shirts in plain solid colours, no club crests, no stripes, wide"),
  ("posto-triagem", "Posto de triagem", 92, {}, "abandoned quarantine tent, dirty white canvas with red cross, stretcher and drip stand inside"),
  ("palco-caixas", "Paredão mudo", 96, {}, "wall of big old speakers for a funk party, torn cones, vines, covered with a tarp in part")]),
 "n9_predio": (2, 2, [
@@ -136,6 +136,8 @@ def gera():
     t0 = time.time()
     def um(nm):
         C, R, v = N[nm]; p = ("GAME PROPS SHEET. %d separate objects in a strict grid of %d columns and %d rows, one centred per cell, each filling most of its cell without touching its border, wide empty background between them. " % (len(v), C, R)) + RM.LINHA + "The attached image is the style to match, do not copy its scenes. No text except lettering given in quotes, spelled exactly. Spray and brush lettering is only the paint itself with ragged faded edges, never on a piece of wall. Background one perfectly flat uniform pure chroma MAGENTA #FF00FF. Objects in reading order: " + "; ".join("(%d) %s" % (i + 1, q[4]) for i, q in enumerate(v)) + "."
+        if nm == "n11_pixo":  # com a imagem de estilo o gerador põe um pedaço de muro atrás da tinta
+            p = "SPRAY PAINT DECALS SHEET for a pixel art game. %d separate transparent style decals in a strict grid of %d columns and %d rows, one centred per cell. Each decal is ONLY PAINT STROKES floating directly on the flat background, the background colour is visible between and inside the letters. There is NO wall, NO plaster, NO concrete, NO bricks, NO plants, NO panel and NO shape behind the letters. PIXEL ART: big hard square pixels, limited muted palette, faded weathered paint, drips, ragged edges. Letters spelled exactly. Background one perfectly flat uniform pure GREEN #00FF00, no green in the paint. Decals in reading order: " % (len(v), C, R) + "; ".join("(%d) %s" % (i + 1, q[4]) for i, q in enumerate(v)) + "."; return RM.pede(nm, p, [], T + "bruto/%s.png" % nm)
         return RM.pede(nm, p, [T + "estilo2.png"], T + "bruto/%s.png" % nm)
     with ThreadPoolExecutor(3) as e:
         for r in e.map(um, N): print(r, round(time.time() - t0), "s", flush=True)
@@ -151,10 +153,10 @@ def corta():
             if m.sum() < 60: continue
             y, x = I.center_of_mass(m); dono.setdefault(int((y + c[0].start) / hh * R) * C + int((x + c[1].start) / ww * C), []).append(i + 1)
         for j, (pid, nome, alt, op, _) in enumerate(v):
-            z = np.where(np.isin(L, dono.get(j, [])), al, 0); ys = np.where((z > .5).sum(1) > 1)[0]; xs = np.where((z > .5).sum(0) > 1)[0]; q = slice(ys[0], ys[-1] + 1), slice(xs[0], xs[-1] + 1)
+            ps = dono.get(j, []); tm = [(L == i).sum() for i in ps]; ps = [i for i, t in zip(ps, tm) if t > max(tm) * .02] if nm == "n11_pixo" else ps; z = np.where(np.isin(L, ps), al, 0); ys = np.where((z > .5).sum(1) > 1)[0]; xs = np.where((z > .5).sum(0) > 1)[0]; q = slice(ys[0], ys[-1] + 1), slice(xs[0], xs[-1] + 1)
             for d, e in (("jogo", 1), ("grande", 90 / 62)):
                 H = round(alt * e); W = max(1, round(z[q].shape[1] * H / z[q].shape[0])); r, A = reduz(b[q], z[q], W, H); px = r[A > .42]; Image.fromarray(fecha(r, np.where(A > .42, 1., 0.), paleta(px, 26), 1)).save(T + "pronto/%s/n-%s.png" % (d, pid), optimize=True)
-                if d == "jogo": O.append(dict(id=pid, nome=nome, folha=nm, w=W, h=H, **op))
+                if d == "jogo": O.append({**dict(id=pid, nome=nome, folha=nm, w=W, h=H), **op})
     json.dump(O, open(T + "novas.json", "w", encoding="utf-8"), ensure_ascii=False); print(len(O), [(q["id"], q["w"], q["h"]) for q in O])
 def planos(): return sorted(f[2:-8] for f in os.listdir(T + "ref") if f.startswith("f_") and f.endswith("_dia.png"))
 def fundos():

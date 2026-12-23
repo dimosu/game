@@ -54,6 +54,7 @@ def pede(nm, prompt, refs, dst):
             except subprocess.TimeoutExpired: pass
         s = open(lg, encoding="utf-8", errors="ignore").read(); m = re.search(r"session id\W+([\w-]+)", s, re.I)
         g = m and sorted(glob.glob(os.path.expanduser("~/.codex/generated_images/%s/*.png" % m[1])))
+        g = [x for x in g or [] if os.path.getsize(x)]  # disco cheio deixa arquivo vazio: não vale
         if g: shutil.move(g[-1], dst); return "OK " + nm  # move: não deixa cópia no disco do Codex
         if re.search(r"usage limit|rate limit", s, re.I): return "LIMITE " + nm
     return "FALHOU " + nm
