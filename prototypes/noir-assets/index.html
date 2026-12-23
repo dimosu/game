@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Quebrada Z · peças noir no criador (teste)</title><body style="background:#000;color:#a90;font:16px sans-serif">Carregando…
+<script>
+// Abre o index.html do jogo como ele está no repositório, só na memória do navegador, e acrescenta noir.js no fim.
+// Alguns pontos do texto ganham um aviso, para fundo, piso e cômodo poderem ser trocados. O arquivo do jogo não é copiado nem editado.
+if (!/[?&]mapas\b/.test(location.search)) history.replaceState(null, "", location.pathname + "?mapas" + location.hash);
+fetch("/index.html").then((r) => r.text()).then((t) => {
+  t = t.replace(/\r\n/g, "\n");
+  const poe = (de, por) => { if (t.split(de).length !== 2) { console.warn("noir: trecho não achado", de); return; } t = t.replace(de, () => por); };
+  poe("try { T[tema](x, RNG(fd.s * 31 + n * 977 + 5), W, P, DEP[n], V); }", "try { if (!(window.NOIR && NOIR.fundo(x, NOMES[n] + \"_\" + tema, W, per))) T[tema](x, RNG(fd.s * 31 + n * 977 + 5), W, P, DEP[n], V); }");
+  poe("  function texChao(ch) {\n", "  function texChao(ch) { const f = texChao0(ch); return window.NOIR ? NOIR.piso(f) : f; }\n  function texChao0(ch) {\n");
+  // módulos noir: parede do cômodo do autor, laje do teto e o envelhecimento do jogo (que não entra por cima do noir)
+  poe("    c.clearRect(X, G0, w, VH - G0); // o piso", "    if (window.NOIR && !s.fora) NOIR.dentro(c, s, X, w);\n    c.clearRect(X, G0, w, VH - G0); // o piso");
+  poe("      if (p.tipo === \"muro\") muro(c, R, X, WB - 64, w, 64, p.cor);", "      if (window.NOIR && NOIR.fora(c, R, p, X, w)) {} else if (p.tipo === \"muro\") muro(c, R, X, WB - 64, w, 64, p.cor);");
+  poe(": [[cloudSpr(p, heavy), 1]]) {", ": window.NOIR && NOIR.on ? [] : [[cloudSpr(p, heavy), 1]]) {");
+  poe("    if (P.mist && !FXV.st.beach) {", "    if (P.mist && !FXV.st.beach && !(window.NOIR && NOIR.on)) {"); // névoa roxa do jogo: no noir quem faz o ar é a luz
+  poe("    SCN.decay(mx, m, RNG(404 + sm));", "    if (!(window.NOIR && NOIR.on)) SCN.decay(mx, m, RNG(404 + sm));");
+  poe("      r.t = s.base || chaoDe", "      r.t = s.base && ZONES[s.base].noir0 || s.base || chaoDe");
+  // no editor: cômodos noir numa lista própria e os 7 mapas noir na janela MEUS MAPAS
+  poe("      for (const v of MAPA.VIS) { const g = grade(v.nome); for (const q of Object.values(MAPA.PRONTOS)) if (q.mapa === v.id) ", "      for (const nr of [1, 0]) for (const v of MAPA.VIS) { const K = Object.values(MAPA.PRONTOS).filter((q) => q.mapa === v.id && !q.noir === !nr); if (!K.length) continue; const g = grade(v.nome + (nr ? \" · NOIR\" : \"\")); for (const q of K) ");
+  poe("      c.append(h(\"h4\", \"\", \"COMEÇAR DE UM MAPA DO JOGO\"));\n", "      if (window.NOIR && NOIR.MAPAS && NOIR.MAPAS.length) { c.append(h(\"h4\", \"\", \"COMEÇAR DE UM MAPA NOIR\")); const gn = h(\"div\", \"mzLinha\"); for (const v of NOIR.MAPAS) gn.append(botao(v.nome, () => { fechaJ(); if (carrega(v.copia(), 1)) diz(v.nome + \" noir aberto para editar.\"); }, \"go\")); c.append(gn); }\n      c.append(h(\"h4\", \"\", \"COMEÇAR DE UM MAPA DO JOGO\"));\n");
+  const i = t.lastIndexOf("</body>"), LZ = /[?&]luz\b/.test(location.search), s = '<script src="/prototypes/noir-assets/noir.js"><\/script><script src="/prototypes/noir-assets/demo.js"><\/script>' + (LZ ? '<script src="/prototypes/luz/luz.js"><\/script>' : ""); // ?luz: junta a luz dinâmica
+  t = i > 0 ? t.slice(0, i) + s + t.slice(i) : t + s;
+  t = t.replace(/<head>/i, '<head><base href="/">' + (LZ ? '<script src="/prototypes/luz/vidro.js"><\/script>' : ""));
+  document.open(); document.write(t); document.close();
+});
+</script></body></html>

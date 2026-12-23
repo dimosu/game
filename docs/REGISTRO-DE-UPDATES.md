@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-23 — protótipo: peças noir para o criador de mapas (sem versão de jogo)
+- Quem: amigo (Diego)
+- Status: ABERTO (PR #PRNUM, branch claude/pecas-noir-editor), para o dono analisar
+- O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/noir-assets/` que abre o criador de mapas com 106 peças do jogo redesenhadas em pixel art realista, 73 peças novas, 37 fundos e o mapa de demonstração "RUA DA NENA NOIR". Com `?luz` junta a luz do protótipo `prototypes/luz/`. Tecla N compara com o desenho de hoje.
+- Arquivos principais: prototypes/noir-assets/ (README com como abrir, o que tem e o que falta); prévias em prototypes/noir-assets/previa/
+- SQL: nenhum
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main, v29.95)
+- Pendências / cuidados: primeira leva. Faltam muros e grades em módulos, os 7 mapas recriados e o resto das peças. Mapa com peça `nr-` ou `nz-` só abre neste protótipo. O protótipo troca trechos do index.html em memória: se um patch mudar esses trechos, o console avisa "noir: trecho não achado". Não testado em celular, Firefox, Safari, app de PC nem online.
+
 ### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
 - Quem: dono (thread "Separar mesa de upgrade da loja")
 - Status: NO AR (PR #120, 23/12), publicado com ok do dono
