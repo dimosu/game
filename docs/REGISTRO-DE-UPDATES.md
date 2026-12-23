@@ -27,7 +27,7 @@
 
 ### v29.73 — 2026-12-23 — 9 armas novas, GLOCK redesenhada e fuzis com a cor da AK-74
 - Quem: dono (thread "Corrigir VAI FALAR COM DEUS na loja")
-- Status: ABERTO (PR #NN, branch claude/project-thread-v2mqen), esperando ok do dono
+- Status: ABERTO (PR #104, branch claude/project-thread-v2mqen), esperando ok do dono
 - O que mudou: 5 fuzis novos (FAL, G3, IA2, GALIL, AK CURTA) e 4 rifles de precisão (RIFLE DE CAÇA, MOSQUETÃO, PAPO AMARELO, DRAGUNOV), desenhados no traço da folha. Estão na loja da partida e no ARMÁRIO com 6 skins e kit cada, XP e acessórios; 7 delas também saem na geladeira. GLOCK-18 refeita sem o contorno preto. M4A1, G36, AUG e SCAR-H no PADRÃO agora têm a madeira vermelha da AK-74 (as outras skins deles não mudam um pixel).
 - Online: as armas novas aparecem iguais no parceiro e o dano do convidado chega no anfitrião (tools/qa/multi.js).
 - Arquivos principais: tools/patches/v29.73-armas-novas.js, tools/armas/desenhos.py (desenho das 10 armas) -> extra/ -> gerar.py, tools/armas/armas.json, media/armas/; QA tools/qa/armas-novas.js e trecho novo em tools/qa/multi.js; prints production/qa/evidence/armas-novas-v29.73/
