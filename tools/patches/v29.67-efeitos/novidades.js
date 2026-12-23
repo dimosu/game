@@ -1,5 +1,5 @@
 <script>
-/* ==== NOVIDADES v29.70: vídeo da atualização na tela inicial e no aviso de versão nova ====
+/* ==== NOVIDADES v29.71: vídeo da atualização na tela inicial e no aviso de versão nova ====
    O conteúdo é o arquivo media/novidades/atual.json {v, titulo, lista, video, capa}: para a próxima atualização basta
    trocar esse arquivo, sem mexer no jogo. O vídeo só é baixado quando a pessoa abre a janela.
    O cartão da tela inicial aparece até a pessoa abrir ou dispensar (localStorage qz_nov = versão já vista). */

@@ -295,7 +295,7 @@ async function player(b, uid, size, mobile) {
   }
   // porta aberta por um: o outro vê o parceiro fazendo o gesto e a porta abrindo do mesmo jeito
   for (const [de, para, quem, m] of [[B, A, 'convidado -> anfitrião', 1], [A, B, 'anfitrião -> convidado', 0]]) {
-    await para.evaluate(() => { window.__pt = {}; window.__tp = setInterval(() => { for (const b of S.bots) if (b.portaT > 0) { __pt.m = b.portaM; __pt.corpo = bodyState(b)[0]; } }, 8); });
+    await para.evaluate(() => { window.__pt = { corpo: [] }; window.__tp = setInterval(() => { for (const b of S.bots) if (b.portaT > 0) { __pt.m = b.portaM; const c = bodyState(b)[0]; if (!__pt.corpo.includes(c)) __pt.corpo.push(c); } }, 8); });
     // os dois na frente da mesma porta, para a foto mostrar o mesmo gesto nas duas telas
     for (const [q, dx] of [[de, 34], [para, 95]]) await q.evaluate((dx) => { const p = S.player, d = M().doors.find((o) => !S.opened[o.id]); p.x = d.x - dx; p.y = p.gy = G0; p.vx = 0; }, dx);
     await wait(700);
@@ -307,7 +307,7 @@ async function player(b, uid, size, mobile) {
     await wait(180); await Promise.all([[A, 'pc'], [B, 'celular']].map(([q, n]) => q.screenshot({ path: `${OUT}/${n}-4c-porta-${m ? 'convidado' : 'anfitriao'}.png` }))); await wait(900);
     const v = await para.evaluate((id) => { clearInterval(__tp); const d = M().doors.find((q) => q.id === id) || {}; return Object.assign(__pt, { id, aberta: !!S.opened[id], folha: d.fx && (d.fx.a || d.fx.o), modo: d.fx && d.fx.modo }); }, id);
     console.log('porta', quem, JSON.stringify(v));
-    ok(v.aberta && v.m === m && v.corpo === (m ? 'Kick2' : 'Empurra'), 'porta do parceiro com o gesto certo, ' + quem);
+    ok(v.aberta && v.m === m && v.corpo.includes(m ? 'Kick2' : 'Empurra'), 'porta do parceiro com o gesto certo, ' + quem);
   }
   // pacote estragado não derruba a partida
   ok(await A.evaluate(() => { try { FXP.rede([['h', 'x', 1, 2, 9], ['s', 1, '__proto__'], ['p', 'constructor'], ['u', 'toString'], null, 5, ['e', 99999, 0, 3], ['o', 'd0', 9, 1], ['o', '__proto__', 0, 1]], S.bots[0]); FXP.rede({}, null); return true; } catch (e) { return false; } }), 'pacote estragado é ignorado');

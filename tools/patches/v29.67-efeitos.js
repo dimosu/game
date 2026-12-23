@@ -1,9 +1,9 @@
 // v29.67: efeitos visuais em sprite (explosão, fogo, clarão, sangue, golpe, poeira, bebida, bônus, upgrade), iguais no online.
 // Arte: Super Pixel Effects Gigapack, Will Tice / unTied Games. Atlas: tools/efeitos/gerar.py -> media/fx/efeitos.webp + atlas.json.
-// Publicada como v29.70 (a v29.69 entrou antes); os arquivos guardam o número antigo. Roda depois do v29.69-deus-loja.js.
+// Publicada como v29.71 (a v29.69 e a v29.70 entraram antes); os arquivos guardam o número antigo. Roda depois do v29.66-granadas.js.
 // Uso: node tools/patches/v29.67-efeitos.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.70', DIR = path.join(__dirname, 'v29.67-efeitos');
+const F = process.argv[2], V = process.argv[3] || '29.71', DIR = path.join(__dirname, 'v29.67-efeitos');
 let s = fs.readFileSync(F, 'utf8');
 if (s.includes('const FXP = (')) throw new Error('v29.67 já aplicado');
 const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('esperava 1 ocorrência (' + n + '): ' + a.slice(0, 200)); s = s.replace(a, () => b); };
