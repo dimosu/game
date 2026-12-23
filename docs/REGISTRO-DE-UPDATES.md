@@ -27,7 +27,7 @@
 
 ### v29.90 — 2026-12-23 — chefes e Ralph não ficam mais presos na parede
 - Quem: dono (thread "Corrigir chefes presos na parede")
-- Status: ABERTO (PR #116, branch claude/project-thread-0xdxe0), esperando ok do dono
+- Status: NO AR (PR #116, 23/12), publicado com ok do dono
 - O que mudou: **vale para todos os jogadores:** 1) OBSERVADOR e CAPITÃO CAVEIRA: com parede ou porta fechada entre o chefe e quem ele caça por meio segundo, ele some na fumaça e aparece do lado do jogador, no mesmo andar. Antes ele podia nascer ou reaparecer do outro lado da parede e ficar parado levando tiro. 2) O Capitão não atravessa mais porta fechada (antes atravessava de propósito): ele se teletransporta. 3) RALPH (os três) para na parede, não caça nem busca nada do outro lado e, se uma parede separar vocês, some e aparece perto do dono.
 - Online: o anfitrião decide o teleporte e os outros veem o chefe no mesmo lugar, agora com a fumaça; o Ralph do parceiro também não desliza mais por dentro da parede.
 - Arquivos principais: tools/patches/v29.90-chefe-parede.js; QA tools/qa/chefe-parede.js <saida> [--celular] [--mapas=0,1] (7 mapas, 60 situações por chefe e 80 do Ralph em cada um) e trecho novo em tools/qa/multi.js; prints production/qa/evidence/chefe-parede-v29.90/
