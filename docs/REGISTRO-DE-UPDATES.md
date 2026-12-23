@@ -27,7 +27,7 @@
 
 ### v29.98 — 2026-12-23 — luz nova na partida (do protótipo do Diego)
 - Quem: ideia e protótipo do amigo (Diego, PR #121); posto no jogo pelo dono (thread "Publicar o PR do Dimo")
-- Status: NO AR (PR #@@, 23/12), publicado com ok do dono
+- Status: NO AR (PR #128, 23/12), publicado com ok do dono
 - O que mudou: a partida ganhou luz com volume: tiro, explosão, fogo, poste, máquina de bebida e roupa rara iluminam parede, chão e gente; reflexo no chão molhado, no piso polido, em vidro e em lataria; fundo desfocado. Nenhum desenho mudou. **Vem ligada no computador e desligada no celular e em vídeo integrado antigo.** Botão novo em AJUSTES > Luz nova. Se pesar por uns 4 s, desliga sozinha e avisa ali, sem baixar a qualidade do resto. Sem WebGL2 fica o visual de sempre.
 - Online: nada vai pela rede; cada aparelho usa a sua escolha, e a roupa rara, o tiro e a granada do parceiro também iluminam.
 - Arquivos principais: tools/patches/v29.98-luz.js + tools/patches/v29.98-luz/ (luz.js = window.LUZ3, vidro.js = window.VIDRO); QA tools/qa/luz.js <saida> [--so=regras|mapas] [--mapas=0,1] e trecho novo em tools/qa/multi.js; prints production/qa/evidence/luz-v29.98/. prototypes/luz/ ficou como estava.
