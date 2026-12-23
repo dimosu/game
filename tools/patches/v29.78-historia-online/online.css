@@ -1,3 +1,34 @@
 #hiSala .hiSV { color: #ffd84a; letter-spacing: 1px; }
 #hiSala .lbNote { margin: 2px 0 4px; }
 .hqEsp { flex: 1; text-align: right; color: #ffd84a; letter-spacing: 1px; font-size: 11px; }
+
+/* v29.82: rádio das falas = walkie-talkie (arte do dono) com chiado de sintonia */
+#hiRadio{display:flex;align-items:flex-start;gap:10px;padding:0;background:none;border:0;box-shadow:none;max-width:min(430px,62vw);pointer-events:none}
+#hiRadio::before,#hiRadio::after{display:none}
+#hiRadio .hrWt{flex:0 0 auto;width:42px;height:78px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAaCAYAAACHD21cAAAB/klEQVR4nJ2UPWgTYRzGf/ex2IQUCR4J2KolMbmEQBctgoOhQys42UEcKw5+TUWwKkgGRemQya/NwUGkOKtDuFm3krZJFYzU1Ih4tJSktkONw/m+uTdfVh847ut5/s/z/t//nQZgGHqTf8Du7i9NMwy9eXpqku2NHQCuD4U7iJ/cTZ7/WAcgMBDEKTiY4qVTcLzzX9yy41kAT7i9sUMyYxMKBvcc1wS4dW6UC3dfMn3lfF/ys8cvuDd9EqfgoAPk35aUl90EAk/erwJ4QoDA4GBPJ3+S4QNWK2ov0sP7T2XB9mWYAPv2B7o6Xbt5qWeKDsd2p/YkKx8qvYX9nBTHn+sNAG5cvtOXfPzEMVU4M2Fz+6srp6KxVVcEgYHWYMxM2Lx+9cYb8PRoumkY+p4OwTUBUmMpysUSyYzN1cNDXWM++vyFcrEkuTrA8rtlAKJWhLmFRSquy0g4xEg4RMV1mVtYJGpF8HMVR4BYPMH8xxXmqzXpFosn5LXgmv4q3YjtEFwdYPLMqVbXcg86yP5nqbEUAJph6M1kxpbNEWv1o/b9G4DkyOaIKkeOHiJqRZR9bGzViVoRWUxwla6KWJv1lrC2tqZErS75vkdRBSCfm1WixuIJ8rlZeX8wPQz82Y7q0irZ8aw3Sn1w9uKUdJTNEfC7++FfTrlYQoP/+yH/Bg1ewrWi7jDmAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;image-rendering:pixelated;position:relative;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.55));animation:hrBalanca 2.4s ease-in-out infinite;transform-origin:50% 100%}
+#hiRadio .hrWt i{position:absolute;left:9px;top:9px;width:24px;height:21px;background:var(--hc,#7dff6a);mix-blend-mode:screen;opacity:.35;animation:hrTela .18s steps(2) infinite}
+#hiRadio.fim .hrWt i{opacity:.12;animation:none}
+#hiRadio .hrWt::after{content:"";position:absolute;left:18px;top:-9px;width:3px;height:10px;background:#2a2e36;box-shadow:0 0 0 1px #000}
+#hiRadio .hrBox{position:relative;flex:1;min-width:0;padding:5px 10px 8px;background:rgba(8,12,9,.92);border:2px solid #000;box-shadow:inset 0 0 0 1px var(--hc,#7dff6a),4px 4px 0 rgba(0,0,0,.5);overflow:hidden}
+#hiRadio .hrTop{display:flex;justify-content:space-between;align-items:center;font:700 9px/1 var(--fy,monospace);letter-spacing:1px;color:#6f8a72;margin-bottom:3px}
+#hiRadio .hrTop em{display:flex;gap:2px;align-items:flex-end;height:9px}
+#hiRadio .hrTop s{display:block;width:3px;background:var(--hc,#7dff6a);text-decoration:none;animation:hrSinal .5s steps(3) infinite}
+#hiRadio .hrTop s:nth-child(1){height:3px}#hiRadio .hrTop s:nth-child(2){height:5px;animation-delay:.1s}#hiRadio .hrTop s:nth-child(3){height:7px;animation-delay:.2s}#hiRadio .hrTop s:nth-child(4){height:9px;animation-delay:.3s}
+#hiRadio.longe .hrTop s:nth-child(4),#hiRadio.longe .hrTop s:nth-child(3){opacity:.25}
+#hiRadio b{display:block;font-family:var(--fy,inherit);font-size:12px;letter-spacing:1px}
+#hiRadio .hrTx{margin:2px 0 0;min-height:1.3em;color:#e8f8e0;text-shadow:0 0 6px color-mix(in srgb,var(--hc,#7dff6a) 35%,transparent)}
+#hiRadio .hrSt{position:absolute;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);animation:hrRolo 1s linear infinite}
+#hiRadio.longe .hrSt{opacity:.13}
+#hiRadio.sint .hrSt{opacity:.55;background:repeating-linear-gradient(0deg,#cfe 0 1px,transparent 1px 2px),repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 2px,transparent 2px 5px);animation:hrRolo .12s steps(3) infinite}
+#hiRadio.sint .hrWt{animation:hrTreme .08s steps(2) infinite}
+#hiRadio.sint .hrTx::before{content:"KSSHHH...";color:#8a9a8c;letter-spacing:2px}
+@keyframes hrTela{50%{opacity:.5}}
+@keyframes hrSinal{50%{opacity:.35}}
+@keyframes hrRolo{to{background-position:0 6px,8px 0}}
+@keyframes hrTreme{50%{transform:translate(1px,-1px)}}
+@keyframes hrBalanca{50%{transform:rotate(-2deg)}}
+@media (max-height:420px){#hiRadio .hrWt{width:32px;height:59px}#hiRadio .hrWt i{left:7px;top:7px;width:18px;height:16px}#hiRadio .hrWt::after{left:14px}}
+@media (prefers-reduced-motion:reduce){#hiRadio .hrWt,#hiRadio .hrWt i,#hiRadio .hrSt,#hiRadio .hrTop s{animation:none}}
+
+/* celular deitado: o rádio fica no meio de baixo, entre o direcional e os botões (não cobre o ANDAR) */
+@media (max-height:420px){#hiRadio{left:50%;transform:translateX(-50%);bottom:calc(var(--sab,0px) + 74px);width:min(400px,47vw);max-width:none}}

@@ -10,8 +10,13 @@ if (s.includes('HIST.rede(m.d, who)')) throw new Error('v29.78 já aplicado');
 const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('esperava 1 ocorrência (' + n + '): ' + a.slice(0, 200)); s = s.replace(a, () => b); };
 
 // módulo novo no lugar do da v29.72
-rep(fs.readFileSync(path.join(__dirname, 'v29.72-historia', 'hist.js'), 'utf8'), fs.readFileSync(path.join(DIR, 'hist.js'), 'utf8'));
+rep(fs.readFileSync(path.join(__dirname, 'v29.72-historia', 'hist.js'), 'utf8'), fs.readFileSync(path.join(DIR, 'hist.js'), 'utf8')
+  .replace('__PLACA__', () => 'data:image/png;base64,' + fs.readFileSync(path.join(DIR, 'placa.png')).toString('base64')));
+// criador de mapas: as peças da aba HISTÓRIA só marcam lugar; na partida não entram no cenário pintado (o capítulo desenha o dele)
+rep('    if (!tela) j = Object.assign({}, j, { salas: j.salas.map(assentada) });', '    if (!tela) j = Object.assign({}, j, { salas: j.salas.map(assentada).map((s) => Object.assign({}, s, { itens: s.itens.filter((o) => !(o.k === "obj" && O[o.t] && O[o.t].marca)) })) });');
 rep('</head>', '<style>\n' + fs.readFileSync(path.join(DIR, 'online.css'), 'utf8') + '</style>\n</head>');
+// dificuldade também na campanha (antes só no infinito)
+rep('  if (window.HIST && HIST.modo() === "inf") { z.hp *= HIST.dif("hp");', '  if (window.HIST && HIST.modo()) { z.hp *= HIST.dif("hp");');
 
 // sala: linha do MODO embaixo da escolha de fase
 rep('<div class="lbRow"><span class="mzK">FASE</span><div id="lbMaps" class="lbChips"></div></div></div>', '<div class="lbRow"><span class="mzK">FASE</span><div id="lbMaps" class="lbChips"></div></div></div>\n        <div id="hiSala" class="hidden"></div>');
@@ -27,7 +32,7 @@ rep('    wskSend: (d) => { if (live()) send(-1, { k: "wsk", d }); },', '    wskS
 
 const m = s.match(/QZ_VERSION='([\d.]+)'/);
 s = s.split("QZ_VERSION='" + m[1] + "'").join("QZ_VERSION='" + V + "'");
-s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Modo história e infinito também no online'");
+s = s.replace(/const QZ_NOTE='[^']*'/, "const QZ_NOTE='Modo história no online, dificuldade na campanha e rádio novo nas falas'");
 fs.writeFileSync(F, s);
 const sw = path.join(path.dirname(F), 'sw.js');
 if (fs.existsSync(sw)) fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const CACHE = "qz-v[\d.]+";/, 'const CACHE = "qz-v' + V + '";'));

@@ -10,6 +10,86 @@
 //  Só vale fora do online (no online a partida segue como antes). Mapas do infinito: só os vencidos na campanha.
 //  Desenhos das peças são provisórios (pixel feito aqui), até chegarem os assets do dono.
 // =====================================================================
+// ---------- som do radinho (walkie-talkie): chiado sintonizando, voz no rádio, câmbio. Tudo sintetizado, no volume de efeitos ----------
+var RADIO = (() => {
+  let ruido = null, chiado = null;
+  const ctx = () => { try { const c = SFX.ctx; return c && c.state !== "closed" ? c : null; } catch (e) { return null; } };
+  const saida = () => { try { return SFX.buses.fx; } catch (e) { return null; } };
+  function buf(c) {
+    if (ruido && ruido.sampleRate === c.sampleRate) return ruido;
+    const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return (ruido = b);
+  }
+  // ruído passando por um filtro; f0 -> f1 em dur segundos
+  function chia(c, t, dur, f0, f1, q, vol, tipo) {
+    const o = saida(); if (!o) return;
+    const s = c.createBufferSource(); s.buffer = buf(c); s.loop = true; s.loopStart = Math.random();
+    const f = c.createBiquadFilter(); f.type = tipo || "bandpass"; f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.setValueAtTime(vol, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + dur + 0.05);
+  }
+  function bip(c, t, fq, dur, vol, tipo) {
+    const o = saida(); if (!o) return;
+    const s = c.createOscillator(); s.type = tipo || "square"; s.frequency.setValueAtTime(fq, t);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.005); g.gain.setValueAtTime(vol, t + dur - 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(g); g.connect(o); s.start(t); s.stop(t + dur + 0.02);
+  }
+  /** começo da fala: aperta o botão (clique), procura o canal (chiado com assobio que varia) e abre o som */
+  function sintoniza(longe) {
+    const c = ctx(); if (!c) return;
+    para();
+    const t = c.currentTime + 0.01;
+    bip(c, t, 2600, 0.025, 0.05);
+    chia(c, t + 0.02, 0.48, 3200, 700, 1.4, longe ? 0.2 : 0.14);
+    chia(c, t + 0.1, 0.32, 900, 2400, 6, 0.08);
+    // assobio de sintonia (sobe e desce)
+    const o = saida();
+    if (o) {
+      const s = c.createOscillator(); s.type = "sine";
+      s.frequency.setValueAtTime(1900, t + 0.05); s.frequency.exponentialRampToValueAtTime(520, t + 0.28); s.frequency.exponentialRampToValueAtTime(1100, t + 0.42);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+      s.connect(g); g.connect(o); s.start(t); s.stop(t + 0.5);
+    }
+    // chiado de fundo enquanto a pessoa fala (mais forte quando vem de longe)
+    if (o) {
+      const s = c.createBufferSource(); s.buffer = buf(c); s.loop = true;
+      const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2200; f.Q.value = 0.7;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(longe ? 0.045 : 0.028, t + 0.5);
+      s.connect(f); f.connect(g); g.connect(o); s.start(t);
+      chiado = { s, g };
+    }
+  }
+  /** cada letra que aparece: um pedacinho de "voz" abafada de rádio (só nas vogais, pra soar como fala) */
+  let ultima = 0;
+  function voz(ch) {
+    const c = ctx(); if (!c || !ch || !/[aeiouáéíóúãõâêôà]/i.test(ch)) return;
+    const t = c.currentTime;
+    if (t - ultima < 0.055) return;
+    ultima = t;
+    const o = saida(); if (!o) return;
+    const s = c.createOscillator(); s.type = "sawtooth"; s.frequency.setValueAtTime(130 + Math.random() * 70, t);
+    const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 700; f.Q.value = 2.2;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + 0.09);
+  }
+  /** fim da fala: "câmbio" (bipe duplo) e o rabo do chiado */
+  function cala() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime + 0.05;
+    bip(c, t, 1400, 0.06, 0.035, "sine"); bip(c, t + 0.08, 1000, 0.07, 0.035, "sine");
+    chia(c, t + 0.15, 0.18, 2800, 1800, 1, 0.1);
+    if (chiado) { try { chiado.g.gain.setTargetAtTime(0.0001, t + 0.15, 0.05); chiado.s.stop(t + 0.5); } catch (e) {} chiado = null; }
+  }
+  function para() {
+    if (!chiado) return;
+    try { const c = ctx(); chiado.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.03); chiado.s.stop(c.currentTime + 0.2); } catch (e) {}
+    chiado = null;
+  }
+  return { sintoniza, voz, cala, para };
+})();
+
 var HIST = (() => {
   // ---------- capítulos ----------
   const CAP = {
@@ -51,6 +131,9 @@ var HIST = (() => {
   };
   const OBJ = {
     antena: "PEGUE A ANTENA DO RÁDIO",
+    entregaA: "LEVE A ANTENA ATÉ O RÁDIO",
+    bateria: "PEGUE A BATERIA NO GERADOR",
+    entregaB: "LEVE A BATERIA ATÉ O RÁDIO",
     chave: "PEGUE A CHAVE DO GERADOR",
     gerador: "LIGUE O GERADOR",
     defesa: "DEFENDA O GERADOR",
@@ -60,7 +143,7 @@ var HIST = (() => {
   };
   const DIF = {
     facil: { n: "FÁCIL", hp: 0.75, count: 0.8, atk: 0.75, d: "Horda menor e mais fraca." },
-    normal: { n: "NORMAL", hp: 1, count: 1, atk: 1, d: "O jogo de sempre, sem fim." },
+    normal: { n: "NORMAL", hp: 1, count: 1, atk: 1, d: "Vida e horda de sempre." },
     dificil: { n: "DIFÍCIL", hp: 1.3, count: 1.2, atk: 1.15, d: "Zumbis +30% de vida e horda +20%." },
     pesadelo: { n: "PESADELO", hp: 1.7, count: 1.4, atk: 1.3, d: "Zumbis +70% de vida, horda +40%, batem mais forte." }
   };
@@ -98,9 +181,9 @@ var HIST = (() => {
   const modo = () => modoRun;
   const camp = () => modoRun === "camp" && !!h;
   function dif(k) {
-    if (modoRun !== "inf") return 1;
+    if (!modoRun) return 1;
     const q = DIF[net() && netRun ? netRun.dif : D().dif] || DIF.normal, v = q[k] || 1;
-    if (k === "hp" && S.round > 20) return v * (1 + RAMPA * (S.round - 20));
+    if (k === "hp" && modoRun === "inf" && S.round > 20) return v * (1 + RAMPA * (S.round - 20));
     return v;
   }
 
@@ -109,7 +192,24 @@ var HIST = (() => {
     const r = (m.rooms || []).find((q) => q.T && q.T.name === nome);
     return r || null;
   }
+  /** onde o dono pôs RÁDIO, ANTENA e GERADOR no criador de mapas (aba HISTÓRIA). Só vale o que estiver no mapa. */
+  function marcados(m) {
+    const o = {}, J = m.criador, R = m.rooms || [];
+    if (!J || !Array.isArray(J.salas)) return o;
+    J.salas.forEach((s, i) => {
+      const r = R[i];
+      if (!r || !s || !Array.isArray(s.itens)) return;
+      for (const q of s.itens) {
+        const k = q && q.k === "obj" && MARCA[q.t];
+        if (k && !o[k]) o[k] = { x: Math.round(r.x0 + q.x), y: Math.round(q.y) };
+      }
+    });
+    return o;
+  }
   function lugares(m) {
+    return Object.assign(lugaresBase(m), marcados(m));
+  }
+  function lugaresBase(m) {
     const R = m.rooms || [], r0 = R[0] || { x0: 0, x1: m.w }, rN = R[Math.min(R.length - 1, 1)] || r0, rG = R[Math.min(R.length - 1, 2)] || rN;
     if (m.id === "adega" && m.criador) {
       const bar = sala(m, "BAR") || rN, q = sala(m, "QUINTAL") || rG;
@@ -128,6 +228,8 @@ var HIST = (() => {
 
   // ---------- falas do rádio (balão no HUD) ----------
   const fila = [];
+  const SINT = 0.5; // tempo do chiado sintonizando antes da fala
+  const COR = { MARCOS: "#7dff6a", DUDA: "#ff8ad0", "RÁDIO": "#ff9a3c", "DR. OTÁVIO": "#7ad8ff" };
   let falaT = 0, falaOn = null;
   function fala(chave) {
     const m = M(), F = FALA[m.id] && FALA[m.id][chave] || FALA.geral[chave];
@@ -140,17 +242,22 @@ var HIST = (() => {
     if (!el) return;
     if (falaOn) {
       falaT -= dt;
-      const n = Math.min(falaOn[1].length, Math.floor((falaOn.d - falaT) * 45));
-      el.querySelector("p").textContent = falaOn[1].slice(0, n);
-      if (falaT <= 0) { falaOn = null; el.classList.add("hidden"); }
+      const t = falaOn.d - falaT, n = Math.max(0, Math.min(falaOn[1].length, Math.floor((t - SINT) * 45)));
+      if (t >= SINT && el.classList.contains("sint")) el.classList.remove("sint");
+      if (n !== falaOn.n) { falaOn.n = n; el.querySelector(".hrTx").textContent = falaOn[1].slice(0, n); if (n < falaOn[1].length) RADIO.voz(falaOn[1][n - 1]); }
+      if (n >= falaOn[1].length && !falaOn.ok) { falaOn.ok = 1; RADIO.cala(); el.classList.add("fim"); }
+      if (falaT <= 0) { falaOn = null; el.classList.add("hidden"); RADIO.para(); }
       return;
     }
     if (!fila.length) return;
     falaOn = fila.shift();
-    falaOn.d = falaT = 2.4 + falaOn[1].length / 22;
-    el.innerHTML = `<b>${falaOn[0]}</b><p></p>`;
-    el.className = falaOn[0] === "RÁDIO" ? "radio" : "";
-    try { SFX.click(); } catch (e) {}
+    falaOn.n = -1;
+    falaOn.d = falaT = SINT + 2.2 + falaOn[1].length / 22;
+    const q = falaOn[0], cor = COR[q] || "#7dff6a";
+    el.innerHTML = `<div class="hrWt"><i></i></div><div class="hrBox"><div class="hrTop"><span>CANAL 7 \xB7 LAJE</span><em><s></s><s></s><s></s><s></s></em></div><b style="color:${cor}">${q}</b><p class="hrTx"></p><div class="hrSt"></div></div>`;
+    el.className = "sint" + (q === "RÁDIO" || q === "DR. OTÁVIO" ? " longe" : "");
+    el.style.setProperty("--hc", cor);
+    RADIO.sintoniza(q === "RÁDIO" || q === "DR. OTÁVIO");
   }
   function objetivo() {
     const el = $("hiObj");
@@ -165,7 +272,7 @@ var HIST = (() => {
   function start() {
     sai();
     h = null;
-    fila.length = 0; falaOn = null;
+    fila.length = 0; falaOn = null; RADIO.para();
     const el = $("hiRadio");
     if (el) el.classList.add("hidden");
     if (off()) { modoRun = null; objetivo(); return; }
@@ -205,17 +312,16 @@ var HIST = (() => {
       h.itens.push({ k: "antena", x: h.L.antena.x, y: h.L.antena.y, t: 0 });
       fala("antena");
     } else if (h.fase === "defesa") {
-      h.fase = "ondas";
-      h.got.bateria = 1;
+      h.fase = "bateria";
       h.gen.on = 0;
-      fala("bateria");
+      h.itens.push({ k: "bateria", x: h.L.gerador.x + 22, y: h.L.gerador.y, t: 0 });
       try { SFX.perk(); } catch (e) {}
-      aviso("BATERIA CARREGADA", "#7dff6a");
+      aviso("BATERIA CARREGADA: LEVE ATÉ O RÁDIO", "#7dff6a");
     }
     objetivo();
   }
   /** a pausa fica parada (sem relógio, sem adiantar) enquanto a fase pede uma ação */
-  const segura = () => camp() && ["antena", "chave", "gerador", "placa", "instalar"].includes(h.fase);
+  const segura = () => camp() && ["antena", "entregaA", "chave", "gerador", "bateria", "entregaB", "placa", "instalar"].includes(h.fase);
   let libera = 0;
   function avisa() {
     try { SFX.deny(); } catch (e) {}
@@ -356,11 +462,11 @@ var HIST = (() => {
     try { SFX.buy(); } catch (e) {}
     for (let i = 0; i < 12; i++) S.parts.push({ x: o.x, y: o.y - 10, vx: rnd(-70, 70), vy: rnd(-120, -30), life: 0.5, max: 0.5, col: "#7dff6a", sz: 1, g: 260 });
     if (o.k === "antena") {
-      h.got.antena = 1; h.fase = "ondas";
-      fala("antenaOk");
-      aviso("ANTENA NO RÁDIO", "#7dff6a");
-      objetivo();
-      setTimeout(() => { if (camp() && S.buyPhase.active) solta(); }, 900);
+      h.fase = "entregaA";
+      aviso("LEVE A ANTENA ATÉ O RÁDIO", "#ffd84a");
+    } else if (o.k === "bateria") {
+      h.fase = "entregaB";
+      aviso("LEVE A BATERIA ATÉ O RÁDIO", "#ffd84a");
     } else if (o.k === "chave") {
       h.got.chave = 1; h.fase = "gerador";
       aviso("CHAVE DO GERADOR", "#ffd84a");
@@ -372,6 +478,17 @@ var HIST = (() => {
     objetivo();
   }
 
+  /** a peça chegou no rádio: só agora a onda seguinte começa */
+  function entregou() {
+    try { SFX.buy(); } catch (e) {}
+    const R = h.L.radio;
+    for (let i = 0; i < 14; i++) S.parts.push({ x: R.x, y: R.y - 24, vx: rnd(-70, 70), vy: rnd(-120, -30), life: 0.5, max: 0.5, col: "#7dff6a", sz: 1, g: 260 });
+    if (h.fase === "entregaA") { h.got.antena = 1; fala("antenaOk"); aviso("ANTENA NO RÁDIO", "#7dff6a"); }
+    else { h.got.bateria = 1; fala("bateria"); aviso("BATERIA NO RÁDIO", "#7dff6a"); }
+    h.fase = "ondas";
+    objetivo();
+    setTimeout(() => { if (camp() && S.buyPhase.active) solta(); }, 900);
+  }
   function update(dt) {
     falaTick(dt);
     if (!camp() || S.mode !== "play") return;
@@ -387,6 +504,10 @@ var HIST = (() => {
       for (const a of J) if (Math.abs(a.x - o.x) < 20 && Math.abs(a.y - o.y) < 34) { pegou(o); break; }
     }
     h.itens = h.itens.filter((o) => !o.got);
+    if (h.fase === "entregaA" || h.fase === "entregaB") {
+      const R = h.L.radio;
+      if (J.some((a) => Math.abs(a.x - R.x) < 28 && Math.abs(a.y - R.y) < 40)) entregou();
+    }
     if (h.gen && h.gen.hitT > 0) h.gen.hitT -= dt;
     if (h.fase === "defesa") objetivo();
     // técnico: o primeiro apagado que entra na onda 15
@@ -418,6 +539,19 @@ var HIST = (() => {
     P.r(c, ex - d * 10 - 4, yy + 1, 8, 5, col);
     drawTxt(c, Math.round(Math.abs(x - ex) / 30) + " m", ex - 10 - d * 4, yy + 14, col, "#000");
   }
+  // placa de memória = arte do dono (placa de vídeo 35x31); sem a imagem, o desenho de antes
+  const PLACA = new Image();
+  PLACA.src = "__PLACA__";
+  function placa(c, x, y, k) {
+    k = k || 1;
+    if (PLACA.complete && PLACA.naturalWidth) {
+      const w = Math.round(PLACA.naturalWidth * k), a = Math.round(PLACA.naturalHeight * k), s0 = c.imageSmoothingEnabled;
+      c.imageSmoothingEnabled = false; c.drawImage(PLACA, Math.round(x - w / 2), Math.round(y - a), w, a); c.imageSmoothingEnabled = s0;
+      return;
+    }
+    P.r(c, x - 7, y - 9, 14, 9, "#1f7a3a"); P.r(c, x - 7, y - 9, 14, 1, "#3ac46a");
+    P.r(c, x - 4, y - 7, 4, 3, "#111"); P.r(c, x + 1, y - 7, 4, 3, "#111");
+  }
   function desenhaPeca(c, o) {
     const x = Math.round(o.x), y = Math.round(o.y - 6 - Math.abs(Math.sin(o.t * 3)) * 4);
     c.globalAlpha = 0.35 + 0.2 * Math.sin(o.t * 5);
@@ -431,12 +565,12 @@ var HIST = (() => {
     } else if (o.k === "chave") {
       P.r(c, x - 5, y - 8, 6, 6, "#ffd84a"); P.r(c, x - 3, y - 6, 2, 2, "#3a2400");
       P.r(c, x + 1, y - 6, 7, 2, "#ffd84a"); P.r(c, x + 5, y - 4, 1, 2, "#ffd84a"); P.r(c, x + 7, y - 4, 1, 3, "#ffd84a");
-    } else if (o.k === "placa") {
-      P.r(c, x - 7, y - 9, 14, 9, "#1f7a3a"); P.r(c, x - 7, y - 9, 14, 1, "#3ac46a");
-      P.r(c, x - 4, y - 7, 4, 3, "#111"); P.r(c, x + 1, y - 7, 4, 3, "#111");
-      for (let i = 0; i < 6; i++) P.r(c, x - 6 + i * 2, y, 1, 2, "#e8c050");
-    }
-    drawTxt(c, o.k === "antena" ? "ANTENA" : o.k === "chave" ? "CHAVE" : "PLACA", x - 14, y - 36, "#7dff6a", "#000");
+    } else if (o.k === "bateria") {
+      P.r(c, x - 7, y - 12, 14, 12, "#3a3f48"); P.r(c, x - 7, y - 12, 14, 1, "#5a606a");
+      P.r(c, x - 5, y - 14, 3, 2, "#c8ccd4"); P.r(c, x + 2, y - 14, 3, 2, "#ff4a3a");
+      P.r(c, x - 4, y - 8, 8, 3, (S.t * 3 | 0) % 2 ? "#7dff6a" : "#2a7a3a");
+    } else if (o.k === "placa") placa(c, x, y);
+    drawTxt(c, o.k === "antena" ? "ANTENA" : o.k === "chave" ? "CHAVE" : o.k === "bateria" ? "BATERIA" : "PLACA", x - 14, y - 36, "#7dff6a", "#000");
     seta(c, x, y - 30, "#7dff6a");
   }
   function desenhaRadio(c) {
@@ -447,7 +581,7 @@ var HIST = (() => {
     P.r(c, x + 4, y - 25, 3, 3, "#c8ccd4"); P.r(c, x + 4, y - 20, 3, 2, "#c8ccd4");
     if (h.got.antena) { P.r(c, x + 8, y - 48, 1, 20, "#c8ccd4"); P.r(c, x + 7, y - 50, 3, 2, (S.t * 3 | 0) % 2 ? "#ff4a3a" : "#7a1a14"); }
     if (h.got.bateria) { P.r(c, x - 26, y - 10, 9, 10, "#3a3f48"); P.r(c, x - 24, y - 8, 5, 2, "#7dff6a"); }
-    if (h.fase === "instalar") {
+    if (h.fase === "instalar" || h.fase === "entregaA" || h.fase === "entregaB") {
       seta(c, x, y - 52, "#ffd84a");
       drawTxt(c, "RÁDIO", x - 12, y - 70, "#ffd84a", "#000");
       if (h.inst > 0) { P.r(c, x - 16, y - 34, 32, 3, "#000"); P.r(c, x - 16, y - 34, Math.round(32 * Math.min(1, h.inst / INST_T)), 3, "#7dff6a"); }
@@ -474,7 +608,7 @@ var HIST = (() => {
     for (const o of h.itens) if (!o.got) desenhaPeca(c, o);
     if (h.tec && h.tec.state !== "dead") {
       const z = h.tec, x = Math.round(z.x), y = Math.round(z.y - z.h - 16);
-      P.r(c, x - 4, y, 8, 5, "#1f7a3a"); P.r(c, x - 4, y, 8, 1, "#3ac46a");
+      placa(c, x, y + 6, 0.5);
       drawTxt(c, "TÉCNICO", x - 16, y - 12, "#ffd84a", "#000");
     }
     // seta na borda da tela até o próximo alvo
@@ -482,7 +616,7 @@ var HIST = (() => {
     const it = h.itens.find((o) => !o.got);
     if (it) alvo2 = it;
     else if (h.fase === "gerador") alvo2 = h.L.gerador;
-    else if (h.fase === "instalar") alvo2 = h.L.radio;
+    else if (h.fase === "instalar" || h.fase === "entregaA" || h.fase === "entregaB") alvo2 = h.L.radio;
     else if (h.fase === "tecnico" && h.tec) alvo2 = h.tec;
     else if (h.fase === "defesa" && h.gen) alvo2 = h.gen;
     if (alvo2) setaBorda(c, alvo2.x, alvo2.y, h.fase === "defesa" ? "#ff9a3c" : "#7dff6a");
@@ -526,6 +660,7 @@ var HIST = (() => {
     objetivo();
     const el = $("hiRadio");
     if (el) el.classList.add("hidden");
+    RADIO.para();
     sai();
     modoRun = null;
   }
@@ -559,7 +694,7 @@ var HIST = (() => {
     h.got = {};
     for (const k of String(s[1] || "").split(",")) if (/^(antena|chave|placa|bateria)$/.test(k)) h.got[k] = 1;
     const old = h.itens;
-    h.itens = (Array.isArray(s[2]) ? s[2] : []).slice(0, 6).filter((q) => /^(antena|chave|placa)$/.test(q[0])).map((q) => {
+    h.itens = (Array.isArray(s[2]) ? s[2] : []).slice(0, 6).filter((q) => /^(antena|chave|placa|bateria)$/.test(q[0])).map((q) => {
       const o = old.find((p) => p.k === q[0]);
       return { k: q[0], x: +q[1] || 0, y: +q[2] || G0, t: o ? o.t : 0 };
     });
@@ -621,8 +756,8 @@ var HIST = (() => {
         box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><div class="lbChips hiSM">
           <button class="lbChip${salaSel.modo === "camp" ? " sel" : ""}" data-m="camp">CAMPANHA \xB7 CAP. ${c.n}</button>
           <button class="lbChip${salaSel.modo === "inf" ? " sel" : ""}${ok ? "" : " lock"}" data-m="inf" ${ok ? "" : "disabled"}>${ok ? "INFINITO" : "🔒 INFINITO"}</button></div></div>` +
-          (salaSel.modo === "inf" ? `<div class="lbRow"><span class="mzK">DIFICULDADE</span><div class="lbChips hiSM">` + Object.keys(DIF).map((q) => `<button class="lbChip${salaSel.dif === q ? " sel" : ""}" data-d="${q}">${DIF[q].n}</button>`).join("") + `</div></div>` : "") +
-          `<p class="lbNote">${salaSel.modo === "camp" ? "Capítulo da história: antena, gerador e técnico, com o rádio do Marcos." : DIF[salaSel.dif].d + " Sem limite de onda."}${ok ? "" : " Vença este capítulo pra liberar o infinito."}</p>`;
+          `<div class="lbRow"><span class="mzK">DIFICULDADE</span><div class="lbChips hiSM">` + Object.keys(DIF).map((q) => `<button class="lbChip${salaSel.dif === q ? " sel" : ""}" data-d="${q}">${DIF[q].n}</button>`).join("") + `</div></div>` +
+          `<p class="lbNote">${DIF[salaSel.dif].d} ${salaSel.modo === "camp" ? "Capítulo da história, com o rádio do Marcos." : "Sem limite de onda."}${ok ? "" : " Vença este capítulo pra liberar o infinito."}</p>`;
         box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { if (b.disabled) return; salaSel.modo = b.dataset.m; D().modo[m.id] = salaSel.modo; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
         box.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { salaSel.dif = D().dif = b.dataset.d; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
       }
@@ -632,7 +767,7 @@ var HIST = (() => {
       const r = salaRec, k = r ? r.modo + "|" + r.dif + "|" + m.id : "?|" + m.id;
       if (box._k === k) return;
       box._k = k;
-      box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><b class="hiSV">${!r ? "..." : r.modo === "inf" ? "INFINITO \xB7 " + DIF[r.dif].n : r.modo === "camp" ? "CAMPANHA \xB7 CAP. " + c.n : "O DE SEMPRE"}</b></div><p class="lbNote">O anfitrião escolhe o modo.</p>`;
+      box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><b class="hiSV">${!r ? "..." : r.modo === "inf" ? "INFINITO \xB7 " + DIF[r.dif].n : r.modo === "camp" ? "CAMPANHA \xB7 CAP. " + c.n + " \xB7 " + DIF[r.dif].n : "O DE SEMPRE"}</b></div><p class="lbNote">O anfitrião escolhe o modo.</p>`;
     }
   }
   /** anfitrião: o que vai junto no "go" */
@@ -672,8 +807,8 @@ var HIST = (() => {
       box.innerHTML = `<div class="mzRow"><span class="mzK">MODO</span><div class="mzBots">
         <button role="radio" data-m="camp" aria-checked="${sel.modo === "camp"}">CAMPANHA \xB7 CAP. ${c.n}${D().cap[m.id] ? " ✔" : ""}</button>
         <button role="radio" data-m="inf" aria-checked="${sel.modo === "inf"}" ${ok ? "" : "disabled"}>${ok ? "INFINITO" : "🔒 INFINITO"}</button></div></div>` +
-        (sel.modo === "inf" ? `<div class="mzRow"><span class="mzK">DIFICULDADE</span><div class="mzBots hiDif">` + Object.keys(DIF).map((k) => `<button role="radio" data-d="${k}" aria-checked="${sel.dif === k}">${DIF[k].n}</button>`).join("") + `</div></div><div class="mzDiff hiDD">${DIF[sel.dif].d} Sem limite de onda: depois da 20 fica mais difícil a cada onda.</div>` :
-        `<div class="mzDiff hiDD">${ok ? "" : "Vença este capítulo na campanha pra liberar o modo infinito deste mapa."}</div>`);
+        `<div class="mzRow"><span class="mzK">DIFICULDADE</span><div class="mzBots hiDif">` + Object.keys(DIF).map((k) => `<button role="radio" data-d="${k}" aria-checked="${sel.dif === k}">${DIF[k].n}</button>`).join("") + `</div></div>` +
+        `<div class="mzDiff hiDD">${DIF[sel.dif].d}${sel.modo === "inf" ? " Sem limite de onda: depois da 20 fica mais difícil a cada onda." : ok ? "" : " Vença este capítulo na campanha pra liberar o modo infinito deste mapa."}</div>`;
       box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => {
         if (b.disabled) return;
         sel.modo = b.dataset.m; D().modo[m.id] = sel.modo;
@@ -704,6 +839,34 @@ var HIST = (() => {
     if (!m || !CAP[m.id]) return "";
     return `<span class="hiCap">CAP. ${CAP[m.id].n}${D().cap[m.id] ? " ✔" : ""}</span>`;
   }
+
+  // ---------- peças do criador de mapas (aba HISTÓRIA): marcam o lugar; na partida o desenho é o do capítulo ----------
+  const MARCA = { "hist-radio": "radio", "hist-antena": "antena", "hist-gerador": "gerador" };
+  try {
+    if (window.MAPA && MAPA.def && MAPA.CATS) {
+      MAPA.CATS.push(["historia", "HISTÓRIA"]);
+      const tag = (c, x, y, cor) => { P.r(c, x - 15, y + 3, 30, 3, cor); P.r(c, x - 1, y + 1, 2, 2, cor); };
+      MAPA.def("historia", "hist-radio", "Rádio do Marcos (história)", (c, R, x, y) => {
+        P.r(c, x - 18, y - 16, 36, 3, "#6b4426"); P.r(c, x - 16, y - 13, 2, 13, "#4a2e18"); P.r(c, x + 14, y - 13, 2, 13, "#4a2e18");
+        P.r(c, x - 12, y - 28, 24, 12, "#2a2e36"); P.r(c, x - 12, y - 28, 24, 1, "#4a5060");
+        P.r(c, x - 9, y - 25, 10, 6, "#1a3a24"); P.r(c, x + 4, y - 25, 3, 3, "#c8ccd4"); P.r(c, x + 4, y - 20, 3, 2, "#c8ccd4");
+        P.r(c, x + 8, y - 48, 1, 20, "#c8ccd4"); P.r(c, x + 7, y - 50, 3, 2, "#ff4a3a");
+        tag(c, x, y, "#7dff6a");
+      }, { marca: 1 });
+      MAPA.def("historia", "hist-antena", "Antena (história)", (c, R, x, y) => {
+        P.r(c, x - 1, y - 25, 2, 22, "#c8ccd4"); P.r(c, x, y - 25, 1, 22, "#ffffff");
+        P.r(c, x - 7, y - 21, 14, 1, "#9aa0aa"); P.r(c, x - 5, y - 15, 10, 1, "#9aa0aa"); P.r(c, x - 3, y - 9, 6, 1, "#9aa0aa");
+        P.r(c, x - 1, y - 28, 3, 3, "#ff4a3a"); P.r(c, x - 4, y - 3, 9, 3, "#3a3f48");
+        tag(c, x, y, "#7dff6a");
+      }, { marca: 1 });
+      MAPA.def("historia", "hist-gerador", "Gerador (história)", (c, R, x, y) => {
+        P.r(c, x - 16, y - 20, 32, 20, "#c8a020"); P.r(c, x - 16, y - 20, 32, 2, "#ffe070");
+        P.r(c, x - 12, y - 16, 12, 10, "#3a3a3a"); P.r(c, x + 4, y - 15, 8, 3, "#5a5a5a"); P.r(c, x + 4, y - 10, 8, 3, "#5a5a5a");
+        P.r(c, x - 18, y - 2, 36, 2, "#222");
+        tag(c, x, y, "#ffd84a");
+      }, { marca: 1 });
+    }
+  } catch (e) { console.warn("HIST criador", e); }
 
   return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, get h() { return h; }, get cena() { return CENA.on; },
     rede, salaPinta, go, sala, antesOn, get netRun() { return netRun; } };

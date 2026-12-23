@@ -49,10 +49,15 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   ok(await A.evaluate(() => S.buyPhase.active && S.buyPhase.t < 0.5), 'pausa do anfitrião parada esperando a antena');
   await vai(B, an.it[0][1] - 90, an.it[0][2]); await wait(1500); await foto(B, '3-antena');
   await vai(B, an.it[0][1], an.it[0][2]);
+  await B.waitForFunction(() => HIST.h.fase === 'entregaA', null, { timeout: 5000 }).catch(() => {});
+  const ea = await ambos(() => [HIST.h.fase, !!HIST.h.got.antena, S.buyPhase.active, $('hiObj').textContent]);
+  ok(ea[0][0] === 'entregaA' && ea[1][0] === 'entregaA' && !ea[0][1] && ea[0][2] && /RÁDIO/.test(ea[1][3]), 'convidado pegou a antena: os dois esperam levar ao rádio ' + JSON.stringify(ea));
+  await foto(B, '3b-leva-antena');
+  await B.evaluate(() => { const R = HIST.h.L.radio, q = S.player; q.x = R.x; q.y = q.gy = R.y; q.vx = q.vy = 0; q.onGround = true; });
   await A.waitForFunction(() => HIST.h.got.antena, null, { timeout: 5000 }).catch(() => {});
   await wait(1500);
   const r8 = await ambos(() => [S.round, !!HIST.h.got.antena, S.buyPhase.active]);
-  ok(r8[0][1] && r8[1][1] && r8[0][0] === 8 && r8[1][0] === 8, 'convidado pegou a antena: os dois na onda 8 ' + JSON.stringify(r8));
+  ok(r8[0][1] && r8[1][1] && r8[0][0] === 8 && r8[1][0] === 8, 'convidado entregou a antena no rádio: os dois na onda 8 ' + JSON.stringify(r8));
   // ---------- chave e gerador ----------
   await limpa();
   await A.waitForFunction(() => S.buyPhase.active, null, { timeout: 10000 }).catch(() => {});
@@ -76,11 +81,20 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
   ok(hpB === 1300, 'vida do gerador chega no convidado (1600 - 300 = ' + hpB + ')');
   await vai(B, gx[0] - 140, gx[1]); await wait(1000); await foto(B, '4-gerador');
   await A.evaluate(() => { HIST.h.gen.hp = 1600; }); await limpa();
-  await A.waitForFunction(() => S.buyPhase.active && HIST.h.got.bateria, null, { timeout: 10000 }).catch(() => {});
+  await A.waitForFunction(() => S.buyPhase.active && HIST.h.fase === 'bateria', null, { timeout: 10000 }).catch(() => {});
+  await B.waitForFunction(() => HIST.h.itens.some((o) => o.k === 'bateria'), null, { timeout: 5000 }).catch(() => {});
+  const bt = await B.evaluate(() => { const o = HIST.h.itens.find((q) => q.k === 'bateria'); return o ? [o.x, o.y, HIST.h.fase] : null; });
+  ok(bt && bt[2] === 'bateria', 'bateria aparece no gerador para o convidado ' + JSON.stringify(bt));
+  if (bt) await vai(B, bt[0], bt[1]);
+  await B.waitForFunction(() => HIST.h.fase === 'entregaB', null, { timeout: 5000 }).catch(() => {});
+  await foto(B, '4b-leva-bateria');
+  await B.evaluate(() => { const R = HIST.h.L.radio, q = S.player; q.x = R.x; q.y = q.gy = R.y; q.vx = q.vy = 0; q.onGround = true; });
+  await A.waitForFunction(() => HIST.h.got.bateria, null, { timeout: 5000 }).catch(() => {});
   await B.waitForFunction(() => HIST.h.got.bateria, null, { timeout: 5000 }).catch(() => {});
   ok(await B.evaluate(() => !!HIST.h.got.bateria && HIST.h.fase === 'ondas'), 'gerador aguentou: bateria nos dois');
   // ---------- técnico, placa, rádio ----------
-  await A.evaluate(() => skipPause()); await B.evaluate(() => skipPause());
+  await wait(1500);
+  await A.evaluate(() => { if (S.buyPhase.active) skipPause(); }); await B.evaluate(() => { if (S.buyPhase.active) skipPause(); });
   await A.waitForFunction(() => S.round === 15, null, { timeout: 8000 }).catch(() => {});
   await A.waitForFunction(() => HIST.h.tec, null, { timeout: 20000 }).catch(() => {});
   await B.waitForFunction(() => HIST.h.tec && HIST.h.tec.state !== 'dead', null, { timeout: 5000 }).catch(() => {});
