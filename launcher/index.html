@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quebrada Z · Launcher</title>
+<link rel="icon" href="../icons/icon-192.png">
+<!-- Quebrada Z. Todos os direitos reservados.
+     Launcher do app de computador (pasta desktop/). Fica no mesmo endereço do jogo para dividir a conta
+     (localStorage "qz_auth") e o service worker com ele. Novidades em launcher/news.json. -->
+<style>
+@font-face{font-family:'Pixelzone';size-adjust:150%;src:url(../media/a/999f05c7bd7b.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Yoster';src:url(../media/a/5cbab352c5f5.ttf) format('truetype');font-display:swap}
+:root{--u:1px;--noite:#0d0b14;--papel:#f3ead8;--lilas:#a59fb4;--verm:#e0322b;--sangue:#8e1611;--ouro:#ffc93c;--verde:#7dff6a;--sh:calc(4*var(--u)) calc(4*var(--u)) 0 #000}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noite)}
+html,body{height:100%;overflow:hidden;color:var(--papel);font-family:'Pixelzone',system-ui,sans-serif;font-size:calc(15*var(--u));user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:calc(3*var(--u)) solid var(--ouro);outline-offset:calc(3*var(--u))}
+img{image-rendering:pixelated}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#0d0b14 url(img/favela-noite.webp) center/cover}
+#shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,11,20,.88) 0%,rgba(13,11,20,.55) 45%,rgba(13,11,20,.35) 100%),linear-gradient(0deg,rgba(13,11,20,.95) 0%,rgba(13,11,20,0) 38%);box-shadow:inset 0 0 calc(160*var(--u)) #000}
+#scan{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.5}
+main{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+
+/* topo */
+header{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(18*var(--u)) calc(34*var(--u)) 0}
+#logo{height:calc(150*var(--u));filter:drop-shadow(var(--sh))}
+.plate{background:rgba(20,17,30,.92);border:calc(2*var(--u)) solid #2a2536;box-shadow:var(--sh);position:relative}
+.plate::before{content:"";position:absolute;top:calc(-9*var(--u));left:50%;width:calc(46*var(--u));height:calc(14*var(--u));transform:translateX(-50%) rotate(-2deg);background:rgba(214,200,160,.75)}
+#acct{display:flex;align-items:center;gap:calc(12*var(--u));padding:calc(12*var(--u)) calc(16*var(--u));min-width:calc(290*var(--u));margin-top:calc(10*var(--u))}
+#acct .ph{width:calc(52*var(--u));height:calc(52*var(--u));border:calc(2*var(--u)) solid #000;background:#221d2e url(img/z.png) center/70% no-repeat;object-fit:cover;flex:none}
+#acct .who{flex:1;min-width:0}
+#acct .nm{font-family:'Yoster';font-size:calc(19*var(--u));color:var(--ouro);text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acct .sub{color:var(--lilas);font-size:calc(13*var(--u));margin-top:calc(3*var(--u))}
+.lnk{color:var(--lilas);font-size:calc(13*var(--u));text-decoration:underline;padding:calc(4*var(--u))}
+.lnk:hover{color:var(--papel)}
+
+/* botões no estilo do menu do jogo */
+.btn{font-family:'Yoster';letter-spacing:calc(1*var(--u));text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000;padding:calc(10*var(--u)) calc(18*var(--u));background:linear-gradient(#2c2639,#1b1725);border:calc(2*var(--u)) solid #000;box-shadow:var(--sh);transition:transform .06s}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:translate(calc(2*var(--u)),calc(2*var(--u)));box-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000}
+.btn.red{background:linear-gradient(#f0463c 0%,#e0322b 48%,#b8201b 52%,#a51b16 100%);border-color:#000}
+.btn.gold{background:linear-gradient(#ffd864,#e8a91f);color:#1a1208;text-shadow:none}
+
+/* novidades */
+#news{min-width:0;padding:calc(12*var(--u)) calc(34*var(--u)) calc(14*var(--u));display:flex;flex-direction:column;min-height:0}
+#news h2{font-family:'Yoster';font-size:calc(22*var(--u));letter-spacing:calc(2*var(--u));text-shadow:calc(3*var(--u)) calc(3*var(--u)) 0 #000;margin-bottom:calc(14*var(--u));display:flex;align-items:center;gap:calc(10*var(--u))}
+#news h2 i{display:inline-block;width:calc(14*var(--u));height:calc(14*var(--u));background:var(--verm);box-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000}
+#rail{display:flex;gap:calc(18*var(--u));overflow-x:auto;overflow-y:hidden;padding:calc(6*var(--u)) calc(6*var(--u)) calc(14*var(--u));scroll-snap-type:x mandatory;flex:1;min-height:0;align-items:stretch}
+#rail::-webkit-scrollbar{height:calc(8*var(--u))}
+#rail::-webkit-scrollbar-thumb{background:#3a3349}
+.card{scroll-snap-align:start;flex:0 0 calc(250*var(--u));display:flex;flex-direction:column;background:rgba(20,17,30,.94);border:calc(2*var(--u)) solid #000;box-shadow:var(--sh);max-height:calc(330*var(--u))}
+.card.big{flex-basis:calc(480*var(--u))}
+.card .im{height:calc(130*var(--u));background:#221d2e center/cover;border-bottom:calc(2*var(--u)) solid #000;position:relative;flex:none}
+.card.big .im{height:calc(190*var(--u))}
+.card .tg{position:absolute;left:calc(10*var(--u));top:calc(10*var(--u));background:var(--verm);font-family:'Yoster';font-size:calc(12*var(--u));padding:calc(3*var(--u)) calc(8*var(--u));box-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000;text-shadow:calc(1*var(--u)) calc(1*var(--u)) 0 #000}
+.card .bd{padding:calc(12*var(--u)) calc(14*var(--u));overflow:hidden;display:flex;flex-direction:column;gap:calc(6*var(--u))}
+.card .dt{color:var(--lilas);font-size:calc(12*var(--u))}
+.card .tt{font-family:'Yoster';font-size:calc(16*var(--u));color:var(--ouro);text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000;line-height:1.25}
+.card.big .tt{font-size:calc(21*var(--u))}
+.card .tx{font-size:calc(14*var(--u));line-height:1.35;color:#ded6c6}
+.card[data-link]{cursor:pointer}
+
+/* barra de baixo (estilo launcher) */
+footer{background:linear-gradient(#17131f,#0d0b14);border-top:calc(3*var(--u)) solid #000;box-shadow:0 calc(-2*var(--u)) 0 #2a2536 inset;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(20*var(--u));padding:calc(14*var(--u)) calc(34*var(--u))}
+.st{display:flex;flex-direction:column;gap:calc(6*var(--u));font-size:calc(14*var(--u))}
+.st b{margin-right:calc(6*var(--u));font-family:'Yoster';font-weight:normal;color:var(--papel)}
+.st .ok{color:var(--verde)}.st .wait{color:var(--ouro)}.st .err{color:#ff7a6a}
+.dot{display:inline-block;width:calc(9*var(--u));height:calc(9*var(--u));margin-right:calc(6*var(--u));background:currentColor;box-shadow:calc(1*var(--u)) calc(1*var(--u)) 0 #000}
+#play{position:relative;min-width:calc(320*var(--u));font-size:calc(36*var(--u));padding:calc(14*var(--u)) calc(40*var(--u));letter-spacing:calc(3*var(--u));text-shadow:calc(3*var(--u)) calc(3*var(--u)) 0 #000;box-shadow:calc(6*var(--u)) calc(6*var(--u)) 0 #000}
+#play::after{content:"";position:absolute;inset:calc(5*var(--u));border:calc(2*var(--u)) dotted rgba(255,255,255,.35);pointer-events:none}
+#play[disabled]{filter:grayscale(.6) brightness(.8);cursor:wait}
+#play small{display:block;font-size:calc(13*var(--u));letter-spacing:calc(1*var(--u));margin-top:calc(2*var(--u));text-shadow:calc(1*var(--u)) calc(1*var(--u)) 0 #000}
+#bar{position:absolute;left:calc(8*var(--u));right:calc(8*var(--u));bottom:calc(-14*var(--u));height:calc(8*var(--u));background:#000;border:calc(1*var(--u)) solid #000;display:none}
+#bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--verde) 0 calc(8*var(--u)),#4fc044 calc(8*var(--u)) calc(10*var(--u)));transition:width .2s}
+.side{display:flex;justify-content:flex-end;align-items:center;gap:calc(14*var(--u))}
+.chk{display:flex;align-items:center;gap:calc(8*var(--u));font-size:calc(14*var(--u));color:var(--lilas);cursor:pointer}
+.chk input{width:calc(18*var(--u));height:calc(18*var(--u));accent-color:var(--verm);cursor:pointer}
+
+/* faixa de atualização (fita amarela) */
+#upd{position:fixed;left:50%;bottom:calc(118*var(--u));transform:translateX(-50%) rotate(-.6deg);display:none;align-items:center;gap:calc(14*var(--u));max-width:calc(900*var(--u));padding:calc(10*var(--u)) calc(18*var(--u));background:repeating-linear-gradient(135deg,#ffc93c 0 calc(18*var(--u)),#f0b52a calc(18*var(--u)) calc(36*var(--u)));color:#1a1208;border:calc(2*var(--u)) solid #000;box-shadow:var(--sh);font-size:calc(15*var(--u))}
+#upd b{font-family:'Yoster';font-weight:normal;white-space:nowrap}
+#upd span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#upd .btn{font-size:calc(14*var(--u));padding:calc(7*var(--u)) calc(12*var(--u));white-space:nowrap;color:var(--papel)}
+#toast{position:fixed;top:calc(20*var(--u));left:50%;transform:translateX(-50%);background:#1b1725;border:calc(2*var(--u)) solid #000;box-shadow:var(--sh);padding:calc(10*var(--u)) calc(18*var(--u));display:none;font-size:calc(15*var(--u))}
+/* botões do topo e gaveta de AJUSTES / ADMIN */
+.topR{display:flex;flex-direction:column;align-items:flex-end;gap:calc(14*var(--u))}
+.tabs{display:flex;gap:calc(10*var(--u))}
+.tabs .btn{font-size:calc(14*var(--u));padding:calc(8*var(--u)) calc(14*var(--u))}
+.btn.adm{background:linear-gradient(#5a3aa0,#3b2470)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:calc(520*var(--u));max-width:100vw;background:rgba(16,13,24,.98);border-left:calc(3*var(--u)) solid #000;box-shadow:calc(-6*var(--u)) 0 0 rgba(0,0,0,.6);transform:translateX(105%);transition:transform .18s ease-out;display:flex;flex-direction:column;z-index:5}
+#drawer.on{transform:none}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:4}
+#veil.on{display:block}
+#drawer .hd{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(16*var(--u)) calc(20*var(--u));border-bottom:calc(2*var(--u)) solid #2a2536}
+#drawer .hd b{font-family:'Yoster';font-weight:normal;font-size:calc(22*var(--u));letter-spacing:calc(2*var(--u));text-shadow:calc(3*var(--u)) calc(3*var(--u)) 0 #000;flex:1}
+#drawer .hd .x{font-size:calc(22*var(--u));padding:calc(4*var(--u)) calc(10*var(--u))}
+#dTabs{display:flex;gap:calc(6*var(--u));padding:calc(12*var(--u)) calc(20*var(--u)) 0}
+#dTabs button{font-family:'Yoster';font-size:calc(13*var(--u));padding:calc(7*var(--u)) calc(12*var(--u));background:#221d2e;border:calc(2*var(--u)) solid #000;color:var(--lilas)}
+#dTabs button.on{background:var(--verm);color:var(--papel);text-shadow:calc(1*var(--u)) calc(1*var(--u)) 0 #000}
+#dBody{flex:1;overflow-y:auto;padding:calc(14*var(--u)) calc(20*var(--u)) calc(24*var(--u))}
+.sec{margin-bottom:calc(20*var(--u))}
+.sec h3{font-family:'Yoster';font-weight:normal;font-size:calc(15*var(--u));color:var(--ouro);text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000;margin-bottom:calc(8*var(--u));letter-spacing:calc(1*var(--u))}
+.row{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(8*var(--u)) 0;border-bottom:calc(1*var(--u)) dashed #2a2536;font-size:calc(14*var(--u))}
+.row .l{flex:1;min-width:0}
+.row .l small{display:block;color:var(--lilas);font-size:calc(12*var(--u));margin-top:calc(2*var(--u));word-break:break-all}
+.row .btn{font-size:calc(12*var(--u));padding:calc(6*var(--u)) calc(10*var(--u));white-space:nowrap}
+.sw{appearance:none;-webkit-appearance:none;width:calc(44*var(--u));height:calc(22*var(--u));background:#2a2536;border:calc(2*var(--u)) solid #000;position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:calc(2*var(--u));left:calc(2*var(--u));width:calc(14*var(--u));height:calc(14*var(--u));background:var(--lilas);transition:left .12s}
+.sw:checked{background:#2f7a2a}.sw:checked::after{left:calc(24*var(--u));background:var(--verde)}
+.sw:disabled{opacity:.4;cursor:default}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(8*var(--u))}
+.kpi{background:#1b1725;border:calc(2*var(--u)) solid #000;padding:calc(10*var(--u));box-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000}
+.kpi b{display:block;font-family:'Yoster';font-weight:normal;font-size:calc(20*var(--u));color:var(--papel);text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #000}
+.kpi span{font-size:calc(11*var(--u));color:var(--lilas)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:calc(10*var(--u))}
+.tools .btn{font-size:calc(13*var(--u));padding:calc(12*var(--u)) calc(10*var(--u));text-align:left}
+.tools .btn small{display:block;font-family:'Pixelzone';font-size:calc(11*var(--u));color:var(--lilas);text-shadow:none;margin-top:calc(3*var(--u));letter-spacing:0}
+.note{color:var(--lilas);font-size:calc(12*var(--u));line-height:1.4;margin-top:calc(6*var(--u))}
+</style>
+</head>
+<body>
+<video id="bg" autoplay muted loop playsinline preload="auto" poster="img/favela-noite.webp">
+  <source src="../media/menu/menu-fundo.webm" type="video/webm">
+  <source src="../media/menu/menu-fundo.mp4" type="video/mp4">
+</video>
+<div id="shade"></div><div id="scan"></div>
+<main>
+  <header>
+    <img id="logo" src="img/logo.png" alt="Quebrada Z">
+    <div class="topR">
+    <div id="acct" class="plate">
+      <img class="ph" id="aPh" alt="">
+      <div class="who"><div class="nm" id="aNm">...</div><div class="sub" id="aSub"></div></div>
+      <button class="btn red" id="bLogin" hidden>ENTRAR COM GOOGLE</button>
+      <button class="lnk" id="bLogout" hidden>sair</button>
+    </div>
+    <div class="tabs">
+      <button class="btn adm" id="bAdmin" hidden>PAINEL ADMIN</button>
+      <button class="btn" id="bSet">AJUSTES</button>
+    </div>
+    </div>
+  </header>
+  <section id="news">
+    <h2><i></i>NOVIDADES</h2>
+    <div id="rail"></div>
+  </section>
+  <footer>
+    <div class="st">
+      <div><b>JOGO</b> <span id="sGame" class="wait"><i class="dot"></i>conferindo...</span></div>
+      <div><b>LAUNCHER</b> <span id="sApp" class="wait"><i class="dot"></i>conferindo...</span></div>
+    </div>
+    <button class="btn red" id="play">JOGAR<small id="playSub"></small><span id="bar"><i></i></span></button>
+    <div class="side">
+      <label class="chk"><input type="checkbox" id="fs" checked> Jogo em tela cheia</label>
+    </div>
+  </footer>
+</main>
+<div id="upd"><b id="uT"></b><span id="uX"></span><button class="btn red" id="uB" hidden></button></div>
+<div id="toast"></div>
+<div id="veil"></div>
+<aside id="drawer" aria-hidden="true">
+  <div class="hd"><b id="dTitle">AJUSTES</b><button class="btn x" id="dClose" aria-label="Fechar">✕</button></div>
+  <div id="dTabs"></div>
+  <div id="dBody"></div>
+</aside>
+<script src="launcher.js"></script>
+</body>
+</html>
