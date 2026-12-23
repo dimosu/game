@@ -27,7 +27,7 @@
 
 ### v29.73 — 2026-12-23 — ESTÚDIO DE ARMAS com animação, ghost e camadas mais completas
 - Quem: dono (thread "Criar estúdio de armas e skins")
-- Status: ABERTO (PR #NUM, branch claude/project-thread-u4cv1r), esperando ok do dono
+- Status: ABERTO (PR #105, branch claude/project-thread-u4cv1r), esperando ok do dono
 - O que mudou: no ESTÚDIO DE ARMAS (só admin, como antes): linha do tempo com até 12 quadros (copiar, vazio, mover, apagar, duração de cada um, velocidade, TOCAR); GHOST dos quadros vizinhos (vermelho = antes, azul = depois, atrás ou na frente) e da arma original; 5 animações prontas (brilho que passa, arco-íris, pulsar, faíscas, energia correndo), no desenho todo ou só na seleção; abrir e baixar folha de quadros em PNG; elipse e pontilhado; camada com TRANCAR, FORÇA e IGUAL EM TODOS os quadros. A animação toca sempre, vai e volta, só quando atira (ou golpeia) ou acompanha a recarga.
 - **Vale para todos os jogadores:** skin e arma nova publicadas com animação aparecem se mexendo na mão, no chão, na loja, no ARMÁRIO e na tela do parceiro online. Nada muda nas armas e skins que já existem.
 - Arquivos principais: tools/patches/v29.73-arma-animada.js + tools/patches/v29.73-arma-animada/ (nucleo.js, tela.js, estudio.css no lugar dos da v29.68; extras.json continua lá); QA tools/qa/arma-animada.js <saida> [--celular] e tools/qa/multi.js --so-armas; SQL testado em tests/integration/estudio-armas/run.sh; prints production/qa/evidence/arma-animada-v29.73/
