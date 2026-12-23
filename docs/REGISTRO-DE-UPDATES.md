@@ -27,7 +27,7 @@
 
 ### v30.01 — 2026-12-23 — criador de mapas: todo cômodo muda de tamanho e tudo no cenário é solto
 - Quem: dono (thread "Criar editor de mapas do zero")
-- Status: ABERTO (PR #130, branch claude/project-thread-5sib10), esperando ok do dono
+- Status: NO AR (PR #130, 23/12), publicado com ok do dono
 - O que mudou: no CRIADOR DE MAPAS (só quem tem acesso): 1) os 43 cômodos prontos (lava-rápido, quadra, laje, hotel, Lapa...) abrem com tudo solto: carro na ducha, carro parado, placa, janela, poste, casa, muro, grade, lâmpada, andar e escada viraram 889 peças que dá para mover, apagar, esticar, pintar e copiar. Mapa antigo já guardado é convertido ao abrir, com a mesma cara. 2) todo cômodo aumenta e diminui, pela alça amarela na beira ou em CÔMODO > Largura. Aumentando, a parede e o chão continuam e as peças ficam onde estão (ou se espalham, no botão "Espalhar as peças junto"); diminuindo, as peças se juntam para caber, sem sumir. 3) Parede e Chão ganham a opção "Original"; andar, escada e plataforma ganham "Sem desenho: só o lugar de pisar".
 - **Para quem joga nada muda:** os 7 mapas da campanha têm o mesmo desenho, pixel a pixel, e os mesmos lugares de missão.
 - Online: o mapa já vai inteiro pela rede; o convidado recebe o cômodo com o tamanho e as peças novas (checagem nova em tools/qa/multi.js --criador). Convidado com versão antiga não vê as peças novas.
