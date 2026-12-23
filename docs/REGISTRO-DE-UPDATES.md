@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.91 — 2026-12-23 — botão de fechar o jogo no app de PC
+- Quem: dono (thread "Criar launcher do jogo para PC")
+- Status: NO AR (PR #117, 23/12), publicado com ok do dono
+- O que mudou: no app de PC o jogo abre em tela cheia e não tinha como sair. Agora o menu tem SAIR DO JOGO (do lado de AJUSTES), a tela de ENTRAR COM GOOGLE também, e a pausa tem FECHAR JOGO (o SAIR de lá continua só saindo da partida). Fechar volta para o launcher, ou fecha o app se o jogador marcou isso nos AJUSTES do launcher. No navegador e no celular nada muda.
+- Online: nada vai pela rede; fechar no meio da sala é o mesmo que fechar a janela.
+- Arquivos principais: tools/patches/v29.89-sair-pc.js + tools/patches/v29.89-sair-pc/sair.js (window.QZ_SAIR); QA tools/qa/sair-pc.js <saida>; prints production/qa/evidence/sair-pc-v29.89/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.91, CACHE qz-v29.91 (feita como v29.89 e renumerada: a 29.89 é da thread "Corrigir zumbis sumindo no online" e a 29.90 entrou antes; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do v29.90-chefe-parede.js (`node tools/patches/v29.89-sair-pc.js index.html 29.91`). Detecta o app por window.qzDesktop ou "Electron/" no navegador; funciona com o app 1.0 e 1.1 sem instalador novo (usa window.close(), e o app devolve o launcher quando a janela do jogo fecha). Conferido no Electron de verdade (o launcher volta) e com tools/qa/multi.js (só os 2 erros de página "reading 'items'" que já existem na main).
+
 ### v29.90 — 2026-12-23 — chefes e Ralph não ficam mais presos na parede
 - Quem: dono (thread "Corrigir chefes presos na parede")
 - Status: NO AR (PR #116, 23/12), publicado com ok do dono
