@@ -140,7 +140,8 @@ function newWindow(opts) {
 
 // ---------------------------------------------------------------- launcher
 function createLauncher() {
-  launcher = newWindow({ width: 1280, height: 720, minWidth: 960, minHeight: 540, title: 'Quebrada Z · Launcher' });
+  // o launcher é sempre janela (o jogo é que vai para tela cheia, se marcado)
+  launcher = newWindow({ width: 1280, height: 720, minWidth: 960, minHeight: 540, fullscreen: false, center: true, title: 'Quebrada Z · Launcher' });
   launcher.once('ready-to-show', () => launcher.show());
   guard(launcher, LAUNCHER);
   launcher.on('close', () => { if (alive(game)) { quitting = true; game.close(); } });
@@ -153,7 +154,7 @@ function createLauncher() {
 const OPENS = { mapas: '?mapas', estudio: '?estudio' };
 function openGame(o) {
   const url = GAME + ((o && OPENS[o.open]) || '');
-  if (alive(game)) { front(game); if (o && OPENS[o.open]) game.loadURL(url); return; }
+  if (alive(game)) { if (o && o.fullscreen) game.setFullScreen(true); front(game); if (o && OPENS[o.open]) game.loadURL(url); return; }
   game = newWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 450 });
   game.once('ready-to-show', () => {
     game.maximize();
@@ -165,6 +166,7 @@ function openGame(o) {
   game.on('closed', () => {
     game = null;
     if (quitting || !alive(launcher) || getConf().closeOnPlay) return app.quit();
+    if (launcher.isFullScreen()) launcher.setFullScreen(false);
     front(launcher);
     launcher.webContents.send('qz:refresh');
     if (lastUpd) launcher.webContents.send('qz:update', lastUpd);

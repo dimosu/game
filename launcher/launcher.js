@@ -370,7 +370,7 @@
   }
 
   // ---------------------------------------------------------------- jogar
-  $("fs").checked = localStorage.getItem("qz_launcher_fs") === "1";
+  $("fs").checked = localStorage.getItem("qz_launcher_fs") !== "0"; // tela cheia no jogo vem ligada
   $("fs").onchange = () => localStorage.setItem("qz_launcher_fs", $("fs").checked ? "1" : "0");
   $("play").onclick = () => { if (!S.busy) D.play({ fullscreen: $("fs").checked }); };
   addEventListener("keydown", (e) => { if (e.key === "Enter" && document.activeElement === document.body) $("play").click(); });
