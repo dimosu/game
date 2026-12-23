@@ -1,0 +1,40 @@
+{
+  "_como_editar": "Novidades do launcher do PC. A primeira da lista aparece em destaque. Campos: data (AAAA-MM-DD), tag, titulo, texto, imagem (pasta launcher/img/ ou endereço completo), link (opcional). Merge na main = publicado.",
+  "noticias": [
+    {
+      "data": "2026-12-13",
+      "tag": "NOVO",
+      "titulo": "Quebrada Z agora tem launcher no PC",
+      "texto": "Jogue direto do computador, sem abrir o navegador. O launcher avisa e baixa as atualizações antes de você entrar, e o login fica salvo aqui.",
+      "imagem": "img/favela-noite.webp"
+    },
+    {
+      "data": "2026-12-13",
+      "tag": "ESTÚDIO",
+      "titulo": "Acessórios novos feitos na quebrada",
+      "texto": "O estúdio de pixel chegou: chapéus, óculos, mochilas e estampas novos aparecem na loja e no vestiário.",
+      "imagem": "img/baile-noite.webp"
+    },
+    {
+      "data": "2026-12-11",
+      "tag": "ONLINE",
+      "titulo": "Online mais liso",
+      "texto": "Zumbis sem tranco, esquiva e chute dos parceiros aparecendo pra todo mundo, chute que empurra e ping em cima de cada jogador.",
+      "imagem": "img/lapa-noite.webp"
+    },
+    {
+      "data": "2026-12-10",
+      "tag": "CLIMA",
+      "titulo": "Chuva, areia e música por período",
+      "texto": "Cada rodada tem clima vivo. A trilha muda de dia, de tarde e de noite.",
+      "imagem": "img/praia-dia.webp"
+    },
+    {
+      "data": "2026-12-10",
+      "tag": "DESAFIO",
+      "titulo": "Desafio do dia e recompensa diária",
+      "texto": "Entre todo dia pra manter a sequência e encare o desafio do dia valendo lugar no painel.",
+      "imagem": "img/quadra-tarde.webp"
+    }
+  ]
+}
