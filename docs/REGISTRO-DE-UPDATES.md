@@ -27,7 +27,7 @@
 
 ### v29.84 — 2026-12-23 — TÉRMICA explode e espalha fogo; MOLOTOV quebra no zumbi e na parede
 - Quem: dono (thread "Adicionar granadas novas e skins")
-- Status: ABERTO (PR #NN, branch claude/project-thread-pmyflj), esperando ok do dono
+- Status: ABERTO (PR #112, branch claude/project-thread-pmyflj), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** 1) TÉRMICA: gruda no zumbi, na parede ou no chão, solta faísca branca por 0,6 s, explode (300 de dano) e joga 8 brasas que espalham fogo pelo chão por 7 s. Zumbi que encosta no fogo dela continua queimando uns 4 s depois de sair (180 por segundo). Antes só grudava e queimava num ponto. Preço igual (R$ 1.500). 2) MOLOTOV: quebra também no zumbi e na parede (antes atravessava o zumbi e quicava na parede). 3) Fogo no chão não passa mais para o outro lado de parede ou porta fechada (vale também para galão e tambor). ABACAXI, QUICANTE e CACHO foram conferidos e não mudaram.
 - Online: o parceiro vê a térmica grudar, explodir, as mesmas poças no mesmo lugar e o zumbi em chamas; o dano conta uma vez só.
 - Arquivos principais: tools/patches/v29.84-termica.js; QA tools/qa/granadas.js [--so=pc|celular] (parede e andar de cima novos) e tools/qa/granadas-multi.js [--relay]; prints production/qa/evidence/granadas-v29.84/
