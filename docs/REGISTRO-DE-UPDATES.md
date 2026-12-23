@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
+- Quem: dono (thread "Corrigir zumbis sumindo no online")
+- Status: ABERTO (PR #NUM, branch claude/project-thread-71tbpc), esperando ok do dono
+- O que mudou: **vale para todas as partidas online:** com os jogadores longe um do outro, os zumbis perto dos amigos sumiam e voltavam perto do anfitrião, e quase toda a horda nascia perto dele (90% no teste). Agora os zumbis se dividem por pessoa (2 separados = metade para cada; 1 sozinho e 2 juntos = um terço e dois terços), zumbi que está na tela de alguém nunca é reposicionado, e o que se perde fora da tela de todos volta perto de quem ele caça. O total de zumbis da onda não muda. Sozinho e com bots nada muda.
+- Arquivos principais: tools/patches/v29.92-horda-dividida.js (módulo TROPA); QA `tools/qa/multi.js <saida> --longe [--three]` (--three também é novo no multi.js); prints production/qa/evidence/horda-dividida-v29.92/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.92, CACHE qz-v29.92 (29.91 é o PR #117)
+- Pendências / cuidados: roda depois do patch da v29.90. Quem criar regra nova de nascer ou tirar zumbi deve usar TROPA.foco() (quem recebe) e telaDeAlguem(x, y) (alguém está vendo?), não S.player e onScreen. A mensagem "P" do convidado leva "v" = [câmera, largura da tela]; com convidado em versão antiga vale uma tela em volta dele. ZDYN ganhou "bar" no fim da lista: campo novo ali vai sempre no fim (e cabe só mais um, a máscara tem 32 bits). O chefe continua nascendo perto do anfitrião. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em aparelhos de verdade.
+
 ### v29.90 — 2026-12-23 — chefes e Ralph não ficam mais presos na parede
 - Quem: dono (thread "Corrigir chefes presos na parede")
 - Status: NO AR (PR #116, 23/12), publicado com ok do dono
