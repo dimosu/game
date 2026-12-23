@@ -11,6 +11,7 @@ ap.add_argument("--passos", type=int, default=80)
 ap.add_argument("--sampler", default="euler")
 ap.add_argument("--sched", default="simple")
 ap.add_argument("--cfg", type=float, default=5.0)
+ap.add_argument("--db", type=int, default=-12)  # abaixa antes de salvar: o FLAC corta o que passa do máximo, e tiro/pancada passa
 ap.add_argument("--lote", type=int, default=4)
 ap.add_argument("--ckpt", default="stable_audio_3_medium_base.safetensors")
 ap.add_argument("--t5", default="t5gemma_b_b_ul2.safetensors")
@@ -35,7 +36,8 @@ def grafo(s, seed, lote):
         "6": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": ["3", 0], "negative": ["4", 0], "latent_image": ["5", 0],
               "seed": seed, "steps": a.passos, "cfg": a.cfg, "sampler_name": a.sampler, "scheduler": a.sched, "denoise": 1.0}},
         "7": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["6", 0], "vae": ["1", 2]}},
-        "8": {"class_type": "SaveAudio", "inputs": {"audio": ["7", 0], "filename_prefix": "qz_som/" + s["key"]}},
+        "9": {"class_type": "AudioAdjustVolume", "inputs": {"audio": ["7", 0], "volume": a.db}},
+        "8": {"class_type": "SaveAudio", "inputs": {"audio": ["9", 0], "filename_prefix": "qz_som/" + s["key"]}},
     }
 
 lista = json.load(open(a.lista, encoding="utf-8"))
