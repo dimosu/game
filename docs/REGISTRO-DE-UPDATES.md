@@ -27,7 +27,7 @@
 
 ### v29.93 — 2026-12-23 — mesa de upgrade nunca na frente de saída de zumbi, perk ou outra coisa de usar
 - Quem: dono (thread "Separar mesa de upgrade da loja")
-- Status: ABERTO (PR #NN, branch claude/project-thread-413kvs), esperando ok do dono
+- Status: ABERTO (PR #120, branch claude/project-thread-413kvs), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** a MESA DE UPGRADE não aparece mais na frente de saída de zumbi, perk, geladeira, arma da parede, loja, porta, interruptor, rádio, antena ou gerador, e o botão de usar dela não se cruza com o de nenhum deles. Na v29.86 ela ignorava as passagens de beco: em LAJE, CRISTO, COPA e LAPA caía na frente de uma em 37% a 65% dos sorteios.
 - Criador de mapas: mesa marcada em cima de uma dessas coisas avisa na conferência, e na partida o jogo sorteia outro lugar para ela.
 - Online: nada novo na rede; os dois continuam vendo a mesa no mesmo lugar.
