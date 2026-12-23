@@ -284,6 +284,58 @@ const ok = (c, t) => { console.log((c ? 'ok  ' : 'FALHOU ') + t); if (!c) falhas
     ok(r[0] === undefined && r[1] === 3 && r[3] === undefined && r[4] === undefined && r[6][0].t === 'interruptor' && !r[6][1].anim && !r[6][1].mec && !r[6][2].mec, 'campos estragados são limpos ' + JSON.stringify(r).slice(0, 260));
     await abre(j); await aba('MAPA'); await p.waitForTimeout(300); await foto('33-clima-editor');
   };
+  // v29.74: criador sem música, cor em toda peça, grafites e peças novas
+  const CORB = (q, k) => p.evaluate(([q, k]) => { const c = [...document.querySelectorAll('#mzProp .mzCampo')].find((d) => d.firstChild.textContent.trim().toLowerCase() === q.toLowerCase()); if (!c) return 'sem campo ' + q; const b = [...c.querySelectorAll('.mzCor')].find((b) => k ? b.title === k : b.textContent === 'ORIGINAL'); b.click(); return 1; }, [q, k]);
+  PARTES.musica = async () => {
+    const pede = () => p.evaluate(async () => { const o = SFX.mus; let v = 'nada'; SFX.mus = function (k) { v = k; return o.apply(SFX, arguments); }; await new Promise((r) => setTimeout(r, 1300)); SFX.mus = o; return v; });
+    await abre(base([])); ok(await pede() === null, 'tela do criador não toca música');
+    await joga(base([])); ok(await pede() === null, 'partida de teste não toca música');
+    await volta(); await p.evaluate(() => MAPA.editor.fecha && MAPA.editor.fecha()); await p.waitForTimeout(300);
+    const m = await pede(); ok(m === 'amb', 'menu do jogo segue com a música dele: ' + m);
+  };
+  PARTES.cores = async () => {
+    const r = await p.evaluate(async () => {
+      while (!GRA.ok) await new Promise((f) => setTimeout(f, 50));
+      const px = (o) => { const f = MAPA.figObj(MAPA.limpaItem(o, 4000)); return f.c.toDataURL(); }, mortas = [], instavel = [], sem = []; let n = 0;
+      for (const D of Object.values(MAPA.O)) {
+        if (D.vivo) continue;
+        const o = { k: 'obj', t: D.id, x: 300, y: D.parede ? 200 : 322, s: 7 }, a = px(o), K = (D.cor ? ['cor'] : []).concat(MAPA.tingivel(D).filter((k) => k === 'c1')); n++;
+        if (!K.length && !D.brilho) sem.push(D.id);
+        for (const k of K) { const b = px(Object.assign({}, o, { [k]: '#2ab0a0' })), c = px(Object.assign({}, o, { [k]: '#f0a02a' })); if (b === a || c === a || b === c) mortas.push(D.id + '.' + k); }
+        if (px(o) !== a) instavel.push(D.id);
+      }
+      const l = MAPA.limpaItem({ k: 'obj', t: 'sofa', x: 100, y: 322, c1: 'red', c2: '#12345G' }, 900), l2 = MAPA.limpaItem({ k: 'obj', t: 'lousa', x: 100, y: 200, c1: '#ABCDEF', c2: '<b>' }, 900);
+      return { n, mortas, instavel, sem, l: [l.c1, l.c2, l2.c1, l2.c2] };
+    });
+    ok(!r.mortas.length, r.n + ' peças: toda cor escolhida muda o desenho ' + r.mortas); ok(!r.instavel.length, 'voltar para a cor original volta o desenho de antes ' + r.instavel); ok(!r.sem.length, 'nenhuma peça parada ficou sem cor ' + r.sem);
+    ok(JSON.stringify(r.l) === '[null,null,"#abcdef",null]', 'cor estragada no arquivo é jogada fora ' + JSON.stringify(r.l));
+    await abre(base([{ k: 'obj', t: 'casa-bloco', x: 560, y: 322 }, { k: 'obj', t: 'cadeira', x: 400, y: 322 }, { k: 'expl', t: 'barrel', x: 330, y: 322 }]));
+    const o = (i) => p.evaluate((i) => MAPA.editor.E.j.salas[0].itens[i], i);
+    await seleciona(3); await aba('PEÇA'); await CORB('Cor', '#ff3d8b'); await CORB('Cor do detalhe', '#2ab0a0'); let q = await o(3); ok((q.cor || q.c1) === '#ff3d8b' && q.c2 === '#2ab0a0', 'paleta pinta a casa ' + JSON.stringify(q)); await p.waitForTimeout(300); await foto('71-paleta-na-casa');
+    await CORB('Cor do detalhe', ''); q = await o(3); ok(!q.c2, 'ORIGINAL tira a cor do detalhe'); await p.evaluate(() => [...document.querySelectorAll('#mzProp button')].find((b) => b.textContent === 'SORTEAR CORES').click()); const q2 = await o(3); ok(q2.c2 && JSON.stringify(q2) !== JSON.stringify(q), 'SORTEAR CORES troca as cores');
+    await seleciona(4); await aba('PEÇA'); await CORB('Cor', '#7a3df0'); ok((await o(4)).cor === '#7a3df0', 'cadeira aceita roxo');
+  };
+  PARTES.grafites = async () => {
+    const G = ['gr-bolha', 'gr-bloco', 'gr-pincel', 'gr-gotico', 'gr-marcador'], L = G.map((t, i) => ({ k: 'obj', t, x: 160 + (i % 3) * 270, y: i < 3 ? 130 : 200, txt: ['QUEBRADA Z', 'ZONA NORTE', 'MORRO', 'FAVELA', 'É NÓIS'][i] })), F = ['zumbi', 'caveira', 'lata', 'boombox', 'coracao', 'gato', 'pombo', 'capivara'].map((t, i) => ({ k: 'obj', t: 'fig-' + t, x: 90 + i * 105, y: 220 })), M5 = ['zumbi', 'sol', 'baile', 'mar', 'fe'].map((t, i) => ({ k: 'obj', t: 'mural-' + t, x: 190 + i * 370, y: 150 }));
+    const lg = await p.evaluate(() => { const o = MAPA.limpaItem({ k: 'obj', t: 'gr-bolha', x: 900, y: 150, txt: 'WWWWWWWWWWWWWWWWWWWWWWWW' }, 4000), f = MAPA.figObj(o), g = GRA.escreve(o.txt, 'bolha', o.cor, o.cor2, o.s); return [f.w, g.width]; });
+    ok(lg[0] >= lg[1] - 60, 'palavra comprida não é cortada ' + lg);
+    for (const [n, I, w] of [['72-letras', L, 900], ['73-figuras', F, 900], ['74-murais', M5, 1950]]) { const j = base(I, {}, { w, geral: 0 }); await abre(j); await p.waitForTimeout(500); await foto(n + '-criador'); await joga(j); await parado(); await anda(w === 1950 ? 560 : 450); await p.waitForTimeout(700); await foto(n + '-jogo'); await volta(); }
+    // parede com grafite solto: igual no criador e na partida
+    const a = await p.evaluate(() => { const A = GRA.atlas(); return A.r.length; }); ok(a > 30, a + ' grafites prontos para as paredes');
+  };
+  PARTES.pecas74 = async () => {
+    const C = await p.evaluate(() => ['servico', 'musica', 'bairro', 'sobrev', 'natureza'].map((c) => [c, Object.values(MAPA.O).filter((D) => D.cat === c).map((D) => [D.id, MAPA.figObj(MAPA.limpaItem({ k: 'obj', t: D.id, x: 400, y: D.parede ? 180 : 322, s: 7 }, 4000)).w, D.parede ? 1 : 0])]));
+    for (const [c, L] of C) { let x = 90; const I = L.map(([t, w, pa]) => { const o = { k: 'obj', t, x: Math.round(x + w / 2), y: pa ? 150 : 322 }; x += w + 26; return o; }), w = Math.max(900, x + 60); await joga(base(I, {}, { w, fora: c === 'natureza' || c === 'servico' ? 1 : 0 })); await parado(); for (let k = 0, X = 340; X < w - 100; X += 620, k++) { await anda(X); await p.waitForTimeout(900); await foto('75-' + c + '-' + k); } const n = await p.evaluate(() => M().criador.salas[0].itens.filter((o) => o.k === 'obj').length); ok(n >= L.length, c + ': ' + L.length + ' peças no jogo'); await volta(); }
+    await abre(base([])); const T = await p.evaluate(async () => { const B = [...document.querySelectorAll('#mzAbas button')].map((b) => b.textContent); return B; }); console.log('    abas ' + T.join(' | '));
+  };
+  PARTES.militar = async () => {
+    const q = await p.evaluate(() => { const n = Object.values(MAPA.O).filter((D) => D.cat === 'militar'), dif = n.filter((D) => new Set(['a', 'b', 'c', 'd'].map((est) => MAPA.figObj(MAPA.limpaItem({ k: 'obj', t: D.id, x: 400, y: 322, s: 7, est: est === 'a' ? undefined : est }, 4000)).c.toDataURL())).size < 3).map((D) => D.id); return { n: n.length, dif, s: CEN.SETORES.filter((q) => /militar|PM|blindados/i.test(q.nome)).map((q) => { const s = q.sala(); return [q.nome, s.itens.filter((o) => o.k === 'loja').length, s.itens.filter((o) => o.k === 'perk').length, s.itens.filter((o) => o.k === 'saida').length]; }) }; });
+    ok(q.n === 27 && !q.dif.length, q.n + ' peças militares, com os estados diferentes ' + q.dif); ok(q.s.length === 3 && q.s.every((s) => s[1] === 1 && s[2] === 3 && s[3] === 2), 'três cômodos prontos ' + JSON.stringify(q.s));
+    const mapa = await p.evaluate(() => MAPA.limpa({ qzmapa: 2, id: 'mmilit', nome: 'BASE', visual: 'adega', periodo: 'tarde', inicio: 0, salas: CEN.SETORES.filter((q) => /militar|PM|blindados/i.test(q.nome)).map((q) => q.sala()), portas: [{ tipo: 'gate' }, { tipo: 'gate' }] })), av = await p.evaluate((j) => MAPA.confere(j).filter((a) => a.n === 'erro' || a.n === 'falta' || a.nivel === 'erro' || a.nivel === 'falta').map((a) => JSON.stringify(a)), mapa);
+    ok(!av.length, 'os três juntos já cumprem o mínimo de um mapa ' + av.slice(0, 3)); await abre(mapa); await p.waitForTimeout(900); await foto('76-militar-criador');
+    await joga(mapa); await parado(); for (let i = 0, k = 0; i < 3; i++) for (const f of [0.2, 0.5, 0.8]) { await p.evaluate(([i, f]) => { const r = M().rooms[i], q = S.player; q.x = r.x0 + (r.x1 - r.x0) * f; q.y = q.gy = G0; q.vx = q.vy = 0; }, [i, f]); await p.waitForTimeout(k ? 900 : 3600); await foto('77-militar-' + k++); }
+    await volta();
+  };
   //PARTES
   for (const k of Object.keys(PARTES)) if (!SO.length || SO.includes(k)) { console.log('-- ' + k); try { await PARTES[k](); } catch (e) { ok(false, k + ': ' + e.message.split('\n')[0]); await foto('erro-' + k); } }
   ok(!erros.length, 'sem erro de página ' + [...new Set(erros)].slice(0, 4).join(' || '));
