@@ -7,7 +7,7 @@ const FXP = (() => {
   const A = /*ATLAS*/{};
   const MAX = [70, 45, 24], PASSO = Math.PI / 8;
   const im = new Image();
-  let pronto = false, L = [], fila = [], filaT = 0, dor = 0, sangueT = 0, critT = 0;
+  let pronto = false, L = [], fila = [], filaT = 0, dor = 0, sangueT = 0, critT = 0, agenda = [];
   const cores = {};
   im.onload = () => { pronto = true; };
   im.src = "media/fx/efeitos.webp";
@@ -36,6 +36,14 @@ const FXP = (() => {
     x.putImageData(d, 0, 0);
     return cores[k] = { im: c, q: q2 };
   }
+
+  /** Som do banco (media/sfx/k_*.mp3, tools/som/pacote400.py) no lugar x da rua: mais baixo e para o lado conforme a distância. */
+  function som(k, x, vol = 1, o) {
+    if (typeof SOM === "undefined" || !S.player || !S.cam) return;
+    const v = vol * Math.max(0, 1 - Math.abs(x - S.player.x) / (VW * 0.95));
+    if (v > 0.02) SOM.play(k, Object.assign({ vol: v, pan: clamp((x - S.cam.x) / VW * 2 - 1, -1, 1), max: 3, gap: 0.04 }, o));
+  }
+  const depois = (seg, fn) => agenda.push({ t: S.t + seg, fn });
 
   /** Desenha o quadro i com a âncora em x, y. ang em radianos (direção do efeito), esp espelha, s escala. */
   function quadro(c, nome, i, x, y, ang, s, esp, col) {
@@ -98,7 +106,7 @@ const FXP = (() => {
       if (v) quadro(c, "veneno", (S.t * 14 + k | 0) % A.veneno.q.length, z.x, z.y - h * 0.6, 0, 1, false);
     }
   }
-  function poeEstado(z, tipo, seg) { z[tipo === "fogo" ? "fxFogo" : "fxVeneno"] = S.t + Math.min(8, seg); }
+  function poeEstado(z, tipo, seg) { som(tipo === "fogo" ? "k_acende" : "k_bolha", z.x, 0.4, { max: 2, gap: 0.25 }); z[tipo === "fogo" ? "fxFogo" : "fxVeneno"] = S.t + Math.min(8, seg); }
   function estado(z, tipo, seg) {
     const novo = !(z[tipo === "fogo" ? "fxFogo" : "fxVeneno"] > S.t + seg - 1);
     if (!novo) return;
@@ -157,6 +165,8 @@ const FXP = (() => {
   function vaiSangue(x, y, ang, modo) {
     // modo: 0 tiro, 1 cabeça, 2 golpe, 3 morte, 4 morte na cabeça
     if (CONFIG.gore === "off") { toca("parede", x, y, { dir: ang + Math.PI, fps: 26 }); return; }
+    if (modo >= 3) som("k_gosma", x, 0.45, { gap: 0.08 });
+    else if (modo === 2) som("k_osso", x, 0.35, { gap: 0.1 });
     if (modo >= 3) { toca("morte", x, y, { fps: 20, s: modo === 4 ? 1.25 : 1, esp: Math.cos(ang) < 0 }); toca("sangueC", x, y, { dir: ang, fps: 20 }); }
     else if (modo === 2) toca("sangueB", x, y, { dir: ang - 0.35 * Math.sign(Math.cos(ang) || 1), fps: 22 });
     else toca(modo ? "sangueC" : pick(["sangueA", "sangueD", "sangueE"]), x, y, { dir: ang, fps: 24 });
@@ -178,6 +188,7 @@ const FXP = (() => {
   function vaiCorte(a, f, k) {
     const M_ = MELEE[k];
     if (!M_ || !M_.arc) return;
+    som("k_corta", a.x, 0.5);
     toca("corte", a.x + f * 12, a.y - 38, { em: a, esp: f < 0, fps: 34, s: clamp(M_.reach / 58, 0.7, 1.2), col: SLASH_COL[k] || "#f4f0e4" });
   }
   function corte(p, f, k) { vaiCorte(p, f, k); manda("s", f, k); }
@@ -185,25 +196,29 @@ const FXP = (() => {
   function garra(a) {
     if (!a || a.iT > 0 || a.dead || a.out || a.down > 0 || S.t < dor && a === S.player) return;
     if (a === S.player) dor = S.t + 0.25;
+    som("k_arranha", a.x, 0.6);
     toca("garra", a.x, a.y - 36, { em: a, fps: 20, s: 0.6, esp: Math.random() < 0.5 });
   }
 
   // ---------- movimento, compras e bônus ----------
   function poeira(x, y, f) { toca("poeira", x, y, { chao: 1, fps: 30, esp: f < 0 }); }
   function pisa(x, y, f) { poeira(x, y, f || 1); manda("d", x, y, f || 1); }
+  const SELO = { jug: "escudo", acai: "espada", speed: "relogio", tap: "relogio", corre: "relogio" }; // figura que sobe da cabeça
   function vaiBebida(a, k) {
     const col = PERKS[k].glow;
+    if (SELO[k]) toca(SELO[k], a.x, a.y - 92, { em: a, fps: SELO[k] === "relogio" ? 13 : 16, atraso: 0.25 });
     toca("luz", a.x, a.y - 34, { em: a, fps: 18, col, s: 0.8 });
     toca("brilho", a.x, a.y - 34, { em: a, fps: 14, col, atraso: 0.12 });
   }
   function bebida(p, k) { if (!PERKS[k]) return; vaiBebida(p, k); manda("p", k); }
   function vaiEvolui(a, rk) {
     const col = RANKS[rk].c;
+    som("k_evolui", a.x, 0.8);
     toca("raioG", a.x, a.y - 36, { em: a, fps: 16, col });
     toca("brilho", a.x, a.y - 36, { em: a, fps: 14, col, atraso: 0.2 });
   }
   function evolui(p, rk) { if (!RANKS[rk]) return; vaiEvolui(p, rk); manda("u", rk); }
-  function vaiLevanta(a) { toca("cura", a.x, a.y - 40, { em: a, fps: 16 }); }
+  function vaiLevanta(a) { som("k_levanta", a.x, 0.7, { max: 1 }); toca("cura", a.x, a.y - 40, { em: a, fps: 16 }); }
   function levanta(p) { vaiLevanta(p); manda("r"); }
   /** Bônus pego no chão: roda nos dois aparelhos, não precisa de rede. */
   function bonus(pw) {
@@ -214,7 +229,8 @@ const FXP = (() => {
       toca("expG", pw.x, groundBelow(pw.x, pw.y - 4) + 1, { fps: 16 });
       return;
     }
-    if (pw.k === "dbl") toca("moedas", pw.x, y, { fps: 22 });
+    if (pw.k === "dbl") { toca("moedas", pw.x, y, { fps: 22 }); som("k_moedas", pw.x, 0.8); }
+    if (pw.k === "insta") toca("espada", pw.x, y - 40, { fps: 14 });
     toca("luz", pw.x, y, { fps: 18, col: POWS[pw.k].c, s: 0.8 });
     toca("brilho", pw.x, y, { fps: 15, col: POWS[pw.k].c, atraso: 0.1 });
   }
@@ -223,9 +239,96 @@ const FXP = (() => {
     if (!fxReduced()) toca("luz", z.x, y, { fps: 12, col: "#ffd84a", s: 2 });
     for (let i = 0; i < 4; i++) toca(i & 1 ? "expC" : "expD", z.x + rnd(-30, 30), y + rnd(-30, 26), { fps: 18, atraso: i * 0.16 });
     toca("caveira", z.x, y - 20, { fps: 9, s: 1.5, atraso: 0.6 });
+    // fogos da quebrada em cima do chefe
+    ["#ffd84a", "#7dff6a", "#6ac8ff", "#ff6ab8", "#ffa060"].forEach((col, i) => toca(i & 1 ? "fogos" : "fogosB", z.x + (i - 2) * 46, y - 70 - (i * 37) % 50, { fps: 15, col, s: 1.3, atraso: 0.9 + i * 0.22 }));
+    depois(0.9, () => som("k_vitoria", S.player.x, 0.6, { max: 1, rev: 0 }));
   }
+  /** Chefe chegando (cutStart, nos dois aparelhos). */
+  function chefeVem(z) { som("k_susto", S.player ? S.player.x : z.x, 0.8, { max: 1 }); toca("aviso", z.x, z.y - (z.h || 80) - 34, { fps: 12, atraso: 0.3 }); }
+  /** Estouro do ROJÃO: chuva de fogos na cor dele. */
+  function fogos(x, y, col, sub) { toca(sub ? "fogos" : Math.random() < 0.5 ? "fogos" : "fogosB", x, y, { fps: 20, col, s: sub ? 0.7 : 1.2 }); }
+  function vaiCura(a) { som("k_coracao", a.x, 0.8); toca("coracao", a.x, a.y - 78, { em: a, fps: 20 }); toca("cura", a.x, a.y - 40, { em: a, fps: 20 }); }
+  function cura(p) { vaiCura(p); manda("c"); }
+  function missao() { const p = S.player; som("k_missao", p.x, 0.8, { max: 1, rev: 0 }); toca("certo", p.x, p.y - 88, { em: p, fps: 14 }); }
+  /** Parceiro que tinha caído de vez voltou para a partida. */
+  function volta(a) { toca("volta", a.x, a.y - 36, { fps: 14 }); }
+  function geladeira(b, pronta) { if (pronta) toca("estrelas", b.x + 19, b.y - 46, { fps: 14 }); else som("k_gelo", b.x, 0.9); }
+
+  // ---------- portas: jeito de abrir, animação do personagem, som e efeito ----------
+  // 0 mão (calmaria), 1 chute (zumbi por perto), 2 ombro (chegou correndo), 3 ergue a porta de aço
+  const PORTAS = [{ t: 0.62, abre: 0.24, perto: 20 }, { t: 0.46, abre: 0.17, perto: 27 }, { t: 0.46, abre: 0.17, perto: 13 }, { t: 0.85, abre: 0.24, perto: 18 }];
+  const POSE = ["Empurra", null, "Ombro", "Ergue"];
+  const madeira = (d) => d.style === "door", aco = (d) => !d.style || d.style === "shutter";
+  /** Que jeito combina com o momento: a mesma porta pode ser aberta na calma ou arrombada no aperto. */
+  function jeito(p, d) {
+    if (S.zs.some((z) => z.state === "in" && Math.abs(z.x - p.x) < 300 && Math.abs(z.y - p.y) < 90)) return 1;
+    if (aco(d)) return 3;
+    return p.running && Math.abs(p.vx) > 60 ? 2 : 0;
+  }
+  function porta(p, d) {
+    const m = jeito(p, d), f = p.x <= d.x ? 1 : -1;
+    vaiPorta(p, d, m, f);
+    manda("o", d.id, m, f);
+  }
+  function vaiPorta(a, d, m, f) {
+    const T = PORTAS[m];
+    Object.assign(a, { portaT: T.t, portaMax: T.t, portaM: m, portaF: f, portaX: d.x });
+    if (m === 1) { a.kickV = 1; a.kickT = a.kickMax = T.t; a.kickHit = true; som("k_pulo", a.x, 0.5); }
+    else if (m !== 2) { som("k_tranca", d.x, 0.8); if (m === 0 && !madeira(d)) som("k_chaves", d.x, 0.6); }
+    PORTA.abre(d, m, f, T.abre);
+    depois(T.abre, () => abriu(d, m, f));
+  }
+  /** O instante em que a porta cede. */
+  function abriu(d, m, f) {
+    const y = d.y - 38, x = d.x - f * 3, md = madeira(d), forte = m === 1 || m === 2;
+    if (S.cam) S.cam.shake = Math.max(S.cam.shake, forte ? 4.5 : 1.5);
+    if (m === 0) { som(md ? "k_range" : "k_portao", d.x, 0.8); poeira(d.x, d.y, f); }
+    else if (m === 3) {
+      for (const q of [-1, 1]) toca("faisca", d.x + q * 14, d.y - 68, { fps: 18, s: 0.5, atraso: 0.12 + (q > 0 ? 0.1 : 0) });
+      poeira(d.x - 8, d.y, -1); poeira(d.x + 8, d.y, 1);
+    } else {
+      som(m === 1 ? "k_pe" : "k_ombro", d.x, 1);
+      som(md ? "k_lasca" : "k_ferro", d.x, md ? 0.9 : 0.6, { delay: 0.03 });
+      toca("impacto", m === 1 ? x : d.x + f * 5, m === 1 ? y + 14 : y - 8, { fps: 28, s: 0.42 });
+      if (md) toca("fumo", d.x + f * 12, d.y - 16, { fps: 20, s: 0.55, atraso: 0.04, chao: 1 });
+      else for (let i = 0; i < 2; i++) toca("faisca", d.x + f * 4, y + 12 - i * 26, { fps: 20, s: 0.8, atraso: i * 0.05 });
+      poeira(d.x + f * 14, d.y, f);
+      if (m === 2) toca("fumo", d.x + f * 30, d.y - 40, { fps: 18, s: 0.45, atraso: 0.1, chao: 1 });
+    }
+    // lascas de madeira, ferrugem ou pó, voando para o lado em que a porta abriu
+    const c0 = d.col || "#6b4426", cor = md ? [c0, shade(c0, 0.3), shade(c0, -0.25), "#d8a868"] : forte ? ["#ffcf6b", "#a8501a", "#8a8f98"] : ["#9a9488", "#6e665c"], n = leve() ? 10 : forte ? 34 : 10;
+    for (let i = 0; i < n; i++) S.parts.push({ x: d.x + rnd(-4, 4), y: d.y - rnd(4, 68), vx: forte ? f * rnd(30, 230) : rnd(-40, 40), vy: forte ? rnd(-170, 20) : rnd(-30, 10), life: 0.7, max: 0.7, col: pick(cor), sz: forte && i % 3 ? 2 : 1, g: 500 });
+  }
+  const fase = (p) => 1 - p.portaT / p.portaMax;
+  /** Animação do corpo enquanto abre a porta: [nome, quadro], ou null (o chute usa a animação de chute). */
+  function corpoPorta(p) { const n = p.portaT > 0 && POSE[p.portaM]; return n ? [n, clamp(fase(p) * 5 | 0, 0, 4)] : null; }
+  /** Mão livre indo até a maçaneta, ou erguendo a porta de aço. sup = onde a mão estaria. */
+  function maoPorta(p, sup) {
+    const m = p.portaM;
+    if (!(p.portaT > 0) || m !== 0 && m !== 3) return sup;
+    const k = fase(p), v = k < 0.25 ? ease(k / 0.25) : k > 0.8 ? ease((1 - k) / 0.2) : 1, f = p.portaF;
+    const x = m ? p.portaX - f * 3 : p.portaX - f * 4 + f * 12 * ease((k - 0.35) / 0.3), y = m ? p.y - 10 - 62 * ease((k - 0.28) / 0.4) : p.y - 37;
+    return [lerp(sup[0], x, v), lerp(sup[1], y, v)];
+  }
+  /** Quanto a arma abaixa (radianos) para a mão livre trabalhar. */
+  function armaPorta(p) { return p.portaT > 0 && (p.portaM === 0 || p.portaM === 3) ? 0.95 * Math.sin(Math.min(1, fase(p) * 1.15) * Math.PI) : 0; }
+  function andaPortas(dt) {
+    for (const p of [S.player].concat(S.bots || [])) {
+      if (!p || !(p.portaT > 0)) continue;
+      p.portaT -= dt;
+      if (p.dead || p.down > 0 || p.out || p.dodgeT > 0) { p.portaT = 0; continue; }
+      if (p !== S.player) continue;
+      // vira para a porta e dá o passo que falta até ela (o parceiro recebe isso pela posição normal)
+      const f = p.portaF, falta = (p.portaX - f * PORTAS[p.portaM].perto - p.x) * f;
+      p.face = f; p.aim = f > 0 ? 0 : Math.PI;
+      if (p.onGround && falta > 0 && falta < 60) p.x += f * Math.min(falta, 190 * dt);
+    }
+  }
+  const pendente = {}; // jeito que chegou antes do aviso de porta aberta
+  /** Porta aberta por outro jogador: espera um instante para o jeito dela chegar. */
+  function portaRede(d) { const q = pendente[d.id]; delete pendente[d.id]; if (q && S.t - q.t < 1 && q.a && !q.a.out) vaiPorta(q.a, d, q.m, q.f); else PORTA.abre(d, void 0, 0, 0.35); }
   const raio = (x, y, col, s) => toca("raioP", x, y, { fps: 20, col, s: s || 1 });
-  const acido = (x, y) => toca("acido", x, y, { fps: 18 });
+  const acido = (x, y) => { som("k_acido", x, 0.6); toca("acido", x, y, { fps: 18 }); };
 
   // ---------- rede ----------
   const r0 = Math.round, MAXF = 10;
@@ -236,6 +339,8 @@ const FXP = (() => {
   }
   /** Chamado a cada quadro da partida: junta os efeitos e manda uns 10 pacotes por segundo (4 pelo servidor). */
   function tick(dt) {
+    andaPortas(dt);
+    if (agenda.length) { const L0 = agenda.filter((q) => q.t <= S.t); if (L0.length) { agenda = agenda.filter((q) => q.t > S.t); for (const q of L0) q.fn(); } }
     filaT -= dt;
     if (!fila.length || filaT > 0) return;
     filaT = ONL.fxDireto() ? 0.1 : 0.25;
@@ -257,9 +362,15 @@ const FXP = (() => {
       else if (k === "p") { if (Object.prototype.hasOwnProperty.call(PERKS, p)) vaiBebida(a, p); }
       else if (k === "u") { if (Object.prototype.hasOwnProperty.call(RANKS, p)) vaiEvolui(a, p); }
       else if (k === "r") vaiLevanta(a);
+      else if (k === "c") vaiCura(a);
+      else if (k === "o") {
+        const d = (M().doors || []).find((o) => o.id === p);
+        if (!d || !PORTAS[q]) continue;
+        if (S.opened[d.id]) vaiPorta(a, d, q, r < 0 ? -1 : 1); else pendente[d.id] = { a, m: q, f: r < 0 ? -1 : 1, t: S.t };
+      }
     }
   }
-  function limpa() { L = []; fila = []; filaT = dor = sangueT = critT = 0; }
-  return { on, toca, draw, explosao, anel, clarao, acerto, parede, chute, corte, garra, pisa, bebida, evolui, levanta, vaiLevanta, bonus, chefe, raio, acido, estado, tick, rede, limpa, lista: () => L, ANIMS: A };
+  function limpa() { L = []; fila = []; agenda = []; for (const k in pendente) delete pendente[k]; filaT = dor = sangueT = critT = 0; }
+  return { on, toca, draw, explosao, anel, clarao, acerto, parede, chute, corte, garra, pisa, bebida, evolui, levanta, vaiLevanta, bonus, chefe, raio, acido, estado, som, chefeVem, fogos, cura, missao, volta, geladeira, porta, portaRede, corpoPorta, maoPorta, armaPorta, tick, rede, limpa, lista: () => L, ANIMS: A };
 })();
 window.FXP = FXP;

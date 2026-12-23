@@ -293,8 +293,24 @@ async function player(b, uid, size, mobile) {
     for (const n of ['chute', 'corte', 'luz', 'brilho', 'poeira', 'raioG', 'cura']) ok(v.n.includes(n), quem + ': ' + n);
     ok(v.n.includes('sangueB') && v.fogo, quem + ': sangue e zumbi em chamas');
   }
+  // porta aberta por um: o outro vê o parceiro fazendo o gesto e a porta abrindo do mesmo jeito
+  for (const [de, para, quem, m] of [[B, A, 'convidado -> anfitrião', 1], [A, B, 'anfitrião -> convidado', 0]]) {
+    await para.evaluate(() => { window.__pt = {}; window.__tp = setInterval(() => { for (const b of S.bots) if (b.portaT > 0) { __pt.m = b.portaM; __pt.corpo = bodyState(b)[0]; } }, 8); });
+    // os dois na frente da mesma porta, para a foto mostrar o mesmo gesto nas duas telas
+    for (const [q, dx] of [[de, 34], [para, 95]]) await q.evaluate((dx) => { const p = S.player, d = M().doors.find((o) => !S.opened[o.id]); p.x = d.x - dx; p.y = p.gy = G0; p.vx = 0; }, dx);
+    await wait(700);
+    const id = await de.evaluate((m) => {
+      const p = S.player, d = M().doors.find((q) => !S.opened[q.id]); p.x = d.x - 34; p.y = p.gy = G0; p.vx = 0; p.running = false; p.portaT = 0;
+      const perto = S.zs; if (!m) S.zs = []; else if (!S.zs.some((z) => z.state === 'in')) return null; if (m) { const z = S.zs.find((q) => q.state === 'in'), x0 = z.x, y0 = z.y; z.x = p.x + 60; z.y = p.y; S.opened[d.id] = 1; FXP.porta(p, d); z.x = x0; z.y = y0; } else { S.opened[d.id] = 1; FXP.porta(p, d); S.zs = perto; }
+      return d.id;
+    }, m);
+    await wait(180); await Promise.all([[A, 'pc'], [B, 'celular']].map(([q, n]) => q.screenshot({ path: `${OUT}/${n}-4c-porta-${m ? 'convidado' : 'anfitriao'}.png` }))); await wait(900);
+    const v = await para.evaluate((id) => { clearInterval(__tp); const d = M().doors.find((q) => q.id === id) || {}; return Object.assign(__pt, { id, aberta: !!S.opened[id], folha: d.fx && (d.fx.a || d.fx.o), modo: d.fx && d.fx.modo }); }, id);
+    console.log('porta', quem, JSON.stringify(v));
+    ok(v.aberta && v.m === m && v.corpo === (m ? 'Kick2' : 'Empurra'), 'porta do parceiro com o gesto certo, ' + quem);
+  }
   // pacote estragado não derruba a partida
-  ok(await A.evaluate(() => { try { FXP.rede([['h', 'x', 1, 2, 9], ['s', 1, '__proto__'], ['p', 'constructor'], ['u', 'toString'], null, 5, ['e', 99999, 0, 3]], S.bots[0]); FXP.rede({}, null); return true; } catch (e) { return false; } }), 'pacote estragado é ignorado');
+  ok(await A.evaluate(() => { try { FXP.rede([['h', 'x', 1, 2, 9], ['s', 1, '__proto__'], ['p', 'constructor'], ['u', 'toString'], null, 5, ['e', 99999, 0, 3], ['o', 'd0', 9, 1], ['o', '__proto__', 0, 1]], S.bots[0]); FXP.rede({}, null); return true; } catch (e) { return false; } }), 'pacote estragado é ignorado');
 
   // ------------------------------------------------ galão chutado pelo convidado voa nos dois
   const gi = await A.evaluate(() => S.dynp.findIndex((o) => o.k === 'gas' && o.alive && !(o.fuse > 0) && !(o.fx && !o.fx.chao)));

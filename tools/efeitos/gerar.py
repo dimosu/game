@@ -25,6 +25,7 @@ GARRA = ["#6e0a10", "#a8141c", "#e0322b", "#ff8a6a", "#fff0e8"]
 CINZA = ["#505050", "#8c8c8c", "#c8c8c8", "#ffffff"]  # recebe cor no jogo (opção cor)
 
 # nome: (animação do pacote, âncora x, âncora y, ângulo de origem em graus, cores)
+# um 6º valor n usa só 1 de cada n quadros (animação longa)
 # cores: None = originais; "fumaca" = só a fumaça roxa vira fuligem; lista = rampa pelo brilho
 LISTA = {
     "expA": ("epic_explosion_001_large", .5, .97, 0, "fumaca"),
@@ -59,6 +60,20 @@ LISTA = {
     "raioG": ("lightning_burst_003_large", .5, .5, 0, CINZA),
     "raioP": ("lightning_burst_002_large", .5, .5, 0, CINZA),
     "veneno": ("status_poison_001_small", .5, .5, 0, None),
+    # portas, avisos e festa
+    "impacto": ("symmetrical_impact_004_large", .5, .5, 0, BRANCO),
+    "fumo": ("symmetrical_smoke_burst_001_large", .5, .5, 0, POEIRA),
+    "faisca": ("scifi_spark_burst_001_large", .5, .5, 0, FAISCA),
+    "coracao": ("round_heart_burst_001_large", .5, .5, 0, None),
+    "escudo": ("spell_defense_up_001_small", .5, .5, 0, None),
+    "espada": ("spell_attack_up_001_small", .5, .5, 0, None),
+    "relogio": ("spell_haste_001_small", .5, .5, 0, None, 2),
+    "certo": ("symbol_success_001_small", .5, .5, 0, None, 3),
+    "aviso": ("symbol_warning_001_large", .5, .5, 0, None, 3),
+    "fogos": ("round_firework_burst_001_large", .5, .5, 0, CINZA),
+    "fogosB": ("round_firework_burst_002_large", .5, .5, 0, CINZA, 2),
+    "volta": ("scifi_warp_001_large", .5, .5, 0, None),
+    "estrelas": ("status_sparkling_001_large", .5, .5, 0, None, 2),
     "caveira": ("stylized_skull_smoke_burst_001_large", .5, .5, 0, None),
 }
 
@@ -99,11 +114,11 @@ def pinta(quadros, modo):
 def main():
     fonte = sys.argv[1]
     pecas, anims = [], {}
-    for nome, (origem, ax, ay, ang, modo) in LISTA.items():
+    for nome, (origem, ax, ay, ang, modo, *salto) in LISTA.items():
         pasta = glob.glob(os.path.join(fonte, "*", "*", origem + "_*"))
         if len(pasta) != 1:
             raise SystemExit("animação não encontrada: " + origem)
-        qs = pinta([Image.open(f).convert("RGBA") for f in sorted(glob.glob(pasta[0] + "/*.png"))], modo)
+        qs = pinta([Image.open(f).convert("RGBA") for f in sorted(glob.glob(pasta[0] + "/*.png"))[::salto[0] if salto else 1]], modo)
         w, h = qs[0].size
         anims[nome] = {"a": ang, "q": [None] * len(qs)}
         for i, q in enumerate(qs):

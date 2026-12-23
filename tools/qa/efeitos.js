@@ -62,13 +62,36 @@ fs.mkdirSync(OUT, { recursive: true });
   for (const k of ['facao', 'katana']) { await p.waitForTimeout(400); r = await conta((k) => { const q = S.player; q.melee = k; FXP.corte(q, q.face, k); const z = S.zs[0]; hurtZ(z, 5, false, 'melee', 1, z.x - 4, z.y - 40); }, k); ok(r.includes('corte') && r.includes('sangueB'), k + ' ' + r); await foto('08-' + k, 90); }
   r = await conta(() => { hurtActor(S.player, 0, 0); }); ok(r.includes('garra'), 'arranhão ' + r); await foto('09-arranhao', 90);
   await p.evaluate(() => { S.zs = []; });
-  r = await conta(() => { FXP.bebida(S.player, 'jug'); }); ok(r.join() === 'luz,brilho', 'bebida ' + r); await foto('10-bebida', 330); await p.waitForTimeout(900);
+  r = await conta(() => { FXP.bebida(S.player, 'jug'); }); ok(r.join() === 'escudo,luz,brilho', 'bebida ' + r); await foto('10-bebida', 330); await p.waitForTimeout(900);
   r = await conta(() => { FXP.evolui(S.player, 'diamond'); }); ok(r.includes('raioG'), 'arma evoluída ' + r); await foto('11-upgrade', 230); await p.waitForTimeout(900);
   for (const k of ['dbl', 'nuke']) { r = await conta((k) => { takePow({ k, x: S.player.x + 40, y: S.player.y - 20 }); }, k); ok(r.length > 1, 'bônus ' + k + ' ' + r); await foto('12-bonus-' + k, 250); await p.waitForTimeout(1300); }
   r = await conta(() => { FXP.levanta(S.player); }); ok(r.includes('cura'), 'levantou ' + r); await foto('13-levantou', 520);
   await zumbis([60, 100], 1e6);
   await p.evaluate(() => { FXP.estado(S.zs[0], 'fogo', 3); FXP.estado(S.zs[1], 'veneno', 5); }); await foto('14-queimando-e-envenenado', 300);
   r = await conta(() => { FXP.raio(S.player.x + 80, S.player.y - 40, '#7dff6a'); FXP.acido(S.player.x + 140, S.player.y - 8); FXP.pisa(S.player.x - 10, S.player.y, 1); }); ok(r.length === 3, 'raio, ácido e poeira ' + r); await foto('15-raio-acido-poeira', 130);
+  for (const [n, f, quer] of [['16-seringa', () => { const q = S.player; q.hp = 20; q.syr = 1; q.syrCd = 0; useSyringe(); }, 'coracao'], ['17-missao', () => FXP.missao(), 'certo'], ['18-chefe-derrotado', () => FXP.chefe({ x: S.player.x + 90, y: S.player.y, h: 100 }), 'fogosB'], ['19-chefe-chegando', () => FXP.chefeVem({ x: S.player.x + 90, y: S.player.y, h: 80 }), 'aviso'], ['20-rojao', () => FXP.fogos(S.player.x + 90, S.player.y - 70, '#ff3d8b', 0), 'fogos'], ['21-geladeira', () => FXP.geladeira({ x: S.player.x + 40, y: S.player.y }, 1), 'estrelas']]) {
+    r = await conta(f); ok(r.some((e) => e.startsWith(quer.slice(0, 5))), n + ' ' + r); await foto(n, n[1] === '8' ? 1500 : 420); await p.waitForTimeout(n[1] === '8' ? 1500 : 900);
+  }
+  // portas: a mesma porta aberta na mão, no chute e no ombro; no mapa do lava-rápido, portão e porta de aço
+  await p.evaluate(() => { spawnZombie = ((h) => function () { return window.__semz ? { dead: 1, state: 'dead' } : h.apply(this, arguments); })(spawnZombie); });
+  for (const [i, nome, anim] of [[0, 'mao', 'Empurra'], [1, 'chute', 'Kick2'], [2, 'ombro', 'Ombro'], [3, 'ergue', 'Ergue']]) {
+    await p.evaluate((i) => {
+      const d = M().doors[0], q = S.player; d.style0 = d.style0 || d.style; d.style = i === 3 ? 'shutter' : d.style0; d.leaf = null; d._cc = null;
+      delete S.opened[d.id]; S.zs = []; q.x = d.x - 36; q.y = q.gy = G0; q.plat = null; q.vx = 0; q.running = false;
+    }, i);
+    if (i === 1) await zumbis([200], 1e6);
+    await p.waitForTimeout(500);
+    const e = await p.evaluate((i) => {
+      const d = M().doors[0], q = S.player; if (i !== 1) S.zs = []; q.cash = 99999; q.running = i === 2; q.vx = i === 2 ? 150 : 0;
+      const it = { k: 'door', d }; doInteract(it, 'edge'); if (!S.opened[d.id]) doInteract(it, 'edge');
+      return { m: q.portaM, corpo: bodyState(q)[0], aberta: !!S.opened[d.id] };
+    }, i);
+    ok(e.m === i && e.corpo === anim && e.aberta, 'porta: ' + nome + ' ' + JSON.stringify(e));
+    await foto('22-porta-' + nome, 210); await p.waitForTimeout(900);
+    const f = await p.evaluate(() => { const d = M().doors[0], q = S.player; return { t: q.portaT, a: d.fx.a, o: d.fx.o, som: SOM.log.slice(-6).filter((k) => k[0] === 'k') }; });
+    ok(!(f.t > 0) && (i === 3 ? f.o > 40 : f.a > 0.8) && f.som.length > 0, 'porta abriu até o fim e tocou som ' + JSON.stringify(f));
+  }
+  await p.evaluate(() => { const d = M().doors[0]; d.style = d.style0; d.leaf = null; d._cc = null; });
   await p.waitForTimeout(3000);
   ok(await p.evaluate(() => FXP.lista().length) === 0, 'nenhum efeito fica preso depois de acabar');
 
@@ -83,6 +106,6 @@ fs.mkdirSync(OUT, { recursive: true });
   // sem o atlas (arquivo falhou): o desenho antigo continua
   semAtlas = true; await abre();
   ok(!(await p.evaluate(() => FXP.on())), 'sem o atlas o módulo fica desligado');
-  await p.evaluate(() => { const q = S.player; explode(q.x + 90, q.y - 8, 84, 0, 0); S.fires.push({ x: q.x + 60, y: q.y, w: 60, t: 3, tick: 9 }); }); await foto('16-sem-atlas', 200);
+  await p.evaluate(() => { const q = S.player; explode(q.x + 90, q.y - 8, 84, 0, 0); S.fires.push({ x: q.x + 60, y: q.y, w: 60, t: 3, tick: 9 }); }); await foto('23-sem-atlas', 200);
   await b.close(); console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
