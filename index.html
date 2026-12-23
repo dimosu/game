@@ -377,8 +377,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .cpCard .cpBar{height:6px;width:min(260px,40vw);background:#2a2433;margin-top:5px;border:1px solid #000}
 .cpCard .cpBar i{display:block;height:100%;background:#7dff3a}
 .cpCard .cpGo{font-family:var(--fy);background:#e8862a;color:#1a0d00;padding:6px 14px;border:2px solid #000;white-space:nowrap}
-.cpCard.soon{width:min(40vw,calc(min(62vh,430px)*.75));aspect-ratio:3/4;background:repeating-linear-gradient(135deg,#17141e 0 10px,#1c1824 10px 20px);display:grid;place-items:center;text-align:center;color:#6f6880;cursor:default}
-.cpCard.soon b{font-family:var(--fy);font-size:18px;color:#8d859d;display:block}
+.cpCard.soon{width:min(40vw,calc(min(62vh,430px)*.75));aspect-ratio:3/4;background:#0c1216 center 30%/cover no-repeat;image-rendering:pixelated;text-align:left;cursor:default}.cpCard.soon .cpShade{height:50%}.cpCard.soon .cpK{color:#e0b04a}.cpCard .cpQ{color:#b9b2c8;font-size:12px;line-height:1.3;margin-top:4px}.cpCard .cpSoon{position:absolute;top:6px;right:6px;background:#b3261c;color:#fff;font-family:var(--fy);font-size:12px;padding:4px 8px;border:2px solid #000}.cpCard.soon .cpN{margin-top:7px}.cpTil{position:relative}.cpTil::before{content:"";position:absolute;left:2px;top:-3px;width:2px;height:2px;color:#fff;box-shadow:2px 0,4px 0,10px 0,0 2px,6px 2px,8px 2px,2px 2px 0 #000,4px 2px 0 #000,10px 2px 0 #000,0 4px 0 #000,6px 4px 0 #000,8px 4px 0 #000}
+
 .cpCard.soon:hover{transform:none;box-shadow:inset 0 0 0 1px #3a3446}
 .card .won{position:absolute;top:12px;right:12px;background:#1f5a28;color:#ffd84a;font-family:var(--fz);font-size:11px;padding:2px 6px;border:1px solid #000}
 @media (max-height:440px){.cpCard{width:min(70vw,calc(66vh*1.5))}.cpCard.soon{width:min(28vw,calc(66vh*.75))}.cpCard .cpN{font-size:18px}}
@@ -31373,6 +31373,7 @@ const SAVE = (() => {
 })();
 // v26: campaigns. A quebrada unlocks only after WINNING the previous one (beating the final boss, CONFIG.boss.final).
 const CAMPAIGNS = [{ id: "hell", name: "HELL DE JANEIRO", art: "media/a/68ea14bdfca0.webp", blurb: "Da adega do Marc\xE3o at\xE9 os Arcos da Lapa: limpa as quebradas do Rio, uma por uma.", maps: ["adega", "lava", "quadra", "laje", "cristo", "copa", "lapa"] }];
+const NEXT_CAMPAIGN = { name: "SAMPA APAGÃO", art: "media/campanha/sampa.png", sub: "São Paulo, 16 episódios", line: "O Rio nos ensinou a sobreviver." };
 let curCamp = 0;
 const campMaps = (c) => (CAMPAIGNS[c] || CAMPAIGNS[0]).maps.map((id) => MAPS.findIndex((m) => m.id === id)).filter((i) => i >= 0);
 function mapWon(id) {
@@ -31426,7 +31427,10 @@ function buildCampaign() {
   });
   const s = document.createElement("div");
   s.className = "cpCard soon";
-  s.innerHTML = "<div><b>EM BREVE</b>nova campanha</div>";
+  s.setAttribute("aria-label", `Campanha ${CAMPAIGNS.length + 1}: ${NEXT_CAMPAIGN.name}, em breve`);
+  s.setAttribute("role", "img");
+  s.style.backgroundImage = `url(${NEXT_CAMPAIGN.art})`;
+  s.innerHTML = `<div class="cpShade"></div><span class="cpSoon">EM BREVE</span><div class="cpTx"><div><div class="cpK">CAMPANHA ${CAMPAIGNS.length + 1}</div><div class="cpN">${NEXT_CAMPAIGN.name.replace(/Ã/g, '<span class="cpTil">A</span>')}</div><div class="cpP">${NEXT_CAMPAIGN.sub}</div><div class="cpQ">${NEXT_CAMPAIGN.line}</div></div></div>`;
   box.append(s);
 }
 const mmss = (v) => {

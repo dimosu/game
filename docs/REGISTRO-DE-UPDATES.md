@@ -32,8 +32,19 @@
 - Online: o parceiro vê a térmica grudar, explodir, as mesmas poças no mesmo lugar e o zumbi em chamas; o dano conta uma vez só.
 - Arquivos principais: tools/patches/v29.84-termica.js; QA tools/qa/granadas.js [--so=pc|celular] (parede e andar de cima novos) e tools/qa/granadas-multi.js [--relay]; prints production/qa/evidence/granadas-v29.84/
 - SQL: nenhum
-- Versão: QZ_VERSION 29.84, CACHE qz-v29.84 (29.82 é o PR #110 e 29.83 é da mesa de upgrade; se a ordem mudar, renumerar com o 2º argumento do patch)
-- Pendências / cuidados: roda depois do v29.81-som-armas.js. Os números ficam em NADES.termica (pavio, poca, brasas, arde, gruda). A mensagem "gr" não mudou de formato: em "x" da térmica a lista leva as brasas, e "a" agora quer dizer "grudou, vai explodir". Poça de fogo com `tm: 1` é da térmica: põe fogo no zumbi (GRAN.pega, z.tmFogo) em vez de dar o dano do molotov, e várias poças juntas não somam. Parceiro com versão antiga não vê as brasas. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+- Versão: QZ_VERSION 29.84, CACHE qz-v29.84 (29.82 é o PR #110; se a ordem mudar, renumerar com o 2º argumento do patch)
+- Pendências / cuidados: roda depois do v29.83-sampa-em-breve.js. Os números ficam em NADES.termica (pavio, poca, brasas, arde, gruda). A mensagem "gr" não mudou de formato: em "x" da térmica a lista leva as brasas, e "a" agora quer dizer "grudou, vai explodir". Poça de fogo com `tm: 1` é da térmica: põe fogo no zumbi (GRAN.pega, z.tmFogo) em vez de dar o dano do molotov, e várias poças juntas não somam. Parceiro com versão antiga não vê as brasas. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
+### v29.83 — 2026-12-23 — cartão da campanha 2, SAMPA APAGÃO, na tela de campanhas
+- Quem: dono (thread "Criar PDF da história da campanha")
+- Status: NO AR (PR #111, 23/12), publicado com ok do dono
+- O que mudou: na tela CAMPANHAS, o cartão "EM BREVE / nova campanha" virou CAMPANHA 2: SAMPA APAGÃO, com cartaz em pixel do centro de São Paulo apagado, "São Paulo, 16 episódios" e a frase "O Rio nos ensinou a sobreviver." Só anuncia: tocar nele não abre nada e nenhum mapa novo entrou.
+- História: a campanha 2 segue a bíblia narrativa do dono (16 episódios), na aba "Campanha 2: SAMPA APAGÃO" de https://claude.ai/artifact/FQw2Bd1bKv7KxFknNtArd2. O cartão não conta o final.
+- Online: nada muda nem vai pela rede (é tela de menu; a sala continua só com HELL DE JANEIRO).
+- Arquivos principais: tools/patches/v29.83-sampa-em-breve.js + tools/patches/v29.83-sampa-em-breve/arte.py (desenha media/campanha/sampa.png); QA tools/qa/sampa-em-breve.js; prints production/qa/evidence/sampa-em-breve-v29.83/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.83, CACHE qz-v29.83 (29.82 é o PR #110, história no online)
+- Pendências / cuidados: roda depois do v29.81-som-armas.js. Os textos ficam em NEXT_CAMPAIGN, ao lado de CAMPAIGNS; quando a campanha 2 abrir, ela vira uma entrada de CAMPAIGNS. A fonte Yoster não tem Ã: o til do nome é desenhado em CSS (.cpTil). Não testado em celular de verdade.
 
 ### v29.81 — 2026-12-23 — som de arma novo, sem chiado
 - Quem: dono (thread "Aprimorar efeitos visuais do jogo")

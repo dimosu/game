@@ -1,5 +1,5 @@
 // v29.84: a TÉRMICA explode e espalha fogo; molotov quebra no zumbi e na parede; fogo não atravessa parede.
-// Troca trechos do módulo GRAN (v29.66-granadas) e de updateNades/caiFogo. Roda depois do v29.81-som-armas.js.
+// Troca trechos do módulo GRAN (v29.66-granadas) e de updateNades/caiFogo. Roda depois do v29.83-sampa-em-breve.js.
 // Uso: node tools/patches/v29.84-termica.js index.html [versão-nova]
 const fs = require('fs'), path = require('path');
 const F = process.argv[2], V = process.argv[3] || '29.84';
