@@ -16,9 +16,17 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SAI = os.path.join(AQUI, "..", "..", "media", "sfx")
 SR = 44100
 PICO = 0.7        # -3 dBFS: o mp3 passa um pouco do pico, e a mistura do jogo ainda tem folga
-RMS_TIRO = 0.2    # energia média dos 120 ms mais fortes, igual entre as armas
+# força de cada tiro (energia média dos 50 ms mais fortes), perto da que o som antigo tinha: silenciada baixinha, .50 bem alta
+FORCA = {"supp": .13, "p90": .19, "smg": .22, "snappy": .26, "pistol9": .28, "carbine": .32, "revolver": .34, "rifle": .35, "lmg": .36, "battle": .37,
+         "spas": .39, "shotgun": .4, "heavy": .39, "sniper": .41, "fifty": .42}
+PICO_PECA = {"arma_pente_sai": .35, "arma_pente_entra": .5, "arma_ferrolho": .45, "arma_bomba": .42}
 # ferrolho e bomba entram no próprio tiro: (som, segundos depois do tiro, volume)
-JUNTA = {"tiro_sniper": ("arma_trava", .55, .5), "tiro_shotgun": ("arma_bomba", .36, .5), "tiro_spas": ("arma_bomba", .28, .45)}
+JUNTA = {"tiro_sniper": ("arma_ferrolho", .55, .5), "tiro_shotgun": ("arma_bomba", .36, .5), "tiro_spas": ("arma_bomba", .28, .45)}
+# arma sem gravação própria usa a de uma parecida, mais aguda (> 1) ou mais grave (< 1)
+PARECIDA = {"tiro_snappy": ("tiro_pistol9", 1.1), "tiro_revolver": ("tiro_heavy", 1.07), "tiro_p90": ("tiro_smg", 1.14), "tiro_carbine": ("tiro_rifle", 1.09),
+            "tiro_battle": ("tiro_rifle", .9), "tiro_lmg": ("tiro_rifle", .95), "tiro_fifty": ("tiro_sniper", .85), "tiro_spas": ("tiro_shotgun", 1.08)}
+# pancada na porta: saiu com estalo de distorção e zumbido grave; o jogo fica com o som antigo dos portões
+FORA = ("porta_lata_chute", "porta_lata_ombro", "porta_madeira_chute")
 FICAM = {"tiro": 3, "porta": 3, "rel": 3}
 
 
@@ -74,17 +82,23 @@ def notas(y):
     return dict(corte=corte, chiado=agudo(fim) * min(1, e1 / (e0 + 1e-9) * 20), agudo=agudo(y))
 
 
-def nivela(y, cat):
-    if cat == "tiro":
-        n = int(0.12 * SR)
-        r = np.sqrt(np.convolve(y * y, np.ones(n) / n, "same").max())
-        y = y * RMS_TIRO / r
-        # segura só a ponta do estalo, com curva suave (nunca corta reto)
-        a = np.abs(y)
-        lim = 0.45
-        y = np.where(a > lim, np.sign(y) * (lim + (PICO - lim) * np.tanh((a - lim) / (PICO - lim))), y)
-        return y
-    return y * PICO / (np.abs(y).max() or 1)
+def segura(y, lim):
+    """Limitador com ganho suave (6 ms): abaixa o trecho que passa do limite sem deformar a onda."""
+    n = int(0.006 * SR)
+    a = np.pad(np.abs(y), n, mode="edge")
+    alto = np.lib.stride_tricks.sliding_window_view(a, 2 * n + 1).max(axis=1)
+    g = np.minimum(1, lim / (alto + 1e-9))
+    j = np.hanning(n + 2)[1:-1]
+    return y * np.convolve(np.pad(g, n, mode="edge"), j / j.sum(), "same")[n:-n]
+
+
+def nivela(y, k):
+    if k.startswith("tiro_"):
+        n = int(0.05 * SR)
+        alvo = FORCA[k[5:]]
+        # uma passada só: repetir levanta a cauda do tiro e ele perde o soco
+        return segura(y * alvo / np.sqrt(np.convolve(y * y, np.ones(n) / n, "same").max()), 0.88 if alvo > .3 else PICO)
+    return y * PICO_PECA.get(k, PICO) / (np.abs(y).max() or 1)
 
 
 def junta(y, peca, atraso, vol):
@@ -95,14 +109,33 @@ def junta(y, peca, atraso, vol):
     return z
 
 
+def grava(k, sons):
+    """mp3 com pico abaixo do máximo (o mp3 passa do pico do original, então mede o arquivo pronto e refaz)."""
+    tot = 0
+    for f in glob.glob(os.path.join(SAI, k + "_*.mp3")):
+        os.remove(f)
+    for i, y in enumerate(sons):
+        sai = os.path.join(SAI, f"{k}_{i}.mp3")
+        for _ in range(5):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "96k", sai], input=y.astype(np.float32).tobytes(), check=True)
+            p = np.abs(le(sai)).max()
+            if p <= 0.96:
+                break
+            y = y * 0.94 / p
+        tot += os.path.getsize(sai)
+    return tot
+
+
 def main():
     bruto, medir = sys.argv[1], "--so-medir" in sys.argv
     idx = json.load(open(os.path.join(SAI, "index.json")))
     lista = json.load(open(os.path.join(AQUI, "armas.json"), encoding="utf-8"))
     lista.sort(key=lambda s: s["cat"] == "tiro")  # as peças antes dos tiros que usam elas
-    tot, pecas = 0, {}
+    tot, pecas, secos = 0, {}, {}  # secos = tiro sem o ferrolho ou a bomba
     for s in lista:
         k, cat, cand = s["key"], s["cat"], []
+        if k in FORA:
+            continue
         for f in sorted(glob.glob(os.path.join(bruto, k + "_*.flac"))):
             x = le(f)
             if np.abs(x).max() < 0.01:
@@ -130,19 +163,25 @@ def main():
             print(("*" if any(c is b for b in bons) else " "), c[1], f"peso {c[0]:.2f}", {a: round(b, 3) for a, b in c[2].items()})
         if medir:
             continue
-        pecas[k] = [nivela(c[3], cat) for c in bons]
+        pecas[k] = secos[k] = [nivela(c[3], k) for c in bons]
         if k in JUNTA and JUNTA[k][0] in pecas:
             nome, atraso, vol = JUNTA[k]
             pecas[k] = [junta(y, pecas[nome][i % len(pecas[nome])], atraso, vol) for i, y in enumerate(pecas[k])]
-        for f in glob.glob(os.path.join(SAI, k + "_*.mp3")):
-            os.remove(f)
         if k == "arma_trava":
             continue  # só existe dentro do tiro
-        for i, y in enumerate(pecas[k]):
-            sai = os.path.join(SAI, f"{k}_{i}.mp3")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "96k", sai], input=y.astype(np.float32).tobytes(), check=True)
-            tot += os.path.getsize(sai)
+        tot += grava(k, pecas[k])
         idx[k] = len(bons)
+    for k, (de, vel) in PARECIDA.items():
+        if medir or k in pecas or de not in secos:
+            continue
+        sons = [np.interp(np.arange(0, len(y) - 1, vel), np.arange(len(y)), y) for y in secos[de]]
+        sons = [nivela(y, k) for y in sons]
+        if k in JUNTA and JUNTA[k][0] in pecas:
+            nome, atraso, vol = JUNTA[k]
+            sons = [junta(y, pecas[nome][i % len(pecas[nome])], atraso, vol) for i, y in enumerate(sons)]
+        tot += grava(k, sons)
+        idx[k] = len(sons)
+        print("parecida:", k, "=", de, "x", vel)
     if not medir:
         json.dump(idx, open(os.path.join(SAI, "index.json"), "w"), separators=(",", ":"), sort_keys=True)
         print("gravado:", tot // 1024, "KB")
