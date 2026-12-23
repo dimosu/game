@@ -27,7 +27,7 @@
 
 ### v29.80 — 2026-12-23 — permissão separada só para o CRIADOR DE MAPAS
 - Quem: dono (thread "Liberar só criador de mapas para OGJAMENY")
-- Status: ABERTO (PR #NN, branch claude/project-thread-pxag9q), esperando ok do dono
+- Status: ABERTO (PR #108, branch claude/project-thread-pxag9q), esperando ok do dono
 - O que mudou: o dono pode liberar o CRIADOR DE MAPAS para uma conta sem fazer dela admin. Quem recebe vê o botão no menu, o endereço com `?mapas` e MEUS MAPAS na sala online. ESTÚDIO, ESTÚDIO DE ARMAS, loja do dia e CRM continuam só para admin. Admin continua com tudo; para os outros jogadores nada muda.
 - Online: quem tem a permissão é anfitrião com um mapa dele e o convidado recebe o mapa como antes, sem precisar de permissão.
 - Arquivos principais: tools/patches/v29.80-criador-acesso.js; QA tools/qa/mapas.js [--celular] (jogador, criador e admin) e tools/qa/multi.js --criador (o anfitrião do teste agora não é admin); SQL testado em tests/integration/criador-mapas/run.sh; prints production/qa/evidence/criador-acesso-v29.80/
