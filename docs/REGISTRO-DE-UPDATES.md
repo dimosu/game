@@ -27,7 +27,7 @@
 
 ### 2026-12-23 — protótipo de luz volumétrica no jogo original (sem versão de jogo)
 - Quem: amigo (Diego)
-- Status: ABERTO (PR #NNN, branch claude/prototipo-luz-volumetrica), para o dono analisar
+- Status: ABERTO (PR #121, branch claude/prototipo-luz-volumetrica), para o dono analisar
 - O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/luz/` que abre o jogo do repositório com luz dinâmica, ar com volume, fumaça que guarda o clarão, poças na rua, piso interno polido, reflexo leve em vidro e lataria, contorno de luz no tiro e skins que iluminam o cenário. Nenhum desenho foi alterado. Tecla L compara com o visual de hoje.
 - Arquivos principais: prototypes/luz/ (README com como abrir, como funciona e o caminho para virar patch); prévias em prototypes/luz/previa/
 - SQL: nenhum
