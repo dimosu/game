@@ -610,6 +610,19 @@ async function player(b, uid, size, mobile) {
   const tg = await A.evaluate(() => { const z = S.boss; return bossTgt(z) === S.bots[0] ? 'convidado' : 'anfitrião'; });
   if (tg !== 'convidado') console.log('chefe', await A.evaluate(() => { const z = S.boss, f = (a) => [a.x, a.y, a.hp, a.down, a.dead, a.out, a.gone].map((v) => typeof v === 'number' ? Math.round(v) : v); return JSON.stringify({ z: [Math.round(z.x), Math.round(z.y), z.bs], t: S.t - z.btgT, A: f(S.player), B: f(S.bots[0]) }); }), await B.evaluate(() => JSON.stringify([S.player.x, S.player.y, S.player.hp, S.player.down, S.boss && S.boss.x])));
   ok(tg === 'convidado', 'chefe caça quem está mais perto (' + tg + ')');
+  // v29.90: parede entre o chefe e quem ele caça: ele some e aparece do lado certo, no mesmo lugar para os dois. O Ralph do convidado também não atravessa
+  if (!CRIA) {
+    const tp = await A.evaluate(() => { const m = M(), z = S.boss, w = m.walls.find((w) => w.door), P = S.player; window.__op = S.opened; window.__zw = w.x; S.opened = {}; P.x = w.x - 170; P.y = P.gy = G0; P.vx = 0; P.plat = null; z.hp = z.maxHp * 0.9; z.phase = 1; z.x = w.x + 60; z.y = z.gy = G0; z.plat = null; z.vx = 0; z.stun = 0; z.immune = 0; bossGo(z, 'stalk', 1); return w.x; });
+    await B.evaluate((x) => { window.__op = S.opened; S.opened = {}; S.player.x = x - 110; S.player.y = S.player.gy = G0; S.player.plat = null; PET.buy('robo'); PET.get().x = x + 60; PET.get().y = G0; }, tp);
+    await wait(700);
+    for (const [p, n] of [[A, 'pc'], [B, 'celular']]) await p.screenshot({ path: `${OUT}/${n}-chefe-atras-da-parede.png` });
+    await wait(2300);
+    const v = await Promise.all(all.map((p) => p.evaluate(() => Math.round(S.boss.x)))), pr = await A.evaluate(() => Object.values(PET.remote).map((r) => Math.round(r.x))), pe = await B.evaluate(() => Math.round(PET.get().x));
+    for (const [p, n] of [[A, 'pc'], [B, 'celular']]) await p.screenshot({ path: `${OUT}/${n}-chefe-teleportou.png` });
+    ok(v[0] < tp && v[1] < tp && Math.abs(v[0] - v[1]) < 90, 'chefe preso na parede aparece do lado dos jogadores, nos dois aparelhos (parede ' + tp + ', chefe ' + v + ')');
+    ok(pe < tp && pr[0] < tp && Math.abs(pe - pr[0]) < 40, 'Ralph do convidado fica do lado dele nos dois (' + pe + ' / ' + pr + ')');
+    for (const p of all) await p.evaluate(() => { S.opened = window.__op; });
+  }
   // morre: barra some no convidado
   await A.evaluate(() => { const z = S.boss; z.immune = 0; z.hp = 1; killZ(z, false, 'gun'); });
   await wait(2500);
