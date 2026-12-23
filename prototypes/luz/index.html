@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Quebrada Z · luz nova (teste)</title><body style="background:#000;color:#a90;font:16px sans-serif">Carregando…
+<script>
+// Abre o index.html do jogo como ele está no repositório, na memória do navegador: acrescenta luz.js no fim e, onde o jogo
+// desenha vidro, um aviso para a máscara de reflexo. O arquivo do jogo não é copiado nem editado e nenhum desenho muda.
+const AVISOS = [
+  ["    P.r(c, T2.pillar[0], H - 62,", "    if (!burnt) { VIDRO.lata(c, T2.body(H), T2.wh, T2.r, H - 13, H - 19); VIDRO.poli(c, gl, .6); }\n", 0],
+  ["function windowGrid(c, R, x, y, w2, h, inside = \"#1a2440\", moon2) {\n", "  P.vgrad(c, x, y, w2, h, [inside, shade(inside, 0.18)]);\n", 1, "  VIDRO.ret(c, x, y, w2, h, .3);\n"],
+  ["function mirror(c, x, y, w2, h) {\n", "  P.vgrad(c, x, y, w2, h, [\"#b9d4e0\", \"#6f8f9f\"]);\n", 1, "  VIDRO.ret(c, x, y, w2, h, .6);\n"],
+  ["function freezer(c, R, x, yb,", "  P.r(c, x + 4, yb - 62, 2, 54, \"rgba(255,255,255,.4)\");\n", 1, "  VIDRO.ret(c, x + 4, yb - 62, 36, 54, .1);\n"],
+  ["function tvRack(c, x, yBase) {\n", "  P.r(c, x + 19, yBase - 16, 4, 2, \"#111\");\n", 1, "  VIDRO.ret(c, x + 7, yBase - 36, 28, 18, .1);\n"],
+  ["function busStop(c, R, x, yb, w2 = 110) {\n", "  c.fillRect(x + 8, top + 4, w2 - 16, 46);\n", 1, "  VIDRO.ret(c, x + 8, top + 4, w2 - 16, 46, .16);\n"],
+  ["  const vidro = (c, x, y, w, h, luz) => {\n", "    if (luz) {", 1, " VIDRO.ret(c, x, y, w, h, .1);", "    r(c, x, y, w, h, \"#1c2536\"); r(c, x, y, w, h >> 1, \"#2a384e\");", " VIDRO.ret(c, x, y, w, h, .32);"]
+];
+fetch("/index.html").then((r) => r.text()).then((t) => {
+  t = t.replace(/\r\n/g, "\n"); window.falta = [];
+  const poe = (de, onde, txt, antes) => { const i = t.indexOf(de), j = i < 0 ? -1 : t.indexOf(onde, i); if (j < 0 || j - i > 4000) { console.warn("vidro: trecho não achado", de); return; } const k = antes ? j : j + onde.length; t = t.slice(0, k) + txt + t.slice(k); };
+  for (const [de, a, tipo, ...r] of AVISOS) {
+    if (!tipo) { poe(de, de, a, 1); continue; }
+    if (de.includes("const vidro")) { // as cores vêm depois da marca: a marca entra no fim de cada caminho
+      poe(de, "r(c, x, y + h - (h >> 2), w, h >> 2, shade(luz, -0.26));", r[0]); poe(de, "\"#3e546e\"); }\n", "   " + r[2] + "\n");
+    } else poe(de, a, r[0]);
+  }
+  poe("function carro(c, x, y, k, o) {", "if (liga() && j < H - 4) {", "if (liga()) { VIDRO.ret(c, x + l + 3, by - bh - H + j, m - l - 5, 1, .55); VIDRO.ret(c, x + m + 1, by - bh - H + j, g - m - 4, 1, .55); } ", 1);
+  poe("function carro(c, x, y, k, o) {", "    for (let j = 0; j < H; j++) { const t = j / H", "    VIDRO.pinta(c, x + 6, by - bh, L - 12, bh);\n", 1);
+  poe("function carro(c, x, y, k, o) {", "r(c, x + l, by - bh - H + j, g - l, 1, k);", " VIDRO.pinta(c, x + l, by - bh - H + j, g - l, 1);");
+  poe("function carro(c, x, y, k, o) {", "Math.round(bh * 0.45) - 1, shade(k, -0.14));", " VIDRO.pinta(c, x + 2, by - Math.round(bh * 0.45) + 1, L - 4, Math.round(bh * 0.45) - 5);");
+  poe("function perkMachine(c, R, x0, yBase, id) {", "P.r(c, x + w2 - 1, y, 1, h, dd);\n", "  VIDRO.ret(c, x + 3, y + 20, w2 - 8, h - 26, .08);\n");
+  poe("function toBitmaps(T2, cb) {", "    t.c = b;\n", "    b.__vid = t.c.__vid;\n", 1);
+  const i = t.lastIndexOf("</body>"), s = '<script src="/prototypes/luz/luz.js"><\/script>';
+  t = i > 0 ? t.slice(0, i) + s + t.slice(i) : t + s;
+  t = t.replace(/<head>/i, '<head><base href="/"><script src="/prototypes/luz/vidro.js"><\/script>');
+  document.open(); document.write(t); document.close();
+});
+</script></body></html>

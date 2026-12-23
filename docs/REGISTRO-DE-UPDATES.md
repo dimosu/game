@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-23 — protótipo de luz volumétrica no jogo original (sem versão de jogo)
+- Quem: amigo (Diego)
+- Status: ABERTO (PR #NNN, branch claude/prototipo-luz-volumetrica), para o dono analisar
+- O que mudou: **nada no jogo dos jogadores.** Protótipo em `prototypes/luz/` que abre o jogo do repositório com luz dinâmica, ar com volume, fumaça que guarda o clarão, poças na rua, piso interno polido, reflexo leve em vidro e lataria, contorno de luz no tiro e skins que iluminam o cenário. Nenhum desenho foi alterado. Tecla L compara com o visual de hoje.
+- Arquivos principais: prototypes/luz/ (README com como abrir, como funciona e o caminho para virar patch); prévias em prototypes/luz/previa/
+- SQL: nenhum
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main)
+- Pendências / cuidados: não testado em celular, placa integrada, Firefox, Safari, app de PC nem online. Só abre no servidor local (`node tools/serve.js`). Para ir ao jogo precisa ser reescrito como patch, ligado aos perfis de aparelho e com opção em AJUSTES.
+
 ### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
 - Quem: dono (thread "Corrigir zumbis sumindo no online")
 - Status: NO AR (PR #119, 23/12), publicado com ok do dono
