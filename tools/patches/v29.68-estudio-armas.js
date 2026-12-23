@@ -1,6 +1,6 @@
 // v29.68: ESTÚDIO DE ARMAS novo (só admin). Editor de pixel com camadas; o mesmo desenho sai como SKIN de uma arma ou como ARMA NOVA (fogo ou branca).
 // Troca o estúdio da v29.43 (módulo e css). Arma nova é ficha no banco (arm_weapons) e entra em WEAP/GUNS/MELEE sem recarregar.
-// Uso: node tools/patches/v29.68-estudio-armas.js index.html [versão-nova]   (roda depois do v29.65-adega.js)
+// Uso: node tools/patches/v29.68-estudio-armas.js index.html [versão-nova]   (roda depois do v29.69-deus-loja.js; publicado como v29.70)
 const fs = require('fs'), path = require('path');
 const F = process.argv[2], V = process.argv[3] || '29.68', DIR = path.join(__dirname, 'v29.68-estudio-armas');
 let s = fs.readFileSync(F, 'utf8');

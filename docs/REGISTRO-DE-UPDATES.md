@@ -25,15 +25,25 @@
 
 ## Entradas (mais nova primeiro)
 
-### v29.68 — 2026-12-22 — ESTÚDIO DE ARMAS novo: skin de desenho livre e ARMA NOVA feita no jogo
+### v29.70 — 2026-12-22 — ESTÚDIO DE ARMAS novo: skin de desenho livre e ARMA NOVA feita no jogo
 - Quem: dono (thread "Criar estúdio de armas e skins")
-- Status: ABERTO (PR #103, branch claude/project-thread-u4cv1r), esperando ok do dono
+- Status: NO AR (PR #103, 22/12), publicado com ok do dono
 - O que mudou: o ESTÚDIO DE ARMAS (só admin; botão no ARMÁRIO e aba ARMAS do ESTÚDIO) foi refeito no nível do estúdio de roupa: cor livre, camadas, zoom, seleção, linha, luz e sombra, contorno, desfazer, 31 paletas do jogo e 3 tiradas dos sprites do dono. Começa do zero, de qualquer arma do jogo ou de um dos 9 sprites extras do dono; dá para montar com coronha, corpo e cano de armas diferentes e importar PNG. O mesmo desenho sai como SKIN DE ARMA ou como ARMA NOVA (de fogo ou corpo a corpo), com nome, números, preço, loja e geladeira. TESTAR NO JOGO abre uma partida que não vale moeda. Exporta arquivo (.json com camadas) e PNG.
 - **Vale para todos os jogadores:** arma nova publicada aparece na loja da partida, na geladeira (se marcada), na mesa de upgrade, no ARMÁRIO e no online, sem publicar versão nova do jogo. Corrigido: skin feita no estúdio não aparecia para o parceiro no online.
 - Arquivos principais: tools/patches/v29.68-estudio-armas.js + tools/patches/v29.68-estudio-armas/ (nucleo.js = ARM.NOVA, tela.js = AEST, estudio.css, extras.json); QA tools/qa/estudio-armas.js <saida> [--celular] e tools/qa/multi.js --so-armas; SQL testado em tests/integration/estudio-armas/run.sh; prints production/qa/evidence/estudio-armas-v29.68/
-- SQL: supabase/migrations/v29_68_arma_nova.sql — PENDENTE (tabela arm_weapons e arm_studio_save aceitando desenho). Aplicar ANTES de mesclar.
-- Versão: QZ_VERSION 29.68, CACHE qz-v29.68 (29.66 granadas é o PR #101, 29.67 efeitos, 29.69 metralhadora é o PR #102; o patch foi rodado em cima dos dois PRs e encaixa)
-- Pendências / cuidados: roda depois do v29.65-adega.js. Troca o módulo da v29.43 inteiro (nucleo.js no lugar de estudio-armas.js). Arma do estúdio tem id `n...` e `estudio:1` em WEAP/MELEE; som, clarão e pose vêm de `modelo`: código que compara id de arma deve usar `W.modelo || id`. Quem recebe pela rede um id que não conhece chama ARM.falta(id), que busca o catálogo (no máximo a cada 10 s). Arma publicada não é apagada, só sai de venda. Limites dos números ficam em CAMPOS (nucleo.js) e no SQL: mudar nos dois. Arma nova ainda não pode ser posta na parede pelo criador de mapas e não tem animação de quadros. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") e tools/qa/hub-armas.js com a falha da mesa de upgrade, que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+- SQL: supabase/migrations/v29_68_arma_nova.sql (tabela arm_weapons e arm_studio_save aceitando desenho) — APLICADO em 2026-12-22 com ok do dono; conferido: RLS ligado, anon só lê o catálogo
+- Versão: QZ_VERSION 29.70, CACHE qz-v29.70 (feita como v29.68 e renumerada porque a 29.69 entrou antes; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do v29.69-deus-loja.js. Troca o módulo da v29.43 inteiro (nucleo.js no lugar de estudio-armas.js). Arma do estúdio tem id `n...` e `estudio:1` em WEAP/MELEE; som, clarão e pose vêm de `modelo`: código que compara id de arma deve usar `W.modelo || id`. Quem recebe pela rede um id que não conhece chama ARM.falta(id), que busca o catálogo (no máximo a cada 10 s). Arma publicada não é apagada, só sai de venda. Limites dos números ficam em CAMPOS (nucleo.js) e no SQL: mudar nos dois. Arma nova ainda não pode ser posta na parede pelo criador de mapas e não tem animação de quadros. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") e tools/qa/hub-armas.js com a falha da mesa de upgrade, que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
+### v29.69 — 2026-12-22 — VAI FALAR COM DEUS igual às outras armas (loja e desenho)
+- Quem: dono (thread "Corrigir VAI FALAR COM DEUS na loja")
+- Status: NO AR (PR #102, 22/12), publicado com ok do dono
+- O que mudou: na LOJA DA QUEBRADA a arma fica apagada e com o preço vermelho enquanto falta dinheiro, como as outras (antes ficava acesa sempre). Desenho refeito no traço da folha de armas: mesmas cores, sem contorno preto, mesmo comprimento das outras pesadas. Vale na loja, na mão, no HUD e no parceiro online. O cano continua girando e avermelhando.
+- Só visual: preço, dano, giro, calor, munição e sons da v29.48 (do amigo) não mudam.
+- Arquivos principais: tools/patches/v29.69-deus-loja.js + tools/patches/v29.69-deus-loja/sprite.js; QA tools/qa/deus-loja.js e checagem nova em tools/qa/multi.js; prints production/qa/evidence/deus-loja-v29.69/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.69, CACHE qz-v29.69 (29.66 granadas, 29.67 efeitos e 29.68 estúdio de armas são de outras threads do dono; se a ordem de publicação mudar, renumerar)
+- Pendências / cuidados: troca o bloco do sprite dentro do módulo DEUS (roda em qualquer ordem com 29.66 a 29.68, depois do v29.48). shopState pode devolver `semGrana: 1` junto com `dis` para o cartão apagar mesmo com o botão travado. O giro e o calor do cano do parceiro não vão pela rede (já era assim). tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
 
 ### v29.65 — 2026-12-22 — ADEGA DO MARCÃO nova: a primeira fase agora é o mapa que o dono fez no criador
 - Quem: dono (thread "Trocar Adega do Marcão na campanha")

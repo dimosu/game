@@ -380,6 +380,15 @@ async function player(b, uid, size, mobile) {
     await wait(400);
     if (flags.includes('--so-armas')) { console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0); }
   }
+  // v29.69: VAI FALAR COM DEUS com o desenho novo na mão do anfitrião aparece igual na tela do convidado
+  await A.evaluate(() => { const p = S.player; window.__ws0 = p.ws[0]; window.__cur0 = p.cur; p.ws[0] = { id: 'deus', rk: 'blue', mag: 750, res: 0 }; p.cur = 0; });
+  await B.evaluate(() => { const b = S.bots[0]; S.player.x = b.x + 90; S.player.face = -1; });
+  await wait(1500);
+  const dz = await Promise.all(all.map((p, i) => p.evaluate((i) => { const q = i ? S.bots[0] : S.player, w = curW(q), g = GUNS[w.id]; return [w.id, g.w, g.h, g.img.toDataURL().length].join(' '); }, i)));
+  ok(dz[0] === dz[1] && /^deus 66 20 /.test(dz[0]), 'VAI FALAR COM DEUS do anfitrião aparece com o desenho novo no convidado (' + dz.join(' / ') + ')');
+  for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'deus-' + n + '.png') });
+  await A.evaluate(() => { const p = S.player; p.ws[0] = window.__ws0; p.cur = window.__cur0; });
+  await wait(600);
 
   // ------------------------------------------------ --stress: os dois jogam sozinhos (andam, atiram, chutam, esquivam) e conta quadros desenhados por segundo
   if (flags.includes('--stress')) {
