@@ -27,7 +27,7 @@
 
 ### v29.72 — 2026-12-23 — efeitos em sprite, sons novos, portas no chute e vídeo de novidades
 - Quem: dono (thread "Aprimorar efeitos visuais do jogo")
-- Status: ABERTO (PR #100, branch claude/project-thread-jjhpx2), esperando ok do dono
+- Status: NO AR (PR #100, 22/12), publicado com ok do dono
 - O que mudou: **vale para todos os jogadores:** 1) explosão, fogo, clarão do tiro, sangue, crítico, chute, corte, arranhão, poeira, bebida, seringa, arma evoluída, geladeira, bônus, KABUM, missão cumprida, parceiro levantado, zumbi queimando ou envenenado e chefe derrotado (com fogos) têm animação em pixel. 2) A porta comprada abre de 4 jeitos: na mão (calmaria), no chute (zumbi a menos de 300 px), no ombro (chegou correndo) e erguendo (porta de aço), cada um com poeira, lascas e som próprios. 3) 33 sons novos: portas, bebida, seringa, upgrade, geladeira, fogo, veneno, interruptores, loja, vestir roupa, missão, chefe. 4) NOVIDADES na tela inicial: cartão, botão e janela com o vídeo da atualização; VER NOVIDADES no aviso de versão nova; o vídeo também está no painel/. Dano, preço, física, som das armas, som de explosão e músicas não mudam.
 - Online: o parceiro vê acerto, golpe, chute, bebida, seringa, upgrade, poeira, zumbi em chamas e o jeito que a porta foi aberta.
 - Arte: Super Pixel Effects Gigapack (Free Version), Will Tice / unTied Games, com crédito em AJUSTES > CRÉDITOS, que a licença exige. **O pacote original não pode entrar neste repositório público**, só o atlas do jogo; e a arte não pode treinar IA. Sons: 400 Sounds Pack, Chequered Ink (domínio público, CC0; crédito por cortesia).
