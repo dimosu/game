@@ -11,7 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // V = versão que o jogo publica com este vídeo; NOME = arquivo, sem número, para não mudar se a versão for renumerada
-const V = "29.72", NOME = "efeitos-e-portas", TITULO = "Efeitos e sons novos, e 4 jeitos de abrir porta";
+const V = "29.74", NOME = "efeitos-e-portas", TITULO = "Efeitos e sons novos, e 4 jeitos de abrir porta";
 const LISTA = ["Porta aberta na mão, no chute, no ombro ou no muque", "Explosão, fogo, tiro e golpe com animação em pixel", "33 sons novos de porta, bebida, seringa e mais", "No online, o parceiro vê tudo também"];
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.resolve(HERE, "../../media/novidades");
 fs.mkdirSync(OUT, { recursive: true });

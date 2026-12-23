@@ -387,6 +387,25 @@ async function player(b, uid, size, mobile) {
   const dz = await Promise.all(all.map((p, i) => p.evaluate((i) => { const q = i ? S.bots[0] : S.player, w = curW(q), g = GUNS[w.id]; return [w.id, g.w, g.h, g.img.toDataURL().length].join(' '); }, i)));
   ok(dz[0] === dz[1] && /^deus 66 20 /.test(dz[0]), 'VAI FALAR COM DEUS do anfitrião aparece com o desenho novo no convidado (' + dz.join(' / ') + ')');
   for (const [p, n] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'deus-' + n + '.png') });
+  // v29.73: armas novas, GLOCK redesenhada e fuzil com a cor da AK na mão do anfitrião aparecem iguais na tela do convidado, atirando
+  for (const id of ['fal', 'g3', 'ia2', 'galil', 'akcurta', 'caca', 'mosquetao', 'papo', 'dragunov', 'glock', 'm4']) {
+    await A.evaluate((id) => { const p = S.player; p.ws[0] = { id, rk: 'blue', mag: WEAP[id].mag, res: 50 }; p.cur = 0; S.input.fire = true; }, id);
+    await wait(900);
+    const v = await Promise.all(all.map((p, i) => p.evaluate((i) => { const q = i ? S.bots[0] : S.player, w = curW(q), g = GUNS[w.id]; return [w.id, g.w, g.h, ARM.corta(w.id + '.padrao').toDataURL().length].join(' '); }, i)));
+    ok(v[0] === v[1] && v[0].startsWith(id + ' '), id + ' do anfitrião aparece igual no convidado (' + v.join(' / ') + ')');
+    if (id === 'fal' || id === 'dragunov') await B.screenshot({ path: path.join(OUT, 'nova-' + id + '-convidado.png') });
+    await A.evaluate(() => { S.input.fire = false; });
+  }
+  // o convidado atira com arma nova e o dano chega no anfitrião
+  await A.waitForFunction(() => S.zs.some((z) => z.nid && z.state === 'in' && !z.boss && !(z.emerge > 0)), null, { timeout: 40000 });
+  const zi = await A.evaluate(() => { const b = S.bots[0], z = S.zs.find((z) => z.nid && z.state === 'in' && !z.boss && !(z.emerge > 0)); window.__z = z; window.__zh = z.hp; z.hp = 9e4; z.x = b.x + 80; z.y = z.gy = b.y; z.plat = null; return [z.nid, z.hp]; });
+  await B.evaluate(() => { const p = S.player; window.__wb = p.ws[0]; window.__cb = p.cur; p.ws[0] = { id: 'dragunov', rk: 'blue', mag: 10, res: 50 }; p.cur = 0; });
+  await wait(500);
+  await B.evaluate((n) => { const p = S.player; window.__ti = setInterval(() => { const z = S.zs.find((q) => q.nid === n); if (z) { p.face = z.x > p.x ? 1 : -1; p.aim = Math.atan2(z.y - 26 - (p.y - 30), Math.abs(z.x - p.x)); } S.input.fire = true; }, 16); }, zi[0]);
+  await wait(2500);
+  const zd = await A.evaluate(() => { const z = window.__z, r = [curW(S.bots[0]).id, z.hp]; z.hp = Math.min(z.hp, window.__zh); return r; });
+  await B.evaluate(() => { clearInterval(window.__ti); S.input.fire = false; S.player.ws[0] = window.__wb; S.player.cur = window.__cb; });
+  ok(zd[0] === 'dragunov' && zd[1] < zi[1], 'tiro da DRAGUNOV do convidado tira vida do zumbi no anfitrião (' + zi[1] + ' -> ' + zd.join(' ') + ')');
   await A.evaluate(() => { const p = S.player; p.ws[0] = window.__ws0; p.cur = window.__cur0; });
   await wait(600);
 
@@ -581,7 +600,7 @@ async function player(b, uid, size, mobile) {
   await wait(900);
   const dA = await A.evaluate(() => ({ down: S.player.down, dead: S.player.dead }));
   ok(dA.down > 0 && !dA.dead, 'anfitrião caiu (não morreu)');
-  const hid0 = await B.evaluate(() => { const a = S.bots[0]; S.player.x = a.x - 200; return 0; });
+  const hid0 = await B.evaluate(() => { const a = S.bots[0]; S.player.x = a.x < 300 ? a.x + 200 : a.x - 200; return 0; });
   await wait(500);
   ok(await B.evaluate(() => $('bRev').classList.contains('hidden')), 'botão LEVANTAR escondido longe do parceiro');
   await B.evaluate(() => { const a = S.bots[0]; S.player.x = a.x - 36; S.player.y = a.y; });
