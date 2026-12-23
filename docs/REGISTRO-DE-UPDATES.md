@@ -27,7 +27,7 @@
 
 ### v29.81 — 2026-12-23 — som de arma novo, sem chiado
 - Quem: dono (thread "Aprimorar efeitos visuais do jogo")
-- Status: NO AR (PR #NUM, 23/12), publicado com ok do dono ("crie só o necessário e já dá upload agora")
+- Status: NO AR (PR #109, 23/12), publicado com ok do dono ("crie só o necessário e já dá upload agora")
 - O que mudou: **vale para todos os jogadores:** tiro de todas as armas, pente saindo e entrando, ferrolho e bomba da escopeta são gravações no lugar do som feito por código, que chiava. Armas parecidas dividem o mesmo som (15 famílias, 1 a 3 versões de cada, para não repetir igual). Cartucho, gatilho seco, cápsula, RPG, GAMBIARRA, VAI FALAR COM DEUS, explosão, portões e músicas não mudam.
 - Online: o tiro do parceiro usa o mesmo som novo (nada novo vai pela rede).
 - Arquivos principais: tools/patches/v29.81-som-armas.js (só sobe a versão); media/sfx/{tiro_,arma_}*.mp3 (577 KB) + index.json, por tools/som/armas.py <pasta dos .flac>; textos em tools/som/armas.json; gerados com tools/som/comfy_gerar.py --lista armas.json (Stable Audio 3 no ComfyUI do dono)
