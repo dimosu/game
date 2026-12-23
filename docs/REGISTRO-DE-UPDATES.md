@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-23 — teste: falas e cena da história iguais para os dois no online (sem versão de jogo)
+- Quem: dono (thread "Sugerir mecânicas e história da campanha")
+- Status: ABERTO (branch claude/project-thread-4ukdvm)
+- O que mudou: nada no jogo. Conferido com dois jogadores que o convidado vê o quadrinho, as 8 falas do rádio do capítulo 1 (mesmo texto e ordem do anfitrião) e as legendas da cena do Butantan. O tools/qa/historia-multi.js agora grava o que cada um vê e compara.
+- Arquivos principais: tools/qa/historia-multi.js
+- SQL: nenhum
+- Versão: não muda
+- Pendências / cuidados: falas que ainda estão na fila quando o capítulo acaba não tocam (vale para os dois); no jogo de verdade as ondas dão tempo de sobra, no teste é preciso esperar o rádio calar antes de instalar a placa.
+
 ### v29.85 — 2026-12-23 — modo história no online, dificuldade na campanha, rádio novo e entrega das peças
 - Quem: dono (thread "Sugerir mecânicas e história da campanha")
 - Status: NO AR (PR #110, 23/12), publicado com ok do dono
