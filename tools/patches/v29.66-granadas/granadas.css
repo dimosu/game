@@ -1,0 +1,6 @@
+/* v29.66: granadas */
+#nadeChip canvas{height:auto!important}
+#nadeChip .ng{gap:4px}
+#armScr.gran .arEstB,#armScr.gran .arSeg[data-k="2"]{display:none!important}
+.ldRow canvas[data-i^="mini_"]{vertical-align:middle;margin:0 3px 0 9px}
+#armScr.gran .arW{height:auto;min-height:74px;flex:none}

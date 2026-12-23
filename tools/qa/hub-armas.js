@@ -67,6 +67,7 @@ const T = (ms) => new Promise((r) => setTimeout(r, ms));
     const mesa = await p.evaluate(() => {
       const r = [];
       S.player.cash = 50000;
+      doInteract({ k: 'pap' }, 'edge', 0); // desde a v29.59 o 1º aperto só inspeciona
       for (let i = 0; i < 4; i++) { const w = curW(), rk = w.rk; doInteract({ k: 'pap' }, 'edge', 0); r.push(rk + '>' + curW().rk); }
       return { r, cash: S.player.cash };
     });
