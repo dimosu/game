@@ -1,4 +1,4 @@
-/* ==== AEST v29.73: a tela do ESTÚDIO DE ARMAS ====
+/* ==== AEST v29.74: a tela do ESTÚDIO DE ARMAS ====
    Editor de pixel com cor livre, camadas, zoom, seleção, paletas, peças tiradas das armas do jogo e três marcas (mão, segunda mão, ponta).
    ANIMAÇÃO: st.P.nq quadros; cada camada guarda um desenho por quadro (Cam.q) ou o mesmo para todos (Cam.fx). st.F = quadro aberto.
    Ghost: os quadros vizinhos aparecem transparentes, vermelho = antes, azul = depois; a arma original também pode ficar de ghost.
@@ -919,7 +919,7 @@
     diz("Enviando...");
     return NET.rpc("arm_weapon_save", { p: { id, nome, status, nova: !r.srv, def: { tipo: l.tipo, modelo: l.modelo, preco: l.preco, loja: l.loja, geladeira: l.geladeira, n: l.n, arte: l.arte } } }).then((o) => { r.id = o.id; r.srv = 1; r.status = o.status; feito(status, "A arma", a.anim && !(o.def && o.def.arte && o.def.arte.anim)); }, (e) => diz(falha(e), 1));
   }
-  function feito(status, q0, semAnim) { sfx("buy"); st.sujo = 1; salvaLocal(); uiDir(); listas(); N.baixa(); diz(q0 + (status === "publicado" ? " est\xE1 no jogo, para todos." : status === "fora" ? " saiu de venda. Quem j\xE1 tem continua usando." : " ficou guardada na conta como rascunho.")); if (semAnim) diz(q0 + " foi, mas parada: o banco ainda n\xE3o guarda anima\xE7\xE3o (SQL v29.73). O desenho com os quadros est\xE1 neste aparelho.", 1); }
+  function feito(status, q0, semAnim) { sfx("buy"); st.sujo = 1; salvaLocal(); uiDir(); listas(); N.baixa(); diz(q0 + (status === "publicado" ? " est\xE1 no jogo, para todos." : status === "fora" ? " saiu de venda. Quem j\xE1 tem continua usando." : " ficou guardada na conta como rascunho.")); if (semAnim) diz(q0 + " foi, mas parada: o banco ainda n\xE3o guarda anima\xE7\xE3o (SQL v29.74). O desenho com os quadros est\xE1 neste aparelho.", 1); }
   function ganha() { NET.rpc("arm_studio_give_me", { p_id: st.P.skin.id }).then((r) => { try { ECO.items = Array.from(new Set((ECO.items || []).concat(r.items || []))); } catch (e) {} sfx("buy"); diz("A skin \xE9 sua: equipe no ARM\xC1RIO."); }, (e) => diz(falha(e), 1)); }
   function apagaConta() { const P = st.P, ok = () => { if (P.modo === "arma") { P.arma.srv = 0; P.arma.id = ""; } else P.skin.id = null; sujou(); uiDir(); listas(); diz("Rascunho apagado da conta. O desenho continua neste aparelho."); }; (P.modo === "arma" ? NET.rpc("arm_weapon_delete", { p_id: P.arma.id }) : NET.rpc("arm_studio_delete", { p_id: P.skin.id })).then(ok, (e) => diz(falha(e), 1)); }
 

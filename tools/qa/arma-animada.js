@@ -1,4 +1,4 @@
-// QA da ANIMAÇÃO no estúdio de armas (v29.73): quadros, ghost, tocar, animações prontas, camadas trancada e igual em todos, folha de quadros, skin e arma animadas no jogo.
+// QA da ANIMAÇÃO no estúdio de armas (v29.74): quadros, ghost, tocar, animações prontas, camadas trancada e igual em todos, folha de quadros, skin e arma animadas no jogo.
 // O banco é simulado (o de verdade é testado em tests/integration/estudio-armas). Uso: node tools/qa/arma-animada.js <pasta-saida> [--celular]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');

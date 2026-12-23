@@ -1,4 +1,4 @@
-/* ---- estúdio de armas v29.73 (só admin; mesma cara do estúdio de pixel) ---- */
+/* ---- estúdio de armas v29.74 (só admin; mesma cara do estúdio de pixel) ---- */
 #armScr .arEstB { margin-right: 8px; }
 #arEst{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#0c0a11;color:#f3ead8;font-family:var(--fz);
   --tape:#d9c99b;--ink:#0b0910;--line:#2c2636;--hi:#ffd84a;--go:#8be04e;--bad:#e0283a;--dim:#a79db8}

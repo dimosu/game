@@ -1,4 +1,4 @@
--- v29.73: ANIMAÇÃO no estúdio de armas. A arte (skin de desenho livre e arma nova) pode levar quadros em arte.anim.
+-- v29.74: ANIMAÇÃO no estúdio de armas. A arte (skin de desenho livre e arma nova) pode levar quadros em arte.anim.
 -- Não cria tabela nem mexe em preço, moeda ou permissão: só ensina arm_arte_ok (confere) e arm_arte_so (guarda só o conhecido) sobre o campo novo.
 -- anim = {ms: 50..1000, modo: 'sempre'|'vaivem'|'tiro'|'recarga', t: [1..9 por quadro, com o primeiro], q: [quadro 2, quadro 3, ... até 11]}
 -- Cada quadro tem h linhas iguais às de arte.px, na mesma paleta; "=" quer dizer "linha igual à do primeiro quadro".

@@ -1,16 +1,18 @@
-// v29.73: ESTÚDIO DE ARMAS com animação (só admin): quadros, linha do tempo, ghost, animações prontas, elipse, pontilhado, camada trancada, com força e igual em todos os quadros.
+// v29.74: ESTÚDIO DE ARMAS com animação (só admin): quadros, linha do tempo, ghost, animações prontas, elipse, pontilhado, camada trancada, com força e igual em todos os quadros.
 // Skin e arma nova animadas aparecem se mexendo na mão, no chão, na loja, no ARMÁRIO e no parceiro online.
-// Troca o núcleo, a tela e o css da v29.68. Uso: node tools/patches/v29.73-arma-animada.js index.html [versão-nova]   (roda depois do v29.68-estudio-armas.js)
+// Troca o núcleo, a tela e o css da v29.68. Uso: node tools/patches/v29.74-arma-animada.js index.html [versão-nova]   (roda depois do v29.73-armas-novas.js)
 const fs = require('fs'), path = require('path');
-const F = process.argv[2], V = process.argv[3] || '29.73', DIR = path.join(__dirname, 'v29.73-arma-animada'), ANT = path.join(__dirname, 'v29.68-estudio-armas');
+const F = process.argv[2], V = process.argv[3] || '29.74', DIR = path.join(__dirname, 'v29.74-arma-animada'), ANT = path.join(__dirname, 'v29.68-estudio-armas');
 let s = fs.readFileSync(F, 'utf8');
-if (s.includes('AEST v29.73')) throw new Error('v29.73 já aplicado');
+if (s.includes('AEST v29.74')) throw new Error('v29.74 já aplicado');
 const le = (d, f) => fs.readFileSync(path.join(d, f), 'utf8').trim();
 const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error('esperava 1 ocorrência (' + n + '): ' + a.slice(0, 200)); s = s.replace(a, () => b); };
 
 const extras = JSON.stringify(JSON.parse(le(ANT, 'extras.json'))).replace(/</g, '\\u003c');
 const tela = (d) => le(d, 'tela.js').replace('/*EXTRAS*/[]', () => extras);
-rep(le(ANT, 'nucleo.js'), le(DIR, 'nucleo.js'));
+// a v29.73-armas-novas pôs a linha do `semi` dentro do núcleo; o núcleo novo já vem com ela
+const SPL = '    if (B.splash) W.splash = B.splash;';
+rep(le(ANT, 'nucleo.js').replace(SPL, () => SPL + '\n    if (B.semi) W.semi = B.semi;'), le(DIR, 'nucleo.js'));
 rep(tela(ANT), tela(DIR));
 rep(le(ANT, 'estudio.css'), le(DIR, 'estudio.css'));
 

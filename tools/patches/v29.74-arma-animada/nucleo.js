@@ -1,4 +1,4 @@
-/* ==== ESTÚDIO DE ARMAS v29.73 (núcleo): skin de arma e arma nova feitas no jogo, com ou sem animação ====
+/* ==== ESTÚDIO DE ARMAS v29.74 (núcleo): skin de arma e arma nova feitas no jogo, com ou sem animação ====
    Só admin cria e publica (o banco decide: studio_is_admin / crm_admins). A tela fica no bloco AEST, no fim do arquivo.
    Um desenho serve para duas coisas:
    - SKIN: receita guardada em arm_skins. A antiga (v29.43) é cor em cima da arte de fábrica; a nova leva a arte inteira em receita.arte.
@@ -13,7 +13,7 @@
    mostram a animação sem saber que ela existe. Quem COPIA a imagem uma vez só (tela em DOM) chama ARM.espelha(copia, imagem).
    Nada disso vai pela rede: a rede manda o id da arma ou da skin, e cada aparelho anima com o catálogo dele.
    Tudo que chega de arquivo ou do servidor passa por limpaArte / limpaArma.
-   Banco: supabase/migrations/v29_43_estudio_armas.sql, v29_68_arma_nova.sql e v29_73_arma_animada.sql. */
+   Banco: supabase/migrations/v29_43_estudio_armas.sql, v29_68_arma_nova.sql e v29_74_arma_animada.sql. */
 (function () {
   "use strict";
   const ARM = window.ARM;
@@ -310,6 +310,7 @@
     if (W.range >= 720) delete W.range;
     if (B.proj) W.proj = B.proj;
     if (B.splash) W.splash = B.splash;
+    if (B.semi) W.semi = B.semi;
     if (ARM.BASE) delete ARM.BASE[id]; // números de fábrica que o ARMÁRIO usa para somar acessório
     if (MF_KIND[o.modelo]) MF_KIND[id] = MF_KIND[o.modelo];
     const set = new Set(), d = f.um.getContext("2d").getImageData(0, 0, f.um.width, f.um.height).data;
