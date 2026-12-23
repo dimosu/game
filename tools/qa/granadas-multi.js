@@ -28,11 +28,12 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
     const viu = await para.waitForFunction((k) => { const q = S.nades.find((o) => o.k === k); return q && [q.net, q.sk]; }, k, { timeout: 1500, polling: 10 }).then((h) => h.jsonValue(), () => null);
     ok(viu && viu[0] === 1 && viu[1] === sk, nome + ' joga ' + k + ': o outro vê voando com a skin ' + JSON.stringify(viu));
     if (k === 'termica') {
-      await wait(1300);
-      const g = await Promise.all(all.map((p) => p.evaluate(() => { const q = S.nades[0]; return q && [q.arde > 0, !!q.z, Math.round(q.x)]; })));
-      ok(g[0] && g[1] && g[0][0] && g[1][0] && g[0][1] && g[1][1] && Math.abs(g[0][2] - g[1][2]) < 12, '  térmica grudada no mesmo zumbi nos dois ' + JSON.stringify(g));
+      const g = await Promise.all(all.map((p) => p.waitForFunction(() => { const q = S.nades.find((o) => o.k === 'termica'); return q && q.arde > 0 && q.z && Math.round(q.x); }, null, { timeout: 3000, polling: 10 }).then((h) => h.jsonValue(), () => null)));
+      ok(g[0] && g[1] && Math.abs(g[0] - g[1]) < 12, '  térmica grudada no mesmo zumbi nos dois ' + JSON.stringify(g));
+      await wait(2200);
+      const f = await Promise.all(all.map((p) => p.evaluate(() => ({ ex: __ex.map((e) => e[0]), poc: S.fires.map((f) => Math.round(f.x)).sort((a, b) => a - b), fx: S.fires.every((f) => f.fx), z: __alvo.fxFogo > S.t }))));
+      ok(f[0].ex.length === 1 && f[1].ex.length === 1 && f[0].poc.length === 9 && f[1].poc.length === 9 && f[0].poc.every((x, i) => Math.abs(x - f[1].poc[i]) < 14) && f[0].z && f[1].z, '  explode e espalha as mesmas 9 poças nos dois, com o zumbi em chamas ' + JSON.stringify(f));
       await para.screenshot({ path: `${OUT}/${nome === 'convidado' ? 'pc' : 'celular'}-termica-do-parceiro.png` });
-      await wait(1000);
     } else if (k === 'molotov') {
       await wait(1300);
       const f = await Promise.all(all.map((p) => p.evaluate(() => S.fires.map((f) => [Math.round(f.x), f.fx]))));
@@ -47,7 +48,7 @@ const testes = async ({ A, B, all, ok, wait, OUT }) => {
     await wait(300);
     // dano uma vez só: o que o zumbi perdeu no anfitrião = o que quem jogou causou
     const hp1 = await A.evaluate(() => __alvo.hp), meu = await de.evaluate(() => __dz), seu = await para.evaluate(() => __dz), perdeu = hp0 - hp1;
-    const certo = de === A ? perdeu > 0 && seu === 0 && Math.abs(perdeu - meu) < 2 : perdeu > 0 && Math.abs(perdeu - meu) <= (k === 'termica' || k === 'molotov' ? 160 : 3);
+    const certo = de === A ? perdeu > 0 && seu === 0 && Math.abs(perdeu - meu) < 2 : perdeu > 0 && Math.abs(perdeu - meu) <= (k === 'termica' || k === 'molotov' ? 200 : 3);
     ok(certo, '  dano conta uma vez só: zumbi perdeu ' + Math.round(perdeu) + ', quem jogou causou ' + Math.round(meu));
   }
   // lixo pela rede não quebra

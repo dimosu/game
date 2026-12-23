@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.84 — 2026-12-23 — TÉRMICA explode e espalha fogo; MOLOTOV quebra no zumbi e na parede
+- Quem: dono (thread "Adicionar granadas novas e skins")
+- Status: NO AR (PR #112, 23/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** 1) TÉRMICA: gruda no zumbi, na parede ou no chão, solta faísca branca por 0,6 s, explode (300 de dano) e joga 8 brasas que espalham fogo pelo chão por 7 s. Zumbi que encosta no fogo dela continua queimando uns 4 s depois de sair (180 por segundo). Antes só grudava e queimava num ponto. Preço igual (R$ 1.500). 2) MOLOTOV: quebra também no zumbi e na parede (antes atravessava o zumbi e quicava na parede). 3) Fogo no chão não passa mais para o outro lado de parede ou porta fechada (vale também para galão e tambor). ABACAXI, QUICANTE e CACHO foram conferidos e não mudaram.
+- Online: o parceiro vê a térmica grudar, explodir, as mesmas poças no mesmo lugar e o zumbi em chamas; o dano conta uma vez só.
+- Arquivos principais: tools/patches/v29.84-termica.js; QA tools/qa/granadas.js [--so=pc|celular] (parede e andar de cima novos) e tools/qa/granadas-multi.js [--relay]; prints production/qa/evidence/granadas-v29.84/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.84, CACHE qz-v29.84 (29.82 é o PR #110; se a ordem mudar, renumerar com o 2º argumento do patch)
+- Pendências / cuidados: roda depois do v29.83-sampa-em-breve.js. Os números ficam em NADES.termica (pavio, poca, brasas, arde, gruda). A mensagem "gr" não mudou de formato: em "x" da térmica a lista leva as brasas, e "a" agora quer dizer "grudou, vai explodir". Poça de fogo com `tm: 1` é da térmica: põe fogo no zumbi (GRAN.pega, z.tmFogo) em vez de dar o dano do molotov, e várias poças juntas não somam. Parceiro com versão antiga não vê as brasas. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.83 — 2026-12-23 — cartão da campanha 2, SAMPA APAGÃO, na tela de campanhas
 - Quem: dono (thread "Criar PDF da história da campanha")
 - Status: NO AR (PR #111, 23/12), publicado com ok do dono
