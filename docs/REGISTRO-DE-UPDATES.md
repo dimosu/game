@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v29.78 — 2026-12-23 — efeitos em sprite, portas no chute e sons novos
+- Quem: dono (thread "Aprimorar efeitos visuais do jogo")
+- Status: NO AR (PR #100, 22/12 22h de Brasília), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores:** 1) explosão, fogo, clarão do tiro, sangue, crítico, chute, corte, arranhão, poeira, bebida, seringa, arma evoluída, geladeira, bônus, KABUM, missão cumprida, parceiro levantado, zumbi queimando ou envenenado e chefe derrotado (com fogos) têm animação em pixel. 2) A porta comprada abre de 4 jeitos: na mão (calmaria), no chute (zumbi a menos de 300 px), no ombro (chegou correndo) e erguendo (porta de aço), cada um com poeira e lascas. 3) Sons novos de bebida, seringa, upgrade, geladeira, fogo, veneno, interruptores, loja, vestir roupa, missão e chefe. O portão de ferro que corre e a porta de aço que sobe ficam com o som de antes, a pedido do dono. Dano, preço, física, som das armas, som de explosão e músicas não mudam.
+- Online: o parceiro vê acerto, golpe, chute, bebida, seringa, upgrade, poeira, zumbi em chamas e o jeito que a porta foi aberta.
+- Arte: Super Pixel Effects Gigapack (Free Version), Will Tice / unTied Games, com crédito em AJUSTES > CRÉDITOS, que a licença exige. **O pacote original não pode entrar neste repositório público**, só o atlas do jogo; e a arte não pode treinar IA. Sons: 400 Sounds Pack, Chequered Ink (domínio público, CC0; crédito por cortesia).
+- Arquivos principais: tools/patches/v29.67-efeitos.js + tools/patches/v29.67-efeitos/{fxp.js,atlas.json} (window.FXP); media/fx/efeitos.webp (136 KB, 46 animações) por tools/efeitos/gerar.py <pasta PNG do pacote>; media/sfx/k_*.mp3 por tools/som/pacote400.py <pasta do pacote>;  QA tools/qa/efeitos.js, tools/qa/multi-efeitos.js; prints production/qa/evidence/efeitos-v29.78/
+- SQL: nenhum
+- Versão: QZ_VERSION 29.78, CACHE qz-v29.78 (feita como v29.67; renumerada porque v29.69 a v29.73 e depois v29.74 e v29.77 entraram antes. Os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do v29.72-historia.js. Mensagem nova na rede "fx" (h = acerto, k = chute, s = corte, d = poeira, e = zumbi em chamas/veneno, p = bebida, u = upgrade, r = levantou, o = porta e o jeito, c = seringa), até 10 pacotes por segundo. Efeito novo: `FXP.toca(nome, x, y, {dir, s, esp, col, fps, em, atraso, chao})`. Quem chama explode(), boom(), S.fires ou muzzleFlash() já ganha o desenho novo. `SFX.banco(k, L)` põe gravações no lugar de um som feito por código; se o atlas ou o som não carregar, vale o antigo. **Próxima versão (mesma thread):** gravações de tiro, recarga, cápsula e pancada na porta (Stable Audio 3 no ComfyUI do dono), porque ele achou que algumas armas chiam. O jogo já lê media/sfx/{tiro_,arma_,porta_}*.mp3 se estiverem no index.json; falta tratar com tools/som/armas.py e o dono ouvir. Com a violência desligada não sai sangue. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'"); "botão LEVANTAR escondido longe" falha às vezes, também na main. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v29.77 — 2026-12-23 — MODO HISTÓRIA: campanha com o rádio do Marcos e modo infinito sem limite
 - Quem: dono (thread "Sugerir mecânicas e história da campanha")
 - Status: NO AR (PR #107, 23/12), publicado com ok do dono (só para um jogador; o online vem numa versão seguinte)
