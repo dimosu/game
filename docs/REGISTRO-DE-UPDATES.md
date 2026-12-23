@@ -27,7 +27,7 @@
 
 ### v29.92 — 2026-12-23 — no online a horda se divide entre todos e zumbi não some mais da tela
 - Quem: dono (thread "Corrigir zumbis sumindo no online")
-- Status: ABERTO (PR #NUM, branch claude/project-thread-71tbpc), esperando ok do dono
+- Status: ABERTO (PR #119, branch claude/project-thread-71tbpc), esperando ok do dono
 - O que mudou: **vale para todas as partidas online:** com os jogadores longe um do outro, os zumbis perto dos amigos sumiam e voltavam perto do anfitrião, e quase toda a horda nascia perto dele (90% no teste). Agora os zumbis se dividem por pessoa (2 separados = metade para cada; 1 sozinho e 2 juntos = um terço e dois terços), zumbi que está na tela de alguém nunca é reposicionado, e o que se perde fora da tela de todos volta perto de quem ele caça. O total de zumbis da onda não muda. Sozinho e com bots nada muda.
 - Arquivos principais: tools/patches/v29.92-horda-dividida.js (módulo TROPA); QA `tools/qa/multi.js <saida> --longe [--three]` (--three também é novo no multi.js); prints production/qa/evidence/horda-dividida-v29.92/
 - SQL: nenhum
