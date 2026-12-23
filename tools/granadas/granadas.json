@@ -1,0 +1,65 @@
+{
+ "_leia": "Granadas do Quebrada Z (v29.66), arte do dono em folha/. grupos: cores-semente de cada parte (o pixel vai para a semente mais perto). A skin troca cada grupo por uma rampa de tools/armas/armas.json (ou das rampas daqui). desenho = pintura extra feita no gerar.py.",
+ "ordem": ["frag", "molotov", "quica", "termica", "cacho"],
+ "nomes": {"frag": "ABACAXI", "molotov": "MOLOTOV", "quica": "QUICANTE", "termica": "TÉRMICA", "cacho": "CACHO"},
+ "grupos": {
+  "frag": {"corpo": ["#333119", "#615f33", "#86854b", "#7d7c49", "#6e6b40", "#54502a", "#47431f"], "ferro": ["#696854", "#454430", "#616044", "#54533c", "#3b3a2a", "#8d8b58"], "detalhe": ["#ecc414", "#dab823", "#d4bd4b", "#ac9532"], "fixo": ["#f7f7f6"]},
+  "molotov": {"corpo": ["#2f3917", "#474a2b", "#303023", "#202317"], "liquido": ["#5e4314", "#4e4016"], "pano": ["#d1c3a4", "#9f977e", "#beb091", "#8a806a", "#83784c", "#948c71", "#ada78b", "#64624a"], "fixo": ["#fafafa", "#737065", "#afaea1"]},
+  "quica": {"corpo": ["#cf2c27", "#840606", "#bb0502", "#f7665e", "#c11713", "#950503", "#ab0b09", "#350101"], "ferro": ["#667167", "#6f786f", "#5e675e", "#7a8078", "#3e4742", "#515651", "#333532"]},
+  "termica": {"corpo": ["#792f2f", "#521818", "#ad5350", "#662d2d", "#481f20", "#381616"], "ferro": ["#50696f", "#2f444b", "#495e64", "#798585"], "anel": ["#524b4a", "#5b5655"]},
+  "cacho": {"corpo": ["#616c51", "#484b38", "#404332", "#7f8a6a", "#2b2c21", "#363729", "#6f775f", "#545a47", "#929687"], "ponta": ["#a3a478", "#7a7742", "#94966a", "#8f884f", "#807f52", "#65613d", "#b19859"], "miolo": ["#63625c"], "detalhe": ["#ac4e3a", "#a05a4a", "#894c3a"]}
+ },
+ "rampas": {
+  "laranja": ["#4a1a06", "#8a3a0c", "#d0661a", "#f0923a", "#ffc47a"],
+  "abacaxi": ["#5a2e08", "#9a5a10", "#d8941c", "#f4c038", "#ffe884"],
+  "banana": ["#5a4208", "#a8841a", "#e4bc2a", "#ffe04a", "#fff4a0"],
+  "uva": ["#1c0a2c", "#3c1458", "#6a2a92", "#9a4ec4", "#d49af0"],
+  "chiclete": ["#6a1648", "#b8347e", "#ee62a8", "#ff94c8", "#ffd0e8"],
+  "breu": ["#0c0a10", "#1a1820", "#2c2a34", "#4a4854", "#8a8896"],
+  "brasa": ["#3a0a06", "#8a1c0a", "#e04a12", "#ff9a2a", "#fff0a0"],
+  "neve": ["#7c8088", "#b0b4ba", "#dcdee0", "#f0f0ee", "#ffffff"]
+ },
+ "skins": {
+  "frag": [
+   {"id": "de-feira", "n": "ABACAXI DE FEIRA", "r": 2, "unica": 1, "slots": {"corpo": "abacaxi", "ferro": "folha", "detalhe": "lima"}, "desenho": "coroa", "rastro": "#ffd84a"},
+   {"id": "blackout", "n": "BLACKOUT", "r": 0, "slots": {"corpo": "polimero", "ferro": "breu", "detalhe": "vermelho"}},
+   {"id": "arenosa", "n": "ARENOSA", "r": 0, "slots": {"corpo": "areia", "ferro": "terra"}},
+   {"id": "camuflado-laje", "n": "CAMUFLADO DE LAJE", "r": 1, "slots": {"corpo": "pedra", "ferro": "polimero"}, "padrao": {"tipo": "camo", "em": ["corpo"], "cores": ["polimero", "branco"]}},
+   {"id": "banhada-a-ouro", "n": "BANHADA A OURO", "r": 2, "slots": {"corpo": "ouro", "ferro": "polimero", "detalhe": "rosa"}, "rastro": "#ffef89"}
+  ],
+  "molotov": [
+   {"id": "tubaina", "n": "TUBAÍNA", "r": 1, "unica": 1, "slots": {"corpo": "vidro", "liquido": "rosa", "pano": "amarelo"}},
+   {"id": "azulzinha", "n": "AZULZINHA", "r": 0, "slots": {"corpo": "azul", "liquido": "azul"}},
+   {"id": "pano-vermelho", "n": "PANO VERMELHO", "r": 0, "slots": {"pano": "vermelho"}},
+   {"id": "picho", "n": "PICHO", "r": 1, "slots": {"corpo": "breu", "liquido": "roxo", "pano": "branco"}, "padrao": {"tipo": "grafite", "em": ["pano", "liquido"], "cores": ["rosa", "ciano", "amarelo", "lima"]}},
+   {"id": "banhada-a-ouro", "n": "BANHADA A OURO", "r": 2, "slots": {"corpo": "ouro", "liquido": "brasa", "pano": "polimero"}, "rastro": "#ffef89"}
+  ],
+  "quica": [
+   {"id": "bola-de-futebol", "n": "BOLA DE FUTEBOL", "r": 2, "unica": 1, "slots": {"corpo": "neve", "ferro": "breu"}, "desenho": "futebol", "rastro": "#ffffff"},
+   {"id": "chiclete", "n": "CHICLETE", "r": 0, "slots": {"corpo": "chiclete"}},
+   {"id": "limao", "n": "LIMÃO", "r": 0, "slots": {"corpo": "lima"}},
+   {"id": "basquete", "n": "BOLA DE BASQUETE", "r": 1, "slots": {"corpo": "laranja", "ferro": "breu"}, "desenho": "basquete"},
+   {"id": "bola-oito", "n": "BOLA OITO", "r": 1, "slots": {"corpo": "breu", "ferro": "cromo"}, "desenho": "oito"}
+  ],
+  "termica": [
+   {"id": "lata-de-spray", "n": "LATA DE SPRAY", "r": 1, "unica": 1, "slots": {"corpo": "cromo", "ferro": "roxo", "anel": "rosa"}, "padrao": {"tipo": "grafite", "em": ["corpo"], "cores": ["rosa", "ciano", "amarelo"]}},
+   {"id": "oliva", "n": "OLIVA", "r": 0, "slots": {"corpo": "mata", "ferro": "polimero"}},
+   {"id": "mare", "n": "MARÉ", "r": 0, "slots": {"corpo": "azul"}},
+   {"id": "geladao", "n": "GELADÃO", "r": 1, "slots": {"corpo": "gelo", "ferro": "branco", "anel": "azul"}},
+   {"id": "lava", "n": "LAVA", "r": 2, "slots": {"corpo": "breu", "ferro": "polimero", "anel": "brasa"}, "padrao": {"tipo": "veio", "em": ["corpo"], "cores": ["brasa"]}, "rastro": "#ff9a2a"}
+  ],
+  "cacho": [
+   {"id": "de-uva", "n": "CACHO DE UVA", "r": 2, "unica": 1, "slots": {"corpo": "uva", "ponta": "uva", "miolo": "folha", "detalhe": "lima"}, "rastro": "#d49af0"},
+   {"id": "blackout", "n": "BLACKOUT", "r": 0, "slots": {"corpo": "polimero", "ponta": "breu", "miolo": "vermelho", "detalhe": "vermelho"}},
+   {"id": "enferrujada", "n": "ENFERRUJADA", "r": 0, "slots": {"corpo": "ferrugem", "ponta": "aco"}},
+   {"id": "banana", "n": "PENCA DE BANANA", "r": 1, "slots": {"corpo": "banana", "ponta": "terra", "miolo": "terra", "detalhe": "folha"}},
+   {"id": "picho", "n": "PICHO", "r": 1, "slots": {"corpo": "breu", "ponta": "ciano", "miolo": "amarelo", "detalhe": "rosa"}, "padrao": {"tipo": "grafite", "em": ["corpo"], "cores": ["rosa", "ciano", "lima"]}}
+  ]
+ },
+ "kit": {"id": "sao-joao", "n": "SÃO JOÃO", "classe": "granadas",
+  "slots": {
+   "frag": {"corpo": "vermelho", "ferro": "madeira", "detalhe": "amarelo"}, "molotov": {"corpo": "azul", "liquido": "laranja", "pano": "branco"},
+   "quica": {"corpo": "azul", "ferro": "madeira"}, "termica": {"corpo": "vermelho", "ferro": "madeira", "anel": "madeira"},
+   "cacho": {"corpo": "madeira", "ponta": "amarelo", "miolo": "vermelho", "detalhe": "azul"}},
+  "padrao": {"tipo": "bandeirinha", "em": ["corpo", "pano"], "cores": ["amarelo", "vermelho", "azul", "verde"]}}
+}
