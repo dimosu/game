@@ -27,7 +27,7 @@
 
 ### v29.98 — 2026-12-23 — menus certos em todo monitor e rolagem em todos os menus
 - Quem: dono (thread "Ajustar menus para todos os monitores")
-- Status: ABERTO (PR #PRNUM, branch claude/project-thread-8fs5rt), publicação já autorizada pelo dono
+- Status: ABERTO (PR #127, branch claude/project-thread-8fs5rt), publicação já autorizada pelo dono
 - O que mudou: **vale para todos os jogadores:** 1) os menus acompanham a tela em qualquer formato (21:9, 32:9, 16:10, 4:3, 4K, janela do navegador, escala do Windows). Em ultrawide baixo o COMEÇAR / TÔ PRONTO da sala online ficava escondido embaixo: agora fica sempre à vista, assim como o título e os botões finais de AJUSTES, PERFIL, AJUDA e do painel do mapa. HABILIDADES não corta mais o MELHORAR. Em 1440p e 4K a sala, o vestiário e os popups cresceram (ficavam minúsculos). 2) Todo menu com mais coisa do que cabe tem barra laranja, setas ▲▼ (clicar rola, segurar continua) e roda do mouse, mesmo com o ponteiro fora do painel. Nas pontas a seta some e a lista para.
 - Online: só muda a tela de cada um, nada vai pela rede.
 - Arquivos principais: tools/patches/v29.98-monitores.js + tools/patches/v29.98-monitores/ (monitores.css, rola.js = window.ROLA); QA tools/qa/monitores.js <saida> [index.html] [--so=uw,suw] [--telas=sala] (28 tamanhos x 43 telas, confere cada botão; uns 15 min inteiro) e tools/qa/rolagem.js; prints production/qa/evidence/monitores-v29.98/

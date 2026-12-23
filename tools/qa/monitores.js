@@ -116,7 +116,9 @@ const CONFERE = () => {
       else {
         let livre = 0; const quem = [];
         for (const [fx, fy] of [[0.5, 0.5], [0.15, 0.5], [0.85, 0.5], [0.5, 0.2], [0.5, 0.8]]) { const m = document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy); if (m && (m === e || e.contains(m) || m.contains(e) && getComputedStyle(m).cursor !== 'default' && m.tagName === 'LABEL')) livre++; else if (m && m.id === 'zoneR') livre++; /* a área de mira repassa o toque */ else quem.push(m ? nome(m) : 'nada'); }
-        if (livre < 4) q = (livre ? 'meio coberto' : 'coberto') + ' por ' + quem[0].slice(0, 44);
+        const tr = e.closest('.zcRail'), rt = tr && tr.getBoundingClientRect(); // fileira que encaixa de cartão em cartão, com setas próprias
+        if (rt && (r.left < rt.left || r.right > rt.right)) q = '';
+        else if (livre < 4) q = (livre ? 'meio coberto' : 'coberto') + ' por ' + quem[0].slice(0, 44);
         else if (e.tagName === 'BUTTON' && getComputedStyle(e).overflow !== 'visible' && (e.scrollWidth > e.clientWidth + 3)) q = 'texto cortado';
       }
     }
