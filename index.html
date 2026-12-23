@@ -2844,6 +2844,42 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 .hiCap{position:absolute;left:6px;top:6px;padding:2px 6px;background:rgba(0,0,0,.75);color:#ffd84a;font-family:var(--fy,inherit);font-size:11px;letter-spacing:1px}
 @media (max-height:420px){.hqTx{font-size:14px}.hqTop b{font-size:18px}#hiRadio{font-size:12.5px;bottom:calc(var(--sab,0px) + 80px)}.ceSub{font-size:15px}}
 </style>
+<style>
+#hiSala .hiSV { color: #ffd84a; letter-spacing: 1px; }
+#hiSala .lbNote { margin: 2px 0 4px; }
+.hqEsp { flex: 1; text-align: right; color: #ffd84a; letter-spacing: 1px; font-size: 11px; }
+
+/* v29.82: rádio das falas = walkie-talkie (arte do dono) com chiado de sintonia */
+#hiRadio{display:flex;align-items:flex-start;gap:10px;padding:0;background:none;border:0;box-shadow:none;max-width:min(430px,62vw);pointer-events:none}
+#hiRadio::before,#hiRadio::after{display:none}
+#hiRadio .hrWt{flex:0 0 auto;width:42px;height:78px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAaCAYAAACHD21cAAAB/klEQVR4nJ2UPWgTYRzGf/ex2IQUCR4J2KolMbmEQBctgoOhQys42UEcKw5+TUWwKkgGRemQya/NwUGkOKtDuFm3krZJFYzU1Ih4tJSktkONw/m+uTdfVh847ut5/s/z/t//nQZgGHqTf8Du7i9NMwy9eXpqku2NHQCuD4U7iJ/cTZ7/WAcgMBDEKTiY4qVTcLzzX9yy41kAT7i9sUMyYxMKBvcc1wS4dW6UC3dfMn3lfF/ys8cvuDd9EqfgoAPk35aUl90EAk/erwJ4QoDA4GBPJ3+S4QNWK2ov0sP7T2XB9mWYAPv2B7o6Xbt5qWeKDsd2p/YkKx8qvYX9nBTHn+sNAG5cvtOXfPzEMVU4M2Fz+6srp6KxVVcEgYHWYMxM2Lx+9cYb8PRoumkY+p4OwTUBUmMpysUSyYzN1cNDXWM++vyFcrEkuTrA8rtlAKJWhLmFRSquy0g4xEg4RMV1mVtYJGpF8HMVR4BYPMH8xxXmqzXpFosn5LXgmv4q3YjtEFwdYPLMqVbXcg86yP5nqbEUAJph6M1kxpbNEWv1o/b9G4DkyOaIKkeOHiJqRZR9bGzViVoRWUxwla6KWJv1lrC2tqZErS75vkdRBSCfm1WixuIJ8rlZeX8wPQz82Y7q0irZ8aw3Sn1w9uKUdJTNEfC7++FfTrlYQoP/+yH/Bg1ewrWi7jDmAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;image-rendering:pixelated;position:relative;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.55));animation:hrBalanca 2.4s ease-in-out infinite;transform-origin:50% 100%}
+#hiRadio .hrWt i{position:absolute;left:9px;top:9px;width:24px;height:21px;background:var(--hc,#7dff6a);mix-blend-mode:screen;opacity:.35;animation:hrTela .18s steps(2) infinite}
+#hiRadio.fim .hrWt i{opacity:.12;animation:none}
+#hiRadio .hrWt::after{content:"";position:absolute;left:18px;top:-9px;width:3px;height:10px;background:#2a2e36;box-shadow:0 0 0 1px #000}
+#hiRadio .hrBox{position:relative;flex:1;min-width:0;padding:5px 10px 8px;background:rgba(8,12,9,.92);border:2px solid #000;box-shadow:inset 0 0 0 1px var(--hc,#7dff6a),4px 4px 0 rgba(0,0,0,.5);overflow:hidden}
+#hiRadio .hrTop{display:flex;justify-content:space-between;align-items:center;font:700 9px/1 var(--fy,monospace);letter-spacing:1px;color:#6f8a72;margin-bottom:3px}
+#hiRadio .hrTop em{display:flex;gap:2px;align-items:flex-end;height:9px}
+#hiRadio .hrTop s{display:block;width:3px;background:var(--hc,#7dff6a);text-decoration:none;animation:hrSinal .5s steps(3) infinite}
+#hiRadio .hrTop s:nth-child(1){height:3px}#hiRadio .hrTop s:nth-child(2){height:5px;animation-delay:.1s}#hiRadio .hrTop s:nth-child(3){height:7px;animation-delay:.2s}#hiRadio .hrTop s:nth-child(4){height:9px;animation-delay:.3s}
+#hiRadio.longe .hrTop s:nth-child(4),#hiRadio.longe .hrTop s:nth-child(3){opacity:.25}
+#hiRadio b{display:block;font-family:var(--fy,inherit);font-size:12px;letter-spacing:1px}
+#hiRadio .hrTx{margin:2px 0 0;min-height:1.3em;color:#e8f8e0;text-shadow:0 0 6px color-mix(in srgb,var(--hc,#7dff6a) 35%,transparent)}
+#hiRadio .hrSt{position:absolute;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);animation:hrRolo 1s linear infinite}
+#hiRadio.longe .hrSt{opacity:.13}
+#hiRadio.sint .hrSt{opacity:.55;background:repeating-linear-gradient(0deg,#cfe 0 1px,transparent 1px 2px),repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 2px,transparent 2px 5px);animation:hrRolo .12s steps(3) infinite}
+#hiRadio.sint .hrWt{animation:hrTreme .08s steps(2) infinite}
+#hiRadio.sint .hrTx::before{content:"KSSHHH...";color:#8a9a8c;letter-spacing:2px}
+@keyframes hrTela{50%{opacity:.5}}
+@keyframes hrSinal{50%{opacity:.35}}
+@keyframes hrRolo{to{background-position:0 6px,8px 0}}
+@keyframes hrTreme{50%{transform:translate(1px,-1px)}}
+@keyframes hrBalanca{50%{transform:rotate(-2deg)}}
+@media (max-height:420px){#hiRadio .hrWt{width:32px;height:59px}#hiRadio .hrWt i{left:7px;top:7px;width:18px;height:16px}#hiRadio .hrWt::after{left:14px}}
+@media (prefers-reduced-motion:reduce){#hiRadio .hrWt,#hiRadio .hrWt i,#hiRadio .hrSt,#hiRadio .hrTop s{animation:none}}
+
+/* celular deitado: o rádio fica no meio de baixo, entre o direcional e os botões (não cobre o ANDAR) */
+@media (max-height:420px){#hiRadio{left:50%;transform:translateX(-50%);bottom:calc(var(--sab,0px) + 74px);width:min(400px,47vw);max-width:none}}
+</style>
 </head>
 <body>
 <div id="qzLoad" style="position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#1e1432,#0d0b14 70%);color:#e8e4d8;transition:opacity .4s">
@@ -3047,6 +3083,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
       <div class="lbLeft">
         <div class="lbMapBox"><small id="lbCamp">HELL DE JANEIRO</small><b class="yo" id="lbMap">ADEGA</b><p id="lbLore"></p></div>
         <div id="lbPick"><div class="lbRow"><span class="mzK">CAMPANHA</span><div id="lbCamps" class="lbChips"></div></div><div class="lbRow"><span class="mzK">FASE</span><div id="lbMaps" class="lbChips"></div></div></div>
+        <div id="hiSala" class="hidden"></div>
         <p id="lbHostNote" class="lbNote hidden">O anfitrião escolhe a campanha e a fase. O horário sai na roleta, igual para todos.</p>
         <div class="lbSlots" id="lbSlots"></div>
         <p class="mzDiff" id="lbDiff"></p>
@@ -3577,8 +3614,8 @@ const VESTS = { "1": { "x": 52, "y": 81, "src": "data:image/png;base64,iVBORw0KG
 const ART = { "dia": "media/a/16f0a19b6cd1.webp", "tarde": "media/a/255865ed3a44.webp", "noite": "media/a/95b3b736b606.webp", "logo": "media/a/3e8fa60e1bf0.webp", "help": "media/a/1a1d50345142.webp" };
 const GORE_MASKS = [{ "k": "crown", "a": 2.33, "S": [35, 22, 19, 11, "AAAMAAAAAcADgAB4B/4AHwHv4APgff8AXA+f8AuD8/GAOPw+EAcXg8AA4OA8ABw4B8ADhwB4IHDgDwYMOADw4cYADx/54Abz//gAP3//AAP//8AAf//8AAH//wAAD8AAAA=="], "L": [59, 37, 31, 19, "AAAAADAAAAAAAAAPAAAAAAAAAfAAAAAAAAA+AAD/gAAAD8AAf/8AAAP4AB+/+AAAf4AH9/+AAA/wA/7/+AADvgB/j//AAGfAH/H//AAE+Af+P/3AAI+B/8P/DgAB8D/wP+DgAD8G/Af4BgAH4J+Af4BAAPwj4APwAAAfgHwAfwAAA+AfAA/wAAB8A+AA/wAAD4B4AA/gCAHwHwAA+AEAPgPgAB+AMAeA+AAB+A8A8B4AAB+B8B8HgAAD+D8/4fQAAj+D//5/AAAz+H///8AAAz0H//74AAAb8f/7vgAAAb9//3+AAAAf////4AAAA/////+AAAAf////4AAAAH////AAAAAB//xwAAAAAB/wAAAA"] }, { "k": "jet", "a": -0.641, "S": [40, 60, 1, 43, "AAAAACAAAAAB4AAAAAPAAAAAB8AAAAAPgAAAAB+AAAAAPwAAAAB/AAAAAP4AAAAB/gAAAAP+AAAAA/wAAAAD/AAAAAf8AAAAD/wAAAAf+AAAAD/4AAAAf/AAAAD/8AAAAf/4AAAD//wAAAf//gAAB///4AAD///4AAH///wAAf///gAD///+AAP///8AB////wAH////AA///34AH//8PgD///AAAP//4AAF9//AAA/B/gAAD8D8AAAAQPwBgAAAfgAAAAB/7AAAAP/8AAAA//gAAAP8zAAAD/H8AAAfAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAAAAAEAAAAAAwAAAAADAAAAAAIAAAAAAgAAAAA"], "L": [67, 100, 1, 72, "AAAAAAAAAGAAAAAAAAAAPAAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAA/wAAAAAAAAA/4AAAAAAAAA/4AAAAAAAAA/8AAAAAAAAA/8AAAAAAAAA/+AAAAAAAAA/+AAAAAAAAA//AAAAAAAAA//AAAAAAAAA//gAAAAAAAA//wAAAAAAAAf/4AAAAAAAAf/4AAAAAAAAH/8AAAAAAAAH/+AAAAAAAAH//AAAAAAAAH//gAAAAAAAH//wAAAAAAAH//wAAAAAAAH//wAAAAAAAD//wAAAAAAAD//4AAAAAAAD//4AAAAAAAH//8AAAAAAAH//+AAAAAAAH///AAAAAAAH///wAAAAAAH///8AAAAAAH////AAAAAAH////wAAAAAD/////8AAAAA/////+AAAAAf/////wAAAAP/////+AAAAB//////wAAAA//////4AAAAf/////8AAAAf//////gAAAP//////wAAAP//////8AAAH//////+AAAD///////AAAD///////gAAD///////wAAD/////3/wAAD/////w/4AAD////+AP4AAF////8APwAAf////8AAAAAP////8AAAACH////8AAAABn8P//8AAAAA/8B//wAAAAA/8Af/gAAAAA/+AH/gAAAAAQOAD/gAA4AAABAD/wAA8AAAAAA/8AAcAAAAAAH/AAAAAAAAAD//jgAAAAAAH///gAAAAAAD///8AAAAAAB///8AAAAAAA///4AAAAAAD/+PGAAAAAAD//HPwAAAAAH/4H/4AAAAAD/gHwAAAAAAP+AAAAAAAAA/4AAAAAAAAA3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAGAAAAAAAAAADAAAAAAAAAABgAAAAAAAAABwAAAAAAAAAA4AAAAAAAAAAYAAAAAAAAAAMAAAAAAAAAAEAAAAAAAAAACAAAAAAAAAAA=="] }, { "k": "burst", "a": -1.983, "S": [34, 31, 21, 25, "AAADwAAAA/4AAAD/8AAAP/gAAH/4AAAf+AAAB/4AAAP/AAAA/8AAAB/wAAAH/AAAA/8AAAD/wAAAP/AAAA//gAAH//gAAf//gAB//+AAf//8AD///js///4f////h///88H//4AQf/8AAB//wAAP+fwAA/4fgAB/h+AAAAHwAAAAOAAA"], "L": [56, 52, 36, 41, "AAAAAAfgAAAAAAAf/AAAAAAAP/4AAAAAAH//4AAAAAB///AAAAAAf//gAAAAAf//wAAAAAf//gAAAAAP//gAAAAAD//4AAAAAA//8AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAAf/8AAAAAAH//AAAAAAA//wAAAAAAP/8AAAAAAD//AAAAAAB//4AAAAAAf/+AAAAAAH//gAAAAAB//4AAAAAA///AAAAAAP///AAAAAD///4AAAAB////gAAAAf///+AAAAP////wAAAD////+AAAB/////wAAB/////8AAA/////8AAA/////+A84/////+Af///////gP///////4D//////H8B/////+APAf////gAAwH///+AAAAA////AAAAAP///wAAAAP/+//AAAAD//D/8AAAA//wX/gAAAH/8A/4AAAB//gf+AAAAH54H8AAAAAAAB/gAAAAAAAP4AAAAAAAB8AAAAA=="] }, { "k": "burst", "a": -2.542, "S": [28, 46, 26, 21, "wAAABAAAABAAACAAAAIHAAAgfAAAA/gAAD+CAgH+ICAP9wYB/zhAD/GOAD+/4AP//gAZ/7ABn+oAcJgjA70AAA/gAAB8AAAPwAAA8AAAD+gAAHmAAAY+AAAGAAAAQAAAAAAACAAAAgAAAGAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAABAA="], "L": [46, 76, 43, 35, "wAAAAAADgAAAAAADAAAAAAACAAAAAAgEAAAAADAAAAAAAMAHAAAAAwAeAAAADAB8AAAAEAH8AAAAAAP5AAAAAA/+AIAIAB/8AgAwAH/4GADAAP/4cAMAAf/7wBwAD//PgGAAP/4PgYAAf/geDgAA//B4fAAA/+P/8AAB////wAAH////AAAPP//vAAA4//+cAADh7/ZgAA8DHAGAAHgMMAQMQPD5gBA8AG/2AAAAAf/gAAAAAf8AAAAAA/wAAAAAP+AAAAAB/AAAAAAH8AAAAAAf7AAAAAA//QAAAAB/DAAAAADgPwAAAAODeAAAAAAPAAAAAADAAAAAAAIAAAAAAEAAAAAAAAAAAAAAQAAAAAADAAAAAABAAAAAAAEAAAAAABgAAAAAAOAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAwAAAAAACAAA="] }, { "k": "jet", "a": -1.01, "S": [29, 35, 1, 32, "AAAYAAABwAQAHAAgAeABAB8ACBvwAMD/gAcP+AA4/8ABz3wAD/ngAH+PAAf48AA/z4AB//wAD//AAH/+AAP/8AAX/4ACv/wAKf/gAE//gBp8PADBwMAIDAYAAAAwAAAD4AAAH/YAAH/gAAP8AAD/AAAHwAAAfAAAA4AAACAAAA=="], "L": [49, 58, 2, 53, "AAAAAGAAAAAAAHAAAAAAAHgAAEAAAPwAACAAAPwAABAAAPwAABgAAP4AAAwAAP8AAAYAMP+AAAMAOf+AAAOAHf/AAAHgH//AAADwH//gAAB4D//gAAA8D5/wAAAfH4/wAAAPn8P4AAAP/+H8AAAH/+D8AAAD/+D+AAAB//B+AAAB//B/AAAA//D/gAAAf/5/wAAAP///4AAAP///4AAAH///8AAAD///+AAAB///+AAAA7///AAAAZ///gAABs///gAAA2f//4AAAiH//8AAADD///AAABh///wAAMg/4f4AAOQfwD4AAOAPwA4AAMADgAcAAIABwAOAAAAAwAHgAAAAAADwAAAAAAD+AAAAAAB/4AAAAAA//zgAAAAP//4AAAAD//gAAAAD/+AAAAAH/4AAAAAf/gAAAAAP/AAAAAAP+AAAAAAH8AAAAAAD4AAAAAABwAAAAAABgAAAAAABAAAAAAA="] }, { "k": "jet", "a": -0.461, "S": [41, 50, 1, 27, "AAAAAMAAAAAH4AAACB/AABgOH8AADAe/4AAHh//AAAPH/8AAA8P/8AADw//8AAHn5/wAAf/D+AAA/4P4AABfw/gAAA/A/AAAHoB/AAAeAH8AAAwAEAAAACAAAAAAMADwAAAQA/AAAAAH4AAAAB/AAAAAB8AAAAABwAAAAAH4AAAAD/wAAAAH/gAAAAIMAAAAADAAAAAADAAAACFvAAAAGP/gAAAGP/gAAAG/fgAAAP+AAAAAP+AAAAAP+AAAAAH+AAAAAH+AAAAAD+AAAAAB+AAAAAB+AAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAIA="], "L": [69, 83, 1, 45, "AAAAAAAAA4AAAAAAAAAB/gAAAAAAAAA/4AAAAAAAAD/+AAAAEAAwA//AAAABwAPAP/wAAAAOAB4D/8AAAABwAOR//AAAAAfgD/f/wAAAAD+A///4AAAAAfwf//+AAAAAD8H///4AAAAA/Af///gAAAAPwB///+AAAAB+Bv///wAAAAfw/8//8AAAAD//sD/8AAAAA///A//AAAAAH//AH/wAAAAB//4B/8AAAAAO/+Af/gAAAAAn/gB/4AAAAAB/4AP/gAAAAAPcAD/+AAAAAPwAAP/gAAAAB8AAD/4AAAAAfAAAfoAAAAADgAABAAAAAAAICAAAAAAAAAABwAAAMAAAAAAMAAAfwAAAAAAgAA/8AAAAAAIAAP/AAAAAAAAAP/AAAAAAAAAD/gAAAAAAAAH/4AAAAAAAAA/+AAAAAAAAAB/AAAAAAAAAAH4AAAAAAAAAB+AAAAAAAAAAf+AAAAAAAACH/gAAAAAAAAf/+AAAAAAAAH//4AAAAAAAA//+AAAAAAAACAOAAAAAAAAAAQAAAAAAAAAAHAAAAAAAAAAA8AAAAAAAAAADwAAAAAAAQCc/AAAAAAAHA//+AAAAAAAcD//4AAAAAABwf//wAAAAAAHB///AAAAAAAcf+/8AAAAAAD3/A5AAAAAAAP/8AAAAAAAAA//wAAAAAAAAD//AAAAAAAAAP/8AAAAAAAAA//wAAAAAAAAB//AAAAAAAAAH/8AAAAAAAAAb/wAAAAAAAAAP/AAAAAAAAAA/8AAAAAAAAAB/wAAAAAAAAAH/AAAAAAAAAAP8AAAAAAAAAAPgAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAB4AAAAAAAAAAOAAAAAAAAAABg="] }, { "k": "crown", "a": -1.647, "S": [40, 34, 19, 34, "AAAwAAAAADAAAAAAMAAAAAAwAAAAAHgAAAAAeAAAAAD4AAAAAPgAAAAA/AAAAAH8AAAAAfwAAAAD/AAAAAP8AAAAC/4AAAAf/gAAAB/+AAAAD/4AAIAP9gAAAG/mAAI4efIABzx78AAMHn/xAEAPOP+HwA/wQ8+wB/jB7wAD/8D+AAH/4P8AAf8B/gAB3wP4AABvB/AAAA4DgAAADgEAAAAEBAAAAAAAAAA="], "L": [67, 58, 31, 56, "AAAAAYAAAAAAAAAAOAAAAAAAAAAHAAAAAAAAAAHgAAAAAAAAADwAAAAAAAAAB4AAAAAAAAAB8AAAAAAAAAA/AAAAAAAAAAfgAAAAAAAAAfwAAAAAAAAAf4AAAAAAAAAP8AAAAAAAAAH+AAAAAAAAAD/gAAAAAAAAB/wAAAAAAAAB/4AAAAAAAAB/8AAAAAAAAA/+AAAAAAAAAf/AAAAAAAAAf/wAAAAAAAAP/4AAAAAAAAH/8AAAAAAAAz//AAAAAAAA///gAAAAAAAf//wAAAAAAAP//4AAAAAAAH//8AAAAAAAB//+AAAADAAA///AAAABgAAf/zgAAAAwADP/54AAAAAAD3f4cAAABg4B/v+OAAAB4eA/z/jAAAB8Pgfz/xgAAB8H4P5/4QAAA4D+H//8OAAIAA/x/3/PgDsAAP8/h//wH+AAD//gP/8P+wAB//gGD+P+cAA//wOA/n+OAAP/5/AH7+AAAD/9/wD/+AAAAf+/8A//gAAAP/f+A//wAAAH/v6Af/wAAAD//wAf/wAAAA//4Af/AAAAAPv8Af/gAAAABz+AP/gAAAAAJ+AH/gAAAAAB+AA5AAAAAAA/AAYAAAAAAAHgA4AAAAAAABgAYAAAAAAAAQAIAAAAAAAAAAAAAAAA"] }, { "k": "jet", "a": -0.766, "S": [40, 38, 1, 37, "AACAAAAAAYAAAAADAAAAAAAAAAAAADwAAAAD+AAAAAf4AAAAH/AAAAH/4AAAA8PAAAADg8AAAAcDgAAABgPAAAAEA8AAAAQBwAAAAAGAAAAAAcY8HwAB//wfAAH//n4wAf///DAB///8ODP///A998P/gH/mAH4AfMAAPAFwwAA8A2AAAHgAQAAAYAAAAACAIAAAH8AAAAf/gAAAA/gAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="], "L": [67, 64, 1, 62, "AAAAGAAAAAAAAAAHAAAAAAAAAAHAAAAAAAAAADAAAAAAAAAADAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAA/wAAAAAAAAH/wAAAAAAAAP/4AAAAAAAAf/4AAAAAAAAf/4AAAAAAAP//4AAAAAAAf//4AAAAAAAPgP4AAAAAAAPgD8AAAAAAAHgB+AAAAAAADgA+AAAAAAADgA/AAAAAAADgAfgAAAAAABwAP4AAAAAAAwAD8AAAAAAAYAA+AAAAAAAEAAfAAAAAAAAAAHAAAAAAAAAADgAAAADwAAAB4OB8Af8AAAA+fz/gD+AAAAf///wH/AAAAP///4H/BgAAH///+P/AwAAH//////AcAAD//////geAAB//////wPgBh//////wHwDw//////AD+P4/////+AB//8/4P//8AB//8fgAf/wAA//8eAAB/gAAf8+MAAAfgADPwOAAAAfwADvwGAAAAP4AB3gAAAAAP4AADwAAAAAH8AABwAAAAAHwAIAYAAAAAHAAMAAAAAAAPAAGAAAAAAP/wAAAAAAAD//4AAAAAAA///8AAAAAAAf//8AAAAAAAD/8AAAAAAAAAH8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.455, "S": [35, 33, 1, 25, "AAAAAOAAAAH8AAAB/wAAAP/AAAB/8AAAP/wAAA//AAAD/8AADv/wAAH//AAA//8AAB//wAAH//AAAf/8gAB//4AAD//4AAf//gAA//+AAD//8AAH//wAAd//AAAh/+AADB//AAED//4AcP//gAgf/+AAg//AADD/4AAH//4AAH//8AAA//8AAD//AAAA8AAAAA=="], "L": [58, 55, 1, 42, "AAAAAAAAA8AAAAAAAA/wAAAAAAAf+AAAAAAAH/4AAAAAAD//AAAAAAB//wAAAAAAf/+AAAAAAH//wAAAAAA//+AAAAAAP//wAAAAAD//+AAAAAAf//wAAAAAD//+AAAAAOf//wAAAAD7//+AAAAAP///wAAAAB///+AAAAAf///4AAAAD////AAAAAP///4AAAAB////AAAAAP///4AAAAB////GAAAAP///8QAAAA////gAAAAH////gAAAA////+AAAAH////wAAAA////+AAAAD////4AAAAf////AAAAB////4AAAAH////gAAAB////+AAAAHz///gAAAAcH//+AAAADgP//8AAAAcA///4AAABwB////wAAPAH////gAA+A////8AAHwH////gAAcAP///4AAAAB///+AAADgD//8AAAAeB//+AAAAB8///8AAAAH////4AAAA/////4AAAAf////wAAAAA////wAAAAH///+AAAAA///+AAAAAA/wB4AAAAAAfwAAAAAA"] }, { "k": "crown", "a": 2.121, "S": [30, 27, 16, 14, "AABgAAABgAAABgD4ADhH+ADwe/ADwe/gHwefwBw+f4Ax+fMA58fGA5cPAA4cHgA44HgAw4DwAwwDgAwwDwgxwB5wxgA47zgA8/7wAc//gA+//gAf//AAf//gAP//AAD/+AAB+AAA"], "L": [50, 45, 26, 23, "AAAABgAAAAAAA8AAAAAAAPAAAAAAADwABwAAAA8AA/wAAAfAwf/wAAPwAPv+AAD+Af7/wAA/gD+/+AAP4B/v/gAHeAf5/+ABngP+f/wAJ4D/n/8ACfB/5/7wAHwf8f8cAB8H/D/DgAfh/g/wMAH4X4H8BAB+B8A/AQAfgfAH4AAHwHwB+AAB8D4AfwAAfA+AD+AAHwPAA/gAB8DwAHwCAfA8AB8AgHwPAAfgMB4HgAD8HgeB4AAfh8Hw8AAH4fH8PAAA/D7/HyAAPw//7+AAB+P///AAAPh///wAAP8f//4AAD/P/38AAAf////AAAD////gAAA/////AAAH////gAAA////wAAAD///4AAAAP/84AAAAB/gAAAA"] }, { "k": "jet", "a": -0.462, "S": [51, 51, 1, 37, "AAAAAAAYAAAAAAAfAAAAAAAfgAAAAAAH8AAAAAAB/AAAAAAA/wAAAAAAP8AAAAAAH/gAAAAAB/8AAAAAAP/AAAAAAD/4AAAAAB//AAAAAAf/wAAAAAH/8AAAAAB//AAAAAB//8AAAAAf//gAAAAP//+AAAAB////wAAAH////gAAAf////gAAD////8AAA/////wAAH/////AAB/////4AA//////AAP///wPwAH///4D4Aj///8AAAG+H//AAAB/gP+EAAAQcB/gAcAAAAH8ADAAAAAf/uAAAAAP//4AAAAB//8AAAAD/8/4AAAAfwPAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABwAAAAAAAGAAAAAAABwAAAAAAAMAAAAAAABAAAAAAAAA="], "L": [86, 85, 1, 61, "AAAAAAAAAAAAcAAAAAAAAAAAAD/AAAAAAAAAAAAB/wAAAAAAAAAAAB/wAAAAAAAAAAAB/4AAAAAAAAAAAA/8AAAAAAAAAAAA//AAAAAAAAAAAA//gAAAAAAAAAAAf/wAAAAAAAAAAAP/8AAAAAAAAAAAP/8AAAAAAAAAAGH//AAAAAAAAAAAH//gAAAAAAAAAAH//4AAAAAAAAAAB//+AAAAAAAAAAA///gAAAAAAAAAAH//wAAAAAAAAAAH//8AAAAAAAAAAH///AAAAAAAAAAD///wAAAAAAAAAD///4AAAAAAAAAB///4AAAAAAAAAAf//8AAAAAAAAAAf///AAAAAAAAAA////gAAAAAAAAAf///8AAAAAAAAAf////AAAAAAAAAP////wAAAAAAAAP////+AAAAAAAAP/////4AAAAAAAD///////wAAAAAA///////+AAAAAAH///////4AAAAAB////////wAAAAAD////////AAAAAA////////wAAAAAf////////AAAAAP////////4AAAAD/////////AAAAB/////////wAAAAf////////8AAAAf/////////AAAAP/////////wAAAP//////+f/4AAAH//////gA/8AAAN//////gAf4AAA///////gAAAAAIP//////wAAAAADj//////wAAAAAA//wP///4AAAAAAf/wAf/+BgAAAAB//8AD//AIAAAAAKAeAB//gAAHwAAAABAAf/4AAB8AAAAAAAB//gAAcAAAAAAAAH//8PAAAAAAAAAP////gAAAAAAAAD/////AAAAAAAAA/////AAAAAAAAB/////gAAAAAAAA///Hz+AAAAAAAB//wD//wAAAAAAAf/gB/AAAAAAAAf/8AAAAAAAAAAAP/wAAAAAAAAAAADPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAYAAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAAA4AAAAAAAAAAAAAeAAAAAAAAAAAAAHgAAAAAAAAAAAABwAAAAAAAAAAAAAYAAAAAAAAAAAAAEAAAAAAAAAAAAA="] }, { "k": "burst", "a": -2.142, "S": [43, 26, 27, 21, "AAAAD4AAAAAH/8AAAAH/+AAAAP/+AAAAP/4AAAAP/4AAAAH/4AAAAD/4AAAAA/8AAAAA//AAAAAf/gAAAAf/wAAAAP//wAAAP//+gAAP///wAAf///8AA////4f/////wf/////4P///+A8H//8AAAH//+QAAD/4/8AAA/8H+AAAHmD8AAAAAA+AAAA="], "L": [72, 44, 45, 35, "AAAAAAAB/wAAAAAAAAAP//AAAAAAAAAf//+AAAAAAAA////gAAAAAAA////AAAAAAAD///+AAAAAAAf///wAAAAAAA///8AAAAAAAA///8AAAAAAAB///wAAAAAAAD///wAAAAAAAD///wAAAAAAAD///AAAAAAAAB///AAAAAAAAA///AAAAAAAAA///AAAAAAAAD///wAAAAAAAD///wAAAAAAAD///wAAAAAAAH///wAAAAAAAH////wAAAAAAH////4AAAAAAP/////MAAAAAf/////8AACAA//////8AAAAA///////AAAAH///////AAAAf//////8AAAB///////wD//////////AH//////////AP/////////+Af///////AB+Af/////8AAAOAP////8AAAAAAP////4YAAAAA//////QAAAAA///D//4AAAAA///A//8AAAAAf//AL/8AAAAAP//gH/8AAAAAD+PgH/gAAAAAAMAAH/wAAAAAAAAAB/AAAAAA"] }, { "k": "burst", "a": -2.669, "S": [35, 39, 33, 18, "AAAAAAAAAAAAAAAAAwDgAADgHwAAAAP2AAAAP+DAMAP/GAYAf/eBgAf8PHAAP+f/AAP//+AAN//uAB47gIADjzAQAB/4AAAA/gAAAD+AAAAP+AAAAH5gAAAGD4AAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [58, 64, 55, 30, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABgABAAAAAAHAAfAAAAAA8AB+AAAAABwAH/AAAAACAAP+IAAAAAAA//wAIABAAA//wBgAHAAD//gOAAcAAD//98AHwAAP//34AeAAB//8f8BwAAD//wPwHAAAD//gfB/AAAD//H//8AAAH/////wAAAP/////wAAAf////fAAAB4f//c4AAA/A4eADgAAHwDg4AMAAAHz/nAAgAAAD//4AAAAAAP/+AAAAAACD/wAAAAAAB/+AAAAAAAP+AAAAAAAA/9gAAAAAAB//EAAAAAAB/g/wAAAAADwP/AAAAAAOB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.825, "S": [38, 29, 2, 27, "AAAAYAAAAAeAAEAAfAADAAPwAAwH/4AAcF/+AAHA//AAB58/gAAe/H4AAP/h8AAD/w+AAB/8/gAA///wAAH//8AAB//+AAAb//gAAE//4AADH//gAEh/H4ADAeAYABAGAHAAAAABwAAAAA/+YAAAD/8AAAB/4AAAH/AAAAD/AAAAA8AAAAAAAAAA"], "L": [62, 49, 3, 45, "AAAAAABwAAAAAAAAB8AAAAgAAAB/AAAAYAAAB/wAAAGAEAA/wAAADgAAA/8AAAA4AAAf/AAAAOAA///gAAAHgGff/4AAAB8An//8AAAAfAH//+AAAAHwB///AAAAB+D/H/wAAAAfz/x/4AAAAP//4P+AAAAD//8D+AAAAA//+B/sAAAAf//A/wAAAAP//h/8AAAAD//8f/AAAAA/////wAAAAf////4AAAAH////+AAAAB/////AAAAAf////wAAAAHv///8AAAAB7///8AAAAAc////wAAAAOH///8AAAADh////wAAAYwf///8AAAPMH/4P/AAAHgB/wAPAAAHAAHgADwAAAAAB4AA8AAAAAAYAAPgAAAAAAAAH+AAAAAAAAB/+AAAAAAAAf//PgAAAAAD///8AAAAAA///wAAAAAA///AAAAAAH//hAgAAAAB//AAAAAAAA//AAAAAAAAP+QAAAAAAAD+AAAAAAAAB8AAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [53, 42, 1, 23, "AAAAAABwAAAAAAP/AAAGAOA/4AAAMAcH/gAAA+B//+AAAB8P//gAAAP4P//wAAAfH+//gAAB//g/4AAAH/8D/gAAAN/wP+AAAAH+Af8AAAA+AA/4AAADwAB4AAAACAAAAAAAAAAABfAAAAAAAP8AAAAAAD/AAAAAAA/4AAAAAAAfAAAAAAAB/gAAAAAB//AAAAAAD/+AAAAAAAIAAAAAAAA8AAAAACBN8AAAAAHD//AAAAADn//gAAAAD/5fAAAAAD/4AAAAAAL/4AAAAAAA/8AAAAAAA/+AAAAAAAH+AAAAAAAD+AAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAGA"], "L": [88, 70, 1, 38, "AAAAAAAAAAAHgAAAAAAAAAAAB//AAAAAAAAAAAH//wAAAAAQAAGAA//+AAAAADwAB8AP//AAAAAAPAAHwB//4AAAAAA8AAeY///gAAAAAP+AH////wAAAAAA/8D////4AAAAAAD/gf////gAAAAAMf4A/////gAAAAAD/YB/////AAAAAAf9H/////8AAAAAB////j///AAAAAAP///gP//AAAAAAB///8A//4AAAAAAP//+AH/+AAAAAAA9//wB//4AAAAAAAv/+AB//gAAAAAAA//gAP//AAAAAAA/5wAA//8AAAAAAD+AAAH//AAAAAAAfwAAAf7AAAAAAAB4AAAAQACAAAAAACAAAAAABgAAAAAAAAAAABn/AAAAAAAAAAAAP/8AAAAAAAAAAAB//AAAAAAAAAAAB//AAAAAAAAAAAH//gIAAAAAAAAAA//8AgAAAAAAAAAB//AAAAAAAAAAAAB/wAAAAAAAAAAAAH+AAAAAAAAAAAAA//gAAAAAAAAAAP//+AAAAAAAAAAB///8AAAAAAAAAAH///AAAAAAAAAAAICHgAAAAAAAAAAAAcAAAAAAAAAAAAAD4AAAAAAAAAAAAAD4AAAAAAAAAEAM8/4AAAAAAAAA+B///8AAAAAAAAB8D///8AAAAAAAAD4H///8AAAAAAAAB4//v/4AAAAAAAAH3/4TzAAAAAAAAAP//wAAAAAAAAAAAP//wAAAAAAAAAACf//gAAAAAAAAAAA///gAAAAAAAAAAAf//gAAAAAAAAAAAf//gAAAAAAAAAAA7//AAAAAAAAAAAAD/+AAAAAAAAAAAAH/8AAAAAAAAAAAAH/8AAAAAAAAAAAAB/4AAAAAAAAAAAAAfgAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAHwAAAAAAAAAAAAAfAAAAAAAAAAAAABw="] }, { "k": "crown", "a": -1.633, "S": [34, 42, 16, 41, "AACAAAAAIAAAABgAAAAGAAAAAYAAAABwAAAAPAAAAA8AAAADwAAAAPAAAAA8AAAAHwAAAAfAAAAD+AAAAP4AAAA/gAAAL+AAAA/4AAAD/gAAAP+AAAA/4AAAD/gAAAvzAADH/sADMe+QAI575ABDz/2AgHvP4KAP4fzwA/AHeAD+YO4AH/w/AAP/D+AA/4P4AD/B+AAG8PwAALw/AAAOBgAAA4EAAABAAAAAEAAAAAAAAAA="], "L": [56, 70, 26, 69, "AAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAD4AAAAAAAA+AAAAAAAAPgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfwAAAAAAAH8AAAAAAAD/AAAAAAAB/wAAAAAAAf8AAAAAAAH/AAAAAAAB/wAAAAAAA/+AAAAAAAP/gAAAAAAj/4AAAAAAI/+AAAAAABv/wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAB//wAAAAAAf/8AAAAAAH//AAAAAAJ/9wAAAAAHf+OAAAIAD3/jgAAGHA/384AADx4P5/OAAA4eD+/xgAAeHw/v8YAAGB+P7/GAAAAPx/v9wAMAB+fx/+A7AAf34f/gfgAD/8D/8fwAA/+Aw/H8AAP/gMPz+AAD/8HA+PAAAf/fwP/wAAD/38B/4AAAP9/h//AAAD/f4H/4AAB/39D/8AAAf94A/+AAAD/+Af8AAAA//gH/IAAAHv4D/yAAAA5+A/4AAAACfAP+AAAAAHgBwAAAAAD4AcAAAAAA+AGAAAAAADgAAAAAAAAwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA=="] }, { "k": "jet", "a": -0.578, "S": [51, 32, 1, 32, "AAAMAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAEf+AAAAAAP/gAAAAB//4AAAAAOA+AAAAADgHgAAAAA4E+AAAAAGAHwAAAAAQAeAAAAAAABwwcB/AAAPfv4H4gAB///P+GAAf////h4AT////4Pz4////wB//PEH/wAfzzAAHwADwIAAA+AAcAAAAPgADAAAADAAAAAAABwAAAAAD//AAAAAB/4AAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"], "L": [86, 54, 1, 53, "AAAAADgAAAAAAAAAAAAD4AAAAAAAAAAAAA4AAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAH//AAAAAAAAAAQP//gAAAAAAAAAGP//4AAAAAAAAAAP//wAAAAAAAAAP///4AAAAAAAAAP///4AAAAAAAAAH8AP+AAAAAAAAAB+YD/gAAAAAAAAAeAA/gAAAAAAAAAfAEf4AAAAAAAAAPABn/AAAAAAAAADwAA/4AAAAAAGAA4ADH+IAAAAAAAAGAgA/iAAAAAAAAAAAAHgAAAAAAAAAAAAB8B4B+AB/8AAAAAfj/j/4Af/AAAAAH/////AH/wAAAAB/////wn/8HAAAAf////+P/8BwAEAP///////8AeABBD////////APgAAw////////gD8ABw///////+AA/4f8P//////8AAP//+P/+H///8AAH///D+BAD//wAAD/8/hwAAAD/hAAA/wDzAAAAA/4QAAP4AwAAAAAf8AAAH4AAAAAAAP+AAAB8AAAAAAAD/gAAAOAAAAAAAB+AAAAAAAAAAAABwAAAAAAAAAAAAB8AAAAAAAAAAH///wAAAAAAAAB////4AAAAAAAAAf///8AAAAAAAAAAD/wAMAAAAAAAAAAHAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="] }, { "k": "jet", "a": -0.319, "S": [45, 28, 1, 22, "AAAAAAC4AAAAAP+AAAAAf/QAAAAP/yAAAAf/8AAAAP/+AAAAH//AAAAd//wAAAH//8AAAD///AAAA///gAAAf//4AAAH///AAAB///8AAAf//+AAAH///wAAA///4AAAe//+AAAGB//4AAAgP///AAeB///4ADAP//8AAIB//gAADj//4AAA////wAAA////AAAAf//4AAAAfAQAAAA="], "L": [74, 46, 1, 36, "AAAAAAAAAAAHwAAAAAAAAAP/8AAAAAAAAAP/+AAAAAAAAA///AAAAAAAAD//+QAAAAAAAH///MAAAAAAAP///gAAAAAAAf///gAAAAAAAf///wAAAAAABf///wAAAAAAAf///wAAAAAAOH///4AAAAAAPn///8AAAAAAH/////AAAAAAH////+AAAAAAH/////AAAAAAB/////gAAAAAB/////gAAAAAB/////wAAAAAA/////4AAAAAAP////8AAAAAAP/////wAAAAAH/////8AAAAAH/////8AAAAAB//////AAAAAB//////gAAAAAf/////gAAAAAf/////4AAAAAHw////wAAAAABwH///8AAAAAB4A////wAAAAA4AH/////gAAAeAB/////+AAAHwAf/////gAAD4Af/////gAAA4AD/////AAAAAAB////+AAAADwB////gAAAAA8H////AAAAAAP/////8AAAAAP//////wAAAAAP//////AAAAAAA/////8AAAAAAf////8AAAAAAH////wAAAAAAAB/gAAAAAAAA"] }];
 "use strict";
-const QZ_VERSION='29.83';
-const QZ_NOTE='Vem aí a campanha 2: SAMPA APAGÃO';
+const QZ_VERSION='29.85';
+const QZ_NOTE='Modo história no online, dificuldade na campanha e rádio novo nas falas';
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
 // Ao desligar, o save volta a ser exatamente o de antes de ligar (DEV.bak).
@@ -5414,9 +5451,9 @@ function meleeDmg(id) {
 const NADES = {
   // seg = queima por tantos segundos (dmg a cada meio segundo). pavio = explode depois de tantos segundos. kids/kdmg/kr = bombinhas
   frag: { name: "ABACAXI", price: 600, max: 3, dmg: 520, radius: 82, pavio: 1.6, icon: "frag", desc: "granada clássica: explode 1,6s depois de jogar" },
-  molotov: { name: "MOLOTOV", price: 500, max: 2, dmg: 60, radius: 34, seg: 6, icon: "molotov", desc: "quebra no chão e pega fogo por 6s" },
+  molotov: { name: "MOLOTOV", price: 500, max: 2, dmg: 60, radius: 34, seg: 6, icon: "molotov", desc: "quebra no chão, na parede ou no zumbi e pega fogo por 6s" },
   quica: { name: "QUICANTE", price: 800, max: 3, dmg: 460, radius: 66, pavio: 3.2, icon: "quica", desc: "quica no chão e na parede e explode quando encosta num zumbi" },
-  termica: { name: "TÉRMICA", price: 1500, max: 2, dmg: 150, radius: 30, seg: 7, icon: "termica", desc: "gruda no zumbi ou no chão e queima muito forte num ponto só por 7s" },
+  termica: { name: "TÉRMICA", price: 1500, max: 2, dmg: 300, radius: 78, pavio: 0.6, seg: 7, poca: 84, brasas: 8, arde: 90, gruda: 4, icon: "termica", desc: "gruda, explode e espalha fogo por tudo: quem encosta no fogo continua queimando" },
   cacho: { name: "CACHO", price: 1800, max: 2, dmg: 320, radius: 60, pavio: 1.4, kids: 6, kdmg: 170, kr: 44, icon: "cacho", desc: "explode e solta 6 bombinhas que estouram em volta" }
 };
 const GEAR = {
@@ -16578,7 +16615,7 @@ function spawnZombie(sp, state, vid) {
     z.atk = Math.round(z.atk * EL.atk);
   }
   if (v.ab === "regen") z.elite = z.elite || 2;
-  if (window.HIST && HIST.modo() === "inf") { z.hp *= HIST.dif("hp"); z.atk = Math.round((z.atk || 25) * HIST.dif("atk")); }
+  if (window.HIST && HIST.modo()) { z.hp *= HIST.dif("hp"); z.atk = Math.round((z.atk || 25) * HIST.dif("atk")); }
   z.maxHp = z.hp;
   S.zs.push(z);
   ONL.zNew(z);
@@ -17796,7 +17833,8 @@ function chaoFogo(x, y) {
   return best;
 }
 function caiFogo(f, dt) {
-  if (!f.c) { f.c = []; for (let i = 0, n = Math.max(1, f.w / 3 | 0); i < n; i++) f.c.push({ x: f.x - f.w / 2 + i * 3, y: f.y, vy: 0, no: 0 }); }
+  if (!f.c) { f.c = []; for (let i = 0, n = Math.max(1, f.w / 3 | 0); i < n; i++) { const x = f.x - f.w / 2 + i * 3; if (Math.abs(x - f.x) > 2 && wallT(f.x, f.y - 6, x - f.x, 0) <= 1) continue; f.c.push({ x, y: f.y, vy: 0, no: 0 }); } // não atravessa parede
+    if (!f.c.length) f.c.push({ x: f.x, y: f.y, vy: 0, no: 0 }); }
   for (const q of f.c) {
     if (q.no) continue;
     const g = chaoFogo(q.x + 1, q.y);
@@ -17814,7 +17852,8 @@ function updateNades(dt) {
     f2.tick -= dt;
     caiFogo(f2, dt);
     const lb = f2.c[Math.random() * f2.c.length | 0];
-    S.dyn.push({ x: f2.x, y: f2.y - 10, r: 60, c: "#ff8a2a", i: 0.55 + Math.random() * 0.25, life: 0 });
+    S.dyn.push({ x: f2.x, y: f2.y - 10, r: f2.tm && f2.w < 40 ? 34 : 60, c: f2.tm ? "#ffb45a" : "#ff8a2a", i: 0.55 + Math.random() * 0.25, life: 0 });
+    if (f2.tm && Math.random() < f2.w / 200) S.parts.push({ x: lb.x + 1, y: lb.y - 3, vx: rnd(-50, 50), vy: rnd(-150, -60), life: 0.4, max: 0.4, col: pick(["#ffffff", "#fff3c4"]), sz: 1, g: 420 });
     if (Math.random() < 0.6) S.parts.push({ x: lb.x + 1, y: lb.y - 1, vx: rnd(-8, 8), vy: rnd(-50, -20), life: 0.5, max: 0.5, col: pick(["#ffcf6b", "#ff8a2a", "#e0322b"]), sz: rnd(1, 3) | 0, g: -30 });
     if (f2.tick <= 0 && !f2.fx) {
       f2.tick = 0.5;
@@ -17824,10 +17863,10 @@ function updateNades(dt) {
       for (const o of S.dynp) if (o.alive && (o.k === "gas" || o.k === "barrel") && queimaEm(f2, o.x + o.w / 2, o.y, 4)) dynHit(o, 999, f2.x);
       for (const z of S.zs) {
         if (z.state === "dead") continue;
-        if (queimaEm(f2, z.x, z.y, 0)) hurtZ(z, NADES.molotov.dmg, false, "fire", 0);
+        if (queimaEm(f2, z.x, z.y, 0)) f2.tm ? GRAN.pega(z) : hurtZ(z, NADES.molotov.dmg, false, "fire", 0);
       }
       const p = S.player;
-      if (p && !p.dead && queimaEm(f2, p.x, p.y, 0)) hurtPlayer(6);
+      if (p && !p.dead && queimaEm(f2, p.x, p.y, 0) && !(f2.tm && p.tmQ > S.t)) { if (f2.tm) p.tmQ = S.t + 0.45; hurtPlayer(6); } // várias poças juntas queimam como uma
       } finally { S.netApply = na_; }
     }
   }
@@ -20783,6 +20822,7 @@ const ONL = (function () {
       case "gr": try { GRAN.rede(m.d, who); } catch (e) { console.warn("granada online", e); } break;
       case "fx": try { FXP.rede(m.d, pup(who)); } catch (e) { console.warn("fx", e); } break;
       case "mz": try { MAPA.VIDA.rede(m.d, who); } catch (e) { console.warn("mapa online", e); } break;
+      case "hi": try { if (window.HIST) HIST.rede(m.d, who); } catch (e) { console.warn("historia online", e); } break;
       case "rdy": pollSoon(); break;
       case "map": if (!isHost() && m.src == null && from === 0) cmRecebe(m); break;
       case "mapq": if (isHost() && st.cm) cmManda(from); break;
@@ -20919,6 +20959,7 @@ const ONL = (function () {
     $("lbGo").disabled = true;
     NET.rpc("lobby_start", { p_lobby: st.id, p_seed: seed }).then((gen) => {
       const d = { seed, map: st.L.map, camp: st.L.camp, gen };
+      try { if (window.HIST) Object.assign(d, HIST.go(st.L.map)); } catch (e) {}
       send(-1, { k: "go", d });
       goMatch(d);
     }, (e) => { $("lbGo").disabled = false; lobbyMsg(err(e)); });
@@ -20944,12 +20985,14 @@ const ONL = (function () {
     st.members = (st.L ? st.L.members : []).slice();
     curCamp = cmE(d.map) ? 0 : d.camp | 0;
     S.mi = mi;
-    countdown(() => {
+    try { if (window.HIST) HIST.sala(d); } catch (e) {}
+    const vai = () => countdown(() => {
       st.match = d.gen;
       st.nid = 0; st.zq = []; st.zmap = {}; st.votes = {}; st.ev = {}; st.iid = 0; st.imap = {}; st.pid = 0; st.pwDone = {}; st.snapT = 0; st.stateT = 0; st.lastSnapAt = now(); st.lostT = 0; st.warned = 0; st.shot0 = 0; st.over = 0;
       try { SFX.init(); SFX.resume(); } catch (e) {}
       roulette();
     });
+    if (!(window.HIST && HIST.antesOn(d, vai))) vai();
   }
   function countdown(done) {
     const ov = $("lbCount");
@@ -21058,6 +21101,7 @@ const ONL = (function () {
     $("lbCode").textContent = L ? L.code : st.code || "·····";
     if (!L) { $("lbSlots").innerHTML = '<p class="lbWait">Abrindo a sala...</p>'; return; }
     paintMap();
+    try { if (window.HIST) HIST.salaPinta(L, isHost()); } catch (e) {}
     const box = $("lbSlots");
     box.innerHTML = "";
     for (let s = 0; s < L.max; s++) {
@@ -22055,6 +22099,7 @@ const ONL = (function () {
     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
     grSend: (d) => { if (live()) send(-1, { k: "gr", d }); },
     wskSend: (d) => { if (live()) send(-1, { k: "wsk", d }); },
+    hiSend: (d, solta) => { if (st.id) send(-1, { k: "hi", d }, solta); },
     // v29.56: peças, interruptores e quebras do mapa do criador
     fx(d) { if (live()) send(-1, { k: "fx", d }); },
     fxDireto: () => !viaRelay(),
@@ -45355,7 +45400,7 @@ const MAPA = window.MAPA = (() => {
   /** compila(j, 1): para a tela do criador, com cada peça onde o autor pôs, sem cair. */
   function compila(j, tela) {
     const autor = j;
-    if (!tela) j = Object.assign({}, j, { salas: j.salas.map(assentada) });
+    if (!tela) j = Object.assign({}, j, { salas: j.salas.map(assentada).map((s) => Object.assign({}, s, { itens: s.itens.filter((o) => !(o.k === "obj" && O[o.t] && O[o.t].marca)) })) });
     const lv = LEVELS.find((q) => q.id === j.visual), chs = [], V = MAPA.VIDA;
     // o que sai do cenário pintado: quem empurra ou quebra, o que está apoiado nele e a luz que muda
     const comanda = j.salas.map((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "luz") ? 1 : 0), tudo = j.salas.some((s) => s.itens.some((o) => o.k === "chave" && o.alvo === "tudo"));
@@ -50362,6 +50407,86 @@ window.RK_MAX = RK_MAX;
 //  Só vale fora do online (no online a partida segue como antes). Mapas do infinito: só os vencidos na campanha.
 //  Desenhos das peças são provisórios (pixel feito aqui), até chegarem os assets do dono.
 // =====================================================================
+// ---------- som do radinho (walkie-talkie): chiado sintonizando, voz no rádio, câmbio. Tudo sintetizado, no volume de efeitos ----------
+var RADIO = (() => {
+  let ruido = null, chiado = null;
+  const ctx = () => { try { const c = SFX.ctx; return c && c.state !== "closed" ? c : null; } catch (e) { return null; } };
+  const saida = () => { try { return SFX.buses.fx; } catch (e) { return null; } };
+  function buf(c) {
+    if (ruido && ruido.sampleRate === c.sampleRate) return ruido;
+    const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return (ruido = b);
+  }
+  // ruído passando por um filtro; f0 -> f1 em dur segundos
+  function chia(c, t, dur, f0, f1, q, vol, tipo) {
+    const o = saida(); if (!o) return;
+    const s = c.createBufferSource(); s.buffer = buf(c); s.loop = true; s.loopStart = Math.random();
+    const f = c.createBiquadFilter(); f.type = tipo || "bandpass"; f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.setValueAtTime(vol, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + dur + 0.05);
+  }
+  function bip(c, t, fq, dur, vol, tipo) {
+    const o = saida(); if (!o) return;
+    const s = c.createOscillator(); s.type = tipo || "square"; s.frequency.setValueAtTime(fq, t);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.005); g.gain.setValueAtTime(vol, t + dur - 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(g); g.connect(o); s.start(t); s.stop(t + dur + 0.02);
+  }
+  /** começo da fala: aperta o botão (clique), procura o canal (chiado com assobio que varia) e abre o som */
+  function sintoniza(longe) {
+    const c = ctx(); if (!c) return;
+    para();
+    const t = c.currentTime + 0.01;
+    bip(c, t, 2600, 0.025, 0.05);
+    chia(c, t + 0.02, 0.48, 3200, 700, 1.4, longe ? 0.2 : 0.14);
+    chia(c, t + 0.1, 0.32, 900, 2400, 6, 0.08);
+    // assobio de sintonia (sobe e desce)
+    const o = saida();
+    if (o) {
+      const s = c.createOscillator(); s.type = "sine";
+      s.frequency.setValueAtTime(1900, t + 0.05); s.frequency.exponentialRampToValueAtTime(520, t + 0.28); s.frequency.exponentialRampToValueAtTime(1100, t + 0.42);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+      s.connect(g); g.connect(o); s.start(t); s.stop(t + 0.5);
+    }
+    // chiado de fundo enquanto a pessoa fala (mais forte quando vem de longe)
+    if (o) {
+      const s = c.createBufferSource(); s.buffer = buf(c); s.loop = true;
+      const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2200; f.Q.value = 0.7;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(longe ? 0.045 : 0.028, t + 0.5);
+      s.connect(f); f.connect(g); g.connect(o); s.start(t);
+      chiado = { s, g };
+    }
+  }
+  /** cada letra que aparece: um pedacinho de "voz" abafada de rádio (só nas vogais, pra soar como fala) */
+  let ultima = 0;
+  function voz(ch) {
+    const c = ctx(); if (!c || !ch || !/[aeiouáéíóúãõâêôà]/i.test(ch)) return;
+    const t = c.currentTime;
+    if (t - ultima < 0.055) return;
+    ultima = t;
+    const o = saida(); if (!o) return;
+    const s = c.createOscillator(); s.type = "sawtooth"; s.frequency.setValueAtTime(130 + Math.random() * 70, t);
+    const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 700; f.Q.value = 2.2;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + 0.09);
+  }
+  /** fim da fala: "câmbio" (bipe duplo) e o rabo do chiado */
+  function cala() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime + 0.05;
+    bip(c, t, 1400, 0.06, 0.035, "sine"); bip(c, t + 0.08, 1000, 0.07, 0.035, "sine");
+    chia(c, t + 0.15, 0.18, 2800, 1800, 1, 0.1);
+    if (chiado) { try { chiado.g.gain.setTargetAtTime(0.0001, t + 0.15, 0.05); chiado.s.stop(t + 0.5); } catch (e) {} chiado = null; }
+  }
+  function para() {
+    if (!chiado) return;
+    try { const c = ctx(); chiado.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.03); chiado.s.stop(c.currentTime + 0.2); } catch (e) {}
+    chiado = null;
+  }
+  return { sintoniza, voz, cala, para };
+})();
+
 var HIST = (() => {
   // ---------- capítulos ----------
   const CAP = {
@@ -50403,6 +50528,9 @@ var HIST = (() => {
   };
   const OBJ = {
     antena: "PEGUE A ANTENA DO RÁDIO",
+    entregaA: "LEVE A ANTENA ATÉ O RÁDIO",
+    bateria: "PEGUE A BATERIA NO GERADOR",
+    entregaB: "LEVE A BATERIA ATÉ O RÁDIO",
     chave: "PEGUE A CHAVE DO GERADOR",
     gerador: "LIGUE O GERADOR",
     defesa: "DEFENDA O GERADOR",
@@ -50412,7 +50540,7 @@ var HIST = (() => {
   };
   const DIF = {
     facil: { n: "FÁCIL", hp: 0.75, count: 0.8, atk: 0.75, d: "Horda menor e mais fraca." },
-    normal: { n: "NORMAL", hp: 1, count: 1, atk: 1, d: "O jogo de sempre, sem fim." },
+    normal: { n: "NORMAL", hp: 1, count: 1, atk: 1, d: "Vida e horda de sempre." },
     dificil: { n: "DIFÍCIL", hp: 1.3, count: 1.2, atk: 1.15, d: "Zumbis +30% de vida e horda +20%." },
     pesadelo: { n: "PESADELO", hp: 1.7, count: 1.4, atk: 1.3, d: "Zumbis +70% de vida, horda +40%, batem mais forte." }
   };
@@ -50423,7 +50551,17 @@ var HIST = (() => {
   let modoRun = null, finalBak = null, h = null;
   const sel = { modo: null, dif: null };
   const D = () => SAVE.d.hist || (SAVE.d.hist = { cap: {}, modo: {}, dif: "normal" });
-  const off = () => !!(S.attract || S.lab || (typeof ONL !== "undefined" && ONL.live()));
+  const off = () => !!(S.attract || S.lab);
+  // ---------- online: o anfitrião manda; os convidados mostram o que ele manda ----------
+  const net = () => typeof ONL !== "undefined" && ONL.live();
+  const conv = () => net() && ONL.guest();
+  const anf = () => net() && ONL.host();
+  const limpa = (t) => String(t == null ? "" : t).replace(/[<>&"]/g, "").slice(0, 200);
+  let netRun = null; // escolha do anfitrião que veio no "go": { modo, dif }
+  const salaSel = { map: null, modo: null, dif: null, envT: 0, env: "" }; // escolha do anfitrião na sala
+  let salaRec = null; // o que o convidado recebeu do anfitrião na sala
+  function manda(d, solta) { try { ONL.hiSend(d, solta); } catch (e) {} }
+  function aviso(t, c) { UI.toast(t, c); if (anf()) manda(["t", t, c]); }
 
   /** mapa liberado no INFINITO: vencido na campanha (ou aberto pelas regras antigas) */
   function infOk(m) {
@@ -50440,9 +50578,9 @@ var HIST = (() => {
   const modo = () => modoRun;
   const camp = () => modoRun === "camp" && !!h;
   function dif(k) {
-    if (modoRun !== "inf") return 1;
-    const q = DIF[D().dif] || DIF.normal, v = q[k] || 1;
-    if (k === "hp" && S.round > 20) return v * (1 + RAMPA * (S.round - 20));
+    if (!modoRun) return 1;
+    const q = DIF[net() && netRun ? netRun.dif : D().dif] || DIF.normal, v = q[k] || 1;
+    if (k === "hp" && modoRun === "inf" && S.round > 20) return v * (1 + RAMPA * (S.round - 20));
     return v;
   }
 
@@ -50451,7 +50589,24 @@ var HIST = (() => {
     const r = (m.rooms || []).find((q) => q.T && q.T.name === nome);
     return r || null;
   }
+  /** onde o dono pôs RÁDIO, ANTENA e GERADOR no criador de mapas (aba HISTÓRIA). Só vale o que estiver no mapa. */
+  function marcados(m) {
+    const o = {}, J = m.criador, R = m.rooms || [];
+    if (!J || !Array.isArray(J.salas)) return o;
+    J.salas.forEach((s, i) => {
+      const r = R[i];
+      if (!r || !s || !Array.isArray(s.itens)) return;
+      for (const q of s.itens) {
+        const k = q && q.k === "obj" && MARCA[q.t];
+        if (k && !o[k]) o[k] = { x: Math.round(r.x0 + q.x), y: Math.round(q.y) };
+      }
+    });
+    return o;
+  }
   function lugares(m) {
+    return Object.assign(lugaresBase(m), marcados(m));
+  }
+  function lugaresBase(m) {
     const R = m.rooms || [], r0 = R[0] || { x0: 0, x1: m.w }, rN = R[Math.min(R.length - 1, 1)] || r0, rG = R[Math.min(R.length - 1, 2)] || rN;
     if (m.id === "adega" && m.criador) {
       const bar = sala(m, "BAR") || rN, q = sala(m, "QUINTAL") || rG;
@@ -50470,28 +50625,36 @@ var HIST = (() => {
 
   // ---------- falas do rádio (balão no HUD) ----------
   const fila = [];
+  const SINT = 0.5; // tempo do chiado sintonizando antes da fala
+  const COR = { MARCOS: "#7dff6a", DUDA: "#ff8ad0", "RÁDIO": "#ff9a3c", "DR. OTÁVIO": "#7ad8ff" };
   let falaT = 0, falaOn = null;
   function fala(chave) {
     const m = M(), F = FALA[m.id] && FALA[m.id][chave] || FALA.geral[chave];
     if (F) for (const f of F) fila.push(f);
+    if (F && anf()) manda(["f", chave]);
   }
-  function diz(quem, txt) { fila.push([quem, txt]); }
+  function diz(quem, txt) { fila.push([limpa(quem), limpa(txt)]); if (anf()) manda(["d", quem, txt]); }
   function falaTick(dt) {
     const el = $("hiRadio");
     if (!el) return;
     if (falaOn) {
       falaT -= dt;
-      const n = Math.min(falaOn[1].length, Math.floor((falaOn.d - falaT) * 45));
-      el.querySelector("p").textContent = falaOn[1].slice(0, n);
-      if (falaT <= 0) { falaOn = null; el.classList.add("hidden"); }
+      const t = falaOn.d - falaT, n = Math.max(0, Math.min(falaOn[1].length, Math.floor((t - SINT) * 45)));
+      if (t >= SINT && el.classList.contains("sint")) el.classList.remove("sint");
+      if (n !== falaOn.n) { falaOn.n = n; el.querySelector(".hrTx").textContent = falaOn[1].slice(0, n); if (n < falaOn[1].length) RADIO.voz(falaOn[1][n - 1]); }
+      if (n >= falaOn[1].length && !falaOn.ok) { falaOn.ok = 1; RADIO.cala(); el.classList.add("fim"); }
+      if (falaT <= 0) { falaOn = null; el.classList.add("hidden"); RADIO.para(); }
       return;
     }
     if (!fila.length) return;
     falaOn = fila.shift();
-    falaOn.d = falaT = 2.4 + falaOn[1].length / 22;
-    el.innerHTML = `<b>${falaOn[0]}</b><p></p>`;
-    el.className = falaOn[0] === "RÁDIO" ? "radio" : "";
-    try { SFX.click(); } catch (e) {}
+    falaOn.n = -1;
+    falaOn.d = falaT = SINT + 2.2 + falaOn[1].length / 22;
+    const q = falaOn[0], cor = COR[q] || "#7dff6a";
+    el.innerHTML = `<div class="hrWt"><i></i></div><div class="hrBox"><div class="hrTop"><span>CANAL 7 \xB7 LAJE</span><em><s></s><s></s><s></s><s></s></em></div><b style="color:${cor}">${q}</b><p class="hrTx"></p><div class="hrSt"></div></div>`;
+    el.className = "sint" + (q === "RÁDIO" || q === "DR. OTÁVIO" ? " longe" : "");
+    el.style.setProperty("--hc", cor);
+    RADIO.sintoniza(q === "RÁDIO" || q === "DR. OTÁVIO");
   }
   function objetivo() {
     const el = $("hiObj");
@@ -50506,19 +50669,26 @@ var HIST = (() => {
   function start() {
     sai();
     h = null;
-    fila.length = 0; falaOn = null;
+    fila.length = 0; falaOn = null; RADIO.para();
     const el = $("hiRadio");
     if (el) el.classList.add("hidden");
     if (off()) { modoRun = null; objetivo(); return; }
     const m = M();
-    modoRun = sel.modo || modoDe(m);
-    if (modoRun === "inf" && !infOk(m)) modoRun = "camp";
+    if (net()) {
+      // online: vale o que o anfitrião escolheu na sala (mapa do criador ou anfitrião com versão antiga = jogo de sempre)
+      modoRun = netRun && netRun.modo || null;
+      if (!modoRun) { objetivo(); return; }
+    } else {
+      modoRun = sel.modo || modoDe(m);
+      if (modoRun === "inf" && !infOk(m)) modoRun = "camp";
+    }
     if (modoRun === "inf") {
       finalBak = CONFIG.boss.final;
       CONFIG.boss.final = 9999;
     } else {
       h = { fase: "ondas", got: {}, itens: [], L: lugares(m), gen: null, tec: null, inst: 0, fim: 0 };
-      setTimeout(() => { if (camp()) fala(1); }, 1200);
+      estS = ""; remH = -9;
+      if (!conv()) setTimeout(() => { if (camp()) fala(1); }, 1200);
     }
     objetivo();
   }
@@ -50526,30 +50696,29 @@ var HIST = (() => {
     if (finalBak != null) { CONFIG.boss.final = finalBak; finalBak = null; }
   }
   function ronda(n) {
-    if (!camp()) return;
+    if (!camp() || conv()) return;
     if (FALA[M().id] && FALA[M().id][n] && n !== 1) fala(n);
     if (n === 15 && !h.got.placa) { h.fase = "tecnico"; if (!(FALA[M().id] && FALA[M().id][15])) fala(15); }
     objetivo();
   }
   /** chamado quando a pausa entre ondas começa */
   function pausa() {
-    if (!camp()) return;
+    if (!camp() || conv()) return;
     if (S.round === 7 && !h.got.antena && h.fase === "ondas") {
       h.fase = "antena";
       h.itens.push({ k: "antena", x: h.L.antena.x, y: h.L.antena.y, t: 0 });
       fala("antena");
     } else if (h.fase === "defesa") {
-      h.fase = "ondas";
-      h.got.bateria = 1;
+      h.fase = "bateria";
       h.gen.on = 0;
-      fala("bateria");
+      h.itens.push({ k: "bateria", x: h.L.gerador.x + 22, y: h.L.gerador.y, t: 0 });
       try { SFX.perk(); } catch (e) {}
-      UI.toast("BATERIA CARREGADA", "#7dff6a");
+      aviso("BATERIA CARREGADA: LEVE ATÉ O RÁDIO", "#7dff6a");
     }
     objetivo();
   }
   /** a pausa fica parada (sem relógio, sem adiantar) enquanto a fase pede uma ação */
-  const segura = () => camp() && ["antena", "chave", "gerador", "placa", "instalar"].includes(h.fase);
+  const segura = () => camp() && ["antena", "entregaA", "chave", "gerador", "bateria", "entregaB", "placa", "instalar"].includes(h.fase);
   let libera = 0;
   function avisa() {
     try { SFX.deny(); } catch (e) {}
@@ -50557,6 +50726,7 @@ var HIST = (() => {
   }
   function solta() {
     libera = 1;
+    S.buyPhase.t = Math.max(S.buyPhase.t, (S.buyPhase.duration || 0) - 0.01); // online: não espera o voto da tropa
     try { skipPause(); } finally { libera = 0; }
   }
 
@@ -50565,6 +50735,7 @@ var HIST = (() => {
   function chefe(z) {
     if (modoRun === "inf") return false;
     if (!camp()) return false;
+    if (conv()) return true;
     if (S.round >= 14 && !h.got.chave && h.fase === "ondas") {
       h.fase = "chave";
       h.itens.push({ k: "chave", x: z.x, y: chao(z.x, z.y), t: 0 });
@@ -50577,7 +50748,7 @@ var HIST = (() => {
     try { return groundBelow(x, y - 4); } catch (e) { return y; }
   }
   function morte(z) {
-    if (!camp() || z.state === "dead") return;
+    if (!camp() || conv() || z.state === "dead") return;
     if (z.tec) {
       h.tec = null;
       h.itens.push({ k: "placa", x: z.x, y: chao(z.x, z.y), t: 0 });
@@ -50588,7 +50759,9 @@ var HIST = (() => {
   }
   /** o técnico foge do jogador; quando encurralado treme e pode ser pego */
   function tec(z, dt) {
-    const p = S.player, m = M(), I = m.inner || [0, m.w];
+    const m = M(), I = m.inner || [0, m.w];
+    let p = S.player, bd = 1e9;
+    for (const a of jogadores()) { const d = Math.abs(a.x - z.x) + Math.abs(a.y - z.y) * 2; if (d < bd) { bd = d; p = a; } }
     if (!p || z.hurtT > 0) return false;
     const dx = z.x - p.x, perto = Math.abs(dx) < 300 && Math.abs(p.y - z.y) < 90;
     let dir = perto ? Math.sign(dx) || 1 : (Math.sin(S.t * 0.7 + z.x * 0.01) > 0 ? 1 : -1);
@@ -50609,7 +50782,7 @@ var HIST = (() => {
     return h.genA;
   }
   function genHit(d) {
-    if (!camp() || !h.gen || h.fim) return;
+    if (!camp() || conv() || !h.gen || h.fim) return;
     h.gen.hp -= d;
     h.gen.hitT = 0.15;
     if (h.gen.hp <= 0) {
@@ -50617,7 +50790,7 @@ var HIST = (() => {
       h.fim = -1;
       try { SFX.explode(0); } catch (e) {}
       try { boom(h.gen.x, h.gen.y - 14, 60, true); } catch (e) {}
-      UI.toast("O GERADOR CAIU", "#ff5a4a");
+      aviso("O GERADOR CAIU", "#ff5a4a");
       diz("DUDA", "O gerador! Perdemos a bateria... a gente tem que começar tudo de novo.");
       setTimeout(() => { if (S.mode === "play") UI.over(false); }, 2600);
     }
@@ -50657,6 +50830,11 @@ var HIST = (() => {
     return { icon: "hammer", top: "RÁDIO DO MARCOS", main: "SEGURE PRA INSTALAR A PLACA", price: null, hold: 1 };
   }
   function usa(it, held, dt) {
+    if (conv()) {
+      if (it.o === "gerador") { if (held === "edge") { manda(["u", "g"]); try { SFX.click(); } catch (e) {} } }
+      else if (held && S.t - envU > 0.12) { envU = S.t; manda(["u", "r"], 1); }
+      return;
+    }
     if (it.o === "gerador") {
       if (held !== "edge") return;
       h.fase = "defesa";
@@ -50670,7 +50848,7 @@ var HIST = (() => {
       return;
     }
     if (it.o === "radio") {
-      if (!held) { h.inst = Math.max(0, h.inst - dt * 2); return; }
+      if (!held) { if (S.t - remH > 0.35) h.inst = Math.max(0, h.inst - dt * 2); return; }
       h.inst += dt;
       if (Math.random() < dt * 6) S.parts.push({ x: h.L.radio.x + rnd(-8, 8), y: h.L.radio.y - 22, vx: rnd(-30, 30), vy: rnd(-60, -10), life: 0.3, max: 0.3, col: "#ffd84a", sz: 1, g: 200 });
       if (h.inst >= INST_T) instalou();
@@ -50681,32 +50859,52 @@ var HIST = (() => {
     try { SFX.buy(); } catch (e) {}
     for (let i = 0; i < 12; i++) S.parts.push({ x: o.x, y: o.y - 10, vx: rnd(-70, 70), vy: rnd(-120, -30), life: 0.5, max: 0.5, col: "#7dff6a", sz: 1, g: 260 });
     if (o.k === "antena") {
-      h.got.antena = 1; h.fase = "ondas";
-      fala("antenaOk");
-      UI.toast("ANTENA NO RÁDIO", "#7dff6a");
-      objetivo();
-      setTimeout(() => { if (camp() && S.buyPhase.active) solta(); }, 900);
+      h.fase = "entregaA";
+      aviso("LEVE A ANTENA ATÉ O RÁDIO", "#ffd84a");
+    } else if (o.k === "bateria") {
+      h.fase = "entregaB";
+      aviso("LEVE A BATERIA ATÉ O RÁDIO", "#ffd84a");
     } else if (o.k === "chave") {
       h.got.chave = 1; h.fase = "gerador";
-      UI.toast("CHAVE DO GERADOR", "#ffd84a");
+      aviso("CHAVE DO GERADOR", "#ffd84a");
     } else if (o.k === "placa") {
       h.got.placa = 1; h.fase = "instalar";
       fala("placa");
-      UI.toast("PLACA DE MEMÓRIA", "#7dff6a");
+      aviso("PLACA DE MEMÓRIA", "#7dff6a");
     }
     objetivo();
   }
 
+  /** a peça chegou no rádio: só agora a onda seguinte começa */
+  function entregou() {
+    try { SFX.buy(); } catch (e) {}
+    const R = h.L.radio;
+    for (let i = 0; i < 14; i++) S.parts.push({ x: R.x, y: R.y - 24, vx: rnd(-70, 70), vy: rnd(-120, -30), life: 0.5, max: 0.5, col: "#7dff6a", sz: 1, g: 260 });
+    if (h.fase === "entregaA") { h.got.antena = 1; fala("antenaOk"); aviso("ANTENA NO RÁDIO", "#7dff6a"); }
+    else { h.got.bateria = 1; fala("bateria"); aviso("BATERIA NO RÁDIO", "#7dff6a"); }
+    h.fase = "ondas";
+    objetivo();
+    setTimeout(() => { if (camp() && S.buyPhase.active) solta(); }, 900);
+  }
   function update(dt) {
     falaTick(dt);
     if (!camp() || S.mode !== "play") return;
-    const p = S.player;
+    for (const o of h.itens) o.t += dt;
+    if (conv()) {
+      if (h.tecN && (!h.tec || h.tec.state === "dead")) h.tec = S.zs.find((z) => z.nid === h.tecN && z.state !== "dead") || null;
+      if (h.gen && h.gen.hitT > 0) h.gen.hitT -= dt;
+      return;
+    }
+    const J = jogadores();
     for (const o of h.itens) {
       if (o.got) continue;
-      o.t += dt;
-      if (p && !p.dead && Math.abs(p.x - o.x) < 20 && Math.abs(p.y - o.y) < 34) pegou(o);
+      for (const a of J) if (Math.abs(a.x - o.x) < 20 && Math.abs(a.y - o.y) < 34) { pegou(o); break; }
     }
     h.itens = h.itens.filter((o) => !o.got);
+    if (h.fase === "entregaA" || h.fase === "entregaB") {
+      const R = h.L.radio;
+      if (J.some((a) => Math.abs(a.x - R.x) < 28 && Math.abs(a.y - R.y) < 40)) entregou();
+    }
     if (h.gen && h.gen.hitT > 0) h.gen.hitT -= dt;
     if (h.fase === "defesa") objetivo();
     // técnico: o primeiro apagado que entra na onda 15
@@ -50715,10 +50913,13 @@ var HIST = (() => {
       if (z) {
         z.tec = 1; z.v = z.v; z.hp = z.maxHp = Math.max(z.maxHp, zHP(15) * 1.6); z.elite = 0;
         h.tec = z;
-        UI.toast("O TÉCNICO ESTÁ FUGINDO!", "#ffd84a");
+        aviso("O TÉCNICO ESTÁ FUGINDO!", "#ffd84a");
       }
     }
     if (h.tec && h.tec.state === "dead") h.tec = null;
+    // parceiro segurando AÇÃO no rádio (chega a cada ~0,12 s)
+    if (h.fase === "instalar" && S.t - remH < 0.35) { h.inst += dt; if (h.inst >= INST_T) instalou(); }
+    if (anf()) envia(dt);
   }
 
   // ---------- desenho no mundo (peças provisórias em pixel) ----------
@@ -50735,6 +50936,19 @@ var HIST = (() => {
     P.r(c, ex - d * 10 - 4, yy + 1, 8, 5, col);
     drawTxt(c, Math.round(Math.abs(x - ex) / 30) + " m", ex - 10 - d * 4, yy + 14, col, "#000");
   }
+  // placa de memória = arte do dono (placa de vídeo 35x31); sem a imagem, o desenho de antes
+  const PLACA = new Image();
+  PLACA.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAfCAYAAABtYXSPAAADDklEQVR4AexWTWgTQRT+rBIVYknbpEhaJfEgLdRDi1iQXqy2VSl4qGCRtAUPUcGTYkXBiweLeBER1B681IOKPQiiTSsIWi8ielDpRU3AH8RULSWgBLXON8msk83sEkNSczDkmzfvZ+Z9++bNslWooN9/Mk6HUfmVmboXW0AV/sDpUUpsz6+MINHV3YNAQwBTk7ESp3PfLp/MLyyBQPJ9Eg8fPHJfXWJvPhktQePaBk0r/9SVTPnT52YojIzoo5yGLpWey0WksBl0NRwK6ao1j5wdAHHgwkEQnOvoPbYL3ft2SOh2xipYm2mTgirDW6Wg1l49OoZLhy5K0Ja4EwfxaWYWjWuC8AQ8qG/248fXtETs3ASiTUGMj9xkuBEFkTGuFMaOLR1ihEwW2hlGS98GqXNIJ9MUOegZOp+j25WiyPBp7RuxKi/Gn2NdWwhvniaknJudhy9YK0P7ju/G1qFOUEqDYSiKzLIaj9xq+v60lNRZGYJHN3nlrjy+22duScmgd28/IPXzOyipm1AQGb6RFbgJK8MmVaBNB49PgXaSYB9xfqprI4URBZHhzeCt6D+xBwQ3Z094l66Az18NHocCDD/G8OjiEzMYODJmiMiYzGT4Hsn45ciy8/ZcO31dlnru8Wdp//JxHrw9TKYgHbbBu9IL3qzw9ma0RtqR+payRWRUMxnhGx29LMbMXy85Lb5NdXgWe2KByfTKsJcUGM8+UaSpO8GRjNMCZa/31+D1y1doj2yWTcnK0MfjVMeqJH2sDAkRJM9YO4omw5LvHRm09mMSNimlSqwkG56Vo84Ff3dM4hMiGt2PeCLBtdBLzutqAhPxOLiAySlJoHZ1NdhrXMO+45tZ+Rmjw7Uy4VAoEyvI8RtHKmquS+E43Loe/XXLMdi0CsOdLVLyGpOIcEOtp63XtyBN9sGVjBXM20VYhvxJ27aTiAzfkFBzSnskbYyz26m7klHHJJ9KVYKr7FA+N8k1dj9tGlzJaHGLMnUlwyZeFBbZJM5k9JJmg8stnMmUO7Nh/ywZg+cfmCqKzG8AAAD//+W5TN8AAAAGSURBVAMA8WdpTuB7e3AAAAAASUVORK5CYII=";
+  function placa(c, x, y, k) {
+    k = k || 1;
+    if (PLACA.complete && PLACA.naturalWidth) {
+      const w = Math.round(PLACA.naturalWidth * k), a = Math.round(PLACA.naturalHeight * k), s0 = c.imageSmoothingEnabled;
+      c.imageSmoothingEnabled = false; c.drawImage(PLACA, Math.round(x - w / 2), Math.round(y - a), w, a); c.imageSmoothingEnabled = s0;
+      return;
+    }
+    P.r(c, x - 7, y - 9, 14, 9, "#1f7a3a"); P.r(c, x - 7, y - 9, 14, 1, "#3ac46a");
+    P.r(c, x - 4, y - 7, 4, 3, "#111"); P.r(c, x + 1, y - 7, 4, 3, "#111");
+  }
   function desenhaPeca(c, o) {
     const x = Math.round(o.x), y = Math.round(o.y - 6 - Math.abs(Math.sin(o.t * 3)) * 4);
     c.globalAlpha = 0.35 + 0.2 * Math.sin(o.t * 5);
@@ -50748,12 +50962,12 @@ var HIST = (() => {
     } else if (o.k === "chave") {
       P.r(c, x - 5, y - 8, 6, 6, "#ffd84a"); P.r(c, x - 3, y - 6, 2, 2, "#3a2400");
       P.r(c, x + 1, y - 6, 7, 2, "#ffd84a"); P.r(c, x + 5, y - 4, 1, 2, "#ffd84a"); P.r(c, x + 7, y - 4, 1, 3, "#ffd84a");
-    } else if (o.k === "placa") {
-      P.r(c, x - 7, y - 9, 14, 9, "#1f7a3a"); P.r(c, x - 7, y - 9, 14, 1, "#3ac46a");
-      P.r(c, x - 4, y - 7, 4, 3, "#111"); P.r(c, x + 1, y - 7, 4, 3, "#111");
-      for (let i = 0; i < 6; i++) P.r(c, x - 6 + i * 2, y, 1, 2, "#e8c050");
-    }
-    drawTxt(c, o.k === "antena" ? "ANTENA" : o.k === "chave" ? "CHAVE" : "PLACA", x - 14, y - 36, "#7dff6a", "#000");
+    } else if (o.k === "bateria") {
+      P.r(c, x - 7, y - 12, 14, 12, "#3a3f48"); P.r(c, x - 7, y - 12, 14, 1, "#5a606a");
+      P.r(c, x - 5, y - 14, 3, 2, "#c8ccd4"); P.r(c, x + 2, y - 14, 3, 2, "#ff4a3a");
+      P.r(c, x - 4, y - 8, 8, 3, (S.t * 3 | 0) % 2 ? "#7dff6a" : "#2a7a3a");
+    } else if (o.k === "placa") placa(c, x, y);
+    drawTxt(c, o.k === "antena" ? "ANTENA" : o.k === "chave" ? "CHAVE" : o.k === "bateria" ? "BATERIA" : "PLACA", x - 14, y - 36, "#7dff6a", "#000");
     seta(c, x, y - 30, "#7dff6a");
   }
   function desenhaRadio(c) {
@@ -50764,7 +50978,7 @@ var HIST = (() => {
     P.r(c, x + 4, y - 25, 3, 3, "#c8ccd4"); P.r(c, x + 4, y - 20, 3, 2, "#c8ccd4");
     if (h.got.antena) { P.r(c, x + 8, y - 48, 1, 20, "#c8ccd4"); P.r(c, x + 7, y - 50, 3, 2, (S.t * 3 | 0) % 2 ? "#ff4a3a" : "#7a1a14"); }
     if (h.got.bateria) { P.r(c, x - 26, y - 10, 9, 10, "#3a3f48"); P.r(c, x - 24, y - 8, 5, 2, "#7dff6a"); }
-    if (h.fase === "instalar") {
+    if (h.fase === "instalar" || h.fase === "entregaA" || h.fase === "entregaB") {
       seta(c, x, y - 52, "#ffd84a");
       drawTxt(c, "RÁDIO", x - 12, y - 70, "#ffd84a", "#000");
       if (h.inst > 0) { P.r(c, x - 16, y - 34, 32, 3, "#000"); P.r(c, x - 16, y - 34, Math.round(32 * Math.min(1, h.inst / INST_T)), 3, "#7dff6a"); }
@@ -50791,7 +51005,7 @@ var HIST = (() => {
     for (const o of h.itens) if (!o.got) desenhaPeca(c, o);
     if (h.tec && h.tec.state !== "dead") {
       const z = h.tec, x = Math.round(z.x), y = Math.round(z.y - z.h - 16);
-      P.r(c, x - 4, y, 8, 5, "#1f7a3a"); P.r(c, x - 4, y, 8, 1, "#3ac46a");
+      placa(c, x, y + 6, 0.5);
       drawTxt(c, "TÉCNICO", x - 16, y - 12, "#ffd84a", "#000");
     }
     // seta na borda da tela até o próximo alvo
@@ -50799,7 +51013,7 @@ var HIST = (() => {
     const it = h.itens.find((o) => !o.got);
     if (it) alvo2 = it;
     else if (h.fase === "gerador") alvo2 = h.L.gerador;
-    else if (h.fase === "instalar") alvo2 = h.L.radio;
+    else if (h.fase === "instalar" || h.fase === "entregaA" || h.fase === "entregaB") alvo2 = h.L.radio;
     else if (h.fase === "tecnico" && h.tec) alvo2 = h.tec;
     else if (h.fase === "defesa" && h.gen) alvo2 = h.gen;
     if (alvo2) setaBorda(c, alvo2.x, alvo2.y, h.fase === "defesa" ? "#ff9a3c" : "#7dff6a");
@@ -50807,8 +51021,10 @@ var HIST = (() => {
 
   // ---------- fim do capítulo ----------
   function instalou() {
+    if (conv()) return;
     h.fase = "fim"; h.fim = 1; h.inst = 0;
     objetivo();
+    if (anf()) { envia(0, 1); manda(["c"]); }
     try { SFX.perk(); } catch (e) {}
     for (const z of S.zs) if (z.state !== "dead") { z.hp = 0; killZ(z, false, "nuke"); }
     S.toSpawn = S.spawned;
@@ -50829,7 +51045,10 @@ var HIST = (() => {
   /** relatório: depois do capítulo 1 vencido avisa o que liberou */
   function fim(win) {
     const m = M();
+    if (CENA.on) CENA.fecha();
     if (modoRun === "camp" && win) {
+      D().cap[m.id] = 1;
+      try { SAVE.save(); } catch (e) {}
       setTimeout(() => {
         const ord = campMaps(curCamp), k = ord.indexOf(S.mi), nx = ord[k + 1] != null ? MAPS[ord[k + 1]] : null;
         UI.toast((nx ? "CAPÍTULO " + (k + 2) + " LIBERADO \xB7 " : "") + "INFINITO: " + m.name, "#7dff6a");
@@ -50838,8 +51057,137 @@ var HIST = (() => {
     objetivo();
     const el = $("hiRadio");
     if (el) el.classList.add("hidden");
+    RADIO.para();
     sai();
     modoRun = null;
+  }
+
+  // ---------- online ----------
+  let estS = "", estT = 0, estK = 0, remH = -9, envU = -9;
+  /** quem pode pegar peça: o jogador daqui e os parceiros de verdade (bot não pega) */
+  function jogadores() {
+    const L = S.players && S.players.length ? S.players : [S.player];
+    return L.filter((a) => a && !a.dead && !a.out && !(a.down > 0) && (a === S.player || a.remote));
+  }
+  function estado() {
+    return [h.fase, Object.keys(h.got).join(","), h.itens.filter((o) => !o.got).map((o) => [o.k, Math.round(o.x), Math.round(o.y)]),
+      h.gen ? [Math.max(0, Math.round(h.gen.hp)), h.gen.max, h.gen.on ? 1 : 0] : 0, h.tec && h.tec.nid || 0, Math.round(h.inst * 10) / 10, h.fim];
+  }
+  /** anfitrião: manda o estado do capítulo quando muda (no máximo ~8 por segundo) e a cada 2 s de garantia */
+  function envia(dt, ja) {
+    estT -= dt; estK -= dt;
+    if (!ja && estT > 0) return;
+    estT = 0.12;
+    const s = estado(), j = JSON.stringify(s);
+    if (!ja && j === estS && estK > 0) return;
+    estS = j; estK = 2;
+    manda(["s", s]);
+  }
+  /** convidado: aplica o estado que o anfitrião mandou */
+  function aplica(s) {
+    if (!camp() || !Array.isArray(s)) return;
+    const f0 = h.fase, n0 = h.itens.length;
+    h.fase = OBJ[s[0]] != null || s[0] === "ondas" || s[0] === "fim" ? s[0] : h.fase;
+    h.got = {};
+    for (const k of String(s[1] || "").split(",")) if (/^(antena|chave|placa|bateria)$/.test(k)) h.got[k] = 1;
+    const old = h.itens;
+    h.itens = (Array.isArray(s[2]) ? s[2] : []).slice(0, 6).filter((q) => /^(antena|chave|placa|bateria)$/.test(q[0])).map((q) => {
+      const o = old.find((p) => p.k === q[0]);
+      return { k: q[0], x: +q[1] || 0, y: +q[2] || G0, t: o ? o.t : 0 };
+    });
+    if (h.itens.length < n0) { try { SFX.buy(); } catch (e) {} }
+    if (Array.isArray(s[3])) {
+      const L = h.L.gerador;
+      h.gen = h.gen || { x: L.x, y: L.y, hp: GEN_HP, max: GEN_HP, on: 0, hitT: 0 };
+      if (+s[3][0] < h.gen.hp) h.gen.hitT = 0.15;
+      h.gen.hp = +s[3][0] || 0; h.gen.max = +s[3][1] || GEN_HP; h.gen.on = s[3][2] ? 1 : 0;
+    } else h.gen = null;
+    h.tecN = s[4] | 0;
+    if (!h.tecN) h.tec = null;
+    h.inst = +s[5] || 0; h.fim = s[6] | 0;
+    if (f0 !== h.fase && h.fase === "defesa") {
+      // rodada extra no convidado: só a tela (os zumbis vêm do anfitrião)
+      S.buyPhase.active = false; S.buyPhase.t = 0; S.inter = 0;
+      if (S.shopOpen) { S.shopOpen = false; try { UI.shopClose(() => {}); } catch (e) {} }
+      UI.round(S.round, "RODADA EXTRA \xB7 DEFENDA O GERADOR");
+      try { SFX.round(); SFX.power(); } catch (e) {}
+    }
+    objetivo();
+  }
+  /** anfitrião: o convidado apertou o gerador ("g") ou está segurando no rádio ("r") */
+  function usaRem(o, who) {
+    const a = (S.players || []).find((q) => q.remote && q.slot === who);
+    if (!a || a.dead || a.down > 0) return;
+    if (o === "g" && h.fase === "gerador" && Math.abs(a.x - h.L.gerador.x) < 60) usa({ k: "hist", o: "gerador" }, "edge", 0);
+    if (o === "r" && h.fase === "instalar" && Math.abs(a.x - h.L.radio.x) < 60) remH = S.t;
+  }
+  /** mensagens "hi" da rede */
+  function rede(d, who) {
+    if (!Array.isArray(d)) return;
+    const t = d[0];
+    if (t === "m") { if (!ONL.isHost()) { salaRec = { modo: d[1] === "inf" ? "inf" : d[1] === "camp" ? "camp" : null, dif: DIF[d[2]] ? d[2] : "normal" }; salaPinta(); } return; }
+    if (t === "q") { if (!ONL.isHost()) HQ.rede(d[1] | 0); return; }
+    if (t === "u") { if (anf() && camp()) usaRem(d[1], who); return; }
+    if (!conv()) return;
+    if (t === "s") aplica(d[1]);
+    else if (t === "f") { if (camp() && typeof d[1] !== "object") { const k = d[1]; const F = FALA[M().id] && FALA[M().id][k] || FALA.geral[k]; if (F) for (const f of F) fila.push(f); } }
+    else if (t === "d") fila.push([limpa(d[1]), limpa(d[2])]);
+    else if (t === "t") UI.toast(limpa(d[1]), /^#[0-9a-f]{3,6}$/i.test(d[2]) ? d[2] : "#ffd84a");
+    else if (t === "c" && camp()) { h.fase = "fim"; h.fim = 1; objetivo(); if (M().id === "adega") CENA.butantan(() => {}); }
+  }
+  /** sala: o anfitrião escolhe CAMPANHA ou INFINITO (e a dificuldade); o convidado vê */
+  function salaPinta(L, host) {
+    const box = $("hiSala");
+    if (!box) return;
+    if (L === undefined) { L = ONL.st.L; host = ONL.isHost(); }
+    const m = L && MAPS.find((q) => q.id === L.map);
+    if (!m || !CAP[m.id]) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+    box.classList.remove("hidden");
+    const c = CAP[m.id];
+    if (host) {
+      if (salaSel.map !== m.id) { salaSel.map = m.id; salaSel.modo = modoDe(m); salaSel.dif = D().dif || "normal"; }
+      if (salaSel.modo === "inf" && !infOk(m)) salaSel.modo = "camp";
+      const ok = infOk(m), k = salaSel.modo + "|" + salaSel.dif + "|" + m.id + "|" + ok;
+      if (box._k !== k) {
+        box._k = k;
+        box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><div class="lbChips hiSM">
+          <button class="lbChip${salaSel.modo === "camp" ? " sel" : ""}" data-m="camp">CAMPANHA \xB7 CAP. ${c.n}</button>
+          <button class="lbChip${salaSel.modo === "inf" ? " sel" : ""}${ok ? "" : " lock"}" data-m="inf" ${ok ? "" : "disabled"}>${ok ? "INFINITO" : "🔒 INFINITO"}</button></div></div>` +
+          `<div class="lbRow"><span class="mzK">DIFICULDADE</span><div class="lbChips hiSM">` + Object.keys(DIF).map((q) => `<button class="lbChip${salaSel.dif === q ? " sel" : ""}" data-d="${q}">${DIF[q].n}</button>`).join("") + `</div></div>` +
+          `<p class="lbNote">${DIF[salaSel.dif].d} ${salaSel.modo === "camp" ? "Capítulo da história, com o rádio do Marcos." : "Sem limite de onda."}${ok ? "" : " Vença este capítulo pra liberar o infinito."}</p>`;
+        box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { if (b.disabled) return; salaSel.modo = b.dataset.m; D().modo[m.id] = salaSel.modo; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
+        box.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { salaSel.dif = D().dif = b.dataset.d; try { SAVE.save(); SFX.swap(); } catch (e) {} salaPinta(); });
+      }
+      const t = performance.now();
+      if (salaSel.env !== k || t - salaSel.envT > 3000) { salaSel.env = k; salaSel.envT = t; manda(["m", salaSel.modo, salaSel.dif]); }
+    } else {
+      const r = salaRec, k = r ? r.modo + "|" + r.dif + "|" + m.id : "?|" + m.id;
+      if (box._k === k) return;
+      box._k = k;
+      box.innerHTML = `<div class="lbRow"><span class="mzK">MODO</span><b class="hiSV">${!r ? "..." : r.modo === "inf" ? "INFINITO \xB7 " + DIF[r.dif].n : r.modo === "camp" ? "CAMPANHA \xB7 CAP. " + c.n + " \xB7 " + DIF[r.dif].n : "O DE SEMPRE"}</b></div><p class="lbNote">O anfitrião escolhe o modo.</p>`;
+    }
+  }
+  /** anfitrião: o que vai junto no "go" */
+  function go(map) {
+    if (/^cm_/.test(map || "")) return {};
+    const m = MAPS.find((q) => q.id === map);
+    if (!m || !CAP[m.id]) return {};
+    let modo = salaSel.map === m.id && salaSel.modo || modoDe(m);
+    if (modo === "inf" && !infOk(m)) modo = "camp";
+    return { hm: modo, hd: salaSel.map === m.id && salaSel.dif || D().dif || "normal" };
+  }
+  /** todos: guarda a escolha que veio no "go" */
+  function sala(d) {
+    netRun = d && (d.hm === "camp" || d.hm === "inf") ? { modo: d.hm, dif: DIF[d.hd] ? d.hd : "normal" } : null;
+    HQ.rede(null);
+  }
+  /** online: quadrinho do capítulo 1 antes da contagem, o anfitrião passa as páginas para todos */
+  function antesOn(d, seguir) {
+    if (!netRun || netRun.modo !== "camp" || !d || d.map !== "adega") return false;
+    const i = MAPS.findIndex((q) => q.id === d.map);
+    if (i < 0) return false;
+    HQ.abre(MAPS[i], seguir, ONL.isHost() ? "anf" : "conv");
+    return true;
   }
 
   // ---------- painel do mapa: CAMPANHA / INFINITO e dificuldade ----------
@@ -50856,8 +51204,8 @@ var HIST = (() => {
       box.innerHTML = `<div class="mzRow"><span class="mzK">MODO</span><div class="mzBots">
         <button role="radio" data-m="camp" aria-checked="${sel.modo === "camp"}">CAMPANHA \xB7 CAP. ${c.n}${D().cap[m.id] ? " ✔" : ""}</button>
         <button role="radio" data-m="inf" aria-checked="${sel.modo === "inf"}" ${ok ? "" : "disabled"}>${ok ? "INFINITO" : "🔒 INFINITO"}</button></div></div>` +
-        (sel.modo === "inf" ? `<div class="mzRow"><span class="mzK">DIFICULDADE</span><div class="mzBots hiDif">` + Object.keys(DIF).map((k) => `<button role="radio" data-d="${k}" aria-checked="${sel.dif === k}">${DIF[k].n}</button>`).join("") + `</div></div><div class="mzDiff hiDD">${DIF[sel.dif].d} Sem limite de onda: depois da 20 fica mais difícil a cada onda.</div>` :
-        `<div class="mzDiff hiDD">${ok ? "" : "Vença este capítulo na campanha pra liberar o modo infinito deste mapa."}</div>`);
+        `<div class="mzRow"><span class="mzK">DIFICULDADE</span><div class="mzBots hiDif">` + Object.keys(DIF).map((k) => `<button role="radio" data-d="${k}" aria-checked="${sel.dif === k}">${DIF[k].n}</button>`).join("") + `</div></div>` +
+        `<div class="mzDiff hiDD">${DIF[sel.dif].d}${sel.modo === "inf" ? " Sem limite de onda: depois da 20 fica mais difícil a cada onda." : ok ? "" : " Vença este capítulo na campanha pra liberar o modo infinito deste mapa."}</div>`;
       box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => {
         if (b.disabled) return;
         sel.modo = b.dataset.m; D().modo[m.id] = sel.modo;
@@ -50889,7 +51237,36 @@ var HIST = (() => {
     return `<span class="hiCap">CAP. ${CAP[m.id].n}${D().cap[m.id] ? " ✔" : ""}</span>`;
   }
 
-  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, get h() { return h; }, get cena() { return CENA.on; } };
+  // ---------- peças do criador de mapas (aba HISTÓRIA): marcam o lugar; na partida o desenho é o do capítulo ----------
+  const MARCA = { "hist-radio": "radio", "hist-antena": "antena", "hist-gerador": "gerador" };
+  try {
+    if (window.MAPA && MAPA.def && MAPA.CATS) {
+      MAPA.CATS.push(["historia", "HISTÓRIA"]);
+      const tag = (c, x, y, cor) => { P.r(c, x - 15, y + 3, 30, 3, cor); P.r(c, x - 1, y + 1, 2, 2, cor); };
+      MAPA.def("historia", "hist-radio", "Rádio do Marcos (história)", (c, R, x, y) => {
+        P.r(c, x - 18, y - 16, 36, 3, "#6b4426"); P.r(c, x - 16, y - 13, 2, 13, "#4a2e18"); P.r(c, x + 14, y - 13, 2, 13, "#4a2e18");
+        P.r(c, x - 12, y - 28, 24, 12, "#2a2e36"); P.r(c, x - 12, y - 28, 24, 1, "#4a5060");
+        P.r(c, x - 9, y - 25, 10, 6, "#1a3a24"); P.r(c, x + 4, y - 25, 3, 3, "#c8ccd4"); P.r(c, x + 4, y - 20, 3, 2, "#c8ccd4");
+        P.r(c, x + 8, y - 48, 1, 20, "#c8ccd4"); P.r(c, x + 7, y - 50, 3, 2, "#ff4a3a");
+        tag(c, x, y, "#7dff6a");
+      }, { marca: 1 });
+      MAPA.def("historia", "hist-antena", "Antena (história)", (c, R, x, y) => {
+        P.r(c, x - 1, y - 25, 2, 22, "#c8ccd4"); P.r(c, x, y - 25, 1, 22, "#ffffff");
+        P.r(c, x - 7, y - 21, 14, 1, "#9aa0aa"); P.r(c, x - 5, y - 15, 10, 1, "#9aa0aa"); P.r(c, x - 3, y - 9, 6, 1, "#9aa0aa");
+        P.r(c, x - 1, y - 28, 3, 3, "#ff4a3a"); P.r(c, x - 4, y - 3, 9, 3, "#3a3f48");
+        tag(c, x, y, "#7dff6a");
+      }, { marca: 1 });
+      MAPA.def("historia", "hist-gerador", "Gerador (história)", (c, R, x, y) => {
+        P.r(c, x - 16, y - 20, 32, 20, "#c8a020"); P.r(c, x - 16, y - 20, 32, 2, "#ffe070");
+        P.r(c, x - 12, y - 16, 12, 10, "#3a3a3a"); P.r(c, x + 4, y - 15, 8, 3, "#5a5a5a"); P.r(c, x + 4, y - 10, 8, 3, "#5a5a5a");
+        P.r(c, x - 18, y - 2, 36, 2, "#222");
+        tag(c, x, y, "#ffd84a");
+      }, { marca: 1 });
+    }
+  } catch (e) { console.warn("HIST criador", e); }
+
+  return { start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, get h() { return h; }, get cena() { return CENA.on; },
+    rede, salaPinta, go, sala, antesOn, get netRun() { return netRun; } };
 })();
 
 // ---------- quadrinho de abertura do capítulo 1 (provisório: cena do mapa + texto) ----------
@@ -50901,25 +51278,42 @@ var HQ = (() => {
       { t: "Até que a Duda bate na porta: \"Marcos! O vigia da laje sumiu... e tem barulho na rua.\"", ox: 0.8 }
     ]
   };
-  function abre(m, seguir) {
+  let vivo = null, pend = null;
+  /** online: o anfitrião mandou ir para a página i (-1 = fechar) */
+  function rede(i) {
+    if (i == null) { pend = null; return; }
+    if (vivo) vivo(i); else pend = i;
+  }
+  function abre(m, seguir, rd) {
     const L = Q[m.id], el = $("hiHq");
     if (!L || !el) return seguir();
-    let i = 0, url = "";
+    let i = 0, url = "", feito = 0, tmo = 0;
     try { url = scenePreview(S.mi, 960, 540).toDataURL("image/jpeg", 0.85); } catch (e) {}
-    const fecha = () => { el.classList.add("hidden"); el.innerHTML = ""; seguir(); };
+    const fecha = () => {
+      if (feito) return;
+      feito = 1; vivo = null; clearTimeout(tmo);
+      if (rd === "anf") { try { ONL.hiSend(["q", -1]); } catch (e) {} }
+      el.classList.add("hidden"); el.innerHTML = ""; seguir();
+    };
+    if (rd === "conv") {
+      vivo = (k) => { if (k < 0 || k >= L.length) fecha(); else { i = k; pinta(); } };
+      tmo = setTimeout(fecha, 60000); // se o aviso do anfitrião se perder, não prende o convidado
+    }
     const pinta = () => {
       const q = L[i];
       el.innerHTML = `<div class="hqBox"><div class="hqTop"><small>CAPÍTULO ${HIST.CAP[m.id].n}</small><b>${HIST.CAP[m.id].t}</b></div>
         <div class="hqQ" style="background-image:url(${url});background-position:${Math.round(q.ox * 100)}% 60%"><div class="hqTx">${q.t}</div></div>
-        <div class="hqFoot"><span>${i + 1}/${L.length}</span><button class="btn alt yo hqSkip">PULAR</button><button class="btn yo hqGo">${i < L.length - 1 ? "CONTINUA" : "BORA"}</button></div></div>`;
+        <div class="hqFoot"><span>${i + 1}/${L.length}</span>${rd === "conv" ? `<span class="hqEsp">O ANFITRIÃO PASSA A HISTÓRIA</span>` : `<button class="btn alt yo hqSkip">PULAR</button><button class="btn yo hqGo">${i < L.length - 1 ? "CONTINUA" : "BORA"}</button>`}</div></div>`;
+      if (rd === "conv") return;
       el.querySelector(".hqSkip").onclick = (e) => { e.stopPropagation(); fecha(); };
-      el.querySelector(".hqGo").onclick = (e) => { e.stopPropagation(); try { SFX.swap(); } catch (er) {} if (++i >= L.length) fecha(); else pinta(); };
+      el.querySelector(".hqGo").onclick = (e) => { e.stopPropagation(); try { SFX.swap(); } catch (er) {} if (++i >= L.length) fecha(); else { if (rd === "anf") { try { ONL.hiSend(["q", i]); } catch (er) {} } pinta(); } };
     };
     el.classList.remove("hidden");
     pinta();
+    if (rd === "conv" && pend != null) { const k = pend; pend = null; vivo(k); }
     setTimeout(() => { try { el.querySelector(".hqGo").focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
-  return { abre };
+  return { abre, rede };
 })();
 
 // ---------- cena do capítulo 1: transmissão do Instituto Butantan (pixel desenhado em código, provisório) ----------
@@ -51027,7 +51421,7 @@ var CENA = (() => {
     if (t >= FIM) return acaba();
     raf = requestAnimationFrame(passo);
   }
-  return { butantan, get on() { return on; } };
+  return { butantan, fecha: () => { if (on) acaba(); }, get on() { return on; } };
 })();
 
 /* ==== v29.65: fases da campanha feitas no criador de mapas (depois de todos os módulos MAPA) ==== */
@@ -51394,15 +51788,15 @@ MAPA.campanha("adega", {"qzmapa":2,"id":"mmxyhpajuyf","nome":"ADEGA DO MARCÃO",
 <script>
 /* ==== GRANADAS v29.66 ==== as cinco granadas do dono (arte em tools/granadas/folha) no lugar da GRANADA e do MOLOTOV antigos.
    ABACAXI  explode 1,6 s depois de jogar (mesmos números da granada antiga)
-   MOLOTOV  quebra no chão e pega fogo por 6 s (mesmos números do antigo)
+   MOLOTOV  quebra no chão, na parede ou no zumbi e pega fogo por 6 s (mesmos números do antigo)
    QUICANTE quica no chão e na parede e explode quando encosta num zumbi (ou depois de 3,2 s)
-   TÉRMICA  gruda no zumbi ou no chão e queima forte num ponto só por 7 s
+   TÉRMICA  gruda no zumbi, na parede ou no chão, explode em 0,6 s e joga brasas que espalham fogo por 7 s; quem encosta continua queimando
    CACHO    explode e solta 6 bombinhas que estouram em volta
    Valores em NADES. Skins no ARMÁRIO, aba GRANADAS: só mudam o visual.
    Online: quem joga a granada decide tudo (dano, explosão, chamas) e avisa os outros pela mensagem "gr":
      ["t", n, tipo, x, y, vx, vy, skin]     jogou
-     ["a", n, tipo, x, y, nid do zumbi, skin]  térmica começou a queimar
-     ["x", n, tipo, x, y, bombinhas, skin]  explodiu / quebrou
+     ["a", n, tipo, x, y, nid do zumbi, skin]  térmica grudou (vai explodir)
+     ["x", n, tipo, x, y, bombinhas ou brasas, skin]  explodiu / quebrou
    Nos outros aparelhos ela tem net = 1: aparece igual, mas não machuca ninguém (senão o dano contaria em dobro). */
 const GRAN = window.GRAN = (() => {
   const ATLAS = {"q":{"cacho.banana":[146,0,26,29],"cacho.banana@m":[77,94,15,16],"cacho.blackout":[173,0,26,29],"cacho.blackout@m":[93,94,15,16],"cacho.de-uva":[200,0,26,29],"cacho.de-uva@m":[109,94,15,16],"cacho.enferrujada":[227,0,26,29],"cacho.enferrujada@m":[125,94,15,16],"cacho.kit-sao-joao":[0,35,26,29],"cacho.kit-sao-joao@m":[141,94,15,16],"cacho.padrao":[27,35,26,29],"cacho.padrao@m":[157,94,15,16],"cacho.picho":[54,35,26,29],"cacho.picho@m":[173,94,15,16],"frag.arenosa":[81,35,19,29],"frag.arenosa@m":[189,94,11,16],"frag.banhada-a-ouro":[101,35,19,29],"frag.banhada-a-ouro@m":[201,94,11,16],"frag.blackout":[121,35,19,29],"frag.blackout@m":[213,94,11,16],"frag.camuflado-laje":[141,35,19,29],"frag.camuflado-laje@m":[225,94,11,16],"frag.de-feira":[0,0,19,34],"frag.de-feira@m":[240,65,11,19],"frag.kit-sao-joao":[161,35,19,29],"frag.kit-sao-joao@m":[237,94,11,16],"frag.padrao":[181,35,19,29],"frag.padrao@m":[0,112,11,16],"molotov.azulzinha":[20,0,17,30],"molotov.azulzinha@m":[0,94,10,17],"molotov.banhada-a-ouro":[38,0,17,30],"molotov.banhada-a-ouro@m":[11,94,10,17],"molotov.kit-sao-joao":[56,0,17,30],"molotov.kit-sao-joao@m":[22,94,10,17],"molotov.padrao":[74,0,17,30],"molotov.padrao@m":[33,94,10,17],"molotov.pano-vermelho":[92,0,17,30],"molotov.pano-vermelho@m":[44,94,10,17],"molotov.picho":[110,0,17,30],"molotov.picho@m":[55,94,10,17],"molotov.tubaina":[128,0,17,30],"molotov.tubaina@m":[66,94,10,17],"quica.basquete":[72,65,23,27],"quica.basquete@m":[89,112,13,15],"quica.bola-de-futebol":[96,65,23,27],"quica.bola-de-futebol@m":[103,112,13,15],"quica.bola-oito":[120,65,23,27],"quica.bola-oito@m":[117,112,13,15],"quica.chiclete":[144,65,23,27],"quica.chiclete@m":[131,112,13,15],"quica.kit-sao-joao":[168,65,23,27],"quica.kit-sao-joao@m":[145,112,13,15],"quica.limao":[192,65,23,27],"quica.limao@m":[159,112,13,15],"quica.padrao":[216,65,23,27],"quica.padrao@m":[173,112,13,15],"termica.geladao":[201,35,17,28],"termica.geladao@m":[12,112,10,16],"termica.kit-sao-joao":[219,35,17,28],"termica.kit-sao-joao@m":[23,112,10,16],"termica.lata-de-spray":[237,35,17,28],"termica.lata-de-spray@m":[34,112,10,16],"termica.lava":[0,65,17,28],"termica.lava@m":[45,112,10,16],"termica.mare":[18,65,17,28],"termica.mare@m":[56,112,10,16],"termica.oliva":[36,65,17,28],"termica.oliva@m":[67,112,10,16],"termica.padrao":[54,65,17,28],"termica.padrao@m":[78,112,10,16]},"meta":{"classe":{"n":"GRANADAS","armas":["frag","molotov","quica","termica","cacho"]},"unicas":{"frag":{"id":"de-feira","n":"ABACAXI DE FEIRA","r":2},"molotov":{"id":"tubaina","n":"TUBAÍNA","r":1},"quica":{"id":"bola-de-futebol","n":"BOLA DE FUTEBOL","r":2},"termica":{"id":"lata-de-spray","n":"LATA DE SPRAY","r":1},"cacho":{"id":"de-uva","n":"CACHO DE UVA","r":2}},"colecao":{"frag":[{"id":"blackout","n":"BLACKOUT","r":0},{"id":"arenosa","n":"ARENOSA","r":0},{"id":"camuflado-laje","n":"CAMUFLADO DE LAJE","r":1},{"id":"banhada-a-ouro","n":"BANHADA A OURO","r":2}],"molotov":[{"id":"azulzinha","n":"AZULZINHA","r":0},{"id":"pano-vermelho","n":"PANO VERMELHO","r":0},{"id":"picho","n":"PICHO","r":1},{"id":"banhada-a-ouro","n":"BANHADA A OURO","r":2}],"quica":[{"id":"chiclete","n":"CHICLETE","r":0},{"id":"limao","n":"LIMÃO","r":0},{"id":"basquete","n":"BOLA DE BASQUETE","r":1},{"id":"bola-oito","n":"BOLA OITO","r":1}],"termica":[{"id":"oliva","n":"OLIVA","r":0},{"id":"mare","n":"MARÉ","r":0},{"id":"geladao","n":"GELADÃO","r":1},{"id":"lava","n":"LAVA","r":2}],"cacho":[{"id":"blackout","n":"BLACKOUT","r":0},{"id":"enferrujada","n":"ENFERRUJADA","r":0},{"id":"banana","n":"PENCA DE BANANA","r":1},{"id":"picho","n":"PICHO","r":1}]},"kit":{"id":"sao-joao","n":"SÃO JOÃO"},"rastro":{"frag.de-feira":"#ffd84a","frag.banhada-a-ouro":"#ffef89","molotov.banhada-a-ouro":"#ffef89","quica.bola-de-futebol":"#ffffff","termica.lava":"#ff9a2a","cacho.de-uva":"#d49af0"}}}, PNG = "data:image/png;base64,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";
@@ -51470,8 +51864,8 @@ const GRAN = window.GRAN = (() => {
   im.src = PNG;
 
   // ---------- números para a loja ----------
-  const dano = (N) => N.seg ? N.dmg * 2 + "/s" : N.kids ? N.dmg + "+" + N.kids + "x" + N.kdmg : String(N.dmg);
-  const total = (N) => N.seg ? N.dmg * 2 * N.seg : N.dmg + (N.kids || 0) * N.kdmg;
+  const dano = (N) => N.brasas ? N.dmg + "+" + N.arde * 2 + "/s" : N.seg ? N.dmg * 2 + "/s" : N.kids ? N.dmg + "+" + N.kids + "x" + N.kdmg : String(N.dmg);
+  const total = (N) => N.brasas ? N.dmg + N.arde * 2 * N.seg : N.seg ? N.dmg * 2 * N.seg : N.dmg + (N.kids || 0) * N.kdmg;
   /** Barras da loja da partida: [dano, texto, raio, texto]. */
   const barras = (N) => [Math.sqrt(total(N) / 2100), dano(N), N.radius / 82, N.radius];
 
@@ -51523,8 +51917,29 @@ const GRAN = window.GRAN = (() => {
     for (let i = 0; i < N.kids; i++) l.push([r0((i - (N.kids - 1) / 2) * 62 + rnd(-14, 14)), r0(-rnd(190, 290)), r2(0.55 + i * 0.13 + rnd(0, 0.06))]);
     return l;
   }
-  function solta(q, l) {
-    for (const f of l || []) S.nades.push({ k: "filha", sk: q.sk, x: q.x, y: q.y - 6, vx: f[0], vy: f[1], fim: f[2], t: 0, rot: 0, net: q.net });
+  /** Pedaços acesos da térmica: [vx, vy, segundos a menos de fogo]. */
+  function brasas() {
+    const n = NADES.termica.brasas, l = [];
+    for (let i = 0; i < n; i++) l.push([r0((i - (n - 1) / 2) * 52 + rnd(-16, 16)), r0(-rnd(130, 270)), r2(rnd(0, 1.5))]);
+    return l;
+  }
+  /** Põe fogo no zumbi: ele queima enquanto estiver no fogo e mais um pouco depois. Só quem jogou a granada chama. */
+  function pega(z) {
+    const T = NADES.termica;
+    if (!(z.tmFogo > S.t)) z.tmTick = 0;
+    z.tmFogo = S.t + T.gruda;
+    try { FXP.estado(z, "fogo", T.gruda); } catch (e) {}
+  }
+  function ardendo(dt) {
+    for (const z of S.zs.slice()) {
+      if (!(z.tmFogo > S.t) || z.state === "dead") continue;
+      z.tmTick -= dt;
+      if (z.tmTick <= 0) { z.tmTick = 0.5; hurtZ(z, NADES.termica.arde, false, "fire", 0); }
+    }
+  }
+  const poca = (x, y, w, t, fx) => S.fires.push({ x, y, w, t, tick: 0, fx: fx ? 1 : 0, tm: 1 });
+  function solta(q, l, k = "filha") {
+    for (const f of l || []) S.nades.push({ k, sk: q.sk, x: q.x, y: q.y - 6, vx: f[0], vy: f[1], fim: f[2], t: 0, rot: 0, net: q.net });
   }
   function fim(q, kids) {
     const N = NADES[q.k], fx = !!q.net, pd = CONFIG.explosives.frag.player;
@@ -51536,6 +51951,12 @@ const GRAN = window.GRAN = (() => {
       try { SFX.glass(pan(q.x)); } catch (e) {}
       for (let i = 0; i < 18; i++) S.parts.push({ x: q.x, y: q.y - 3, vx: rnd(-120, 120), vy: rnd(-160, -30), life: 0.5, max: 0.5, col: pick(["#cfe8f0", "#a06b3e", "#ffcf6b"]), sz: 1, g: 600 });
     } else estoura(q.x, q.y - 4, N.radius, N.dmg, pd, fx);
+    if (q.k === "termica") {
+      poca(q.x, q.y, N.poca, N.seg, fx);
+      solta(q, kids = kids || brasas(), "brasa");
+      try { SFX.hiss(); } catch (e) {}
+      if (!fx) for (const z of S.zs) if (z.state !== "dead" && Math.hypot(z.x - q.x, z.y - z.h / 2 - q.y) < N.radius) pega(z);
+    }
     if (q.k === "cacho") solta(q, kids = kids || filhas());
     if (!fx) manda(["x", q.n, q.k, r0(q.x), r0(q.y), kids || 0, q.sk]);
   }
@@ -51546,7 +51967,8 @@ const GRAN = window.GRAN = (() => {
     q.vy += 700 * dt;
     q.rot += q.vx * dt * 0.08;
     const bola = q.k === "quica", dx = q.vx * dt, dy = q.vy * dt;
-    if (wallT(q.x, q.y, dx, 0) <= 1) q.vx *= bola ? -0.85 : -0.45;
+    q.bateu = wallT(q.x, q.y, dx, 0) <= 1;
+    if (q.bateu) q.vx *= bola ? -0.85 : -0.45;
     else q.x += dx;
     const gy = groundBelow(q.x, q.y);
     if (q.y + dy < gy || q.vy <= 0) { q.y += dy; return false; }
@@ -51554,36 +51976,36 @@ const GRAN = window.GRAN = (() => {
     const forte = q.vy > 90;
     if (bola) { q.vy = q.vy > 60 ? -Math.max(150, q.vy * 0.82) : 0; q.vx *= 0.94; }
     else { q.vy *= -0.35; q.vx *= 0.6; if (Math.abs(q.vy) < 30) q.vy = 0; }
-    if (forte && q.k !== "molotov" && q.k !== "filha") SFX.play("granada_quica", { pan: pan(q.x), vol: bola ? 0.55 : 0.4 });
+    if (forte && q.k !== "molotov" && q.k !== "filha" && q.k !== "brasa") SFX.play("granada_quica", { pan: pan(q.x), vol: bola ? 0.55 : 0.4 });
     return true;
   }
   function acende(q, z) {
-    q.arde = NADES.termica.seg; q.tick = 0; q.vx = q.vy = 0; q.rot = z ? 0.6 : 1.57;
+    q.arde = NADES.termica.pavio; q.vx = q.vy = 0; q.rot = z ? 0.6 : 1.57;
     q.z = z || null;
     if (z) { q.dx = clamp(q.x - z.x, -8, 8); q.dy = clamp(q.y - z.y, -z.h * 0.62, -10); }
     try { SFX.hiss(); } catch (e) {}
     if (!q.net) manda(["a", q.n, q.k, r0(q.x), r0(q.y), z && z.nid || 0, q.sk]);
   }
   function queima(q, dt) {
-    const N = NADES.termica;
-    q.arde -= dt; q.tick -= dt;
-    if (q.arde <= 0) { q.dead = 1; return; }
+    q.arde -= dt;
     if (q.z) {
-      if (q.z.state === "dead" || S.zs.indexOf(q.z) < 0) q.z = null; // caiu junto com o zumbi: continua queimando no chão
+      if (q.z.state === "dead" || S.zs.indexOf(q.z) < 0) q.z = null; // o zumbi morreu: explode onde ela estava
       else { q.x = q.z.x + q.dx; q.y = q.z.y + q.dy; }
-    } else {
-      const gy = groundBelow(q.x, q.y);
-      if (q.y < gy) { q.vy = (q.vy || 0) + 700 * dt; q.y = Math.min(gy, q.y + q.vy * dt); } else q.vy = 0;
     }
-    S.dyn.push({ x: q.x, y: q.y - 5, r: 74, c: "#ffe2b0", i: 0.8 + Math.random() * 0.12, life: 0 });
-    if (Math.random() < 0.75) S.parts.push({ x: q.x, y: q.y - 5, vx: rnd(-85, 85), vy: rnd(-150, -30), life: 0.45, max: 0.45, col: pick(["#ffffff", "#fff3c4", "#ffcf6b", "#ff9a2a"]), sz: 1, g: 420 });
-    if (Math.random() < 0.12) S.parts.push({ x: q.x + rnd(-3, 3), y: q.y - 12, vx: rnd(-8, 8), vy: rnd(-40, -20), life: 1, max: 1, col: "#8a8378", sz: 2, g: -20, smoke: 1 });
-    if (q.tick > 0 || q.net) return;
-    q.tick = 0.5;
-    for (const o of S.dynp) if (o.alive && (o.k === "gas" || o.k === "barrel") && Math.abs(o.x + o.w / 2 - q.x) < o.w / 2 + 8 && q.y > o.y - o.h - 6 && q.y < o.y + 6) dynHit(o, 999, q.x);
-    for (const z of S.zs.slice()) if (z.state !== "dead" && Math.abs(z.x - q.x) < N.radius && q.y > z.y - z.h - 6 && q.y < z.y + 14) hurtZ(z, N.dmg, false, "fire", 0);
-    const p = S.player;
-    if (p && !p.dead && !(p.down > 0) && Math.abs(p.x - q.x) < 16 && q.y > p.y - 56 && q.y < p.y + 8) hurtPlayer(6);
+    if (q.arde <= 0) {
+      if (!q.net) fim(q);
+      else if (q.arde < -2) q.dead = 1; // o aviso de quem jogou não veio
+      return;
+    }
+    S.dyn.push({ x: q.x, y: q.y - 5, r: 50 + 40 * (1 - q.arde / NADES.termica.pavio), c: "#ffe2b0", i: 0.9, life: 0 });
+    for (let i = 0; i < 2; i++) S.parts.push({ x: q.x, y: q.y - 8, vx: rnd(-90, 90), vy: rnd(-170, -30), life: 0.35, max: 0.35, col: pick(["#ffffff", "#fff3c4", "#ffcf6b"]), sz: 1, g: 420 });
+  }
+  /** Pedaço aceso no ar: põe fogo em quem encosta e vira uma poça onde cai. */
+  function brasa(q, dt) {
+    const N = NADES.termica, chao = voa(q, dt);
+    S.parts.push({ x: q.x, y: q.y - 2, vx: rnd(-12, 12), vy: rnd(-20, 10), life: 0.35, max: 0.35, col: pick(["#fff3c4", "#ffcf6b", "#ff8a2a"]), sz: rnd(1, 3) | 0, g: 0 });
+    if (!q.net) { const z = encosta(q); if (z) pega(z); }
+    if (chao || q.t > 2.5) { q.dead = 1; poca(q.x, q.y, 24, N.seg - q.fim, q.net); }
   }
   function rastro(q) {
     const c = M.rastro[q.k + "." + q.sk];
@@ -51591,10 +52013,12 @@ const GRAN = window.GRAN = (() => {
   }
   /** Um passo de todas as granadas no ar, no chão ou queimando. */
   function update(dt) {
+    ardendo(dt);
     for (const q of S.nades.slice()) {
       if (q.dead) continue;
       q.t += dt;
-      if (q.arde > 0) { queima(q, dt); continue; }
+      if (q.arde != null) { queima(q, dt); continue; }
+      if (q.k === "brasa") { brasa(q, dt); continue; }
       if (q.quebrou) { if (q.t - q.quebrou > 2) q.dead = 1; continue; } // molotov do parceiro no chão: espera o aviso dele
       rastro(q);
       const chao = voa(q, dt);
@@ -51603,15 +52027,15 @@ const GRAN = window.GRAN = (() => {
         continue;
       }
       if (q.net) { // quem jogou é que manda explodir; se o aviso não vier, some
-        if (q.k === "molotov" && chao) q.quebrou = q.t;
+        if (q.k === "molotov" && (chao || q.bateu)) q.quebrou = q.t;
         if (q.t > 6) q.dead = 1;
         continue;
       }
       if (q.k === "frag") { if (q.t > NADES.frag.pavio) fim(q); }
       else if (q.k === "cacho") { if (q.t > NADES.cacho.pavio) fim(q); }
-      else if (q.k === "molotov") { if (chao) fim(q); }
+      else if (q.k === "molotov") { if (chao || q.bateu || q.t > 0.04 && encosta(q)) fim(q); }
       else if (q.k === "quica") { if (q.t > NADES.quica.pavio || q.t > 0.06 && encosta(q)) fim(q); }
-      else if (q.k === "termica") { const z = q.t > 0.04 && encosta(q); if (z || chao) acende(q, z); }
+      else if (q.k === "termica") { const z = q.t > 0.04 && encosta(q); if (z || chao || q.bateu) acende(q, z); }
     }
     S.nades = S.nades.filter((q) => !q.dead);
   }
@@ -51626,6 +52050,10 @@ const GRAN = window.GRAN = (() => {
         if ((S.t * 12 | 0) % 2) P.r(c, x - 1, y - 7, 2, 2, "#ff4a4a");
         continue;
       }
+      if (q.k === "brasa") {
+        P.r(c, x - 2, y - 4, 4, 4, "#ff8a2a"); P.r(c, x - 1, y - 4, 3, 3, "#ffe9a8"); P.r(c, x, y - 3, 1, 1, "#ffffff");
+        continue;
+      }
       const im = mini(q.k, q.sk);
       if (!im) continue;
       c.save();
@@ -51633,14 +52061,10 @@ const GRAN = window.GRAN = (() => {
       c.rotate(q.rot);
       c.drawImage(im, -im.width / 2 | 0, -im.height / 2 | 0);
       c.restore();
-      if (q.arde > 0) { // miolo branco e chama curta: queima num ponto só
-        const f = Math.min(1, q.arde * 2), h = Math.round((11 + Math.abs(Math.sin(S.t * 9 + q.n)) * 6) * f), b = y - 4;
-        for (let i = 0; i < h; i++) { // afina para cima e balança na ponta
-          const v = i / h, w = Math.max(1, Math.round(5 * (1 - v * v))), o = Math.round(Math.sin(S.t * 12 + i * 0.5) * 2 * v);
-          P.r(c, x - w + o, b - i, w * 2, 1, v > 0.7 ? "#ff8a2a" : "#ffb84a");
-          if (v < 0.75) P.r(c, x - (w >> 1) + o, b - i, Math.max(1, w), 1, v < 0.4 ? "#ffffff" : "#ffe9a8");
-        }
-        P.r(c, x - 3, b, 6, 2, "#ffffff");
+      if (q.arde > 0) { // pisca em brasa, cada vez mais, até explodir
+        const k = 1 - q.arde / NADES.termica.pavio, m = (im.height >> 1) - 2, r = 2 + Math.round(k * 3);
+        if ((S.t * (10 + 14 * k) | 0) % 2) { P.r(c, x - r, y - m - 1, r * 2, 3, "#ffcf6b"); P.r(c, x - 1, y - m - r, 3, r * 2, "#ffcf6b"); }
+        P.r(c, x - 1, y - m - 1, 3, 3, "#ffffff");
       } else if (q.k === "molotov") {
         const h = 3 + (S.t * 14 | 0) % 3;
         P.r(c, x - 1, y - im.height - h + 2, 3, h, "#ff8a2a"); P.r(c, x, y - im.height - h + 3, 1, h - 1, "#ffe08a");
@@ -51669,7 +52093,7 @@ const GRAN = window.GRAN = (() => {
     q.x = x; q.y = y; q.quebrou = 0;
     if (t === "a" && k === "termica") acende(q, d[5] ? S.zs.find((z) => z.nid === d[5] && z.state !== "dead") : null);
     else if (t === "x") {
-      const l = Array.isArray(d[5]) ? d[5].slice(0, NADES.cacho.kids).filter((f) => Array.isArray(f) && num1(f[0], 1e3) != null && num1(f[1], 1e3) != null && num1(f[2], 3) != null) : [];
+      const l = Array.isArray(d[5]) ? d[5].slice(0, NADES[k].kids || NADES[k].brasas || 0).filter((f) => Array.isArray(f) && num1(f[0], 1e3) != null && num1(f[1], 1e3) != null && num1(f[2], 3) != null) : [];
       fim(q, l);
       S.nades = S.nades.filter((o) => !o.dead);
     }
@@ -51700,7 +52124,7 @@ const GRAN = window.GRAN = (() => {
     ch.classList.toggle("none", !meus.length);
   }
   addEventListener("keydown", (e) => { if (e.code === "KeyH" && !e.repeat && S.mode === "play" && !S.shopOpen) prox(); });
-  return { IDS, update, draw, joga, prox, rede, hud, icones, barras, skin, mini };
+  return { IDS, pega, update, draw, joga, prox, rede, hud, icones, barras, skin, mini };
 })();
 /* ==== AEST v29.74: a tela do ESTÚDIO DE ARMAS ====
    Editor de pixel com cor livre, camadas, zoom, seleção, paletas, peças tiradas das armas do jogo e três marcas (mão, segunda mão, ponta).

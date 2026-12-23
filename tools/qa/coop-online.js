@@ -261,6 +261,8 @@ async function player(b, uid, size, mobile) {
   await B.click('#lbGo');
   if (C) await C.click('#lbGo');
   await A.waitForFunction(() => !$('lbGo').disabled, null, { timeout: 10000 });
+  // v29.78: no capítulo 1 da campanha o quadrinho abre antes da partida; o anfitrião pula
+  await A.evaluate(() => { const iv = setInterval(() => { const q = document.querySelector('#hiHq .hqSkip'); if (q) { q.click(); clearInterval(iv); } }, 100); setTimeout(() => clearInterval(iv), 15000); });
   await A.click('#lbGo');
   // contagem + roleta + partida em todos
   for (const p of all) await p.waitForFunction(() => S.mode === 'play', null, { timeout: 30000 });
