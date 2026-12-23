@@ -27,11 +27,11 @@
 
 ### v29.73 — 2026-12-23 — 9 armas novas, GLOCK redesenhada e fuzis com a cor da AK-74
 - Quem: dono (thread "Corrigir VAI FALAR COM DEUS na loja")
-- Status: ABERTO (PR #104, branch claude/project-thread-v2mqen), esperando ok do dono
+- Status: NO AR (PR #104, 23/12), publicado com ok do dono
 - O que mudou: 5 fuzis novos (FAL, G3, IA2, GALIL, AK CURTA) e 4 rifles de precisão (RIFLE DE CAÇA, MOSQUETÃO, PAPO AMARELO, DRAGUNOV), desenhados no traço da folha. Estão na loja da partida e no ARMÁRIO com 6 skins e kit cada, XP e acessórios; 7 delas também saem na geladeira. GLOCK-18 refeita sem o contorno preto. M4A1, G36, AUG e SCAR-H no PADRÃO agora têm a madeira vermelha da AK-74 (as outras skins deles não mudam um pixel).
 - Online: as armas novas aparecem iguais no parceiro e o dano do convidado chega no anfitrião (tools/qa/multi.js).
 - Arquivos principais: tools/patches/v29.73-armas-novas.js, tools/armas/desenhos.py (desenho das 10 armas) -> extra/ -> gerar.py, tools/armas/armas.json, media/armas/; QA tools/qa/armas-novas.js e trecho novo em tools/qa/multi.js; prints production/qa/evidence/armas-novas-v29.73/
-- SQL: supabase/migrations/v29_73_armas_novas.sql (só preços: 63 skins e os kits CAMUFLADO DA MATA e CROMADO) — PENDENTE (aplicar com ok do dono ANTES de mesclar)
+- SQL: supabase/migrations/v29_73_armas_novas.sql (só preços: 63 skins e os kits CAMUFLADO DA MATA e CROMADO) — APLICADO em 2026-12-23 com ok do dono (63 preços e os 2 kits conferidos no banco)
 - Versão: QZ_VERSION 29.73, CACHE qz-v29.73 (29.72 fica para os efeitos do PR #100; se a ordem mudar, renumerar)
 - Pendências / cuidados: roda depois do v29.68-estudio-armas.js. gerar.py não reescreve mais a migração v29_43 (só escreve SQL com --sql e, com --desde, só as armas da versão). A régua de luz das skins ("faixa" no armas.json) ficou travada: arma nova não muda a cor das skins à venda. Quem tem o kit de fuzis ou o de precisão vê o kit incompleto, porque entraram armas novas nele. `semi: 1` na WEAP = precisão que não puxa ferrolho a cada tiro. Armas novas ainda não entram na parede pelo criador de mapas (falta GUNSPR, igual às da v29.43). Quem estiver online com versão antiga não vê a arma nova do parceiro. Na main já falham: os 2 erros "reading 'items'" do tools/qa/multi.js e "mesa evolui em degraus" do tools/qa/hub-armas.js (desde o inspecionar da v29.59). Não testado em celular nem em dois aparelhos de verdade.
 
