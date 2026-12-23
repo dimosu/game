@@ -33,7 +33,8 @@ const ARMAS = [], SKINS = []; // catálogo do estúdio de armas (v29.68): começ
 const RPC = {
   arm_weapon_catalog: () => ARMAS,
   arm_catalog: () => SKINS,
-  studio_is_admin: (uid) => uid === 'alfa' && process.argv.includes('--criador'), // só o anfitrião pode criar mapas
+  studio_is_admin: () => false,
+  map_can_create: (uid) => uid === 'alfa' && process.argv.includes('--criador'), // só o anfitrião pode criar mapas, e sem ser admin
   online_ping(uid, a) {
     online[uid] = { at: Date.now(), state: a.p_state };
     const inv = invites.filter((i) => i.to === uid && i.status === 'pending' && lobbies[i.lobby].state === 'open' && !lobbies[i.lobby].members.some((m) => m.uid === uid))
@@ -222,7 +223,7 @@ async function player(b, uid, size, mobile) {
   const CRIA = flags.includes('--criador');
   if (CRIA) {
     await A.waitForFunction(() => MAPA.ACESSO.pode(), null, { timeout: 10000 });
-    ok(!(await B.evaluate(() => { MAPA.GUARDA.grava(MAPA.comeco()); const d = document.createElement('div'); MAPA.chips(d, null, () => {}); return MAPA.ACESSO.pode() || d.children.length; })), 'quem não é admin não vê MEUS MAPAS');
+    ok(!(await B.evaluate(() => { MAPA.GUARDA.grava(MAPA.comeco()); const d = document.createElement('div'); MAPA.chips(d, null, () => {}); return MAPA.ACESSO.pode() || d.children.length; })), 'quem não tem acesso não vê MEUS MAPAS');
     await A.evaluate(() => { const j = MAPA.comeco(); j.nome = 'BECO DO TESTE';
       // v29.54: sobrado de três pisos e uma sala cheia, para o mapa ir em vários pedaços pela rede
       const it = [{ k: 'piso', x: 150, y: 200, w: 300, grade: 'ferro' }, { k: 'escada', x: 376, y: 200, w: 152, lado: 'esq' }, { k: 'piso', t: 'madeira', x: 90, y: 112, w: 180 }, { k: 'escada', t: 'madeira', x: 235, y: 112, w: 110, lado: 'esq' }, { k: 'saida', t: 'hole', x: 900 }, { k: 'perk', t: 'jug', x: 40, y: 112 }, { k: 'luz', x: 600, y: 180 }, { k: 'obj', t: 'sofa', x: 200, y: 140 }, { k: 'obj', t: 'bancada', x: 700, y: 260 }, { k: 'obj', t: 'tv', x: 700, y: 200 }, { k: 'loja', x: 330, y: 170 }, { k: 'expl', t: 'gas', x: 420, y: 150 }];

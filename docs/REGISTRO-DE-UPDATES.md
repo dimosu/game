@@ -25,14 +25,34 @@
 
 ## Entradas (mais nova primeiro)
 
-### v29.81 — 2026-12-23 — modo história e infinito também no online
+### v29.82 — 2026-12-23 — modo história e infinito também no online
 - Quem: dono (thread "Sugerir mecânicas e história da campanha")
 - Status: ABERTO (PR #110, branch claude/project-thread-4ukdvm), esperando ok do dono
 - O que mudou: **vale para todos os jogadores:** na SALA o anfitrião escolhe MODO: CAMPANHA ou INFINITO (e a dificuldade, no infinito); o convidado vê a escolha. Na campanha online os dois jogam o capítulo inteiro: qualquer um pega a antena, a chave e a placa, liga o gerador, persegue o técnico (ele foge de quem estiver mais perto) e segura AÇÃO no rádio. O quadrinho do capítulo 1 abre nos dois e só o anfitrião passa as páginas; a cena do Instituto Butantan passa nos dois. Gerador caiu = o capítulo acaba para todos. Capítulo vencido conta para todos da sala. Infinito online sem o limite da onda 20, com a dificuldade do anfitrião.
 - Arquivos principais: tools/patches/v29.78-historia-online.js + tools/patches/v29.78-historia-online/{hist.js,online.css} (troca o módulo HIST da v29.72); QA tools/qa/historia-multi.js <saida> [--relay] (30 checagens com dois jogadores); tools/qa/multi.js, multi-efeitos.js e coop-online.js agora pulam o quadrinho; prints production/qa/evidence/historia-online-v29.78/
 - SQL: nenhum (o da v29.77 já vale para o online)
-- Versão: QZ_VERSION 29.81, CACHE qz-v29.81 (feita como v29.78 e renumerada: 29.78 efeitos e 29.79 criador entraram antes, 29.80 é do PR #108; os arquivos guardam o número antigo)
-- Pendências / cuidados: roda depois do v29.72-historia.js (`node tools/patches/v29.78-historia-online.js index.html 29.81`). Mensagem nova na rede "hi": m = modo na sala, q = página do quadrinho, s = estado do capítulo (anfitrião, ~8/s quando muda e a cada 2 s), f/d = falas, t = aviso, c = cena, u = convidado usou gerador ("g") ou segura no rádio ("r"). O "go" leva hm (modo) e hd (dificuldade). Anfitrião manda; convidado só mostra. Sala com aparelho na versão antiga: quem estiver na antiga joga o modo de sempre. Mapa do criador no online segue sem história. Pegar antena no online não espera o voto da tropa (a pausa acaba na hora). tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em dois aparelhos de verdade, só em duas janelas do Chromium com WebRTC.
+- Versão: QZ_VERSION 29.82, CACHE qz-v29.82 (feita como v29.78 e renumerada: 29.78 a 29.81 entraram antes, 29.83 fica para a mesa de upgrade; os arquivos guardam o número antigo)
+- Pendências / cuidados: roda depois do v29.72-historia.js (`node tools/patches/v29.78-historia-online.js index.html 29.82`). Mensagem nova na rede "hi": m = modo na sala, q = página do quadrinho, s = estado do capítulo (anfitrião, ~8/s quando muda e a cada 2 s), f/d = falas, t = aviso, c = cena, u = convidado usou gerador ("g") ou segura no rádio ("r"). O "go" leva hm (modo) e hd (dificuldade). Anfitrião manda; convidado só mostra. Sala com aparelho na versão antiga: quem estiver na antiga joga o modo de sempre. Mapa do criador no online segue sem história. Pegar antena no online não espera o voto da tropa (a pausa acaba na hora). tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em dois aparelhos de verdade, só em duas janelas do Chromium com WebRTC.
+
+### v29.81 — 2026-12-23 — som de arma novo, sem chiado
+- Quem: dono (thread "Aprimorar efeitos visuais do jogo")
+- Status: NO AR (PR #109, 23/12), publicado com ok do dono ("crie só o necessário e já dá upload agora")
+- O que mudou: **vale para todos os jogadores:** tiro de todas as armas, pente saindo e entrando, ferrolho e bomba da escopeta são gravações no lugar do som feito por código, que chiava. Armas parecidas dividem o mesmo som (15 famílias, 1 a 3 versões de cada, para não repetir igual). Cartucho, gatilho seco, cápsula, RPG, GAMBIARRA, VAI FALAR COM DEUS, explosão, portões e músicas não mudam.
+- Online: o tiro do parceiro usa o mesmo som novo (nada novo vai pela rede).
+- Arquivos principais: tools/patches/v29.81-som-armas.js (só sobe a versão); media/sfx/{tiro_,arma_}*.mp3 (577 KB) + index.json, por tools/som/armas.py <pasta dos .flac>; textos em tools/som/armas.json; gerados com tools/som/comfy_gerar.py --lista armas.json (Stable Audio 3 no ComfyUI do dono)
+- SQL: nenhum
+- Versão: QZ_VERSION 29.81, CACHE qz-v29.81 (a 29.80 é da permissão do criador de mapas, outra thread)
+- Pendências / cuidados: gerar sempre com `--db -12` (padrão agora): sem isso o FLAC corta o topo da onda. Volume de cada família em FORCA e de cada peça em PICO_PECA, no armas.py; arma sem gravação própria sai de uma parecida, em PARECIDA. A pancada de lata e de madeira na porta foi gerada e ficou de fora (estalo e zumbido). Conferido por medida (pico, corte, chiado na cauda), não de ouvido. Brutos fora do repo: project files som-armas-v29.81/bruto-armas.zip.
+
+### v29.80 — 2026-12-23 — permissão separada só para o CRIADOR DE MAPAS
+- Quem: dono (thread "Liberar só criador de mapas para OGJAMENY")
+- Status: NO AR (PR #108, 23/12), publicado com ok do dono
+- O que mudou: o dono pode liberar o CRIADOR DE MAPAS para uma conta sem fazer dela admin. Quem recebe vê o botão no menu, o endereço com `?mapas` e MEUS MAPAS na sala online. ESTÚDIO, ESTÚDIO DE ARMAS, loja do dia e CRM continuam só para admin. Admin continua com tudo; para os outros jogadores nada muda.
+- Online: quem tem a permissão é anfitrião com um mapa dele e o convidado recebe o mapa como antes, sem precisar de permissão.
+- Arquivos principais: tools/patches/v29.80-criador-acesso.js; QA tools/qa/mapas.js [--celular] (jogador, criador e admin) e tools/qa/multi.js --criador (o anfitrião do teste agora não é admin); SQL testado em tests/integration/criador-mapas/run.sh; prints production/qa/evidence/criador-acesso-v29.80/
+- SQL: supabase/migrations/v29_80_criador_mapas.sql (tabela map_creators e função map_can_create) — APLICADO em 2026-12-23 com ok do dono (conferido: a conta liberada abre só o criador, admins continuam com tudo, RLS ligada, anon sem acesso)
+- Versão: QZ_VERSION 29.80, CACHE qz-v29.80
+- Pendências / cuidados: roda depois da v29.79. Dar e tirar acesso é por SQL, os comandos estão no começo da migração; o nome de quem recebe não entra no repositório. Quem perde o acesso deixa de ver o criador na próxima vez que abrir o jogo. Mapa do criador segue só no aparelho e não dá moeda, XP nem recorde. tools/qa/multi.js segue com os 2 erros de página ("reading 'items'") que já existem na main. Não testado em celular de verdade.
 
 ### v29.79 — 2026-12-23 — criador de mapas: sem música, cor em toda peça, grafites refeitos e 86 peças novas
 - Quem: dono (thread "Criar editor de mapas do zero")
@@ -58,7 +78,7 @@
 
 ### v29.77 — 2026-12-23 — MODO HISTÓRIA: campanha com o rádio do Marcos e modo infinito sem limite
 - Quem: dono (thread "Sugerir mecânicas e história da campanha")
-- Status: NO AR (PR #107, merge 14f55d4, 23/12), publicado com ok do dono (só para um jogador; o online veio na v29.81)
+- Status: NO AR (PR #107, merge 14f55d4, 23/12), publicado com ok do dono (só para um jogador; o online veio na v29.82)
 - O que mudou: **vale para todos os jogadores:** o painel de cada mapa tem MODO: CAMPANHA ou INFINITO. **Campanha** = capítulo com três fases do rádio (estrutura do dono): depois do 1º chefe (onda 7) a pausa não tem relógio e uma seta leva até a ANTENA; pegar começa a onda 8. O 2º chefe (onda 14) solta a CHAVE do gerador; ligar o gerador abre uma RODADA EXTRA em que os zumbis atacam o gerador (barra de vida em cima dele); se ele cair, o capítulo acaba e recomeça. Aguentou: bateria carregada. Na onda 15 o TÉCNICO apagado foge com a PLACA DE MEMÓRIA; pegar a placa e segurar AÇÃO no RÁDIO vence o capítulo e libera o próximo mapa. Capítulo 1 (Adega) tem quadrinho de abertura de 3 quadros, falas de Marcos e Duda num rádio no canto da tela e, ao instalar a placa, a cena da transmissão do Instituto Butantan (o Dr. Otávio conta da cura e da amostra caída nos Arcos da Lapa, algo explode, ele foge e o sinal cai). Os outros 6 capítulos usam a mesma estrutura com falas genéricas até ganharem roteiro. **Infinito** = o jogo de sempre, sem as fases da história e sem o limite da onda 20 (chefe a cada 7 ondas, vida dos zumbis sobe 4% por onda depois da 20), com dificuldade FÁCIL, NORMAL, DIFÍCIL ou PESADELO; só abre nos mapas vencidos na campanha (quem já tinha vencido um mapa antes continua com ele aberto). Chegar na onda 14 não libera mais o mapa seguinte: só vencer o capítulo.
 - Arquivos principais: tools/patches/v29.72-historia.js + tools/patches/v29.72-historia/{hist.js,hist.css} (HIST, HQ, CENA); QA tools/qa/historia.js <saida> [--celular]; prints production/qa/evidence/historia-v29.72/; lore em https://claude.ai/artifact/FQw2Bd1bKv7KxFknNtArd2
 - SQL: supabase/migrations/v29_72_infinito.sql (submit_run aceita onda até 200 e chefes até onda/7+1) — APLICADO em 2026-12-23 com ok do dono (conferido: onda até 200, chefes até onda/7+1, anon sem acesso)
