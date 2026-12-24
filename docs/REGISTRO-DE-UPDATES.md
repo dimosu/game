@@ -25,6 +25,16 @@
 
 ## Entradas (mais nova primeiro)
 
+### Demo noir — 2026-12-24 — jogo completo no visual noir, para o dono testar (não é versão)
+- Quem: amigo (Diego / dimosu)
+- Status: ABERTO (PR #NN, branch dimosu:claude/demo-noir)
+- O que mudou: **nada no jogo dos jogadores.** Jogo completo em `prototypes/noir/`: história (prólogo, 7 capítulos, van, posto, metrô, trem, túnel, dois finais), Van sem fim, Hordas, Battle, Defense, criação de personagem, vozes, trilhas e menu com música nova. O dono testa e decide se entra no jogo.
+- Isolado: não faz login, não fala com o servidor, guarda o progresso com prefixo próprio (`noir:`) e não registra service worker.
+- Arquivos principais: prototypes/noir/ (README.md com como abrir; CONTINUACAO.md com tudo para continuar a programação)
+- SQL: nenhum
+- Versão: não muda. Base da demo: v30.00, sem o criador de mapas da v30.01.
+- Pendências / cuidados: uns 190 MB no repositório. Não testado: campanha inteira nesta pasta, controle de verdade, celular, Firefox, Safari. Online desligado na demo.
+
 ### v30.01 — 2026-12-23 — criador de mapas: todo cômodo muda de tamanho e tudo no cenário é solto
 - Quem: dono (thread "Criar editor de mapas do zero")
 - Status: NO AR (PR #130, 23/12), publicado com ok do dono

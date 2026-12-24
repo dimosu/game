@@ -1,0 +1,58 @@
+// TELAS NOIR: pausa, fim de partida, itens recebidos, ajustes e ajuda no visual do jogo. Só aparência: os botões e os números continuam sendo os do jogo original.
+"use strict";
+// Marcas no body no lugar de regras :has(): com :has(), cada mudança de estilo em qualquer canto fazia o navegador revistar a página inteira, a cada quadro.
+(() => {
+  const $i = (i) => document.getElementById(i), marca = (nome, L, op, vale) => { L = L.filter(Boolean); let foi = null; const f = () => { const v = L.some(vale); if (v !== foi) document.body.classList.toggle(nome, foi = v); }; const o = new MutationObserver(f); for (const e of L) o.observe(e, { attributes: true, attributeFilter: [op] }); f(); };
+  const aberta = (e) => !e.classList.contains("hidden");
+  marca("comLoja", [$i("shop")], "class", aberta); marca("comTela", ["pause", "over", "settings", "how"].map($i), "class", aberta);
+  marca("hudFixo", [...document.querySelectorAll("[data-hud]")], "style", (e) => (e.getAttribute("style") || "").includes("fixed"));
+})();
+(() => {
+  const F = '"Century Gothic",CenturyGothic,"URW Gothic",AppleGothic,Futura,sans-serif', T = ":is(#pause,#over,#settings,#how)", st = document.createElement("style");
+  st.textContent = `
+body.comTela:not(#_) :is(#nh,#wt,#hiRadio,#ckAviso,#qzPer),body.comTela:not(#_) :is(#nh,#wt,#hiRadio,#qzPer) *{visibility:hidden!important}
+${T}.shadeFull{background:radial-gradient(ellipse at 50% 38%,#1c130cd9 0,#0b0806f2 58%,#050404fa 100%)!important}
+${T}.shadeFull::before,${T}.shadeFull::after,${T} .panel::before,${T} .panel::after{display:none!important}
+${T} :is(h1,h2,h3,h4,p,span,b,i,small,label,button,div,li,em,strong,summary){font-family:${F}!important;text-shadow:none!important}
+${T} .panel>.row{background:linear-gradient(#0b080600,#0b0806 34%)!important;border:0!important;box-shadow:none!important}:is(#settings,#how) .panel{padding-bottom:0!important}:is(#settings,#how) .panel>.row{background:linear-gradient(#0b080600,#0b0806 26%)!important;padding:26px 0 18px!important;margin:0!important;bottom:0!important}#pause .panel>.row{background:none!important}${T} *{scrollbar-color:#7a6334 transparent;scrollbar-width:thin}
+${T} .panel{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;color:#cdbf9f}
+${T} h3,#over .overT{background:none!important;border:0!important;box-shadow:none!important;color:#e6c987!important;font-weight:400!important;font-size:clamp(26px,5.4vh,46px)!important;line-height:1.2!important;letter-spacing:.14em!important;text-transform:uppercase;padding:0 0 14px!important;margin:0 0 10px!important}
+#over .overT:not(.win){color:#c65a3e!important}
+${T} p{color:#a99b7d!important;letter-spacing:.02em;line-height:1.5}
+${T} .btn{background:none!important;border:1px solid #7a6334!important;border-radius:2px!important;box-shadow:none!important;color:#d8c8a4!important;font-weight:400!important;font-size:16px!important;letter-spacing:.1em!important;min-height:46px;padding:10px 26px!important;transition:background .15s,color .15s,border-color .15s}
+${T} .btn:not(.alt){background:#c98a2e!important;border-color:#c98a2e!important;color:#140d04!important}
+${T} .btn:hover{border-color:#e6b45a!important;color:#fff!important;transform:none!important}${T} .btn:not(.alt):hover{background:#dc9c3c!important;color:#140d04!important}
+${T} :is(button,input,summary):focus-visible{outline:2px solid #e6b45a!important;outline-offset:3px}
+#pause .panel{width:min(360px,86vw)!important;max-width:none!important;text-align:center}#pause .row{display:flex!important;flex-direction:column;align-items:stretch!important;gap:8px!important}#pause .btn{width:100%;margin:0!important}
+#over .stats{background:none!important;border-top:1px solid #7a633455;border-bottom:1px solid #7a633455;padding:14px 0!important}#over .stat{background:none!important;border:0!important;box-shadow:none!important}
+#over .stat .v{color:#f0e2c0!important;font-size:clamp(24px,4.6vh,40px)!important;font-weight:400!important;line-height:1.15;font-variant-numeric:tabular-nums}#over .stat .l{color:#a48d5d!important;font-size:14px!important;letter-spacing:.06em}
+#over .sumH{color:#a48d5d!important;font-size:14px!important;letter-spacing:.08em;font-weight:400!important}#over .sumH::after{background:#7a633455!important;height:1px!important}
+#over .sumC{background:none!important;border:0!important;border-left:1px solid #7a633455!important;box-shadow:none!important;border-radius:0!important}#over .sumC *{font-size:14px!important;letter-spacing:.01em!important}#over :is(.sumK,.sumC b){color:#e6c987!important;font-weight:400!important}
+#over .lvl{color:#e6c987!important;font-size:14px!important;letter-spacing:.06em}${T} .xp{background:#2a2118!important;border:0!important;box-shadow:none!important;height:4px!important;border-radius:0!important}${T} .xp i{background:#c98a2e!important;box-shadow:none!important}
+#over #unlockMsg{color:#e6c987!important;font-size:15px!important}
+${T} .seg{background:none!important;border:0!important;box-shadow:none!important;gap:6px}${T} .seg button{background:none!important;border:1px solid #7a633466!important;border-radius:2px!important;box-shadow:none!important;color:#b9ab8b!important;font-weight:400!important;font-size:15px!important;letter-spacing:.02em!important;min-height:42px;padding:8px 16px!important}
+${T} .seg button:is(.on,.sel,.active,[aria-pressed=true]){background:#c98a2e!important;border-color:#c98a2e!important;color:#140d04!important}
+${T} .mixer label{background:none!important;border:0!important;box-shadow:none!important;color:#cdbf9f}${T} .mixer :is(span,b){font-size:15px!important;font-weight:400!important;letter-spacing:.01em!important;color:#cdbf9f!important}
+${T} input[type=range]{accent-color:#c98a2e}${T} input[type=checkbox]{accent-color:#c98a2e}${T} .chk{font-size:15px!important;color:#cdbf9f}
+body.cinema :is(#qmCombo,#qmStamp){opacity:0!important}
+#lootFx{background:radial-gradient(ellipse at 50% 45%,#1f150cf5 0,#0b0806fa 62%,#050404fd 100%)!important}
+#lootFx :is(b,small,span,button,div){font-family:${F}!important;text-shadow:none!important}#lootFx .ltHead b{color:#e6c987!important;font-size:clamp(26px,5.4vh,46px)!important;letter-spacing:.14em!important;line-height:1.2!important}#lootFx .ltHead small,#lootFx .ltFoot small{color:#a99b7d!important;font-size:15px!important}
+#lootFx .ltCard{--rc:#c9ab6c!important;background:#14100c!important;border:1px solid #7a633488!important;border-radius:2px;box-shadow:none!important}#lootFx .ltCard.t2{--rc:#e6b45a!important;border-color:#c98a2e!important}#lootFx .ltCard.t3{--rc:#e07a4a!important;border-color:#e07a4a!important}
+#lootFx .ltBack{inset:-1px!important;background:#1a130d!important;border:1px solid var(--rc)!important;box-shadow:none!important;color:var(--rc)!important}#lootFx .ltRays{display:none!important}#lootFx .ltIc :is(img,canvas){filter:saturate(.7) brightness(.92)!important}#lootFx .ltIc canvas.map{border:0!important;box-shadow:none!important}
+#lootFx .ltV{color:#f0e2c0!important;font-size:clamp(17px,2.9vh,24px)!important}#lootFx .ltN{color:#cdbf9f!important;font-weight:400!important;font-size:14px!important}#lootFx .ltR{color:var(--rc)!important;font-weight:400!important;font-size:13px!important;letter-spacing:.02em!important}
+#lootFx .btn{background:#c98a2e!important;border:1px solid #c98a2e!important;border-radius:2px!important;box-shadow:none!important;color:#140d04!important;font-size:16px!important;letter-spacing:.1em!important;min-height:46px;padding:10px 26px!important;font-weight:400!important}`;
+  document.head.append(st);
+  // ---------- ajuda: os comandos e as regras desta versão. [tecla, controle, o que faz] ----------
+  const TEC = [["A  D", "analógico esquerdo", "Andar"], ["SHIFT", "analógico até o fim", "Correr"], ["W / ESPAÇO", "✕", "Pular"], ["S", "analógico para baixo", "Agachar"], ["C", "◯", "Esquivar"], ["MOUSE", "analógico direito", "Mirar"], ["CLIQUE", "R2", "Atirar"], ["R", "R1", "Recarregar"], ["1  2  3 / Q", "△", "Trocar de arma"], ["V", "L2", "Coronhada ou arma branca"], ["F", "R3", "Chute. Perto do amigo caído, prestar respeito"], ["G", "L1", "Granada"], ["E", "□", "Falar, pegar, abrir, pregar tábua (segure)"], ["N / ENTER", "OPTIONS", "Chamar a próxima onda"], ["ESC", "OPTIONS", "Pausar. Na cena, pular"]];
+  const LUTA = [["Olhe o corpo do chefe", "Todo golpe avisa antes: ele puxa o braço, a máquina acelera, a luz muda. Esquive nessa hora."], ["Apare no tempo certo", "Coronhada ou chute no instante do golpe tira o inimigo do equilíbrio."], ["Mire na cabeça", "Vale mais dinheiro e derruba mais rápido. Tiro na perna deixa o corpo lento."], ["Cada chefe tem um segredo", "Se a bala não resolve, procure o que o mantém de pé: câmera, antena, placa, maré. O rádio dá a pista."], ["Descanse", "Correndo e apanhando, o Marcos perde o fôlego e a mira treme. Pare um instante atrás de uma porta."]];
+  const RUA = [["Siga a seta", "O papel no canto da tela diz o que fazer, e a seta diz para onde."], ["Entre uma onda e outra", "Pregue tábuas, compre na banca e converse com a vizinhança. Quem conversa descobre coisas."], ["Dinheiro", "Vem dos mortos e do que está jogado na rua. Serve para arma, bebida da geladeira, porta e conserto da van."], ["Checkpoint", "O jogo guarda cada ambiente por onde você passa. Se cair, volta dali."], ["Van", "Ela só anda se estiver inteira. No posto, todo mundo desce, enche o tanque e conserta."]];
+  const ajuda = document.getElementById("help"), txt = (L) => '<div class="qzDic">' + L.map(([a, b]) => "<div><h4>" + a + "</h4><p>" + b + "</p></div>").join("") + "</div>";
+  if (ajuda) {
+    const pg = ajuda.querySelectorAll(".hlPage"), ab = ajuda.querySelectorAll("#hlTabs button"); ["COMANDOS", "LUTA", "NA RUA"].forEach((n, i) => { if (ab[i]) ab[i].textContent = n; });
+    const pinta = () => { pg[0].innerHTML = '<div class="qzTec">' + TEC.map(([a, b, c]) => "<div><b>" + a + "</b><i>" + b + "</i><span>" + c + "</span></div>").join("") + "</div>"; pg[1].innerHTML = txt(LUTA); pg[2].innerHTML = txt(RUA); };
+    window.buildHelp = () => {}; pinta();
+  }
+  const s2 = document.createElement("style"); s2.textContent = `#how .panel{width:min(980px,92vw)!important;max-width:none!important;text-align:center}#how .hlTabs{display:flex;justify-content:center;gap:6px;margin:0 0 18px}#how .hlTabs button{background:none!important;border:1px solid #7a633466!important;border-radius:2px!important;color:#b9ab8b!important;font-size:15px!important;letter-spacing:.04em!important;min-height:44px;padding:8px 22px!important;box-shadow:none!important}#how .hlTabs button.on{background:#c98a2e!important;border-color:#c98a2e!important;color:#140d04!important}
+#how .qzTec{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;text-align:left}#how .qzTec>div{display:grid;grid-template-columns:7.4em 1fr;align-items:baseline;gap:0 14px;padding:7px 0;border-bottom:1px solid #7a633333}#how .qzTec b{color:#e6c987!important;font-weight:400!important;font-size:16px!important}#how .qzTec span{color:#e2d5b6!important;font-size:16px!important;grid-column:2;grid-row:1}#how .qzTec i{grid-column:2;font-style:normal;color:#94866a!important;font-size:14px!important}
+#how .qzDic{display:grid;gap:14px;max-width:62ch;margin:0 auto;text-align:left}#how .qzDic h4{color:#e6c987!important;font-weight:400!important;font-size:18px!important;letter-spacing:.02em!important;margin:0 0 2px!important}#how .qzDic p{color:#cdbf9f!important;font-size:16px!important;margin:0!important}@media(max-width:760px){#how .qzTec{grid-template-columns:1fr}}`; document.head.append(s2);
+})();
