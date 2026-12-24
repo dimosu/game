@@ -27,7 +27,7 @@
 
 ### Demo noir — 2026-12-24 — jogo completo no visual noir, para o dono testar (não é versão)
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (PR #NN, branch dimosu:claude/demo-noir)
+- Status: ABERTO (PR #131, branch dimosu:claude/demo-noir)
 - O que mudou: **nada no jogo dos jogadores.** Jogo completo em `prototypes/noir/`: história (prólogo, 7 capítulos, van, posto, metrô, trem, túnel, dois finais), Van sem fim, Hordas, Battle, Defense, criação de personagem, vozes, trilhas e menu com música nova. O dono testa e decide se entra no jogo.
 - Isolado: não faz login, não fala com o servidor, guarda o progresso com prefixo próprio (`noir:`) e não registra service worker.
 - Arquivos principais: prototypes/noir/ (README.md com como abrir; CONTINUACAO.md com tudo para continuar a programação)

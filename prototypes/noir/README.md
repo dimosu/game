@@ -4,7 +4,7 @@
 
 ## Como abrir
 ```
-gh pr checkout NUMERO_DO_PR --repo quebradaz/game
+gh pr checkout 131 --repo quebradaz/game
 node tools/serve.js
 ```
 Abra http://localhost:8377/prototypes/noir/index.html no Chrome ou no Edge, clique em "CLIQUE PRA ENTRAR" e use um fone.
