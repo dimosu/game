@@ -7,9 +7,22 @@ const MOTOR = (() => {
   let cv = document.getElementById("tela"), gl = abreGL(cv);
   if (!gl) return null;
   const NL = 24, NS = 10; // luzes por quadro, corpos que fazem sombra
-  const V = `#version 300 es
+  /** A placa pinta em cor de ponto flutuante? Android antigo muitas vezes não: ali a conta da luz é guardada em cor comum, comprimida, e só existe o desenho leve.
+      GU guarda e UL lê luz e ar (raiz, até 8); BG e BL, o brilho, que precisa somar direto (até 4). Com ponto flutuante as quatro não fazem nada. */
+  let fl = true, V = "";
+  function olhaPlaca() {
+    const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, 4, 4); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    fl = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.deleteTexture(t);
+    V = `#version 300 es
 precision highp float; precision highp int;
-`;
+` + (fl ? `#define GU(v) (v)
+#define UL(v) (v)
+#define BG(v) (v)
+#define BL(v) (v)
+` : `vec4 GU(vec4 v){ return vec4(sqrt(clamp(v.rgb*.125,0.,1.)),v.a); } vec4 UL(vec4 v){ return vec4(v.rgb*v.rgb*8.,v.a); } vec4 BG(vec4 v){ return vec4(v.rgb*.25,v.a); } vec3 BL(vec3 v){ return v*4.; }
+`);
+  }
+  olhaPlaca();
   // projeção: câmera longe e lente fechada; a janela é deslocada na vertical (sem inclinar), então parede continua reta
   const PROJ = `
 uniform vec4 uCam;   // x, y, distância, meia altura visível em z=0
@@ -24,19 +37,23 @@ float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1
 float fbm(vec2 p){ return vn(p)*.55+vn(p*2.1+7.)*.3+vn(p*4.3+3.)*.15; }
 `;
   const PROGS = [];
-  /** programa de vídeo. O registro devolvido é sempre o mesmo objeto, mesmo quando a placa volta e o programa é compilado de novo */
-  function prog(v, f) { const r = Object.assign(compila(v, f), { v, f }); PROGS.push(r); return r; }
-  function compila(v, f) {
-    const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, V + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) + "\n" + s.split("\n").map((l, i) => (i + 2) + ": " + l).join("\n")); return o; };
-    const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, v)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, f));
-    gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-    for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace("[0]", ""); u[k] = gl.getUniformLocation(p, a.name); }
-    return { p, u, c: {}, at: {} }; // c = último valor mandado de cada uniform; at = lugar de cada atributo
+  /** Programa de vídeo, montado só quando alguém usa: o celular não gasta tempo nem memória com os programas do desenho completo.
+      comeca() manda montar sem esperar (o navegador monta vários ao mesmo tempo); ler p, u ou c espera ficar pronto. Quando a placa volta, volta() faz tudo ser montado de novo.
+      c = último valor mandado de cada uniform. O registro é sempre o mesmo objeto.
+      No iPhone cada pergunta à placa de vídeo para o jogo até ela responder: nunca chamar getAttribLocation, getUniformLocation, getParameter ou getError por quadro. */
+  function prog(v, f) {
+    let p = null, q = null; const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, V + s); gl.compileShader(o); return o; };
+    const comeca = () => { if (p) return; const a = mk(gl.VERTEX_SHADER, v), b = mk(gl.FRAGMENT_SHADER, f); p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); FIXO.forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); p.partes = [a, b]; };
+    const pega = () => {
+      if (q) return q; comeca();
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { const e = p.partes.map((o, i) => gl.getShaderParameter(o, gl.COMPILE_STATUS) ? "" : gl.getShaderInfoLog(o) + "\n" + [v, f][i].split("\n").map((l, k) => (k + 2) + ": " + l).join("\n")).join("") || gl.getProgramInfoLog(p); p = null; throw new Error("programa de vídeo: " + e); }
+      p.partes.forEach((o) => gl.deleteShader(o)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace("[0]", ""); u[k] = gl.getUniformLocation(p, a.name); }
+      return q = { p, u, c: {} };
+    };
+    const r = { v, f, comeca, volta: () => { p = q = null; }, get p() { return pega().p; }, get u() { return pega().u; }, get c() { return pega().c; } }; PROGS.push(r); return r;
   }
-  /** Lugar do atributo, perguntado uma vez só. No iPhone cada pergunta à placa de vídeo para o jogo até ela responder: nunca chamar getAttribLocation, getUniformLocation, getParameter ou getError por quadro. */
-  const lugar = (p, n) => p.at[n] === undefined ? p.at[n] = gl.getAttribLocation(p.p, n) : p.at[n];
+  const FIXO = ["a", "b", "c", "e"]; // lugar de cada atributo, igual em todos os programas
   // ---------- 1. geometria: cor + normal + rugosidade + profundidade ----------
   const pGeo = prog(`in vec2 a; uniform vec3 uO,uU,uW; uniform vec4 uUV; out vec2 uv; out vec3 wp;${PROJ}
 void main(){ wp=uO+uU*a.x+uW*a.y; uv=vec2(mix(uUV.x,uUV.z,a.x),mix(uUV.w,uUV.y,a.y)); gl_Position=proj(wp); }`,
@@ -136,7 +153,7 @@ void main(){ float d=texture(uD,s).r; vec3 p=mundo(s,d), c=vec3(uCam.xy,uCam.z),
   if(uSolC.r+uSolC.g>.01){ float ta=max(c.z-140.,0.), tb=min(T,c.z+520.); if(tb>ta){ float st=(tb-ta)/float(uPas), A=0.; for(int k=0;k<uPas;k++){ vec3 w=c+r*(ta+st*(float(k)+j)); if(!dentro(w)) A+=recorte(w)*(.45+.8*fbm(w.xy*.009+vec2(uTime*.03,-uTime*.015))); } S+=uSolC*A*st*uRaio; } }
   // névoa que rasteja no chão
   float g=exp(-max(p.y,0.)*.03)*fbm(vec2(p.x*.008+uTime*.035,p.z*.01-uTime*.02));
-  if(any(isnan(S))||any(isinf(S))) S=vec3(0.); o=vec4(min(S,vec3(20.)),clamp(g*.5*uNev.w,0.,.6)); }`);
+  if(any(isnan(S))||any(isinf(S))) S=vec3(0.); o=vec4(min(S,vec3(20.)),clamp(g*.5*uNev.w,0.,.6)); o=GU(o); }`);
   // ---------- 4. reflexo no molhado (marcha na profundidade) + soma do ar ----------
   const pRef = prog(TELA, `in vec2 s; out vec4 o; ${POS}${RUIDO}
 uniform sampler2D uH,uAr; uniform vec3 uHaz; uniform float uTime; uniform int uPasR;
@@ -173,7 +190,7 @@ void main(){ float d=texture(uD,s).r; float z=mundo(s,d).z; float zf=z; for(int 
   vec3 c=textureLod(uH,s,co).rgb; if(co>.4){ vec2 e=exp2(co)*.7/vec2(textureSize(uH,0)); c=(c+textureLod(uH,s+e,co).rgb+textureLod(uH,s-e,co).rgb+textureLod(uH,s+vec2(e.x,-e.y),co).rgb+textureLod(uH,s+vec2(-e.x,e.y),co).rgb)/5.; }
   c+=texture(uB,s).rgb*uF.y; c=filme(c); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.06*uSat); c=mix(c*mix(vec3(.93,1.,1.06),vec3(1.05,1.,.93),smoothstep(.05,.6,l)),c,.35)*uTom;
   c=pow(c,vec3(1./2.2)); vec2 q=s-.5; c*=1.-smoothstep(.28,.95,length(q*vec2(1.,.92)))*uF.z; c+=(h12(gl_FragCoord.xy+fract(uTime*7.)*91.)-.5)*.028; o=vec4(c*uF.w,1.); }`);
-  // ---------- desenho leve: celular de entrada (níveis 3 e 4 de leve.js, fora do computador) ----------
+  // ---------- desenho leve: todo celular no automático (níveis 2 a 5 de leve.js, fora do computador) e placa que não pinta em ponto flutuante ----------
   // O mesmo cenário em menos trabalho: as peças vão agrupadas por imagem, da frente para o fundo (o que fica tapado não é pintado), a luz é calculada
   // em um quarto dos pontos e a conta final cai direto na tela, sem as passadas de reflexo, foco, grão e as cópias da imagem inteira.
   // Os programas só são montados no primeiro uso. Entra e sai por Q.simples; quem chama MOTOR.desenha não percebe diferença.
@@ -196,12 +213,12 @@ void main(){ float d=texture(uD,s).r; vec4 nn=texture(uNn,s); vec3 p=mundo(s,d),
   for(int i=0;i<uNL;i++){ vec3 dl=uLp[i].xyz-p; float D=length(dl),r=uLp[i].w; if(D>r) continue; dl/=D; float f=1.-D/r; f*=f; float k=f*cone(i,dl); L+=uLc[i].rgb*k*clamp((dot(n,dl)+.35)/1.35,0.,1.); if(px&&uLc[i].w>1.5) B+=uLc[i].rgb*f*clamp(dot(n.xy,dl.xy),0.,1.); }
   if(p.y<4.){ float ao=1.; for(int i=0;i<uNS;i++){ vec2 q=(p.xz-vec2(uSr[i].x+uSr[i].z*.5,uSz[i]))/vec2(17.,9.); ao*=1.-.72*exp(-dot(q,q)); } L*=ao; }
   float m=max(L.r,max(L.g,L.b)); if(m>1.1) L*=(1.1+(m-1.1)/(1.+(m-1.1)*.9))/m; if(px){ m=max(L.r,max(L.g,L.b)); if(m>.7) L*=(.7+(m-.7)*.55)/m; } L+=min(B,vec3(1.));
-  float z=clamp((-p.z-uNev.x)/uNev.y,0.,1.),ar=d<.99999?(1.-exp(-z*uNev.z))*.93:0.; o=vec4(min(L,vec3(20.)),clamp(dn?ar*.4:ar,0.,1.)); }`),
-    bri: prog(TELA, `in vec2 s; out vec4 o; uniform sampler2D uC,uL; uniform vec4 uP; vec3 le(vec2 q){ vec4 c=texture(uC,q); c.rgb*=c.rgb; vec3 x=c.a>.02?c.rgb*c.a*9.:c.rgb*texture(uL,q).rgb; float l=max(x.r,max(x.g,x.b)); return min(x*max(l-.8,0.)/max(l,1e-3),vec3(14.)); }
-void main(){ vec2 e=uP.xy; o=vec4((le(s-e)+le(s+e)+le(s+vec2(e.x,-e.y))+le(s+vec2(-e.x,e.y)))*.25,1.); }`),
+  float z=clamp((-p.z-uNev.x)/uNev.y,0.,1.),ar=d<.99999?(1.-exp(-z*uNev.z))*.93:0.; o=vec4(min(L,vec3(20.)),clamp(dn?ar*.4:ar,0.,1.)); o=GU(o); }`),
+    bri: prog(TELA, `in vec2 s; out vec4 o; uniform sampler2D uC,uL; uniform vec4 uP; vec3 le(vec2 q){ vec4 c=texture(uC,q); c.rgb*=c.rgb; vec3 x=c.a>.02?c.rgb*c.a*9.:c.rgb*UL(texture(uL,q)).rgb; float l=max(x.r,max(x.g,x.b)); return min(x*max(l-.8,0.)/max(l,1e-3),vec3(14.)); }
+void main(){ vec2 e=uP.xy; o=vec4((le(s-e)+le(s+e)+le(s+vec2(e.x,-e.y))+le(s+vec2(-e.x,e.y)))*.25,1.); o=BG(o); }`),
     fim: prog(TELA, `in vec2 s; out vec4 o; ${POS} uniform sampler2D uL,uAr,uB; uniform vec3 uHaz; uniform float uSat; ${TOM}
-void main(){ vec4 c=texture(uC,s),l=texture(uL,s),a=texture(uAr,s); vec3 k=c.rgb*c.rgb; k=c.a>.02?k*c.a*9.:k*l.rgb; k=mix(k,uHaz,l.a); vec3 p=mundo(s,texture(uD,s).r); a*=mix(1.,.4,smoothstep(-30.,2.,p.z)*smoothstep(1.,6.,p.y)); k=mix(k,uHaz*1.6+a.rgb*.5,a.a*.5)+a.rgb;
-  k=filme(k+texture(uB,s).rgb*uF.y); float y=dot(k,vec3(.3,.59,.11)); k=mix(vec3(y),k,1.06*uSat); k=mix(k*mix(vec3(.93,1.,1.06),vec3(1.05,1.,.93),smoothstep(.05,.6,y)),k,.35)*uTom; k=sqrt(max(k,vec3(0.))); vec2 q=s-.5; k*=1.-smoothstep(.28,.95,length(q*vec2(1.,.92)))*uF.z; o=vec4(k*uF.w,1.); }`),
+void main(){ vec4 c=texture(uC,s),l=UL(texture(uL,s)),a=UL(texture(uAr,s)); vec3 k=c.rgb*c.rgb; k=c.a>.02?k*c.a*9.:k*l.rgb; k=mix(k,uHaz,l.a); vec3 p=mundo(s,texture(uD,s).r); a*=mix(1.,.4,smoothstep(-30.,2.,p.z)*smoothstep(1.,6.,p.y)); k=mix(k,uHaz*1.6+a.rgb*.5,a.a*.5)+a.rgb;
+  k=filme(k+BL(texture(uB,s).rgb)*uF.y); float y=dot(k,vec3(.3,.59,.11)); k=mix(vec3(y),k,1.06*uSat); k=mix(k*mix(vec3(.93,1.,1.06),vec3(1.05,1.,.93),smoothstep(.05,.6,y)),k,.35)*uTom; k=sqrt(max(k,vec3(0.))); vec2 q=s-.5; k*=1.-smoothstep(.28,.95,length(q*vec2(1.,.92)))*uF.z; o=vec4(k*uF.w,1.); }`),
     // tira o pontilhado do ar ainda na folha pequena: na tela basta uma leitura
     lisa: prog(TELA, `in vec2 s; out vec4 o; uniform sampler2D uH; void main(){ vec2 z=vec2(textureSize(uH,0)),e=floor(s*z); o=(textureLod(uH,e/z,0.)+textureLod(uH,(e+vec2(2.,0.))/z,0.)+textureLod(uH,(e+vec2(0.,2.))/z,0.)+textureLod(uH,(e+2.)/z,0.))*.25; }`),
     par: prog(pPar.v, `in vec4 co; in vec2 q; out vec4 o; uniform highp sampler2D uD; ${TOM} void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discard; o=vec4(sqrt(filme(co.rgb*co.a)*uTom)*uF.w,co.a); }`),
@@ -246,7 +263,7 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
     const uF = [c.exp || 1, (c.bri || .16) * 1.5, c.vin == null ? .85 : c.vin, 1 - (c.preto || 0)], tom = c.tom || [1, 1, 1]; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
     base(l.fim); liga(l.fim, "uL", F.l.t[0], 3); liga(l.fim, "uAr", F.a2.t[0], 4); liga(l.fim, "uB", B[0].t[0], 5); v3(l.fim, "uHaz", (c.dentro || []).some((d) => cam[0] > d[0] && cam[0] < d[1]) ? (c.arDentro || c.ar).cor : c.ar.cor); f1(l.fim, "uSat", c.sat == null ? 1 : c.sat); v4(l.fim, "uF", uF); v3(l.fim, "uTom", tom); q();
     // fumaça e partículas por cima, conferindo a profundidade na mão
-    const [n, nf] = graos(c); if (n) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const pr = (p) => { gl.useProgram(p.p); v4(p, "uCam", cam); v2(p, "uAsp", asp); f1(p, "uTime", (c.t || 0) % 1000); luz(p); liga(p, "uD", F.g.t[2], 2); v4(p, "uF", uF); v3(p, "uTom", tom); }; if (nf) { pr(l.fum); pontosDe(vf, l.fum, 0, nf); } if (n > nf) { pr(l.par); pontosDe(vp, l.par, nf, n - nf); } gl.disable(gl.BLEND); gl.bindVertexArray(vq); }
+    const [n, nf] = graos(c); if (n) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const pr = (p) => { gl.useProgram(p.p); v4(p, "uCam", cam); v2(p, "uAsp", asp); f1(p, "uTime", (c.t || 0) % 1000); luz(p); liga(p, "uD", F.g.t[2], 2); v4(p, "uF", uF); v3(p, "uTom", tom); }; if (nf) { pr(l.fum); pontosDe(vf, 0, nf); } if (n > nf) { pr(l.par); pontosDe(vp, nf, n - nf); } gl.disable(gl.BLEND); gl.bindVertexArray(vq); }
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null);
   }
   // ---------- buffers ----------
@@ -255,8 +272,8 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
   vq = gl.createVertexArray(); gl.bindVertexArray(vq); bq = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bq); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   vp = gl.createVertexArray(); gl.bindVertexArray(vp); gl.bindBuffer(gl.ARRAY_BUFFER, bq); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   bp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, pd.byteLength, gl.DYNAMIC_DRAW);
-  ["b", "c", "e"].forEach((n, i) => { const l = gl.getAttribLocation(pPar.p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(l, 1); });
-  vf = gl.createVertexArray(); gl.bindVertexArray(vf); gl.bindBuffer(gl.ARRAY_BUFFER, bq); { const l = gl.getAttribLocation(pFum.p, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); } gl.bindBuffer(gl.ARRAY_BUFFER, bp); ["b", "c", "e"].forEach((n, i) => { const l = gl.getAttribLocation(pFum.p, n); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(l, 1); });
+  const grao = () => { gl.bindBuffer(gl.ARRAY_BUFFER, bp); for (let l = 1; l < 4; l++) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 48, (l - 1) * 16); gl.vertexAttribDivisor(l, 1); } }; grao();
+  vf = gl.createVertexArray(); gl.bindVertexArray(vf); gl.bindBuffer(gl.ARRAY_BUFFER, bq); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); grao();
   gl.bindVertexArray(vq);
   }
   monta();
@@ -275,8 +292,8 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
     const a = fixo ? fixo[0] : cw * dpr, b = fixo ? fixo[1] : ch * dpr, k = fixo ? 1 : Math.min(1, 1080 / b) * Q.esc, w = Math.max(320, Math.round(a * k)), h = Math.max(180, Math.round(b * k));
     if (w === W && h === H) return; W = w; H = h; cv.width = w; cv.height = h;
     for (const k2 in F) Array.isArray(F[k2]) ? F[k2].forEach(some) : some(F[k2]);
-    const X = Q.fino || !f11 ? gl.RGBA16F : gl.R11F_G11F_B10F; const g = alvo(w, h, [gl.RGBA8, gl.RGBA8, gl.DEPTH_COMPONENT24], 0, 1), ar = alvo(Math.ceil(w / Q.ar), Math.ceil(h / Q.ar), [gl.RGBA16F]);
-    if (Q.simples) { F = { g, a: ar, a2: alvo(ar.w, ar.h, [gl.RGBA16F]), l: alvo(w + 1 >> 1, h + 1 >> 1, [gl.RGBA16F]), b: [4, 8, 16].map((d) => alvo(Math.ceil(w / d), Math.ceil(h / d), [X])) }; return; }
+    const M = fl ? gl.RGBA16F : gl.RGBA8, X = !fl ? gl.RGBA8 : Q.fino || !f11 ? gl.RGBA16F : gl.R11F_G11F_B10F; const g = alvo(w, h, [gl.RGBA8, gl.RGBA8, gl.DEPTH_COMPONENT24], 0, 1), ar = alvo(Math.ceil(w / Q.ar), Math.ceil(h / Q.ar), [M]);
+    if (Q.simples) { F = { g, a: ar, a2: alvo(ar.w, ar.h, [M]), l: alvo(w + 1 >> 1, h + 1 >> 1, [M]), b: [4, 8, 16].map((d) => alvo(Math.ceil(w / d), Math.ceil(h / d), [X])) }; return; }
     F = { g, h: alvo(w, h, [X], 1), r: alvo(w, h, [X], 1), a: ar, b: [] };
     // partículas usam a profundidade da cena
     gl.bindFramebuffer(gl.FRAMEBUFFER, F.r.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, F.g.t[2], 0);
@@ -308,7 +325,7 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
     for (let i = 0; i < n; i++) { const p = P[i], k = i * 12; pd[k] = p.x; pd[k + 1] = p.y; pd[k + 2] = p.z; pd[k + 3] = p.s; pd[k + 4] = p.c[0]; pd[k + 5] = p.c[1]; pd[k + 6] = p.c[2]; pd[k + 7] = p.a; pd[k + 8] = p.dx || 0; pd[k + 9] = p.dy || 0; pd[k + 10] = p.nuv ? p.s : 0; pd[k + 11] = p.luz ? 1 : 0; }
     gl.bindVertexArray(vp); gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pd, 0, n * 12); return [n, nf];
   }
-  const pontosDe = (vao, pr, i0, k) => { gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, bp); ["b", "c", "e"].forEach((nm, i) => { const l = lugar(pr, nm); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribDivisor(l, 1); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 48, i0 * 48 + i * 16); }); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, k); };
+  const pontosDe = (vao, i0, k) => { gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, bp); for (let l = 1; l < 4; l++) gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 48, i0 * 48 + (l - 1) * 16); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, k); };
   // c = { cam:{x,y,d,mh,sh}, planos:[], luzes:[], corpos:[], part:[], ar:{}, atlas, t, preto }
   function desenha(c) {
     if (fora || gl.isContextLost()) { if (!fora) caiu(); return; }
@@ -348,8 +365,8 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, F.g.t[2], 0);
       gl.useProgram(pPar.p); v4(pPar, "uCam", cam); v2(pPar, "uAsp", asp); luz(pPar); for (let i = 0; i < 6; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
       gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
-      if (nf) { gl.useProgram(pFum.p); v4(pFum, "uCam", cam); v2(pFum, "uAsp", asp); f1(pFum, "uTime", c.t || 0); luz(pFum); pontosDe(vf, pFum, 0, nf); gl.useProgram(pPar.p); }
-      if (n > nf) pontosDe(vp, pPar, nf, n - nf); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(vq);
+      if (nf) { gl.useProgram(pFum.p); v4(pFum, "uCam", cam); v2(pFum, "uAsp", asp); f1(pFum, "uTime", c.t || 0); luz(pFum); pontosDe(vf, 0, nf); gl.useProgram(pPar.p); }
+      if (n > nf) pontosDe(vp, nf, n - nf); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(vq);
     }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, F.r.t[0]); gl.generateMipmap(gl.TEXTURE_2D);
     // 6
@@ -364,7 +381,9 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
   }
   // mundo -> tela (0..1), para rótulos do HUD
   const naTela = (c, x, y, z) => { const w = c.d - z, k = c.d / c.mh; return [((x - c.x) * k / (innerWidth / innerHeight) / w) * .5 + .5, 1 - (((y - c.y) * k / w + c.sh) * .5 + .5)]; };
-  const qualidade = (q) => { Object.assign(Q, q); W = 0; };
+  const qualidade = (q) => { Object.assign(Q, q); if (!fl) Q.simples = 1; W = 0; prepara(Q.simples); };
+  /** manda montar os programas de um dos dois caminhos sem parar o jogo para esperar */
+  function prepara(leve) { for (const r of leve ? [pAr, pDes, pSob, ...Object.values(levePr())] : [pGeo, pLuz, pAr, pRef, pPar, pFum, pDes, pSob, pFim]) r.comeca(); }
   // ---------- volta da imagem: o iPhone tira a placa de vídeo do jogo quando falta memória ou o app fica guardado. A partida espera e a cena é refeita ----------
   let fora = 0, vez = 0, relogio = 0; const VOLTA = [], sinal = (v) => { fora = window.IMAGEM_FORA = v; aviso(); };
   let el = null; const aviso = (t) => {
@@ -382,7 +401,7 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
   async function refaz() {
     if (gl.isContextLost()) return; clearTimeout(relogio); if (!fora) sinal(1); const v = ++vez;
     try {
-      f11 = !!abreExt(); for (const r of PROGS) Object.assign(r, compila(r.v, r.f)); monta(); F = {}; tPl = null; W = H = 0; for (const f of VOLTA) f();
+      f11 = !!abreExt(); olhaPlaca(); for (const r of PROGS) r.volta(); prepara(Q.simples); monta(); F = {}; tPl = null; W = H = 0; for (const f of VOLTA) f();
       const L = TEX.map((r) => r.deref()).filter(Boolean), I = []; for (const T of L) if (typeof T.de === "string") { T.t = null; I.push(T); } else envia(T, T.de);
       const leva = async () => { for (let T; T = I.shift();) { const i = await deNovo(T.de); if (v !== vez) return; if (i) envia(T, i); } }; await Promise.all(Array.from({ length: 12 }, leva));
     } catch (e) { console.error("volta da imagem", e); if (v === vez) espera(1500, 4); return; }
@@ -393,5 +412,5 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
   function vigia(c) { c.addEventListener("webglcontextlost", (e) => { if (c !== cv) return; e.preventDefault(); vez++; if (fora) espera(2500, 0); else caiu(); }); c.addEventListener("webglcontextrestored", () => { if (c === cv) refaz(); }); }
   vigia(cv); for (const n of ["visibilitychange", "pageshow"]) (n === "pageshow" ? window : document).addEventListener(n, () => { if (!document.hidden && !fora && gl.isContextLost()) caiu(); });
   /** aoVoltar(fn): quem cria coisa própria no gl refaz ali, com MOTOR.gl novo. fora = 1 enquanto a imagem não voltou */
-  return { get gl() { return gl; }, get cv() { return cv; }, get fora() { return !!fora; }, voltas: 0, aoVoltar: (f) => { VOLTA.push(f); }, refaz, troca, prog, desenha, textura, atualiza, naTela, qualidade, Q, tam: () => [W, H], fim: () => { const b = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); } };
+  return { get gl() { return gl; }, get cv() { return cv; }, get fora() { return !!fora; }, voltas: 0, aoVoltar: (f) => { VOLTA.push(f); }, refaz, troca, prog, desenha, textura, atualiza, naTela, qualidade, prepara, Q, tam: () => [W, H], fim: () => { const b = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); } };
 })();

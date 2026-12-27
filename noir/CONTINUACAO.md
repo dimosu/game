@@ -64,11 +64,15 @@ A ordem dos `<script>` no fim do `index.html` importa. Arquivo novo entra lá.
 | Online | `rede.js` (chefes) |
 
 ### Desenho leve (`desenhaLeve` em `motor.js`, v30.30)
-Os níveis 3 e 4 de `leve.js`, fora do computador, têm `simples: 1` e usam outro caminho: `agrupa()` junta as peças por imagem e escreve uma linha por peça numa textura de dados, `geo` desenha cada grupo de uma vez, da frente para o fundo, `luz` roda em metade da largura e da altura, `lisa` tira o pontilhado do ar e `fim` já escreve na tela. Não há reflexo, foco, grão nem cópia da imagem inteira. Os programas ficam em `levePr()` e só são montados no primeiro uso.
+Os níveis 2 a 5 de `leve.js`, fora do computador, têm `simples: 1` (desde a v30.36; antes só o 3 e o 4) e usam outro caminho: `agrupa()` junta as peças por imagem e escreve uma linha por peça numa textura de dados, `geo` desenha cada grupo de uma vez, da frente para o fundo, `luz` roda em metade da largura e da altura, `lisa` tira o pontilhado do ar e `fim` já escreve na tela. Não há reflexo, foco, grão nem cópia da imagem inteira. Os programas ficam em `levePr()` e só são montados no primeiro uso.
 - Mudou um shader do caminho completo (peça, luz, ar, cor final)? Confira o par dele em `levePr()`.
 - Até 18 corpos, os bonecos vão numa folha de um terço da altura (`folhaDaVez` em `boneco.js`); `CEL.kv` corrige a coordenada.
 - `body.qzLeve` está ligado nesses níveis, para o CSS do painel.
 - Medir e comparar: `node tools/qa/a05.js <saida> --mapas=0 [--raiz=pasta da versão antiga]`.
+- **Vários aparelhos de uma vez (v30.36):** `node tools/qa/aparelhos.js <saida> [--so=go,ip11] [--raiz=outra pasta]` imita 7 celulares e falha se algum ficar sem imagem.
+- **Placa sem cor de ponto flutuante** (Android antigo): `olhaPlaca()` testa ao abrir. Sem ela as telas são RGBA8, o desenho leve é obrigatório e a luz passa por `GU`/`UL` (guarda e lê luz e ar) e `BG`/`BL` (brilho). Shader novo que grava ou lê essas telas usa as mesmas funções, senão sai escuro ou estourado nesses aparelhos.
+- **Programas:** `prog(v, f)` só compila quando é usado. `MOTOR.prepara(leve)` adianta os de um caminho, sem parar o jogo. As entradas têm lugar fixo (`FIXO`: a, b, c, e).
+- **Folha grande dos corpos** (`boneco.js`, uns 20 MB): só nasce quando o desenho precisa dela.
 
 ### Pastas
 | Pasta | O que tem |

@@ -1,0 +1,14 @@
+Simulação (Chromium, placa por software). Adega, 14 zumbis. Serve para comparar versões, não para dizer quadros por segundo.
+
+ANTES (v30.34): comandos por quadro / memória de imagem
+Android de 2 GB sem cor de ponto flutuante: a partida não tinha imagem
+Galaxy A05 317 / 126 MB; Galaxy A54 2015 / 137 MB; iPhone SE 1979 / 124 MB; iPhone 11 1998 / 127 MB; iPhone 15 Pro 1998 / 126 MB; Galaxy S24 2001 / 134 MB
+
+DEPOIS (v30.36)
+ok a54   Galaxy A54           medio nível 2 leve 1106x476 | 309 comandos, quadro 111.7 ms, js 1.91 ms | imagem 111 MB, js 73 MB | ao abrir: 4.2 s, 11 programas em 61 ms, 104 MB
+ok se    iPhone SE            medio nível 2 leve 827x410 | 307 comandos, quadro 66.7 ms, js 1.12 ms | imagem 108 MB, js 98 MB | ao abrir: 4.8 s, 11 programas em 257 ms, 104 MB
+ok go    Android de 2 GB sem  fraco nível 3 leve 720x320 | 308 comandos, quadro 69.2 ms, js 1.17 ms | imagem 107 MB, js 93 MB | ao abrir: 3.9 s, 11 programas em 37 ms, 104 MB
+ok a05   Galaxy A05           fraco nível 3 leve 800x338 | 311 comandos, quadro 70.1 ms, js 1.36 ms | imagem 107 MB, js 58 MB | ao abrir: 4.4 s, 11 programas em 53 ms, 104 MB
+ok ip11  iPhone 11            medio nível 2 leve 1002x453 | 309 comandos, quadro 104.4 ms, js 1.46 ms | imagem 110 MB, js 93 MB | ao abrir: 4.1 s, 11 programas em 40 ms, 104 MB
+ok ip15  iPhone 15 Pro        medio nível 2 leve 910x425 | 307 comandos, quadro 76.1 ms, js 0.94 ms | imagem 109 MB, js 98 MB | ao abrir: 4.5 s, 11 programas em 330 ms, 104 MB
+ok s24   Galaxy S24           forte nível 1 1248x576 | 1995 comandos, quadro 487.4 ms, js 1.06 ms | imagem 134 MB, js 38 MB | ao abrir: 2.4 s, 10 programas em 80 ms, 118 MB
