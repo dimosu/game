@@ -1,6 +1,6 @@
 -- v30.33: tabela de Z-Coin em que o pacote maior rende mais por real (antes: 61 por real no menor e 21 no maior).
 -- Só muda quanta Z-Coin vem. Os preços em reais e a ordem não mudam, e pedido já aberto fica como estava (zc_orders guarda a sua quantidade).
--- Tabela escolhida pelo dono em 27/12/2026. PENDENTE: aplicar junto com a publicação da v30.33. A tela do jogo lê estes valores por zc_packs_list.
+-- Tabela escolhida pelo dono em 27/12/2026. APLICADO em 27/12/2026, junto com a publicação da v30.33. A tela do jogo lê estes valores por zc_packs_list.
 begin;
 update public.zc_packs set zcoin = 300,  bonus = 0   where id = 'punhado'; -- R$ 4,90: 300
 update public.zc_packs set zcoin = 1200, bonus = 100 where id = 'saco';    -- R$ 20: 1.300
