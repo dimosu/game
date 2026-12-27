@@ -27,7 +27,7 @@
 
 ### v30.30 — 2026-12-26 — jogo bem mais leve em celular de entrada (Galaxy A05) e no gráfico BAIXA
 - Quem: dono (thread "Otimizar pro Galaxy A05"), que relatou o jogo lagando no A05 (4 GB), mesmo no gráfico baixo
-- Status: ABERTO (PR #163, branch claude/project-thread-2rnp9n), esperando ok do dono
+- Status: NO AR (PR #163, 27/12), publicado com ok do dono
 - O que mudou: **celular de entrada no automático e qualquer celular em BAIXA; no computador e em celular melhor a imagem é a mesma.** 1) Um caminho de desenho mais curto. No teste que imita o A05, com 14 zumbis nos 7 mapas: de 1.083 a 4.522 comandos de vídeo por quadro para 240 a 326, e o trabalho da placa caiu para perto da metade. 2) BAIXA pesava mais que o automático: ficava presa num nível com alvo de 60 quadros. Agora também desce para o nível de 30 se o aparelho não aguentar. 3) Aparelho de uns 35 quadros voltava sozinho para o nível pesado e ficava preso nele: corrigido. 4) Processador: animação escondida do painel antigo não roda mais, letreiro e barra só mudam quando o número muda, e o eco dos sons é calculado uma vez, não uma vez por som.
 - A imagem: sem o grão, um pouco mais nítida no fundo; luz, cone de poste, fumaça, chuva e brilho continuam.
 - Corrigido junto: a frase do aviso de versão nova (QZ_NOTE) tinha sumido do index na limpeza da v30.27.
