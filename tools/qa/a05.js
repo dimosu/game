@@ -1,0 +1,44 @@
+// QA de peso no celular de entrada (v30.28), com o Samsung Galaxy A05 como medida: 720x1600, Mali-G52 MC2, 4 GB.
+// Mede, com uma horda na tela: comandos de vídeo, tempo de JavaScript e tempo de cada etapa do desenho por quadro. O vídeo aqui é por software:
+// serve para comparar uma versão com a outra, não para dizer quantos quadros o aparelho faz.
+// Uso: node tools/qa/a05.js <saida> [--raiz=outra pasta do jogo] [--mapas=0,5] [--qual=auto|baixa|media] [--nivel=3] [--zumbis=14] [--perfil]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const A = process.argv.slice(2), OUT = A.find((a) => !a.startsWith('--')) || 'out', arg = (n, d) => (A.find((a) => a.startsWith('--' + n + '=')) || '=' + d).split('=')[1];
+const ROOT = path.resolve(arg('raiz', path.join(__dirname, '../..'))), MAPAS = arg('mapas', '0').split(',').map(Number), QU = arg('qual', 'auto'), NV = arg('nivel', ''), NZ = +arg('zumbis', 14);
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
+fs.mkdirSync(OUT, { recursive: true });
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  for (const MAPA of MAPAS) {
+    const ctx = await b.newContext({ viewport: { width: 853, height: 360 }, deviceScaleFactor: 1.875, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-A055M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36' });
+    await ctx.addInitScript((qual) => {
+      localStorage.setItem('qz_save', JSON.stringify({ created: 1, matches: 5, level: 30, tut: 1, tutDone: 1, qual, best: {}, won: { adega: 1, lava: 1, quadra: 1, laje: 1, cristo: 1, copa: 1, lapa: 1 } }));
+      Object.defineProperty(navigator, 'deviceMemory', { get: () => 4 }); Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
+      for (const C of [WebGLRenderingContext, WebGL2RenderingContext]) { const g = C.prototype.getParameter; C.prototype.getParameter = function (k) { return k === 37446 ? 'Mali-G52 MC2' : g.call(this, k); }; }
+      window.__c = {}; const P = WebGL2RenderingContext.prototype; for (const k of Object.getOwnPropertyNames(P)) { const d = Object.getOwnPropertyDescriptor(P, k); if (typeof d.value !== 'function' || k === 'isContextLost') continue; const f = d.value; P[k] = function (...a) { __c.todos = (__c.todos || 0) + 1; __c[k] = (__c[k] || 0) + 1; return f.apply(this, a); }; }
+    }, QU);
+    await ctx.route('**/*', (r) => { const u = new URL(r.request().url()); if (u.hostname !== 'localhost') return r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }); const f = path.join(ROOT, u.pathname === '/' ? 'index.html' : decodeURIComponent(u.pathname)); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: T[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); });
+    const p = await ctx.newPage(), erros = [], E = (f, a) => p.evaluate(f, a); p.setDefaultTimeout(90000); p.on('pageerror', (e) => erros.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/404|Failed to load/.test(m.text()) && erros.push(m.text().slice(0, 300)));
+    await p.goto('http://localhost/'); await p.waitForFunction(() => window.PONTE && PONTE.pronto);
+    await E((nv) => { const v0 = nv !== '' ? +nv : LEVE.nivel; LEVE.vigia = () => { LEVE.escolha(); if (nv !== '') LEVE.poe(v0); return true; }; }, NV);
+    await E((i) => { SAVE.save = SAVE.push = () => {}; NET.startRun = () => {}; HIST.escolhe('inf'); S.mi = i; S.input.touch = true; startGame(); }, MAPA);
+    for (let i = 0; i < 6; i++) { await p.waitForTimeout(300); await E(() => { if (CINE.on) CINE.pula(); }); }
+    // cena sempre igual: noite na rua, horda em volta, o laço parado para medir quadro a quadro
+    await E(([nz, nv]) => { [...document.querySelectorAll('div')].filter((e) => /^TELA CHEIA NO/.test(e.textContent.trim())).forEach((e) => e.remove()); S.period = 'noite'; S.buyPhase.duration = 9999; const P_ = S.player; P_.maxHp = P_.hp = 1e9; P_.x = (M().rooms[0].x0 + M().rooms[0].x1) / 2; const v = ['ze', 'ze3', 'torcedor', 'grita2', 'ze2', 'ze']; let k = 0; for (let i = 0; i < 60 && S.zs.length < nz; i++) { try { spawnZombie({ x: P_.x, y: P_.y }, 'in', v[k++ % v.length]); } catch (e) { console.error(e.message); } } S.zs.forEach((z, i) => { z.x = P_.x + (i % 2 ? 1 : -1) * (40 + i * 16); z.y = P_.y; z.emerge = 0; z.hp = z.maxHp = 1e9; z.state = 'chase'; }); }, [NZ, NV]);
+    await p.waitForTimeout(2500);
+    if (A.includes('--perfil')) { const c = await ctx.newCDPSession(p); await c.send('Profiler.enable'); await c.send('Profiler.setSamplingInterval', { interval: 200 }); await c.send('Profiler.start'); await E(() => { cancelAnimationFrame(LOOPID); const N = 150; for (let i = 0; i < N; i++) { update(1 / 60); render(); UI.hud(); } MOTOR.fim(); }); const { profile } = await c.send('Profiler.stop'); fs.writeFileSync(path.join(OUT, 'mapa' + MAPA + '.cpuprofile'), JSON.stringify(profile)); }
+    const R = await E(() => {
+      cancelAnimationFrame(LOOPID); const N = 40, r = {}; MOTOR.fim(); const un = () => { update(1 / 60); render(); UI.hud(); }; un(); MOTOR.fim();
+      __c = {}; for (let i = 0; i < N; i++) un(); r.comandos = {}; for (const k in __c) if (__c[k] / N >= 2) r.comandos[k] = Math.round(__c[k] / N); MOTOR.fim();
+      // JavaScript sozinho: a placa de mentira aceita tudo e não faz nada
+      const P = WebGL2RenderingContext.prototype, g = MOTOR.gl, nomes = Object.getOwnPropertyNames(P).filter((k) => typeof Object.getOwnPropertyDescriptor(P, k).value === 'function' && !/^(isContextLost|get|check|create)/.test(k)); for (const k of nomes) g[k] = () => {}; let tu = 0, tr = 0; const M2 = 150; for (let i = 0; i < M2; i++) { const a = performance.now(); update(1 / 60); const b2 = performance.now(); render(); UI.hud(); tu += b2 - a; tr += performance.now() - b2; } for (const k of nomes) delete g[k]; r.jsMundo = +(tu / M2).toFixed(2); r.jsDesenho = +(tr / M2).toFixed(2);
+      // tempo da placa por etapa: a cada troca de destino espera acabar o que foi pedido
+      const et = {}, u8 = new Uint8Array(4); let prog = '', t0 = 0; const bf = g.bindFramebuffer, fl = new Float32Array(4), le = () => { g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, u8); g.readPixels(0, 0, 1, 1, g.RGBA, g.FLOAT, fl); }, corta = () => { try { le(); } catch (e) {} const t = performance.now(); if (prog) et[prog] = (et[prog] || 0) + t - t0; t0 = performance.now(); }; let ord = 0; const ids = new Map();
+      g.bindFramebuffer = (a, f) => { corta(); if (f && !ids.has(f)) ids.set(f, 'alvo' + ids.size); prog = f ? ids.get(f) : 'tela'; const w = f && f.__w; bf.call(g, a, f); }; const vp = g.viewport, ta = {}; g.viewport = (x, y, w, h) => { ta[prog] = w + 'x' + h; vp.call(g, x, y, w, h); };
+      for (let i = 0; i < 12; i++) { prog = ''; t0 = performance.now(); un(); corta(); } delete g.bindFramebuffer; delete g.viewport; r.etapas = {}; let s = 0; for (const k in et) { s += et[k] / 12; r.etapas[k + ' ' + (ta[k] || '')] = +(et[k] / 12).toFixed(1); } r.placa = +s.toFixed(1);
+      r.nivel = LEVE.nivel; r.leve = !!MOTOR.Q.simples; r.tela = MOTOR.tam().join('x'); r.planos = PONTE.dbg.PL.length; r.luzes = PONTE.dbg.LZ.length; r.pecas = PONTE.G.B.usadas; r.zumbis = S.zs.length; { const c = PONTE.G.cam, [W, H] = MOTOR.tam(), L = PONTE.dbg.PL, ar = L.map((o) => { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const q = [0, 1, 2].map((i) => o.o[i] + o.u[i] * a + o.w[i] * b), w = Math.max(1, c.d - q[2]), k = c.d / c.mh, x = (q[0] - c.x) * k / (W / H) / w, y = (q[1] - c.y) * k / w + c.sh; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } const f = (v) => Math.max(-1, Math.min(1, v)); return [(f(x1) - f(x0)) * (f(y1) - f(y0)) / 4, o.o[2], o.tex.w + 'x' + o.tex.h, o.cheio || 0]; }); r.telasPintadas = +ar.reduce((a, q) => a + q[0], 0).toFixed(1); r.foraDaTela = ar.filter((q) => q[0] <= 0).length; r.maiores = ar.sort((a, b) => b[0] - a[0]).slice(0, 12).map((q) => q[0].toFixed(2) + ' z' + Math.round(q[1]) + ' ' + q[2] + (q[3] ? ' cheio' : '')).join(' | '); } r.perfil = DEVP.kind; return r; });
+    await E(() => { LOOPID = requestAnimationFrame(loop); }); await p.waitForTimeout(500); await p.screenshot({ path: path.join(OUT, 'mapa' + MAPA + '.png') });
+    console.log('mapa ' + MAPA, JSON.stringify(R, null, 1)); console.log(erros.length ? 'FALHOU erros: ' + [...new Set(erros)].slice(0, 5).join(' | ') : 'ok sem erro de página'); await ctx.close();
+  }
+  await b.close();
+})().catch((e) => { console.error(e); process.exit(1); });

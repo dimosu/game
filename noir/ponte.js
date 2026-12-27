@@ -293,13 +293,14 @@
     for (const q of S.tracers) { const x0 = X(q.x0), y0 = Y(q.y0), x1 = X(q.x1), y1 = Y(q.y1), k = cl(q.life / (q.max || .05), 0, 1), c = q.laser ? [1, 6, 8] : [8, 5, 1.8]; G.linha.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: 13, s: q.laser ? .9 : .5, c, a: .55 * k, dx: x1 - x0, dy: y1 - y0 }); }
   }
   // ---------- quadro ----------
-  let tAnt = 0, raio = 0, camY = 0, camAlto = 0; const vaz = document.createElement("canvas").getContext("2d");
+  let sujo = true, tAnt = 0, raio = 0, camY = 0, camAlto = 0; const vaz = document.createElement("canvas").getContext("2d");
   function fisicaPart(dt) { for (const q of part) { q.vida -= dt; q.x += (q.vx || 0) * dt; q.y += (q.vy || 0) * dt; if (q.g) q.vy -= q.g * dt; if (q.gira) { q.gt = (q.gt || 0) + q.gira * dt; q.dx = Math.cos(q.gt) * 2.2; q.dy = Math.sin(q.gt) * 2.2; } if (q.nuv) { q.s += q.cres * dt; const u = 1 - q.vida / (q.v0 = q.v0 || q.vida + dt); q.a = q.nuv * Math.min(1, u * 9) * (1 - u) ** 1.3; q.vx *= 1 - dt * (q.freia || 0); } else if (q.cres) { q.s += q.cres * dt; q.a *= 1 - dt * 2.2; } if (q.ch && q.y < 1) { q.y = 1; if (q.sang && !q.seco) { q.seco = 1; q.c = q.c.map((v) => v * .45); q.a = .8; } if (q.caps && q.vy < -60) { q.vy *= -.35; q.vx *= .6; q.gira *= .5; } else { q.vx = q.vy = q.g = 0; if (q.gira) { q.gira = 0; q.dy = 0; q.dx = 2; } if (!q.caps) q.vida = Math.min(q.vida + dt * .85, 1); } } } part = part.filter((q) => q.vida > 0); if (part.length > 1300) part.splice(0, part.length - 1300); }
   /** tela <-> mundo do jogo, no plano das pessoas */
   // O tamanho da tela fica guardado: perguntar ao navegador depois de mexer nos letreiros obriga a página inteira a ser recalculada, e isso travava o jogo a cada número de dano.
   const TAM = { w: 0, h: 0, l: 0, t: 0, ate: 0 }, mede = () => { TAM.w = tela.clientWidth || innerWidth; TAM.h = tela.clientHeight || innerHeight; const r = tela.getBoundingClientRect(); TAM.l = r.left; TAM.t = r.top; TAM.ate = performance.now() + 2000; }, velho = () => { TAM.ate = 0; };
   new ResizeObserver(velho).observe(tela); addEventListener("resize", velho); document.addEventListener("fullscreenchange", velho);
   const tam = () => { if (performance.now() > TAM.ate) mede(); return TAM; };
+  PT.tela = tam; /** tamanho da tela já medido: use no lugar de innerWidth e LW() em tudo que roda por quadro */
   const lente = () => { const { w, h } = tam(), k = h / 2 / cam.mh * DI / (DI - 12); return { w, h, k }; };
   PT.mouse = (px, py) => { const { w, h, k } = lente(), x = (px - TAM.l - w / 2) / k + cam.x, y = (h / 2 - (py - TAM.t) - cam.sh * h / 2) / k + cam.y; return [x / K, G0 - y / K]; };
   function desenhaGente(PL, LZ, CO, m, dt, ve) {
@@ -352,7 +353,7 @@
       if (PT.erro && ++PT.bons > 600) PT.erro = PT.bons = 0; // um tropeço de vez em quando não derruba o visual: só quatro seguidos
     } catch (e) { if (!MOTOR.fora) { PT.erro++; PT.bons = 0; } console.error("ponte", e); } finally { quadro = false; }
     // por cima: só mira, textos e balões, presos ao mesmo mundo
-    const { w, h, k } = lente(), sc = VIEW.sc, a = k * K / sc; cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over"; cx.clearRect(0, 0, cv.width, cv.height); cx.imageSmoothingEnabled = false; cx.setTransform(a, 0, 0, a, (w / 2 - cam.x * k) / sc, (h / 2 - (G0 * K - cam.y) * k - cam.sh * h / 2 - VIEW.off) / sc); const c0 = S.camX; ONL.drawSays(cx);  const p = S.player; if (p && p.relT > 0) { const f = 1 - p.relT / p.relMax; P0r(cx, p.x - 12, p.y - 76, 24, 3, "rgba(8,8,10,.8)"); P0r(cx, p.x - 11, p.y - 75, 22 * f, 1, "#e0b060"); } S.camX = c0; cx.setTransform(1, 0, 0, 1, 0, 0); window.NHUD && NHUD.tick();
+    const { w, h, k } = lente(), sc = VIEW.sc, a = k * K / sc, suja = S.player && S.player.relT > 0 || ONL.live() || !LEVE.simples; if (suja || sujo) { sujo = suja; /* desenho leve: a folha 2D só é limpa quando tem o que limpar */ cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over"; cx.clearRect(0, 0, cv.width, cv.height); cx.imageSmoothingEnabled = false; cx.setTransform(a, 0, 0, a, (w / 2 - cam.x * k) / sc, (h / 2 - (G0 * K - cam.y) * k - cam.sh * h / 2 - VIEW.off) / sc); const c0 = S.camX; ONL.drawSays(cx);  const p = S.player; if (p && p.relT > 0) { const f = 1 - p.relT / p.relMax; P0r(cx, p.x - 12, p.y - 76, 24, 3, "rgba(8,8,10,.8)"); P0r(cx, p.x - 11, p.y - 75, 22 * f, 1, "#e0b060"); } S.camX = c0; cx.setTransform(1, 0, 0, 1, 0, 0); } window.NHUD && NHUD.tick();
   };
   const P0r = (c, x, y, w, h, f) => { c.fillStyle = f; c.fillRect(x, y, w, h); };
   PT.naTela = (x, y) => { const { w, h, k } = lente(); return [w / 2 + (x * K - cam.x) * k, h / 2 - ((G0 - y) * K - cam.y) * k - cam.sh * h / 2]; };
