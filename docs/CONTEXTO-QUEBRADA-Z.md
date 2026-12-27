@@ -39,6 +39,14 @@ Jogo 2D de sobrevivência por ondas de zumbis nas favelas do Rio (campanha "Hell
 
 A direção visual do jogo é noir, feita pelo Diego. O `index.html` continua sendo o jogo (regras, física, ondas, loja, rede) e a pasta `noir/` desenha por cima em WebGL2, com a história, os chefes, as missões com a galera e os menus. **Antes de mexer em qualquer coisa que o jogador vê, ler `noir/CONTINUACAO.md` e `noir/docs/REGRAS-DE-ARTE.md`.** **O desenho antigo saiu do jogo na v30.11:** não existe mais `?noir=0`, nem pintura de cenário, zumbi ou boneco no canvas do `index.html`. O `index.html` diz onde as coisas estão e o motor desenha. Patch antigo de `tools/patches/` serve só de histórico: não roda mais em cima da main. Função que parece faltar pode ter saído na limpeza por não ser usada por ninguém: a lista sai com `TIRADOS=lista.json node tools/patches/v30.11-limpeza.js` sobre o index de antes.
 
+## Skills de jogo em `.claude/skills/` (27/12/2026)
+São guias de terceiros, escritos para qualquer jogo. **Onde contradisserem este arquivo ou o `noir/CONTINUACAO.md`, valem os nossos.**
+- **`pixelcore`** (motor próprio de pixel art): só para peça separada do jogo, como vídeo, GIF, pôster, vinheta e teste de ideia. Não trocar o motor de `noir/` por ele nem copiar o motor dele para o jogo.
+- **`game-loop`**: usar só o ciclo jogar, achar o pior defeito, corrigir e jogar de novo. Não escolher outro motor, não refazer o jogo, e publicar continua pedindo o ok do dono.
+- **`web-game-playtest`**: complementa `tools/qa/`, não substitui; o teste com dois jogadores continua sendo `tools/qa/multi.js`. A rota começa em `#bOffline` (JOGAR SEM CONTA).
+- As de técnica (`game-feel`, `game-visuals`, `performance-optimization`, `input-systems`, `audio-design` e outras) trazem exemplos em Godot e Unity: aproveitar a ideia e escrever em JavaScript puro, por patch.
+- Origem, versão e licença: `.claude/SKILLS-DE-JOGO.md`.
+
 ## O que existe hoje (v29.44, 19/12/2026)
 Campanha com 7 mapas em 2.5D (Adega foi o piloto), 15 tipos de zumbi e chefes, armas da folha de pixel do dono (~30 + corpo a corpo, skins, kits, XP por arma, acessórios, mesa de upgrade), loja de roupas, vestiário, baús, Z-Coin (checkout), passe de batalha, missões, recompensa diária, desafio do dia, loja do dia, amigos, co-op online (host autoritativo, sala/convite) e co-op com bots, estúdio de pixel e de armas (só admin), CRM admin, controle/gamepad com vibração, música por período do dia e clima, app de PC (Electron).
 
