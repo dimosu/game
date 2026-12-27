@@ -27,7 +27,7 @@
 
 ### v30.33 — 2026-12-27 — jogar sem conta, convite da sala por link e link com imagem no WhatsApp
 - Quem: dono (thread "Atrair jogadores e vender mais")
-- Status: ABERTO (PR #NUM, branch claude/project-thread-m3qoha), esperando ok do dono
+- Status: ABERTO (PR #164, branch claude/project-thread-m3qoha), esperando ok do dono
 - O que mudou: **vale para todos os jogadores.** 1) JOGAR SEM CONTA na tela de entrar: vai direto criar o personagem e, na volta, não pede para entrar de novo. O menu ganhou ENTRAR NA CONTA. Quem entra depois numa conta nova leva o que jogou; se a conta já tinha progresso, vale o dela, e a tela avisa. 2) SALA ONLINE: botões CONVIDAR (compartilhar do celular ou WhatsApp) e COPIAR LINK. Quem abre o link entra com o Google, cria o personagem se for novo e cai direto na sala. O código continua valendo. 3) O link do jogo mostra imagem, título e texto no WhatsApp e nas redes. 4) Dentro do Instagram, TikTok, Facebook e parecidos, onde o Google recusa o login, o jogo explica e oferece ABRIR NO CHROME (Android) e COPIAR LINK. 5) A loja mostra os pacotes de Z-Coin que o servidor cobra: mudar a tabela não precisa mais de versão nova.
 - Online: continua pedindo conta. Conferido com dois jogadores, o convidado chegando pelo link (tools/qa/multi.js --so-sala). Nada novo vai pela rede da partida.
 - Arquivos principais: tools/patches/v30.33-porta-aberta.js + tools/patches/v30.33-porta-aberta/porta.js (const VISITA: sala, preso, entra, convida); noir/menus.css (topo da sala numa linha); QA tools/qa/porta.js <saida> [--celular] [--tam=568x320] [--so=visita,conta,convite,fora,pacotes]; prints production/qa/evidence/porta-v30.33/
