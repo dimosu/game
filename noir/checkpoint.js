@@ -39,9 +39,11 @@ body.ckCaiu #hiRadio,body.ckCaiu #wt,body.ckCaiu #wt *{visibility:hidden!importa
     const x = HIST.h.mx, luta = !S.buyPhase.active && !(S.endT > 0) && !(S.inter > 0); let r = S.round, k = x ? x.k : 0, at = x ? x.at : 0;
     if (r >= 15) { r = 14; if (k >= 1500) { k = 1499; at = 0; } } else if (luta && !at) r = Math.max(0, r - 1); return { r, k, at };
   }
+  /** partida aberta no servidor e há quantos segundos: quem volta do checkpoint continua nela, e o que já fez conta no fim do capítulo */
+  const conta = () => { try { const n = NET.st; return n.run ? { run: n.run, seg: Math.round((performance.now() - n.t0) / 1e3) } : null; } catch (e) { return null; } };
   function guarda(i, primeiro) {
     const p = S.player, q = ponto(), salas = primeiro ? [i] : [...new Set([...c.salas, i])];
-    c = { m: M().id, sala: i, nome: nome(i), salas, r: q.r, k: q.k, at: q.at, x: Math.round(p.x), y: Math.round(p.y), eu: mala(p), op: clona(S.opened), got: clona(HIST.h.got), pet: S.petTier || null, aj: window.AJUDA ? AJUDA.foto() : null, visto: window.CINE ? clona(CINE.estado.X.feito) : {}, tot: { earned: S.earned, stats: clona(S.stats), bought: clona(S.bought), shopBuys: clona(S.shopBuys), papAmmo: clona(S.papAmmo), goldGot: clona(S.goldGot), reviveUsed: S.reviveUsed, secondUsed: S.secondUsed, matchSeed: S.matchSeed } };
+    c = { m: M().id, conta: conta() || (primeiro ? null : c.conta), sala: i, nome: nome(i), salas, r: q.r, k: q.k, at: q.at, x: Math.round(p.x), y: Math.round(p.y), eu: mala(p), op: clona(S.opened), got: clona(HIST.h.got), pet: S.petTier || null, aj: window.AJUDA ? AJUDA.foto() : null, visto: window.CINE ? clona(CINE.estado.X.feito) : {}, tot: { earned: S.earned, stats: clona(S.stats), bought: clona(S.bought), shopBuys: clona(S.shopBuys), papAmmo: clona(S.papAmmo), goldGot: clona(S.goldGot), reviveUsed: S.reviveUsed, secondUsed: S.secondUsed, matchSeed: S.matchSeed } };
     grava(); if (!primeiro) avisa(c.nome);
   }
   function passo() {
@@ -63,7 +65,7 @@ body.ckCaiu #hiRadio,body.ckCaiu #wt,body.ckCaiu #wt *{visibility:hidden!importa
   function volta() {
     if (!c) return toMenu(); tela = 0; try { HIST.X.cala(); } catch (e) {} if (window.CINE) CINE.pula && CINE.on && CINE.pula();
     if (c.etapa) { const q = c, e = et; refaz = 1; try { ETAPA.zeraFila && ETAPA.zeraFila(); ETAPA.lente = null; ETAPA.barra(); ETAPA.entraEm(e.id, e.mapa, e.c, e.fim); marcoDe(q); } finally { refaz = 0; } return; }
-    const q = c, X = window.CINE && CINE.estado.X, visto = X && X.id ? X.feito : q.visto || {}; S.mi = MAPS.findIndex((m) => m.id === q.m); if (HIST.escolhe) HIST.escolhe("camp"); startGame(); if (window.AJUDA) AJUDA.poe(q.aj);
+    const q = c, X = window.CINE && CINE.estado.X, visto = X && X.id ? X.feito : q.visto || {}; S.mi = MAPS.findIndex((m) => m.id === q.m); if (HIST.escolhe) HIST.escolhe("camp"); const ct = dono && dono === S.player && conta() || q.conta; NET.st.volta = ct ? { map: q.m, run: ct.run, seg: ct.seg } : null; startGame(); q.conta = ct; if (window.AJUDA) AJUDA.poe(q.aj);
     const p = S.player; Object.assign(p, clona(q.eu)); p.hp = p.maxHp; p.x = q.x; p.y = p.gy = q.y; p.vx = p.vy = 0; S.cam.x = Math.max(0, Math.min(M().w - VW, p.x - VW / 2)); S.opened = clona(q.op) || {}; Object.assign(S, clona(q.tot)); S.round = q.r;
     // ninguém renasce de mãos vazias
     for (const w of p.ws) if (w && WEAP[w.id] && w.res != null) { const b = WEAP[w.id]; w.mag = Math.max(w.mag || 0, b.mag || 0); w.res = Math.max(w.res, Math.min(b.res || 48, (b.mag || 6) * 4)); }
@@ -79,11 +81,13 @@ body.ckCaiu #hiRadio,body.ckCaiu #wt,body.ckCaiu #wt *{visibility:hidden!importa
   }
   /** botão CONTINUAR da tela de título */
   const bc = document.createElement("button"); bc.id = "bContinua"; bc.className = "bigPlay yo"; bc.type = "button"; bc.textContent = "CONTINUAR"; { const pl = document.getElementById("bPlay"); if (pl) pl.before(bc); }
-  function botao() { const q = le(); bc.hidden = !q; bc.style.display = q ? "" : "none"; if (q) bc.title = q.nome || ""; }
+  // sem checkpoint, mas com a história no meio: CONTINUAR abre o capítulo da vez
+  const daVez = () => window.CONTINUA ? CONTINUA.parou() : -1;
+  function botao() { const q = le(), v = q ? -1 : daVez(), on = q || v >= 0; bc.hidden = !on; bc.style.display = on ? "" : "none"; if (on) bc.title = q ? q.nome || "" : "Capítulo " + HIST.CAP[MAPS[v].id].n; }
   bc.onclick = () => {
-    const q = le(); if (!q) return botao(); if (window.PONTE && PONTE.falta(() => bc.onclick())) return; if (!(window.PONTE && PONTE.pronto)) return; try { SFX.init(); SFX.resume(); } catch (e) {} if (window.MISSOES) MISSOES.larga(); c = q; if (!q.etapa) return volta();
+    const q = le(); if (!q) { const v = daVez(); return v >= 0 ? CONTINUA.joga(v) : botao(); } if (window.PONTE && PONTE.falta(() => bc.onclick())) return; if (!(window.PONTE && PONTE.pronto)) return; try { SFX.init(); SFX.resume(); } catch (e) {} if (window.MISSOES) MISSOES.larga(); c = q; if (!q.etapa) return volta();
     const i = MAPS.findIndex((m) => m.id === q.cap); S.mi = i; if (HIST.escolhe) HIST.escolhe("camp"); refaz = 1; try { ETAPA.retoma(q.etapa, q.cap); marcoDe(q); } finally { refaz = 0; }
   };
   botao();
-  return { fim, limpaEtapa, volta, abriu, passo, avisa, get c() { return c; }, get tela() { return tela; } };
+  return { fim, botao, limpaEtapa, volta, abriu, passo, avisa, get c() { return c; }, get tela() { return tela; } };
 })();

@@ -25,6 +25,18 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.34 — 2026-12-26 — tela de CONTINUAR A HISTÓRIA no fim do capítulo, e a história rende mais XP e XP do passe
+- Quem: dono (thread "Criar tela de continuar na história")
+- Status: NO AR (PR #160, 27/12), publicado com ok do dono
+- O que mudou: **vale para todos os jogadores.** 1) Venceu o capítulo: depois de ITENS RECEBIDOS vem uma tela com o que a pessoa ganhou, quanto veio do bônus da história, a arte e a sinopse do próximo capítulo, e CONTINUAR A HISTÓRIA (ou VER RELATÓRIO, ou MENU). 2) CONTINUAR do menu também aparece para quem parou entre dois capítulos (antes só com checkpoint guardado). 3) A campanha rende 25% a mais de XP de nível e de XP do passe em toda partida, e o capítulo completo dá mais 250 XP e 100 XP do passe. Moedas não mudam. Exemplo com onda 15, 470 zumbis e 2 chefes: infinito 1.615 XP e 434 do passe; capítulo completo 2.269 e 643.
+- Corrigido junto: cair e voltar do checkpoint abria outra partida no servidor, com o tempo zerado; a anterior ficava abandonada e vencer logo depois podia ser recusado ("rapido demais"), sem prêmio nenhum. Agora é a mesma partida, com o tempo dela. O relatório também prometia "+400 moedas" por capítulo, que o servidor nunca pagou: o texto saiu.
+- Online: a tela e o bônus valem para todos. O anfitrião toca em CONTINUAR A HISTÓRIA e a sala vai para o próximo capítulo; o convidado toca em CONTINUAR COM A TROPA, volta para a sala e fica pronto sozinho. Checagens em tools/qa/continuar-multi.js.
+- Sem conta (v30.33): a tela, o bônus de XP e o CONTINUAR do menu funcionam só no aparelho; nada vai ao servidor. Checagem: tools/qa/continuar.js <saida> --visita [--celular].
+- Arquivos principais: tools/patches/v30.23-continuar.js; noir/continua.js (novo, window.CONTINUA); noir/checkpoint.js, noir/saida.js; QA tools/qa/continuar.js <saida> [--celular] [--tam=568x320] e tools/qa/continuar-multi.js <saida> index.html --rapido; tests/integration/historia-xp/run.sh; prints production/qa/evidence/continuar-v30.23/
+- SQL: supabase/migrations/v30_23_historia_rende_mais.sql — APLICADO em 2026-12-27 com ok do dono, antes de mesclar (conferido no banco: 1,25, 250 e 100; visitante sem login não executa nada). O jogo anterior continua funcionando com ele.
+- Versão: QZ_VERSION 30.34, CACHE qz-v30.34 (feita como v30.23 e renumerada: o Natal entrou antes, e depois a 30.24, a 30.26, a 30.27, a 30.30 e a 30.33; 30.25, 30.28 e 30.31 ficaram sem uso. Os arquivos guardam o número antigo: `node tools/patches/v30.23-continuar.js index.html 30.34` sobre o index da main)
+- Pendências / cuidados: os números ficam em meta_config (story_mult, story_win_xp, story_win_pass) e, para quem joga sem conta, em CONFIG.meta.story: mudar nos dois. O limite diário do XP do passe por partida continua valendo. O último capítulo (LAPA) termina no relatório, sem próximo. **Visto e não mexido:** pelo código do servidor, vitória nos minigames BATTLE e DEFENSE é recusada, porque ele só aceita vitória na onda 20, e aí a partida não paga nada; não apareceu nenhum caso nos últimos 8 dias. Não testado em celular nem em dois aparelhos de verdade.
+
 ### v30.33 — 2026-12-27 — jogar sem conta, convite da sala por link e link com imagem no WhatsApp
 - Quem: dono (thread "Atrair jogadores e vender mais")
 - Status: NO AR (PR #164, merge f55510c, 27/12), publicado com ok do dono

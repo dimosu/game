@@ -50,6 +50,7 @@ A ordem dos `<script>` no fim do `index.html` importa. Arquivo novo entra lá.
 | História e cenas | `roteiro.js` (dados) `cinema.js` `palco.js` `momentos.js` `particulas.js` `duvida.js` `humano.js` `final.js` |
 | Objetivo, seta e rádio | `motivos.js` `guia.js` `pergaminho.js` |
 | Volta depois da morte | `checkpoint.js` `socorro.js` |
+| Fim de capítulo: prêmios e CONTINUAR A HISTÓRIA | `continua.js` (window.CONTINUA): próximo capítulo, bônus, sala online junta e o CONTINUAR do menu entre capítulos |
 | Chefes | `viloes.js` (um por fase) `ademir.js` `agente.js` `mecha.js` `estilos.js` `golpes.js` `golpesom.js` `entradas.js` `despedidas.js` `respeito.js` `feridas.js` `lente.js` |
 | Combate | `combate.js` `dano.js` `armas.js` `acessorios.js` `mecanicas.js` |
 | Corpos e animação | `boneco.js` `poses.js` `corpos.js` `figura.js` `ator.js` `roupas.js` |
