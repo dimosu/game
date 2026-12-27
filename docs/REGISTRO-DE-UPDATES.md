@@ -27,7 +27,7 @@
 
 ### v30.38 — 2026-12-27 — online responde mais rápido e a partida continua quando a internet falha
 - Quem: dono (thread "Melhorar ping e conexão do online")
-- Status: ABERTO (PR #PRNUM, branch claude/project-thread-4jmpem), esperando ok do dono
+- Status: ABERTO (PR #170, branch claude/project-thread-4jmpem), esperando ok do dono
 - O que mudou: **vale para todas as partidas online.** 1) O parceiro e os zumbis aparecem com menos atraso e quase sem trancos. No teste com internet parecida com 4G: de 160 para 120 a 140 ms de atraso e de 20% para 4% de quadros com tranco. 2) A sala conecta em 1,3 s (antes 3 s). 3) Caiu a conexão direta: em 2,5 s a partida segue pelo servidor, e o jogo tenta a direta de novo até voltar (antes ficava parado até 10 s e desistia depois de 3 tentativas). 4) Troca de Wi-Fi para 4G é percebida na hora. 5) Tiro, compra e porta feitos durante a queda chegam depois, na ordem e uma vez só. 6) Quem ficou sem internet ou com o jogo em segundo plano por até uns 35 s volta para a mesma partida, e quem passou disso também pode voltar enquanto ela existir. 7) Um parceiro com internet ruim não deixa mais a dos outros lenta.
 - O número do ping na tela muda pouco: ele é a distância e a internet de cada um. O que diminuiu foi o atraso que o jogo punha por cima.
 - Arquivos principais: tools/patches/v30.38-conexao.js + tools/patches/v30.38-conexao/ (rede.js = canais, foto.js = foto da partida e movimento); QA tools/qa/conexao.js <saida> [--so=ping,ordem,corte,troca,volta,servidor,sinal,parado] [--antes] [--outro=pasta, para versões misturadas]; medidas em production/qa/evidence/conexao-v30.38/
