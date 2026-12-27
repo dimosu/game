@@ -27,7 +27,7 @@
 
 ### v30.36 — 2026-12-27 — jogo mais leve em iPhone e Android, e abre em celular antigo que ficava sem imagem
 - Quem: dono (thread "Otimizar jogo para qualquer celular"), que pediu para o jogo rodar bem em qualquer telefone
-- Status: ABERTO (PR #169, branch claude/project-thread-t66f4n), esperando ok do dono
+- Status: NO AR (PR #169, 27/12), publicado com ok do dono
 - O que mudou: **só no celular; no computador nada muda.** 1) O desenho leve da v30.30, que era só do celular de entrada, agora vale também para iPhone e Android médio, e para MÉDIA e BAIXA em qualquer celular. No teste que imita o iPhone 11: de 1.998 para 309 comandos de vídeo por quadro. 2) Celular antigo cuja placa não grava cor de ponto flutuante abria a partida sem imagem nenhuma: agora joga. 3) Menos memória de imagem: uns 124 a 137 MB para 107 a 111 MB. 4) Mais um nível de emergência, abaixo da BAIXA de antes, para quem ainda não aguentar. 5) O Galaxy A54 e parecidos começam na MÉDIA; antes o jogo os tratava como topo de linha. 6) O preparo do desenho só compila o que o aparelho vai usar.
 - A imagem: luz, cone de poste, neblina, chuva, fogo e brilho continuam. O fundo fica mais nítido, sem o desfoque e sem o grão. Celular topo de linha e quem escolhe ALTA continuam no desenho completo, e descem sozinhos se não aguentar.
 - Online: nada vai pela rede; cada aparelho usa o seu nível. tools/qa/multi.js --rapido: sala, mapa e chefes sem falha; no resto, só as 4 falhas que já existem na main (Observador, espinhos e os 2 "sem erro de página").
