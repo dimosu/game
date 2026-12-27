@@ -58,6 +58,19 @@ window.ARRANQUE = (function () {
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Quebrada Z">
 <title>Quebrada Z</title>
+<meta name="description" content="Segure a quebrada contra os zumbis no Rio, sozinho ou com os amigos. De graça, no celular e no computador, sem instalar nada.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quebrada Z">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quebrada Z: jogue agora, de graça">
+<meta property="og:description" content="Segure a quebrada contra os zumbis no Rio, sozinho ou com os amigos. Abre no navegador, sem instalar nada.">
+<meta property="og:url" content="https://quebradaz.github.io/game/">
+<meta property="og:image" content="https://quebradaz.github.io/img/cartao.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quebrada Z">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="copyright" content="Quebrada Z. Todos os direitos reservados.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2597,6 +2610,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 @media (max-height:500px){.shadeFull .panel>h3{top:-10px}}
 :is(#settings,#how,#profile,#sim,#over) .panel>.row:last-child{position:sticky;bottom:0;z-index:4;background:#0d0e11;padding:6px 0 2px;box-shadow:0 0 0 24px #0d0e11;clip-path:inset(0 -24px -24px -24px)}
 #nameScr .panel>h3,#login .panel>h3{position:static}
+.ptBts,#loginFora{display:flex;flex-direction:column;gap:10px;align-items:stretch}#loginFora.hidden{display:none}.ptBts{max-width:320px;margin:12px auto 0}.ptBts .btn{min-height:46px;margin:0}#login .ptBts.sem #bOffline{order:-1}#loginMsg:empty{display:none}
 /* campanhas e mapas: rolam quando a janela é baixa, e nada fica preso fora da tela */
 #select{overflow-y:auto;overflow-x:hidden;justify-content:safe center}
 #select>:not(#mapZoom){flex-shrink:0}
@@ -2744,7 +2758,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
   <div class="tChips"><span class="chip"><i class="ic coin"></i><b id="tCoins" class="num">0</b></span><span class="chip ecoOn"><i class="ic chipi"></i><b id="tChipN" class="num">0</b></span><span class="chip ecoOn"><i class="ic zc"></i><b id="tZN" class="num">0</b></span><span class="chip"><i class="ic skull"></i><b id="tKills" class="num">0</b></span></div>
   <div class="tMenu">
     <button id="bPlay" class="bigPlay yo">JOGAR</button>
-    <div class="tRow"><button class="btn alt yo" id="bProfile">PERFIL</button><button class="btn alt yo" id="bRank">RANKING</button><button class="btn alt yo hidden" id="bFriends">AMIGOS<i class="fdBadge hidden" id="fdBadge">0</i></button><button class="btn alt yo hidden" id="bOnline">ONLINE</button><button class="btn alt yo ecoOn" id="bEco">PASSE</button><button class="btn alt yo" id="bChar">PERSONAGEM</button><button class="btn alt yo" id="bMShop">LOJA</button><button class="btn alt yo" id="bZc" aria-label="Comprar Z-Coin"><i class="ic zc"></i>Z-COIN</button><button class="btn alt yo" id="bSet">AJUSTES</button></div>
+    <div class="tRow"><button class="btn alt yo hidden" id="bEntrar">ENTRAR NA CONTA</button><button class="btn alt yo" id="bProfile">PERFIL</button><button class="btn alt yo" id="bRank">RANKING</button><button class="btn alt yo hidden" id="bFriends">AMIGOS<i class="fdBadge hidden" id="fdBadge">0</i></button><button class="btn alt yo hidden" id="bOnline">ONLINE</button><button class="btn alt yo ecoOn" id="bEco">PASSE</button><button class="btn alt yo" id="bChar">PERSONAGEM</button><button class="btn alt yo" id="bMShop">LOJA</button><button class="btn alt yo" id="bZc" aria-label="Comprar Z-Coin"><i class="ic zc"></i>Z-COIN</button><button class="btn alt yo" id="bSet">AJUSTES</button></div>
   </div>
   <div class="tMarcus"><canvas id="tAvatar" width="40" height="40"></canvas><div class="tmTx"><b class="yo" id="tName">VOCÊ</b><span class="lvl yo">NÍVEL <i id="tLvl">1</i></span><div class="xp"><i id="tXp"></i></div><p>Recorde: onda <b id="tBest">0</b> · Mortos: <b id="tKills2">0</b></p></div></div>
   <button id="bHelp" class="yo">AJUDA</button>
@@ -2775,10 +2789,9 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 <div id="login" class="screen shadeFull hidden">
   <div class="panel acPanel">
     <h3 class="yo">QUEBRADA Z</h3>
-    <p>Entre com sua conta Google. Seu personagem, seu progresso e seu lugar no ranking ficam salvos nela, no PC, no Android e no iOS.</p>
-    <button class="btn yo" id="bLogin">ENTRAR COM GOOGLE</button>
-    <p class="segNote" id="loginMsg"></p>
-    <button class="btn alt hidden" id="bOffline">JOGAR OFFLINE</button>
+    <p id="loginTx">Com a conta Google você joga online com os amigos, entra no ranking e leva o progresso para qualquer aparelho.</p>
+    <p class="segNote" id="loginMsg" role="status"></p>
+    <div class="ptBts"><div id="loginFora" class="hidden"></div><button class="btn yo" id="bLogin">ENTRAR COM GOOGLE</button><button class="btn alt yo hidden" id="bOffline">JOGAR SEM CONTA</button></div>
   </div>
 </div>
 <div id="nameScr" class="screen shadeFull hidden">
@@ -2824,7 +2837,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
 <div id="lobbyScr" class="screen hidden">
   <div class="lbBg" id="lbBg"></div><div class="lbShade"></div>
   <div class="lbWrap">
-    <div class="lbHead"><div class="lbTitle"><small class="yo">RÁDIO DA QUEBRADA · SALA</small><b class="yo" id="lbCode">·····</b><button class="btn alt yo" id="lbCopy">COPIAR CÓDIGO</button></div><div class="lbTopo"><button class="btn yo" id="lbPers">VESTIÁRIO</button><button class="btn alt yo" id="lbBack">SAIR DA SALA</button></div></div>
+    <div class="lbHead"><div class="lbTitle"><small class="yo">RÁDIO DA QUEBRADA · SALA</small><b class="yo" id="lbCode">·····</b><button class="btn yo" id="lbConv">CONVIDAR</button><button class="btn alt yo" id="lbCopy">COPIAR LINK</button></div><div class="lbTopo"><button class="btn yo" id="lbPers">VESTIÁRIO</button><button class="btn alt yo" id="lbBack">SAIR DA SALA</button></div></div>
     <div class="lbMain">
       <div class="lbLeft">
         <div class="lbMapBox"><small id="lbCamp">HELL DE JANEIRO</small><b class="yo" id="lbMap">ADEGA</b><p id="lbLore"></p></div>
@@ -2839,7 +2852,7 @@ body:not(.playing) #hiObj,body:not(.playing) #hiRadio{display:none}
       <div class="lbSide">
         <div class="fdSec">CHAMAR AMIGO</div><div id="lbFriends" class="lbFriends"></div>
         <div class="fdSec">ENTRAR COM CÓDIGO</div><div class="fdAdd"><input id="lbIn" type="text" maxlength="5" autocomplete="off" spellcheck="false" placeholder="CÓDIGO" aria-label="Código da sala"><button class="btn yo" id="lbJoin">ENTRAR</button></div>
-        <p class="lbNote">Qualquer jogador com conta entra pelo código. Convite pelo nome é só para amigos.</p>
+        <p class="lbNote">Qualquer jogador com conta entra pelo link ou pelo código. Convite pelo nome é só para amigos.</p>
       </div>
     </div>
   </div>
@@ -3300,7 +3313,7 @@ for (const [k, L] of Object.entries({"Idle":[[0,-1,56,80,63,80],[0,-1,56,80,63,8
 const GUNSPR = { "pistol": { "grip": [3, 5], "fore": null, "muz": [20, 2], "w": 21, "h": 9, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAJCAYAAADdA2d2AAAAyElEQVR42mNkIAG4O/j+33lgM6O7g+9/XGp2HtjMyIiuQU/N5L+klCRc0fNnz7FqlpSSZHj+7DkG/eTFIwZGZIV6aib/P3x6z6CpoQUXu37jGoaBAnyCOH2DYqiemsl/BgYGhg+f3mNounTrDIrlQnxiOL3/7tMriNoj8YH/57la/peTUP6vp2byH6YJZhGpgAmZ06ArxnDp1hlGGQk5Bj01k//oLiQWMB6JD/x/69kLBgYGBoak3cfJMgSvS6kFmKjtSgYGBgYA27BOuiBIn/AAAAAASUVORK5CYII=" }, "glock": { "grip": [2, 5], "fore": null, "muz": [12, 1], "w": 13, "h": 9, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAJCAYAAADpeqZqAAAAqklEQVR42mNgIAG4O/j+Z2BgYGBEFth5YDOjnprJf0kpSbjC58+eY2hmROboqZn8//DpPYOmhhZc7PqNaygaHr24y8iIrIGBgYHhw6f3DAJ8gigKL906g2I4EwMDA8OR+MD/BfKscA1PXjyCK0TXANcEAw26YgyXbp1hlJGQY9BTM/mPTQMDAwMD45H4wP+3nr1gYGBgYEjafZyRmFBkYiADMJFqCwMDAwMAibw8KUia5nAAAAAASUVORK5CYII=" }, "usp": { "grip": [3, 5], "fore": null, "muz": [21, 2], "w": 22, "h": 10, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAKCAYAAACwoK7bAAAAuElEQVR42mNkgILIoLj/y9ctYmQgAGDq3B18/+NSs/PAZka4QXpqJv8lpSThkqfPnWRgYGBgcHfxYHj37j1c/Pmz5wySUpJ46ScvHjEwMjAwMLg7+P5HVyAkJMjAwMDAcPXKNRTXwNTgA3CD9dRM/jOQAC7dOsMoxCeGU8+7T68QQQFzNTaXXbp1hpGBRMCE7k2YV3Ye2MxIrqEMDAyoYYzNywxkAhZqGoYSFLhcS7HBtHAtAwMDAwBkcF+UYgyYJgAAAABJRU5ErkJggg==" }, "fiveseven": { "grip": [2, 5], "fore": null, "muz": [14, 4], "w": 15, "h": 10, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAKCAYAAABrGwT5AAAAxUlEQVR42p2PsQ7BUBiFv9t4idsH6IB06mggqVyLxWbxeh7AJAYGJEIMgsEo0tt0qMRgvRaXVjQpZ7k3/39OvvPDU/3ewFBCWZ+wH98LjHTly7TergBQYYc0vb7mOtJIVzKejUQFQDW7Rkc6t1RhB4DD/pgjS1divcJSi2rW6tWv8zjROAC700ZkK1uCJS+WC4DcOzT3982q2TW29iU+k94S4XuB2Z02AqDVaOfaTecTIT5vzsoGi1T5NZCVU0QtFf6XCvAAdGJVUhwgCn0AAAAASUVORK5CYII=" }, "deagle": { "grip": [3, 5], "fore": null, "muz": [13, 2], "w": 14, "h": 10, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAKCAYAAACE2W/HAAAAm0lEQVR42pWSoQ7CMBCGvxI0ATc1s2QCyNQUe4u6mr7tUCiyTZBgUHNb9gKH4ZpiRvnUXXt/+v/NwYeqrIUEdM4AOOsFoO8GTucjfTcwLxMAzaUJIr0HMM560YP22pLKFmBepi/RfncItb4c8xqfJvh21kueFVKVteRZIb9yGy3inMr9cTOrVuPwa8Mxm7jRH/tbGNtMFqoodRHe8PU/lGbM/vQAAAAASUVORK5CYII=" }, "smg": { "grip": [6, 7], "fore": null, "muz": [18, 3], "w": 19, "h": 14, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAOCAYAAADNGCeJAAAAsklEQVR42rWSMRKEIAxFP46HoKKhAU5BR8Vpt9rOU6iNjZW3yFZhMqwizuz+KkzCS34AAGC0JfxAAwB4F76AKebLBilmOhtg5MC7AADE8bLOpxNzTjryLuA9vZRKMdOyzgzrEtczlO8qoy3JREtXdWUyOeoTMXQ/NlV2Jg7dL8qNJQgAVF1YL50vGG1pP7bipAaVr1F3rS0z6G4dw50lCbrT2Er2Qron+yus9R+br/nU5gcZ7lZS6HsVBAAAAABJRU5ErkJggg==" }, "uzi": { "grip": [3, 5], "fore": null, "muz": [17, 2], "w": 18, "h": 12, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAMCAYAAABvEu28AAAA4ElEQVR42r2RIQ7CQBBF3xK4AQndGlxlVQ0OQ1AIFLIKj+AGXIATcAkUDoFpQtIEicN0CwKBhWQxTNMSWhoEX21md9/8mQ8vhZOpHfZHlpoKJ9PCW+V7gdWuxuk4pOcUAKfjlALSc4pJDNrVAGy2awWghJ6HyFkkNZOYrCagzBGAuJJO+Q9V0q7OHDWlYBLDrNtiHkVcb5fCyPmxRJvtWh2Ob44AVoOeBVie7oVOEoAA4zjmcNyrUpu7cGwF9km+F1jfC0rvG3Xjfl/uz6BvATTlsDg9gHalo7ppVupvO3oC9u5daLQHOVwAAAAASUVORK5CYII=" }, "p90": { "grip": [7, 6], "fore": [17, 6], "muz": [24, 4], "w": 25, "h": 10, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAKCAYAAABBq/VWAAABB0lEQVR42qWTsW6DMBCGP1fZEAydcjB1KBkqMbFlyZalGfsIfao+Ql8lU6QOMQMTITOI2R3aQ4Y4lSpu8h3n//uxz4YFsd8dnK7bSzvWT/Zo/D6zBKDCKvqU5S6OEvqho27sqP3gu1kCAKgbaySVmz81+93B2epMHCX4Df4xvL+9sJYMgGvb8PH5BYCkwuv2kbVkk7ofksoUAtAP3bjWphA4FH5ve2mRVLDVGVPkpQsJ3xPS6IdukutdzPO6sWY13+jDQmL58+bHCLdG4iiZ3FGRlw5gJanQVx0nezRa9AH+lPwKubmBurGmyEs3H13NgyM8h2mz1vU41UQI8K93cg/of/sLAPAN/a6ay54tzFkAAAAASUVORK5CYII=" }, "shotgun": { "grip": [4, 5], "fore": [17, 5], "muz": [26, 2], "w": 27, "h": 11, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAALCAYAAACOAvbOAAABFklEQVR42mNgQAKK0mr/GagMIoPi4GYyIgu+e/ee4dv3r3CFXJzcDEJCgnD+u3fv4WxkcWSArAYZ7DywmZEFXREXJzdRmnGJ4wKK0mr/GZGDT01VneHW7ZsoitRU1eHsW7dvYlVDCMD0MCIHITaALRhv3b7JkCDOxCArLMjw+O17vHTztbcM95/eYmRgYGBgYWBgYFi+bhEjAwMDg7uD73+Yqy3MLbAG184DmyHxLK5BVGKCWYSSQBgYGBgajRAG7GGVYrh6/QrDu0+vGG3Nnf4fPrmPkdKUyYJskawwJMgev33PcPjkPkZbc6f/DAwMVLEI7jN0i+rP3WBkoAFgopdFDAwMDEz1524wPn77nuHx2/cMtAYA4ECEXaZkkl8AAAAASUVORK5CYII=" }, "spas": { "grip": [6, 5], "fore": [17, 6], "muz": [29, 2], "w": 30, "h": 11, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAALCAYAAABoKz2KAAAA7ElEQVR42mNgoDOIDIr7z8DAwMCETZBWwN3B9/+7d+8ZGBgYGBjRJZ4/e84gKSXJICQkiKHx3bv3DDB5YgA2tTAxuMV6aib/sSlCB5JSkhji6GLI5uAygwVdM0wTus9hQfT82XOG1FBthkdPXjDIyUhAaSGGR09+ofEh8luOQszfeWAz3JOXbjEgLIa5TEhIkOHqlWtwMXQXX7p1hpGBQZvotIBsITJACWoY+8mLRwzvPr1i1FMz+Q+xCBOUxrsTtLx74U5GXHKM6JZi+o42gBHdUlpahgyYkFMgvSxlYGBgYNp5YDMjsfmSmgAAxKR1gzcJF1UAAAAASUVORK5CYII=" }, "rifle": { "grip": [10, 6], "fore": [26, 4], "muz": [39, 2], "w": 40, "h": 11, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAALCAYAAAANxs/1AAABr0lEQVR42rVTsUoDQRB9K6aKEUKK3J4EschGFFLINQELC4OVhZWVCIKNlT8gIvkBeyEgVhZiYSVaqAhpgoGAYi6FSPDuAgZBTWWxFjLLeubuTNDX7DI78+bxZhaIQF5YcmFuUeaFJf1xPRaUgwEwMSZUHVtdXpde28PpxQnzJ9KbkTbgtT24jhtJ/tZ9xcH8dN+iZvePGfUEgP3DPQYA7Hp1SW5UWoHNEvFRdfZ6AwBuchhpA1fXlxDZHJZjzxCmAdvxQk8A6r5yfguRzSl+13HBTQ5WLhbk2lmF5YUl63aV6WPhJv9RAABG2lBx3VluctjNBramUn07WLrrQGRzsJsNZQoADNPMN8djKHWFfOu+4uHJZgBQt7/vEQlxHVcR+J2lZoPi4clmeWFJ0sDKxYIkUgqGLa1fFAntBXJEv+sxXVQQBysXCzJMHGFnZlKJPHofATmtrwY3OVzHRd2uMn/d9s09G8TRod3Hj0hxAJBJJZFJJfE1+ipLxEdB4ihH382/wnDYiAi0Bq3Oi3JCF6Z/mL/GUJR7vcQF4V8c/E1Sq/PyK7JarfYjNujuET4BcSjv4xZy2aMAAAAASUVORK5CYII=" }, "m4": { "grip": [16, 8], "fore": [29, 6], "muz": [45, 4], "w": 46, "h": 14, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAOCAYAAABQFS4BAAABsklEQVR42s2VPU8CQRCG3zXUBKw4TGhIiIKhopLGShttSCxosLLUH6CxMv4BtbOShsKERhutbI7KyshHTGguwG4s7gh/YG3cc2/ZuwNOom9zm/24eWZmZweIoGqlxvFHWokC3X7vLAWqmCuFBoRE/fF44qC8VXbXzJYJi/WJyEajWZ/Lxu72PgeAp5cHEgqupty2HXdMRxRvH69EF2kjbaDb62BjPe/ZL8tIG+7c+clOIPTF1fPUWZkhk8pyi/UJAJBqpcbNlolEPOlrcDxxkIgnPXPyWGdIjGXtlVfxaNq+X1k6OyJQiXjSC64apiPqQqvS7RVOCqnOHh0UAiN+e9+estHteetIRDym8xKAe8BifWIxr4FMKsv9zgU5aQ1YILjqNB1RF1RVTNxnNWp+B368znIZcsAs2JNPUsyVuMjSeOJ4YLo9b9R0EvfYYiGvijCkS0eYrs8OuZpiuZB1z5q8HkWxeUBVpYy177sLHF/eER2kgNcVc6QGtGgE7m9OOQAwOtRC+xXxLM1laZ1zVmjRSAqb+V+HXwic0SEYHc68v9Gse+DVmvr3qlZqXH1KF9UXobgWi0LLDW0AAAAASUVORK5CYII=" }, "aug": { "grip": [28, 10], "fore": [40, 10], "muz": [48, 9], "w": 49, "h": 19, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADEAAAATCAYAAAA5+OUhAAACbUlEQVR42s1XPU/bUBQ9D0WMlp0udho5Q6IMpfLStFILA5snlkooYumCunVl4Qd0ycqaoSNiZMrGAK3UpotFAUVkwAqxhYRteWR5HaLnPH8Fx3bUXil68fP7uPecc+9NgBXZydEh1bd36MnRIcWKjZTlMAD8/PUb796+SV3Hv9/98jW4W9/eoYOz09y+VMoIwrbuAQDG3TrU+n3qurT31tQqdH8pQZgTGwCgNebPxt06tMZTMKp1GVrjab623aFKTQkCUOUmNe0x+WdyYqa1OxQA9PcvcDy4Dea7eguDH4/wfDeYEwUptt/zXeQNpBTb+/iJqnKTFgUhzxmEd+LP5dVSaLA9SabUlJjmjdGQRPcDgOO4uL65gihI8HwXB/tbkJWXiefyBSEWBJPCIvN8NyQD5mi1OptzHBfVqgTHcTMnrue76OotqHUZ5sR+djwe3AYgs6pWYYhcfL+AKEgxtPggTXtMTHteFhl6SU5e34QZEgUJLJH58fPuRpDsWexgfwu9PigDR2t36JrW7oQkkaZJYzQkPFvW1Iqxwkto88Nm6MMzFg2U9Y6sI8+iMRoSwiPKWFgkLSYpNvJl8jmLrmX6z2O9/nkAYiWKDo98al+w56Pnz5gTBQkT20RdVgPW+DOSgBEFCb3+Obp6a/nexEk71OxUuUkX5UWSMTQ834XjPxDHf0A0AF6CG69fBYlvTS2Y9pj0vo2LdWx2ILvUtJer63wwojB7TgqA5QtfuZSaAmNUvEdVGDV5u3MW+QHA4OyUFG2GabZW5Ndj1gDCbEmx74WDWLXjaV38v/s/kUeGfPfPA0gpTOS1VbDxF/LQXFtOfA2gAAAAAElFTkSuQmCC" }, "scar": { "grip": [8, 9], "fore": [29, 10], "muz": [48, 4], "w": 49, "h": 13, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADEAAAANCAYAAAAAJIbKAAAB3klEQVR42sVVIUzDQBR9RxpM05qZlS1LJiiCZGpmDkUVEg0GxxAkmBHkMEswzIFgejhUEwRuCQxTgthNLCzrrmZmy3QRcKW9XUcZI7ykSe/+v5/3/r//D1gABbPo/2T/r0Ga9Yq/e3hOkjjnM6avqfpcn8l0DE3V4dB2JObl6Z4PAOVqg/yJiMenZ9itEYw1A2zIYp2NNSPWRrsdmOsbwZoNGc6OthcidX37AvvhTirW2trx2ZBFkkSa9YrvMRf9gRcIod1OcIhnPixwMh3P2MX94/3Swpm9ar7GJo1zCNsUj7lIG5nP5ShCjJPiArjAcMYjlcJX4P7AAwDc3vegqTqsUirxP+cw71bQbifgSfhd7Q88OG+r0gPhCnzXE+GqLFqNi5sWNFXHZDpGz6VE7EsAkX0lbWTAe+KnEMsdFttzKekP8pFplcumA4IAYJVSsFsjWKVUJI5I/Dub4jF3JoMyaKo+E2AyNf2wnZPno7bWsMm8UcztDv3ddFL4veUq42a9ODJl/kmv2sHuJj7GbXspI1YRS+TQNjnZsyJC4jIq64OCWfRlgkXwxl8GVmSPT61hk1w2Df6JomQvtEPbpOdSkkTAsrGSxEkmRBSAf4QSZyhXGySuAr8Ff8yWhXceY/95vbpHSAAAAABJRU5ErkJggg==" }, "awp": { "grip": [17, 9], "fore": [38, 8], "muz": [73, 6], "w": 74, "h": 15, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAAAPCAYAAABDRVmuAAAB40lEQVR42tVXIW/CQBT+LiHIpqymJQsTLDUkVZg63CkkmaxCTqLQU0gkmUAuyKm6iSUYFAmGgIAQWkMg/IGbINeVo6Wlha18pm3uvXd3r9/77h2QAIZeZbgx/mKOS0CSOtJanTlrB1pRg/31ScJs+LuzdjCejkjamP+F3DWCtCzKSo9qhNUDgEooS5YrF+MFMovUiXLWDownBcuVCwCwhxtQU4n0i2t396C1OjP0KhO1JK62BNnxeFnTp1QaJeqKH+PpiBh6lWlFDeKYfzwo3jkdK6llz2fpzkmStSapGK2opUtUt20l/vO8VL0kRGrcwSeOXbgG5r2NX/okfLO9wQTNRuXsZL3BBAA8u95gAmoqmdYbe7iJZHHs0mtZlNnDDXb7LV7o89kJOZqNykmi/DbUVPBhz7xvWSoEJlOMe1QqvpjUVDBe5L1y4GNRLcdVNarbtljn/dure0OvMnEBJbXMRF1oWZTdkgGZaw9EvRBPot1+Gyienb5NOBs5g5bunPgTfU7HXt/6BHeC3K+QziCyKYhZYQzgSQpKhv+0SnNqZYJRslSALB3ErqSWmSwVYl85OOO4WIp+slQ4PYXc++obvc58t98e/e2ojYT1T2G9kdjDaMU6y9p97iYNZ9rm797wA5CbLMSEhJB5AAAAAElFTkSuQmCC" }, "m249": { "grip": [27, 11], "fore": [42, 9], "muz": [67, 6], "w": 68, "h": 20, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAAUCAYAAAA0nZtFAAAB50lEQVR42t1XMU8CMRR+NedEuMDGYZQYkwswMLGwsRgmBn+Bu5M/xcnRP+Hk5mDiwsSgpokhamhvgxxhcqhTL73acse11YOXkCt3bd973/ve6yuCksjT5QXb9B2TCG4+vmGKJ8ilHR6USDCJMuf0wj5zDYqxjIZj1gv7rBf2WdE97s4HLM+Tg1JEh4l9W4MxGo6Tn/zdtk6XgCBu8MPjPSod2gAwxZPERkpo8k4VGD5W+cJTLSvlPK6IOxg0g0xwbEX99e0l9b/T7iZOi47wd0EzSNkqirgub51RkQGNhmMmG8GVq0Q0bhuRdajW8zm3g2NjsK+evzJtlH2hhOpPGRVIus10c5fxQrt+GS9+MYLvhUkEYbNh9Mzjg8pXT85XmXKqsUhZSqg2EnlYJEbHRf3JShlKaGqeNmVsyqb0kOdRQuG6dWiss2gT5xVFVyzCOpZwp+W0UIFECYUkWq0Bc80O7bErOrftJnnYJdaYTfWGfyviiHgsm3axyEZLfHoUJhGtVnxYrWOYzbHyzD9pnCmj/xm9Gzliq6U/MKUYAMBsjlG14kO14ieg6KTT7kLNr0PNr6fGLuqUESA2ZbWOd+MS5uq2Kx7DuwiCVYbsExjOUuY/xFYvhfaBIVk33T+tIWVIE5ud9g+hd1mTUupN5AAAAABJRU5ErkJggg==" }, "m60": { "grip": [15, 9], "fore": [40, 7], "muz": [65, 6], "w": 66, "h": 19, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAAATCAYAAAAkhtu6AAACGUlEQVR42t1YvWrDMBA+Fb9DLJN2KWQMGAJdvTmL12bMlD5HH6FzOnXsVsjSbJlLITRDEgJeTIndqaV7UaczV0WWZTlOQg8CRkj38913d1IYNChhEAmTfek2hcXmlcERhTUJQrpNS/dxj9cGIwwiMZ1NjgpkoWPdTk+YsCIMIoF78EwVGQ5GwpR5jTNiOBiJ7CP7s+a2XAAAoOvPN+/QH7cBAODp+gWu7s6BexzSbZozA8U0wwhCXUaw4WCkRfPh8Z7pAMBgTctA3le0ZiJuy82BrlJamDgKniNnzbT+KAswo8gCFAQIg1UxQhW8CaiqfWEQCdkHOT56ptvpCbTrzOfznczI30g/akQGocio7/v5Wn/czvXKIFAHUZ8KWB0jypKqE4c6SgOizmGwOiPUKdl5t+VqGaHqEXWCoiwEgJ2S4R4XuL7YkGYpNztZUdnYo2CqHNLpLLOjs63qEVjKVUfqHyB0AKgaEd4VioCQa/Lt9qdwavi+bwwElrNJYzUFg9HGodpQ1onpDF+tl5BkMUNd9GyZ/ip3ARocnpOnRrfTE1UuaI5N8Kqsf31/QpLF7MK9FCodKtZQttjeA6azCVMFXTUGx/YgLQ0EQcUEk7FXV7jHAZuerTj7fEuYgmnTIJsWayBW62X+nWRxKQBFl5pTkTPbg0kWM/xVaXB0pB776f3vxObVerD/Iw755K87eWr1iFORffWbX4OAuAjczCwrAAAAAElFTkSuQmCC" }, "barrett": { "grip": [14, 8], "fore": [36, 7], "muz": [73, 6], "w": 74, "h": 16, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAAAQCAYAAACxxengAAABmklEQVR42t1XsW6EMAx1qs4ItnJDl0ro7gYmPqBbp35tp279ACYGQEgsDIQNxA+kSx2ZkMBBDim9J6FISUjiF/vZYbATcZSIYezhcr7C988XU8c/3j8FbzlkVcpon2k93Rouwepwry9v0nDfCyZjw9hr//G9AIaxn7VNVz8uUehV94DrRD3Z/IwkNV3N8KPedTlfJQGuE7GG5z3h1nQ1i6NEAIDUIOync4sy3+U1cZSIrErlHrgP9h9BRBwlIjyFRv1kVJTXhFUVY95yCE8h8JbP5uKmOMd18JYD8lCU+ayVRPleII1WDVsiwuQ9lHgdsbpWBzzs0lnuhSW9nRC1F2hkUeZW69yCW0JPDVnbxNR0NZtoDd1gL1m6G9ddhHoonX5hLbbF4MPKA+pRtKXZSy0aMZ6pqJsIsTXySAG3ynq0+PO9dQ/LqpRh4anTJdcr7puJoiFgSt80dWIo+F4wIfLv1sV/KiI3EYWhpnNvqltUe0zkYthhCDYdPAzYFq2glfhaxkGybPXFFY1yHjaZ2Jm33tHAl4ALZP0Cwf85MBaE9XQAAAAASUVORK5CYII=" }, "rocket": { "grip": [19, 6], "fore": [12, 5], "muz": [50, 3], "w": 51, "h": 11, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAALCAYAAADSiLXqAAABgUlEQVR42t2VT0sCQRjGnwlv4VostM4SXoSpPCxIe+kWQQRBJ4W+QX2FLhXppU/RJ3CvHf0EgWCgIXixcN3I/BOep4PMtK1jrq1R9LvMzMs7M88z8+4sEIFUMs3xhyAHu0fcbbuoNu7IPBNvjw/5WeUZ1KRw2y4AzL2GiqCei/O9iQOr1Z6QyawDAArFstwzJjpXWcadkYbr7FqoTTuvPfSHPVCTypjFbO4fh0EcBDUp6g81Gc/nmDTheQMYRkK2/vjpyTY3jAQKxTKRZpyRJkWGZUVbnSpO0B/2JvL8MWE+OA8AdD0OzxtI4apW9PM5xqWZ3PIQzkjD40s3tBlqbnwSqDIbFB3sq0wIut036Hr8Sw0ip+Q0SEwsdllpEACohjRys7/D6/cfZdHqNMmkGZsLk6JtdZrEYjaf9n1tbWY4AJScsR5/uQVN+PMiYzGbW8zmYXL8L9+sOd8lFnUBVXmpRI9LbjxexKu3cFLJNJ/1rwneyk8S6WZU38lvsoR/xDtFPLQJyZXm3gAAAABJRU5ErkJggg==" } };
 const ART = { logo: "media/a/3e8fa60e1bf0.webp" }; // cartão de compartilhar
 "use strict";
-const QZ_VERSION='30.31';
+const QZ_VERSION='30.34';
 const QZ_NOTE="Terminou o capítulo, é só tocar em CONTINUAR A HISTÓRIA. E o modo história agora rende mais XP e mais XP do passe.";
 // Modo de teste: ligado e desligado pelo código em Ajustes › Resgatar código, só nesta sessão (some ao recarregar).
 // REGRA: com o modo ligado nada é salvo (local ou nuvem) e nada conta para ranking, missões ou passe.
@@ -16941,6 +16954,15 @@ const ONL = (function () {
     if (code.length < 5) { lobbyMsg("O código tem 5 letras."); return; }
     NET.rpc("lobby_join", { p_code: code }).then((r) => { SFX.swap && SFX.swap(); enter(r); }, (e) => lobbyMsg(err(e)));
   }
+  // convite por link: se a sala não existe mais, volta para o menu e diz o motivo
+  function joinLink(code) {
+    UI.show("lobbyScr");
+    lobbyMsg("Entrando na sala " + code + "...");
+    return NET.rpc("lobby_join", { p_code: code }).then((r) => { lobbyMsg(""); SFX.swap && SFX.swap(); enter(r); }, (e) => {
+      UI.show("title");
+      toastMenu(e && e.message === "SALA_NAO_ENCONTRADA" ? "Essa sala já fechou. Peça um link novo para o seu amigo." : err(e));
+    });
+  }
   function leave() {
     if (st.id) NET.rpc("lobby_leave", { p_lobby: st.id }).catch(() => {});
     send(-1, { k: "E", d: [["bye"]] });
@@ -18130,7 +18152,7 @@ const ONL = (function () {
   return {
     SAY, st, live, guest, host, isHost, create, join, leave, invite, setReady, setMap, start, say, paint, banner,
     kickOut, rttOf, hazTick, vestiario, trocou, lkDeNovo, puppets, tickRemote, zNew, zTick, hitOut, killOut, hurtRemote, revOut, barFix, round, cleared, paused, skipOk, anyUp, keepWatching, camP,
-    over, quit, backToLobby, guestRounds, tick, begin, drawSays, lobbyMsg,
+    over, quit, backToLobby, guestRounds, tick, begin, drawSays, lobbyMsg, joinLink, toastMenu,
     petSend: (d) => { if (live()) send(-1, { k: "pet", d }, true); },
     itemOk, itemNew, takeOk, powNew, powTake, bossExtra,
     grSend: (d) => { if (live()) send(-1, { k: "gr", d }); },
@@ -22588,6 +22610,7 @@ const NET = (() => {
     URL, KEY,
     token: () => fresh().then((v) => v.at),
     login() {
+      if (VISITA.preso()) return;
       location.href = URL + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     },
     logout() {
@@ -25317,20 +25340,96 @@ const ACCT_ERR = {
   REDE: "Sem conexão com o servidor. Tenta de novo daqui a pouco."
 };
 const acctErr = (e) => /friend|PGRST202|Could not find the function/i.test(e && (e.code || "") + " " + (e.message || "")) && !/[A-Z_]{6,}/.test(e && e.message || "") ? "A área de amigos está sendo ligada no servidor. Tenta de novo daqui a pouco." : ACCT_ERR[e && e.message] || ACCT_ERR[(e && e.message || "").replace(/^.*?([A-Z_]{6,}).*$/, "$1")] || "Deu ruim: " + (e && e.message || "erro");
+// v30.33: a porta de entrada do jogo. Jogar sem conta (visita), convite de sala por link (?sala=CÓDIGO)
+// e o aviso para quem abriu o jogo dentro de outro aplicativo, onde o Google não deixa entrar.
+const VISITA = (() => {
+  const LV = "qz_visita", LS = "qz_sala", VALE = 30 * 60e3; // o convite vale 30 minutos neste aparelho
+  const le = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const poe = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  let visita = le(LV) === "1";
+  // o código sai do endereço e fica guardado: a ida ao Google e a criação do personagem não podem perder o convite
+  try {
+    const q = new URLSearchParams(location.search), c = (q.get("sala") || "").trim().toUpperCase();
+    if (q.has("sala")) {
+      if (/^[A-Z0-9]{5}$/.test(c)) poe(LS, JSON.stringify({ c, t: Date.now() }));
+      q.delete("sala");
+      const r = q.toString();
+      history.replaceState(null, "", location.pathname + (r ? "?" + r : "") + location.hash);
+    }
+  } catch (e) {}
+  function sala() {
+    try {
+      const v = JSON.parse(le(LS) || "null");
+      if (v && /^[A-Z0-9]{5}$/.test(v.c) && Date.now() - v.t < VALE && Date.now() >= v.t) return v.c;
+    } catch (e) {}
+    return "";
+  }
+  /** navegador de dentro do Instagram, TikTok, Facebook e parecidos: o Google recusa o login ali */
+  const embutido = () => !window.qzDesktop && /Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|trill_|Snapchat|Pinterest\/|LinkedInApp|; wv\)/i.test(navigator.userAgent);
+  const base = () => location.origin + location.pathname.replace(/index\.html$/, "");
+  const link = (c) => base() + (c ? "?sala=" + c : "");
+  function copia(t, ok, nao) {
+    try { navigator.clipboard.writeText(t).then(ok, nao); } catch (e) { nao(); }
+  }
+  /** chamado antes de ir para o Google. true = não adianta ir, e a tela já explica o que fazer */
+  function preso() {
+    if (!embutido()) return false;
+    const L = link(sala()), B = $("loginFora"), and = /Android/i.test(navigator.userAgent);
+    acctLoginScreen("O Google não deixa entrar por dentro deste aplicativo. Abra o jogo no " + (and ? "Chrome" : "Safari") + " e entre por lá.");
+    $("bLogin").classList.add("hidden");
+    B.innerHTML = "";
+    const bt = (t, f, alt) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn yo" + (alt ? " alt" : ""); b.textContent = t; b.onclick = f; B.append(b); };
+    if (and) bt("ABRIR NO CHROME", () => { location.href = "intent://" + L.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end"; });
+    bt("COPIAR LINK", () => copia(L, () => { $("loginMsg").textContent = "Link copiado. Cole no " + (and ? "Chrome" : "Safari") + "."; }, () => { $("loginMsg").textContent = "Copie este endereço: " + L; }), and);
+    B.classList.remove("hidden");
+    return true;
+  }
+  /** entra na sala do convite, quando já há conta, personagem e a pessoa passou da entrada */
+  function entra() {
+    if (!sala() || !NET.logged || NET.st.offline || !SAVE.d.created) return;
+    if (document.readyState !== "complete" || document.getElementById("qmEntry") || $("title").classList.contains("hidden")) { clearTimeout(entra.t); entra.t = setTimeout(entra, 150); return; }
+    const c = sala();
+    poe(LS, null);
+    if (S.mode === "menu" && !ONL.inLobby()) ONL.joinLink(c);
+  }
+  const convite = (c) => "Bora segurar a quebrada comigo no Quebrada Z? É de graça e abre no navegador. Entra na minha sala: " + link(c);
+  function convida(c) {
+    if (!c) return;
+    const zap = () => window.open("https://wa.me/?text=" + encodeURIComponent(convite(c)), "_blank", "noopener");
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: "Quebrada Z", text: convite(c) }).catch((e) => { if (!e || e.name !== "AbortError") zap(); });
+    else zap();
+  }
+  return {
+    get visita() { return visita; },
+    set visita(v) { visita = !!v; poe(LV, v ? "1" : null); },
+    sala, preso, entra, convida, copia, link, embutido,
+    /** a tela de entrar aberta por quem já está jogando sem conta */
+    pede(t) { acctLoginScreen(t + " O que você já jogou aqui vai junto, se a conta for nova."); }
+  };
+})();
 function acctUI() {
   const n = (NET.st.name || "VOCÊ").toUpperCase();
   $("tName").textContent = n;
   $("pfName").textContent = n;
   $("bRank").classList.toggle("hidden", !NET.logged);
   $("bFriends").classList.toggle("hidden", !NET.logged);
-  $("bOnline").classList.toggle("hidden", !NET.logged);
+  $("bOnline").classList.remove("hidden"); // sem conta ele aparece e pede para entrar
+  $("bEntrar").classList.toggle("hidden", NET.logged);
   if (NET.logged) setTimeout(() => FRIENDS.badge(), 0);
   $("pfAcct").classList.toggle("hidden", !NET.logged || !NET.st.profile);
 }
 function acctLoginScreen(msg, offline) {
   $("loginMsg").textContent = msg || "";
+  // quem nunca teve conta neste aparelho vê primeiro o botão de jogar; quem já teve, ou foi chamado para uma sala, o de entrar
+  const O = $("bOffline"), sem = !offline && !VISITA.visita && !SAVE.d.owner && !VISITA.sala();
   $("bLogin").classList.remove("hidden");
-  $("bOffline").classList.toggle("hidden", !offline);
+  $("bLogin").classList.toggle("alt", sem);
+  $("loginFora").classList.add("hidden");
+  $("loginTx").classList.toggle("hidden", !!msg); // com recado, só o recado: cabe em tela baixa
+  O.classList.remove("hidden");
+  O.classList.toggle("alt", !sem);
+  O.textContent = offline ? "JOGAR OFFLINE" : VISITA.visita ? "CONTINUAR SEM CONTA" : "JOGAR SEM CONTA";
+  O.parentNode.classList.toggle("sem", sem);
   UI.show("login");
 }
 // progresso deste aparelho que ainda não é de nenhuma conta?
@@ -25358,10 +25457,12 @@ function acctSync() {
     let imported = null;
     if (remote && d.owner === uid) SAVE.adopt(acctMerge(d, remote, r.ts));
     else if (remote) {
+      if (VISITA.visita && !d.owner && (d.matches | 0) > 0) setTimeout(() => ONL.toastMenu("Sua conta já tinha progresso, então vale o dela."), 1500);
       SAVE.backup();
       SAVE.adopt(remote);
     } else if (d.owner !== uid && acctLocalProgress(d) && !(r && r.imported_local)) {
-      imported = window.confirm("Achamos progresso salvo neste aparelho (nível " + (d.level || 1) + ", " + (d.matches || 0) + " partidas). Levar para a sua conta? Isso só é perguntado uma vez.");
+      // quem jogou sem conta já leu, na tela de entrar, que o progresso vai junto
+      imported = VISITA.visita && !d.owner || window.confirm("Achamos progresso salvo neste aparelho (nível " + (d.level || 1) + ", " + (d.matches || 0) + " partidas). Levar para a sua conta? Isso só é perguntado uma vez.");
       if (!imported) {
         SAVE.backup();
         SAVE.reset();
@@ -25371,6 +25472,7 @@ function acctSync() {
       SAVE.reset();
     }
     SAVE.d.owner = uid;
+    VISITA.visita = 0;
     SAVE.link();
     SAVE.save();
     return NET.putSave(SAVE.d, SAVE.d.ts, imported == null ? void 0 : true).catch(() => {
@@ -25406,10 +25508,11 @@ function acctHome() {
   ECO.refresh();
   acctUI();
   UI.show("title");
+  VISITA.entra();
   if (!SAVE.d.created) {
     UI.show("creator"); // por baixo da criação: assim nenhum aviso do menu aparece antes da hora
     // a página fica clicável antes de os arquivos de noir/ chegarem: espera a criação existir
-    const cria = () => { if (window.PROVADOR) PROVADOR.cria(() => UI.show("title")); else setTimeout(cria, 60); };
+    const cria = () => { if (window.PROVADOR) PROVADOR.cria(() => { UI.show("title"); VISITA.entra(); }); else setTimeout(cria, 60); };
     cria();
   }
 }
@@ -25420,9 +25523,14 @@ function acctBoot() {
     NET.st.err = "";
     return acctLoginScreen("Não deu para entrar: " + m);
   }
-  if (!NET.logged) return acctLoginScreen("");
+  if (!NET.logged) {
+    const c = VISITA.sala();
+    if (c) return acctLoginScreen("Chamaram você para a sala " + c + ". Entre com o Google e você cai direto nela.");
+    return VISITA.visita ? acctHome() : acctLoginScreen("");
+  }
   acctLoginScreen("Conectando...");
   $("bLogin").classList.add("hidden");
+  $("bOffline").classList.add("hidden");
   NET.me().then((p) => {
     if (!p) throw new Error("SEM_LOGIN");
     if (!p.name) return acctName("first");
@@ -25451,7 +25559,9 @@ $("bLogin").onclick = () => {
   $("loginMsg").textContent = "Abrindo o Google...";
   NET.login();
 };
+$("bEntrar").onclick = () => { try { SFX.swap(); } catch (e) {} VISITA.pede("Com a conta você joga online, entra no ranking e não perde o progresso se trocar de aparelho."); };
 $("bOffline").onclick = () => {
+  if (!NET.logged) VISITA.visita = 1;
   SAVE.unlink();
   acctHome();
 };
@@ -25480,6 +25590,7 @@ $("bLogout").onclick = () => {
   if (!window.confirm("Sair da conta neste aparelho?")) return;
   SAVE.save();
   SAVE.unlink();
+  VISITA.visita = 0;
   NET.logout();
   acctUI();
   acctLoginScreen("Você saiu da conta.");
@@ -25706,7 +25817,13 @@ const ECO = {
     }
   },
   // pacotes de Z-Coin: checkout integrado da InfinitePay (cartão ou Pix), crédito automático no servidor.
-  // O preço que vale é o da tabela zc_packs; o daqui é só o que aparece na tela.
+  // O preço que vale é o da tabela zc_packs, e a tela mostra ele (puxaPacotes). A lista daqui só aparece se o servidor não responder.
+  puxaPacotes() {
+    return NET.rpc("zc_packs_list", {}).then((a) => {
+      if (!Array.isArray(a) || !a.length || !a.every((p) => p && p.id && p.zcoin > 0 && p.price_cents > 0)) return;
+      this.packs = a.map((p) => ({ id: p.id, n: p.name, z: p.zcoin, b: p.bonus | 0, p: "R$ " + (p.price_cents / 100).toFixed(2).replace(".", ",") }));
+    }).catch(() => {});
+  },
   packs: [{ id: "punhado", n: "Punhado", z: 300, b: 0, p: "R$ 4,90" }, { id: "saco", n: "Saco", z: 600, b: 100, p: "R$ 20,00" }, { id: "mochila", n: "Mochila de dinheiro", z: 900, b: 150, p: "R$ 35,00" }, { id: "cofre", n: "Cofre", z: 1200, b: 200, p: "R$ 65,00" }],
   payOn: true,
   // a venda por link externo não pode aparecer no app Android da Play Store (Google Play Billing obrigatório)
@@ -25723,7 +25840,7 @@ const ECO = {
     }
     const first = !this.imported ? Promise.all([NET.rpc("import_skills", {}), NET.rpc("import_meta", {}).catch(() => null)]).then(() => this.imported = 1, () => {
     }) : Promise.resolve();
-    return first.then(() => Promise.all([NET.rpc("get_economy", {}), NET.rpc("get_chest_shop", {}).catch(() => null)])).then(([d, ch]) => {
+    return first.then(() => Promise.all([NET.rpc("get_economy", {}), NET.rpc("get_chest_shop", {}).catch(() => null), this.puxaPacotes()])).then(([d, ch]) => {
       this.chests = ch && ch.chests || null;
       this.chDupe = ch && ch.dupe || {};
       this.chNext = ch && ch.next ? Date.parse(ch.next) : 0;
@@ -27413,13 +27530,14 @@ $("bResume").onclick = () => {
 };
 $("bQuit").onclick = toMenu;
 // ===== v29.11: sala online
-$("bOnline").onclick = () => { SFX.swap && SFX.swap(); UI.show("lobbyScr"); if (!ONL.inLobby()) ONL.create(); else ONL.paint(); };
+$("bOnline").onclick = () => { SFX.swap && SFX.swap(); if (!NET.logged) return VISITA.pede("Para jogar online com os amigos, entre com a sua conta Google."); UI.show("lobbyScr"); if (!ONL.inLobby()) ONL.create(); else ONL.paint(); };
 $("bFdOnline").onclick = () => { SFX.swap && SFX.swap(); UI.show("lobbyScr"); if (!ONL.inLobby()) ONL.create(); else ONL.paint(); };
 $("lbBack").onclick = () => { ONL.leave(); UI.show("title"); };
 $("lbCopy").onclick = () => {
-  const c = $("lbCode").textContent;
-  try { navigator.clipboard.writeText(c).then(() => ONL.lobbyMsg("Código " + c + " copiado. Manda pro parceiro!"), () => ONL.lobbyMsg("Código da sala: " + c)); } catch (e) { ONL.lobbyMsg("Código da sala: " + c); }
+  const c = ONL.st.code;
+  if (c) VISITA.copia(VISITA.link(c), () => ONL.lobbyMsg("Link copiado. Quem abrir cai direto nesta sala."), () => ONL.lobbyMsg("Mande este link: " + VISITA.link(c)));
 };
+$("lbConv").onclick = () => VISITA.convida(ONL.st.code);
 $("lbGo").onclick = () => {
   const L = ONL.st.L;
   if (!L) return;
@@ -28690,9 +28808,10 @@ addEventListener("fullscreenchange", () => {
     seen = +localStorage.getItem("qz_a2hs") || 0;
   } catch (e) {
   }
-  if (ios && !isStandalone() && seen < 2) {
-    setTimeout(() => {
+  if (ios && !isStandalone() && seen < 2 && !VISITA.embutido()) {
+    setTimeout(function dica() {
       if (S.mode === "play" || document.getElementById("a2hs")) return;
+      if (!$("login").classList.contains("hidden")) return void setTimeout(dica, 2500);
       const d = document.createElement("div");
       d.id = "a2hs";
       d.innerHTML = "<b>TELA CHEIA NO IPHONE</b><span>Toque em <i>Compartilhar</i> \u2B06 e depois em <i>Adicionar \xE0 Tela de In\xEDcio</i>. Abre sem barras, como app.</span><button>OK</button>";
@@ -43264,15 +43383,15 @@ window.NATAL = (() => {
   return { sync, aberto, abre, fecha, naLoja, GORRO, get info() { return info; } };
 })();
 </script>
-<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.31-24b589e"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.31-24b589e"></script><script src="noir/pacote.js?v=30.31-24b589e"></script><script src="noir/motor.js?v=30.31-24b589e"></script><script src="noir/boneco.js?v=30.31-24b589e"></script><script src="noir/armas.js?v=30.31-24b589e"></script><script src="noir/poses.js?v=30.31-24b589e"></script><script src="noir/roupas.js?v=30.31-24b589e"></script><script src="noir/combate.js?v=30.31-24b589e"></script><script src="noir/mecanicas.js?v=30.31-24b589e"></script><script src="noir/espelhos.js?v=30.31-24b589e"></script><script src="noir/fases.js?v=30.31-24b589e"></script><script src="noir/historia.js?v=30.31-24b589e"></script><script src="noir/ponte.js?v=30.31-24b589e"></script>
-<script src="noir/criador-pecas.js?v=30.31-24b589e"></script>
-<script src="noir/criador-texto.js?v=30.31-24b589e"></script>
-<script src="noir/criador.js?v=30.31-24b589e"></script>
-<script src="noir/criador-copia.js?v=30.31-24b589e"></script><script src="noir/casas.js?v=30.31-24b589e"></script><script src="noir/ajuda.js?v=30.31-24b589e"></script><script src="noir/pinturas.js?v=30.31-24b589e"></script><script src="noir/hud.js?v=30.31-24b589e"></script><script src="noir/roteiro.js?v=30.31-24b589e"></script><script src="noir/particulas.js?v=30.31-24b589e"></script>
-<script src="noir/papel.js?v=30.31-24b589e"></script><script src="noir/eu-cena.js?v=30.31-24b589e"></script><script src="noir/cinema.js?v=30.31-24b589e"></script><script src="noir/etapas.js?v=30.31-24b589e"></script>
-<script src="noir/palco.js?v=30.31-24b589e"></script><script src="noir/momentos.js?v=30.31-24b589e"></script><script src="noir/viagem.js?v=30.31-24b589e"></script><script src="noir/final.js?v=30.31-24b589e"></script><script src="noir/controle.js?v=30.31-24b589e"></script><script src="noir/telas.js?v=30.31-24b589e"></script><script src="noir/ator.js?v=30.31-24b589e"></script><script src="noir/rede.js?v=30.31-24b589e"></script><script src="noir/golpes.js?v=30.31-24b589e"></script><script src="noir/mecha.js?v=30.31-24b589e"></script><script src="noir/estilos.js?v=30.31-24b589e"></script><script src="noir/missoes.js?v=30.31-24b589e"></script>
-<script src="noir/roupas-novas.js?v=30.31-24b589e"></script><script src="noir/balanco.js?v=30.31-24b589e"></script><script src="noir/pecas-estudio.js?v=30.31-24b589e"></script><script src="noir/atelie.js?v=30.31-24b589e"></script><script src="noir/provador.js?v=30.31-24b589e"></script><script src="noir/aderecos.js?v=30.31-24b589e"></script><script src="noir/guarda-roupa.js?v=30.31-24b589e"></script><script src="noir/conta.js?v=30.31-24b589e"></script><script src="noir/menu.js?v=30.31-24b589e"></script><script src="noir/menusom.js?v=30.31-24b589e"></script><script src="noir/manequim.js?v=30.31-24b589e"></script><link rel="stylesheet" href="noir/menus.css?v=30.31-24b589e"><script src="noir/menus.js?v=30.31-24b589e"></script><script src="noir/acessorios.js?v=30.31-24b589e"></script><script src="noir/estudio-roupa.js?v=30.31-24b589e"></script>
-<script src="noir/lente.js?v=30.31-24b589e"></script><script src="noir/paredevan.js?v=30.31-24b589e" defer></script><script src="noir/motivos.js?v=30.31-24b589e"></script><script defer src="noir/pergaminho.js?v=30.31-24b589e"></script><script defer src="noir/toque.js?v=30.31-24b589e"></script><script defer src="noir/rua.js?v=30.31-24b589e"></script><script defer src="noir/camarim.js?v=30.31-24b589e"></script>
-<script defer src="noir/leve.js?v=30.31-24b589e"></script><script defer src="noir/radio.js?v=30.31-24b589e"></script><script defer src="noir/clima.js?v=30.31-24b589e"></script><script defer src="noir/caixa.js?v=30.31-24b589e"></script><script defer src="noir/saida.js?v=30.31-24b589e"></script><script defer src="noir/offline-lista.js?v=20b531c0"></script><script defer src="noir/offline.js?v=30.31-24b589e"></script><script src="noir/corpos.js?v=30.31-24b589e"></script><script src="noir/figura.js?v=30.31-24b589e"></script><script src="noir/feridas.js?v=30.31-24b589e"></script><script src="noir/agente.js?v=30.31-24b589e"></script><script src="noir/lojistas.js?v=30.31-24b589e"></script><script src="noir/viloes.js?v=30.31-24b589e"></script><script src="noir/herdados.js?v=30.31-24b589e"></script><script src="noir/guia.js?v=30.31-24b589e"></script><script src="noir/ademir.js?v=30.31-24b589e"></script><script src="noir/entradas.js?v=30.31-24b589e"></script><script src="noir/duvida.js?v=30.31-24b589e"></script><script src="noir/humano.js?v=30.31-24b589e"></script><script src="noir/respeito.js?v=30.31-24b589e"></script><script src="noir/dano.js?v=30.31-24b589e"></script><script src="noir/socorro.js?v=30.31-24b589e"></script><script src="noir/checkpoint.js?v=30.31-24b589e"></script><script src="noir/continua.js?v=30.31-24b589e"></script><script src="noir/golpesom.js?v=30.31-24b589e"></script><script src="noir/despedidas.js?v=30.31-24b589e"></script>
+<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.34-5d1348a"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.34-5d1348a"></script><script src="noir/pacote.js?v=30.34-5d1348a"></script><script src="noir/motor.js?v=30.34-5d1348a"></script><script src="noir/boneco.js?v=30.34-5d1348a"></script><script src="noir/armas.js?v=30.34-5d1348a"></script><script src="noir/poses.js?v=30.34-5d1348a"></script><script src="noir/roupas.js?v=30.34-5d1348a"></script><script src="noir/combate.js?v=30.34-5d1348a"></script><script src="noir/mecanicas.js?v=30.34-5d1348a"></script><script src="noir/espelhos.js?v=30.34-5d1348a"></script><script src="noir/fases.js?v=30.34-5d1348a"></script><script src="noir/historia.js?v=30.34-5d1348a"></script><script src="noir/ponte.js?v=30.34-5d1348a"></script>
+<script src="noir/criador-pecas.js?v=30.34-5d1348a"></script>
+<script src="noir/criador-texto.js?v=30.34-5d1348a"></script>
+<script src="noir/criador.js?v=30.34-5d1348a"></script>
+<script src="noir/criador-copia.js?v=30.34-5d1348a"></script><script src="noir/casas.js?v=30.34-5d1348a"></script><script src="noir/ajuda.js?v=30.34-5d1348a"></script><script src="noir/pinturas.js?v=30.34-5d1348a"></script><script src="noir/hud.js?v=30.34-5d1348a"></script><script src="noir/roteiro.js?v=30.34-5d1348a"></script><script src="noir/particulas.js?v=30.34-5d1348a"></script>
+<script src="noir/papel.js?v=30.34-5d1348a"></script><script src="noir/eu-cena.js?v=30.34-5d1348a"></script><script src="noir/cinema.js?v=30.34-5d1348a"></script><script src="noir/etapas.js?v=30.34-5d1348a"></script>
+<script src="noir/palco.js?v=30.34-5d1348a"></script><script src="noir/momentos.js?v=30.34-5d1348a"></script><script src="noir/viagem.js?v=30.34-5d1348a"></script><script src="noir/final.js?v=30.34-5d1348a"></script><script src="noir/controle.js?v=30.34-5d1348a"></script><script src="noir/telas.js?v=30.34-5d1348a"></script><script src="noir/ator.js?v=30.34-5d1348a"></script><script src="noir/rede.js?v=30.34-5d1348a"></script><script src="noir/golpes.js?v=30.34-5d1348a"></script><script src="noir/mecha.js?v=30.34-5d1348a"></script><script src="noir/estilos.js?v=30.34-5d1348a"></script><script src="noir/missoes.js?v=30.34-5d1348a"></script>
+<script src="noir/roupas-novas.js?v=30.34-5d1348a"></script><script src="noir/balanco.js?v=30.34-5d1348a"></script><script src="noir/pecas-estudio.js?v=30.34-5d1348a"></script><script src="noir/atelie.js?v=30.34-5d1348a"></script><script src="noir/provador.js?v=30.34-5d1348a"></script><script src="noir/aderecos.js?v=30.34-5d1348a"></script><script src="noir/guarda-roupa.js?v=30.34-5d1348a"></script><script src="noir/conta.js?v=30.34-5d1348a"></script><script src="noir/menu.js?v=30.34-5d1348a"></script><script src="noir/menusom.js?v=30.34-5d1348a"></script><script src="noir/manequim.js?v=30.34-5d1348a"></script><link rel="stylesheet" href="noir/menus.css?v=30.34-5d1348a"><script src="noir/menus.js?v=30.34-5d1348a"></script><script src="noir/acessorios.js?v=30.34-5d1348a"></script><script src="noir/estudio-roupa.js?v=30.34-5d1348a"></script>
+<script src="noir/lente.js?v=30.34-5d1348a"></script><script src="noir/paredevan.js?v=30.34-5d1348a" defer></script><script src="noir/motivos.js?v=30.34-5d1348a"></script><script defer src="noir/pergaminho.js?v=30.34-5d1348a"></script><script defer src="noir/toque.js?v=30.34-5d1348a"></script><script defer src="noir/rua.js?v=30.34-5d1348a"></script><script defer src="noir/camarim.js?v=30.34-5d1348a"></script>
+<script defer src="noir/leve.js?v=30.34-5d1348a"></script><script defer src="noir/radio.js?v=30.34-5d1348a"></script><script defer src="noir/clima.js?v=30.34-5d1348a"></script><script defer src="noir/caixa.js?v=30.34-5d1348a"></script><script defer src="noir/saida.js?v=30.34-5d1348a"></script><script defer src="noir/offline-lista.js?v=8c366f85"></script><script defer src="noir/offline.js?v=30.34-5d1348a"></script><script src="noir/corpos.js?v=30.34-5d1348a"></script><script src="noir/figura.js?v=30.34-5d1348a"></script><script src="noir/feridas.js?v=30.34-5d1348a"></script><script src="noir/agente.js?v=30.34-5d1348a"></script><script src="noir/lojistas.js?v=30.34-5d1348a"></script><script src="noir/viloes.js?v=30.34-5d1348a"></script><script src="noir/herdados.js?v=30.34-5d1348a"></script><script src="noir/guia.js?v=30.34-5d1348a"></script><script src="noir/ademir.js?v=30.34-5d1348a"></script><script src="noir/entradas.js?v=30.34-5d1348a"></script><script src="noir/duvida.js?v=30.34-5d1348a"></script><script src="noir/humano.js?v=30.34-5d1348a"></script><script src="noir/respeito.js?v=30.34-5d1348a"></script><script src="noir/dano.js?v=30.34-5d1348a"></script><script src="noir/socorro.js?v=30.34-5d1348a"></script><script src="noir/checkpoint.js?v=30.34-5d1348a"></script><script src="noir/continua.js?v=30.34-5d1348a"></script><script src="noir/golpesom.js?v=30.34-5d1348a"></script><script src="noir/despedidas.js?v=30.34-5d1348a"></script>
 </body>
 </html>

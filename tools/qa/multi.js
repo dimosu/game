@@ -227,7 +227,15 @@ async function player(b, uid, size, mobile) {
   await A.evaluate(() => ONL.create());
   await A.waitForFunction(() => ONL.st.L && /^[A-Z0-9]{5}$/.test(ONL.st.L.code), null, { timeout: 10000 });
   const code = await A.evaluate(() => ONL.st.L.code);
-  await B.evaluate((c) => { UI.show('lobbyScr'); ONL.join(c); }, code);
+  // v30.33: na parte da sala, o convidado chega pelo link do convite
+  if (flags.includes('--so-sala')) {
+    await B.context().addInitScript(() => { try { const d = JSON.parse(localStorage.getItem('qz_save')); d.owner = 'id-bravo'; d.created = true; localStorage.setItem('qz_save', JSON.stringify(d)); } catch (e) {} });
+    await B.goto('http://localhost/?sala=' + code, { waitUntil: 'load' });
+    const la = await B.waitForFunction(() => ONL.st.L && ONL.st.L.members.length === 2, null, { timeout: 30000 }).then(() => true, () => false);
+    if (!la) console.log(await B.evaluate(() => JSON.stringify({ sala: localStorage.qz_sala, logado: NET.logged, nome: NET.st.name, criado: SAVE.d.created, tela: [...document.querySelectorAll('.screen')].filter((e) => !e.classList.contains('hidden')).map((e) => e.id), msg: $('lbMsg').textContent, aviso: $('onToast').textContent, modo: S.mode })));
+    ok(la && await B.evaluate(() => !$('lobbyScr').classList.contains('hidden') && !location.search), 'convidado cai na sala pelo link, sem digitar o código');
+    await B.evaluate(() => { try { TUT.on = 0; TUT.start = () => {}; } catch (e) {} });
+  } else await B.evaluate((c) => { UI.show('lobbyScr'); ONL.join(c); }, code);
   await B.waitForFunction(() => ONL.st.L && ONL.st.L.members.length === 2, null, { timeout: 10000 });
   if (C) { await C.evaluate((c) => { UI.show('lobbyScr'); ONL.join(c); }, code); await C.waitForFunction(() => ONL.st.L && ONL.st.L.members.length === 3, null, { timeout: 10000 }); }
   await wait(RELAY ? 3000 : 6000);
