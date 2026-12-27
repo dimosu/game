@@ -1,14 +1,14 @@
 // QA da v30.23: fim de capítulo -> ITENS RECEBIDOS -> tela de CONTINUAR A HISTÓRIA -> próximo capítulo; bônus de XP da história;
 // partida que continua a mesma depois do checkpoint; CONTINUAR do menu; infinito sem tela e sem bônus.
-// O servidor é de mentira (as contas de verdade estão em tests/integration/historia-xp/run.sh). Uso: node tools/qa/continuar.js <saida> [--celular] [--tam=568x320]
+// O servidor é de mentira (as contas de verdade estão em tests/integration/historia-xp/run.sh). Uso: node tools/qa/continuar.js <saida> [--celular] [--tam=568x320] [--visita = só quem joga sem conta]
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
-const a = process.argv.slice(2), OUT = a.find((x) => !x.startsWith('--')) || 'out', CEL = a.includes('--celular'), ROOT = path.join(__dirname, '../..'), TAM = ((a.find((x) => x.startsWith('--tam=')) || '').slice(6) || (CEL ? '844x390' : '1280x720')).split('x').map(Number), nome = (CEL ? 'celular-' : 'pc-') + TAM.join('x');
+const a = process.argv.slice(2), OUT = a.find((x) => !x.startsWith('--')) || 'out', CEL = a.includes('--celular'), VIS = a.includes('--visita'), ROOT = path.join(__dirname, '../..'), TAM = ((a.find((x) => x.startsWith('--tam=')) || '').slice(6) || (CEL ? '844x390' : '1280x720')).split('x').map(Number), nome = (CEL ? 'celular-' : 'pc-') + TAM.join('x');
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
 fs.mkdirSync(OUT, { recursive: true }); let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log((c ? 'ok ' : 'FALHOU ') + nome + ' ' + m); };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext({ viewport: { width: TAM[0], height: TAM[1] }, ...(CEL ? { deviceScaleFactor: 2, hasTouch: true, isMobile: true } : {}) }), rpc = []; let run = 100, nuvem = null;
-  await ctx.addInitScript(() => { try { if (!localStorage.getItem('qz_auth')) { localStorage.setItem('qz_auth', JSON.stringify({ at: 'tok', rt: 'r', exp: Date.now() + 864e5 })); localStorage.setItem('qz_save', JSON.stringify({ created: 1, matches: 5, level: 10, tut: 1, tutDone: 1, name: 'TESTE', coins: 900, look: { skin: 2, eyes: 1, hairStyle: 3, hairColor: 1, body: 0 }, eq: {} })); } navigator.serviceWorker.register = () => Promise.reject(); } catch (e) {} });
+  await ctx.addInitScript((vis) => { try { if (vis) { localStorage.setItem('qz_visita', '1'); localStorage.setItem('qz_entry_test', '1'); } if (!localStorage.getItem('qz_save')) { if (!vis) localStorage.setItem('qz_auth', JSON.stringify({ at: 'tok', rt: 'r', exp: Date.now() + 864e5 })); localStorage.setItem('qz_save', JSON.stringify({ created: true, eu: 1, matches: 5, level: 10, tut: 1, tutDone: 1, name: 'TESTE', coins: 900, look: { skin: 2, eyes: 1, hairStyle: 3, hairColor: 1, body: 0 }, eq: {} })); } navigator.serviceWorker.register = () => Promise.reject(); } catch (e) {} }, VIS);
   if (!a.includes('--desenha')) await ctx.addInitScript(() => { for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'clear', 'blitFramebuffer', 'generateMipmap']) WebGL2RenderingContext.prototype[k] = () => {}; }); // sem placa de vídeo a partida anda a 2 quadros por segundo
   await ctx.route('**/*', (r) => { const u = new URL(r.request().url()), J = (x) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(x) });
     if (u.hostname === 'localhost') { const p = decodeURIComponent(u.pathname), f = path.join(ROOT, p === '/' ? 'index.html' : p); return fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' }) : r.fulfill({ status: 404, body: '' }); }
@@ -20,12 +20,24 @@ fs.mkdirSync(OUT, { recursive: true }); let bad = 0; const ok = (c, m) => { if (
     if (f === 'get_economy') return J({ wallet: { chips: 0, zcoin: 0, coins: 900, level: 10, xp: 900, need: 1500, imported: true }, costs: {}, owned: [], skills: {}, missions: [], boxes: [] });
     return J(/inbox|loot|box|items/.test(f) ? { items: [] } : null); });
   const p = await ctx.newPage(), erros = []; p.setDefaultTimeout(40000); p.on('pageerror', (e) => erros.push(e.message));
-  const abre = async () => { await p.goto('http://localhost/'); await p.waitForFunction(() => window.PONTE && (PONTE.pronto || PONTE.erro) && window.CONTINUA, null, { timeout: 90000 }); await p.waitForTimeout(1500); await p.evaluate(() => { SAVE.push = () => {}; ECO.srvOn = () => true; }); };
+  const abre = async () => { await p.goto('http://localhost/'); await p.waitForFunction(() => window.PONTE && (PONTE.pronto || PONTE.erro) && window.CONTINUA, null, { timeout: 90000 }); await p.waitForTimeout(1500); if (VIS) { await p.evaluate(() => { const e = document.getElementById('qmEntry'); if (e) e.click(); }); await p.waitForTimeout(1500); } else await p.evaluate(() => { SAVE.push = () => {}; ECO.srvOn = () => true; }); };
   const pula = async (id) => { for (let i = 0; i < 60; i++) { if (await p.evaluate((id) => { if (CINE.on) CINE.pula(); return S.mode === 'play' && M().id === id && !CINE.on && !(window.ETAPA && ETAPA.on); }, id)) return true; await p.waitForTimeout(350); } return false; };
   // o botão está inteiro na tela e é ele que recebe o toque
   const toca = (s) => p.evaluate((s) => { const e = document.querySelector(s), r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.height >= 40 && (t === e || e.contains(t)); }, s);
   const vence = () => p.evaluate(() => { S.round = 15; S.stats.kills = 300; S.stats.boss = 2; CINE.on && CINE.pula(); UI.over(true); });
   await abre(); await p.evaluate(() => { SAVE.d.won = {}; SAVE.d.hist = { cap: {}, modo: {}, dif: 'normal' }; localStorage.setItem('noirPrologo', '1'); });
+  if (VIS) { // v30.33: JOGAR SEM CONTA. Nada vai ao servidor; prêmio, bônus e o CONTINUAR ficam no aparelho
+    await p.evaluate(() => CONTINUA.joga(0)); ok(await pula('adega'), 'sem conta: capítulo 1 abriu'); await p.waitForTimeout(800);
+    await p.evaluate(() => { CHECK.passo(); S.player.x = M().rooms[1].x0 + 80; S.player.onGround = true; }); await p.waitForTimeout(700); await p.evaluate(() => { S.player.dead = true; UI.over(false); }); await p.waitForTimeout(300);
+    await p.click('#ckMorte button.v'); await p.waitForTimeout(700); ok(await p.evaluate(() => S.mode === 'play' && !S.player.dead), 'sem conta: volta do checkpoint');
+    const antes = await p.evaluate(() => [SAVE.d.level, SAVE.d.xp, SAVE.d.coins]); await vence(); await p.waitForFunction(() => $('lootFx').classList.contains('done')); await p.evaluate(() => $('ltGo').click()); await p.waitForTimeout(700); await p.screenshot({ path: `${OUT}/${nome}-5-sem-conta.png` });
+    const tx = await p.evaluate(() => document.getElementById('hiSegue').innerText), dep = await p.evaluate(() => [SAVE.d.level, SAVE.d.xp, SAVE.d.coins]);
+    ok(/\+1\.844/.test(tx) && /\+569 XP/.test(tx) && await toca('#hsGo'), 'sem conta: tela com o prêmio e o bônus ' + JSON.stringify(tx)); ok(dep[0] > antes[0] || dep[1] > antes[1], 'sem conta: o XP entrou no aparelho ' + antes + ' -> ' + dep);
+    await p.evaluate(() => { $('hsGo').click(); }); ok(await pula('lava') && await p.evaluate(() => HIST.modo() === 'camp'), 'sem conta: CONTINUAR A HISTÓRIA entra no capítulo 2');
+    await p.evaluate(() => { toMenu(); SAVE.save(); }); await abre(); ok(await p.evaluate(() => CONTINUA.parou() === 1 && !$('bContinua').hidden), 'sem conta: fechar e abrir o jogo guarda o lugar');
+    ok(!rpc.length, 'sem conta: nenhuma partida no servidor ' + JSON.stringify(rpc)); ok(!erros.filter((x) => !/reading 'items'/.test(x)).length, 'sem conta: sem erro de página ' + erros.join(' | '));
+    await b.close(); console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); process.exit(bad ? 1 : 0);
+  }
   ok(await p.evaluate(() => $('bContinua').hidden), 'menu sem CONTINUAR para quem não começou');
   // ---------- capítulo 1, com uma queda ----------
   await p.evaluate(() => CONTINUA.joga(0)); ok(await pula('adega'), 'capítulo 1 abriu'); await p.waitForTimeout(800);

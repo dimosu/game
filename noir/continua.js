@@ -60,3 +60,5 @@ window.CONTINUA = (() => {
   function parou() { try { const cap = HIST.X.D().cap || {}, o = campMaps(0), i = o.findIndex((m) => !cap[MAPS[m].id]); return i > 0 && unlocked(o[i]) ? o[i] : -1; } catch (e) { return -1; } }
   return { abre, fecha, bonus, premios, joga, segue, parou, depois, get on() { return !!X; } };
 })();
+// checkpoint.js carrega antes e já conferiu o botão CONTINUAR do menu sem este arquivo; sem conta ninguém confere de novo
+if (window.CHECK && CHECK.botao) CHECK.botao();
