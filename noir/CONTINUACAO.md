@@ -101,6 +101,8 @@ Os níveis 2 a 5 de `leve.js`, fora do computador, têm `simples: 1` (desde a v3
 - No golpe do chefe usar `S.player` normalmente: durante o passo dele, `S.player` é quem ele está caçando.
 - No online não há cenas que param o mundo, casas, van nem trechos entre capítulos. As falas saem pelo rádio.
 - Teste: `node tools/qa/multi.js <saida> --rapido [--so-chefes]`.
+- Conexão (v30.38): cada parceiro tem dois caminhos, direto e pelo servidor, e o jogo escolhe pelo ping dos dois. O movimento que vem da rede é desenhado por `onde()`, na hora de quem mandou mais uma folga curta: não mexer em `z.x` no convidado. Teste com internet ruim imitada: `node tools/qa/conexao.js <saida>`.
+- Os zumbis são os mesmos objetos na rede e no desenho. `z._nr` é o corpo desenhado (`ponte.js`); na rede são `_ns`, `_fotoR` e `_am`.
 
 ## 5. Erros que já aconteceram: não repita
 - **Travada com upgrades.** Nunca ler medida da tela (`clientWidth`, `getBoundingClientRect`, `innerText`) dentro do laço do jogo, nem usar `:has()` no `body`. Use o tamanho guardado em `ponte.js` e as classes `comLoja`, `comTela` e `hudFixo` (`telas.js`).
