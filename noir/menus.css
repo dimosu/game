@@ -166,6 +166,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:auto;font-s
 #lobbyScr.nm .lbShade{background:linear-gradient(90deg,#07080cf5,#07080ccc 50%,#07080c80),linear-gradient(0deg,#07080cf2,#07080c00 50%)!important}#lobbyScr.nm .lbShade::after{display:none}
 #lobbyScr.nm .lbTitle small{color:var(--ouro)!important;letter-spacing:.2em;text-transform:uppercase}#lobbyScr.nm .lbTitle b{color:var(--osso)!important;font-weight:300!important;letter-spacing:.16em}
 #lobbyScr.nm .lbMapBox small{color:var(--ouro)!important;letter-spacing:.2em}#lobbyScr.nm .lbMapBox b{color:var(--osso)!important;font-weight:300!important;letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
+/* o topo da sala fica numa linha só, com CONVIDAR e COPIAR LINK */
+#lobbyScr.nm :is(.lbHead,.lbTitle){flex-wrap:nowrap!important;align-items:center}#lobbyScr.nm .lbHead .btn{white-space:nowrap;font-size:13px!important;padding:6px 14px!important;min-height:40px!important}#lobbyScr.nm .lbTitle b{line-height:1}
+@media(max-width:1000px){#lobbyScr.nm .lbTitle small{display:none}}
+@media(max-width:700px){#lobbyScr.nm .lbHead,#lobbyScr.nm .lbTitle{gap:6px}#lobbyScr.nm .lbHead .btn{font-size:11px!important;padding:6px 8px!important;letter-spacing:.02em!important}#lobbyScr.nm .lbTitle b{letter-spacing:.06em}}
 #lobbyScr.nm .lbRow{gap:16px}#lobbyScr.nm .lbRow>:first-child:not(.lbChips){font-size:14px!important;color:var(--cinza)!important;letter-spacing:.02em!important;min-width:92px}
 #lobbyScr.nm .lbChips{gap:0 18px}
 #lobbyScr.nm .lbChip{position:relative;background:none!important;border:0!important;box-shadow:none!important;color:var(--cinza)!important;font-size:14px!important;letter-spacing:.06em;padding:4px 0!important;text-transform:uppercase}
