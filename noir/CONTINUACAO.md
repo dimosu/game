@@ -62,6 +62,13 @@ A ordem dos `<script>` no fim do `index.html` importa. Arquivo novo entra lá.
 | Controle e som do menu | `controle.js` `menusom.js` |
 | Online | `rede.js` (chefes) |
 
+### Desenho leve (`desenhaLeve` em `motor.js`, v30.30)
+Os níveis 3 e 4 de `leve.js`, fora do computador, têm `simples: 1` e usam outro caminho: `agrupa()` junta as peças por imagem e escreve uma linha por peça numa textura de dados, `geo` desenha cada grupo de uma vez, da frente para o fundo, `luz` roda em metade da largura e da altura, `lisa` tira o pontilhado do ar e `fim` já escreve na tela. Não há reflexo, foco, grão nem cópia da imagem inteira. Os programas ficam em `levePr()` e só são montados no primeiro uso.
+- Mudou um shader do caminho completo (peça, luz, ar, cor final)? Confira o par dele em `levePr()`.
+- Até 18 corpos, os bonecos vão numa folha de um terço da altura (`folhaDaVez` em `boneco.js`); `CEL.kv` corrige a coordenada.
+- `body.qzLeve` está ligado nesses níveis, para o CSS do painel.
+- Medir e comparar: `node tools/qa/a05.js <saida> --mapas=0 [--raiz=pasta da versão antiga]`.
+
 ### Pastas
 | Pasta | O que tem |
 |---|---|

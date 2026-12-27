@@ -12,26 +12,33 @@ window.LEVE = (() => {
     { esc: .4, som: 0, pasAr: 2, pasR: 0, ar: 4, nl: 8, nuv: 24, fo: 0, fino: 0 }];
   const pc = DEVP.kind === "pc"; // pedido do dono (24/12): no celular não tem reflexo no molhado e a chuva é rala; o computador fica completo
   N.forEach((q, i) => { q.chuva = pc ? 300 : [120, 110, 80, 60, 40][i]; if (!pc) Object.assign(q, { pasR: 0, som: Math.min(q.som, 2), nl: [16, 14, 10, 8, 6][i], nuv: Math.min(q.nuv, 60) }); });
+  // celular de entrada (Galaxy A05 e parecidos) e BAIXA: outro caminho de desenho, bem mais curto (desenhaLeve em motor.js). O computador nunca usa
+  if (!pc) for (const q of [N[3], N[4]]) q.simples = 1;
+  for (const q of N) q.simples = q.simples || 0;
   const ini = pc ? DEVP.tier ? 2 : 0 : DEVP.kind === "forte" ? 1 : DEVP.kind === "fraco" ? 3 : 2, alto = pc ? 0 : 1, CH = "qz_noir_nivel";
   let n = -1, modo = "", ema = 60, baixo = 0, bom = 0, espera = 0, antes = 0, trava = 0, teto = pc ? alto : ini; // no celular não sobe sozinho: subir refaz as telas do desenho no meio da partida, esquenta o aparelho e ele cai de novo
   // o que o aparelho aguentou fica anotado por três dias
   try { const [q, d] = (localStorage.getItem(CH) || "").split("|"); if (Date.now() - d < 2592e5) teto = Math.max(teto, Math.min(4, +q || 0)); } catch (e) {}
-  const poe = (q) => { q = Math.max(0, Math.min(4, q)); if (q === n || !MOTOR) return; n = q; MOTOR.qualidade(N[n]); espera = 1.2; baixo = bom = 0; };
+  const poe = (q) => { q = Math.max(0, Math.min(4, q)); if (q === n || !MOTOR) return; n = q; MOTOR.qualidade(N[n]); document.body.classList.toggle("qzLeve", !!N[n].simples); espera = 1.2; baixo = bom = 0; };
   const guarda = (q) => { teto = q; try { localStorage.setItem(CH, q + "|" + Date.now()); } catch (e) {} };
-  const escolha = () => { if (QUAL.mode === modo) return; modo = QUAL.mode; trava = 0; antes = 0; poe(modo === "alta" ? alto : modo === "media" ? pc ? 1 : 2 : modo === "baixa" ? 3 : Math.max(ini, teto)); };
+  /** BAIXA no celular também desce para o nível 4 se o aparelho não aguentar: antes ficava presa no 3, e o AUTO acabava mais leve que ela */
+  const solto = () => modo === "auto" || modo === "baixa" && !pc;
+  const escolha = () => { if (QUAL.mode === modo) return; modo = QUAL.mode; trava = 0; antes = 0; poe(modo === "alta" ? alto : modo === "media" ? pc ? 1 : 2 : modo === "baixa" ? pc ? 3 : Math.max(3, teto) : Math.max(ini, teto)); };
   const alvo = () => n >= 4 ? 30 : 60;
   /** chamado a cada quadro da partida, no lugar do vigia do desenho antigo */
   const vigia = (dt) => {
     if (!window.PONTE || !PONTE.pronto) return false; escolha();
     if ((espera -= dt) > 0) { ema = 0; return true; } ema = ema ? ema + (1 / dt - ema) * .05 : 1 / dt;
-    if (modo !== "auto" || trava) return true;
+    if (!solto() || trava) return true;
     // desceu e nada melhorou: quem segura não é o desenho (bateria fraca prende a tela em 30). Volta a imagem boa e não mexe mais
-    if (antes && (bom += dt) > 2) { if (ema < antes * 1.08 && ema > 28) { trava = 1; antes = 0; guarda(pc ? alto : ini); poe(ini); return true; } antes = 0; bom = 0; }
+    // no nível 4 o jogo anda a 30 de propósito, então ali não dá para comparar: sem esta conta um aparelho de 35 quadros voltava para o nível pesado e ficava preso nele
+    if (antes && n >= 4) { antes = 0; bom = 0; }
+    if (antes && (bom += dt) > 2) { if (ema < antes * 1.08 && ema > 28) { trava = 1; antes = 0; guarda(pc ? alto : ini); poe(modo === "baixa" ? 3 : ini); return true; } antes = 0; bom = 0; }
     if (ema < alvo() * .84) { baixo += dt; bom = antes ? bom : 0; } else { baixo = Math.max(0, baixo - dt); if (ema > alvo() * .96) bom += dt; }
     if (baixo > (pc ? 1.2 : .8) && n < 4) { antes = ema; guarda(Math.max(teto, n + 1)); poe(n + 1); }
-    else if (!antes && bom > 25 && n > teto) poe(n - 1);
+    else if (!antes && bom > 25 && n > teto && modo === "auto") poe(n - 1);
     return true;
   };
   escolha();
-  return { vigia, escolha, poe, N, get nivel() { return n; }, get chuva() { return n < 0 ? 80 : N[n].chuva; }, pc, get fps() { return ema; } };
+  return { vigia, escolha, poe, N, get simples() { return n >= 0 && !!N[n].simples; }, get nivel() { return n; }, get chuva() { return n < 0 ? 80 : N[n].chuva; }, pc, get fps() { return ema; } };
 })();

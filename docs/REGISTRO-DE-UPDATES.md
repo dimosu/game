@@ -25,6 +25,18 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.30 — 2026-12-26 — jogo bem mais leve em celular de entrada (Galaxy A05) e no gráfico BAIXA
+- Quem: dono (thread "Otimizar pro Galaxy A05"), que relatou o jogo lagando no A05 (4 GB), mesmo no gráfico baixo
+- Status: NO AR (PR #163, 27/12), publicado com ok do dono
+- O que mudou: **celular de entrada no automático e qualquer celular em BAIXA; no computador e em celular melhor a imagem é a mesma.** 1) Um caminho de desenho mais curto. No teste que imita o A05, com 14 zumbis nos 7 mapas: de 1.083 a 4.522 comandos de vídeo por quadro para 240 a 326, e o trabalho da placa caiu para perto da metade. 2) BAIXA pesava mais que o automático: ficava presa num nível com alvo de 60 quadros. Agora também desce para o nível de 30 se o aparelho não aguentar. 3) Aparelho de uns 35 quadros voltava sozinho para o nível pesado e ficava preso nele: corrigido. 4) Processador: animação escondida do painel antigo não roda mais, letreiro e barra só mudam quando o número muda, e o eco dos sons é calculado uma vez, não uma vez por som.
+- A imagem: sem o grão, um pouco mais nítida no fundo; luz, cone de poste, fumaça, chuva e brilho continuam.
+- Corrigido junto: a frase do aviso de versão nova (QZ_NOTE) tinha sumido do index na limpeza da v30.27.
+- Online: nada vai pela rede; cada aparelho usa o seu nível.
+- Arquivos principais: noir/motor.js (desenhaLeve, agrupa, levePr), noir/leve.js (simples), noir/boneco.js (folhaDaVez), noir/hud.js, noir/ponte.js (PONTE.tela); tools/patches/v30.28-leve-a05.js; QA tools/qa/a05.js <saida> [--mapas=0,5] [--nivel=4] [--zumbis=26] [--raiz=outra pasta, para comparar]; prints production/qa/evidence/a05-v30.30/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.30, CACHE qz-v30.30 (30.28 e 30.29 ficam para os PRs #160 e #162; o patch guarda o número antigo: `node tools/patches/v30.28-leve-a05.js index.html 30.30`)
+- Pendências / cuidados: **não testado num A05 de verdade**; a placa do teste é por software e só serve para comparar versões, não diz quantos quadros o aparelho faz. **Agora há dois caminhos de desenho:** mudou shader de peça, luz, ar ou cor final em motor.js, mudar também no levePr(). Peça nova que use `MOTOR.desenha` com os campos de sempre já funciona nos dois. Como mexer: noir/CONTINUACAO.md, seção 3. Tamanho de tela em conta de todo quadro: PONTE.tela(), nunca innerWidth nem LW(). Se ainda pesar: pedir a última linha de AJUSTES.
+
 ### v30.27 — 2026-12-26 — saiu o menu antigo que ficava escondido e a loja de Z-Coin ganhou o visual do jogo
 - Quem: dono (thread "Remover menu antigo e arquivos velhos")
 - Status: NO AR (PR #161, 26/12, junto com a v30.26), publicado com ok do dono
