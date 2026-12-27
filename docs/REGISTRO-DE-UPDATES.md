@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-27 — 24 skills de criação de jogos para os nossos Claudes (sem versão de jogo)
+- Quem: dono (thread "Instalar skills de criação de jogos"), que mandou três prints do Instagram
+- Status: NO AR (PR #167, 27/12), publicado com ok do dono
+- O que mudou: **nada no jogo.** Entram em `.claude/skills/` 23 das 82 skills do awesome-gamedev-agent-skills (sensação de impacto, visual, desempenho, controle, som, câmera, fases, ondas, teste no navegador, Steam e outras) e a pixelcore (cenas, GIF e vídeo em pixel art). O Aseprite3D, do terceiro print, é extensão do programa Aseprite, não skill: não entra aqui, e o repositório dele não tem licença.
+- Arquivos principais: .claude/skills/ (24 pastas novas); .claude/SKILLS-DE-JOGO.md (origem, commit e licença); regras de uso em docs/CONTEXTO-QUEBRADA-Z.md
+- SQL: nenhum
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main)
+- Pendências / cuidados: são guias para qualquer jogo; **as nossas regras valem primeiro**: a pixelcore não substitui o motor de noir/. Pesam uns 21 MB no repositório, quase tudo da pixelcore, e não entram no que o jogador baixa.
+
 ### v30.34 — 2026-12-26 — tela de CONTINUAR A HISTÓRIA no fim do capítulo, e a história rende mais XP e XP do passe
 - Quem: dono (thread "Criar tela de continuar na história")
 - Status: NO AR (PR #160, 27/12), publicado com ok do dono
