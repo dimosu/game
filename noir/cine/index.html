@@ -1,0 +1,7 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Cena</title><style>
+@font-face{font-family:Jost;src:url(../fontes/jost.woff2) format("woff2");font-weight:100 900}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}#q{position:absolute;inset:0;margin:auto;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size}#q canvas{width:100%;height:100%;display:block}
+#leg,#tit{position:absolute;left:0;right:0;text-align:center;font-family:Jost,"Century Gothic",Futura,sans-serif;color:#f3ead9}#leg{bottom:4.6%;padding:0 16%;text-shadow:0 0 .5cqw #000,0 0 .5cqw #000}#quem{font-size:max(9px,1.25cqw);font-weight:600;letter-spacing:.26cqw;color:#e3a84e}#txt{font-size:max(13px,1.98cqw);line-height:1.26;text-wrap:balance}
+#tit{top:47%;opacity:0}#t1{font-size:3cqw;font-weight:500;letter-spacing:.73cqw}#t2{font-size:1.56cqw;letter-spacing:.3cqw;opacity:.75;margin-top:1cqw}</style>
+<div id="q"><canvas id="tela"></canvas><div id="leg"><div id="quem"></div><div id="txt"></div></div><div id="tit"><div id="t1"></div><div id="t2"></div></div></div>
+<script>for(const j of ["motor", "cine", "vozes", "filmes", "rostos", "filmes2", "prologo2", "filmes3", "joga"])document.write('<script src="'+j+'.js?v='+(new URLSearchParams(location.hash.slice(1)).get("v")||"")+'"><\/script>')</script></html>

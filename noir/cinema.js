@@ -6,7 +6,7 @@ var CINE = window.CINE = (() => {
   // ---------- tela ----------
   const st = document.createElement("style"); st.textContent = `
 #cine{position:fixed;inset:0;z-index:9000;display:none;font-family:Jost,"Century Gothic","Futura","Avenir Next","Segoe UI",sans-serif;color:#efe6d0;user-select:none;cursor:pointer}#cine.on{display:block}#cine.filme{background:#000}
-#cine canvas.f{position:absolute;inset:0;width:100%;height:100%}#cine:not(.filme) canvas.f{display:none}
+#cine canvas.f,#cine iframe.nova{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}#cine:not(.filme) canvas.f{display:none}
 body.cinema #hud,body.cinema #nh,body.cinema #hiObj,body.cinema #hiRadio,body.cinema #tutTip,body.cinema #touch,body.cinema .tip,body.cinema .radio{opacity:0!important;pointer-events:none!important;transition:opacity .3s}#cine .b{position:absolute;left:0;right:0;height:0;background:#000;transition:height .55s cubic-bezier(.3,0,.2,1)}#cine .b.c{top:0}#cine .b.d{bottom:0}#cine.on.bar .b{height:12.5vh}
 #cine{--m:max(4vw,calc((100vw - 190vh)/2))}#cine .fala{position:absolute;left:50%;bottom:max(3.2vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(66ch,90vw);text-align:center;font-size:clamp(15px,2.35vh,46px);line-height:1.45;text-shadow:0 2px 4px #000,0 0 14px #000;min-height:3em}
 #cine .fala b{display:block;font-weight:400;font-size:.62em;letter-spacing:.34em;color:#d9bd7c;margin-bottom:.15em}#cine .fala.acao{font-style:italic;color:#b9ad92}
@@ -78,7 +78,7 @@ body.cinema #hud,body.cinema #nh,body.cinema #hiObj,body.cinema #hiRadio,body.ci
   // miniatura de cada cena (tools/noir/mini.py): aparece na hora, amaciada, enquanto a ilustração não chega
   let MINI = null; const mini = async (n) => { try { MINI = MINI || await (await fetch("noir/mini.json")).json(); } catch (e) { MINI = null; } if (!MINI || !MINI[n]) return null; const i = new Image(); i.src = "data:image/webp;base64," + MINI[n]; try { await i.decode(); } catch (e) { return null; } return i; }; mini("");
   /** baixa antes as primeiras cenas de um filme, uma de cada vez, para não disputar a internet com o que está na tela */
-  let esq = 0; async function esquenta(L, n = 5) { if (esq) return; esq = 1; for (const q of (L || []).filter((c) => c.img).slice(0, n)) { const tr = window.EUCENA && EUCENA.troca(q); for (const a of tr ? [tr.img] : CAM[q.img] ? ["cam/" + q.img + "_f", "cam/" + q.img + "_g"] : [q.img, q.img + "_z"]) try { await (await fetch(BASE + a + ".webp")).blob(); } catch (e) {} } }
+  let esq = 0; async function esquenta(L, n = 5) { if (esq || acheNova(L)) return; esq = 1; for (const q of (L || []).filter((c) => c.img).slice(0, n)) { const tr = window.EUCENA && EUCENA.troca(q); for (const a of tr ? [tr.img] : CAM[q.img] ? ["cam/" + q.img + "_f", "cam/" + q.img + "_g"] : [q.img, q.img + "_z"]) try { await (await fetch(BASE + a + ".webp")).blob(); } catch (e) {} } }
   // rosto de cada pessoa: [arquivo, x, y, lado] em fração da largura da imagem. As expressões trocam só o arquivo
   const QUEM = {
     MARCOS: { base: ["p07_marcos_vira", .42, .0, .27], boca: 0, ex: {} },
@@ -245,7 +245,22 @@ void main(){
   function toque() { const f = F.l && F.l[F.i]; if (!f) { T.toq = 1; return; } if (F.n < f[1].length && F.t < 30) { F.t = 999; if (F.voz) { F.voz.pause(); F.voz = null; } return; } F.fim = 99; }
   // ---------- filme ----------
   const V = { on: 0, q: null, i: -1, t: 0, fim: null, saiu: 0, raf: 0, last: 0, seg: 0 };
-  async function filme(L, fim, cap) {
+  // ---------- cenas novas (noir/cine/): cada uma roda no próprio motor, numa página dentro do #cine. Aqui ficam só a porta de entrada, o pular e o momento de segurar a tecla.
+  // Quem joga com a Duda no lugar do Marcos, aparelho fraco ou cena que falhar ao abrir: toca a versão ilustrada do roteiro, como antes.
+  const COMNOVA = { prologo: ["abre", "leva", "fim"], adega: ["abre", "fim"], lava: ["abre", "fim"], quadra: ["abre", "fim"], laje: ["abre", "fim"], van: ["abre", "fim"], cristo: ["abre", "fim"], copa: ["abre", "fim"], metro: ["abre", "fim"], lapa: ["abre", "fim", "salva"] }; let quebrou = 0;
+  const temNova = () => !quebrou && solo() && PAPEL.eu() === "MARCOS" && DEVP.kind !== "fraco" && !/velhas/.test(location.search);
+  const acheNova = (L) => { if (!L || !temNova()) return null; const l = R.lapa; if (l.ralphMorto && L[0] === l.ralphMorto[0]) return ["lapa.ralphMorto", "lapa.fim"]; for (const k in COMNOVA) for (const q of COMNOVA[k]) if (R[k] && R[k][q] === L) return [k + "." + q]; return null; };
+  const VERSAO = ((document.currentScript && document.currentScript.src.split("?v=")[1]) || ""), volCena = () => { const m = SAVE.d.mix || {}, g = (m.g == null ? 100 : m.g) / 100, v = (m.v == null ? 100 : m.v) / 100; return typeof SFX !== "undefined" && SFX.muted ? 0 : Math.min(1, g * v); };
+  function cenaNova(ids, fim, cap, reserva) {
+    fecha0(); V.on = 1; if (typeof soltaTudo === "function" && S.input) soltaTudo(); try { SFX.mus(null); } catch (e) {} V.L = null; V.q = null; F.l = null; V.i = -1; V.fim = fim; V.seg = 0; V.aperta = 0; V.pulaQ = 0; E.className = "on filme"; $q(".pula").style.display = ""; mostraDica("CARREGANDO A CENA"); som.acorda(); som.cama(null);
+    const f = document.createElement("iframe"); f.className = "nova"; f.allow = "autoplay"; f.tabIndex = -1; f.src = "noir/cine/index.html#f=" + ids.join(",") + "&n=" + Math.max(0, window.LEVE ? LEVE.nivel : 0) + "&vol=" + volCena() + "&v=" + VERSAO; cv.after(f);
+    const N = V.nova = { f, pronto: 0, gat: "", t0: performance.now(), l: performance.now(), manda: (o) => f.contentWindow && f.contentWindow.postMessage(o, location.origin), falha: (q) => { if (V.nova !== N) return; console.warn("cena nova", q); if (N.pronto) return acaba(); quebrou = 1; f.remove(); V.nova = null; V.on = 0; fecha0(); reserva(); } };
+    N.ouve = (e) => { const m = e.data; if (e.source !== f.contentWindow || !m || !m.cine || V.nova !== N) return; if (m.pronto) { N.pronto = 1; mostraDica(""); if (cap) { eCap.children[0].textContent = cap[0]; eCap.children[1].textContent = PAPEL.t(cap[1]); setTimeout(() => V.nova === N && eCap.classList.add("on"), 700); setTimeout(() => eCap.classList.remove("on"), 5200); } } if (m.gatilho) { N.gat = m.gatilho; V.seg = 0; eGat.children[0].textContent = PAPEL.t(m.gatilho); eGat.classList.add("on"); } if (m.fim) acaba(); if (m.erro) N.falha(m.erro); };
+    addEventListener("message", N.ouve); N.vis = () => N.manda({ cmd: "para", v: document.hidden }); document.addEventListener("visibilitychange", N.vis);
+    const passoN = (ag) => { if (V.nova !== N) return; requestAnimationFrame(passoN); const dt = Math.min(.05, (ag - N.l) / 1000); N.l = ag; if (!N.pronto && ag - N.t0 > 25000) return N.falha("demorou"); if (!N.gat) return; const a = V.seg; V.seg = V.aperta ? Math.min(1, V.seg + dt / 2.2) : Math.max(0, V.seg - dt * .8); if ((V.seg * 5 | 0) > (a * 5 | 0)) som.toca("coracao"); eGat.querySelector("i").style.width = V.seg * 100 + "%"; if (V.seg >= 1) { N.gat = ""; eGat.classList.remove("on"); N.manda({ cmd: "vai" }); } }; requestAnimationFrame(passoN);
+  }
+  function filme(L, fim, cap) { const ids = acheNova(L); if (ids) return cenaNova(ids, fim, cap, () => filmeVelho(L, fim, cap)); filmeVelho(L, fim, cap); }
+  async function filmeVelho(L, fim, cap) {
     if (!L || !L.length || !liga()) return fim && fim(); fecha0(); V.on = 1; if (typeof soltaTudo === "function" && S.input) soltaTudo(); try { SFX.mus(null); } catch (e) {} V.L = L; V.i = -1; V.fim = fim; V.pular = 0; E.className = "on filme"; requestAnimationFrame(() => E.classList.add("bar")); mostraDica("TOQUE PARA CONTINUAR"); $q(".pula").style.display = ""; eFala.children[0].textContent = eFala.children[1].textContent = "";
     if (cap) { eCap.children[0].textContent = cap[0]; eCap.children[1].textContent = PAPEL.t(cap[1]); setTimeout(() => eCap.classList.add("on"), 700); setTimeout(() => eCap.classList.remove("on"), 5200); }
     som.acorda(); som.prepara(L[0]); L.slice(0, 3).forEach((q) => adianta(q)); await avanca(); V.last = performance.now(); cancelAnimationFrame(V.raf); V.raf = requestAnimationFrame(passoF);
@@ -276,11 +291,11 @@ void main(){
     if (pronto && q.gatilho && !V.troca) { eGat.children[0].textContent = PAPEL.t(q.gatilho); eGat.classList.add("on"); mostraDica(""); const a = V.seg; V.seg = V.aperta ? Math.min(1, V.seg + dt / 2.2) : Math.max(0, V.seg - dt * .8); if ((V.seg * 5 | 0) > (a * 5 | 0)) som.toca("coracao"); eGat.querySelector("i").style.width = V.seg * 100 + "%"; if (V.seg < 1) pronto = 0; else mostraDica("TOQUE PARA CONTINUAR"); }
     if (pronto && !V.sai && !V.troca) V.sai = .001; if (V.sai) V.sai += dt / .42; const pr = q.preto || q.titulo ? 1 : Math.max(1 - V.t / .5, V.sai || 0); pinta(q, V.t, cl(Math.max(pr, q.eu ? .22 : 0), 0, 1)); if (V.sai >= 1 && !V.troca) { V.pulaQ = 0; avanca(); }
   }
-  function acaba() { if (!V.on) return; V.on = 0; cancelAnimationFrame(V.raf); som.cama(null); som.fundo(null); if (F.voz) { F.voz.pause(); F.voz = null; } F.l = null; fecha0(); for (const n in VD) { VD[n].pause(); delete VD[n]; } soltaLacos(); for (const n in TX) { gl.deleteTexture(TX[n]); delete TX[n]; } solta0(); const f = V.fim; V.fim = null; if (f) f(); }
+  function acaba() { if (!V.on) return; if (V.nova) { const N = V.nova; V.nova = null; removeEventListener("message", N.ouve); document.removeEventListener("visibilitychange", N.vis); N.f.remove(); } V.on = 0; cancelAnimationFrame(V.raf); som.cama(null); som.fundo(null); if (F.voz) { F.voz.pause(); F.voz = null; } F.l = null; fecha0(); for (const n in VD) { VD[n].pause(); delete VD[n]; } soltaLacos(); for (const n in TX) { gl.deleteTexture(TX[n]); delete TX[n]; } solta0(); const f = V.fim; V.fim = null; if (f) f(); }
   /** o filme acabou: a tela grande e as ilustrações dele não ficam ocupando memória durante a partida */
   function solta0() { cv.width = cv.height = 2; const L = (V.L || []).flatMap((q) => [q.img, q.alt, ((window.EUCENA && EUCENA.troca(q)) || {}).img]).filter(Boolean); for (const n in IM) if (L.some((q) => n === q || n === q + "_z" || n.startsWith("cam/" + q + "_"))) delete IM[n]; V.L = null; V.q = null; }
   /** PULAR leva ao próximo momento que o jogador precisa decidir; se não há, termina */
-  function pula() { if (V.on) { const j = V.L.findIndex((q, i) => i > V.i && q.gatilho); if (V.q && V.q.gatilho) return; if (j > 0) { V.i = j - 1; V.q = null; F.l = null; avanca(); } else acaba(); } else if (T.on) { F.l = null; T.pular = 1; } }
+  function pula() { if (V.nova) { if (V.nova.gat) return; if (V.nova.pronto) V.nova.manda({ cmd: "pula" }); else acaba(); } else if (V.on) { const j = V.L.findIndex((q, i) => i > V.i && q.gatilho); if (V.q && V.q.gatilho) return; if (j > 0) { V.i = j - 1; V.q = null; F.l = null; avanca(); } else acaba(); } else if (T.on) { F.l = null; T.pular = 1; } }
   function fecha0() { if (window.EUCENA) EUCENA.esconde(); E.className = ""; [eNome, eTit, eGat, eCap].forEach((e) => e.classList.remove("on")); tiraRetrato(); eFala.children[0].textContent = eFala.children[1].textContent = ""; mostraDica(""); }
   // ---------- dentro do jogo: câmera, clima e conversa travada ----------
   const clima = { exp: 1, sat: 1, base: 1, aExp: 1, aSat: 1, tom: [1, 1, 1], aTom: [1, 1, 1] }, cam = { k: 0, x: 0, mh: 160 }, T = { on: 0, t: 0, e: "", z: null };
@@ -343,5 +358,7 @@ void main(){
   addEventListener("keydown", usa, true); addEventListener("keyup", usa, true); E.addEventListener("pointerdown", (e) => { e.stopPropagation(); if (e.target.classList.contains("pula")) return; V.aperta = 1; som.acorda(); toque(); if (V.on && !F.l) V.pulaQ = 1; }); addEventListener("pointerup", () => { V.aperta = 0; }); $q(".pula").addEventListener("click", (e) => { e.stopPropagation(); pula(); });
   for (const n of ["mousedown", "click", "touchstart", "wheel"]) E.addEventListener(n, (e) => e.stopPropagation(), { passive: true });
   aplica();
-  return { esquenta, radio, luzes, filme: (l, f, c, sat) => { V.sat = sat || .82; filme(l, f, c); }, trava, chefe, passo, clima, cam, som, presagio, pula, toque, get on() { return !!(V.on || T.on); }, get filmeOn() { return !!V.on; }, get estado() { return { V, T, F, X }; } };
+  /** cena que só existe na versão nova. Devolve false quando ela não pode tocar, e quem chamou segue com a conversa no mapa */
+  const cena = (id, fim, reserva) => { if (!temNova()) return false; cenaNova([id], fim, null, reserva || fim); return true; };
+  return { cena, temNova, get novaOn() { return !!V.nova; }, esquenta, radio, luzes, filme: (l, f, c, sat) => { V.sat = sat || .82; filme(l, f, c); }, trava, chefe, passo, clima, cam, som, presagio, pula, toque, get on() { return !!(V.on || T.on); }, get filmeOn() { return !!V.on; }, get estado() { return { V, T, F, X }; } };
 })();
