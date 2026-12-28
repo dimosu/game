@@ -22,7 +22,7 @@ window.PORTAO = (() => {
   function saiu() {
     if (!vale()) return; const k = S.runId + "|14"; if (run === k || filme) return; run = k; filme = 1;
     const luta = () => { filme = 0; if (!S.player || S.mode !== "play") return; S.player.face = -1; S.player.aim = Math.PI; S.buyPhase.t = S.buyPhase.duration; };
-    if (!(window.CINE && CINE.cena && CINE.cena("ademir.lore", luta))) luta();
+    luta(); // a história dele passa depois da entrada e da conversa, junto com a dos outros chefes (cinema.js)
   }
   return { preso, luta, semHorda, limite, fechada, saiu, get filme() { return !!filme; } };
 })();

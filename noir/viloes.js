@@ -43,7 +43,7 @@ window.VILOES = (() => {
     CINE.chefe(z, d.nome, d.sub, HIST.camp() ? d.falas : null);
   }
   /** no começo do update: decide a entrada e a saída. Nunca para o mundo por conta própria */
-  function passo(dt) { CHEFEON.passo(dt); if (window.DESPEDIDA) { DESPEDIDA.vigia(); if (DESPEDIDA.c) return; } if (window.DUVIDA) DUVIDA.passo(dt); if (window.HUMANO) HUMANO.passo(dt); if (window.RESPEITO) RESPEITO.passo(dt); if (window.GOLPES) GOLPES.passo(dt); if (window.ESTILO) ESTILO.passo(dt); if (window.LENTE) LENTE.passo(dt); if (window.MOTIVO) MOTIVO.passo(dt); if (window.MISSOES) MISSOES.passo(dt); if (window.AGENTE) AGENTE.passo(dt); if (window.MECHA) MECHA.passo(dt); if (window.GSOM) GSOM.passo(dt); if (window.LOJISTAS) LOJISTAS.passo(dt); if (window.FERIDAS) FERIDAS.passo(dt);
+  function passo(dt) { CHEFEON.passo(dt); if (window.DESPEDIDA) { DESPEDIDA.vigia(); if (DESPEDIDA.c) return; } if (window.DUVIDA) DUVIDA.passo(dt); if (window.HUMANO) HUMANO.passo(dt); if (window.RESPEITO) RESPEITO.passo(dt); if (window.GOLPES) GOLPES.passo(dt); if (window.ESTILO) ESTILO.passo(dt); if (window.LENTE) LENTE.passo(dt); if (window.ARENA) ARENA.passo(dt); if (window.MOTIVO) MOTIVO.passo(dt); if (window.MISSOES) MISSOES.passo(dt); if (window.AGENTE) AGENTE.passo(dt); if (window.MECHA) MECHA.passo(dt); if (window.GSOM) GSOM.passo(dt); if (window.LOJISTAS) LOJISTAS.passo(dt); if (window.FERIDAS) FERIDAS.passo(dt);
     if (CHEFEON.guest()) { if (V && CHEFEON.roda() && !CINE.on) { V.t += dt; if (V.id === "lava") pneus(dt); if (V.id === "adega") ADEMIR.discos(dt); } return; }
     if (!CHEFEON.roda() || !window.HIST || window.ETAPA && ETAPA.on || !HIST.camp() && !V) return; const m = M(), d = window.ROTEIRO && ROTEIRO[m.id] && ROTEIRO[m.id].vilao, k = S.runId + m.id; if (id !== k) { id = k; V = null; passo.feito = 0; } if (!d || CINE.on) return;
     if (!V) { if (m.id === "lapa" && HIST.camp() && S.round === d.onda && !passo.feito && !S.buyPhase.active && !S.player.dead && S.spawned > 3) { passo.feito = 1; comeca(d, m); } return; }
@@ -72,7 +72,7 @@ window.VILOES = (() => {
   }
   const fumaca = (q) => { for (let i = 0; i < 22; i++) PONTE.G.part.push({ x: q.x * K + rnd(-20, 20), y: (322 - q.y) * K + rnd(4, 96), z: rnd(4, 22), s: rnd(5, 11), c: [.16, .15, .15], a: .6, vx: rnd(-34, 34), vy: rnd(6, 34), vida: rnd(.5, 1.1), cres: 12 }); };
   /** corpo do vilão a cada passo. true = eu mando, o jogo não mexe */
-  function z(q, dt) { if (q.vil === "mecha") return MECHA.z(q, dt); parede(q, dt); if (q.vil === "agente" || q.vil === "drone") return AGENTE.z(q, dt); if (q.vil === "trem") return ESTILO.trem(q, dt);
+  function z(q, dt) { if (window.ARENA && ARENA.toma(q, dt)) return true; if (q.vil === "mecha") return MECHA.z(q, dt); parede(q, dt); if (q.vil === "agente" || q.vil === "drone") return AGENTE.z(q, dt); if (q.vil === "trem") return ESTILO.trem(q, dt);
     if (!V) { q.vil = 0; return false; } const p = S.player, dx = p.x - q.x, ad = Math.abs(dx); if (q.vil === "antena") { q.stun = 0; q.anim = "Idle"; q.vx = q.vy = 0; return true; }
     if (V.id !== "adega" && ESTILO.extra(q, dt, V)) { phys(q, dt); return true; }
     if (V.id === "adega") return ADEMIR.z(q, dt);
@@ -90,7 +90,7 @@ window.VILOES = (() => {
       phys(q, dt); return true; }
     if (V.id === "quadra") { // nunca briga: guarda distância e lê a lista. Machucar durante a leitura quebra o megafone em três vezes
       q.face = Math.sign(dx) || 1; if (V.quebra >= 3) { q.anim = "Idle"; q.vx = 0; phys(q, dt); return true; } V.cd -= dt;
-      if (V.lendo > 0) { V.lendo -= dt; q.anim = "Idle"; q.vx = 0; if (V.lendo <= 0) { V.dor = 0; for (const l of [-1, 1]) { const x = fora(l); if (!naVista(x)) { const n = nasce(x, ["ze", "ze3", "vovo", "gari", "motoboy"][R() * 5 | 0]); if (n) n.run = true; } } } }
+      if (V.lendo > 0) { V.lendo -= dt; q.anim = "Idle"; q.vx = 0; if (V.lendo <= 0) { V.dor = 0; if (HIST.camp()) V.multa = 3; /* na campanha ninguém vem: quem deixou ele terminar a lista leva três cobranças seguidas */ else for (const l of [-1, 1]) { const x = fora(l); if (!naVista(x)) { const n = nasce(x, ["ze", "ze3", "vovo", "gari", "motoboy"][R() * 5 | 0]); if (n) n.run = true; } } } }
       else { if (V.cd < 0) { V.cd = 6.5; V.lendo = 2.4; V.dor = 0; diz("TONINHO RECIBO", NOMES[V.nn = ((V.nn || 0) + 1) % NOMES.length]); } const m = M(), al = ad < 120 ? -q.face : ad > 210 ? q.face : 0, x = q.x + al * 66 * dt; q.anim = al && x > m.inner[0] + 20 && x < m.inner[1] - 20 ? "Walk" : "Idle"; if (q.anim === "Walk") q.x = x; q.vx = 0; }
       phys(q, dt); return true; }
     if (V.id === "copa") { V.sol -= dt; if (V.agarra > 0) { V.agarra -= dt; q.vx = 0; q.anim = "Attack"; q.face = Math.sign(dx) || 1; p.vx = 0; p.x = cl(p.x - q.face * 0 + (V.lado || -1) * 34 * dt, M().inner[0] + 10, M().inner[1] - 10); q.x = cl(p.x - q.face * 17, M().inner[0], M().inner[1]); if ((V.dg = (V.dg || 0) - dt) < 0) { V.dg = .6; hurtPlayer(7); } if (V.agarra <= 0) V.sol = 3; phys(q, dt); return true; }

@@ -3,20 +3,24 @@
 "use strict";
 window.FIGURA = (() => {
   const K = 90 / 62, R = Math.random, cl = (v, a, b) => v < a ? a : v > b ? b : v, QUEM = { adega: "ademir", lava: "moacir", quadra: "toninho", copa: "afogado", trem: "maquinista" }, FOLHA = {}, EST = new WeakMap();
-  const PASSO = { ademir: 74, ademirmq: 74, ademirbt: 74, moacir: 78, moacir1: 78, moacir2: 78, moacir3: 78, toninho: 66, afogado: 68, momo: 60, momosolto: 64, dono: 82, maquinista: 72, observador: 68, capitao: 76 }, METAL = { dono: 1, momo: 1 }, JOGA = /^(chave|garrafas|coroa|recibo|cospe|cabo|chama|assobio|apagao)$/, TONTO = /^(falha|perdido|cansa|tonto)$/, PREP = /^(prepara|ergue)$/, LATARIA = ["moacir", "moacir1", "moacir2", "moacir3"];
+  const PASSO = { ademir: 74, ademirmq: 74, ademirbt: 74, moacir: 78, moacir1: 78, moacir2: 78, moacir3: 78, toninho: 66, afogado: 68, momo: 60, momosolto: 64, dono: 82, maquinista: 72, observador: 68, observador1: 68, capitao: 76 }, METAL = { dono: 1, momo: 1 }, JOGA = /^(chave|garrafas|coroa|recibo|cospe|cabo|chama|assobio|apagao)$/, TONTO = /^(falha|perdido|cansa|tonto)$/, PREP = /^(prepara|ergue)$/, LATARIA = ["moacir", "moacir1", "moacir2", "moacir3"];
   let corpos = [], run = "";
   const nome = (z) => { if (!z) return ""; if (z.vil === "lapa") return z.ex && z.ex.livre ? "momosolto" : "momo"; if (z.vil === "adega") return z.figT || "ademirmq"; if (z.vil === "lava") return "moacir" + (window.VILOES && VILOES.V && VILOES.V.z === z ? ["", 1, 2, 3][VILOES.V.placa] : ""); // número = quantas chapas ainda estão no corpo
-    if (z.vil) return QUEM[z.vil] || ""; if (z.boss && !z.cap && window.HIST && HIST.camp() && M().id === "lapa" && !(window.ETAPA && ETAPA.on)) return "dono"; if (z.cap) return "capitao"; if (z.boss && !z.etapa) return "observador"; return z.figN || ""; };
+    if (z.vil) return QUEM[z.vil] || ""; if (z.boss && !z.cap && window.HIST && HIST.camp() && M().id === "lapa" && !(window.ETAPA && ETAPA.on)) return "dono"; if (z.cap) return "capitao"; if (z.boss && !z.etapa) return z.hp > (z.maxHp || 1) * TOUCA ? "observador" : "observador1"; return z.figN || ""; };
+  const TOUCA = .28; // com menos que isso de vida o capuz do Elias cai e o olho começa a falhar
   /** acha no desenho o olho (frente da cabeça) e a luz vermelha da câmera, contados do pé e do meio */
   function marcos(c) {
     const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; let r = 0, y0 = Math.round(h * .085), l = [0, 0, 0]; for (let y = y0 - 1; y <= y0 + 1; y++) for (let x = w - 1; x >= 0; x--) if (d[(y * w + x) * 4 + 3] > 90) { r = Math.max(r, x); break; }
     for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 90 && d[i] > 170 && d[i + 1] < 80 && d[i + 2] < 80) { l[0] += i / 4 % w; l[1] += Math.floor(i / 4 / w); l[2]++; } 
+    let en = 0, ex = 0, ey = 0; for (let i = 0; i < d.length; i += 4) if (d[i] === 122 && d[i + 1] === 10 && d[i + 2] === 8) { ex += i / 4 % w; ey += Math.floor(i / 4 / w); en++; } if (en) l = [ex, ey, en]; // olho infravermelho do Elias: cor marcada no recorte
     let bi = null, bn = 0, bx = 0, by = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 90 && d[i + 2] > 190 && d[i + 2] - d[i] > 60) { bx += i / 4 % w; by += Math.floor(i / 4 / w); bn++; } if (bn) bi = [bx / bn - w / 2, h - by / bn]; // chama piloto do maçarico: azul viva
-    return { bico: bi, olho: [r - 4 - w / 2, h - y0], led: l[2] ? [l[0] / l[2] - w / 2, h - l[1] / l[2]] : null };
+    return { w, h, bico: bi, olho: [r - 4 - w / 2, h - y0], led: l[2] ? [l[0] / l[2] + .5 - w / 2, h - l[1] / l[2] - .5] : null };
   }
   function folha(n) { if (FOLHA[n]) return FOLHA[n]; const f = FOLHA[n] = { n, q: [], ok: 0, erro: 0 }; for (let k = 0; k < 16; k++) { const i = new Image(); i.onload = () => { const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; c.getContext("2d").drawImage(i, 0, 0); f.q[k] = { c, t: MOTOR.textura(c), ...marcos(c) }; f.ok++; }; i.onerror = () => { f.erro = 1; }; i.src = "noir/pecas/etapas/fg-" + n + "-" + k + ".png"; } return f; }
+  /** o capuz solta: trapo voando para trás e poeira do pano */
+  function capuz(z) { const f = z.face || 1, e = EST.get(z), y = (e && e.y || 0) + 100; S.cam.shake = Math.max(S.cam.shake, 6); try { SFX.whoosh(); } catch (x) {} for (let i = 0; i < 26; i++) PONTE.G.part.push({ x: z.x * K + R() * 16 - 8, y: y + R() * 12, z: 14, s: 1 + R() * 2.4, c: i % 3 ? [.2, .2, .19] : [.11, .11, .11], a: 1, vx: -f * (30 + R() * 90), vy: 10 + R() * 70, g: 150, vida: 1 + R(), luz: 1, gira: 5, dx: 2, dy: 1 }); }
   /** true quando este corpo é desenhado aqui e não pelo esqueleto */
-  const tem = (z) => { let n = nome(z); if (!n) return false; if (z.vil === "lava") { LATARIA.forEach(folha); if (folha(n).ok < 16) n = "moacir"; } const f = folha(n); if (!f.erro) z.figN = n; return f.ok === 16; };
+  const tem = (z) => { let n = nome(z); if (!n) return false; if (z.vil === "lava") { LATARIA.forEach(folha); if (folha(n).ok < 16) n = "moacir"; } if (/^observador/.test(n)) { folha("observador"); if (folha("observador1").ok < 16) n = "observador"; if (z.figN === "observador" && n === "observador1") capuz(z); } const f = folha(n); if (!f.erro) z.figN = n; return f.ok === 16; };
   const S1 = [158, 16, 18], S2 = [98, 7, 10], S3 = [46, 4, 6], NIVEL = [.88, .72, .55, .38, .2];
   function fere(e, f) { // repinta as 16 poses com as feridas deste chefe
     e.t = f.q.map((q, k) => {
@@ -48,13 +52,13 @@ window.FIGURA = (() => {
     if (z.some && z.state === "dead") return; const f = folha(z.figN), k = pose(z, e, dt); if (k !== e.k) { e.k = k; e.troca = .11; } e.troca = Math.max(0, e.troca - dt); const t = (e.t || f.q.map((q) => q.t))[k]; if (!t) return; const b = z._nr, anda = k > 1 && k < 8, s = e.troca / .11, d = z.face || 1; const alvo = anda ? cl(e.v / 340, 0, 1) * .12 : 0; e.lean += (alvo - e.lean) * (1 - Math.exp(-dt * 8)); const res = k < 2 || z.desp === 14 ? Math.sin(S.t * 2.1 + z.x * .01) * .006 : 0, br = z.flashT > 0 ? 1.7 : 1.22, treme = TONTO.test(z.ex && z.ex.st || "") ? Math.sin(S.t * 70) * .8 : 0;
     const y = (z.gy != null ? 0 : 0) + (b ? b.piso || 0 : 0) + Math.max(0, z.alto || 0) + (322 - z.y > 1 ? (322 - z.y) * K : 0) + (anda ? Math.abs(Math.sin(e.fase * 6.283)) * 1.5 : 0) - (z.afunda || 0); if (z.emerge > .3 && z.boss) return; const cp = e.n >= 4 && k < 8 ? .045 : 0;
     if (dt > 0 && e.n > 1 && z.state !== "dead" && (e.pinga = (e.pinga || 0) - dt) < 0) { e.pinga = [9, 9, 1.4, .9, .5, .3][e.n] * (.7 + R() * .6); if (METAL[e.fn]) { GOLPES.estilhaco(z.x + (R() - .5) * 20, z.y - 20 - R() * 44, 3 + e.n, [8, 4.4, 1]); if (e.n > 2) PONTE.G.part.push({ x: z.x * K, y: y + 80, z: 2, s: 5, cres: 10, nuv: .5, c: [.13, .13, .14], a: .5, vx: 6, vy: 34, g: -8, vida: 1.3 }); } else PONTE.G.CB.sangue(z.x * K + (R() - .5) * 14, y + 30 + R() * 34, 6, R() < .5 ? -1 : 1, 2 + e.n, .22); }
-    e.y = y; PL.push(ATOR.quad(t, z.x * K + treme, y, z.state === "dead" ? 1 : 4, -d * (e.lean + cp) , { d, ax: .5, ay: 0, ex: 1 + s * .03 - res, ey: 1 - s * .045 + res, cor: [br, br, br, 0], rug: .55 })); if (z.afunda > 0 && PL.length) { const q = PL[PL.length - 1]; if (q.o[1] + q.w[1] > 1) { q.w[0] = 0; q.uv = q.uv || [0, 0, 1, 1]; PONTE.corta(q, 1); } else PL.pop(); }
+    e.y = y; PL.push(ATOR.quad(t, z.x * K + treme, y, z.state === "dead" ? 1 : 4, -d * (e.lean + cp) , { d, ax: .5, ay: 0, ex: 1 + s * .03 - res, ey: 1 - s * .045 + res, cor: [br, br, br, 0], rug: .55 })); { const q = PL[PL.length - 1]; e.Q = { o: q.o.slice(), u: q.u.slice(), w: q.w.slice() }; } if (z.afunda > 0 && PL.length) { const q = PL[PL.length - 1]; if (q.o[1] + q.w[1] > 1) { q.w[0] = 0; q.uv = q.uv || [0, 0, 1, 1]; PONTE.corta(q, 1); } else PL.pop(); }
   }
   function desenha(PL, LZ, dt, tempo) {
     const r = S.runId + "|" + S.mi; if (r !== run) { run = r; corpos = []; } for (const z of S.zs) if ((z.vil || z.boss || z.figN) && tem(z)) { const e = estado(z); quadro(PL, z, e, dt); if (z.state === "dead" && !z.figM) { z.figM = 1; corpos.push(z); } }
     for (const z of corpos) if (!S.zs.includes(z)) { z.deadT = (z.deadT || 1) + dt; quadro(PL, z, EST.get(z), dt); }
   }
-  /** ponto do desenho atual no mundo: "olho" ou "led" */
-  const ponto = (z, q) => { const e = EST.get(z), f = e && FOLHA[e.fn], o = f && f.q[e.k] && f.q[e.k][q]; return o ? [z.x * K + o[0] * (z.face || 1), (e.y || 0) + o[1]] : null; };
+  /** ponto do desenho atual no mundo: "olho" ou "led". Sai do próprio quadro desenhado: acompanha inclinação, esticada e tremida do corpo */
+  const ponto = (z, q) => { const e = EST.get(z), f = e && FOLHA[e.fn], o = f && f.q[e.k] && f.q[e.k][q]; if (!o) return null; const Q = e.Q, m = f.q[e.k]; if (!Q || !m.w) return [z.x * K + o[0] * (z.face || 1), (e.y || 0) + o[1]]; const a = o[0] / m.w + .5, b = o[1] / m.h; return [Q.o[0] + Q.u[0] * a + Q.w[0] * b, Q.o[1] + Q.u[1] * a + Q.w[1] * b]; };
   return { tem, desenha, ponto, folha, nome, FOLHA };
 })();

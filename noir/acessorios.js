@@ -5,7 +5,7 @@ window.ACESS = (() => {
   const IT = [
     { t: "ac", id: "ac_laser", name: "MIRA LASER", price: 2500, desc: "um ponto vermelho mostra onde a bala vai. Espalha metade em qualquer arma, até o fim da partida" },
     { t: "ac", id: "ac_pente", name: "PENTE ESTENDIDO", price: 3000, desc: "a arma que está na mão ganha metade a mais de balas no pente" },
-    { t: "ac", id: "ac_mochila", name: "MOCHILA", price: 4000, desc: "carrega mais uma arma grande e metade a mais de munição de reserva. A tecla B troca a arma da mão com a da mochila" }];
+    { t: "ac", id: "ac_mochila", name: "MOCHILA", price: 4000, desc: "leva duas armas grandes e uma pequena, e metade a mais de munição de reserva. A tecla B troca as duas grandes" }];
   const P_ = () => S.player, tem = (id) => { const p = P_(), w = p && curW(); return id === "ac_laser" ? !!p.laser : id === "ac_mochila" ? !!p.mochila : !!(w && w.ext); };
   function icone(id) {
     const c = document.createElement("canvas"); c.width = c.height = 24; const x = c.getContext("2d"), r = (a, b, w, h, k) => { x.fillStyle = k; x.fillRect(a, b, w, h); };
@@ -21,8 +21,8 @@ window.ACESS = (() => {
   let vestida = 0; // G.P é emprestado a cada boneco do quadro: guardar aqui, senão a roupa inteira era remontada 60 vezes por segundo
   const veste = () => { const G = window.PONTE && PONTE.G; if (!G || !G.RP) return; const q = P_() && P_().mochila ? 1 : 0; G.P.mochila = q; if (vestida !== q) { vestida = q; try { G.RP.atualiza(); } catch (e) { console.warn("mochila", e); } } };
   /** guarda na mochila a arma que cairia no chão */
-  function guarda(w) { const p = P_(); if (!p || !p.mochila || p.bag || !w) return false; p.bag = w; UI.toast(WEAP[w.id].name + " FOI PARA A MOCHILA (B)", "#ffd84a"); return true; }
-  function troca() { const p = P_(); if (S.mode !== "play" || !p || !p.mochila || !p.bag || p.dead || p.down > 0 || window.CINE && CINE.on) return; const s = p.cur === 1 || p.cur === 0 ? p.cur : 1, w = p.ws[s]; p.ws[s] = p.bag; p.bag = w || null; p.cur = s; p.relT = 0; p.swapT = .55; try { FXP.som("k_mochila", p.x, .7, { rev: 0 }); } catch (e) {} }
+  function guarda(w) { const p = P_(); if (!p || !p.mochila || p.bag || !w || oneHand(w.id)) return false; /* a mochila é da arma grande: a pequena tem o lugar dela */ p.bag = w; UI.toast(WEAP[w.id].name + " FOI PARA A MOCHILA (B)", "#ffd84a"); return true; }
+  function troca() { const p = P_(); if (S.mode !== "play" || !p || !p.mochila || !p.bag || p.dead || p.down > 0 || window.CINE && CINE.on) return; const s = 0, w = p.ws[s]; p.ws[s] = p.bag; p.bag = w || null; p.cur = s; p.relT = 0; p.swapT = .55; try { FXP.som("k_mochila", p.x, .7, { rev: 0 }); } catch (e) {} }
   // ---------- aparar ----------
   /** true = golpe aparado. Só vale contra quem está na frente e perto */
   function apara() {
@@ -42,6 +42,6 @@ window.ACESS = (() => {
   const si = shopItems, ss = shopState, sb = shopBuy; IT.forEach((i) => { i.icon = i.id; ICONS[i.id] = icone(i.id); });
   shopItems = function (cat) { const L = si.apply(this, arguments); return cat === "gear" ? L.concat(IT) : L; };
   shopState = function (it) { const st = ss.apply(this, arguments); if (!it || it.t !== "ac") return st; const j = tem(it.id); return { price: st.price, owned: j ? 1 : 0, label: j ? "JÁ TEM" : "COMPRAR", dis: j }; };
-  shopBuy = function (it) { const ok = sb.apply(this, arguments); if (ok && it && it.t === "ac") compra(it.id); return ok; };
+  shopBuy = function (it) { const ok = sb.apply(this, arguments); if (ok && it && it.t === "ac" && IT.some((i) => i.id === it.id)) compra(it.id); return ok; };
   return { apara, guarda, troca, desenha, icone, compra, tem, IT, res: () => typeof S !== "undefined" && S.player && S.player.mochila ? 1.5 : 1 };
 })();

@@ -232,7 +232,7 @@ body.tq #nh #nhObj.curto .hiDica:not(.hiVai){display:none}@media(prefers-reduced
     setInterval(() => {
       if (S.mode !== "play" || !S.player) return; const k = S.runId + M().id; if (run !== k) { run = k; DITO.length = 0; novas = 0; tt = ""; for (const q in deles) delete deles[q]; }
       const o = $("nhObj"), n = o && o.classList.contains("on") ? o._tt || "" : "", ag = performance.now(); if (n !== tt) { tt = n; if (n) { ate = ag + 12000; curto = ag + 8000; $("tqMapa") && $("tqMapa").classList.add("novo"); } } if (o) o.classList.toggle("curto", ag > curto);
-      const h = "<b>" + (G_() ? "TOUCHPAD" : "M") + "</b>RÁDIO E MAPA"; if (d._h !== h) { d._h = h; d.innerHTML = h; } d.classList.toggle("off", ag > ate); if (ag > ate && $("tqMapa")) $("tqMapa").classList.remove("novo");
+      const h = "<b>" + (G_() ? "TOUCHPAD" : "M") + "</b>RÁDIO E MAPA"; if (d._h !== h) { d._h = h; d.innerHTML = h; } d.classList.toggle("off", ag > ate || !!(window.ETAPA && ETAPA.on)); /* nas etapas o papel da missão ocupa esse lugar */ if (ag > ate && $("tqMapa")) $("tqMapa").classList.remove("novo");
     }, 300); }
   E.classList.add("hidden"); return { abre, fecha, aberto, ouviu, rede, alvo, desenha, marca: poeMarca, lista, toca, vista: () => ({ z, ox, W, H, sel, tipo, aba, img: !!img, pinos: pinos.map((q) => ({ id: q.o.id, x: q.x, y: q.y })) }), get minha() { return marca; }, get deles() { return deles; } };
 })();

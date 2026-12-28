@@ -18,7 +18,7 @@ window.ROUPEIRO = (() => {
     "acc:caveira_m": ["mascara", "m-caveira"], "acc:hoquei": ["mascara", "m-hoquei"], "acc:fone": ["ouvido", "f-dj"]
   };
   // peças com nome próprio pedem outro desenho
-  const UNICA = { jaqueta_jeans: ["blusa", "jaqueta"], jaqueta_couro: ["blusa", "couro"], lv_jaqueta_cobra: ["blusa", "couro"], calca_moletom: ["calca", "jogger"], p1_calca_rasgada: ["calca", "rasgada"], pp_calca_rasgada_preta: ["calca", "rasgada"], coturno: ["pe", "coturno"], s1_coturno_neve: ["pe", "coturno"], chapeu_malandro: ["chapeu", "h-malandro"], lv_panama_velho: ["chapeu", "h-malandro"], lv_capacete_obra: ["chapeu", "h-obra"], lv_oculos_solda: ["oculos", "o-solda"], bx_r10: ["chapeu", "h-boina-militar"] };
+  const UNICA = { jaqueta_jeans: ["blusa", "jaqueta"], jaqueta_marcos: ["blusa", "jaqueta"], jaqueta_couro: ["blusa", "couro"], lv_jaqueta_cobra: ["blusa", "couro"], calca_moletom: ["calca", "jogger"], p1_calca_rasgada: ["calca", "rasgada"], pp_calca_rasgada_preta: ["calca", "rasgada"], coturno: ["pe", "coturno"], s1_coturno_neve: ["pe", "coturno"], chapeu_malandro: ["chapeu", "h-malandro"], lv_panama_velho: ["chapeu", "h-malandro"], lv_capacete_obra: ["chapeu", "h-obra"], lv_oculos_solda: ["oculos", "o-solda"], bx_r10: ["chapeu", "h-boina-militar"] };
   // peça do tronco que vai por cima de outra (v30.40): só a aberta. eq.top1 = POR CIMA, eq.top2 = POR FORA
   const TOPO = { top1: "cima", top2: "fora" };
   /** a peça da conta pode ir por cima de outra? */
@@ -35,6 +35,7 @@ window.ROUPEIRO = (() => {
       r[q[0]] = q[1]; if (es) { if (tint && ok(tint[id]) && LOOK.tintOk(id, tint[id])) r.cores[ATELIE.SLOTS.includes(q[0]) ? q[0] + ":" + q[1] : q[1]] = [tint[id]]; continue; } const c = cores(id, tint), k = ATELIE.SLOTS.includes(q[0]) ? q[0] + ":" + q[1] : q[1]; if (!c.length) continue; if (it.nv) { if (tint && ok(tint[id]) && LOOK.tintOk(id, tint[id])) r.cores[k] = [c[0]]; continue; } // roupa nova já vem com as cores dela; a tinta muda só a principal
       const n = Math.max(1, (ATELIE.SLOTS.includes(q[0]) ? ATELIE.padrao(q[0], q[1]) : ATELIE.zonasDe(q[1])).length || 1), det = !/^(moletom|capuz|tatica|social|bermuda|abada|regata)$/.test(it.kind) && ok(it.d) ? it.d : c[1] || c[0]; // nessas a segunda cor do ateliê é a dobra do tecido
       r.cores[k] = Array.from({ length: Math.min(5, n) }, (_, i) => i === 0 ? c[0] : i === 1 ? det : c[1] || c[0]); }
+    if (e.chest === "jaqueta_marcos") { r.cores["camiseta:lisa"] = ["#7e161c"]; if (!r.ouvido && l.body !== 1) r.ouvido = "f-lapis"; }
     r.cabFan = r.fantasia && (r.chapeu || r.oculos || r.mascara || r.ouvido) ? 0 : 1; // com chapéu, óculos ou fone por cima da fantasia aparece o rosto da pessoa
     return r;
   }
@@ -77,7 +78,7 @@ window.ROUPEIRO = (() => {
   const V = "2", guardada = () => { try { return localStorage.getItem(LS); } catch (e) { return null; } };
   /** veste a roupa da conta no corpo de MEU PERSONAGEM */
   function usa() {
-    if (typeof SAVE === "undefined" || !SAVE.d || !SAVE.d.look || !SAVE.d.eq) return false; const g = guardada(), r = converte(SAVE.d.look, SAVE.d.eq, SAVE.d.tint); let antes = null; if (g) try { antes = JSON.parse(g[0] === V ? g.slice(1) : g)[0]; } catch (e) {}
+    if (typeof SAVE === "undefined" || !SAVE.d || !SAVE.d.look || !SAVE.d.eq) return false; if (!SAVE.d.eu && !SAVE.d.created && !ATELIE.guardado().ap) return false; /* ninguém montou personagem ainda: fica o Marcos das cenas */ const g = guardada(), r = converte(SAVE.d.look, SAVE.d.eq, SAVE.d.tint); let antes = null; if (g) try { antes = JSON.parse(g[0] === V ? g.slice(1) : g)[0]; } catch (e) {}
     if (antes) corpo(r, SAVE.d.look, antes); ATELIE.AP = r; ATELIE.usa = true; try { localStorage.setItem(LS, V + marca()); } catch (e) {} return true;
   }
   /** a criação terminou: o que está na tela é o corpo da pessoa, e a conta veste a roupa por cima */

@@ -5133,9 +5133,9 @@ const WEAP = {
   usp: { name: "USP-S", slot: "sec", cat: "secondary", price: 700, dmg: 62, rate: 0.22, mag: 12, res: 96, rel: 1.4, spread: 0.012, kind: "pistol", pellets: 1, pierce: 0, shake: 1 },
   fiveseven: { name: "FIVE-SEVEN", slot: "sec", cat: "secondary", price: 900, dmg: 46, rate: 0.16, mag: 20, res: 120, rel: 1.4, spread: 0.03, kind: "pistol", pellets: 1, pierce: 1, shake: 1 },
   deagle: { name: "DESERT EAGLE", slot: "sec", cat: "secondary", price: 1100, dmg: 128, rate: 0.38, mag: 7, res: 56, rel: 1.6, spread: 0.02, kind: "pistol", pellets: 1, pierce: 1, shake: 3 },
-  smg: { name: "MAC-10", slot: "pri", cat: "primary", price: 1e3, dmg: 24, rate: 0.075, mag: 30, res: 210, rel: 1.7, spread: 0.08, kind: "smg", pellets: 1, pierce: 0, shake: 1 },
-  skorpion: {name: "SKORPION",slot: "pri",cat: "primary",price: 900,dmg: 22,rate: 0.06,mag: 20,res: 200,rel: 1.6,spread: 0.09,kind: "smg",pellets: 1,pierce: 0,shake: 1},
-  uzi: { name: "UZI", slot: "pri", cat: "primary", price: 1250, dmg: 27, rate: 0.08, mag: 32, res: 224, rel: 1.8, spread: 0.07, kind: "smg", pellets: 1, pierce: 0, shake: 1 },
+  smg: { name: "MAC-10", slot: "sec", cat: "secondary", price: 1e3, dmg: 24, rate: 0.075, mag: 30, res: 210, rel: 1.7, spread: 0.08, kind: "smg", pellets: 1, pierce: 0, shake: 1 },
+  skorpion: {name: "SKORPION",slot: "sec",cat: "secondary",price: 900,dmg: 22,rate: 0.06,mag: 20,res: 200,rel: 1.6,spread: 0.09,kind: "smg",pellets: 1,pierce: 0,shake: 1},
+  uzi: { name: "UZI", slot: "sec", cat: "secondary", price: 1250, dmg: 27, rate: 0.08, mag: 32, res: 224, rel: 1.8, spread: 0.07, kind: "smg", pellets: 1, pierce: 0, shake: 1 },
   mp5: {name: "MP5",slot: "pri",cat: "primary",price: 1500,dmg: 30,rate: 0.075,mag: 30,res: 240,rel: 1.9,spread: 0.045,kind: "smg",pellets: 1,pierce: 0,shake: 1},
   shotgun: { name: "DOZE", slot: "pri", cat: "primary", price: 1100, dmg: 38, rate: 0.8, mag: 6, res: 42, rel: 2.3, spread: 0.16, kind: "shotgun", pellets: 8, pierce: 0, shake: 4, range: 260 },
   serrada: {name: "SHOTGUN CANO SERRADO",slot: "pri",cat: "primary",price: 950,dmg: 46,rate: 0.5,mag: 2,res: 36,rel: 1.9,spread: 0.24,kind: "shotgun",pellets: 10,pierce: 0,shake: 5,range: 190},
@@ -5176,7 +5176,7 @@ const RANKS = {
 function wst(w2) {
   const W = WEAP[w2.id], K2 = RANKS[w2.rk || "blue"];
   const am = typeof S !== "undefined" && S.player && S.player.perks && S.player.perks.rodada ? 1.25 : 1;
-  return { dmg: W.dmg * K2.dmg, rate: W.rate * (K2.rate || 1), mag: Math.round(W.mag * (K2.mag || 1) * am * (w2.ext ? 1.5 : 1)), res: Math.round(W.res * (K2.mag || 1) * am * (window.ACESS ? ACESS.res() : 1)), rel: W.rel * (K2.rel || 1), pierce: (W.pierce || 0) + (K2.pierce || 0) };
+  return { dmg: W.dmg * K2.dmg, rate: W.rate * (K2.rate || 1), mag: Math.round(W.mag * (K2.mag || 1) * am * (w2.ext ? 1.5 : 1)) * (window.PORTE && PORTE.par(w2) ? 2 : 1), res: Math.round(W.res * (K2.mag || 1) * am * (window.ACESS ? ACESS.res() : 1)), rel: W.rel * (K2.rel || 1), pierce: (W.pierce || 0) + (K2.pierce || 0) };
 }
 function dps(w2) {
   const W = WEAP[w2.id], s = wst(w2);
@@ -5336,7 +5336,7 @@ function addPerk(k) {
 function oneHand(id) {
   const W = WEAP[id];
   const b = W && W.modelo || id;
-    return !!W && (W.kind === "pistol" || b === "smg" || b === "uzi");
+    return !!W && (W.kind === "pistol" || b === "smg" || b === "uzi" || b === "skorpion");
 }
 for (const k in PERKS) if (CONFIG.perkPrice[k]) PERKS[k].price = CONFIG.perkPrice[k];
 function perkMachine(c, R, x0, yBase, id) {
@@ -13484,7 +13484,7 @@ function roundCleared() {
   if (S.roundMinHp >= 0.5) mprog("clean");
   if (sp) {
     const p = S.player;
-    spawnItem(pick(["m4", "aug", "scar", "m249", "spas", "deagle"]), Math.random() < 0.08 ? "gold" : "purple", p.x + p.face * 40, p.y - 30);
+    spawnItem(pick(["m4", "aug", "scar", "g3", "tatica", "fal"]), Math.random() < 0.08 ? "gold" : "purple", p.x + p.face * 40, p.y - 30);
   }
 }
 function updateRounds(dt) {
@@ -13512,7 +13512,8 @@ function updateRounds(dt) {
   let alive = 0;
   for (const z of S.zs) if (z.state !== "dead") alive++;
   const n2 = S.round, maxA = maxAliveNow();
-  if (S.bossLvl && !S.bossSpawned && S.player && (!S.player.dead || ONL.anyUp())) {
+  // chefe só entra com a rua limpa: primeiro a horda inteira cai, vem o silêncio, e a luta é só com ele
+  if (S.bossLvl && !S.bossSpawned && S.spawned >= S.toSpawn && alive === 0 && S.player && (!S.player.dead || ONL.anyUp())) {
     S.bossT -= dt;
     if (S.bossT <= 0) {
       spawnBoss();
@@ -13948,6 +13949,7 @@ function fire() {
   if (w2.id === "deus" && typeof DEUS !== "undefined" && DEUS.gate(p)) return;
   if (p.fireT > 0 || p.relT > 0 || p.melT > 0 || p.swapT > 0 || p.butT > 0 || p.kickT > 0) return;
   if (!p.akOff && w2.id !== "deus" && buttTarget(p)) {
+    if (p.coldre && p.comFaca && window.PORTE) { PORTE.facada(p); return; } // pistola numa mão, faca na outra
     p.butT = p.butMax = 0.36;
     p.butHit = false;
     p.fireT = 0.4;
@@ -13958,10 +13960,14 @@ function fire() {
     if (w2.res > 0) reload();
     else {
       SFX.empty();
-      p.fireT = 0.3;
+      p.secoT = S.t + 0.4; // só o percussor: sem clarão nem faísca
+      p.fireT = 0.26;
+      p.seco = (p.seco | 0) + 1;
+      if (p.seco >= 2 && !p.akOff && window.PORTE) { p.seco = 0; PORTE.melhor(p, w2); }
     }
     return;
   }
+  p.seco = 0;
   w2.mag--;
   S.shotN++;
   if (!S.attract) S.stats.shots++;
@@ -14036,6 +14042,7 @@ function fire() {
     }
     if (M().criador) MAPA.VIDA.tiro(mx, my, dx, dy, stop, st.dmg);
     if (window.LENTE) LENTE.tiro(mx, my, dx, dy, stop);
+    if (window.ARENA) ARENA.tiro(mx, my, dx, dy, stop);
     for (const o of S.dynp) {
       if (!o.alive) continue;
       const t = rayBox(mx, my, dx, dy, o.x, o.y - o.h, o.x + o.w, o.y);
@@ -14090,7 +14097,7 @@ function buttHit(p) {
 function reload() {
   const p = S.player;
   if (melEq(p)) return;
-  const ak = akimbo(p), o = ak ? p.ws[p.cur ^ 1] : null, w2 = curW(), W = wst(w2);
+  const ak = akimbo(p) && !p.coldre, o = ak ? p.ws[p.cur ^ 1] : null, w2 = curW(), W = wst(w2);
   const need = w2.mag < W.mag && w2.res > 0, needO = o && o.mag < wst(o).mag && o.res > 0;
   if (p.relT > 0 || !(need || needO) || p.melT > 0) return;
   p.relT = W.rel * (p.perks.speed ? 0.5 : 1) * CHARS[S.ci].rel * (1 - CONFIG.meta.up.recarga.fx * metaLvl("recarga"));
@@ -14103,7 +14110,7 @@ function reload() {
 }
 function finishReload() {
   const p = S.player, list = [curW()];
-  if (akimbo(p)) list.push(p.ws[p.cur ^ 1]);
+  if (akimbo(p) && !p.coldre) list.push(p.ws[p.cur ^ 1]);
   for (const w2 of list) {
     const W = wst(w2), need = W.mag - w2.mag, take = Math.min(need, w2.res);
     w2.mag += take;
@@ -14114,6 +14121,8 @@ function melEq(p = S.player) {
   return !!p && p.cur === 2;
 }
 function akimbo(p = S.player) {
+  // coldre duplo: a arma pequena da mão vira duas iguais, com o mesmo pente somado. Com a faca na outra mão, volta a ser uma
+  if (p && p.coldre) { const w = p.cur !== 2 && p.ws[p.cur]; return !!w && oneHand(w.id) && !p.comFaca; }
   return !!(p && p.perks.dupla && p.cur !== 2 && p.ws[0] && p.ws[1] && oneHand(p.ws[0].id) && oneHand(p.ws[1].id));
 }
 function swapW() {
@@ -14123,6 +14132,8 @@ function swapW() {
   const has = [0, 1, 2].filter((i) => i === 2 ? !(window.PONTE && PONTE.on) || p.cur === 2 : p.ws[i]);
   if (has.length < 2) return;
   const k = has.indexOf(p.cur);
+  if (p.cur === 0 && p.bag && !p.bagVez && window.ACESS) { p.bagVez = 1; ACESS.troca(); return; }
+  p.bagVez = 0;
   if (p.cur !== 2) p.lastGun = p.cur;
   p.cur = has[(k + 1) % has.length];
   p.relT = 0;
@@ -14131,6 +14142,7 @@ function swapW() {
 }
 function selectSlot(i) {
   const p = S.player;
+  if (p && i === p.cur && i !== 2 && window.PORTE && PORTE.repete(p, i)) return;
   if (!p || i !== 2 && !p.ws[i] || p.cur === i || p.swapT > 0 || p.melT > 0) return;
   if (p.cur !== 2) p.lastGun = p.cur;
   p.cur = i;
@@ -14228,7 +14240,7 @@ function kickHit(p) {
 }
 function withOff(p, fn) {
   const c0 = p.cur, f0 = p.fireT, k0 = p.kick, r0 = p.recA;
-  p.cur = c0 ^ 1;
+  p.cur = p.coldre ? c0 : c0 ^ 1;
   p.fireT = p.fireT2;
   p.kick = p.kick2;
   p.recA = p.recA2;
@@ -14254,7 +14266,7 @@ function melee() {
   p.melT = p.melMax = Mw.time * (p.perks.corre ? 0.75 : 1);
   p.relT = 0;
   p.melHit = false;
-  SFX.whoosh(Mw.heavy || Mw.time > 0.55);
+  if (!(window.PORTE && PORTE.corta(p))) SFX.whoosh(Mw.heavy || Mw.time > 0.55);
   zBlockCheck(p);
 }
 function gunSlotFor(id) {
@@ -14269,6 +14281,7 @@ function gunSlotFor(id) {
   return WEAP[id].slot === "sec" ? 1 : 0;
 }
 function giveWeapon(id, rk = "blue", slotForce, ammo) {
+  if (window.PORTE) PORTE.ganhou(id);
   const p = S.player, slot = slotForce != null ? slotForce : gunSlotFor(id);
   const cur = p.ws[slot];
   let old = null;
@@ -14498,7 +14511,7 @@ const FXP = (() => {
   function vaiCorte(a, f, k) {
     const M_ = MELEE[k];
     if (!M_ || !M_.arc) return;
-    som("k_corta", a.x, 0.5);
+    if (window.PORTE) PORTE.deOutro(a, k); else som("k_corta", a.x, 0.5);
   }
   function corte(p, f, k) { vaiCorte(p, f, k); manda("s", f, k); }
   /** Arranhão no ator atingido pelo zumbi (jogador, bot ou parceiro). */
@@ -14684,6 +14697,7 @@ function hurtZ(z, dmg, head, src, dirx = 0, hx = z.x, hy = z.y - 30) {
   z.hitT = S.t;
   if (z.vil && window.VILOES) dmg = VILOES.dano(z, dmg, src);
   if (z.boss && window.LENTE) dmg = LENTE.dano(z, dmg, src);
+  if (window.ARENA) dmg = ARENA.dano(z, dmg);
   if (z.boss) {
     if (S.dmgRk === "diamond") dmg *= CONFIG.pap.bossKeep;
     if (z.immune > 0 || z.emerge > 0.4) {
@@ -14768,7 +14782,7 @@ function killZ(z, head, src) {
   if (typeof TUT !== "undefined" && TUT.on) TUT.kill();
   if (z.state !== "dead") SFX.zs(zSnd(z), "morte", clamp((z.x - S.cam.x) / VW * 2 - 1, -1, 1), z.boss ? 1 : Math.max(0.45, zNear(z)), !!z.boss);
   if (z.boss) bossDefeated(z);
-  if (z.ab === "brute" && S.player && Math.random() < 0.04) spawnItem(pick(["m4", "scar", "aug", "m60", "deagle"]), Math.random() < 0.2 ? "gold" : "purple", z.x, z.y - 30);
+  if (z.ab === "brute" && S.player && Math.random() < 0.04) spawnItem(pick(["m4", "scar", "aug", "galil", "fal"]), Math.random() < 0.2 ? "gold" : "purple", z.x, z.y - 30);
   z.state = "dead";
   z.anim = "Dead";
   z.at = 0;
@@ -15352,6 +15366,7 @@ function doInteract(it, held, dt) {
       if (!b.paid || b.paid < CONFIG.pts.plankCapPerBar) {
         addCash(CONFIG.pts.plank * k * (p.perks.pedreiro ? 2 : 1), false, { x: b.x, y: b.y - b.h - 6, col: "#c9a46a" });
         b.paid = (b.paid || 0) + k;
+        for (const o of S.bots || []) if (o.bot && !o.remote && !o.out) o.cash += CONFIG.pts.plank * k; // quem está no time ganha junto
       }
       for (let i = 0; i < 5; i++) S.parts.push({ x: b.x + rnd(-8, 8), y: b.y - rnd(10, b.h), vx: rnd(-40, 40), vy: rnd(-60, 0), life: 0.4, max: 0.4, col: "#c9a46a", sz: 1, g: 400 });
     }
@@ -16036,7 +16051,7 @@ const COOP = (function () {
         puff(b);
         UI.toast(b.name + " VOLTOU", "#7dff6a");
       } else if (!(b.down > 0)) b.hp = Math.min(b.maxHp, b.hp + b.maxHp * 0.25);
-      if (b.ws[1].id !== id && !(b.out || b.down > 0)) {
+      if (b.ws[1].id !== id && !(b.out || b.down > 0) && !(window.PORTE && PORTE.melhorQue(b.ws[1], id))) {
         const pr = WEAP[id].price || 0;
         if (b.cash >= pr) {
           b.cash -= pr;
@@ -16049,7 +16064,7 @@ const COOP = (function () {
 
   // ---------- cair e levantar ----------
   function fall(p) {
-    if (!standing().length) return false;
+    if (!standing().length && !(typeof PET !== "undefined" && PET.get())) return false;
     p.hp = 0;
     p.down = C().bleed;
     p.rev = 0;
@@ -16060,7 +16075,7 @@ const COOP = (function () {
     p.relT = 0;
     S.input.fire = false;
     S.cam.shake = Math.max(S.cam.shake, 7);
-    UI.toast("VOCÊ CAIU! AGUENTA QUE O PARCEIRO TE LEVANTA", "#ff6a4a");
+    UI.toast(standing().length ? "VOCÊ CAIU! AGUENTA QUE O PARCEIRO TE LEVANTA" : "VOCÊ CAIU! O RALPH ESTÁ VINDO", "#ff6a4a");
     SFX.hurt();
     vibe(60);
     return true;
@@ -16080,7 +16095,7 @@ const COOP = (function () {
     phys(p, dt);
     p.down -= dt * (S.t - p.revAt < 0.15 ? 0.25 : 1);
     if (S.t - p.revAt > 0.15) p.rev = Math.max(0, p.rev - dt * 0.6);
-    if (p.down <= 0 || !standing().length && S.t - p.revAt > 0.15) die(p);
+    if (p.down <= 0 || !standing().length && !(typeof PET !== "undefined" && PET.get()) && S.t - p.revAt > 0.15) die(p);
   }
   // quem levanta segura o tempo inteiro; soltar perde o progresso aos poucos
   function revStep(t, dt, who) {
@@ -16302,6 +16317,7 @@ const COOP = (function () {
     for (let i = 0; i < 5; i++) S.parts.push({ x: bar.x + rnd(-8, 8), y: bar.y - rnd(10, bar.h), vx: rnd(-40, 40), vy: rnd(-60, 0), life: 0.4, max: 0.4, col: "#c9a46a", sz: 1, g: 400 });
     if ((bar.botPaid || 0) < K.plankCap) {
       b.cash += CONFIG.pts.plank;
+      addCash(CONFIG.pts.plank, false, { x: bar.x, y: bar.y - bar.h - 6, col: "#c9a46a" });
       bar.botPaid = (bar.botPaid || 0) + 1;
     }
   }
@@ -16358,6 +16374,9 @@ const COOP = (function () {
       goal = rv.x - (rv.x > b.x ? 10 : -10);
       tgtObj = { x: goal, y: rv.y, gy: rv.gy != null ? rv.gy : rv.y, plat: rv.plat, onGround: true };
       run = Math.abs(rv.x - b.x) > 40;
+    } else if (window.PORTE && (rv = null, tgtObj = PORTE.busca(b, p, giveGun))) {
+      goal = tgtObj.x;
+      run = Math.abs(goal - b.x) > 60;
     } else {
       // 2) posição própria (ou barricada). Replaneja quando o tempo acaba, quando você muda de sala (abriu porta,
       //    foi pra área nova) ou quando você se afastou da posição dele.
@@ -18718,7 +18737,7 @@ function updatePlayer(dt) {
       }).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x)).slice(0, Mw.cleave);
       const pan = (p.x - S.cam.x) / VW * 2 - 1;
       const pecaK = M().criador && MAPA.VIDA.golpe(p, Mw.reach, meleeDmg());
-      if (tg.length || pecaK) SFX.melee(Mw.type, pan);
+      if (tg.length || pecaK) window.PORTE ? PORTE.bate(p, pan) : SFX.melee(Mw.type, pan);
       for (const z of tg) {
         if (z.block > 0) {
           hurtZ(z, meleeDmg() * 0.2, false, "block", p.face);
@@ -18764,7 +18783,7 @@ function updatePlayer(dt) {
       if (o.mag > 0) fire();
     });
   }
-  if (!me && !I.fire && p.relT <= 0 && p.fireT <= 0 && (curW().mag === 0 && curW().res > 0 || akimbo(p) && p.ws[p.cur ^ 1].mag === 0 && p.ws[p.cur ^ 1].res > 0)) reload();
+  if (!me && !I.fire && p.relT <= 0 && p.fireT <= 0 && (curW().mag === 0 && curW().res > 0 || akimbo(p) && !p.coldre && p.ws[p.cur ^ 1].mag === 0 && p.ws[p.cur ^ 1].res > 0)) reload();
   if (revBtn()) {
     const r = COOP.reviveNear(p);
     if (r && S.input.rev) COOP.revStep(r, dt, p);
@@ -19007,6 +19026,7 @@ function update(dt) {
     if (typeof DEUS !== "undefined") DEUS.update(dt);
     if (typeof AMMO !== "undefined") AMMO.update(dt);
     if (typeof PET !== "undefined") PET.update(dt);
+    if (window.PORTE) PORTE.passo(dt);
     if (ONL.guest()) ONL.guestRounds(dt);
     else if (!S.player.dead || ONL.anyUp()) updateRounds(dt);
     updateBox(dt);
@@ -20513,6 +20533,9 @@ const FXV = (() => {
     st.sorteia = plan;
     st.plan = plan(((S.matchSeed || 3) ^ 0x5bd1e995) + (m && m.id ? m.id.length * 131 : 0), st.beach, night);
     if (m && m.criador) st.plan = MAPA.VIDA.plano(m) || st.plan;
+    // na campanha o tempo é o da história: o mesmo que a cena mostra antes e depois
+    const hx = m && window.HIST && HIST.camp && HIST.camp() && { adega: "rain", lava: "rain", quadra: "rain", laje: "clear", cristo: "clear", copa: "clear", lapa: "rain" }[m.id];
+    if (hx) st.plan = Array(120).fill(hx);
     if (!st.force) st.wx = st.plan[1];
     st.k = st.tk = st.wx === "clear" ? 0 : 1;
     st.next = null;
@@ -20997,6 +21020,7 @@ function takeItem(it) {
   if (it.iid && ONL.live() && !S.netTake && !ONL.takeOk(it)) return;
   S.items.splice(S.items.indexOf(it), 1);
   if (S.pickSel === it) S.pickSel = null;
+  if (window.PORTE) PORTE.sobra(it);
   giveAndDrop(it.id, it.rk, void 0, it.mag != null ? { mag: it.mag, res: it.res } : null);
   if (S.stats) S.stats.picked++;
   SFX.perk("arma");
@@ -21369,9 +21393,9 @@ function bossLevel(n2) {
   return n2 >= B.wave && n2 % B.every === 0 && n2 < B.final ? n2 / B.every : 0;
 }
 // v26.6: cada chefe derruba uma dourada diferente e mais forte que a anterior
-const GOLD_DROPS = { 7: ["m4", "aug", "scar", "spas", "deagle"], 14: ["m60", "m249", "barrett", "awp"], 20: ["rocket", "barrett", "m60", "awp", "m249"] };
+const GOLD_DROPS = { 7: ["spas", "deagle", "dragunov"], 14: ["m60", "m249", "barrett"], 20: ["bazuca", "barrett", "m60", "m249"] };
 function bossGold(z) {
-  const L = GOLD_DROPS[S.round] || GOLD_DROPS[20], got = S.goldGot || (S.goldGot = []);
+  const L = window.PORTE && PORTE.doChefe(z) || GOLD_DROPS[S.round] || GOLD_DROPS[20], got = S.goldGot || (S.goldGot = []);
   let pool = L.filter((id) => got.indexOf(id) < 0);
   if (!pool.length) pool = L;
   // v26.6: sniper dourada (mira perfeita, quase sem recuo) é a mais rara: peso 0.12 contra 1 das outras
@@ -21468,6 +21492,7 @@ function spawnBoss() {
   return z;
 }
 function bossAdds(z, n2, pool) {
+  if (window.HIST && HIST.camp && HIST.camp()) return; // na campanha o chefe luta sozinho
   const B = CONFIG.boss, cap = Math.min(B.maxAdds, QUAL.tier >= 2 ? 6 : B.maxAdds);
   let alive = 0;
   for (const o of S.zs) if (o.add && o.state !== "dead") alive++;
@@ -22150,6 +22175,7 @@ function spawnCapitao() {
   return z;
 }
 function capAdds(z, n2) {
+  if (window.HIST && HIST.camp && HIST.camp()) return;
   const C = CONFIG.cap, cap = Math.min(C.maxAdds, QUAL.tier >= 2 ? 3 : C.maxAdds), pool = BOSS_POOL[Math.min(2, z.phase - 1)];
   let alive = 0;
   for (const o of S.zs) if (o.add && o.state !== "dead") alive++;
@@ -23555,7 +23581,7 @@ const UI = {
   shopRender() {
     const p = S.player;
     $("shTabs").innerHTML = "";
-    SHOP_CATS.forEach((c) => {
+    SHOP_CATS.filter((c) => c.k !== "pet" || !window.PORTE || PORTE.ralph() || S.petTier).forEach((c) => {
       const b = document.createElement("button");
       b.className = "shTab" + (c.k === UI.shopTab ? " on" : "");
       b.textContent = c.name;
@@ -24430,6 +24456,7 @@ const LOOK = (function () {
     camiseta_preta: I("chest", "camiseta", "Camiseta preta", 100, 0, ["#1e1c24", "#100e14", "#34323e"]),
     corta_vento_vermelho: I("chest", "jaqueta", "Corta-vento vermelho", 150, 0, ["#8a1e22", "#4a0e12", "#b03a32"], { in: ["#f2c230", "#8a6a10"] }),
     moletom_time: I("chest", "moletom", "Moletom do time", 250, 1, ["#2a6a3a", "#143a1e", "#3e8a4e"], { in: ["#f2c230", "#8a6a10"] }),
+    jaqueta_marcos: I("chest", "jaqueta", "Jaqueta do Marcos", 0, 0, ["#26365a", "#16203a", "#3a4d78"], { in: ["#7e161c", "#4a0c10"], crease: "#10182c" }),
     jaqueta_jeans: I("chest", "jaqueta", "Jaqueta jeans", 400, 1, ["#3a5a8a", "#22344e", "#5a7aaa"], { in: ["#c9cdd4", "#6a7078"] }),
     regata_branca: I("chest", "regata", "Regata branca", 120, 0, ["#e8e4d8", "#a8a498", "#ffffff"]),
     camisa_time: I("chest", "time", "Camisa de time", 200, 0, ["#c0262a", "#6a1418", "#e04a3a"], { d: "#16141c" }),
@@ -24572,6 +24599,7 @@ const LOOK = (function () {
     kit_orla: { name: "Kit Orla", items: ["viseira", "regata_branca", "bermuda_praia", "tenis_branco", "fone"] }
   };
   const OUTFITS = [
+    { id: "marcos", name: "Marcos da adega", items: ["jaqueta_marcos", "jeans_escuro", "bota"] },
     { id: "casual", name: "Casual da quebrada", items: ["jaqueta_preta", "jeans_escuro", "sapato_preto"] },
     { id: "esportivo", name: "Esportivo", items: ["moletom_capuz", "calca_moletom", "tenis_preto"] },
     { id: "trabalhador", name: "Trabalhador", items: ["regata_branca", "calca_cargo", "bota"] },
@@ -32615,13 +32643,13 @@ addEventListener("fullscreenchange", () => {
    sem substituir texto no código da loja. */
 const PET = (() => {
   const TIERS = {
-    caramelo: { n: 1, name: "RALPH CARAMELO", price: 7500, frac: 0.25, cd: 1.6, boss: 0.005, fetch: "near",
-      desc: "vira-lata caramelo de coleira. segue você, late e morde zumbi: tira 25% da vida de um zumbi da onda a cada 1,6 s. busca a grana e os power-ups perto de você" },
-    robo: { n: 2, name: "RALPH ROBÔ", price: 12000, frac: 0.5, cd: 1.4, boss: 0.0075, fetch: "screen",
-      desc: "carcaça de metal e olho ciano. mordida de 50% da vida de um zumbi da onda a cada 1,4 s. busca a grana e os power-ups da tela toda" },
+    caramelo: { n: 1, name: "RALPH", price: 7500, frac: 0.3, cd: 1.1, boss: 0.005, fetch: "near", ammo: 0.25, perto: 62, run: 190,
+      desc: "vira-lata caramelo. Segura quem está prestes a te pegar: morde, trava o zumbi e te dá tempo de atirar. Traz a grana e a munição que caem perto, e te levanta se você cair" },
+    robo: { n: 2, name: "RALPH ROBÔ", price: 12000, frac: 0.6, cd: 1, boss: 0.0075, fetch: "screen", ammo: 0.35, perto: 150, run: 220,
+      desc: "carcaça de metal e olho ciano. Alcança os zumbis um pouco à frente e um pouco atrás de você, com mordida mais forte. Traz tudo que cai na tela e te levanta se você cair" },
     // cd conta da mordida: + 0,14 s do bote = um abate a cada 2,0 s
-    turbo: { n: 3, name: "RALPH TURBO", price: 20000, kill: true, cd: 1.86, boss: 0.015, fetch: "screen", ammo: 0.5,
-      desc: "pitbull de olho vermelho. mata qualquer zumbi comum numa mordida, um a cada 2 s; no chefe tira 1,5% da vida. busca tudo da tela e traz a munição que cair (metade da reserva)" }
+    turbo: { n: 3, name: "RALPH MASTER", price: 20000, kill: true, cd: 0.35, boss: 0.012, bossCd: 1.4, fetch: "screen", ammo: 0.5, perto: 1e9, run: 330,
+      desc: "pitbull de olho vermelho. Apareceu na tela, ele rosna, corre e morde: um de cada vez, até o chefe. Volta com a grana e a munição na boca e te levanta se você cair" }
   };
   const ORDER = ["caramelo", "robo", "turbo"];
   const K = {
@@ -32679,11 +32707,14 @@ const PET = (() => {
     spawn(s);
   }
   function pick(p) {
-    let best = null, bd = K.sense;
+    // o Ralph só segura quem está em cima do dono; o robô alcança um pouco mais; o Master cobre a tela inteira
+    const T = TIERS[pet.s], x0 = S.cam.x + 6, x1 = S.cam.x + VW - 6;
+    let best = null, bd = 1e9;
     for (const z of S.zs) {
-      if (z.state !== "in" || z.hp <= 0) continue;
-      if (Math.abs(z.y - pet.y) > 16 || Math.abs(z.x - p.x) > K.leash || wallBetween(pet.x, z.x, pet.y)) continue;
-      const d = Math.abs(z.x - pet.x);
+      if (z.state !== "in" || z.hp <= 0 || z.immune) continue;
+      if (Math.abs(z.y - pet.y) > 16 || Math.abs(z.x - p.x) > T.perto || z.x < x0 || z.x > x1 || wallBetween(pet.x, z.x, pet.y)) continue;
+      if (T.perto > 1e6 && z === pet.ult && S.zs.some((q) => q !== z && q.state === "in" && q.hp > 0 && q.x > x0 && q.x < x1 && Math.abs(q.y - pet.y) < 16)) continue; // um de cada vez: morde e troca
+      const d = T.perto > 1e6 ? Math.abs(z.x - pet.x) : Math.abs(z.x - p.x);
       if (d < bd) { bd = d; best = z; }
     }
     return best;
@@ -32703,34 +32734,40 @@ const PET = (() => {
     }
     return best;
   }
+  // o que ele pega vai na boca; só vale quando chega de volta no dono
   function grab(f) {
-    const p = S.player;
     if (f.kind === "cash") {
-      const d = f.ref, i = S.cashD ? S.cashD.indexOf(d) : -1;
+      const i = S.cashD ? S.cashD.indexOf(f.ref) : -1;
       if (i < 0) return;
       S.cashD.splice(i, 1);
+      pet.boca = pet.boca || [];
+      pet.boca.push(f);
+      return;
+    }
+    if (f.ref.got || online() && !ONL.powTake(f.ref)) return;
+    f.ref.got = 1;
+    (pet.boca = pet.boca || []).push(f);
+  }
+  function entrega(f) {
+    const p = S.player;
+    if (f.kind === "cash") {
+      const d = f.ref;
       const got = gainCash(d.v);
       if (got) {
         S.earned = (S.earned || 0) + got;
-        ptsPop(d.x, d.y - 14, got, d.col || (got >= 100 ? "#ffd84a" : "#7dff6a"));
+        ptsPop(pet.x, pet.y - 22, got, d.col || (got >= 100 ? "#ffd84a" : "#7dff6a"));
         UI.pop(got);
         SFX.coin(got >= 500);
       }
       return;
     }
     const pw = f.ref;
-    if (pw.got) return;
-    pw.got = 1;
-    if (online()) {  // no online o power-up é dividido: mesmo caminho de quando o jogador encosta
-      if (ONL.powTake(pw)) takePow(pw);
-      return;
-    }
-    if (pw.k === "max") {
+    if (pw.k === "max" && !online()) {
       // turbo traz a caixa de munição, mas só com metade: soma metade da reserva de cada arma
       const T = TIERS[pet.s];
       for (const w of p.ws) if (w) { const full = wst(w).res; w.res = Math.min(full, w.res + Math.ceil(full * T.ammo)); }
       if (!SFX.play("pw_max", { vol: 1, var: 0 })) SFX.power();
-      UI.toast("RALPH TROUXE MEIA MUNI\u00C7\u00C3O", POWS.max.c);
+      UI.toast("RALPH TROUXE MUNI\u00C7\u00C3O", POWS.max.c);
       return;
     }
     takePow(pw);
@@ -32757,11 +32794,14 @@ const PET = (() => {
     pet.actT += dt;
     if (pet.act === "bite" && !pet.hit && pet.actT >= 2 / R[2]) {
       pet.hit = true;
-      pet.cd = TIERS[pet.s].cd;
       const z = pet.tgt;
+      pet.cd = z && z.boss && TIERS[pet.s].bossCd || TIERS[pet.s].cd;
+      pet.ult = z;
       SFX.play("pet_morde_" + pet.s, { pan: pan(pet.x), vol: 0.7, cat: "pet", max: 2 });
       if (z && z.state === "in" && z.hp > 0 && Math.abs(z.x - pet.x) < K.biteR + 10 && Math.abs(z.y - pet.y) < 16 && !wallBetween(pet.x, z.x, pet.y)) {
         hurtZ(z, biteDmg(z), false, "pet", pet.face, z.x - pet.face * 6, z.y - 14);
+        // preso pela perna: o golpe que vinha não sai
+        if (z.state !== "dead" && !z.boss && !z.vil) { z.stag = Math.max(z.stag || 0, z.ab === "brute" ? 0.35 : 0.9); z.swing = 0; z.wind = 0; z.atkT = Math.max(z.atkT || 0, z.ab === "brute" ? 0.6 : 1.2); z.kbv = pet.face * 60; }
       }
     }
     if (pet.actT >= R[1] / R[2]) pet.act = null;
@@ -32809,10 +32849,33 @@ const PET = (() => {
     } else pet.lostT = 0;
     if (pet.act) { act(dt); return; }
     let goal = p.x - p.face * K.back, run = false;
+    const cheia = pet.boca && pet.boca.length;
+    // dono no chão: larga tudo e vem levantar
+    if (p.down > 0 && !p.dead) {
+      const d = Math.abs(p.x - pet.x);
+      pet.boca = null;
+      if (d < 20) {
+        pet.anim = "idle";
+        pet.face = Math.sign(p.x - pet.x) || pet.face;
+        COOP.revStep(p, dt * 0.7, { bot: 1, name: "O RALPH" });
+        if (pet.barkT <= 0) start("bark");
+        return;
+      }
+      pet.face = Math.sign(p.x - pet.x) || pet.face;
+      pet.x += pet.face * Math.min(TIERS[pet.s].run * dt, d - 12);
+      pet.anim = "run";
+      return;
+    }
+    if (cheia && Math.abs(p.x - pet.x) < 34) {
+      const L = pet.boca;
+      pet.boca = null;
+      for (const q of L) entrega(q);
+    }
     const z = !p.dead && !(p.down > 0) ? pick(p) : null;
     let close = false, f = null;
     if (!z && !p.dead && !(p.down > 0)) {
-      f = fetchTarget(p);
+      f = pet.boca && (pet.boca.length > 5 || Math.abs(p.x - pet.x) > 260) ? null : fetchTarget(p);
+      if (!f && pet.boca) { goal = p.x; run = true; }
       if (f) {
         goal = f.x;
         run = true;
@@ -32836,11 +32899,11 @@ const PET = (() => {
     }
     const dx = goal - pet.x, ad = Math.abs(dx);
     if (!close && (ad > K.slack || (z || f) && ad > 2)) {
-      const sp = run || ad > K.runAt ? K.run : K.walk, dir = Math.sign(dx), nx = pet.x + dir * Math.min(sp * dt, ad);
+      const sp = run || ad > K.runAt ? TIERS[pet.s].run : K.walk, dir = Math.sign(dx), nx = pet.x + dir * Math.min(sp * dt, ad);
       const bate = wallBetween(pet.x, nx + dir * 14, pet.y);  // focinho na parede: para
       if (!bate) pet.x = nx;
       pet.face = bate && !z && !f ? p.face : dir || pet.face;
-      pet.anim = bate ? "idle" : sp === K.run ? "run" : "walk";
+      pet.anim = bate ? "idle" : sp !== K.walk ? "run" : "walk";
     } else {
       pet.anim = "idle";
       pet.face = z ? Math.sign(z.x - pet.x) || pet.face : p.face;
@@ -34222,7 +34285,7 @@ for (const p of P) if (/^(galaxia-viva|lava-viva|letreiro-aceso|chuva-de-codigo|
   pre("cartucho", "cartucho");
   const catOf = (k) => CAT[k] || (k.indexOf("tiro_") === 0 ? "tiro" : k.indexOf("perk_") === 0 ? "perk" : k.indexOf("zdano_") === 0 || k.indexOf("zvoz_") === 0 ? "zvoz" : k.indexOf("amb_") === 0 ? "amb" : k.indexOf("longe_") === 0 ? "longe" : "imp");
   // o que carrega logo ao entrar na partida (o resto carrega no primeiro uso)
-  const LOGO = /^(k_|porta_|tiro_|arma_|passo_|pouso_|roupa|zpasso_|imp_|corpo_cai|desmonta|expl_|compra|nega|z_|coracao|dor|cansado|perk_|soco|faca|taco|chute|zdano_)/;
+  const LOGO = /^(k_|porta_|tiro_|arma_|passo_|pouso_|roupa|zpasso_|imp_|corpo_cai|desmonta|expl_|compra|nega|z_|coracao|dor|cansado|perk_|soco|faca|taco|chute|zdano_|g_)/;
   let ac = null, bus = null, rvRoom = null, rvStreet = null, rvRoomG = null, rvStreetG = null, rvIn = null, ambG = null, earLP = null, sfxIn = null, zIn = null, ecoD = -1;
   const LADOS = { f: [], z: [] }; // celular: nove posições de lado para todos os sons, em vez de uma peça nova por som
 
@@ -40682,7 +40745,7 @@ var HIST = (() => {
   } catch (e) { console.warn("HIST criador", e); }
 
   return { escolhe: (q) => { sel.modo = q; }, vai: () => sel.modo || (M() && CAP[M().id] ? modoDe(M()) : null), start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, lugares, get h() { return h; }, get cena() { return CENA.on || MIS.cenaOn; }, frente: (c) => { if (camp() && h.mx) MIS.frente(c); },
-    X: { diz, cala: () => { fila.length = 0; if (falaOn) { falaT = Math.min(falaT, 0.05); RADIO.para(); } }, get falando() { return !!falaOn || fila.length > 0; }, aviso, manda, conv, anf, net, jogadores, seta, setaBorda, objetivo, solta, venceu, chao, rodadaExtra, envia, D }, FALA,
+    X: { diz, /** esvazia a fila, mas quem está no meio da frase termina. tudo = 0 tira só os avisos de combate */ termina: (tudo = 1) => { for (let i = fila.length - 1; i >= 0; i--) if (tudo || fila[i].ate) fila.splice(i, 1); }, /** quem já está no meio da frase termina, mesmo com o mundo parado por uma cena */ anda: (dt) => { if (falaOn) falaTick(dt); }, cala: () => { fila.length = 0; if (falaOn) { falaT = Math.min(falaT, 0.05); RADIO.para(); } }, get falando() { return !!falaOn || fila.length > 0; }, aviso, manda, conv, anf, net, jogadores, seta, setaBorda, objetivo, solta, venceu, chao, rodadaExtra, envia, D }, FALA,
     rede, salaPinta, go, sala, antesOn, get netRun() { return netRun; } };
 })();
 
@@ -43643,15 +43706,15 @@ window.NATAL = (() => {
   return { sync, aberto, abre, fecha, naLoja, GORRO, get info() { return info; } };
 })();
 </script>
-<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.38-e50d710"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.38-e50d710"></script><script src="noir/pacote.js?v=30.38-e50d710"></script><script src="noir/motor.js?v=30.38-e50d710"></script><script src="noir/boneco.js?v=30.38-e50d710"></script><script src="noir/armas.js?v=30.38-e50d710"></script><script src="noir/poses.js?v=30.38-e50d710"></script><script src="noir/roupas.js?v=30.38-e50d710"></script><script src="noir/combate.js?v=30.38-e50d710"></script><script src="noir/mecanicas.js?v=30.38-e50d710"></script><script src="noir/espelhos.js?v=30.38-e50d710"></script><script src="noir/fases.js?v=30.38-e50d710"></script><script src="noir/historia.js?v=30.38-e50d710"></script><script src="noir/ponte.js?v=30.38-e50d710"></script>
-<script src="noir/criador-pecas.js?v=30.38-e50d710"></script>
-<script src="noir/criador-texto.js?v=30.38-e50d710"></script>
-<script src="noir/criador.js?v=30.38-e50d710"></script>
-<script src="noir/criador-copia.js?v=30.38-e50d710"></script><script src="noir/casas.js?v=30.38-e50d710"></script><script src="noir/ajuda.js?v=30.38-e50d710"></script><script src="noir/pinturas.js?v=30.38-e50d710"></script><script src="noir/hud.js?v=30.38-e50d710"></script><script src="noir/roteiro.js?v=30.38-e50d710"></script><script src="noir/particulas.js?v=30.38-e50d710"></script>
-<script src="noir/papel.js?v=30.38-e50d710"></script><script src="noir/eu-cena.js?v=30.38-e50d710"></script><script src="noir/cinema.js?v=30.38-e50d710"></script><script src="noir/cabelo.js?v=30.38-e50d710"></script><script src="noir/duda.js?v=30.38-e50d710"></script><script src="noir/etapas.js?v=30.38-e50d710"></script><script src="noir/portao.js?v=30.38-e50d710"></script>
-<script src="noir/palco.js?v=30.38-e50d710"></script><script src="noir/momentos.js?v=30.38-e50d710"></script><script src="noir/viagem.js?v=30.38-e50d710"></script><script src="noir/final.js?v=30.38-e50d710"></script><script src="noir/controle.js?v=30.38-e50d710"></script><script src="noir/telas.js?v=30.38-e50d710"></script><script src="noir/ator.js?v=30.38-e50d710"></script><script src="noir/rede.js?v=30.38-e50d710"></script><script src="noir/golpes.js?v=30.38-e50d710"></script><script src="noir/mecha.js?v=30.38-e50d710"></script><script src="noir/estilos.js?v=30.38-e50d710"></script><script src="noir/missoes.js?v=30.38-e50d710"></script>
-<script src="noir/roupas-novas.js?v=30.38-e50d710"></script><script src="noir/balanco.js?v=30.38-e50d710"></script><script src="noir/pecas-estudio.js?v=30.38-e50d710"></script><script src="noir/atelie.js?v=30.38-e50d710"></script><script src="noir/provador.js?v=30.38-e50d710"></script><script src="noir/aderecos.js?v=30.38-e50d710"></script><script src="noir/guarda-roupa.js?v=30.38-e50d710"></script><script src="noir/conta.js?v=30.38-e50d710"></script><script src="noir/menu.js?v=30.38-e50d710"></script><script src="noir/menusom.js?v=30.38-e50d710"></script><script src="noir/manequim.js?v=30.38-e50d710"></script><link rel="stylesheet" href="noir/menus.css?v=30.38-e50d710"><script src="noir/menus.js?v=30.38-e50d710"></script><script src="noir/acessorios.js?v=30.38-e50d710"></script><script src="noir/estudio-roupa.js?v=30.38-e50d710"></script>
-<script src="noir/lente.js?v=30.38-e50d710"></script><script src="noir/paredevan.js?v=30.38-e50d710" defer></script><script src="noir/motivos.js?v=30.38-e50d710"></script><script defer src="noir/pergaminho.js?v=30.38-e50d710"></script><script defer src="noir/toque.js?v=30.38-e50d710"></script><script defer src="noir/rua.js?v=30.38-e50d710"></script><script defer src="noir/camarim.js?v=30.38-e50d710"></script>
-<script defer src="noir/leve.js?v=30.38-e50d710"></script><script defer src="noir/radio.js?v=30.38-e50d710"></script><script defer src="noir/clima.js?v=30.38-e50d710"></script><script defer src="noir/caixa.js?v=30.38-e50d710"></script><script defer src="noir/saida.js?v=30.38-e50d710"></script><script defer src="noir/offline-lista.js?v=94fcd42a"></script><script defer src="noir/offline.js?v=30.38-e50d710"></script><script src="noir/corpos.js?v=30.38-e50d710"></script><script src="noir/figura.js?v=30.38-e50d710"></script><script src="noir/feridas.js?v=30.38-e50d710"></script><script src="noir/agente.js?v=30.38-e50d710"></script><script src="noir/lojistas.js?v=30.38-e50d710"></script><script src="noir/viloes.js?v=30.38-e50d710"></script><script src="noir/herdados.js?v=30.38-e50d710"></script><script src="noir/guia.js?v=30.38-e50d710"></script><script src="noir/ademir.js?v=30.38-e50d710"></script><script src="noir/entradas.js?v=30.38-e50d710"></script><script src="noir/duvida.js?v=30.38-e50d710"></script><script src="noir/humano.js?v=30.38-e50d710"></script><script src="noir/respeito.js?v=30.38-e50d710"></script><script src="noir/dano.js?v=30.38-e50d710"></script><script src="noir/socorro.js?v=30.38-e50d710"></script><script src="noir/checkpoint.js?v=30.38-e50d710"></script><script src="noir/continua.js?v=30.38-e50d710"></script><script src="noir/golpesom.js?v=30.38-e50d710"></script><script src="noir/despedidas.js?v=30.38-e50d710"></script>
+<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.38-e29a936"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.38-e29a936"></script><script src="noir/pacote.js?v=30.38-e29a936"></script><script src="noir/motor.js?v=30.38-e29a936"></script><script src="noir/boneco.js?v=30.38-e29a936"></script><script src="noir/armas.js?v=30.38-e29a936"></script><script src="noir/poses.js?v=30.38-e29a936"></script><script src="noir/roupas.js?v=30.38-e29a936"></script><script src="noir/combate.js?v=30.38-e29a936"></script><script src="noir/mecanicas.js?v=30.38-e29a936"></script><script src="noir/espelhos.js?v=30.38-e29a936"></script><script src="noir/fases.js?v=30.38-e29a936"></script><script src="noir/historia.js?v=30.38-e29a936"></script><script src="noir/ponte.js?v=30.38-e29a936"></script>
+<script src="noir/criador-pecas.js?v=30.38-e29a936"></script>
+<script src="noir/criador-texto.js?v=30.38-e29a936"></script>
+<script src="noir/criador.js?v=30.38-e29a936"></script>
+<script src="noir/criador-copia.js?v=30.38-e29a936"></script><script src="noir/casas.js?v=30.38-e29a936"></script><script src="noir/ajuda.js?v=30.38-e29a936"></script><script src="noir/pinturas.js?v=30.38-e29a936"></script><script src="noir/hud.js?v=30.38-e29a936"></script><script src="noir/roteiro.js?v=30.38-e29a936"></script><script src="noir/particulas.js?v=30.38-e29a936"></script>
+<script src="noir/papel.js?v=30.38-e29a936"></script><script src="noir/eu-cena.js?v=30.38-e29a936"></script><script src="noir/cinema.js?v=30.38-e29a936"></script><script src="noir/cabelo.js?v=30.38-e29a936"></script><script src="noir/duda.js?v=30.38-e29a936"></script><script src="noir/etapas.js?v=30.38-e29a936"></script><script src="noir/portao.js?v=30.38-e29a936"></script>
+<script src="noir/palco.js?v=30.38-e29a936"></script><script src="noir/momentos.js?v=30.38-e29a936"></script><script src="noir/viagem.js?v=30.38-e29a936"></script><script src="noir/final.js?v=30.38-e29a936"></script><script src="noir/controle.js?v=30.38-e29a936"></script><script src="noir/telas.js?v=30.38-e29a936"></script><script src="noir/ator.js?v=30.38-e29a936"></script><script src="noir/rede.js?v=30.38-e29a936"></script><script src="noir/golpes.js?v=30.38-e29a936"></script><script src="noir/mecha.js?v=30.38-e29a936"></script><script src="noir/estilos.js?v=30.38-e29a936"></script><script src="noir/missoes.js?v=30.38-e29a936"></script>
+<script src="noir/roupas-novas.js?v=30.38-e29a936"></script><script src="noir/balanco.js?v=30.38-e29a936"></script><script src="noir/pecas-estudio.js?v=30.38-e29a936"></script><script src="noir/atelie.js?v=30.38-e29a936"></script><script src="noir/provador.js?v=30.38-e29a936"></script><script src="noir/aderecos.js?v=30.38-e29a936"></script><script src="noir/guarda-roupa.js?v=30.38-e29a936"></script><script src="noir/conta.js?v=30.38-e29a936"></script><script src="noir/menu.js?v=30.38-e29a936"></script><script src="noir/menusom.js?v=30.38-e29a936"></script><script src="noir/manequim.js?v=30.38-e29a936"></script><link rel="stylesheet" href="noir/menus.css?v=30.38-e29a936"><script src="noir/menus.js?v=30.38-e29a936"></script><script src="noir/acessorios.js?v=30.38-e29a936"></script><script src="noir/porte.js?v=30.38-e29a936"></script><script src="noir/estudio-roupa.js?v=30.38-e29a936"></script>
+<script src="noir/lente.js?v=30.38-e29a936"></script><script src="noir/arena.js?v=30.38-e29a936"></script><script src="noir/paredevan.js?v=30.38-e29a936" defer></script><script src="noir/motivos.js?v=30.38-e29a936"></script><script defer src="noir/pergaminho.js?v=30.38-e29a936"></script><script defer src="noir/toque.js?v=30.38-e29a936"></script><script defer src="noir/rua.js?v=30.38-e29a936"></script><script defer src="noir/camarim.js?v=30.38-e29a936"></script>
+<script defer src="noir/leve.js?v=30.38-e29a936"></script><script defer src="noir/radio.js?v=30.38-e29a936"></script><script defer src="noir/clima.js?v=30.38-e29a936"></script><script defer src="noir/caixa.js?v=30.38-e29a936"></script><script defer src="noir/saida.js?v=30.38-e29a936"></script><script defer src="noir/offline-lista.js?v=c766a85e"></script><script defer src="noir/offline.js?v=30.38-e29a936"></script><script src="noir/corpos.js?v=30.38-e29a936"></script><script src="noir/figura.js?v=30.38-e29a936"></script><script src="noir/feridas.js?v=30.38-e29a936"></script><script src="noir/agente.js?v=30.38-e29a936"></script><script src="noir/lojistas.js?v=30.38-e29a936"></script><script src="noir/viloes.js?v=30.38-e29a936"></script><script src="noir/herdados.js?v=30.38-e29a936"></script><script src="noir/guia.js?v=30.38-e29a936"></script><script src="noir/ademir.js?v=30.38-e29a936"></script><script src="noir/entradas.js?v=30.38-e29a936"></script><script src="noir/duvida.js?v=30.38-e29a936"></script><script src="noir/humano.js?v=30.38-e29a936"></script><script src="noir/respeito.js?v=30.38-e29a936"></script><script src="noir/dano.js?v=30.38-e29a936"></script><script src="noir/socorro.js?v=30.38-e29a936"></script><script src="noir/checkpoint.js?v=30.38-e29a936"></script><script src="noir/continua.js?v=30.38-e29a936"></script><script src="noir/golpesom.js?v=30.38-e29a936"></script><script src="noir/despedidas.js?v=30.38-e29a936"></script>
 </body>
 </html>

@@ -25,10 +25,10 @@ window.PROVADOR = (() => {
   // ---------- criação: a primeira vez de quem chega ----------
   const mulher = (p) => /^mulher/.test(p.corpo), CRIA = [["quem", "Quem é você"], ...ABAS, ["roupa", "Roupa"]], abasDe = () => CR ? CRIA.filter((q) => q[0] !== "barba" || !mulher(A.AP)) : ABAS;
   /** os dois começos. Tudo neles pode ser mudado depois */
-  const COMECO = { marcos: { corpo: "normal", rosto: "medio", cabelo: "c-fade", barba: "", pele: "#b87446", corCabelo: "#17120f", corBarba: "#17120f", olho: "#2e1a10", alt: "medio" }, duda: { corpo: "mulher", rosto: "moca", cabelo: "c-rabo-alto", barba: "", pele: "#b87446", corCabelo: "#17120f", corBarba: "#17120f", olho: "#2e1a10", alt: "medio" } };
+  const COMECO = { marcos: A.MARCOS, duda: { corpo: "mulher", rosto: "moca", cabelo: "c-rabo-alto", barba: "", pele: "#b87446", corCabelo: "#17120f", corBarba: "#17120f", olho: "#2e1a10", alt: "medio" } };
   /** visto com a roupa escolhida para começar */
   const comRoupa = (p, r) => { const c = ROUPEIRO.converte(ROUPEIRO.look(p), LOOK.roupa(r || CR.roupa), {}); for (const k of ROUPEIRO.CORPO) c[k] = p[k]; c.des = p.des; return A.limpa(c); };
-  function escolheQuem(k) { if (k === CR.quem) return; CR.ap[CR.quem] = A.AP; CR.quem = k; poeAP(CR.ap[k] || A.limpa({ ...A.AP, ...COMECO[k], des: {} })); }
+  function escolheQuem(k) { if (k === CR.quem) return; CR.ap[CR.quem] = A.AP; CR.quem = k; if (/^(marcos|casual)$/.test(CR.roupa)) CR.roupa = k === "marcos" ? "marcos" : "casual"; poeAP(CR.ap[k] || A.limpa({ ...A.AP, ...COMECO[k], des: {} })); }
   function busto(p) { const c = document.createElement("canvas"); c.width = 384; c.height = 336; c.className = "bu"; A.previa(c, p, .3, [12, 0, 96, 84], 0, "para"); return c; }
   function abaCriar(p) {
     if (aba === "quem") { gr.classList.add("dois"); for (const [k, n, t] of [["marcos", "MARCOS", "Ele segura a adega. A Duda vai com você."], ["duda", "DUDA", "Ela segura a adega. O Marcos vai com você."]]) { const b = bt("", () => { escolheQuem(k); pinta(1); }, CR.quem === k, "it"), e = document.createElement("b"); e.textContent = n; b.append(busto(comRoupa(k === CR.quem ? p : CR.ap[k] || { ...p, ...COMECO[k], des: {} })), e, document.createTextNode(t)); gr.append(b); } cs.append(nota("É você na história, nos minigames e no online. Rosto, corpo e cabelo dá para mudar depois em MEU PERSONAGEM.")); }

@@ -2,7 +2,7 @@
 // Quem era gente volta por um minuto, lembra de quem matou sem querer e agradece. Não tem grito de vitória: o prêmio cai em silêncio
 // e quem joga decide se comemora. Regra: cada cena é uma lista de batidas { d, f, i, p, cam, l, tecla }.
 //   Ademir morre de joelhos, onde parou.           Moacir abraça o pneu em chamas para salvar os dois.
-//   Toninho não agradece: some no escuro da lista.  Elias pede que o jogador desligue a câmera.
+//   Toninho não agradece: some no escuro da lista.  Elias pede que o jogador apague a lanterna.
 //   Brito morre em pé, sem perdão.                  Cláudio volta andando para o mar.
 //   Seu Nilton dança a última.                      Seu Valdir anuncia a estação e chega.
 // Agente 000 e Guará-01 têm a própria saída (agente.js, mecha.js). O Dono do Escuro termina no filme do fim.
@@ -13,8 +13,8 @@ window.DESPEDIDA = (() => {
   const brasa = (x, y, cor, n = 1) => { for (let i = 0; i < n; i++) pt({ x: x * K + rnd(-16, 16), y: y + rnd(0, 20), z: rnd(-6, 24), s: rnd(.6, 1.5), c: cor, a: .9, vx: rnd(-10, 10), vy: rnd(16, 46), g: -10, vida: rnd(1.2, 2.6) }); }, papel = (x) => pt({ x: x * K + rnd(-190, 190), y: rnd(150, 230), z: rnd(-20, 40), s: rnd(1.6, 2.6), c: [.8, .77, .68], a: .8, vx: rnd(-14, 14), vy: rnd(-44, -24), vida: rnd(3, 5), gira: rnd(2, 5), luz: 1, dx: 3, dy: 1.6 });
   // eco: a dor que só chega depois, no rádio, no meio da onda seguinte. Curta, às vezes engraçada, nunca explica a cena
   const ECO = {
-    adega: [["DUDA", "Troquei a roldana do portão."], ["MARCOS", "Demorou quanto?"], ["DUDA", "Vinte minutos."]], lava: [["JUNINHO", "Eu não tinha comido."]], quadra: [["DUDA", "A gente podia ter esperado por ele."], ["MARCOS", "Podia."]], obs: [["JUNINHO", "Dois milhões assistindo. Será que alguém trocou de canal?"]],
-    cap: [["JUNINHO", "Eu tava contando os tiros. Por que eu tava contando?"]], copa: [["LUANA", "Um apito. Vocês ouviram?"], ["MARCOS", "É o vento."]], lapa: [["LUANA", "Achei uma carta no casaco dele. É pra mim. Dois anos atrasada."], ["MARCOS", "Vai abrir?"], ["LUANA", "Amanhã."]] }; let eco = null;
+    adega: [["DUDA", "Troquei a roldana do portão."], ["MARCOS", "Demorou quanto?"], ["DUDA", "Vinte minutos."]], lava: [["JUNINHO", "Pus a roda na bicicleta."], ["MARCOS", "E aí?"], ["JUNINHO", "Fica em pé sozinha."]], quadra: [["JUNINHO", "Antônio. Escrevi no fim da folha."], ["MARCOS", "Por que no fim?"], ["JUNINHO", "Porque depois dele não tem mais ninguém."]], obs: [["JUNINHO", "Dois milhões assistindo. Será que alguém trocou de canal?"]],
+    cap: [["JUNINHO", "Eu tava contando os tiros. Por que eu tava contando?"]], copa: [["LUANA", "Um apito. Vocês ouviram?"], ["MARCOS", "É o vento."]], lapa: [["MARCOS", "Não vai abrir a carta?"], ["LUANA", "Amanhã."], ["MARCOS", "Luana. Hoje."]] }; let eco = null;
   const SO = { // fora da campanha: só a última palavra
     adega: [["SEU ADEMIR", "Eu via tudo, filho. Só não conseguia parar a mão."], ["SEU ADEMIR", "Obrigado por desligar."]], lava: [["SEU MOACIR", "Foi a minha mão. Obrigado por parar ela."]], quadra: [["TONINHO RECIBO", "Eu só anoto..."]], copa: [["CLÁUDIO", "Obrigado por me tirar da água."]], lapa: [["SEU NILTON", "Obrigado por cortar os fios."]], obs: [["ELIAS", "Obrigado... por desligar."]], cap: [["CAPITÃO", "Obrigado... por me deixar parar de contar."]], trem: [["MAQUINISTA", "Obrigado, moço. Estação... terminal."]] };
   const X = () => c.z.x, P = () => S.player, meio = () => (X() + P().x) / 2, gota = (n, l = 40) => { for (let i = 0; i < n; i++) pt({ x: X() * K + rnd(-l, l), y: rnd(2, 60), z: rnd(6, 22), s: rnd(.6, 1.3), c: [.5, .8, .95], a: .6, vx: rnd(-12, 12), vy: rnd(-10, 30), g: 220, vida: rnd(.4, .8) }); };
@@ -53,11 +53,11 @@ window.DESPEDIDA = (() => {
       { f: 2, n: 99, i() { c.z.face = -c.l; }, p: chove, cam: () => [X(), 72, 1.2] },
       { d: 1.8, i() { som("apaga"); c.br = 0; c.z.some = 1; CINE.clima.aExp = .1; }, p(dt) { chove(dt); if (uma("g", .3)) som("arrasta", 1); if (uma("h", .7)) som("porrada", .6); }, cam: () => [X(), 96, 1] },
       { d: 3.2, fim: 1, l: [.4, .2], i() { c.br = .35; }, p: chove, cam: () => [X(), 90, .9] }] },
-    // Dor: ver e não ajudar. A cena passa pela lente dele. Quem desliga é o jogador
-    obs: { cor: [1, .1, .06], nome: ["ELIAS", "Cinegrafista. Filmou até o fim."], B: [
+    // Dor: ver e não ajudar. A cena passa pelo olho dele. Quem apaga a luz é o jogador
+    obs: { cor: [1, .1, .06], nome: ["ELIAS", "Segurou a câmera."], B: [
       { d: 1.5, l: [.36, .2], i() { tomba(14); }, p: pisca, cam: () => [X(), 92, 4] },
       { f: 0, n: 15, l: [.55, .12], p(dt) { pisca(); vem(dt, X() + c.l * 40, 50); }, cam: () => [X() + Math.sin(c.tt * 1.3) * 3, 62 + Math.sin(c.tt * .9) * 3, 1.3] },
-      { d: 16, tecla: "E  DESLIGAR A CÂMERA", l: [.5, .08], p: pisca, cam: () => [X(), 50, .8] },
+      { d: 16, tecla: "E  APAGAR A LANTERNA", l: [.5, .08], p: pisca, cam: () => [X(), 50, .8] },
       { d: 1.5, l: [.03, 0], i() { som("k_botao", 1); som("apaga"); CINE.clima.exp = 2.2; c.br = 0; }, p() { if (uma("c", .8)) tomba(15); }, cam: () => [X(), 50, 1] },
       { f: 1, n: 99, l: [.6, .5], i() { baixa(1); }, cam: () => [meio(), 82, 1] },
       { d: 3, fim: 1, i() { baixa(0); }, cam: () => [X(), 84 + 50 * c.u, 1] }] },
@@ -118,10 +118,14 @@ window.DESPEDIDA = (() => {
   function comeca(z, k) {
     const p = S.player, l = Math.sign(p.x - z.x) || 1, on = window.ETAPA && ETAPA.on; z.alto = 0; z.agach = 0; z.mira = null; z.face = l; if (z.ex) z.ex.pose = null; if (window.GOLPES && GOLPES.limpa) GOLPES.limpa(() => true); S.bwaves = []; S.bspikes = []; S.beam = null;
     c = { z, k, e: E[k], l, t: 0, tt: 0, f: {}, i: -1, u: 0, br: 1, on, pt: 0, falas: falas(k, z), curta: !HIST.camp() }; for (const o of S.zs) if (o !== z) o._cala = 1; if (c.e.cai) c.e.cai();
+    const id = window.CINE && CINE.filmeDe && CINE.filmeDe(z, "cai"); if (id) { z.desp = 13; S.cam.shake = 14; som("impacto", 1); const b = () => { if (!c) return; const p = S.player; if (Math.abs(p.x - z.x) < 60) p.x = z.x + c.l * 60; p.face = -c.l; if (window.ARENA) ARENA.solta(); acaba(); }; if (CINE.cena(id, b, () => { const q = c; c = null; tocaVelha(q); })) return; }
+    tocaVelha(c); }
+  /** sem filme (aparelho fraco, outro personagem, fora da campanha): a despedida dentro do jogo */
+  function tocaVelha(q) { c = q; const z = c.z; c.inteira = 1;
     z.desp = 13; CINE.trava([["", "..."]], { x: z.x, mh: 96, cena: passo, fim: acaba }); S.cam.shake = 12; som("impacto", 1); CINE.clima.exp = 1.7;
   }
   /** fala de número f: cada batida leva n linhas; fora da campanha a primeira leva tudo e o resto se cala */
-  function trecho(b) { if (c.curta) return c.pt++ ? [] : c.falas; const r = c.falas.slice(c.pt, c.pt + b.n); c.pt += b.n; return r; }
+  function trecho(b) { if (c.curta || c.inteira) return c.pt++ ? [] : c.falas; const r = c.falas.slice(c.pt, c.pt + b.n); c.pt += b.n; return r; }
   let q0 = null, resto = null, paga = null; const pend = [];
   const DELE = /ADEMIR|MOACIR|RECIBO|CLÁUDIO|NILTON|ELIAS|CAPIT|MAQUIN/;
   /** chamado pelo cinema no lugar da conversa comum. true = acabou */
@@ -134,8 +138,8 @@ window.DESPEDIDA = (() => {
     if (!c.fl && (b.ate ? b.ate() || c.t > D : b.tecla ? c.ok || c.t > D : c.t >= D)) { c.fimB = 1; if (b.tecla) q.dica(""); } return false;
   }
   /** corpo como a cena o deixa, mesmo quando alguém pula */
-  const FICA = { adega: 14, lapa: 14, trem: 14, dono: 14 };
-  function acaba() { if (c && !c.curta && ECO[c.k]) eco = { run: S.runId, t: S.t + 24, l: ECO[c.k], i: 0 }; const z = c && c.z, p = S.player; if (z) { z.alto = 0; z.desp = FICA[c.k] || 15; if (c.k === "copa" || c.k === "quadra") z.some = 1; } if (p) { p.agacha = 0; p.ges = null; p.vx = 0; } if (q0) q0.nome(null); if (c && c.o) resto = { x: c.o.x, a: c.o.a, run: S.runId, m: S.mi }; for (const o of S.zs) o._cala = 0; if (c && z && window.RESPEITO) RESPEITO.arma(c.k, z, c.l); c = null; entrega(); }
+  const FICA = { dono: 14 };
+  function acaba() { if (c && !c.curta && ECO[c.k]) eco = { run: S.runId, t: S.t + 24, l: ECO[c.k], i: 0 }; const z = c && c.z, p = S.player; if (z) { z.alto = 0; z.desp = FICA[c.k] || 15; z.some = 0; z.afunda = 0; if (z.x < 40 || z.x > M().w - 40) z.x = p.x - c.l * 60; } if (p) { p.agacha = 0; p.ges = null; p.vx = 0; } if (q0) q0.nome(null); if (c && c.o) resto = { x: c.o.x, a: c.o.a, run: S.runId, m: S.mi }; for (const o of S.zs) o._cala = 0; if (c && z && window.RESPEITO) RESPEITO.arma(c.k, z, c.l); c = null; entrega(); }
   /** o prêmio espera a cena acabar: arma e dinheiro não flutuam em cima da conversa */
   function entrega() { while (pend.length) { const z = pend.shift(); try { paga(z); } catch (e) { console.error("premio", e); } } }
   /** luz: a dele, quente ou fria, que vai sumindo; e um contraluz para os dois nunca virarem mancha */

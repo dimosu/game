@@ -174,9 +174,9 @@ void main(){ q=a*2.-1.; vec3 p=b.xyz; vec2 d=e.xy; float L=length(d); vec2 t=L>.
   // 5b. fumaça, vapor e spray: nuvem em pixel, com a borda comida por ruído e a luz calculada ponto a ponto (o farol desenha dentro dela)
   const pFum = prog(`in vec2 a; in vec4 b; in vec4 c; in vec4 e; out vec4 co; out vec3 w; out vec3 q; ${PROJ}
 void main(){ vec2 k=a*2.-1.; vec3 p=b.xyz; p.xy+=k*b.w; w=p; q=vec3(k*b.w,e.z); co=vec4(c.rgb,c.a); gl_Position=proj(p); q.z+=step(.5,e.w)*1000.; }`,
-  `in vec4 co; in vec3 w; in vec3 q; out vec4 o; uniform float uTime; ${RUIDO}${LUZ}
+  `in vec4 co; in vec3 w; in vec3 q; out vec4 o; uniform float uTime; ${POS}${RUIDO}${LUZ}
 void main(){ float so=step(900.,q.z), sm=q.z-so*1000.; vec2 g=floor(q.xy/1.35)*1.35; vec2 u=g/max(sm,1.);
-  float n=fbm(u*1.5+vec2(sm*.01+floor(w.z)*3.7,uTime*.16)), d=length(u)+(n-.5)*1.15; float al=smoothstep(.95,.05,d); al=floor(al*7.+.5+(h12(g+3.)-.5)*.35)/7.*co.a; if(al<.01) discard;
+  float n=fbm(u*1.5+vec2(sm*.01+floor(w.z)*3.7,uTime*.16)), d=length(u)+(n-.5)*1.15; float al=smoothstep(.95,.05,d); vec2 st=gl_FragCoord.xy/vec2(textureSize(uD,0)); float dd=texture(uD,st).r; if(dd<gl_FragCoord.z) discard; if(dd<.99999) al*=smoothstep(0.,110.,w.z-mundo(st,dd).z); /* a névoa some aos poucos onde encosta no chão e na parede, sem linha */ al=floor(al*7.+.5+(h12(g+3.)-.5)*.35)/7.*co.a; if(al<.01) discard;
   vec3 l=vec3(.045,.06,.085); vec3 P=vec3(w.xy-q.xy+g,w.z); for(int i=0;i<uNL;i++){ vec3 dl=uLp[i].xyz-P; float D=length(dl); float f=1.-D/uLp[i].w; if(f<=0.) continue; l+=uLc[i].rgb*f*f*cone(i,dl/D)*(.55+n*.7); }
   o=vec4(co.rgb*mix(vec3(1.),l,so)*al,al); }`);
   // ---------- 6. brilho ----------
@@ -186,9 +186,14 @@ void main(){ float so=step(900.,q.z), sm=q.z-so*1000.; vec2 g=floor(q.xy/1.35)*1
   const pFim = prog(TELA, `in vec2 s; out vec4 o; ${POS}${RUIDO}
 uniform sampler2D uH,uB; uniform float uTime; uniform vec4 uF; uniform vec3 uTom; uniform vec3 uFoco; uniform float uSat; uniform int uFo;
 vec3 filme(vec3 x){ x*=uF.x; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-void main(){ float d=texture(uD,s).r; float z=mundo(s,d).z; float zf=z; for(int i=0;i<uFo;i++){ float an=float(i)*.785; vec2 q=s+vec2(cos(an)/uAsp.x,sin(an))*(i%2==0?.004:.009); zf=max(zf,mundo(q,texture(uD,q).r).z); } // o que esta perto da lente borra tambem para fora do contorno
-  float co=max(clamp((zf-uFoco.x)/200.,0.,1.)*4.2*(zf>z+20.?.75:1.),clamp((-z-uFoco.y)/uFoco.z,0.,1.)*2.6);
+// a passagem do foco para o desfoque é longa e curva: começa em zero e não desenha linha no chão nem na parede
+float perto(float z){ return smoothstep(0.,1.,(z-uFoco.x)/280.); }
+void main(){ float d=texture(uD,s).r; float z=mundo(s,d).z; float ne=perto(z), co=smoothstep(0.,1.,(-z-uFoco.y)/uFoco.z)*2.6; if(uFo==0) co=max(co,ne*4.2);
   vec3 c=textureLod(uH,s,co).rgb; if(co>.4){ vec2 e=exp2(co)*.7/vec2(textureSize(uH,0)); c=(c+textureLod(uH,s+e,co).rgb+textureLod(uH,s-e,co).rgb+textureLod(uH,s+vec2(e.x,-e.y),co).rgb+textureLod(uH,s+vec2(-e.x,e.y),co).rgb)/5.; }
+  // desfoque de lente do que está perto demais: soma num disco a cor do que está perto, separada da cor do fundo. A borda abre aos poucos até sumir, sem degrau
+  if(uFo>0){ float per=ne; for(int i=0;i<8;i++){ float an=float(i)*.785, ra=i%2==0?.034:.017; vec2 q=s+vec2(cos(an)/uAsp.x,sin(an))*ra; per=max(per,perto(mundo(q,texture(uD,q).r).z)); }
+    if(per>.02){ int n=uFo*5; vec3 cp=vec3(0.), cf=vec3(0.); float wp=0., wf=0., to=0.; for(int i=0;i<n;i++){ float k=(float(i)+.5)/float(n), ra=.036*sqrt(k), an=float(i)*2.39996, w=1.-k*.5; vec2 q=s+vec2(cos(an)/uAsp.x,sin(an))*ra; float p=perto(mundo(q,texture(uD,q).r).z); vec3 a=textureLod(uH,q,2.6).rgb; cp+=a*w*p; wp+=w*p; cf+=a*w*(1.-p); wf+=w*(1.-p); to+=w; }
+      float al=smoothstep(0.,1.,wp/to); vec3 tr=ne>.01&&wf>.01?mix(c,cf/wf,ne):c; if(wp>.001) c=mix(tr,cp/wp,al); } }
   { float ca=texture(uC,s).a; if(ca>.5/255.&&ca<1.5/255.){ // corpo: recebe a cor do ar e do fundo onde está. A luz de trás dobra na borda, o preto da roupa pega o tom do lugar
     vec3 en=textureLod(uH,s,5.).rgb*.6+textureLod(uH,s+vec2(0.,.03),6.).rgb*.4; float fo=0.; vec3 tr=vec3(0.); vec2 e=vec2(1.)/uAsp.x*.0035; e.y=.0035; for(int i=0;i<8;i++){ float an=float(i)*.785; vec2 q=s+vec2(cos(an),sin(an))*e*(i%2==0?1.:1.9); float k=texture(uC,q).a; if(k<.5/255.||k>1.5/255.){ fo+=1.; tr+=min(textureLod(uH,q,2.).rgb,vec3(1.4)); } }
     float le=max(dot(en,vec3(.3,.59,.11)),.003); vec3 tom=clamp(en/le,vec3(.45),vec3(1.8)); float lc=dot(c,vec3(.3,.59,.11)); c=mix(c,lc*tom,.34)+min(en,vec3(.5))*.085; if(fo>0.) c=mix(c,tr/fo,min(.2,fo*.03)); } }
@@ -366,10 +371,11 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
     // 5
     const [n, nf] = graos(c);
     if (n) {
+      if (nf) { gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); base(pFum); f1(pFum, "uTime", c.t || 0); luz(pFum); pontosDe(vf, 0, nf); }
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, F.g.t[2], 0);
       gl.useProgram(pPar.p); v4(pPar, "uCam", cam); v2(pPar, "uAsp", asp); luz(pPar); for (let i = 0; i < 6; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
       gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
-      if (nf) { gl.useProgram(pFum.p); v4(pFum, "uCam", cam); v2(pFum, "uAsp", asp); f1(pFum, "uTime", c.t || 0); luz(pFum); pontosDe(vf, 0, nf); gl.useProgram(pPar.p); }
+      
       if (n > nf) pontosDe(vp, nf, n - nf); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(vq);
     }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, F.r.t[0]); gl.generateMipmap(gl.TEXTURE_2D);
