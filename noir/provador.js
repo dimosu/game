@@ -58,8 +58,9 @@ window.PROVADOR = (() => {
     else if (aba === "corpo") { for (const k in A.CORPO) { if (CR && /^mulher/.test(k) !== mulher(p)) continue; const b = bt("", () => { muda("corpo", k); pinta(1); }, p.corpo === k, "it"); b.append(mini("corpo", k), document.createTextNode(A.CORPO[k][0])); gr.append(b); } cor1("Pele", A.PELES, "pele"); opc("Altura", A.ALT, "alt"); }
     else {
       for (const k in A.N[aba]) { const b = bt("", () => { muda(aba, k); pinta(1); }, p[aba] === k, "it"); b.append(mini(aba, k), document.createTextNode(A.N[aba][k])); gr.append(b); }
-      if (p[aba] || aba === "barba" && p.sombra) aba === "cabelo" ? cor1("Cabelo", A.PELOS, "corCabelo") : cor1("Barba", A.PELOS, "corBarba");
+      if (p[aba] && p[aba] !== "b-raspada") aba === "cabelo" ? cor1("Cabelo", A.PELOS, "corCabelo") : cor1("Barba", A.PELOS, "corBarba");
       if (aba === "barba") cs.append(dv("cl", em("Fundo"), bt("Pele limpa", () => { muda("sombra", 0); pinta(1); }, !p.sombra, "or"), bt("Barba raspada", () => { muda("sombra", 1); pinta(1); }, !!p.sombra, "or")));
+      if (aba === "barba" && (p.sombra || p.barba === "b-raspada")) { const d = cores("Raspada", [...A.PELOS.slice(0, 6), "#3a3a3e", "#5a5a60", "#8a8a90"], A.corSombra(p), (v, vivo) => { muda("corSombra", v); if (!vivo) pinta(1); }); d.children[0].after(bt("Automática", () => { muda("corSombra", ""); pinta(1); }, !p.corSombra, "or")); cs.append(d); }
       if (aba === "cabelo" && A.cor2(p.cabelo)) cs.append(cores("Luzes", [...A.PELOS, "#d8a832", "#8e2a3c"], (p.cores[p.cabelo] || [])[1] || A.cor2(p.cabelo), (v, vivo) => { p.cores[p.cabelo] = [null, v]; poeAP(p); if (!vivo) pinta(1); }));
     }
     { const b = bt(aba === "corpo" ? "Desenhar na pele" : "Desenhar na cabeça", () => abreOf(A.chaveDe(p, aba)), null, "pin"); cs.prepend(dv("cl", b)); }

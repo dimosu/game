@@ -64,7 +64,7 @@ window.ROUPEIRO = (() => {
   const v0 = ATELIE.vest, a0 = ATELIE.vestAmigo;
   ATELIE.vest = (p, at) => veste(v0(p, at), ATELIE.AP, p); ATELIE.vestAmigo = (p) => veste(a0(p), p.noVisual, p);
   // ---------- corpo de MEU PERSONAGEM ----------
-  const CORPO = ["rosto", "pele", "olho", "corpo", "alt", "cabelo", "corCabelo", "barba", "corBarba", "sombra"], DO_LOOK = { skin: ["pele"], eyes: ["olho"], hairStyle: ["cabelo"], hairColor: ["corCabelo", "corBarba"], body: ["corpo", "rosto"] };
+  const CORPO = ["rosto", "pele", "olho", "corpo", "alt", "cabelo", "corCabelo", "barba", "corBarba", "sombra", "corSombra"], DO_LOOK = { skin: ["pele"], eyes: ["olho"], hairStyle: ["cabelo"], hairColor: ["corCabelo", "corBarba"], body: ["corpo", "rosto"] };
   /** põe em r o corpo que a pessoa montou. O que mudou na aparência da conta (look) desde `antes` vale mais: é a criação antiga, ou a conta que chegou. Quem criou o personagem em MEU PERSONAGEM (SAVE.d.eu) tem o corpo sempre como montou */
   function corpo(r, look, antes) { const a = ATELIE.AP, muda = new Set(); if (!SAVE.d.eu) for (const k in DO_LOOK) if (((look || {})[k] | 0) !== ((antes || {})[k] | 0)) DO_LOOK[k].forEach((q) => muda.add(q)); for (const q of CORPO) if (!muda.has(q)) r[q] = a[q]; for (const k of ["corpo", "cabeca"]) if (a.des && a.des[k]) r.des[k] = a.des[k]; return r; }
   let ua = null, un = 0; /** muda quando o personagem muda: entra na chave das figuras guardadas */

@@ -79,8 +79,9 @@ hexa = lambda h: [int(h[a:a + 2], 16) for a in (1, 3, 5)]
 corte("c-cria", contorno(nasce(RASPA, 0, 26, 36)))
 d = np.hypot(X - 28, (Y - 25) * 1.2); corte("c-ondas", contorno(nasce(luz(RASPA.copy(), 1 + .34 * np.sin(d * 1.5)), 0, 28, 37.5)))
 q = contorno(nasce(crespo(1.05), 0, 26.5, 36.5)); corte("c-nevou", q, Y + (X - 30) * .12 < 32 + 1.6 * ruido(X, Y, 7), "#e4d9bd")
-# luzes: rente no crânio como o Ondas; só mechas finas em cima levam a cor e vão rareando até o degradê
-q = contorno(nasce(crespo(1.05), 0, 26.5, 37)); sorte = np.random.RandomState(11).rand(H, W); fio = .55 * sorte + .45 * np.roll(sorte, (1, -1), (0, 1)); corte("c-luzes", q, (Y + (X - 30) * .1 < 29) & (q[..., 3] > 0) & (fio > .53 + np.clip(Y - 23, 0, 9) * .05), "#d9a94e")
+# corte do Jaca com reflexo alinhado: pontinhos claros em fileiras intercaladas (os furos da touca), curvas como a cabeça, com degradê baixo
+q = nasce(luz(RASPA.copy(), np.full((H, W), .85)), 0, 28.5, 37.5); v = np.floor(Y - 20 + (X - 33) ** 2 * .024).astype(int); ponto = (v % 2 == 0) & ((X + v) % 4 == 0) & (q[..., 3] > 120)  # um pixel por ponto
+corte("c-luzes", contorno(q), ponto, "#bfae88")
 # ---------- volume crespo ----------
 corte("c-black-fade", contorno(nasce(crespo(), 0, 26, 37.5, forma=REDONDO, cai=28)))
 # ---------- dread, twist e trança ----------
