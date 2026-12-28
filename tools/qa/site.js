@@ -1,10 +1,10 @@
 // Confere a página de apresentação (site/): abertura, bestiário inteiro, trilho, trailer e largura, em 4 telas.
 // A página é servida como no ar: site/ na raiz do endereço e o repositório em /game/. Conta e ranking usam um servidor de mentira.
-// Uso: node tools/qa/site.js <pasta das fotos> [--so=celular | --so=conta]
+// Uso: node tools/qa/site.js <pasta das fotos> [--so=celular | --so=conta | --so=musica]
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const RAIZ = path.resolve(__dirname, "../.."), SAIDA = process.argv[2] || "/tmp/site";
 fs.mkdirSync(SAIDA, { recursive: true });
-const TIPO = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp4": "video/mp4" };
+const TIPO = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp4": "video/mp4", ".m4a": "audio/mp4" };
 const TELAS = [["pc", 1440, 810], ["celular", 390, 844, 1], ["celular-deitado", 844, 390, 1], ["ultrawide", 2560, 1080]];
 const FALSO = (u) => u.endsWith("get_leaderboard") ? Array.from({ length: 9 }, (_, i) => ({ pos: i + 1, name: i === 4 ? "<b>Nome muito comprido de jogador" : "Jogador " + (i + 1), best_wave: 30 - i * 2, best_kills: 1900 - i * 150, best_seconds: 2400 - i * 71, me: i === 2 }))
   : u.endsWith("/profiles") ? [{ name: "Jogador 3", created_at: "2026-11-20T12:00:00Z", show_photo: true }] : u.endsWith("/player_stats") ? [{ matches: 42, wins: 3, kills: 5120, deaths: 39, bosses: 11, best_wave: 26, shots: 9000, hits: 6100, play_seconds: 40000 }]
@@ -20,7 +20,7 @@ async function abre(b, [nome, width, height, toque], extra) {
     if (u.hostname.endsWith("supabase.co")) { pedidos.push(u.pathname + " " + (r.request().postData() || "")); return r.fulfill({ status: 200, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }, contentType: "application/json", body: JSON.stringify(FALSO(u.pathname)) }); }
     if (u.hostname !== "localhost" || !fs.existsSync(f)) { erros.push("não achou " + u.href); return r.fulfill({ status: 404, body: "" }); }
     const d = fs.readFileSync(f), contentType = TIPO[path.extname(f)] || "application/octet-stream", m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || "");
-    if (path.extname(f) !== ".mp4") bytes += d.length;
+    if (![".mp4", ".m4a"].includes(path.extname(f))) bytes += d.length;
     if (!m) return r.fulfill({ body: d, contentType });
     const a = +m[1], z = m[2] ? +m[2] : d.length - 1;
     r.fulfill({ status: 206, headers: { "content-type": contentType, "accept-ranges": "bytes", "content-range": `bytes ${a}-${z}/${d.length}` }, body: d.subarray(a, z + 1) });
@@ -74,11 +74,29 @@ async function conta(b, T) {
   await ate(p, "#ranking"); await p.click("#mapas button:nth-child(4)"); await p.waitForTimeout(700); diz(await p.evaluate(() => document.querySelectorAll("#placar li").length === 9 && !document.querySelector("#placar .nome b")), n + ": o ranking troca de mapa e não aceita código no nome"); await foto("12-ranking");
   diz(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": conta e ranking cabem na largura"); diz(!erros.length, n + ": conta sem erro de página " + erros.join(" | ")); await c.close();
 }
+// a música: só depois de um toque, cede para a abertura e o trailer, e lembra a escolha de quem desligou
+async function musica(b, T) {
+  const n = T[0], { c, p, erros, foto } = await abre(b, T), toca = () => p.evaluate(() => { const m = document.querySelector("#musica"); return !m.paused && m.currentTime > 0; });
+  const passou = async (quer) => { for (let i = 0; i < 25; i++) { if (await toca() === quer) return true; await p.waitForTimeout(120); } return false; };
+  await p.goto("http://localhost/"); await p.waitForTimeout(1200); diz(!(await toca()), n + ": a música não toca antes de um toque");
+  await p.click("#abre-som"); await p.waitForTimeout(500); diz(!(await toca()), n + ": não toca por cima da abertura");
+  await p.click("#abre-pula"); diz(await passou(true), n + ": toca quando a abertura sai"); await p.waitForTimeout(1200); await foto("13-musica");
+  diz(await p.evaluate(() => { const r = document.querySelector("#musica-botao").getBoundingClientRect(); return r.height >= 44 && r.width >= 44 && r.right <= innerWidth; }), n + ": o botão cabe e tem tamanho de dedo");
+  await ate(p, "#trailer"); await p.click("#trailer-toca"); diz(await passou(false), n + ": para enquanto o trailer toca");
+  await p.evaluate(() => document.querySelector("#trailer-video").pause()); diz(await passou(true), n + ": volta depois do trailer");
+  await ate(p, "footer"); await p.waitForTimeout(300); await foto("14-credito"); diz(/Beip, Claudinho Brasil e Triz/.test(await p.textContent("footer")), n + ": o crédito aparece no rodapé");
+  await p.click("#rever"); diz(await passou(false), n + ": para ao rever a abertura"); await p.click("#abre-pula"); diz(await passou(true), n + ": e volta depois dela"); await p.waitForTimeout(1000);
+  await p.click("#musica-botao"); diz(await passou(false), n + ": o botão desliga");
+  await p.reload(); await p.waitForTimeout(400); await p.click(".chamada"); await p.waitForTimeout(500); diz(!(await toca()), n + ": quem desligou não ouve na volta");
+  await p.click("#musica-botao"); diz(await passou(true), n + ": o botão liga de novo");
+  await p.evaluate(() => { document.querySelector("#musica").currentTime = 175.5; }); await p.waitForTimeout(2500); diz(await p.evaluate(() => document.querySelector("#musica").currentTime < 60) && await toca(), n + ": a música recomeça no fim");
+  diz(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": nada passa da largura com o botão"); diz(!erros.length, n + ": música sem erro de página " + erros.join(" | ")); await c.close();
+}
 (async () => {
   const b = await chromium.launch();
   const so = (process.argv.find((a) => a.startsWith("--so=")) || "").slice(5);
-  if (so === "conta") { for (const T of TELAS.slice(0, 3)) await conta(b, T).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200))); await b.close(); console.log(falhas ? falhas + " falhas" : "tudo certo"); process.exit(falhas ? 1 : 0); }
-  await Promise.all(TELAS.filter((T) => !so || T[0] === so).map((T) => tela(b, T).then(() => conta(b, T)).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200)))));
+  if (so === "conta" || so === "musica") { for (const T of so === "conta" ? TELAS.slice(0, 3) : TELAS) await (so === "conta" ? conta : musica)(b, T).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200))); await b.close(); console.log(falhas ? falhas + " falhas" : "tudo certo"); process.exit(falhas ? 1 : 0); }
+  await Promise.all(TELAS.filter((T) => !so || T[0] === so).map((T) => tela(b, T).then(() => conta(b, T)).then(() => musica(b, T)).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200)))));
   const { c, p } = await abre(b, TELAS[0], { reducedMotion: "reduce" }); await p.goto("http://localhost/"); await p.waitForTimeout(500);
   diz(await p.evaluate(() => !document.documentElement.classList.contains("abrindo") && !document.querySelector("#topo-video").src), "menos movimento: sem abertura e sem vídeo de fundo"); await c.close();
   await b.close(); console.log(falhas ? falhas + " falhas" : "tudo certo"); process.exit(falhas ? 1 : 0);
