@@ -1,7 +1,7 @@
 // DESPEDIDAS: a derrota de cada chefe é uma cena própria. Nenhuma repete a outra: muda o gesto, a câmera, a morte e a dor.
 // Quem era gente volta por um minuto, lembra de quem matou sem querer e agradece. Não tem grito de vitória: o prêmio cai em silêncio
 // e quem joga decide se comemora. Regra: cada cena é uma lista de batidas { d, f, i, p, cam, l, tecla }.
-//   Ademir não cai: tenta terminar o serviço.      Moacir abraça o pneu em chamas para salvar os dois.
+//   Ademir morre de joelhos, onde parou.           Moacir abraça o pneu em chamas para salvar os dois.
 //   Toninho não agradece: some no escuro da lista.  Elias pede que o jogador desligue a câmera.
 //   Brito morre em pé, sem perdão.                  Cláudio volta andando para o mar.
 //   Seu Nilton dança a última.                      Seu Valdir anuncia a estação e chega.
@@ -13,7 +13,7 @@ window.DESPEDIDA = (() => {
   const brasa = (x, y, cor, n = 1) => { for (let i = 0; i < n; i++) pt({ x: x * K + rnd(-16, 16), y: y + rnd(0, 20), z: rnd(-6, 24), s: rnd(.6, 1.5), c: cor, a: .9, vx: rnd(-10, 10), vy: rnd(16, 46), g: -10, vida: rnd(1.2, 2.6) }); }, papel = (x) => pt({ x: x * K + rnd(-190, 190), y: rnd(150, 230), z: rnd(-20, 40), s: rnd(1.6, 2.6), c: [.8, .77, .68], a: .8, vx: rnd(-14, 14), vy: rnd(-44, -24), vida: rnd(3, 5), gira: rnd(2, 5), luz: 1, dx: 3, dy: 1.6 });
   // eco: a dor que só chega depois, no rádio, no meio da onda seguinte. Curta, às vezes engraçada, nunca explica a cena
   const ECO = {
-    adega: [["DUDA", "O teu portão rangeu agora."], ["MARCOS", "Deixa ranger."]], lava: [["JUNINHO", "Eu não tinha comido."]], quadra: [["DUDA", "A gente podia ter esperado por ele."], ["MARCOS", "Podia."]], obs: [["JUNINHO", "Dois milhões assistindo. Será que alguém trocou de canal?"]],
+    adega: [["DUDA", "Troquei a roldana do portão."], ["MARCOS", "Demorou quanto?"], ["DUDA", "Vinte minutos."]], lava: [["JUNINHO", "Eu não tinha comido."]], quadra: [["DUDA", "A gente podia ter esperado por ele."], ["MARCOS", "Podia."]], obs: [["JUNINHO", "Dois milhões assistindo. Será que alguém trocou de canal?"]],
     cap: [["JUNINHO", "Eu tava contando os tiros. Por que eu tava contando?"]], copa: [["LUANA", "Um apito. Vocês ouviram?"], ["MARCOS", "É o vento."]], lapa: [["LUANA", "Achei uma carta no casaco dele. É pra mim. Dois anos atrasada."], ["MARCOS", "Vai abrir?"], ["LUANA", "Amanhã."]] }; let eco = null;
   const SO = { // fora da campanha: só a última palavra
     adega: [["SEU ADEMIR", "Eu via tudo, filho. Só não conseguia parar a mão."], ["SEU ADEMIR", "Obrigado por desligar."]], lava: [["SEU MOACIR", "Foi a minha mão. Obrigado por parar ela."]], quadra: [["TONINHO RECIBO", "Eu só anoto..."]], copa: [["CLÁUDIO", "Obrigado por me tirar da água."]], lapa: [["SEU NILTON", "Obrigado por cortar os fios."]], obs: [["ELIAS", "Obrigado... por desligar."]], cap: [["CAPITÃO", "Obrigado... por me deixar parar de contar."]], trem: [["MAQUINISTA", "Obrigado, moço. Estação... terminal."]] };
@@ -23,14 +23,17 @@ window.DESPEDIDA = (() => {
   const vem = (dt, x, v = 70) => { const p = P(), d = x - p.x; if (Math.abs(d) < 2) return true; const w = Math.sign(d) * Math.min(v, Math.abs(d) / Math.max(dt, .001)); p.x += w * dt; p.vx = w; p.face = Math.sign(d); return false; }, baixa = (v) => { P().agacha = v ? 1 : 0; };
   const tomba = (q) => { c.z.desp = q; som("corpo", .9); som("impacto", .4); S.cam.shake = Math.max(S.cam.shake, 4); for (let i = 0; i < 12; i++) pt({ x: X() * K + rnd(-14, 14), y: 3, z: 16, s: 2, c: [.24, .23, .22], a: .4, vx: rnd(-70, 70), vy: rnd(8, 40), g: 60, vida: .9, cres: 4, luz: 1 }); };
   const E = {
-    // Dor: a promessa que ficou para amanhã. Ele não cai: vira as costas e volta para o serviço, até a maquita morrer na mão
-    adega: { cor: [1, .62, .28], nome: ["SEU ADEMIR", "Faz-tudo. Ficou devendo um portão."], cai() { ADEMIR.limpa(); c.z.figT = "ademirmq"; }, B: [
-      { d: 1.5, l: [.4, .35], i() { c.z.desp = 13; }, p(dt) { ADEMIR.faisca(X() + c.z.face * 22, 30, 1, -c.z.face, .5); }, cam: () => [X(), 96, 4] },
-      { d: 2.6, l: [.5, .4], p(dt, u) { if (u < .8) zanda(dt, 26, -c.l); else c.z.desp = 0; if (R() < dt * 12) ADEMIR.faisca(X() - c.l * 25, 40, 2, c.l, .5); if (uma("s", .3)) som("serra", .5); }, cam: () => [X(), 112, 1.6] },
-      { d: 2, i() { c.z.desp = 10; som("serra", .7); }, p(dt, u) { if (R() < 1 - u) ADEMIR.faisca(X() - c.l * 36, 20, 2, c.l, .7 * (1 - u)); if (uma("e", 1.3)) som("serra", .15); vem(dt, X() + c.l * 44, 46); }, cam: () => [X(), 94, 1.4] },
-      { f: 0, n: 14, i() { tomba(14); baixa(1); }, cam: () => [X() + c.l * 12, 68, 1.2] },
-      { f: 1, n: 99, cam: () => [X(), 60, 1] },
-      { d: 3.4, fim: 1, p(dt, u) { if (uma("h", .5)) { ADEMIR.faisca(X() - c.l * 10, 4, 3, c.l, .25); som("k_chaves", .5); } }, cam: () => [X(), 60 + 70 * c.u, 1.1] }] },
+    // Dor: uma vida inteira deixada para amanhã. A maquita desliga e a cabeça dele clareia. Ele não cai: morre de joelhos, onde parou
+    adega: { cor: [1, .62, .28], nome: ["SEU ADEMIR", "Faz-tudo do morro. Chegou."], cai() { ADEMIR.limpa(); c.z.figT = "ademirmq"; }, B: [
+      { d: 1.7, l: [.4, .35], i() { c.z.desp = 13; som("serra", .7); }, p(dt, u) { if (R() < 1 - u) ADEMIR.faisca(X() + c.z.face * 22, 30, 2, -c.z.face, .6 * (1 - u)); if (uma("s", 1)) som("serra", .25); }, cam: () => [X(), 96, 4] },
+      { d: 2.4, l: [.46, .38], i() { tomba(14); }, p(dt, u) { vem(dt, X() + c.l * 50, 44); if (R() < dt * 4 * (1 - u)) ADEMIR.faisca(X() + c.z.face * 38, 8, 1, c.z.face, .25); if (uma("k", 1.2)) som("k_botao", .4); }, cam: () => [X() + c.l * 10, 88, 1.3] },
+      { f: 0, n: 9, l: [.5, .42], cam: () => [X() + c.l * 12, 74, 1.1] },
+      { f: 1, n: 5, l: [.55, .55], i() { baixa(1); }, cam: () => [X() + c.l * 6, 66, .8] },
+      { f: 2, n: 9, l: [.46, .4], cam: () => [meio(), 78, .9] },
+      { f: 3, n: 4, l: [.6, .6], cam: () => [X() + c.l * 8, 68, .7] },
+      { d: 1.6, cam: () => [X(), 72, .6] },
+      { f: 4, n: 99, l: [.62, .62], cam: () => [X(), 62, .5] },
+      { d: 4.6, fim: 1, l: [.4, .3], i() { c.br = .8; }, p(dt, u) { c.br = .8 * (1 - u); if (u > .55) baixa(0); }, cam: () => [X(), 64 + 76 * c.u, .8] }] },
     // Dor: o abraço que matou a filha. Um pneu em chamas vem por trás; ele levanta e abraça o fogo no lugar dos dois
     lava: { cor: [1, .5, .2], nome: ["SEU MOACIR", "Pai de uma menina que correu para ele."], cai() { if (VILOES.V) VILOES.V.pn = []; }, B: [
       { d: 1.1, l: [.42, .4], i() { c.z.desp = 13; }, cam: () => [X(), 104, 5] },
@@ -109,7 +112,7 @@ window.DESPEDIDA = (() => {
   /** a cada passo do jogo: um chefe acabou de morrer? */
   function vigia() {
     if (pend.length && !c && !CINE.on && (FEITO.has(pend[0]) || !S.zs.includes(pend[0]))) entrega();
-    if (eco && eco.run !== S.runId) eco = null; if (eco && !CINE.on && S.t > eco.t && !(S.buyPhase && S.buyPhase.active) && S.player && !S.player.dead) { const f = eco.l[eco.i++]; if (f) { eco.t = S.t + 3.4; try { HIST.X.diz(f[0], f[1]); } catch (e) {} } else eco = null; }
+    if (eco && eco.run !== S.runId) eco = null; if (eco && !CINE.on && !HIST.X.falando && S.t > eco.t && !(S.buyPhase && S.buyPhase.active) && S.player && !S.player.dead) { const f = eco.l[eco.i++]; if (f) { eco.t = S.t + 3.4; try { HIST.X.diz(f[0], f[1]); } catch (e) {} } else eco = null; }
     if (c || S.mode !== "play" || S.attract || !S.player || CINE.on || !window.PONTE || !PONTE.on) return; for (const z of S.zs) if (z.state === "dead" && !FEITO.has(z)) { const k = tipo(z); if (!k) continue; FEITO.add(z); if (online() || S.player.dead) return; comeca(z, k); return; }
   }
   function comeca(z, k) {

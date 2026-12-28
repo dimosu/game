@@ -13467,7 +13467,8 @@ function startRound(n2) {
   S.boss = null;
   S.bossT = 2.5;
   S.special = !S.bossLvl && (n2 >= CONFIG.waves.specialFrom && n2 % CONFIG.waves.specialEvery === 0) ? "wild" : null;
-  S.toSpawn = Math.round(zCount(n2) * (S.bossLvl ? CONFIG.boss.waveFrac : 1));
+  S.toSpawn = window.PORTAO && PORTAO.semHorda(n2) ? 0 : Math.round(zCount(n2) * (S.bossLvl ? CONFIG.boss.waveFrac : 1));
+  if (!S.toSpawn) S.bossT = 0.5;
   S.spawned = 0;
   S.spawnT = 1.5;
   S.powDrops = 0;
@@ -13604,7 +13605,7 @@ function pickStall(n2) {
     const nb = [S0 - 1, S0 + 1].filter((i) => m.rooms[i]);
     pool = R() < C.atStartChance || !nb.length ? [S0] : nb;
   } else {
-    const pr2 = roomIdx(m, S.player ? S.player.x : m.start[0]), c = m.rooms.filter((r) => r.i !== S.stall.room && Math.abs(r.i - pr2) <= 3), open = c.filter((r) => !r.req || S.opened[r.req]), closed = c.filter((r) => r.req && !S.opened[r.req]);
+    const pr2 = roomIdx(m, S.player ? S.player.x : m.start[0]), c = m.rooms.filter((r) => r.i !== S.stall.room && Math.abs(r.i - pr2) <= 3 && !(window.PORTAO && PORTAO.fechada(r.i, n2))), open = c.filter((r) => !r.req || S.opened[r.req]), closed = c.filter((r) => r.req && !S.opened[r.req]);
     pool = (n2 >= C.closedFrom && closed.length && R() < C.closedChance ? closed : open.length ? open : c).map((r) => r.i);
   }
   if (m.criador && m.stallSpots.length) {
@@ -40091,7 +40092,8 @@ var HIST = (() => {
   // quem está ali de verdade (na van junto, em cena, ou o chefe na frente dele) fala sem rádio
   const VILAO = /^(OBSERVADOR|AGENTE 000|SEU ADEMIR|WAGNER|TONINHO RECIBO|DEDÉ|MOMO|DONO DO ESCURO|MAQUINISTA|SHEILA PEDÁGIO|DRA\. HELENA|GUARÁ-01|ELIAS|SEU MOACIR|CLÁUDIO|SEU NILTON|RAFAEL|CAPITÃO)$/;
   function pertinho(q) { try { return VILAO.test(q) || window.PALCO && PALCO.tem(q) || window.ETAPA && ETAPA.on && /^van/.test(ETAPA.id) && /^(JUNINHO|LUANA|DUDA|SEU TIÃO)$/.test(q); } catch (e) { return false; } }
-  function diz(quem, txt) { fila.push([limpa(quem), limpa(txt)]); if (anf()) manda(["d", quem, txt]); }
+  // uma fala por vez, sempre. dica = aviso de combate: só presta na hora. Se já tem gente falando, espera até 4 s e depois é descartada
+  function diz(quem, txt, dica) { const l = [limpa(quem), limpa(txt)]; if (fila.some((f) => f[0] === l[0] && f[1] === l[1])) return; if (dica) { if (fila.length > 1) return; l.ate = S.t + 4; } fila.push(l); if (anf()) manda(["d", quem, txt]); }
   function falaTick(dt) {
     const el = $("hiRadio");
     if (!el) return;
@@ -40102,10 +40104,11 @@ var HIST = (() => {
       if (t >= SINT && el.classList.contains("sint")) el.classList.remove("sint");
       if (n !== falaOn.n) { falaOn.n = n; el.querySelector(".hrTx").textContent = falaOn[1].slice(0, n); if (n < falaOn[1].length && !falaOn.dv) RADIO.voz(falaOn[1][n - 1]); }
       if (n >= falaOn[1].length && !falaOn.ok && !(falaOn.dv && RADIO.tocando)) { falaOn.ok = 1; if (!falaOn.perto) RADIO.cala(); el.classList.add("fim"); }
-      if (falaT <= 0) { falaOn = null; el.classList.add("hidden"); RADIO.para(); }
+      if (falaT <= 0 && !(falaOn.dv && RADIO.tocando)) { falaOn = null; el.classList.add("hidden"); RADIO.para(); } // quem manda é a gravação: em câmera lenta o relógio corre mais depressa e cortava a pessoa no meio
       return;
     }
     if (!fila.length) return;
+    while (fila[0] && fila[0].ate && S.t > fila[0].ate) fila.shift(); if (!fila.length) return;
     const cru = fila.shift(), quem = cru[0]; // cru = como está no roteiro e na rede
     falaOn = PAPEL.fala(cru).slice();
     if (window.RADINHO) RADINHO.ouviu(cru);
@@ -40679,7 +40682,7 @@ var HIST = (() => {
   } catch (e) { console.warn("HIST criador", e); }
 
   return { escolhe: (q) => { sel.modo = q; }, vai: () => sel.modo || (M() && CAP[M().id] ? modoDe(M()) : null), start, sai, ronda, pausa, segura, get libera() { return libera; }, avisa, chefe, morte, tec, alvo, genHit, perto, prompt, info, usa, update, draw, fim, painel, antes, dif, modo, camp, infOk, cardTag, CAP, DIF, lugares, get h() { return h; }, get cena() { return CENA.on || MIS.cenaOn; }, frente: (c) => { if (camp() && h.mx) MIS.frente(c); },
-    X: { diz, cala: () => { fila.length = 0; if (falaOn) falaT = Math.min(falaT, 0.05); }, aviso, manda, conv, anf, net, jogadores, seta, setaBorda, objetivo, solta, venceu, chao, rodadaExtra, envia, D }, FALA,
+    X: { diz, cala: () => { fila.length = 0; if (falaOn) { falaT = Math.min(falaT, 0.05); RADIO.para(); } }, get falando() { return !!falaOn || fila.length > 0; }, aviso, manda, conv, anf, net, jogadores, seta, setaBorda, objetivo, solta, venceu, chao, rodadaExtra, envia, D }, FALA,
     rede, salaPinta, go, sala, antesOn, get netRun() { return netRun; } };
 })();
 
@@ -43645,7 +43648,7 @@ window.NATAL = (() => {
 <script src="noir/criador-texto.js?v=30.38-e50d710"></script>
 <script src="noir/criador.js?v=30.38-e50d710"></script>
 <script src="noir/criador-copia.js?v=30.38-e50d710"></script><script src="noir/casas.js?v=30.38-e50d710"></script><script src="noir/ajuda.js?v=30.38-e50d710"></script><script src="noir/pinturas.js?v=30.38-e50d710"></script><script src="noir/hud.js?v=30.38-e50d710"></script><script src="noir/roteiro.js?v=30.38-e50d710"></script><script src="noir/particulas.js?v=30.38-e50d710"></script>
-<script src="noir/papel.js?v=30.38-e50d710"></script><script src="noir/eu-cena.js?v=30.38-e50d710"></script><script src="noir/cinema.js?v=30.38-e50d710"></script><script src="noir/etapas.js?v=30.38-e50d710"></script>
+<script src="noir/papel.js?v=30.38-e50d710"></script><script src="noir/eu-cena.js?v=30.38-e50d710"></script><script src="noir/cinema.js?v=30.38-e50d710"></script><script src="noir/cabelo.js?v=30.38-e50d710"></script><script src="noir/duda.js?v=30.38-e50d710"></script><script src="noir/etapas.js?v=30.38-e50d710"></script><script src="noir/portao.js?v=30.38-e50d710"></script>
 <script src="noir/palco.js?v=30.38-e50d710"></script><script src="noir/momentos.js?v=30.38-e50d710"></script><script src="noir/viagem.js?v=30.38-e50d710"></script><script src="noir/final.js?v=30.38-e50d710"></script><script src="noir/controle.js?v=30.38-e50d710"></script><script src="noir/telas.js?v=30.38-e50d710"></script><script src="noir/ator.js?v=30.38-e50d710"></script><script src="noir/rede.js?v=30.38-e50d710"></script><script src="noir/golpes.js?v=30.38-e50d710"></script><script src="noir/mecha.js?v=30.38-e50d710"></script><script src="noir/estilos.js?v=30.38-e50d710"></script><script src="noir/missoes.js?v=30.38-e50d710"></script>
 <script src="noir/roupas-novas.js?v=30.38-e50d710"></script><script src="noir/balanco.js?v=30.38-e50d710"></script><script src="noir/pecas-estudio.js?v=30.38-e50d710"></script><script src="noir/atelie.js?v=30.38-e50d710"></script><script src="noir/provador.js?v=30.38-e50d710"></script><script src="noir/aderecos.js?v=30.38-e50d710"></script><script src="noir/guarda-roupa.js?v=30.38-e50d710"></script><script src="noir/conta.js?v=30.38-e50d710"></script><script src="noir/menu.js?v=30.38-e50d710"></script><script src="noir/menusom.js?v=30.38-e50d710"></script><script src="noir/manequim.js?v=30.38-e50d710"></script><link rel="stylesheet" href="noir/menus.css?v=30.38-e50d710"><script src="noir/menus.js?v=30.38-e50d710"></script><script src="noir/acessorios.js?v=30.38-e50d710"></script><script src="noir/estudio-roupa.js?v=30.38-e50d710"></script>
 <script src="noir/lente.js?v=30.38-e50d710"></script><script src="noir/paredevan.js?v=30.38-e50d710" defer></script><script src="noir/motivos.js?v=30.38-e50d710"></script><script defer src="noir/pergaminho.js?v=30.38-e50d710"></script><script defer src="noir/toque.js?v=30.38-e50d710"></script><script defer src="noir/rua.js?v=30.38-e50d710"></script><script defer src="noir/camarim.js?v=30.38-e50d710"></script>

@@ -7,7 +7,7 @@ window.GUIA = (() => {
   let viuLoja = -1;
   const noMeio = (x) => { const p = p_(), m = M(); return perto((m.doors || []).filter((d) => !S.opened[d.id] && d.x > Math.min(p.x, x) + 2 && d.x < Math.max(p.x, x) - 2)); };
   /** se há porta fechada no caminho, o próximo passo é ela */
-  const via = (g) => { if (!g) return null; const at = window.PONTE && PONTE.atalho && PONTE.atalho(g.x); if (at) return S.opened[at.d.id] ? { ...g, x: at.x, y: G0, t: at.sai ? "SAIA PELA PORTA" : "ENTRE PELA PORTA", fim: g.t, alto: 118 } : { x: at.x, y: G0, t: "ABRA A PORTA · " + real(at.d.price), porta: at.d, fim: g.t, alto: 118 }; const d = noMeio(g.x); return d ? { x: d.x, y: d.y, t: "ABRA A PORTA · " + real(d.price), porta: d, fim: g.t, alto: 118 } : g; };
+  const via = (g) => { if (!g) return null; const at = window.PONTE && PONTE.atalho && PONTE.atalho(g.x); if (at && at.sai && window.PORTAO && PORTAO.preso()) return null; if (at) return S.opened[at.d.id] ? { ...g, x: at.x, y: G0, t: at.sai ? "SAIA PELA PORTA" : "ENTRE PELA PORTA", fim: g.t, alto: 118 } : { x: at.x, y: G0, t: "ABRA A PORTA · " + real(at.d.price), porta: at.d, fim: g.t, alto: 118 }; const d = noMeio(g.x); return d ? { x: d.x, y: d.y, t: "ABRA A PORTA · " + real(d.price), porta: d, fim: g.t, alto: 118 } : g; };
   function historia() {
     if (etapa()) { if (window.CINE && (CINE.filmeOn || CINE.on)) return null; let l = null; try { l = ETAPA.alvo && ETAPA.alvo(); } catch (e) {} const g = l && l.length ? perto(l.map((q) => ({ x: q[0], t: "POR AQUI" }))) : null; return g && { ...g, etapa: 1 }; }
     const v = window.MOTIVO && MOTIVO.alvo(); if (v) return via({ ...v, vai: 1 }); const g = window.NHUD && NHUD.alvo ? NHUD.alvo() : null; return g ? via({ ...g, main: 1 }) : null;

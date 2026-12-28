@@ -10,6 +10,12 @@ window.ESTILO = (() => {
   const go = (e, s) => { e.st = s; e.t = 0; e.n = 0; }, faisca = (x, y, n) => GOLPES.estilhaco(x, y, n, [9, 5, 1.4]);
   /** chama de propulsor nas costas */
   const propulsor = (q, n) => { for (let i = 0; i < n; i++) PONTE.G.part.push({ x: q.x * K - q.face * 13, y: (CH - q.y) * K + (q.alto || 0) + rnd(56, 74), z: 6, s: rnd(2, 4.5), c: i % 2 ? [7, 3.2, .7] : [2, 3.4, 7], a: .95, vx: -q.face * rnd(90, 280), vy: rnd(-60, 10), g: -20, vida: rnd(.12, .34) }); };
+  /** chama do maçarico em sprite, 32 quadros, presa no bico. a = ângulo no mundo, e = tamanho (piloto .1, acendendo .34, jato 1) */
+  function chama(PL, LZ, x, y, z, a, e, tempo) {
+    const t = ATOR.obj("fv-jato", 1, 1, () => {}); if (!t || t.w < 9) return; const q = (tempo * 26 | 0) % 32, c = q % 8, l = q / 8 | 0, w = t.w / 8 * e, h = t.h / 4 * (e < .5 ? e * 1.25 : e), co = Math.cos(a), si = Math.sin(a), v = co < 0 ? -1 : 1, ux = co * w, uy = si * w, wx = -si * h * v, wy = co * h * v, ay = .484;
+    PL.push({ tex: t, o: [x - wx * ay, y - wy * ay, z], u: [ux, uy, 0], w: [wx, wy, 0], n: [0, 0, 1], uv: [c / 8, l / 4, (c + 1) / 8, (l + 1) / 4], cor: [1, 1, 1, .7], rug: 1 });
+    if (e < .2) LZ.push({ x: x + co * 4, y, z: z + 12, r: 40, c: [.35, .6, 1], i: 1.1 }); else for (let i = 0; i < (e > .6 ? 3 : 1); i++) LZ.push({ x: x + co * w * (.25 + i * .3), y: y + si * w * (.25 + i * .3), z: z + 14, r: 70 + 90 * e, c: [1, .5, .16], i: (1.6 + 1.6 * e) * (.85 + R() * .3) });
+  }
   /** salto em arco até x. Devolve true quando pousa */
   function pula(q, e, alt, tempo) { const u = cl(e.t / tempo, 0, 1); q.x = e.x0 + (e.x1 - e.x0) * u; q.alto = alt * 4 * u * (1 - u); q.anim = "Jump"; if (u >= 1) { q.alto = 0; return true; } return false; }
   const ondas = (q, d, o = {}) => { for (const l of [-1, 1]) GOLPES.onda(q.x + l * 18, l, d, o.v || 260, o.alc || 250, null, Object.assign({ dono: q }, o)); GOLPES.poeira(q.x, 22); S.cam.shake = Math.max(S.cam.shake, o.tremor || 11); toca("batida"); try { SFX.slam(0); } catch (x) {} };
@@ -23,7 +29,7 @@ window.ESTILO = (() => {
       else { e.trava = 1; const c = .62; q.anim = "Attack"; q.agach = (e.t % c) < .34 ? 0 : .6; const k = Math.floor((e.t + c - .38) / c); if (k > e.n) { e.n = k; ondas(q, 14, { alc: 190, tremor: 8 }); if (frente(q, 52)) bate(18, q.face * 240); q.x += q.face * 10; e.trava = 0; } if (e.t > c * 3 + .5) { fim(rnd(4, 5.5)); V.st = "cansa"; V.tq = 1.3; } } }
     else if (V.id === "lava") { // maçarico de perto: aviso com faísca azul, depois três metros de fogo
       if (!e.st) { if (ad > 40 && ad < 120) go(e, "fogo"); else return false; }
-      e.trava = e.t > .4 ? 1 : 0; q.anim = "Attack"; q.agach = .25; if (e.t < .6) { faisca(q.x + q.face * 20, CH - 42, R() < .5 ? 2 : 0); } else if (!e.n) { e.n = 1; som("k_liga", q.x, 1); GOLPES.jato(() => q.state === "dead" || e.st !== "fogo" ? null : [q.x + q.face * 20, CH - 40, q.face], 92, 7, 1.5, "fogo"); if (!V.dfogo) { V.dfogo = 1; diz("JUNINHO", "Maçarico! Pula pra trás dele!"); } } if (e.t > 2.35) fim(rnd(4, 6)); }
+      e.trava = e.t > .4 ? 1 : 0; q.anim = "Attack"; q.agach = .25; const B = () => { const b = window.FIGURA && FIGURA.ponto(q, "bico"); return b ? [b[0] / K, CH - b[1] / K] : [q.x + q.face * 44, CH - 56]; }; if (e.t < .6) { const b = B(); faisca(b[0], b[1], R() < .4 ? 2 : 0); } else if (!e.n) { e.n = 1; som("k_liga", q.x, 1); GOLPES.jato(() => { if (q.state === "dead" || e.st !== "fogo") return null; const b = B(); return [b[0], b[1], q.face]; }, 92, 7, 1.5, "macarico"); if (!V.dfogo) { V.dfogo = 1; diz("JUNINHO", "Maçarico! Pula pra trás dele!"); } } if (e.t > 2.35) fim(rnd(4, 6)); }
     else if (V.id === "quadra") { // de perto grita no megafone; de longe joga recibo; sem megafone, só foge
       if (V.quebra >= 3) { if (V.cai === undefined) V.cai = 0; q.face = -Math.sign(dx) || 1; const preso = anda(q, ad < 230 ? q.face * 104 : 0, dt); if (preso) { q.agach = .7; q.face = Math.sign(dx) || 1; } else q.agach = 0; if ((e.cd2 = (e.cd2 || 1) - dt) < 0 && !preso) { e.cd2 = 1.7; GOLPES.arco("papel", q.x, CH - 50, p.x, CH - 34, .8, 6, { dono: q }); } q.vx = 0; return true; }
       if (V.lendo > 0) return false; if (!e.st) { if (ad < 96) go(e, "grita"); else if (ad < 300) go(e, "recibo"); else return false; }
@@ -80,5 +86,5 @@ window.ESTILO = (() => {
     for (const o of GOLPES.lista) if (o.k === "cabo" && o.dono) { const x0 = o.dono.x * K + o.dono.face * 18, y0 = 46 * K; for (let i = 0; i < 9; i++) { const u = i / 9, v = (i + 1) / 9, X = (w) => x0 + (o.x * K - x0) * w, Y = (w) => y0 + Math.sin(w * 9 + tempo * 40) * 5 * w; PONTE.G.linha.push({ x: (X(u) + X(v)) / 2, y: (Y(u) + Y(v)) / 2, z: 15, s: 1.2, c: i % 3 ? [.1, .1, .12] : [2, 4, 9], a: .95, dx: X(v) - X(u), dy: Y(v) - Y(u) }); } LZ.push({ x: o.x * K, y: y0, z: 24, r: 90, c: [.4, .7, 1], i: 3 }); }
     if (esc > .02) for (const l of LZ) l.i *= 1 - .86 * esc; if (b && b.state !== "dead" && b.bs === "dono") { const o = window.FIGURA && FIGURA.ponto(b, "olho"), x = o ? o[0] : b.x * K + b.face * 9, y = o ? o[1] : 104 - (b.agach || 0) * 22 + (b.alto || 0); LZ.push({ x, y, z: 26, r: 60 + 60 * esc, c: [1, .1, .06], i: .35 + 3 * esc }); PL.push({ tex: PONTE.G.tex.bulbo, o: [x - 5, y - 3, 13], u: [10, 0, 0], w: [0, 5, 0], n: [0, 0, 1], uv: [0, 0, 1, 1], cor: [1, .12, .08, .4 + .55 * esc], rug: 1 }); }
   }
-  return { extra, momo, antes, trem, passo, desenha, get esc() { return esc; }, get escT() { return escT; }, set escT(v) { escT = v; }, cega(t) { cego = t; } };
+  return { chama, extra, momo, antes, trem, passo, desenha, get esc() { return esc; }, get escT() { return escT; }, set escT(v) { escT = v; }, cega(t) { cego = t; } };
 })();

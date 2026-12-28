@@ -3,17 +3,20 @@
 "use strict";
 window.FIGURA = (() => {
   const K = 90 / 62, R = Math.random, cl = (v, a, b) => v < a ? a : v > b ? b : v, QUEM = { adega: "ademir", lava: "moacir", quadra: "toninho", copa: "afogado", trem: "maquinista" }, FOLHA = {}, EST = new WeakMap();
-  const PASSO = { ademir: 74, ademirmq: 74, ademirbt: 74, moacir: 78, toninho: 66, afogado: 68, momo: 60, momosolto: 64, dono: 82, maquinista: 72, observador: 68, capitao: 76 }, METAL = { dono: 1, momo: 1 }, JOGA = /^(chave|garrafas|coroa|recibo|cospe|cabo|chama|assobio|apagao)$/, TONTO = /^(falha|perdido|cansa|tonto)$/, PREP = /^(prepara|ergue)$/;
+  const PASSO = { ademir: 74, ademirmq: 74, ademirbt: 74, moacir: 78, moacir1: 78, moacir2: 78, moacir3: 78, toninho: 66, afogado: 68, momo: 60, momosolto: 64, dono: 82, maquinista: 72, observador: 68, capitao: 76 }, METAL = { dono: 1, momo: 1 }, JOGA = /^(chave|garrafas|coroa|recibo|cospe|cabo|chama|assobio|apagao)$/, TONTO = /^(falha|perdido|cansa|tonto)$/, PREP = /^(prepara|ergue)$/, LATARIA = ["moacir", "moacir1", "moacir2", "moacir3"];
   let corpos = [], run = "";
-  const nome = (z) => { if (!z) return ""; if (z.vil === "lapa") return z.ex && z.ex.livre ? "momosolto" : "momo"; if (z.vil === "adega") return z.figT || "ademirmq"; if (z.vil) return QUEM[z.vil] || ""; if (z.boss && !z.cap && window.HIST && HIST.camp() && M().id === "lapa" && !(window.ETAPA && ETAPA.on)) return "dono"; if (z.cap) return "capitao"; if (z.boss && !z.etapa) return "observador"; return z.figN || ""; };
+  const nome = (z) => { if (!z) return ""; if (z.vil === "lapa") return z.ex && z.ex.livre ? "momosolto" : "momo"; if (z.vil === "adega") return z.figT || "ademirmq"; if (z.vil === "lava") return "moacir" + (window.VILOES && VILOES.V && VILOES.V.z === z ? ["", 1, 2, 3][VILOES.V.placa] : ""); // número = quantas chapas ainda estão no corpo
+    if (z.vil) return QUEM[z.vil] || ""; if (z.boss && !z.cap && window.HIST && HIST.camp() && M().id === "lapa" && !(window.ETAPA && ETAPA.on)) return "dono"; if (z.cap) return "capitao"; if (z.boss && !z.etapa) return "observador"; return z.figN || ""; };
   /** acha no desenho o olho (frente da cabeça) e a luz vermelha da câmera, contados do pé e do meio */
   function marcos(c) {
     const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data; let r = 0, y0 = Math.round(h * .085), l = [0, 0, 0]; for (let y = y0 - 1; y <= y0 + 1; y++) for (let x = w - 1; x >= 0; x--) if (d[(y * w + x) * 4 + 3] > 90) { r = Math.max(r, x); break; }
-    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 90 && d[i] > 170 && d[i + 1] < 80 && d[i + 2] < 80) { l[0] += i / 4 % w; l[1] += Math.floor(i / 4 / w); l[2]++; } return { olho: [r - 4 - w / 2, h - y0], led: l[2] ? [l[0] / l[2] - w / 2, h - l[1] / l[2]] : null };
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 90 && d[i] > 170 && d[i + 1] < 80 && d[i + 2] < 80) { l[0] += i / 4 % w; l[1] += Math.floor(i / 4 / w); l[2]++; } 
+    let bi = null, bn = 0, bx = 0, by = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 90 && d[i + 2] > 190 && d[i + 2] - d[i] > 60) { bx += i / 4 % w; by += Math.floor(i / 4 / w); bn++; } if (bn) bi = [bx / bn - w / 2, h - by / bn]; // chama piloto do maçarico: azul viva
+    return { bico: bi, olho: [r - 4 - w / 2, h - y0], led: l[2] ? [l[0] / l[2] - w / 2, h - l[1] / l[2]] : null };
   }
   function folha(n) { if (FOLHA[n]) return FOLHA[n]; const f = FOLHA[n] = { n, q: [], ok: 0, erro: 0 }; for (let k = 0; k < 16; k++) { const i = new Image(); i.onload = () => { const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; c.getContext("2d").drawImage(i, 0, 0); f.q[k] = { c, t: MOTOR.textura(c), ...marcos(c) }; f.ok++; }; i.onerror = () => { f.erro = 1; }; i.src = "noir/pecas/etapas/fg-" + n + "-" + k + ".png"; } return f; }
   /** true quando este corpo é desenhado aqui e não pelo esqueleto */
-  const tem = (z) => { const n = nome(z); if (!n) return false; const f = folha(n); if (!f.erro) z.figN = n; return f.ok === 16; };
+  const tem = (z) => { let n = nome(z); if (!n) return false; if (z.vil === "lava") { LATARIA.forEach(folha); if (folha(n).ok < 16) n = "moacir"; } const f = folha(n); if (!f.erro) z.figN = n; return f.ok === 16; };
   const S1 = [158, 16, 18], S2 = [98, 7, 10], S3 = [46, 4, 6], NIVEL = [.88, .72, .55, .38, .2];
   function fere(e, f) { // repinta as 16 poses com as feridas deste chefe
     e.t = f.q.map((q, k) => {
@@ -38,7 +41,7 @@ window.FIGURA = (() => {
   function pose(z, e, dt) {
     const V = window.VILOES && VILOES.V && VILOES.V.z === z ? VILOES.V : null, x = z.ex, st = x && x.st && x.st !== "anda" ? x.st : V ? V.st : z.bs === "clarao" ? "" : ""; const mv = Math.abs(z.x - e.x); if (mv < 60) e.fase += mv * K / (PASSO[e.fn] || 70); e.v = e.v * .8 + (dt > 0 ? mv / dt : 0) * .2 || 0; e.x = z.x;
     if (z.desp != null && z.state === "dead") return z.desp; if (x && x.pose != null && z.state !== "dead") return x.pose; if (z.state === "dead") return z.deadT < .22 ? 13 : z.deadT < .95 ? 14 : 15; if (z.alto > 2 || z.anim === "Jump") return 11; if (TONTO.test(st) || z.stun > 0) return Math.sin(S.t * 5 + z.x) > .2 ? 13 : 10; if (z.agarrado) return 13;
-    if (z.anim === "Attack" || z.anim === "Attack_1") { e.at += dt; if (JOGA.test(st)) return x.n ? 12 : 8; if (PREP.test(st)) return 8; if (st === "martela") return z.agach > .3 ? 10 : 8; if (st === "martelo" || st === "barriga") return 10; if (st === "bate" || st === "fogo" || st === "onda" || st === "descarga" || st === "grita" || st === "raio") return 9; if (st === "pancada" || st === "soco") return st === "soco" ? ((x.t * 1.2 / .42) % 1 < .55 ? 8 : 9) : x.n ? 9 : 8; return e.at < .28 ? 8 : 9; } e.at = 0;
+    if (z.anim === "Attack" || z.anim === "Attack_1") { e.at += dt; if (JOGA.test(st)) return x.n ? 12 : 8; if (PREP.test(st)) return 8; if (st === "martela") return z.agach > .3 ? 10 : 8; if (st === "martelo" || st === "barriga") return 10; if (st === "bate" || st === "empurra" || st === "fogo" || st === "onda" || st === "descarga" || st === "grita" || st === "raio") return 9; if (st === "pancada" || st === "soco") return st === "soco" ? ((x.t * 1.2 / .42) % 1 < .55 ? 8 : 9) : x.n ? 9 : 8; return e.at < .28 ? 8 : 9; } e.at = 0;
     if (z.agach > .42) return 10; if (/Walk|Run/.test(z.anim) && e.v > 8) return 2 + Math.floor((e.fase % 1) * 6) % 6; return Math.sin(S.t * 2.1 + z.x * .01) > 0 ? 0 : 1;
   }
   function quadro(PL, z, e, dt) {

@@ -114,19 +114,20 @@ uniform vec3 uInC,uInB,uInH; uniform vec3 uAmbC,uAmbB,uHaz; uniform vec4 uNev; u
 void main(){
   vec4 c=texture(uC,s); vec4 nn=texture(uNn,s); float d=texture(uD,s).r; vec3 p=mundo(s,d), n, v; bool px=c.a>.5/255.&&c.a<1.5/255.;
   if(px){ float k=floor(nn.z*255.+.5); vec2 f=(vec2(floor(k/16.),mod(k,16.))+.5)/16.; p.xy+=.5-f; vec2 m=nn.xy*2.-1.; n=normalize(vec3(m,sqrt(max(1.-dot(m,m),.02)))); } else n=normalize(nn.xyz*2.-1.);
-  v=normalize(vec3(uCam.xy,uCam.z)-p); vec3 alb=pow(c.rgb,vec3(2.2)); float em=c.a;
+  v=normalize(vec3(uCam.xy,uCam.z)-p); vec3 alb=pow(c.rgb,vec3(2.2)); if(px) alb=alb*1.18+.011; /* pano preto de verdade ainda devolve um pouco de luz: sem isso a roupa escura vira um buraco recortado */ float em=c.a;
   bool dn=dentro(p); vec3 L=dn?mix(uInB,uInC,n.y*.5+.5):mix(uAmbB,uAmbC,n.y*.5+.5); vec3 esp=vec3(0.), borda=vec3(0.);
   if(!dn && uSolC.r+uSolC.g>.01 && em<1.5/255.){ float sh=recorte(vec3(floor(p.xy)+.5,p.z)); if(sh>.2) sh*=sombra(p+n*1.5,p+uSol.xyz*900.); float nd=clamp((dot(n,uSol.xyz)+.2)/1.2,0.,1.); L+=uSolC*nd*sh;
     if(px) borda+=uSolC*sh*pow(clamp(dot(n.xy,normalize(uSol.xy)),0.,1.),2.)*.55; vec3 h=normalize(uSol.xyz+v); esp+=uSolC*sh*pow(max(dot(n,h),0.),mix(180.,6.,nn.w))*(1.-nn.w)*mix(.2,1.6,1.-nn.w); }
   for(int i=0;i<uNL;i++){ vec3 dl=uLp[i].xyz-p; float D=length(dl), r=uLp[i].w; if(D>r) continue; dl/=D;
-    float f=1.-D/r; f*=f; float w=.35, nd=clamp((dot(n,dl)+w)/(1.+w),0.,1.); float k=f*cone(i,dl); if(k<.002) continue;
+    float f=1.-D/r; f*=f; float w=px?.62:.35, nd=clamp((dot(n,dl)+w)/(1.+w),0.,1.); float k=f*cone(i,dl); if(k<.002) continue;
     float sh=(i<uSomL && uLc[i].w>.5)?sombra(p+n*1.5,uLp[i].xyz):1.;
     L+=uLc[i].rgb*k*nd*sh;
+    if(px && uLc[i].w<=1.5){ vec2 q=dl.xy/max(length(dl.xy),.01); borda+=uLc[i].rgb*k*sh*pow(clamp(dot(n.xy,q),0.,1.),1.5)*.9; } /* poste e lâmpada também desenham a beirada do corpo: cabeça e ombros pegam a cor da luz de cima */
     if(uLc[i].w>1.5 && p.y>1. && p.z>-60.){ vec2 q=dl.xy/max(length(dl.xy),.01); borda+=uLc[i].rgb*f*sh*pow(clamp(dot(n.xy,q),0.,1.),1.5)*1.5; }
     vec3 h=normalize(dl+v); float ex=mix(180.,6.,nn.w); esp+=uLc[i].rgb*k*sh*pow(max(dot(n,h),0.),ex)*(1.-nn.w)*mix(.2,2.4,1.-nn.w); }
   if(p.y<4.){ float ao=1.; for(int i=0;i<uNS;i++){ vec2 q=(p.xz-vec2(uSr[i].x+uSr[i].z*.5,uSz[i]))/vec2(17.,9.); ao*=1.-.72*exp(-dot(q,q)); } L*=ao; esp*=ao; }
   float lm=max(L.r,max(L.g,L.b)); if(lm>1.1) L*=(1.1+(lm-1.1)/(1.+(lm-1.1)*.9))/lm; // luz forte não estoura a cor do pixel
-  if(px){ float h=max(L.r,max(L.g,L.b)); if(h>.7) L*=(.7+(h-.7)*.55)/h; /* clarao mais contido no corpo */ /* luz de pixel art: poucos tons chapados, sem degrade nem brilho liso */
+  if(px){ float h=max(L.r,max(L.g,L.b)); if(h>.9) L*=(.9+(h-.9)*.7)/h; /* clarao mais contido no corpo */ /* luz de pixel art: poucos tons chapados, sem degrade nem brilho liso */
     float y=max(dot(L,vec3(.3,.59,.11)),.004), q=exp2((floor(log2(y)*uDeg+.5))/uDeg); L*=mix(1.,q/y,uForca); esp*=1.-uForca;
     float b=max(borda.r,max(borda.g,borda.b)); borda*=mix(1.,b>.55?min(1.,1.6/b):0.,uForca)*.8; }
   vec3 col=alb*L+esp*.35+(alb*.8+.035)*borda/(1.+.25*max(borda.r,max(borda.g,borda.b)));
@@ -188,6 +189,9 @@ vec3 filme(vec3 x){ x*=uF.x; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),
 void main(){ float d=texture(uD,s).r; float z=mundo(s,d).z; float zf=z; for(int i=0;i<uFo;i++){ float an=float(i)*.785; vec2 q=s+vec2(cos(an)/uAsp.x,sin(an))*(i%2==0?.004:.009); zf=max(zf,mundo(q,texture(uD,q).r).z); } // o que esta perto da lente borra tambem para fora do contorno
   float co=max(clamp((zf-uFoco.x)/200.,0.,1.)*4.2*(zf>z+20.?.75:1.),clamp((-z-uFoco.y)/uFoco.z,0.,1.)*2.6);
   vec3 c=textureLod(uH,s,co).rgb; if(co>.4){ vec2 e=exp2(co)*.7/vec2(textureSize(uH,0)); c=(c+textureLod(uH,s+e,co).rgb+textureLod(uH,s-e,co).rgb+textureLod(uH,s+vec2(e.x,-e.y),co).rgb+textureLod(uH,s+vec2(-e.x,e.y),co).rgb)/5.; }
+  { float ca=texture(uC,s).a; if(ca>.5/255.&&ca<1.5/255.){ // corpo: recebe a cor do ar e do fundo onde está. A luz de trás dobra na borda, o preto da roupa pega o tom do lugar
+    vec3 en=textureLod(uH,s,5.).rgb*.6+textureLod(uH,s+vec2(0.,.03),6.).rgb*.4; float fo=0.; vec3 tr=vec3(0.); vec2 e=vec2(1.)/uAsp.x*.0035; e.y=.0035; for(int i=0;i<8;i++){ float an=float(i)*.785; vec2 q=s+vec2(cos(an),sin(an))*e*(i%2==0?1.:1.9); float k=texture(uC,q).a; if(k<.5/255.||k>1.5/255.){ fo+=1.; tr+=min(textureLod(uH,q,2.).rgb,vec3(1.4)); } }
+    float le=max(dot(en,vec3(.3,.59,.11)),.003); vec3 tom=clamp(en/le,vec3(.45),vec3(1.8)); float lc=dot(c,vec3(.3,.59,.11)); c=mix(c,lc*tom,.34)+min(en,vec3(.5))*.085; if(fo>0.) c=mix(c,tr/fo,min(.2,fo*.03)); } }
   c+=texture(uB,s).rgb*uF.y; c=filme(c); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.06*uSat); c=mix(c*mix(vec3(.93,1.,1.06),vec3(1.05,1.,.93),smoothstep(.05,.6,l)),c,.35)*uTom;
   c=pow(c,vec3(1./2.2)); vec2 q=s-.5; c*=1.-smoothstep(.28,.95,length(q*vec2(1.,.92)))*uF.z; c+=(h12(gl_FragCoord.xy+fract(uTime*7.)*91.)-.5)*.028; o=vec4(c*uF.w,1.); }`);
   // ---------- desenho leve: todo celular no automático (níveis 2 a 5 de leve.js, fora do computador) e placa que não pinta em ponto flutuante ----------

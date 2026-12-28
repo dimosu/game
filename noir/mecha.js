@@ -4,7 +4,7 @@
 "use strict";
 window.MECHA = (() => {
   const K = 90 / 62, CH = 322, R = Math.random, rnd = (a, b) => a + R() * (b - a), cl = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, suave = (u) => { u = cl(u, 0, 1); return u * u * (3 - 2 * u); }, sen = Math.sin, cos = Math.cos;
-  const diz = (q, t) => { try { HIST.X.diz(q, t); } catch (e) {} }, toca = (n) => GOLPES.toca(n), som = (n, x, v) => GOLPES.som(n, x, v), pan = (x) => cl((x - S.cam.x) / VW * 2 - 1, -1, 1), roteiro = () => window.ROTEIRO && ROTEIRO[M().id] && ROTEIRO[M().id].mecha;
+  const diz = (q, t) => { try { HIST.X.diz(q, t, 1); } catch (e) {} }, toca = (n) => GOLPES.toca(n), som = (n, x, v) => GOLPES.som(n, x, v), pan = (x) => cl((x - S.cam.x) / VW * 2 - 1, -1, 1), roteiro = () => window.ROTEIRO && ROTEIRO[M().id] && ROTEIRO[M().id].mecha;
   let A = null, run = "", feito = 0, voltou = 0, cacos = []; const NOME = "GUARÁ-01", G2 = Math.PI / 180;
   const guarda = (v) => { S.mechaAmigo = v; try { if (window.HIST && HIST.camp()) localStorage.setItem("noirMecha", v); } catch (e) {} }, amigo = () => { try { return HIST.camp() ? localStorage.getItem("noirMecha") === "1" : S.mechaAmigo === "1"; } catch (e) { return false; } };
   const novo = (x, face, modo) => ({ x, face, modo, st: "anda", t: 0, n: 0, cd: 1.2, fila: [], ult: "", cont: 0, fase: 0, pl: [0, 0], anda: 0, inc: 0, baixa: 0, g1: .25, g2: -.4, s1: .5, s2: -.5, mira: -.1, giro: 0, giroA: 0, serraA: 0, serraV: 0, cab: 0, lanc: 0, calor: 0, dano: 0, pisa: 0, olho: modo === "amigo" ? 1 : 0, solta: null });

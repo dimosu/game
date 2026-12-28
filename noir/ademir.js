@@ -3,14 +3,14 @@
 "use strict";
 window.ADEMIR = (() => {
   const K = 90 / 62, CH = 322, R = Math.random, rnd = (a, b) => a + R() * (b - a), cl = (v, a, b) => v < a ? a : v > b ? b : v; let P = [], V = null, DS = [], num = 0;
-  const diz = (q, t) => { try { HIST.X.diz(q, t); } catch (e) {} }, som = (n, v = .8, x) => { try { CINE.som.grava(n, v, x); } catch (e) {} };
+  const diz = (q, t) => { try { HIST.X.diz(q, t, 1); } catch (e) {} }, som = (n, v = .8, x) => { try { CINE.som.grava(n, v, x); } catch (e) {} };
   const pt = (o) => PONTE.G.part.push(o);
   /** faísca de esmeril: sai em leque, longa e fina, quica e morre laranja */
   function faisca(x, y, n, dir, f = 1) { for (let i = 0; i < n; i++) { const a = rnd(-.25, 1.15), v = rnd(130, 420) * f; pt({ x: x * K + rnd(-2, 2), y: y + rnd(-2, 2), z: rnd(8, 30), s: rnd(.5, 1.2), c: i % 4 ? [9, 4.6, 1.1] : [12, 9, 4], a: 1, vx: dir * Math.cos(a) * v, vy: Math.sin(a) * v, g: 520, vida: rnd(.18, .7), luz: 0, dx: dir * Math.cos(a) * 5, dy: Math.sin(a) * 5 }); } }
   const arte = (n, w, h, f) => ATOR.obj(n, w, h, f), T = { placa: () => arte("placa-rua", 40, 112, (r) => { r(18, 20, 4, 92, "#7b8086"); r(6, 0, 28, 28, "#c9a21c"); }), toco: () => arte("placa-rua-toco", 24, 20, (r) => { r(10, 2, 4, 18, "#7b8086"); }), solta: () => arte("placa-rua-solta", 100, 34, (r) => { r(20, 15, 80, 4, "#7b8086"); r(0, 3, 28, 28, "#c9a21c"); }), disco: () => arte("disco-corte", 22, 22, (r) => { r(2, 2, 18, 18, "#b9c0c6"); }) };
   /** placas de rua ao longo do mapa. Nenhuma aparece na frente de quem joga */
   function arma(v) {
-    V = v; P = []; DS = []; const m = M(), [a, b] = m.inner, W = b - a, N = cl(Math.round(W / 300), 5, 10), c = S.cam.x + VW / 2, lim = V.z._lim || [a, b], cheio = [].concat(m.buys || [], m.perks || [], m.perksFull || [], m.stallSpots || [], m.box ? [m.box] : [], m.mesa ? [m.mesa] : [], (m.doors || []).map((d) => ({ x: d.x, y: d.y }))).filter((o) => o && Math.abs(o.y - CH) < 50);
+    V = v; P = []; DS = []; const m = M(), [a, b] = V.z._lim || m.inner, W = b - a, N = cl(Math.round(W / 300), V.z._lim ? 4 : 5, 10), c = S.cam.x + VW / 2, lim = V.z._lim || [a, b], cheio = [].concat(m.buys || [], m.perks || [], m.perksFull || [], m.stallSpots || [], m.box ? [m.box] : [], m.mesa ? [m.mesa] : [], (m.doors || []).map((d) => ({ x: d.x, y: d.y }))).filter((o) => o && Math.abs(o.y - CH) < 50);
     for (let i = 0; i < N; i++) { const x0 = a + W * (i + .5) / N; for (let k = 0; k < 40; k++) { const x = x0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 14; if (x < a + 30 || x > b - 30 || Math.abs(x - c) < VW / 2 + 16 || cheio.some((o) => Math.abs(o.x - x) < 44) || P.some((o) => Math.abs(o.x - x) < 90)) continue; P.push({ x, st: "pe", t: 0 }); break; } }
   }
   const muda = (s) => { V.st = s; V.t0 = 0; V.n = 0; V.fx = 0; }, frente = (q, r) => { const p = S.player, d = (p.x - q.x) * q.face; return d > -12 && d < r && Math.abs(p.y - q.y) < 50 && !(p.dodgeT > 0); };
@@ -18,7 +18,7 @@ window.ADEMIR = (() => {
   /** onde está o disco da maquita na pose de agora: [x, altura] */
   const disco = (q) => { const f = q.face; return q.ex && q.ex.pose === 12 ? [q.x + f * 25, 5] : q.agach > .42 ? [q.x + f * 36, 20] : q.anim === "Attack" ? [q.x + f * (V.st === "corta3" && V.fx ? 46 : -6), V.fx ? 66 : 104] : [q.x + f * 26, 50]; };
   function z(q, dt) {
-    const p = S.player, m = M(), dx = p.x - q.x, ad = Math.abs(dx), lado = Math.sign(dx) || 1, bt = V.modo === "bt", raiva = q.hp < q.maxHp * .5, e = q.ex || (q.ex = { st: "", t: 0 }); V.t0 = (V.t0 || 0) + dt; q.vx = 0; q.agach = 0; q.anim = "Idle"; e.pose = null; q.figT = bt ? "ademirbt" : "ademirmq"; CHEFEON.meu(() => discos(dt));
+    const p = S.player, m = { inner: q._lim || M().inner }, dx = p.x - q.x, ad = Math.abs(dx), lado = Math.sign(dx) || 1, bt = V.modo === "bt", raiva = q.hp < q.maxHp * .5, e = q.ex || (q.ex = { st: "", t: 0 }); V.t0 = (V.t0 || 0) + dt; q.vx = 0; q.agach = 0; q.anim = "Idle"; e.pose = null; q.figT = bt ? "ademirbt" : "ademirmq"; CHEFEON.meu(() => discos(dt));
     const anda = (v) => { const x = q.x; q.x = cl(q.x + v * dt, m.inner[0] + 16, m.inner[1] - 16); q.anim = Math.abs(v) > 110 ? "Run" : v ? "Walk" : "Idle"; return Math.abs(q.x - x) < Math.abs(v * dt) * .4; }, t = V.t0, cansa = (s) => { muda("cansa"); V.tq = s; }; V.cd -= dt; V.corta = (V.corta == null ? 3 : V.corta) - dt;
     if (!bt) { V.ron = (V.ron || 0) - dt; if (V.ron <= 0) { V.ron = V.st === "anda" ? 1.5 : .8; som("serra", V.st === "anda" ? .18 : .6, q.x); } if (V.st === "anda" && R() < dt * 9) { const d = disco(q); faisca(d[0], d[1], 2, q.face, .5); } }
     if (V.st === "anda") {
@@ -49,7 +49,7 @@ window.ADEMIR = (() => {
   }
   /** discos soltos: caem, quicam, patinam no lugar cuspindo faísca e disparam */
   function discos(dt) {
-    const p = S.player, m = M().inner; for (const o of DS) { o.t += dt; if (o.ch < 1) { o.vy -= 620 * dt; o.y += o.vy * dt; o.x += o.vx * dt; o.a -= o.l * 22 * dt; if (o.y <= 10) { o.y = 10; if (o.vy < -90) { o.vy *= -.35; faisca(o.x, 4, 14, -o.l, .8); som("impacto", .4, o.x); } else { o.ch = 1; o.t = 0; som("serra", 1, o.x); } } continue; }
+    const p = S.player, m = V && V.z._lim || M().inner; for (const o of DS) { o.t += dt; if (o.ch < 1) { o.vy -= 620 * dt; o.y += o.vy * dt; o.x += o.vx * dt; o.a -= o.l * 22 * dt; if (o.y <= 10) { o.y = 10; if (o.vy < -90) { o.vy *= -.35; faisca(o.x, 4, 14, -o.l, .8); som("impacto", .4, o.x); } else { o.ch = 1; o.t = 0; som("serra", 1, o.x); } } continue; }
       o.a -= o.l * 46 * dt; if (o.t < .32) { faisca(o.x, 3, 7, -o.l, 1); continue; } o.v = Math.min(520, o.v + 1500 * dt); o.x += o.l * o.v * dt; faisca(o.x, 3, 4, -o.l, 1); if ((o.s = (o.s || 0) - dt) < 0) { o.s = .35; som("serra", .7, o.x); }
       if (!o.bateu && Math.abs(p.x - o.x) < 15 && p.y > CH - 18 && !(p.dodgeT > 0) && !p.dead) { o.bateu = 1; hurtPlayer(20, o.l * 220); faisca(p.x, 14, 24, -o.l); S.cam.shake = 7; }
       const porta = (M().doors || []).some((w) => !S.opened[w.id] && Math.abs(w.y - CH) < 60 && Math.abs(w.x - o.x) < 12); if (o.x < m[0] + 8 || o.x > m[1] - 8 || porta) { faisca(o.x, 10, 40, -o.l, 1); som("impacto", .8, o.x); if (o.volta-- > 0) { o.l = -o.l; o.x += o.l * 16; o.v = 200; o.bateu = 0; } else o.fim = 1; } if (o.t > 4) o.fim = 1; } DS = DS.filter((o) => !o.fim);

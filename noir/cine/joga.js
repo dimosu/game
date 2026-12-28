@@ -6,6 +6,8 @@
   // nível de desenho: começa no do jogo e desce se o aparelho não segura 24 quadros
   const N = [{ esc: 1, som: 6, pasAr: 16, pasR: 40, ar: 2, nuv: 260, fo: 8, fino: 1 }, { esc: .8, som: 4, pasAr: 8, pasR: 20, ar: 3, nuv: 130, fo: 6, fino: 0 }, { esc: .62, som: 3, pasAr: 5, pasR: 10, ar: 4, nuv: 70, fo: 4, fino: 0 }, { esc: .5, som: 2, pasAr: 4, pasR: 0, ar: 4, nuv: 40, fo: 3, fino: 0 }, { esc: .4, som: 1, pasAr: 3, pasR: 0, ar: 4, nuv: 24, fo: 2, fino: 0 }];
   let nv = Math.min(N.length - 1, +Q.get("n") || 0), vol = +(Q.get("vol") || 1), n = -1, o = null, L = null, som = null, T = 0, base = 0, antes = 0, parado = 0, acabou = 0, solta = 0, preso = 0, passou = 0, ult = -1, lento = 0, vis = 0; const prontos = {}, GAT = { "lapa.fim": ["v677eb070d", "SEGURE A MÃO DELE"] };
+  // a cena ocupa a tela toda, de 16:9 até 21:9; o tamanho do desenho acompanha a janela e desce junto com o nível do aparelho
+  const mede = () => { const q = cv.parentElement, h = Math.min(1080, q.clientHeight * Math.min(2, devicePixelRatio || 1)) * N[nv].esc, w = h * q.clientWidth / Math.max(1, q.clientHeight); window.CINE_TAM = [Math.max(320, Math.round(w / 2) * 2), Math.max(180, Math.round(h / 2) * 2)]; ult = -1; }; addEventListener("resize", mede); mede();
   MOTOR.qualidade(N[nv]);
   const DUR = await (await fetch("duracao.json" + VS)).json();
   const prepara = (i) => prontos[i] || (prontos[i] = (async () => { const [b] = await Promise.all([fetch("som/" + i + ".m4a" + VS).then((r) => { if (!r.ok) throw new Error("falta o som " + i); return r.arrayBuffer(); }), preparaFilme(i)]), a = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/mp4" }))); a.volume = vol; return a; })());
@@ -23,7 +25,7 @@
     T += dt; if (!som.paused && !som.ended && som.readyState > 2) { const a = som.currentTime, e = a - T; if (Math.abs(e) > .25) T = a; else T += e * .08; }
     const g = gatilho(); if (g && T >= g.t) { gat0 = g; solta = .001; diz({ gatilho: g.txt }); return; }
     if (T >= o.total) return void abreFilme().catch(erro); const q = Math.floor(T * 24); letra(T); if (q === ult) return; const pulou = ult >= 0 ? q - ult : 1; ult = q; quadro(id, q / 24);
-    lento = Math.max(0, lento + (pulou > 1 ? 1 : -.34)); if (lento > 10 && nv < N.length - 1) { lento = 0; MOTOR.qualidade(N[++nv]); diz({ nivel: nv }); }
+    lento = Math.max(0, lento + (pulou > 1 ? 1 : -.34)); if (lento > 10 && nv < N.length - 1) { lento = 0; MOTOR.qualidade(N[++nv]); mede(); diz({ nivel: nv }); }
   }; let gat0 = null;
   const erro = (e) => { acabou = 1; if (som) som.pause(); diz({ erro: String(e && e.message || e) }); }; addEventListener("error", (e) => erro(e.message)); cv.addEventListener("webglcontextlost", () => erro("placa"));
   addEventListener("message", (e) => { const m = e.data; if (e.origin !== location.origin || !m || !m.cmd || !som) return;

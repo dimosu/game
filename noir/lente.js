@@ -4,7 +4,7 @@
 "use strict";
 window.LENTE = (() => {
   const K = 90 / 62, R = Math.random, rnd = (a, b) => a + R() * (b - a), cl = (v, a, b) => v < a ? a : v > b ? b : v, um = (l) => l[R() * l.length | 0];
-  let L = [], z = null, id = "", n = -1, tot = 0, avT = 0, perd = 0, atento = 0, abaixa = 0, olha = 1, cegoT = 0, dica = 0; const diz = (q, t) => { try { HIST.X.diz(q, t); } catch (e) {} };
+  let L = [], z = null, id = "", n = -1, tot = 0, avT = 0, perd = 0, atento = 0, abaixa = 0, olha = 1, cegoT = 0, dica = 0; const diz = (q, t) => { try { HIST.X.diz(q, t, 1); } catch (e) {} };
   const vale = (q) => !!(q && q.boss && !q.vil && !q.cap && !q.etapa && !(window.ETAPA && ETAPA.on) && window.PONTE && PONTE.F && !(window.HIST && HIST.camp() && M().id === "lapa"));
   // cada câmera: altura da lente e do pé à lente em pixels do mundo
   const TIPO = { poste: { w: 57, h: 150, ly: .905, lx: .36 }, tripe: { w: 51, h: 72, ly: .79, lx: .42 } };

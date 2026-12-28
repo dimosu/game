@@ -18,7 +18,8 @@ window.ACESS = (() => {
     const p = P_(); if (id === "ac_laser") p.laser = 1; else if (id === "ac_pente") { const w = curW(); w.ext = 1; w.mag = wst(w).mag; } else { p.mochila = 1; for (const w of p.ws) if (w) w.res = Math.min(wst(w).res, Math.round(w.res * 1.5)); veste(); }
     try { FXP.som(id === "ac_mochila" ? "k_mochila" : "k_liga", p.x, .8, { rev: 0 }); } catch (e) {} UI.toast(IT.find((i) => i.id === id).name + (id === "ac_mochila" ? ": TECLA B TROCA A ARMA" : " NO JEITO"), "#ffd84a");
   }
-  const veste = () => { const G = window.PONTE && PONTE.G; if (!G || !G.RP) return; const q = P_() && P_().mochila ? 1 : 0; if (G.P.mochila !== q) { G.P.mochila = q; try { G.RP.atualiza(); } catch (e) { console.warn("mochila", e); } } };
+  let vestida = 0; // G.P é emprestado a cada boneco do quadro: guardar aqui, senão a roupa inteira era remontada 60 vezes por segundo
+  const veste = () => { const G = window.PONTE && PONTE.G; if (!G || !G.RP) return; const q = P_() && P_().mochila ? 1 : 0; G.P.mochila = q; if (vestida !== q) { vestida = q; try { G.RP.atualiza(); } catch (e) { console.warn("mochila", e); } } };
   /** guarda na mochila a arma que cairia no chão */
   function guarda(w) { const p = P_(); if (!p || !p.mochila || p.bag || !w) return false; p.bag = w; UI.toast(WEAP[w.id].name + " FOI PARA A MOCHILA (B)", "#ffd84a"); return true; }
   function troca() { const p = P_(); if (S.mode !== "play" || !p || !p.mochila || !p.bag || p.dead || p.down > 0 || window.CINE && CINE.on) return; const s = p.cur === 1 || p.cur === 0 ? p.cur : 1, w = p.ws[s]; p.ws[s] = p.bag; p.bag = w || null; p.cur = s; p.relT = 0; p.swapT = .55; try { FXP.som("k_mochila", p.x, .7, { rev: 0 }); } catch (e) {} }
