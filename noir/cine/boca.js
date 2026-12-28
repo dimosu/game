@@ -38,7 +38,7 @@ function pintaBoca(n, D, O, w, h, cfg, pose) {
     let ys = Li + 1; for (; yo <= Y1; yo++) { while (ys < Y1 && ys + desc(ys) < yo) ys++; pega(yo, ys + desc(ys) > yo ? ys - 0 : ys, src(ys)); }
   }
   // dentro da boca: fundo escuro, dente que segue o arco de cima, língua, dente de baixo
-  const corD = (k) => [206 * k * luzP, 192 * k * luzP, 168 * k * luzP].map((v) => cl(v | 0, 0, 226));
+  const corD = (k) => [202 * k * luzP, 178 * k * luzP, 142 * k * luzP].map((v) => cl(v | 0, 0, 226));
   for (const [x, a, b, u, o] of T) { const H = b - a + 1; if (H < 1) continue; const lado = Math.abs(u * 2 - 1), alt = morde ? H : Math.min(Math.round((2.2 + e * 1.7) * td * (1 - lado * lado * .5)), Math.max(0, H - (tb > .5 ? 0 : 1))), dt = td > .25 && lado < .86 && H > 1, bx = tb > .5 && H > 2 && lado < .78 ? 1 : 0;
     for (let y = a; y <= b; y++) { const v = (y - a) / Math.max(1, H - 1); let c = [30 + 26 * v, 11 + 7 * v, 11 + 7 * v].map((k) => k | 0); if (lin && H > 3) { const arco = lin >= 2 ? .28 + .5 * lado * lado : 1 - (.42 * Math.min(1, lin) * (1 - lado * lado * 1.3)); if (v > arco && lado < .8) { const top = v - arco < 1.6 / H; c = top ? [150 * luzP | 0, 70 * luzP | 0, 62 * luzP | 0] : [112 * luzP | 0, 46 * luzP | 0, 42 * luzP | 0]; } }
       if (dt && y - a < alt) { const s = y === a ? .52 : 1, d = (1 - lado * .5) * s * (((x - Math.round(cx)) % Math.max(4, Math.round(5 * e)) === 0 && e > .85) ? .84 : 1); c = corD(d * .84); }
