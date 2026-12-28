@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-28 — música na página de apresentação, quebradaz.github.io (sem versão de jogo)
+- Quem: dono (thread "Refazer o site no visual noir"), que mandou a faixa e disse que tem autorização
+- Status: NO AR (PR #171, 28/12), pedido do dono
+- O que mudou: **nada no jogo.** A página toca "Se Pá (Versão Drum n' Bass)", de Beip, Claudinho Brasil e Triz, com botão MÚSICA na barra e crédito no rodapé. Começa no primeiro toque da pessoa (o navegador não deixa antes), cede para a abertura e para o trailer, para com a aba escondida e lembra quem desligou.
+- Arquivos principais: site/musica.js, site/musica/se-pa.m4a (2,9 MB, só baixa quando toca), site/site.css; QA tools/qa/site.js <saida> --so=musica; prints production/qa/evidence/site-noir/*-13-musica.jpg e *-14-credito.jpg
+- SQL: nenhum
+- Versão: não muda
+- Pendências / cuidados: **para tirar a música:** apagar a linha do musica.js no index.html e a pasta musica/, aqui e no repositório quebradaz.github.io. O arquivo recebido estava sem o cabeçalho e não abria em navegador; foi refeito sem cortar nada, 10 dB mais baixo. Não testado em iPhone de verdade.
+
 ### v30.38 — 2026-12-27 — online responde mais rápido e a partida continua quando a internet falha
 - Quem: dono (thread "Melhorar ping e conexão do online")
 - Status: NO AR (PR #170, 27/12), publicado com ok do dono
