@@ -19,6 +19,10 @@ window.ROUPEIRO = (() => {
   };
   // peças com nome próprio pedem outro desenho
   const UNICA = { jaqueta_jeans: ["blusa", "jaqueta"], jaqueta_couro: ["blusa", "couro"], lv_jaqueta_cobra: ["blusa", "couro"], calca_moletom: ["calca", "jogger"], p1_calca_rasgada: ["calca", "rasgada"], pp_calca_rasgada_preta: ["calca", "rasgada"], coturno: ["pe", "coturno"], s1_coturno_neve: ["pe", "coturno"], chapeu_malandro: ["chapeu", "h-malandro"], lv_panama_velho: ["chapeu", "h-malandro"], lv_capacete_obra: ["chapeu", "h-obra"], lv_oculos_solda: ["oculos", "o-solda"], bx_r10: ["chapeu", "h-boina-militar"] };
+  // peça do tronco que vai por cima de outra (v30.40): só a aberta. eq.top1 = POR CIMA, eq.top2 = POR FORA
+  const TOPO = { top1: "cima", top2: "fora" };
+  /** a peça da conta pode ir por cima de outra? */
+  function abre(id) { const it = I()[id]; if (!it || it.slot !== "chest") return false; if (it.px) return it.px.style === "jacket"; const q = it.nv || UNICA[id] || PECA[it.slot + ":" + it.kind]; return !!(q && ATELIE.porCima(q[0], q[1])); }
   const CABELO = ["c-curto", "c-raspado", "", "c-black-power", "c-tranca", "c-moicano", "c-topete", "c-dread-longo", "c-longo-liso", "c-rabo-alto", "c-coque-alto", "c-cacheado", "c-chanel"];
   const ok = (c) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
   /** cores da peça da conta, já com a tinta spray do jogador */
@@ -27,7 +31,7 @@ window.ROUPEIRO = (() => {
   function converte(look, eq, tint) {
     const r = ATELIE.NOVO(), l = look || {}, e = eq || {}, tom = (t, i) => (t[i] || t[0] || [])[0]; r.blusa = "sem"; r.camiseta = "lisa"; r.meia = "sem"; r.cores = {}; r.ac = []; r.au = 0;
     const pele = tom(LOOK.SKIN_TONES, l.skin | 0), olho = tom(LOOK.EYES, l.eyes | 0), pelo = tom(LOOK.HAIR_COLS, l.hairColor | 0); if (ok(pele)) r.pele = pele; if (ok(olho)) r.olho = olho; if (ok(pelo)) r.corCabelo = r.corBarba = pelo; r.cabelo = CABELO[l.hairStyle | 0] ?? "c-curto"; if (l.body === 1) { r.corpo = "mulher"; r.rosto = "moca"; }
-    for (const s in e) { const id = e[s], it = id && I()[id]; if (!it) { if (/^st_/.test(id) && window.PECAEST) PECAEST.falta(); continue; } const es = it.px && window.PECAEST, q = es ? PECAEST.lugar(it) : it.nv || UNICA[id] || PECA[it.slot + ":" + it.kind]; r.au = Math.max(r.au, it.rar === 4 ? 2 : it.rar === 3 || it.rar === 2 ? 1 : 0); if (!q) { if (r.ac.length < 4) r.ac.push(id); continue; }
+    for (const s of Object.keys(e)) { const id = e[s], it = id && I()[id]; if (!it) { if (/^st_/.test(id) && window.PECAEST) PECAEST.falta(); continue; } const es = it.px && window.PECAEST, q0 = es ? PECAEST.lugar(it) : it.nv || UNICA[id] || PECA[it.slot + ":" + it.kind], q = TOPO[s] ? q0 && ATELIE.porCima(q0[0], q0[1]) ? [TOPO[s], ATELIE.porCima(q0[0], q0[1])] : null : q0; if (TOPO[s] && !q) continue; r.au = Math.max(r.au, it.rar === 4 ? 2 : it.rar === 3 || it.rar === 2 ? 1 : 0); if (!q) { if (r.ac.length < 4) r.ac.push(id); continue; }
       r[q[0]] = q[1]; if (es) { if (tint && ok(tint[id]) && LOOK.tintOk(id, tint[id])) r.cores[ATELIE.SLOTS.includes(q[0]) ? q[0] + ":" + q[1] : q[1]] = [tint[id]]; continue; } const c = cores(id, tint), k = ATELIE.SLOTS.includes(q[0]) ? q[0] + ":" + q[1] : q[1]; if (!c.length) continue; if (it.nv) { if (tint && ok(tint[id]) && LOOK.tintOk(id, tint[id])) r.cores[k] = [c[0]]; continue; } // roupa nova já vem com as cores dela; a tinta muda só a principal
       const n = Math.max(1, (ATELIE.SLOTS.includes(q[0]) ? ATELIE.padrao(q[0], q[1]) : ATELIE.zonasDe(q[1])).length || 1), det = !/^(moletom|capuz|tatica|social|bermuda|abada|regata)$/.test(it.kind) && ok(it.d) ? it.d : c[1] || c[0]; // nessas a segunda cor do ateliê é a dobra do tecido
       r.cores[k] = Array.from({ length: Math.min(5, n) }, (_, i) => i === 0 ? c[0] : i === 1 ? det : c[1] || c[0]); }
@@ -60,7 +64,7 @@ window.ROUPEIRO = (() => {
   const v0 = ATELIE.vest, a0 = ATELIE.vestAmigo;
   ATELIE.vest = (p, at) => veste(v0(p, at), ATELIE.AP, p); ATELIE.vestAmigo = (p) => veste(a0(p), p.noVisual, p);
   // ---------- corpo de MEU PERSONAGEM ----------
-  const CORPO = ["rosto", "pele", "olho", "corpo", "alt", "cabelo", "corCabelo", "barba", "corBarba"], DO_LOOK = { skin: ["pele"], eyes: ["olho"], hairStyle: ["cabelo"], hairColor: ["corCabelo", "corBarba"], body: ["corpo", "rosto"] };
+  const CORPO = ["rosto", "pele", "olho", "corpo", "alt", "cabelo", "corCabelo", "barba", "corBarba", "sombra"], DO_LOOK = { skin: ["pele"], eyes: ["olho"], hairStyle: ["cabelo"], hairColor: ["corCabelo", "corBarba"], body: ["corpo", "rosto"] };
   /** põe em r o corpo que a pessoa montou. O que mudou na aparência da conta (look) desde `antes` vale mais: é a criação antiga, ou a conta que chegou. Quem criou o personagem em MEU PERSONAGEM (SAVE.d.eu) tem o corpo sempre como montou */
   function corpo(r, look, antes) { const a = ATELIE.AP, muda = new Set(); if (!SAVE.d.eu) for (const k in DO_LOOK) if (((look || {})[k] | 0) !== ((antes || {})[k] | 0)) DO_LOOK[k].forEach((q) => muda.add(q)); for (const q of CORPO) if (!muda.has(q)) r[q] = a[q]; for (const k of ["corpo", "cabeca"]) if (a.des && a.des[k]) r.des[k] = a.des[k]; return r; }
   let ua = null, un = 0; /** muda quando o personagem muda: entra na chave das figuras guardadas */
@@ -91,5 +95,5 @@ window.ROUPEIRO = (() => {
     const c = r === 2 ? [1, .7, .18] : [.72, .4, 1], i = (r === 2 ? 1.5 : 1) * (menos() ? 1 : .88 + .12 * Math.sin(t * 2.6)); LZ.push({ x, y: y + 52, z: z - 16, r: r === 2 ? 130 : 105, c, i }, { x, y: y + 60, z: z + 24, r: 70, c, i: i * .45 });
   }
   const menos = () => typeof fxReduced === "function" && fxReduced();
-  return { esquece: (id) => { delete ARTE[id]; }, /** chegou peça nova do estúdio: veste de novo */ refaz: () => { try { if (guardada() === V + marca()) usa(); } catch (e) {} }, converte, limpa, CORPO, meu, vez, usa, fixa, look, confere, arte, pedacos, SOBE, raro, aura };
+  return { abre, esquece: (id) => { delete ARTE[id]; }, /** chegou peça nova do estúdio: veste de novo */ refaz: () => { try { if (guardada() === V + marca()) usa(); } catch (e) {} }, converte, limpa, CORPO, meu, vez, usa, fixa, look, confere, arte, pedacos, SOBE, raro, aura };
 })();

@@ -24579,7 +24579,7 @@ const LOOK = (function () {
   ];
   const FREE = ["jaqueta_preta", "jeans_escuro", "sapato_preto", "oculos_escuro"];
   const OLD_SKIN = { padrao: "jaqueta_preta", vermelha: "corta_vento_vermelho", verde: "moletom_time", jeans: "jaqueta_jeans" };
-  const SLOTS = ["head", "chest", "legs", "feet", "acc1", "acc2", "acc3", "acc4", "acc5", "acc6", "acc7", "acc8", "acc9"];
+  const SLOTS = ["head", "chest", "top1", "top2", "legs", "feet", "acc1", "acc2", "acc3", "acc4", "acc5", "acc6", "acc7", "acc8", "acc9"];
   // v29.23: tinta spray. Liberação aos poucos pelo nível do jogador (8 de cara, o resto até o nível 26).
   const SPRAY = [["#16141c", "Preto fosco", 0], ["#e8e4d8", "Branco gelo", 0], ["#c0262a", "Vermelho sangue", 0], ["#e86a1a", "Laranja cone", 0], ["#f2c230", "Amarelo ouro", 0], ["#2a7a3a", "Verde favela", 0], ["#2a4a9a", "Azul royal", 0], ["#6a6a74", "Cinza concreto", 0],
     ["#8be04e", "Verde lim\xE3o", 5], ["#3ab0e0", "Azul piscina", 8], ["#6a2a9a", "Roxo baile", 11], ["#ff4a9a", "Rosa choque", 14], ["#6a3a1e", "Marrom terra", 17], ["#5a0e1a", "Vinho", 20], ["#1e4a4a", "Petr\xF3leo", 23], ["#d8c8a0", "Areia", 26]];
@@ -24592,7 +24592,9 @@ const LOOK = (function () {
   const defEq = () => ({ head: null, chest: "jaqueta_preta", legs: "jeans_escuro", feet: "sapato_preto", acc1: "oculos_escuro", acc2: null, acc3: null, acc4: null });
   const SPOT2RIG = { face: "face", neck: "front", shoulder: "front", back: "back", waist: "belt", ear: "ear", hand: "hand", elbow: "elbow", knee: "knee", sock: "sock" };
   const RSLOT = (it) => it.slot === "head" ? "hat" : it.slot === "acc" ? SPOT2RIG[it.spot] : it.slot;
-  const slotOf = (s) => s.indexOf("acc") === 0 ? "acc" : s;
+  const ehTopo = (s) => s === "top1" || s === "top2", slotOf = (s) => s.indexOf("acc") === 0 ? "acc" : ehTopo(s) ? "chest" : s;
+  /** peça do tronco que pode ir por cima de outra: só a aberta, porque a fechada esconderia a de baixo */
+  const camada = (k) => { const it = k && ITEMS[k]; return !!it && it.slot === "chest" && !isFan(k) && (!window.ROUPEIRO || !ROUPEIRO.abre || ROUPEIRO.abre(k)); };
   const clampI = (v, n, dv) => { v = v | 0; return v >= 0 && v < n && v === v ? v : dv; };
 
   // ---------- save: padrão, migração e validação (o save pode vir antigo ou corrompido da nuvem) ----------
@@ -24625,6 +24627,7 @@ const LOOK = (function () {
       const it = k && ITEMS[k];
       if (!it || it.slot !== slotOf(s) || inv.indexOf(k) < 0) k = null;
       if (k && it.slot === "acc") { const r = RSLOT(it); if (used[r] || used["#" + k]) k = null; else { used[r] = 1; used["#" + k] = 1; } }
+      if (k && ehTopo(s) && (!camada(k) || isFan(E.chest) || k === E.chest || s === "top2" && k === E.top1)) k = null;
       E[s] = k;
     });
     const D0 = defEq();
@@ -24646,6 +24649,8 @@ const LOOK = (function () {
   function equipInto(eq, k, prefSlot) {
     const it = ITEMS[k];
     if (!it) return eq;
+    if (prefSlot && ehTopo(prefSlot)) { if (eq.chest === k || !camada(k)) return eq; for (const s of ["top1", "top2"]) if (eq[s] === k) eq[s] = null; eq[prefSlot] = k; return eq; }
+    if (it.slot === "chest") for (const s of ["top1", "top2"]) if (eq[s] === k) eq[s] = null;
     if (it.slot !== "acc") { eq[it.slot] = k; return eq; }
     for (const s of SLOTS) if (s.indexOf("acc") === 0 && eq[s] && (eq[s] === k || ITEMS[eq[s]] && RSLOT(ITEMS[eq[s]]) === RSLOT(it))) eq[s] = null;
     let s = prefSlot && prefSlot.indexOf("acc") === 0 && !eq[prefSlot] ? prefSlot : null;
@@ -24658,12 +24663,12 @@ const LOOK = (function () {
   // fantasia cobre o corpo todo. Escolher uma tira o que está na cabeça, para aparecer a cabeça dela; escolher depois uma peça
   // que ela esconderia (calça, tênis, luva, joelheira) tira a fantasia. Chapéu, óculos e fone podem ir por cima: aí aparece o rosto da pessoa.
   const isFan = (k) => !!(k && ITEMS[k] && ITEMS[k].nv && ITEMS[k].nv[0] === "fantasia");
-  function wear(eq, k) {
+  function wear(eq, k, prefSlot) {
     if (!ITEMS[k]) return eq;
     const r = RSLOT(ITEMS[k]);
-    if (isFan(k)) { for (const s of SLOTS) if (eq[s] && ITEMS[eq[s]] && /^(hat|face|ear)$/.test(RSLOT(ITEMS[eq[s]]))) eq[s] = null; }
-    else if (isFan(eq.chest) && /^(legs|feet|hand|elbow|knee|sock)$/.test(r)) eq.chest = "jaqueta_preta";
-    return equipInto(eq, k);
+    if (isFan(k)) { eq.top1 = eq.top2 = null; for (const s of SLOTS) if (eq[s] && ITEMS[eq[s]] && /^(hat|face|ear)$/.test(RSLOT(ITEMS[eq[s]]))) eq[s] = null; }
+    else if (isFan(eq.chest) && (/^(legs|feet|hand|elbow|knee|sock)$/.test(r) || prefSlot && ehTopo(prefSlot))) eq.chest = "jaqueta_preta";
+    return equipInto(eq, k, prefSlot);
   }
   function kitPrice(id) {
     const kit = KITS[id];
@@ -24937,7 +24942,7 @@ const LOOK = (function () {
   // equipamento do save -> slots do rig (sem item de cintura, sem cinto: v29.97)
   function eqItems(eq, look, tint) {
     const E = { chest: null, legs: null, feet: null, belt: null, face: null, hat: null, back: null, front: null };
-    SLOTS.forEach((s) => { const k = eq[s], it = k && ITEMS[k]; if (it) E[RSLOT(it)] = tint && tint[k] && tintOk(k, tint[k]) ? { id: k, pal: tintPal(tint[k]) } : k; });
+    SLOTS.forEach((s) => { const k = !ehTopo(s) && eq[s], it = k && ITEMS[k]; if (it) E[RSLOT(it)] = tint && tint[k] && tintOk(k, tint[k]) ? { id: k, pal: tintPal(tint[k]) } : k; });
     if (E.feet === "chinelo") {
       const sk = SKIN_TONES[(look || D().look).skin] || SKIN_TONES[0], c = ITEMS.chinelo.c;
       E.feet = { id: "chinelo", pal: { base: sk[0], light: c[0], sole: c[1] } };
@@ -25117,7 +25122,7 @@ const LOOK = (function () {
       else if (it.unlock) { const u = it.unlock, m = MAPS.find((z) => z.id === u.map); b.textContent = u.level ? "N\xEDvel " + u.level : u.map ? "Onda " + u.wave + (m ? " em " + m.name : "") : u.src === "passe" ? "Passe" : u.src === "loja" ? "Loja Z-Coin" : "Caixa"; b.disabled = true; }
       else { b.textContent = it.price + " moedas"; b.classList.toggle("poor", d.coins < it.price); }
       b.onclick = () => {
-        if (on) { if (it.slot === "head" || it.slot === "acc") { SLOTS.forEach((s) => { if (d.eq[s] === k) d.eq[s] = null; }); SFX.swap(); } else return; }
+        if (on) { if (it.slot === "head" || it.slot === "acc" || d.eq.chest !== k && (d.eq.top1 === k || d.eq.top2 === k)) { SLOTS.forEach((s) => { if (d.eq[s] === k) d.eq[s] = null; }); SFX.swap(); } else return; }
         else {
           if (!own) {
             if (it.unlock) return;
@@ -25199,6 +25204,7 @@ const LOOK = (function () {
   function roupa(id) {
     const eq = {}, o = OUTFITS.find((z) => z.id === id) || OUTFITS[0];
     SLOTS.forEach((s) => { eq[s] = null; });
+    eq.top1 = eq.top2 = null;
     o.items.forEach((k) => equipInto(eq, k));
     return eq;
   }
@@ -25215,7 +25221,7 @@ const LOOK = (function () {
     SAVE.save();
     AVA_CLEAR();
   }
-  return { OUTFITS, roupa, cria, rigDef, SPRAY, tintOk, tintPal, RAR, owns, BODIES, ITEMS, SLOTS, SKIN_TONES, EYES, HAIR_COLS, sanitize, equipInto, wear, isFan, drawPreview, open, wire, shopGrid, tryOn, tryInfo, checkUnlocks, rigLook, eqItems, thumb, RSLOT };
+  return { ehTopo, camada, OUTFITS, roupa, cria, rigDef, SPRAY, tintOk, tintPal, RAR, owns, BODIES, ITEMS, SLOTS, SKIN_TONES, EYES, HAIR_COLS, sanitize, equipInto, wear, isFan, drawPreview, open, wire, shopGrid, tryOn, tryInfo, checkUnlocks, rigLook, eqItems, thumb, RSLOT };
 })();
 
 LOOK.wire();
@@ -30126,8 +30132,10 @@ addEventListener("fullscreenchange", () => {
     { r: "back", nm: "COSTAS", y: 0.38, z: 1.15, side: "L", req: 0 },
     { r: "hand", nm: "M\xC3OS", y: 0.55, z: 1.3, side: "L", req: 0 },
     { r: "chest", nm: "TRONCO", y: 0.38, z: 1.15, side: "R", req: 1 },
-    { r: "elbow", nm: "COTOVELOS", y: 0.45, z: 1.3, side: "R", req: 0 },
-    { r: "belt", nm: "CINTURA", y: 0.55, z: 1.3, side: "R", req: 0 },
+    { r: "top1", nm: "POR CIMA", y: 0.38, z: 1.15, side: "R", req: 0 },
+    { r: "top2", nm: "POR FORA", y: 0.38, z: 1.15, side: "R", req: 0 },
+    { r: "elbow", nm: "COTOVELOS", y: 0.45, z: 1.3, side: "L", req: 0 },
+    { r: "belt", nm: "CINTURA", y: 0.55, z: 1.3, side: "L", req: 0 },
     { r: "legs", nm: "PERNAS", y: 0.68, z: 1.1, side: "R", req: 1 },
     { r: "knee", nm: "JOELHOS", y: 0.75, z: 1.4, side: "R", req: 0 },
     { r: "sock", nm: "MEIAS", y: 0.85, z: 1.5, side: "R", req: 0 },
@@ -30153,7 +30161,8 @@ addEventListener("fullscreenchange", () => {
   const level = () => Math.max(1, SAVE.d.level | 0);
   const inv = () => D().inv.filter((k) => ITEMS[k]);
   const owns = (k) => LOOK.owns(k);
-  const slotOfEq = (r) => { for (const s of LOOK.SLOTS) { const k = ui.eq[s]; if (k && ITEMS[k] && RS(ITEMS[k]) === r) return s; } return null; };
+  const topo = LOOK.ehTopo, solta = (s) => s === "head" || topo(s) || s.indexOf("acc") === 0; // espaços que podem ficar vazios
+  const slotOfEq = (r) => { if (topo(r)) return ui.eq[r] && ITEMS[ui.eq[r]] ? r : null; for (const s of LOOK.SLOTS) { if (topo(s)) continue; const k = ui.eq[s]; if (k && ITEMS[k] && RS(ITEMS[k]) === r) return s; } return null; };
   const curKey = (r) => { const s = slotOfEq(r); return s ? ui.eq[s] : null; };
   const tintable = (k) => !!k && LOOK.tintOk(k, LOOK.SPRAY[0][0]);
 
@@ -30469,9 +30478,10 @@ addEventListener("fullscreenchange", () => {
     tintRow(T, s);
   }
   function itemsFor(r, all) {
-    const mine = inv().filter((k) => RS(ITEMS[k]) === r);
+    const serve = topo(r) ? (k) => LOOK.camada(k) && k !== ui.eq.chest && k !== ui.eq[r === "top1" ? "top2" : "top1"] : (k) => RS(ITEMS[k]) === r;
+    const mine = inv().filter(serve);
     if (!all) return mine;
-    const rest = Object.keys(ITEMS).filter((k) => RS(ITEMS[k]) === r && mine.indexOf(k) < 0 && (ITEMS[k].price > 0 || ITEMS[k].unlock && ITEMS[k].unlock.src !== "natal"));
+    const rest = Object.keys(ITEMS).filter((k) => serve(k) && mine.indexOf(k) < 0 && (ITEMS[k].price > 0 || ITEMS[k].unlock && ITEMS[k].unlock.src !== "natal"));
     return mine.concat(rest);
   }
   function how(it) {
@@ -30536,14 +30546,15 @@ addEventListener("fullscreenchange", () => {
     }
     B.append(g);
     if (r === "sock") B.append(h("p", "vsNote", "A meia aparece com bermuda ou short."));
-    else if (LOOK.isFan(ui.eq.chest)) B.append(h("p", "vsNote", r === "chest" ? "A fantasia cobre o corpo todo. Com chap\xE9u, \xF3culos ou fone, aparece o seu rosto." : /^(legs|feet|hand|elbow|knee)$/.test(r) ? "Voc\xEA est\xE1 de fantasia: escolher uma pe\xE7a aqui tira ela." : "Voc\xEA est\xE1 de fantasia."));
+    else if (topo(r) && !LOOK.isFan(ui.eq.chest)) B.append(h("p", "vsNote", "Aqui entra pe\xE7a aberta: jaqueta aberta, colete ou camisa de bot\xE3o. A roupa de baixo aparece na frente."));
+    else if (LOOK.isFan(ui.eq.chest)) B.append(h("p", "vsNote", r === "chest" ? "A fantasia cobre o corpo todo. Com chap\xE9u, \xF3culos ou fone, aparece o seu rosto." : /^(legs|feet|hand|elbow|knee|top1|top2)$/.test(r) ? "Voc\xEA est\xE1 de fantasia: escolher uma pe\xE7a aqui tira ela." : "Voc\xEA est\xE1 de fantasia."));
   }
   function equip(k) {
     if (window.SOM) SOM.play("k_veste", { max: 1, vol: 0.8, rev: 0 });
     sfx("swap");
     const it = ITEMS[k];
     for (const s of LOOK.SLOTS) if (ui.eq[s] === k) ui.eq[s] = null;
-    LOOK.wear(ui.eq, k);
+    LOOK.wear(ui.eq, k, topo(ui.slot || "") ? ui.slot : null);
     if (!owns(k)) try { UI.toast && UI.toast("PROVANDO: " + it.name.toUpperCase() + " (" + how(it) + ")", "#ffd84a"); } catch (e) {}
     pop();
     drawer();
@@ -30620,8 +30631,8 @@ addEventListener("fullscreenchange", () => {
         let miss = 0;
         // veste só o que ainda é seu; tinta só onde vale
         for (const s of LOOK.SLOTS) { const k = q.eq[s]; if (k && !owns(k)) miss++; }
-        for (const s of LOOK.SLOTS) if (s === "head" || s.indexOf("acc") === 0) ui.eq[s] = null;
-        for (const s of LOOK.SLOTS) { const k = q.eq[s]; if (k && ITEMS[k] && owns(k)) LOOK.equipInto(ui.eq, k); }
+        for (const s of LOOK.SLOTS) if (solta(s)) ui.eq[s] = null;
+        for (const s of LOOK.SLOTS) { const k = q.eq[s]; if (k && ITEMS[k] && owns(k)) LOOK.equipInto(ui.eq, k, s); }
         for (const k in q.tint) if (owns(k) && LOOK.tintOk(k, q.tint[k])) ui.tint[k] = q.tint[k];
         sfx("swap");
         pop();
@@ -30652,12 +30663,12 @@ addEventListener("fullscreenchange", () => {
   function dice() {
     sfx("swap");
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
-    for (const s of LOOK.SLOTS) if (s === "head" || s.indexOf("acc") === 0) ui.eq[s] = null;
+    for (const s of LOOK.SLOTS) if (solta(s)) ui.eq[s] = null;
     SL.forEach((s) => {
-      const list = inv().filter((k) => RS(ITEMS[k]) === s.r);
-      if (!list.length) return;
-      if (!s.req && Math.random() < 0.4) return;
-      LOOK.equipInto(ui.eq, pick(list));
+      const list = itemsFor(s.r, 0);
+      if (!list.length || topo(s.r) && LOOK.isFan(ui.eq.chest)) return;
+      if (!s.req && Math.random() < (topo(s.r) ? 0.7 : 0.4)) return;
+      LOOK.equipInto(ui.eq, pick(list), s.r);
     });
     const el = R.querySelector(".vsTurn");
     if (!red() && el.animate) el.animate([{ transform: "translateY(0)" }, { transform: "translateY(-4%) rotate(-2deg)" }, { transform: "translateY(0)" }], { duration: 300, easing: "ease-out" });
@@ -43629,15 +43640,15 @@ window.NATAL = (() => {
   return { sync, aberto, abre, fecha, naLoja, GORRO, get info() { return info; } };
 })();
 </script>
-<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.38-38f33e2"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.38-38f33e2"></script><script src="noir/pacote.js?v=30.38-38f33e2"></script><script src="noir/motor.js?v=30.38-38f33e2"></script><script src="noir/boneco.js?v=30.38-38f33e2"></script><script src="noir/armas.js?v=30.38-38f33e2"></script><script src="noir/poses.js?v=30.38-38f33e2"></script><script src="noir/roupas.js?v=30.38-38f33e2"></script><script src="noir/combate.js?v=30.38-38f33e2"></script><script src="noir/mecanicas.js?v=30.38-38f33e2"></script><script src="noir/espelhos.js?v=30.38-38f33e2"></script><script src="noir/fases.js?v=30.38-38f33e2"></script><script src="noir/historia.js?v=30.38-38f33e2"></script><script src="noir/ponte.js?v=30.38-38f33e2"></script>
-<script src="noir/criador-pecas.js?v=30.38-38f33e2"></script>
-<script src="noir/criador-texto.js?v=30.38-38f33e2"></script>
-<script src="noir/criador.js?v=30.38-38f33e2"></script>
-<script src="noir/criador-copia.js?v=30.38-38f33e2"></script><script src="noir/casas.js?v=30.38-38f33e2"></script><script src="noir/ajuda.js?v=30.38-38f33e2"></script><script src="noir/pinturas.js?v=30.38-38f33e2"></script><script src="noir/hud.js?v=30.38-38f33e2"></script><script src="noir/roteiro.js?v=30.38-38f33e2"></script><script src="noir/particulas.js?v=30.38-38f33e2"></script>
-<script src="noir/papel.js?v=30.38-38f33e2"></script><script src="noir/eu-cena.js?v=30.38-38f33e2"></script><script src="noir/cinema.js?v=30.38-38f33e2"></script><script src="noir/etapas.js?v=30.38-38f33e2"></script>
-<script src="noir/palco.js?v=30.38-38f33e2"></script><script src="noir/momentos.js?v=30.38-38f33e2"></script><script src="noir/viagem.js?v=30.38-38f33e2"></script><script src="noir/final.js?v=30.38-38f33e2"></script><script src="noir/controle.js?v=30.38-38f33e2"></script><script src="noir/telas.js?v=30.38-38f33e2"></script><script src="noir/ator.js?v=30.38-38f33e2"></script><script src="noir/rede.js?v=30.38-38f33e2"></script><script src="noir/golpes.js?v=30.38-38f33e2"></script><script src="noir/mecha.js?v=30.38-38f33e2"></script><script src="noir/estilos.js?v=30.38-38f33e2"></script><script src="noir/missoes.js?v=30.38-38f33e2"></script>
-<script src="noir/roupas-novas.js?v=30.38-38f33e2"></script><script src="noir/balanco.js?v=30.38-38f33e2"></script><script src="noir/pecas-estudio.js?v=30.38-38f33e2"></script><script src="noir/atelie.js?v=30.38-38f33e2"></script><script src="noir/provador.js?v=30.38-38f33e2"></script><script src="noir/aderecos.js?v=30.38-38f33e2"></script><script src="noir/guarda-roupa.js?v=30.38-38f33e2"></script><script src="noir/conta.js?v=30.38-38f33e2"></script><script src="noir/menu.js?v=30.38-38f33e2"></script><script src="noir/menusom.js?v=30.38-38f33e2"></script><script src="noir/manequim.js?v=30.38-38f33e2"></script><link rel="stylesheet" href="noir/menus.css?v=30.38-38f33e2"><script src="noir/menus.js?v=30.38-38f33e2"></script><script src="noir/acessorios.js?v=30.38-38f33e2"></script><script src="noir/estudio-roupa.js?v=30.38-38f33e2"></script>
-<script src="noir/lente.js?v=30.38-38f33e2"></script><script src="noir/paredevan.js?v=30.38-38f33e2" defer></script><script src="noir/motivos.js?v=30.38-38f33e2"></script><script defer src="noir/pergaminho.js?v=30.38-38f33e2"></script><script defer src="noir/toque.js?v=30.38-38f33e2"></script><script defer src="noir/rua.js?v=30.38-38f33e2"></script><script defer src="noir/camarim.js?v=30.38-38f33e2"></script>
-<script defer src="noir/leve.js?v=30.38-38f33e2"></script><script defer src="noir/radio.js?v=30.38-38f33e2"></script><script defer src="noir/clima.js?v=30.38-38f33e2"></script><script defer src="noir/caixa.js?v=30.38-38f33e2"></script><script defer src="noir/saida.js?v=30.38-38f33e2"></script><script defer src="noir/offline-lista.js?v=57f0f184"></script><script defer src="noir/offline.js?v=30.38-38f33e2"></script><script src="noir/corpos.js?v=30.38-38f33e2"></script><script src="noir/figura.js?v=30.38-38f33e2"></script><script src="noir/feridas.js?v=30.38-38f33e2"></script><script src="noir/agente.js?v=30.38-38f33e2"></script><script src="noir/lojistas.js?v=30.38-38f33e2"></script><script src="noir/viloes.js?v=30.38-38f33e2"></script><script src="noir/herdados.js?v=30.38-38f33e2"></script><script src="noir/guia.js?v=30.38-38f33e2"></script><script src="noir/ademir.js?v=30.38-38f33e2"></script><script src="noir/entradas.js?v=30.38-38f33e2"></script><script src="noir/duvida.js?v=30.38-38f33e2"></script><script src="noir/humano.js?v=30.38-38f33e2"></script><script src="noir/respeito.js?v=30.38-38f33e2"></script><script src="noir/dano.js?v=30.38-38f33e2"></script><script src="noir/socorro.js?v=30.38-38f33e2"></script><script src="noir/checkpoint.js?v=30.38-38f33e2"></script><script src="noir/continua.js?v=30.38-38f33e2"></script><script src="noir/golpesom.js?v=30.38-38f33e2"></script><script src="noir/despedidas.js?v=30.38-38f33e2"></script>
+<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.38-a42e6d1"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.38-a42e6d1"></script><script src="noir/pacote.js?v=30.38-a42e6d1"></script><script src="noir/motor.js?v=30.38-a42e6d1"></script><script src="noir/boneco.js?v=30.38-a42e6d1"></script><script src="noir/armas.js?v=30.38-a42e6d1"></script><script src="noir/poses.js?v=30.38-a42e6d1"></script><script src="noir/roupas.js?v=30.38-a42e6d1"></script><script src="noir/combate.js?v=30.38-a42e6d1"></script><script src="noir/mecanicas.js?v=30.38-a42e6d1"></script><script src="noir/espelhos.js?v=30.38-a42e6d1"></script><script src="noir/fases.js?v=30.38-a42e6d1"></script><script src="noir/historia.js?v=30.38-a42e6d1"></script><script src="noir/ponte.js?v=30.38-a42e6d1"></script>
+<script src="noir/criador-pecas.js?v=30.38-a42e6d1"></script>
+<script src="noir/criador-texto.js?v=30.38-a42e6d1"></script>
+<script src="noir/criador.js?v=30.38-a42e6d1"></script>
+<script src="noir/criador-copia.js?v=30.38-a42e6d1"></script><script src="noir/casas.js?v=30.38-a42e6d1"></script><script src="noir/ajuda.js?v=30.38-a42e6d1"></script><script src="noir/pinturas.js?v=30.38-a42e6d1"></script><script src="noir/hud.js?v=30.38-a42e6d1"></script><script src="noir/roteiro.js?v=30.38-a42e6d1"></script><script src="noir/particulas.js?v=30.38-a42e6d1"></script>
+<script src="noir/papel.js?v=30.38-a42e6d1"></script><script src="noir/eu-cena.js?v=30.38-a42e6d1"></script><script src="noir/cinema.js?v=30.38-a42e6d1"></script><script src="noir/etapas.js?v=30.38-a42e6d1"></script>
+<script src="noir/palco.js?v=30.38-a42e6d1"></script><script src="noir/momentos.js?v=30.38-a42e6d1"></script><script src="noir/viagem.js?v=30.38-a42e6d1"></script><script src="noir/final.js?v=30.38-a42e6d1"></script><script src="noir/controle.js?v=30.38-a42e6d1"></script><script src="noir/telas.js?v=30.38-a42e6d1"></script><script src="noir/ator.js?v=30.38-a42e6d1"></script><script src="noir/rede.js?v=30.38-a42e6d1"></script><script src="noir/golpes.js?v=30.38-a42e6d1"></script><script src="noir/mecha.js?v=30.38-a42e6d1"></script><script src="noir/estilos.js?v=30.38-a42e6d1"></script><script src="noir/missoes.js?v=30.38-a42e6d1"></script>
+<script src="noir/roupas-novas.js?v=30.38-a42e6d1"></script><script src="noir/balanco.js?v=30.38-a42e6d1"></script><script src="noir/pecas-estudio.js?v=30.38-a42e6d1"></script><script src="noir/atelie.js?v=30.38-a42e6d1"></script><script src="noir/provador.js?v=30.38-a42e6d1"></script><script src="noir/aderecos.js?v=30.38-a42e6d1"></script><script src="noir/guarda-roupa.js?v=30.38-a42e6d1"></script><script src="noir/conta.js?v=30.38-a42e6d1"></script><script src="noir/menu.js?v=30.38-a42e6d1"></script><script src="noir/menusom.js?v=30.38-a42e6d1"></script><script src="noir/manequim.js?v=30.38-a42e6d1"></script><link rel="stylesheet" href="noir/menus.css?v=30.38-a42e6d1"><script src="noir/menus.js?v=30.38-a42e6d1"></script><script src="noir/acessorios.js?v=30.38-a42e6d1"></script><script src="noir/estudio-roupa.js?v=30.38-a42e6d1"></script>
+<script src="noir/lente.js?v=30.38-a42e6d1"></script><script src="noir/paredevan.js?v=30.38-a42e6d1" defer></script><script src="noir/motivos.js?v=30.38-a42e6d1"></script><script defer src="noir/pergaminho.js?v=30.38-a42e6d1"></script><script defer src="noir/toque.js?v=30.38-a42e6d1"></script><script defer src="noir/rua.js?v=30.38-a42e6d1"></script><script defer src="noir/camarim.js?v=30.38-a42e6d1"></script>
+<script defer src="noir/leve.js?v=30.38-a42e6d1"></script><script defer src="noir/radio.js?v=30.38-a42e6d1"></script><script defer src="noir/clima.js?v=30.38-a42e6d1"></script><script defer src="noir/caixa.js?v=30.38-a42e6d1"></script><script defer src="noir/saida.js?v=30.38-a42e6d1"></script><script defer src="noir/offline-lista.js?v=66fc9f87"></script><script defer src="noir/offline.js?v=30.38-a42e6d1"></script><script src="noir/corpos.js?v=30.38-a42e6d1"></script><script src="noir/figura.js?v=30.38-a42e6d1"></script><script src="noir/feridas.js?v=30.38-a42e6d1"></script><script src="noir/agente.js?v=30.38-a42e6d1"></script><script src="noir/lojistas.js?v=30.38-a42e6d1"></script><script src="noir/viloes.js?v=30.38-a42e6d1"></script><script src="noir/herdados.js?v=30.38-a42e6d1"></script><script src="noir/guia.js?v=30.38-a42e6d1"></script><script src="noir/ademir.js?v=30.38-a42e6d1"></script><script src="noir/entradas.js?v=30.38-a42e6d1"></script><script src="noir/duvida.js?v=30.38-a42e6d1"></script><script src="noir/humano.js?v=30.38-a42e6d1"></script><script src="noir/respeito.js?v=30.38-a42e6d1"></script><script src="noir/dano.js?v=30.38-a42e6d1"></script><script src="noir/socorro.js?v=30.38-a42e6d1"></script><script src="noir/checkpoint.js?v=30.38-a42e6d1"></script><script src="noir/continua.js?v=30.38-a42e6d1"></script><script src="noir/golpesom.js?v=30.38-a42e6d1"></script><script src="noir/despedidas.js?v=30.38-a42e6d1"></script>
 </body>
 </html>
