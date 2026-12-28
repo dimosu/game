@@ -59,13 +59,14 @@ window.LENTE = (() => {
   const camera = () => { const p = S.player; let r = null, d = 1e9; if (z) for (const o of L) if (!o.q) { const e = Math.abs(o.gx - p.x) + Math.abs(o.by - p.y) * 2; if (e < d) { d = e; r = o; } } return r && { x: r.gx, y: r.by, alto: TIPO[r.tipo].h + 16 }; };
   /** olho com defeito: acende, engasga, apaga por um instante e volta */
   const olhoFalha = (t) => { const b = Math.floor(t * 1.6), r = Math.abs(Math.sin(b * 91.7) * 43758.5) % 1, u = t * 1.6 % 1; return r < .3 && u < .55 ? .04 : Math.sin(t * 47 + Math.sin(t * 13) * 5) > (r > .6 ? -.2 : -.8) ? 1 : .12; };
-  const G_olho = (c, f, k) => PONTE.G.linha.push({ x: c[0], y: c[1], z: 4.4, s: 1.5, c: [13, .9, .5], a: k, dx: 0, dy: .4 }, { x: c[0] - f * .5, y: c[1], z: 4.3, s: 3.4, c: [4, .25, .14], a: .4 * k, dx: 0, dy: .4 });
+  /** um pixel de arte, e só. O brilho em volta vem da luz, não de mais pixels */
+  const G_olho = (c, f, k) => PONTE.G.linha.push({ x: Math.floor(c[0]) + .5, y: Math.floor(c[1]) + .5, z: 4.4, s: .5, c: [13, .9, .5], a: k, dx: 0, dy: .5 });
   // rastro dos olhos: por onde o vermelho passou no último quarto de segundo. Parado não há rastro; o salto entre dois lugares também não deixa um
   let RAS = [], rasZ = null; const VIDA = .19;
   function rastro(c, on, dt) {
     if (rasZ !== z) { RAS = []; rasZ = z; } const u = RAS[RAS.length - 1]; if (u) { const dx = c[0] - u.x, dy = c[1] - u.y; if (Math.hypot(dx, dy) > 60) RAS = []; else if (Math.abs(dy) > 2) for (const q of RAS) q.y += dy * .8; } // a cabeça sobe e desce ao trocar de pose: o rastro acompanha em vez de fazer degrau
     for (const q of RAS) q.t += dt; RAS = RAS.filter((q) => q.t < VIDA); const v = RAS[RAS.length - 1]; if (!v || Math.hypot(c[0] - v.x, c[1] - v.y) > 1.2) RAS.push({ x: c[0], y: c[1], t: 0, on });
-    const P = RAS.concat({ x: c[0], y: c[1], t: 0, on }); for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], dx = b.x - a.x, dy = b.y - a.y; if (Math.hypot(dx, dy) < .6) continue; const k = 1 - a.t / VIDA, g = Math.min(a.on, b.on); PONTE.G.linha.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: 4.2, s: .5 + 1.1 * k, c: [7 * k + 1, .4 * k, .24 * k], a: .62 * k * k * g, dx, dy }); }
+    const P = RAS.concat({ x: c[0], y: c[1], t: 0, on }); for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], dx = b.x - a.x, dy = b.y - a.y; if (Math.hypot(dx, dy) < .6) continue; const k = 1 - a.t / VIDA, g = Math.min(a.on, b.on); PONTE.G.linha.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: 4.2, s: .5, c: [7 * k + 1, .4 * k, .24 * k], a: .62 * k * k * g, dx, dy }); }
   }
   function desenha(PL, LZ, dt, tempo) {
     const G = PONTE.G, p = S.player; if (!p) return; for (const o of L) { const dx = p.x - o.gx, ad = Math.abs(dx); if (ad > 420) continue; const t = arte(o), T = TIPO[o.tipo], pe = (322 - o.by) * K; if (!t) continue; if (!o.q && Math.abs(dx) > 14) { const d = Math.sign(dx); if (d !== o.d && (o.vira = (o.vira || 0) + dt) > .5) { o.d = d; o.vira = 0; } }

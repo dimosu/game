@@ -36,8 +36,8 @@ window.GUIA = (() => {
   let seta = null;
   /** marca no cenário: a mesma seta das missões, em cima do alvo, com um brilho no chão */
   function desenha(PL, LZ, tempo) {
-    if (etapa() || S.shopOpen || !p_() || p_().dead) return; const g = alvo(), K = 90 / 62; if (!seta) { const c = document.createElement("canvas"); c.width = 13; c.height = 10; const x = c.getContext("2d"); x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) { x.fillRect(i, i, 3, 3); x.fillRect(10 - i, i, 3, 3); } seta = MOTOR.textura(c); }
-    const poe = (gx, gy, alto, c) => { const x = gx * K, y = Math.max(0, (322 - (gy == null ? 322 : gy)) * K) + alto; PL.push({ tex: seta, o: [x - 6.5, y + Math.sin(tempo * 4) * 3, 20], u: [13, 0, 0], w: [0, 10, 0], cor: [...c, .8], rug: 1 }); LZ.push({ x, y: y - 8, z: 30, r: 70, c, i: .7 + .25 * Math.sin(tempo * 4), limpo: 1 }); };
+    if (etapa() || S.shopOpen || !p_() || p_().dead) return; const g = alvo(), K = 90 / 62; if (!seta) { const c = document.createElement("canvas"); c.width = 13; c.height = 10; const x = c.getContext("2d"); x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) { x.fillRect(i, i, 2, 3); x.fillRect(11 - i, i, 2, 3); } seta = MOTOR.textura(c); }
+    const poe = (gx, gy, alto, c) => { const x = gx * K, y = Math.max(0, (322 - (gy == null ? 322 : gy)) * K) + alto; PL.push({ tex: seta, o: [x - 6.5, y + Math.sin(tempo * 4) * 3, 20], u: [13, 0, 0], w: [0, 10, 0], cor: [...c, .22], rug: 1 }); LZ.push({ x, y: y - 14, z: 26, r: 46, c, i: .34 + .12 * Math.sin(tempo * 4), limpo: 1 }); };
     if (window.RADINHO) RADINHO.desenha(poe); if (!g || g.zumbi || g.loja || g.main && !g.porta) return; poe(g.x, g.y, g.alto || 110, [1, .82, .45]);
   }
   return { alvo, lugar, linha, desenha, real };

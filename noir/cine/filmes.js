@@ -42,14 +42,21 @@ let BOLAS = null; function bolaGira(c, x, y, z, d, a) { if (!BOLAS) { BOLAS = []
 function becoCena(t, cam) { const c = novo(t, cam); corredor(c, "beco_dia", BECO); hora(c, "dia"); luz(c, 120, 640, -560, 1500, [1, .84, .58], 2.4, { dir: un([-.22, -1, .06]), cone: .87, som: 1 }); luz(c, 0, 200, 640, 900, [.7, .78, .95], .55); graos(c, "poeira", -600, 300, 60); vapor(c, [[0, -60, -500, 90, 420, 60, 4]], .16, [1, .85, .62]); return c; }
 const PB = pisoCorr(BECO);
 function a4(t) {
-  const u = suave(0, 5.2, t), c = becoCena(t, lente(mix(-24, 10, u), mix(40, -20, u), mix(960, 860, u))), a = mix(0, 26, u); fig(c, "menino_medo", 6, PB + 2, -470, 200, { f: .4 });
-  noQuadro(c, "costas_1", -236 - a, -214, 470, 280, { f: 0 }); noQuadro(c, "costas_2", 18 - a * .3, -236, 430, 220, { f: 1.3 }); noQuadro(c, "costas_3", 246 + a, -220, 480, 300, { f: 2.1 }); luz(c, -260, 160, 260, 560, [1, .82, .58], 1.4, { flash: 1 }); luz(c, 260, 160, 260, 560, [1, .82, .58], 1.4, { flash: 1 });
+  const u = suave(0, 5.2, t), c = becoCena(t, lente(mix(-14, 4, u), mix(34, -14, u), mix(960, 860, u))), a = mix(0, 20, u); pe(c, 96, PB, -470, 70, 14); fig(c, "menino_medo", 96, PB + 2, -470, 200, { f: .4 });
+  noQuadro(c, "costas_1", -262 + a, -416, 470, 500, { f: 0 }); noQuadro(c, "costas_2", -66 + a * .4, -384, 520, 440, { f: 1.3 }); noQuadro(c, "costas_3", 258 - a, -426, 450, 500, { f: 2.1 }); luz(c, -260, 160, 260, 560, [1, .82, .58], 1.4, { flash: 1 }); luz(c, 260, 160, 260, 560, [1, .82, .58], 1.4, { flash: 1 });
   c.foco = entre(foco(430, 90, 90, 420), foco(-470, 260, 400, 1100), suave(.7, 1.7, t)); return c;
 }
-/** o mais velho se põe na frente; os três recuam */
+/** o mais velho chega correndo por trás do primeiro, freia com a mão aberta e o corte cai já na barreira: ele na frente, o caçula atrás, os três recuando */
+const CHEGA = 1.02; let RCORRE = null;
+function quadroCorre(q) { if (!RCORRE) { const m = A.r_corre; RCORRE = [0, 1, 2, 3].map((i) => { const k = tela(300, m.h); k.getContext("2d").drawImage(m.c, -i * 300, 0); return MOTOR.textura(k); }); } return RCORRE[q]; }
 function a5(t) {
-  const e = sai(0, .45, t), r = suave(1.6, 3.6, t), c = becoCena(t, lente(mix(-14, 6, suave(0, 4.6, t)), mix(-70, -34, suave(0, 4.6, t)), mix(820, 690, sai(0, 4.2, t)))); c.luzes[0].z = -420; pe(c, 0, PB, -400, 170, 22); fig(c, "rafa_defende", mix(-170, 0, e), PB + 2 + parab(t, 0, .3, 10), -400, 300, { pende: .05 * (1 - e) });
-  noQuadro(c, "costas_1", -262 - 90 * r, -226 - 16 * r, 330, 270, { cor: [.8, .8, .85, 0] }); noQuadro(c, "costas_3", 270 + 90 * r, -232 - 16 * r, 330, 290, { f: 1, cor: [.8, .8, .85, 0] }); c.foco = foco(-400, 160, 260, 1000); return c;
+  if (t < CHEGA) {
+    const c = becoCena(t, lente(mix(4, 26, t / CHEGA), mix(-40, -46, t / CHEGA), 860)), T = segura(t, 24), k = Math.min(1, T / .62), freia = T >= .62, x = freia ? mix(-14, -4, sai(.62, .8, T)) : mix(-330, -14, k), q = freia ? 3 : [0, 1, 2, 1][Math.floor(T * 11) % 4], h = 330, w = h * 300 / A.r_corre.h; pe(c, 96, PB, -470, 70, 14); fig(c, "menino_medo", 96, PB + 2, -470, 200, { f: .4 });
+    pe(c, x, PB, -330, 110, 18); c.planos.push(chapa(quadroCorre(q), x - w / 2, PB + 2, -330, w, h, { rug: .8 }));
+    const r = sai(.66, 1.02, T); noQuadro(c, "costas_1", -352 - 14 * r, -420, 470, 500, { f: 0 }); noQuadro(c, "costas_2", -196 - 26 * r, -400, 520, 440, { f: 1.3, pende: -.03 * r }); noQuadro(c, "costas_3", 236 + 46 * r, -430, 450, 500, { f: 2.1, pende: .03 * r }); luz(c, -260, 160, 260, 560, [1, .82, .58], 1.4, { flash: 1 }); luz(c, 260, 160, 260, 560, [1, .82, .58], 1.4, { flash: 1 }); c.foco = foco(-330, 200, 260, 1000); return c;
+  }
+  t -= CHEGA; const r = suave(.9, 3.4, t), c = becoCena(t, lente(mix(-10, 4, suave(0, 4.2, t)), mix(-66, -36, suave(0, 4.2, t)), mix(790, 690, sai(0, 4.2, t)))); c.luzes[0].z = -420; pe(c, 0, PB, -400, 170, 22); fig(c, "rafa_defende", 0, PB + 2, -400, 300, { resp: 2.4 });
+  noQuadro(c, "costas_2", -236 - 80 * r, -392 - 10 * r, 400, 430, { f: .6, cor: [.8, .8, .85, 0] }); noQuadro(c, "costas_1", -352 - 60 * r, -404 - 14 * r, 330, 460, { cor: [.8, .8, .85, 0] }); noQuadro(c, "costas_3", 284 + 70 * r, -404 - 14 * r, 330, 460, { f: 1, cor: [.8, .8, .85, 0] }); c.foco = foco(-400, 160, 260, 1000); return c;
 }
 /** o corte na sobrancelha e o meio sorriso */
 function a6(t) {
@@ -77,14 +84,14 @@ function b3(t) { const c = festa(novo(t, lente(mix(0, 10, t / 2.6), mix(6, 0, t 
 const V = (t, v, q, tx, m) => [t, v, q, tx, m];
 /*FIM_ABRE*/
 filme("prologo.abre", {
-  arte: ["ceu_tarde", "laje_fundo", "beco_dia", "festa_fundo", "festa_povo", "menino_r", "menino_m", "bola", "mae_laje", "meninos_ouvem", "costas_1", "costas_2", "costas_3", "menino_medo", "rafa_defende", "rafa_menino_close", "mesa", "rafa_close", "relogio"],
+  arte: ["ceu_tarde", "laje_fundo", "beco_dia", "festa_fundo", "festa_povo", "menino_r", "menino_m", "bola", "mae_laje", "meninos_ouvem", "costas_1", "costas_2", "costas_3", "menino_medo", "rafa_defende", "r_corre", "rafa_menino_close", "mesa", "rafa_close", "relogio"],
   sombra: ["menino_r", "menino_m", "bola", "mae_laje", "meninos_ouvem", "costas_1", "costas_2", "costas_3", "menino_medo", "rafa_defende", "rafa_menino_close", "mesa", "rafa_close", "relogio"],
   planos: [
     { d: 7.2, entra: 1.4, faz: a1, falas: [V(1.7, "v070c6f633", "MARCOS", "Meu irmão é cinco anos mais velho que eu. Quando a gente é pequeno, isso é um século.")], sons: [[.02, "bola_chute", .5, -.2], [1.22, "bola_chute", .35, .2], [2.52, "bola_chute", .5, -.2], [3.82, "bola_chute", .32, .2], [5.12, "bola_chute", .5, -.2], [6.42, "bola_chute", .32, .2]] },
     { d: 4, faz: a2, falas: [V(2.75, "v1c1a97c3e", "MARCOS", "Minha mãe assobiava e os dois largavam a bola.")], sons: [[.8, "assobio", .75, .1]] },
     { d: 4.4, faz: a3, sons: [[.02, "bola_quica", .8, -.2], [2, "pes_correm", .7, .3]] },
-    { d: 5.2, faz: a4, falas: [V(.6, "vcfa595324", "MARCOS", "Eu era o menor da rua. Um dia três me cercaram no beco.")] },
-    { d: 4.6, faz: a5, falas: [V(1, "v9943e9818", "RAFAEL", "Fica atrás de mim.", "rua")], sons: [[.02, "tecido", .5, 0]] },
+    { d: 4.9, faz: a4, falas: [V(.6, "vcfa595324", "MARCOS", "Eu era o menor da rua. Um dia três me cercaram no beco.")] },
+    { d: 4.9, faz: a5, falas: [V(1.45, "v9943e9818", "RAFAEL", "Fica atrás de mim.", "rua")], sons: [[.02, "pes_correm", .75, -.2], [.66, "tecido", .5, 0]] },
     { d: 7.4, faz: a6, falas: [V(.5, "vb420db893", "MARCOS", "Ele abriu a sobrancelha nesse dia. E me botou o apelido: Marcão."), V(5.2, "v207533466", "MARCOS", "Pra ver se eu crescia.")] },
     { d: 5.2, faz: b1, falas: [V(1.3, "v734a7fef5", "MARCOS", "Domingo. Festa de despedida da minha mãe.")], sons: [[.7, "brinde", .6, .1]] },
     { d: 4.6, faz: b2, falas: [V(1.3, "v44df2e691", "MARCOS", "Eu achei que era só dela.")] },
@@ -106,13 +113,13 @@ let FOTO = null; function fotoTex(k) {
 }
 function comFoto(c, n, x, y, z, h, quina, k, o = {}) { fig(c, n, x, y, z, h, o); const m = A[n], e = h / m.h, t = segura(c.t, 8), P = ([ax, ay]) => [x + (ax - m.w / 2) * e + (o.pende || 0) * h * (1 - ay / m.h), y + (m.h - ay) * e * (1 + Math.sin(t * 1.9) * .0028 * (o.resp == null ? 1 : o.resp))], [a, b, d] = quina.map(P); c.planos.push({ tex: fotoTex(k), o: [d[0], d[1], z + .8], u: [b[0] - a[0], b[1] - a[1], 0], w: [a[0] - d[0], a[1] - d[1], 0], rug: .35 }); }
 function c2(t) { const c = festa(novo(t, lente(mix(-10, 8, t / 5.8), 0, mix(900, 840, suave(0, 5.8, t)))), .85), s = suave(4.7, 5.7, t); povo(c, [[4, 200, .6], [2, -240, 1.1]], -214, -210, 270); const T = segura(t, 12), ab = t < 1.2 ? Math.sin(T * 16) * 5 * (1 - t / 1.2) : 0;
-  comFoto(c, "mao_foto", 34 + ab + 90 * s, -210 - 330 * s * s, 330, 262, [[11, 27], [191, 11], [29, 206]], suave(.7, 4.2, t), { resp: .6 }); luz(c, -260, 200, 640, 800, [1, .8, .56], 1.5); luz(c, 260, 120, 160, 620, [1, .62, .3], 2, { flash: 1 }); c.foco = foco(330, 90, 90, 420); return c; }
+  comFoto(c, "mao_foto", 34 + ab + 90 * s, -210 - 330 * s * s, 330, 262, [[11, 27], [191, 11], [29, 206]], mix(.55, 1, suave(0, 2.2, t)), { resp: .6 }); luz(c, -260, 200, 640, 800, [1, .8, .56], 1.5); luz(c, 260, 120, 160, 620, [1, .62, .3], 2, { flash: 1 }); c.foco = foco(330, 90, 90, 420); return c; }
 /** a promessa: os dois de perfil, frente a frente */
 function c3(t) { const u = suave(0, 5.4, t), c = festa(novo(t, lente(mix(-26, 20, u), 4, mix(940, 860, u)))); povo(c, [[6, -20, 0, .94], [1, 60, .8, .94]], -206, -240, 240); const l = suave(4, 4.6, t); fig(c, "dupla_perfil", 0, -262 + Math.round(Math.max(0, Math.sin(segura(t, 8) * 9)) * 2 * l), 190, 420, { resp: 1.2 }); luz(c, 0, 180, 60, 560, [1, .7, .4], 2.6, { flash: 1 }); luz(c, -20, 90, 620, 900, [1, .8, .58], .95); graos(c, "poeira", 0, 460, 40); c.foco = foco(190, 90, 130, 600); return c; }
 /** o risco sai da ponta do lápis: a mão é uma camada, o braço é outra, e a ponta segue o traço */
 let RISCO = null; function risco(k) {
   if (!RISCO) { const L = [], m = A.assina, mao = (X, Y) => X > 276 && Y < (X < 300 ? 236 + (X - 262) * .32 : 243), a = parte(m, 0, 0, m.w, m.h, (X, Y) => !mao(X, Y)), b = parte(m, 0, 0, m.w, m.h, mao); for (let i = 0; i < 70; i++) { const u = i / 69; L.push([6 + u * 62 + Math.sin(u * 25) * 5, 17 + Math.cos(u * 25) * 9 * (1 - u * .5) + u * 5]); } RISCO = { L, c: tela(80, 40), n: -1, a: MOTOR.textura(a), b: MOTOR.textura(b) }; RISCO.tex = MOTOR.textura(RISCO.c); }
-  const n = Math.floor(k * 69); if (n !== RISCO.n) { RISCO.n = n; const g = RISCO.c.getContext("2d"); g.clearRect(0, 0, 80, 40); g.fillStyle = "#2e1d1a"; for (let i = 1; i <= n; i++) { const [x, y] = RISCO.L[i - 1], [X, Y] = RISCO.L[i], q = Math.max(Math.abs(X - x), Math.abs(Y - y)) | 0; for (let j = 0; j <= q; j++) g.fillRect(Math.round(x + (X - x) * j / (q || 1)), Math.round(y + (Y - y) * j / (q || 1)), 1, 1); } MOTOR.atualiza(RISCO.tex, RISCO.c); } return RISCO; }
+  const n = Math.floor(k * 69); if (n !== RISCO.n) { RISCO.n = n; const g = RISCO.c.getContext("2d"); g.clearRect(0, 0, 80, 40); g.fillStyle = "#2e1d1a"; for (let i = 1; i <= n; i++) { const [x, y] = RISCO.L[i - 1], [X, Y] = RISCO.L[i], q = 1 + Math.ceil(Math.max(Math.abs(X - x), Math.abs(Y - y)) * 2); for (let j = 0; j <= q; j++) { const a = Math.round(x + (X - x) * j / (q || 1)), b = Math.round(y + (Y - y) * j / (q || 1)), U = RISCO.u; if (i > 1 || j) { if (U && a !== U[0] && b !== U[1]) g.fillRect(a, U[1], 1, 1); } g.fillRect(a, b, 1, 1); RISCO.u = [a, b]; } } MOTOR.atualiza(RISCO.tex, RISCO.c); } return RISCO; }
 function c4(t) {
   const c = festa(novo(t, lente(mix(-2, 6, t / 3.2), mix(-6, 2, t / 3.2), mix(880, 830, t / 3.2))), .85), T = segura(t, 24), k = seg(.5, 2.3, T), R = risco(k), h = 432, z = 340, x = 30, y = -206, m = A.assina, e = h / m.h, w = m.w * e, N = [232, 252], [px, py] = R.L[Math.floor(k * 69)], q = suave(0, .45, T), f = suave(2.35, 2.9, T), dx = (N[0] + px - 280) - 0, dy = N[1] + py - 249;
   fig(c, "assina", x, y, z, h, { tex: R.a, resp: 0 }); const [ox, oy] = naArte("assina", x, y, h, ...N); c.planos.push(chapa(R.tex, ox, oy - 40 * e, z + .6, 80 * e, 40 * e, { rug: 1 })); c.planos.push(chapa(R.b, x - w / 2 + Math.round((dx + 22 * (1 - q) + 16 * f) * e), y - Math.round((dy - 14 * (1 - q) - 14 * f) * e), z + 5, w, h, { nor: nor("assina"), rug: .75 }));
@@ -121,14 +128,16 @@ function c4(t) {
 /** a moto desce a ladeira; ele fica */
 const PL = pisoCorr(LADEIRA);
 function ladeira(c, o = {}) { corredor(c, "ladeira", { ...LADEIRA, ...o }); return c; }
+/** a mesma rua antes do Apagão: inteira e varrida */
+const ladeiraAntes = (c, o = {}) => { const m = A.ladeira_limpa, a = A.ladeira; corredor(c, "ladeira_limpa", { ...LADEIRA, ceu: (X, Y) => { A.ladeira = m; const v = LADEIRA.ceu(X, Y); A.ladeira = a; return v; }, ...o }); return c; };
 function c5(t) {
-  const c = ladeira(novo(t, lente(mix(-16, 14, suave(0, 7.6, t)), mix(-6, 26, suave(0, 7.6, t)), mix(900, 940, t / 7.6))), { corCeu: [.95, .72, .72, .1] }); hora(c, "crepusculo", { ar: { ceu: [.24, .18, .22], cor: [.2, .12, .12] } }); luz(c, 300, 700, -2300, 4200, [1, .56, .3], 5, { limpo: 1 });
+  const c = ladeiraAntes(novo(t, lente(mix(-16, 14, suave(0, 7.6, t)), mix(-6, 26, suave(0, 7.6, t)), mix(900, 940, t / 7.6))), { corCeu: [.95, .72, .72, .1] }); hora(c, "crepusculo", { ar: { ceu: [.24, .18, .22], cor: [.2, .12, .12] } }); luz(c, 300, 700, -2300, 4200, [1, .56, .3], 5, { limpo: 1 });
   const a = suave(.4, 7.2, t), w = mix(700, 2450, a), z = F - w, y = Math.max(PL, -(LADEIRA.ch - LADEIRA.vy) * LADEIRA.dist / F), h = 250, x = 26 * a + Math.sin(segura(t, 12) * 2.1) * 5 * (1 - a); pe(c, x, y, z, 120, 30); fig(c, "moto_ida", x, y + Math.round(Math.abs(Math.sin(segura(t, 12) * 9)) * 2), z, h, { resp: 0, pende: Math.sin(t * 1.3) * .015 }); const [lx, ly] = naArte("moto_ida", x, y, h, 110, 268); disco(c, lx, ly, z + 2, 13, [1.1, .16, .08], .3); luz(c, lx, ly, z + 26, 170, [1, .16, .08], 1.6);
   vapor(c, [[x + 14, y + 20, z + 60, 26, 40, 20, 5, 30]], .5, [.7, .6, .6]); noQuadro(c, "marcos_costas", -196, -238, 480, 396, { f: .5 }); luz(c, -330, 210, 260, 620, [1, .62, .36], 2.2, { flash: 1 }); graos(c, "poeira", -400, 460, 50); c.foco = entre(foco(z, 500, 700, 1600), foco(F - 480, 90, 120, 460), suave(5, 6.6, t)); return c;
 }
 const TITULO = (a, b = "") => ({ titulo: [a, b], faz: (t) => { const c = novo(t, lente(0, 0, 900)); chao(c, -200, 200, -200); c.ar = HORAS.noite.ar; c.preto = 1; return c; } });
 filme("prologo.leva", {
-  arte: ["ceu_tarde", "festa_fundo", "festa_povo", "trio_foto", "mao_foto", "dupla_perfil", "assina", "ladeira", "moto_ida", "marcos_costas"], sombra: ["trio_foto", "mao_foto", "dupla_perfil", "assina", "moto_ida", "marcos_costas"],
+  arte: ["ceu_tarde", "festa_fundo", "festa_povo", "trio_foto", "mao_foto", "dupla_perfil", "assina", "ladeira_limpa", "moto_ida", "marcos_costas"], sombra: ["trio_foto", "mao_foto", "dupla_perfil", "assina", "moto_ida", "marcos_costas"],
   planos: [
     { d: 5.3, entra: .6, faz: c1, falas: [V(.9, "v70431a8ca", "DONA LÚCIA", "Junta aqui, os dois. Sorri, Rafael.", "rua")], sons: [[4.12, "foto", 1, 0]] },
     { d: 5.8, faz: c2, falas: [V(1.4, "vf72c65d82", "RAFAEL", "Fica comigo. Tu perde tudo.", "rua")], sons: [[4.7, "papel_bolso", .8, .2]] },
@@ -163,12 +172,12 @@ let MARCA = null; const marca = () => { if (MARCA) return MARCA; const m = A.mao
 /** a chapa por fora; k = quanto o ferrolho já correu */
 function trancada(c, x, y0, W, k) { const H = W * 507 / 760, x0 = x - W / 2, Pd = (a, b, e, f, z, dx = 0, uv) => { const q = uv || [a, b, e, f]; c.planos.push(chapa(tx("trava"), x0 + a * W + dx, y0 + (1 - f) * H, z, (e - a) * W, (f - b) * H, { uv: q, nor: nor("trava"), rug: .5 })); }; fundo(c, "trava", x, y0, 0, W, { rug: .6 }); const dx = -.093 * W * k; if (k > 0) { Pd(.42, .6, .505, .87, .5, 0, [.02, .6, .105, .87]); Pd(.86, .6, .965, .87, .5, 0, [.12, .6, .225, .87]); Pd(.505, .605, .86, .86, 1); } Pd(.425, .69, .955, .765, 2, dx); if (k > 0) { Pd(.605, .645, .645, .8, 3); Pd(.77, .645, .805, .8, 3); } }
 function d5(t) {
-  const u = suave(0, 7.6, t), c = novo(t, lente(mix(-44, -20, u), mix(26, 4, u), mix(900, 800, u))), s = suave(3.9, 5.2, segura(t, 24)), L = suave(4.4, 6, t); trancada(c, 0, -330, 980, 1); hora(c, "fogo", { ar: { cor: [.06, .03, .025], k: .4 } }); const h = 270, x = -120, y = -70; if (s > 0) c.planos.push(chapa(marca(), x - h * A.mao_porta.w / A.mao_porta.h / 2, y, 1.2, h * A.mao_porta.w / A.mao_porta.h, h));
+  const u = suave(0, 7.6, t), c = novo(t, lente(mix(-44, -20, u), mix(26, 4, u), mix(900, 800, u))), s = suave(3.9, 5.2, segura(t, 24)), L = suave(4.4, 6, t); trancada(c, 0, -330, 980, 1); hora(c, "fogo", { ar: { cor: [.06, .03, .025], k: .4 } }); const h = 457, x = 53, y = -273; if (s > 0) c.planos.push(chapa(marca(), x - h * A.mao_porta.w / A.mao_porta.h / 2, y, 1.2, h * A.mao_porta.w / A.mao_porta.h, h));
   if (s < 1) fig(c, "mao_porta", x + 260 * s * s, y - 250 * s * s - 14 * suave(3.9, 4.3, t), 14 + 160 * s, h, { resp: .3 }); luz(c, mix(300, 520, L), 200, 330, 1000, [1, .5, .18], mix(3.6, 2.2, L) * arde(t), { som: 1 }); luz(c, -300, 120, 420, 760, [.5, .55, .8], .55); graos(c, "brasa", 30, 420, 30); c.foco = foco(10, 120, 60, 500); return c;
 }
 /** a moto, o assobio, e a rua inteira que vira */
 const FAROL = [116, 255];
-function motoRua(t, cam) { const c = ladeira(novo(t, cam), { cor: [.9, .8, .85, 0], corCeu: [.12, .1, .14, .03] }); hora(c, "fogo", { ar: { k: 1.6 } }); for (const [x, z, w, h, f] of [[-300, -260, 110, 150, 0], [330, -520, 130, 170, 2], [-330, -1100, 150, 200, 4], [300, -1500, 160, 220, 1]]) fogo(c, x, PL, z, w, h, f, 2.6); graos(c, "brasa", -700, 460, 130); vapor(c, [[-250, -40, -500, 130, 260, 160, 7, 80], [260, -20, -800, 150, 260, 200, 8, 80]], .8, [.5, .28, .2]); return c; }
+function motoRua(t, cam) { const c = ladeira(novo(t, cam), { cor: [.9, .8, .85, 0], corCeu: [.12, .1, .14, .03] }); hora(c, "fogo", { ar: { k: .7 } }); for (const [x, z, w, h, f] of [[-228, -300, 76, 104, 0], [222, -560, 84, 112, 2], [-214, -1100, 90, 120, 4], [206, -1500, 90, 124, 1]]) fogo(c, x, PL, z, w, h, f, 2.6); graos(c, "brasa", -700, 460, 130); vapor(c, [[-250, -40, -500, 130, 260, 160, 7, 80], [260, -20, -800, 150, 260, 200, 8, 80]], .8, [.5, .28, .2]); return c; }
 const BANDO = Array.from({ length: 22 }, (_, i) => [i, (i * 97 % 330) - 165, -620 - (i * 61 % 700), rnd()]).sort((a, b) => a[2] - b[2]);
 function d6(t) {
   const ac = suave(4.1, 5.5, t), c = motoRua(t, lente(mix(30, 6, suave(0, 4, t)), mix(-34, -26, t / 5.6), mix(970, 900, suave(0, 4.1, t)))), vem = Math.max(0, t - 2.9); for (const [q, x, z, f] of BANDO) morto(c, "horda3", q, x + Math.sin(f * 9 + segura(t, 12) * .5) * 14, PL, Math.min(-190, z + vem * vem * 24 + vem * 40), 235, f, t < 2.9 ? .22 : .8, { vira: f > .5 ? 1 : 0 });
@@ -176,7 +185,7 @@ function d6(t) {
   luz(c, 260, 120, -80, 620, [1, .45, .15], 3 * arde(t), { flash: 1 }); vapor(c, [[x + 40, PL + 16, z - 60, 34, 60, 20, 5, 40]], .8, [.6, .5, .5]); c.borra = ac > .05 && ac < .98 ? 1 : 0; c.foco = entre(foco(20, 130, 200, 700), foco(-600, 500, 600, 1500), suave(2.5, 3.2, t) - suave(3.8, 4.1, t)); return c;
 }
 /** a rua passa atrás dele, por cima da lente */
-function d7(t) { const c = motoRua(t, lente(mix(-6, 6, t / 3.4), mix(-70, -4, t / 3.4), 960)); for (const [q, x, z, f] of BANDO) { const Z = z + 480 + t * (190 + 60 * f); if (Z < 760) morto(c, "horda3", q, x * 1.05, PL, Z, 235, f, 1); } luz(c, 0, 200, -900, 1500, [1, .42, .14], 5 * arde(t), { flash: 1, som: 1 }); luz(c, -260, 160, 640, 1100, [1, .5, .2], .8 * arde(t, 2)); luz(c, 280, 200, 560, 1000, [.6, .6, .85], .4); c.foco = foco(120, 260, 420, 800); return c; }
+function d7(t) { const c = motoRua(t, lente(mix(-6, 6, t / 3.4), mix(-50, 14, t / 3.4), 960)); for (const [q, x, z, f] of BANDO) { const Z = z + 480 + t * (118 + 44 * f); if (Z < 760) morto(c, "horda3", q, x * 1.05, PL, Z, 235, f, 1); } luz(c, 0, 200, -900, 1500, [1, .42, .14], 5 * arde(t), { flash: 1, som: 1 }); luz(c, -260, 160, 640, 1100, [1, .5, .2], .8 * arde(t, 2)); luz(c, 280, 200, 560, 1000, [.6, .6, .85], .4); c.foco = foco(120, 260, 420, 800); return c; }
 // ---------- a manhã seguinte ----------
 function manha(c) { ladeira(c, { corCeu: [.62, .67, .74, .1] }); hora(c, "manha"); vapor(c, [[0, PL + 20, -400, 110, 500, 40, 6, 20], [60, PL + 40, -1200, 160, 500, 60, 6, 20]], .45, [.75, .8, .88]); graos(c, "cinza", -700, 460, 60); return c; }
 /** quadros da moto: 48 nítidos (7,5° cada) + 48 com rastro; a corrente anda junto, em 4 + 4 */
@@ -242,7 +251,7 @@ function f3(t) {
 function f4(t) { const c = adega(novo(t, lente(mix(46, -10, suave(0, 5.6, t)), mix(10, -14, suave(0, 5.6, t)), mix(980, 880, suave(0, 5.6, t)))), { tv: .5 + .2 * Math.sin(segura(t, 12) * 9) }); pe(c, AX(330), -268, 60, 170, 26); fig(c, "marcos_banco", AX(330), -270, 60, 300); tarja(c, AX(549), AY(296), -58, 62 * 1.2 * .8, 34, [.1, .2, .27], .4); c.foco = foco(20, 200, 200, 700); return c; }
 /** a solda: a faísca nasce na ponta do ferro */
 const FAISCA = [1.1, 2.7, 4.6, 6.6];
-function f5(t) { const c = adega(novo(t, lente(mix(-20, 22, suave(0, 8.8, t)), 2, mix(900, 820, suave(0, 8.8, t))))), T = segura(t, 24); let k = 0; for (const a of FAISCA) if (T > a && T < a + .75) k = .55 + .45 * Math.sin(T * 61); noQuadro(c, "marcos_solda", 20, -172, 560, 356, {}); const F0 = c.planos.at(-1), m = 560 / F * 356 / A.marcos_solda.h, sx = F0.o[0] + 209 * m, sy = F0.o[1] + (A.marcos_solda.h - 420) * m, z = F0.o[2] + 6; noQuadro(c, "pecas_radio", -150 - c.cam.x * .5, -262, 430, 128, { cor: [.9, .9, .95, 0] });
+function f5(t) { const c = adega(novo(t, lente(mix(-20, 22, suave(0, 8.8, t)), 2, mix(900, 820, suave(0, 8.8, t))))), T = segura(t, 24); let k = 0; for (const a of FAISCA) if (T > a && T < a + .75) k = .55 + .45 * Math.sin(T * 61); noQuadro(c, "marcos_solda", 14, -196, 560, 452, {}); const F0 = c.planos.at(-1), m = 560 / F * 452 / A.marcos_solda.h, sx = F0.o[0] + 209 * m, sy = F0.o[1] + (A.marcos_solda.h - 420) * m, z = F0.o[2] + 6; noQuadro(c, "pecas_radio", -150 - c.cam.x * .5, -262, 430, 128, { cor: [.9, .9, .95, 0] });
   if (k > 0) { disco(c, sx, sy, z + 90, 7, [1, .97, .9], 1); luz(c, sx, sy + 12, z + 40, 420, [.8, .9, 1], 4.6 * k, { flash: 1 }); for (let i = 0; i < 9; i++) { const u = (T * 2.3 + i * .37) % 1, a = i * 2.4; c.part.push({ x: sx + Math.cos(a) * 46 * u, y: sy + Math.abs(Math.sin(a)) * 44 * u - 70 * u * u, z: z + 92, s: 2.4, c: [1.6, 1.1, .5], a: 1 - u, luz: 1 }); } } vapor(c, [[sx, sy, z + 60, 10, 90, 12, 4, 16]], .8, [.7, .7, .75]);
   luz(c, 260, 220, 220, 640, LAMPADA, 2.4, { flash: 1 }); luz(c, 120, 200, 640, 700, LAMPADA, .95); luz(c, -300, 120, 560, 700, LUAR, .7); c.foco = foco(c.cam.d - 560, 90, 150, 460); return c; }
 const QF = [[482, 186], [583, 192], [473, 299]];
