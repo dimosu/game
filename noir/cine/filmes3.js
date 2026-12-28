@@ -9,7 +9,7 @@ const lugar = (ids, L, cam, extra, o = {}) => (ids ? cena : (a, f, q) => mudo(q.
 
 // ================= O CRISTO =================
 const naMirante = (c, t) => { fundo(c, "cidade_alto", 0, -640, -900, 1900, { cor: [.42, .5, .72, .13], cheio: 1 }); hora(c, "noite", { ar: { k: .5 } }); luz(c, -400, 500, -200, 1700, LUAR, 1.8, { flash: 1 }); return c; };
-const naBase = chapado("base_militar", 960, -330, (c, t) => { luz(c, -340, 220, 60, 620, [.8, .95, .9], 1.6); luz(c, 300, 420, 100, 1300, LUAR, 2.6); if (Math.sin(segura(t, 12) * 2.6) > 0) { disco(c, -115, 178, -50, 7, [1, .12, .08], .8); luz(c, -115, 178, -30, 260, [1, .14, .08], 1.6); } vapor(c, [[0, -240, 0, 130, 500, 30, 6, 14]], .5, [.35, .42, .55]); }, { cor: [.5, .58, .78, 0] });
+const naBase = chapado("base_militar", 960, -330, (c, t) => { luz(c, -340, 220, 60, 620, [.8, .95, .9], 1.6); luz(c, 300, 420, 100, 1300, LUAR, 2.6); if (Math.sin(segura(t, 12) * 2.6) > 0) { disco(c, -115, 178, -50, 7, [1, .12, .08], .8); luz(c, -115, 178, -30, 260, [1, .14, .08], 1.6); } vapor(c, [[0, -240, 0, 130, 500, 30, 6, 14]], .5, [.35, .42, .55]); }, { cor: [.62, .7, .92, 0] });
 monta("cristo.abre", { arte: ["van_dentro", "marcos_triste", "juninho_volante", "luana_dir", "cidade_alto", "mirante", "grupo_costas", "base_militar", "juninho_triste"], sombra: ["marcos_triste", "juninho_volante", "luana_dir", "grupo_costas", "juninho_triste"],
   planos: [
     fala(["ve0b0bcc64"], naVan, "marcos_triste", { chave: [1, .6, .3], lado: -1, entra: 1.2, ini: 1.6, fim: 1 }),
@@ -48,8 +48,8 @@ monta("copa.abre", { arte: ["praia", "heli", "luana_close", "duda_dir", "pegada"
     fala(["vf21eaec3f"], naPraia, "marcos_close_dir", { modo: "rua", chave: [1, .93, .78], fim: 1, sai: .5 })
   ], trilhas: [["c_mar_noite", .75, 0, 4], ["m_dois_anos", .45, 0, 2.6, { q: 1, sobe: 2 }], ["m_ameaca", .5, 2.4, 4, { sobe: 1.5 }]] });
 VIDRO.frasco = (X, Y, r, g, b) => 180;
-const aFicha = chapado("ficha", 1000, -320, (c, t) => { luz(c, -40, 60, 200, 620, [1, .93, .78], 2.2, { som: 1 }); luz(c, 400, 300, 200, 1000, LUAR, 1); }, { cor: [.8, .8, .88, 0] });
-const oMapa = chapado("mapa", 940, -320, (c, t) => { luz(c, 40, 140, 300, 760, LAMPADA, 2.4, { som: 1 }); luz(c, -300, 300, 60, 900, LUAR, 1.2); });
+const aFicha = chapado("ficha", 1000, -320, (c, t) => { luz(c, -40, 60, 200, 620, [1, .93, .78], 2.2, { som: 1 }); luz(c, 400, 300, 200, 1000, LUAR, 1); }, { cor: [.62, .62, .74, 0] });
+const oMapa = chapado("mapa", 940, -320, (c, t) => { luz(c, 40, 140, 300, 760, LAMPADA, 2.4, { som: 1 }); luz(c, -300, 300, 60, 900, LUAR, 1.2); }, { cor: [.62, .62, .74, 0] });
 monta("copa.fim", { arte: ["ficha", "praia", "marcos_triste", "duda_dir", "marcos_raiva", "mapa", "luana_close", "van_dentro"], sombra: ["marcos_triste", "duda_dir", "marcos_raiva", "luana_close"],
   planos: [
     lugar(["v9e1430507"], aFicha, passeio(900, 740, 40, 60, -70, -98), null, { entra: .7, ini: .9, fim: .4, sons: [[.3, "papel", .7, 0]] }),
@@ -167,7 +167,7 @@ monta("lapa.fim", { arte: ARTE_LAPA, sombra: SOMBRA_LAPA,
     aMc(["v8296f354a", "vbc0cbcf97"], { ini: .4, fim: .4, de: 850, para: 730 }), aRc(["v4a5df67c0"], { ini: .5, fim: .6 }), osDois("abraco_f", [], { d: 7.4, sons: [[.6, "choro_pano", .7, 0]] }), fala([], naEscada, "duda_choro", { ...CE, d: 2.8, hs: 372, pisca: [1.4] }),
     osDois("abraco_f", ["vc1b25abb8", ["vd5d044f9b", .7], ["v6ed7034ba", .6]], { ini: .6, chora: .4, de: 800, para: 720, modo: "rua" }), aRc(["v1fec3978a"], { ini: .5, fim: .5 }), aMc(["v975a72d79"], { ini: .8 }), aRc(["v8aba7c535"], { ini: .4 }), aMc(["va30532e96"], { ini: .4, fim: 1.1 }),
     mudo(2.8, (t, d) => { const k = sai(.4, 1.5, segura(t, 12)), c = naEscada(novo(t, lente(mix(-30, 10, t / d), -90, mix(820, 760, t / d))), t, { seco: 1 }); pe(c, 0, -262, 180, 560, 30); fig(c, "maleta", mix(60, -10, k), -264, 180, 310, { resp: 0 }); luz(c, 260, 200, 420, 800, [1, .72, .42], 2, { som: 1 }); luz(c, -280, 160, 100, 700, LUAR, 2, { flash: 1 }); c.foco = foco(180, 100, 140, 600); return c; }, { sons: [[.4, "maleta", 1, 0]] }),
-    aR(["v9058e0b65"], { n: "rafa_morre", ini: .4, fim: .5 }), assinaFoto(4), aRc(["v9943e9818"], { ini: .4, fim: .5, de: 800, para: 760 }), aMc(["v677eb070d"], { ini: .7, fim: 1.6, sai: 1.4 }),
+    aR(["v9058e0b65"], { n: "rafa_morre_choro", ini: .4, fim: .5 }), assinaFoto(4), aRc(["v9943e9818"], { ini: .4, fim: .5, de: 800, para: 760 }), aMc(["v677eb070d"], { ini: .7, fim: 1.6, sai: 1.4 }),
     cena([["v2079ef121"], ["v7aa0243a5", .9]], (t, d) => { const u = suave(0, d, t), c = naManha(novo(t, lente(mix(10, -10, u), mix(20, 0, u), mix(800, 960, u))), t); fig(c, "irmaos_escada_f", 0, -186, 140, 330, { resp: .7 }); luz(c, 340, 260, 40, 900, [1, .78, .52], 3, { flash: 1 }); luz(c, -240, 160, 560, 800, [.7, .82, 1], .9); c.foco = foco(140, 140, 200, 700); return c; }, { ini: 4.2, fim: 1.6, entra: 2, modo: "rua" }),
     cena(["vf092e41e8", ["v0d9c9b68b", .8]], (t, d) => { const u = suave(0, d, t), c = naManha(novo(t, lente(mix(-14, 10, u), 0, mix(880, 800, u))), t); noQuadro(c, "duda_caderno", 0, -200, 560, 372, { resp: 1 }); luz(c, 280, 180, 160, 700, [1, .8, .58], 2.6, { flash: 1 }); luz(c, -200, 100, 640, 700, [.8, .88, 1], 1); c.foco = foco(c.cam.d - 560, 90, 130, 480); return c; }, { modo: "rua", ini: .7, fim: 1.4, sons: [[5.6, "lapis_pele", .7, 0]] }),
     cena(["vb2873fc24"], (t, d) => { const u = suave(0, d, t), c = naManha(novo(t, lente(mix(20, -8, u), 0, mix(880, 810, u))), t); radioMao(c, t, .5 + .5 * Math.abs(Math.sin(segura(t, 12) * 9))); luz(c, 240, 200, 560, 700, [1, .8, .58], 1.5); c.foco = foco(c.cam.d - 540, 80, 100, 460); return c; }, { modo: "radio", ini: .8, sons: [[.05, "sintonia", .4, 0, { dur: 1 }]] }),
