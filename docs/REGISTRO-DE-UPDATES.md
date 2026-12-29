@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-29 — regra: consultar as skills antes de construir (sem versão de jogo)
+- Quem: dono (thread "Montar pacote de skills para Dimo")
+- Status: ABERTO (PR #NNN, branch claude/project-thread-1duaqi)
+- O que mudou: **nada no jogo.** Todo Claude que abrir este repositório passa a carregar uma regra com a tabela de áreas (física, desempenho, personagem, skins, lore, bugs, mapas, som, menus) e a skill de cada uma: abrir a skill antes de construir e dizer no fim quais usou. Entra também a skill `lore-e-personagens`, escrita por nós, porque não havia nenhuma de história.
+- Arquivos principais: .claude/rules/quebrada-z-game-dev-skills.md; .claude/skills/lore-e-personagens/; docs/CONTEXTO-QUEBRADA-Z.md
+- SQL: nenhum
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main)
+- Pendências / cuidados: as nossas regras (registro, contexto, noir/CONTINUACAO.md) valem acima das skills. Skill nova no repositório = linha nova na tabela. jolt-physics, effekseer-vfx e vfx-review já estão na tabela e entram com a física nova (branch claude/project-thread-k9ndj4). O pacote para instalar fora do repositório (Quebrada-Z Game Dev Skills) usa o mesmo nome de arquivo e não sobrescreve esta regra.
+
 ### 2026-12-28 — música na página de apresentação, quebradaz.github.io (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir"), que mandou a faixa e disse que tem autorização
 - Status: NO AR (PR #171, 28/12), pedido do dono
