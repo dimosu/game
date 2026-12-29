@@ -73,7 +73,7 @@ async function resto(r, p) {
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = r.url; if (r.method !== "GET" || !u.startsWith(RAIZ)) return;
   const p = decodeURIComponent(u.slice(RAIZ.length).split("#")[0]), limpo = p.split("?")[0];
-  if (r.mode === "navigate") return e.respondWith(limpo === "" || limpo === L.pagina ? pagina(r, e.resultingClientId) : resto(r, limpo));
+  if (r.mode === "navigate") return e.respondWith(limpo === "" || limpo === L.pagina ? pagina(r, e.resultingClientId) : /^noir\/cine\//.test(limpo) ? serve(r, p, limpo, MINHA) : resto(r, limpo));
   const d = dona(e.clientId); e.respondWith(d ? Promise.resolve(d).then((o) => serve(r, p, limpo, o || MINHA)) : serve(r, p, limpo, MINHA));
 });
 /** um arquivo do jogo, pela lista da versão da página que pediu */

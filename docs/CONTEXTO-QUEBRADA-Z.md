@@ -45,6 +45,8 @@ São guias de terceiros, escritos para qualquer jogo. **Onde contradisserem este
 - **`game-loop`**: usar só o ciclo jogar, achar o pior defeito, corrigir e jogar de novo. Não escolher outro motor, não refazer o jogo, e publicar continua pedindo o ok do dono.
 - **`web-game-playtest`**: complementa `tools/qa/`, não substitui; o teste com dois jogadores continua sendo `tools/qa/multi.js`. A rota começa em `#bOffline` (JOGAR SEM CONTA).
 - As de técnica (`game-feel`, `game-visuals`, `performance-optimization`, `input-systems`, `audio-design` e outras) trazem exemplos em Godot e Unity: aproveitar a ideia e escrever em JavaScript puro, por patch.
+- **Antes de construir, mudar ou corrigir qualquer coisa, abrir a skill da área:** tabela em `.claude/rules/quebrada-z-game-dev-skills.md` (regra do dono, 29/12/2026).
+- **`lore-e-personagens`** é nossa: guia para história, missão e personagem sem contradizer o que já saiu.
 - Origem, versão e licença: `.claude/SKILLS-DE-JOGO.md`.
 
 ## O que existe hoje (v29.44, 19/12/2026)
