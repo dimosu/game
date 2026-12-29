@@ -31,10 +31,11 @@
 - O que mudou, do jeito que o jogador percebe:
   1. **Corpos:** zumbi e personagem caem com peso, dobram nas juntas, rolam da escada e param deitados. Explosão joga longe e chute empurra. Usa a biblioteca Jolt Physics.
   2. **Bichos:** rato, barata, pombo, gato, morcego, mariposa, mosca, vaga-lume, urubu e siri, cada um no seu lugar e hora. Fogem de tiro, explosão e de quem corre.
-  3. **Mato e panos:** capim novo, planta, árvore e varal balançam com o vento do clima e com quem passa.
-  4. **Clima de medo:** vultos de zumbi com olho vermelho nos telhados, helicóptero com holofote, curto na fiação e pó no facho das lâmpadas.
-  5. **Efeitos refeitos:** tiro, bala na parede, explosão, fogo, sangue, morte, poeira e passo, com luz própria.
-  6. **Online:** o clarão do tiro do parceiro, que não aparecia na mão dele, agora aparece.
+  3. **Roupa:** capa, saia, casaco, corrente e pluma, que já balançavam com o andar e o vento, agora também voam com a explosão (noir/balanco.js).
+  4. **Mato e panos:** capim novo, planta, árvore e varal balançam com o vento do clima e com quem passa.
+  5. **Clima de medo:** vultos de zumbi com olho vermelho nos telhados, helicóptero com holofote, curto na fiação e pó no facho das lâmpadas.
+  6. **Efeitos refeitos:** tiro, bala na parede, explosão, fogo, sangue, morte, poeira e passo, com luz própria.
+  7. **Online:** o clarão do tiro do parceiro, que não aparecia na mão dele, agora aparece.
 - Dano, vida, preço, ondas e física do jogador não mudam. Os vultos e os bichos são só cenário: ninguém ataca nem leva tiro.
 - Online: nada novo vai pela rede. Cada aparelho mostra os seus bichos e a sua queda; tiro, granada e morte já chegavam e agora usam os efeitos novos (checagem nova em tools/qa/multi.js).
 - Peso: sem morte na tela, igual à v30.40 no teste. Com 8 corpos caindo juntos, a conta por quadro foi de 0,9 para 3,1 ms neste computador; depois disso os tetos por aparelho baixaram. Nos dois níveis mais leves do celular vale a queda antiga.
