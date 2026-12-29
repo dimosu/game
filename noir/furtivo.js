@@ -157,7 +157,7 @@ window.FURTIVO = (() => {
   function fecho(p) { ETAPA.rosto = { DIMO: "_missao" };
     PK.acabou = 1; S.eproj = []; const l = sg(X(4200) - p.x) || 1; p.face = l; p.aim = l > 0 ? 0 : Math.PI; p.coldre = 1; N.p.face = -l; N.p.aim = l > 0 ? Math.PI : 0; N.p.ges = null; p.ges = { k: "ouve" }; PK.dica(""); toque(); if (!st.visto) { ETAPA.objetivo("NINGUÉM VIU", st.pegos ? "Passou calado" : "Passou como se não existisse"); try { CINE.som.toca("impacto"); } catch (e) {} }
     const f = !st.visto && st.mortos ? [["DIMO", "Calado foi. Limpo, não."], ["MARCOS", "Era a cara dele ou a minha."]] : st.visto ? [["DIMO", "O quarteirão inteiro ouviu você."], ["MARCOS", "Eu saí, não saí?"], ["DIMO", "Saiu. Amanhã eles dobram a segurança por sua causa."]] : st.pegos ? [["DIMO", st.pegos > 1 ? "Eles vão acordar com o pescoço doendo e nenhuma história para contar." : "Ele vai acordar com o pescoço doendo e nenhuma história para contar."], ["MARCOS", "Melhor assim."]] : [["DIMO", "Eu estava olhando e quase não vi."], ["MARCOS", "Quase."]];
-    setTimeout(() => { if (PK.on) CINE.trava(f, { x: (p.x + X(4200)) / 2, mh: 104, fim: () => { p.ges = null; CENA.fecha(); ETAPA.sai(); } }); }, st.visto ? 400 : 1500);
+    setTimeout(() => { if (PK.on) CINE.trava(f, { x: (p.x + X(4200)) / 2, mh: 104, fim: () => { p.ges = null; CENA.fecha(); ETAPA.sai(); PK.premio("invasao"); } }); }, st.visto ? 400 : 1500);
   }
   // ---------- selos em cima da cabeça: feitos em pixel, sem arquivo ----------
   const SE = {}, LET = { "?": ["01110", "11011", "00011", "00110", "01100", "00000", "01100"], "!": ["0110", "0110", "0110", "0110", "0110", "0000", "0110"], E: ["1111", "1000", "1000", "1110", "1000", "1000", "1111"] };
