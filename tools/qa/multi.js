@@ -7,6 +7,7 @@
 // --so-armas: para depois da parte das armas novas do estúdio de armas (v29.68).
 // --so-sala: para depois do PERSONAGEM na sala, do ARMÁRIO na pausa e de uma segunda partida com a roupa trocada (v29.94).
 // --so-mapa: para depois do rádio e da marca no mapa (v30.18).
+// --so-adiantar: para depois do ADIANTAR com missão aberta (v30.44).
 // --criador: a sala usa um mapa do criador de mapas (v29.54) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
 // --longe: só a parte da horda dividida (v29.92): jogadores em pontas opostas do mapa. Com --three entra um terceiro jogador, junto do convidado.
 // --so-chefes ou --chefes=adega,lava: só os chefes da história no online (noir/rede.js). --rapido: não desenha o WebGL (sem placa de vídeo a partida fica a 2 quadros por segundo).
@@ -359,6 +360,26 @@ async function player(b, uid, size, mobile) {
   for (const p of all) ok(await p.evaluate(() => !LOOK.eqItems(SAVE.d.eq || {}, SAVE.d.look).belt && ONL.st.L.members.every((m) => !LOOK.eqItems(m.eq || {}, SAVE.d.look).belt)), 'sem cinto no corpo do jogador e do parceiro');
   // v30.07: a agenda do clima sai da semente da sala: todos com o mesmo clima em cada onda, e o desenho novo usa o que a agenda diz
   if (all[0] && await A.evaluate(() => !!window.CLIMA)) { const c = await Promise.all(all.map((p) => p.evaluate(() => JSON.stringify([FXV.st.plan.slice(1, 30), FXV.st.wx, CLIMA.agora()[0]])))); ok(c.every((v) => v === c[0]) && JSON.parse(c[0])[1] === JSON.parse(c[0])[2], 'mesmo clima para todos, onda a onda: ' + c[0].slice(0, 110)); }
+  // v30.44: ADIANTAR com a missão da campanha aberta. Precisa de todos prontos, o botão aparece para os dois e a missão adiada solta o relógio dos dois
+  if (flags.includes('--so-adiantar')) {
+    const est = (p) => p.evaluate(() => ({ r: S.round, pausa: S.buyPhase.active, fase: HIST.h && HIST.h.fase, segura: HIST.segura() }));
+    for (const p of all) await p.evaluate(() => { setInterval(() => { try { if (window.CINE && CINE.on) { CINE.toque(); CINE.pula && CINE.pula(); } } catch (e) {} }, 200); });
+    const pausa = (n) => A.evaluate((n) => { S.zs.length = 0; S.bossLvl = 0; S.boss = null; S.toSpawn = S.spawned = 0; S.endT = S.inter = 0; S.wait = 0; S.round = n; beginPause(); }, n);
+    const toca = async (p) => { const s = await p.evaluate(() => S.input.touch ? '#tqPula' : '#nhPula'); await p.waitForSelector(s, { state: 'visible', timeout: 15000 }); await p.evaluate((s) => document.querySelector(s).click(), s); return s; };
+    ok(await A.evaluate(() => HIST.camp()) && await B.evaluate(() => HIST.camp()), 'os dois estão na campanha');
+    await toca(A); await toca(B); await B.waitForFunction(() => S.round === 1 && !S.buyPhase.active, null, { timeout: 15000 });
+    for (const n of [7, 8, 14]) {
+      await B.evaluate((n) => { S.round = n; }, n); await pausa(n); await B.waitForFunction(() => S.buyPhase.active, null, { timeout: 15000 }); await wait(800);
+      if (n === 7) { const a = await est(A), c = await est(B); ok(a.segura && c.segura && c.fase === 'antena', 'onda 7: a missão segura a horda nos dois ' + JSON.stringify([a, c])); }
+      if (n === 8) ok(!(await est(A)).segura && !(await est(B)).segura, 'onda 8: a missão adiada não para mais o relógio de ninguém');
+      await toca(B); await wait(700); ok((await est(A)).pausa, 'pausa ' + n + ': só o convidado pronto ainda não começa');
+      if (n === 7) for (const [p, q] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'adiantar-' + q + '.png') });
+      await toca(A); await B.waitForFunction((n) => S.round === n + 1 && !S.buyPhase.active, n, { timeout: 15000 }).catch(() => {}); await wait(500);
+      const a = await est(A), c = await est(B); ok(a.r === n + 1 && !a.pausa && c.r === n + 1 && !c.pausa, 'pausa ' + n + ': os dois prontos, a onda começa para os dois ' + JSON.stringify([a, c]));
+    }
+    ok((await est(B)).fase === 'tecnico', 'onda 15: a perseguição abre nos dois');
+    console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0);
+  }
   for (const p of all) await p.evaluate(() => skipPause());
   await A.waitForFunction(() => S.round >= 1 && !S.buyPhase.active, null, { timeout: 8000 });
   // v30.18: o convidado no celular tem a câmera mais longe. O anfitrião precisa saber o tamanho dela, senão zumbi nasce ou some na tela dele

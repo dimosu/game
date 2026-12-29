@@ -51,10 +51,10 @@ fs.mkdirSync(OUT, { recursive: true });
   // fase 1: pausa depois do 1º chefe sem relógio, seta até a antena
   await p.evaluate(() => { S.buyPhase.active = false; S.round = 7; S.zs.length = 0; S.toSpawn = S.spawned = 0; beginPause(); });
   await p.waitForTimeout(400);
-  const a1 = await p.evaluate(() => { const t0 = S.buyPhase.t; skipPause(); return { fase: HIST.h.fase, segura: HIST.segura(), ativa: S.buyPhase.active, itens: HIST.h.itens.map((o) => [o.k, o.x | 0, o.y]) }; });
+  const a1 = await p.evaluate(() => { const t0 = S.buyPhase.t; skipPause(1); /* 1 = fim do relógio; desde a v30.44 o botão adianta mesmo com a missão aberta (tools/qa/adiantar.js) */ return { fase: HIST.h.fase, segura: HIST.segura(), ativa: S.buyPhase.active, itens: HIST.h.itens.map((o) => [o.k, o.x | 0, o.y]) }; });
   await p.waitForTimeout(1500);
   const t1 = await p.evaluate(() => S.buyPhase.t);
-  ok(a1.fase === 'antena' && a1.segura && a1.ativa && t1 === 0, 'depois da onda 7 a pausa fica parada e ADIANTAR não pula ' + JSON.stringify(a1) + ' t=' + t1);
+  ok(a1.fase === 'antena' && a1.segura && a1.ativa && t1 === 0, 'depois da onda 7 a pausa fica parada e o relógio não começa a onda ' + JSON.stringify(a1) + ' t=' + t1);
   await foto('5-antena-seta');
   const an = a1.itens[0];
   await poe(an[1] - 90, 322); await p.waitForTimeout(1500); await foto('5b-antena-perto');
