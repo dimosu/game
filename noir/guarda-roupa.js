@@ -43,9 +43,12 @@ window.ROUPEIRO = (() => {
       r.cores[k] = Array.from({ length: Math.min(5, n) }, (_, i) => i === 0 ? c[0] : i === 1 ? det : c[1] || c[0]); }
     if (e.chest === "jaqueta_marcos") { r.cores["camiseta:lisa"] = ["#7e161c"]; if (!r.ouvido && l.body !== 1) r.ouvido = "f-lapis"; }
     r.cabFan = /^v-/.test(r.fantasia || "") ? ((I()[e.chest] || 0).soRoupa ? 0 : 1) : r.fantasia && (r.chapeu || r.oculos || r.mascara || r.ouvido || (I()[e.chest] || 0).soRoupa) ? 0 : 1; // com chapéu, óculos ou fone por cima da fantasia aparece o rosto da pessoa
+    if (/^v-/.test(r.fantasia || "") && !r.cabFan) Object.assign(r, DOCHEFE[r.fantasia.slice(2)] || {}); // só a roupa do chefe: rosto da pessoa com a coroa, o óculos ou a máscara dele
     if (/^v-/.test(r.fantasia || "") && r.cabFan) r.chapeu = r.oculos = r.mascara = r.ouvido = ""; // skin inteira do vilão: a cabeça é a dele, sem peça da pessoa por cima
     return r;
   }
+  /** o que cada chefe usa na cabeça. Moacir e Cláudio não usam nada */
+  const DOCHEFE = { ademir: { chapeu: "h-v-obra", oculos: "o-v-ademir" }, toninho: { oculos: "o-v-toninho" }, momo: { chapeu: "h-v-coroa" }, dono: { mascara: "m-v-onca", chapeu: "", oculos: "" }, maquinista: { chapeu: "h-v-quepe" }, observador: { chapeu: "h-v-capuz" }, capitao: { chapeu: "h-v-boina" }, agente: { oculos: "o-v-agente" }, agente2: { oculos: "o-v-agente" } };
   /** chamado por ATELIE.limpa: só passa peça que existe na conta e tem desenho próprio */
   function limpa(o, r) { if (Array.isArray(o.ac) && window.PECAEST && o.ac.some((k) => /^st_/.test(k) && !Object.hasOwn(I(), k))) PECAEST.falta(); r.ac = Array.isArray(o.ac) ? [...new Set(o.ac)].filter((k) => typeof k === "string" && typeof LOOK !== "undefined" && Object.hasOwn(I(), k) && !PECA[I()[k].slot + ":" + I()[k].kind]).slice(0, 4) : []; r.au = o.au === 1 || o.au === 2 ? o.au : 0; }
   // ---------- o que se leva por cima da roupa: desenho de aderecos.js, preso no osso certo ----------
