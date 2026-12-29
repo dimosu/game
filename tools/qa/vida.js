@@ -1,5 +1,5 @@
 // QA da vida do cenário (noir/natureza.js), da queda de corpo (noir/tombo.js) e dos efeitos: abre cada mapa e tira um print de cada situação.
-// Uso: node tools/qa/vida.js <saida> [--raiz=outra pasta] [--mapas=0,1] [--celular] [--periodo=noite|dia|tarde] [--clima=vento] [--so=mapa,bichos,tiro,boom,mortos] [--sala=0] [--nivel=0..5] [--dsf=2]
+// Uso: node tools/qa/vida.js <saida> [--raiz=outra pasta] [--mapas=0,1] [--celular] [--periodo=noite|dia|tarde] [--clima=vento] [--so=mapa,bichos,tiro,boom,mortos,video] [--sala=0] [--nivel=0..5] [--dsf=2]
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const A = process.argv.slice(2), OUT = A.find((a) => !a.startsWith('--')) || 'out', arg = (n, d) => (A.find((a) => a.startsWith('--' + n + '=')) || '=' + d).split('=')[1];
 const ROOT = path.resolve(arg('raiz', path.join(__dirname, '../..'))), MAPAS = arg('mapas', '0').split(',').map(Number), CEL = A.includes('--celular'), PER = arg('periodo', 'noite'), CLI = arg('clima', ''), SO = arg('so', 'mapa').split(','), DSF = +arg('dsf', 1);
@@ -24,6 +24,11 @@ fs.mkdirSync(OUT, { recursive: true }); let falhas = 0; const ok = (n, c, d = ''
     if (SO.includes('bichos')) for (let i = 0; i < 4; i++) { await E((k) => { for (const q of [['rato', 'barata', 'pombo', 'siri'], ['morcego', 'urubu', 'curto'], ['heli', 'rato'], []][k]) NATUREZA.agora(q); PASSO(k === 1 ? 150 : 110); }, i); await foto('bichos-' + i); }
     if (SO.includes('boom')) { await E(() => { POE(4, 40); PASSO(20); boom(S.player.x + 70, S.player.y - 8, 90, 900); }); for (const [n, k] of [['a', 3], ['b', 3], ['c', 5], ['d', 8], ['e', 14], ['f', 26], ['g', 60]]) { await E((k2) => PASSO(k2), k); await foto('boom-' + n); } }
     if (SO.includes('mortos')) { await E(() => { POE(8, -90); PASSO(20); for (const z of [...S.zs]) hurtZ(z, 9999, Math.random() < .3, 'gun', 1, z.x, z.y - 45); }); await E(() => PASSO(12)); await foto('mortos-a'); await E(() => PASSO(150)); await foto('mortos-b'); }
+    // vídeo: quadros a 15 por segundo (juntar com ffmpeg). As cenas: bichos, briga e explosão
+    if (SO.includes('video')) { let k = 0; const filma = async (n) => { for (let i = 0; i < n; i++) { await E(() => PASSO(4)); await p.screenshot({ type: 'jpeg', quality: 92, path: path.join(OUT, N + '-v' + String(k++).padStart(4, '0') + '.jpg') }); } };
+      await p.setViewportSize({ width: 960, height: 540 }); await E(() => { S.input.rx = 900; S.input.ry = 330; for (const q of ['rato', 'morcego', 'pombo', 'gato']) NATUREZA.agora(q); PASSO(20); }); await filma(+arg('bichos', 24));
+      await E(() => { const q = S.player; q.ws[0] = { id: 'ak74', rk: 'blue', mag: 30, res: 90 }; if (!WEAP.ak74) q.ws[0].id = 'rifle'; q.cur = 0; POE(6, 45); PASSO(4); S.input.fire = true; }); for (let i = 0; i < 6; i++) { await E(() => { const z = S.zs.find((o) => o.state !== 'dead'); if (z) hurtZ(z, 9999, false, 'gun', 1, z.x, z.y - 45); }); await filma(4); }
+      await E(() => { S.input.fire = false; }); await filma(14); await E(() => { POE(6, 40); PASSO(6); explode(S.player.x + 85, S.player.y - 8, 100, 2000, 0); }); await filma(34); }
     const r = await E(() => ({ tombo: window.TOMBO && [TOMBO.pronto, TOMBO.erro, TOMBO.n, +(TOMBO.ms || 0).toFixed(2)], erro: PONTE.erro, nivel: LEVE.nivel, planos: PONTE.dbg.PL.length, luzes: PONTE.dbg.LZ.length })); console.log(N, JSON.stringify(r)); ok(N + ' sem erro', !erros.length && !r.erro, [...new Set(erros)].slice(0, 4).join(' | ')); await ctx.close();
   }));
   await b.close(); process.exit(falhas ? 1 : 0);

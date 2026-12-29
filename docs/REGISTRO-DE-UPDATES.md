@@ -25,9 +25,27 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.42 — 2026-12-29 — o cenário ganhou vida: bichos, mato no vento, efeitos refeitos e corpos que caem com física
+- Quem: dono (thread "Instalar Effekseer e Jolt Physics")
+- Status: ABERTO (PR #NUM, branch claude/project-thread-k9ndj4)
+- O que mudou, do jeito que o jogador percebe:
+  1. **Corpos:** zumbi e personagem caem com peso, dobram nas juntas, rolam da escada e param deitados. Explosão joga longe e chute empurra. Usa a biblioteca Jolt Physics.
+  2. **Bichos:** rato, barata, pombo, gato, morcego, mariposa, mosca, vaga-lume, urubu e siri, cada um no seu lugar e hora. Fogem de tiro, explosão e de quem corre.
+  3. **Mato e panos:** capim novo, planta, árvore e varal balançam com o vento do clima e com quem passa.
+  4. **Clima de medo:** vultos de zumbi com olho vermelho nos telhados, helicóptero com holofote, curto na fiação e pó no facho das lâmpadas.
+  5. **Efeitos refeitos:** tiro, bala na parede, explosão, fogo, sangue, morte, poeira e passo, com luz própria.
+  6. **Online:** o clarão do tiro do parceiro, que não aparecia na mão dele, agora aparece.
+- Dano, vida, preço, ondas e física do jogador não mudam. Os vultos e os bichos são só cenário: ninguém ataca nem leva tiro.
+- Online: nada novo vai pela rede. Cada aparelho mostra os seus bichos e a sua queda; tiro, granada e morte já chegavam e agora usam os efeitos novos (checagem nova em tools/qa/multi.js).
+- Peso: sem morte na tela, igual à v30.40 no teste. Com 8 corpos caindo juntos, a conta por quadro foi de 0,9 para 3,1 ms neste computador; depois disso os tetos por aparelho baixaram. Nos dois níveis mais leves do celular vale a queda antiga.
+- Arquivos principais: noir/tombo.js, noir/fisica.js, noir/natureza.js, noir/efeitos.js, noir/jolt/, noir/ponte.js; tools/patches/v30.42-vida.js; .claude/skills/jolt-physics, effekseer-vfx e vfx-review; QA tools/qa/tombo.mjs e tools/qa/vida.js; prints production/qa/evidence/vida-v30.42/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.42, CACHE qz-v30.42 (a 30.41 é o PR #168, login com e-mail; para renumerar: `node tools/patches/v30.42-vida.js index.html 30.XX` sobre o index da main, e depois monta.js)
+- Pendências / cuidados: **não testado em celular nem em placa de vídeo de verdade.** O jogo não abre arquivo do editor Effekseer: a skill serviu de guia de tempo e camadas. Os bichos são pixel desenhado no código, a pedido do dono, e a regra 32 de noir/docs/REGRAS-DE-ARTE.md pede arte do Codex: dá para trocar depois. A base sem internet subiu de 105 para 108 MB. **O repositório segue perto do limite de 1 GB do GitHub Pages;** production/ sozinha tem 476 MB. tools/qa/multi.js: só as falhas que já existem na main (espinhos e troca de fase do Observador, os 2 "sem erro de página", balanço da roupa). Como mexer: noir/CONTINUACAO.md, seção 3.
+
 ### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
 - Quem: amigo (Diego / dimosu); conferido e publicado pelo dono (thread "Publicar o novo update do Dimo")
-- Status: ABERTO (PR #174, que traz o PR #172 inteiro), pedido do dono
+- Status: NO AR (PR #174, merge 5b2c7b7, 29/12, traz o PR #172 inteiro), pedido do dono
 - O que mudou, do jeito que o jogador percebe:
   1. **Cenas:** as cutscenes da história foram refeitas no motor do jogo (2.5D em pixel art), com boca animada pela fala, vozes sintéticas, câmera e continuidade. Falas, plantio e motivo de cada vilão foram revistos.
   2. **Chefes:** cada um tem três conjuntos de golpes, trocados conforme a vida, e luta sem horda em volta. O Observador usa câmeras e drones que chamam a horda. Toninho e o agente 000 têm história nova. O clima de cada fase é fixo, e há a missão da Jurema.

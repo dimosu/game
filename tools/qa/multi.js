@@ -865,6 +865,12 @@ async function player(b, uid, size, mobile) {
   const kk = await A.evaluate(() => window.__kk); console.log("kk todos", JSON.stringify(await A.evaluate(() => window.__kkAll)));
   console.log('chute do convidado no anfitrião', kn, kk);
   ok(kn && Math.abs(kk) > 0, 'chute do convidado empurra o zumbi no anfitrião');
+  { // v30.42: explosão, tiro, corpo que cai com a Jolt e bichos nos dois aparelhos
+    for (const p of [A, B]) await p.evaluate(() => { window.__v = { ex: 0, ti: 0, corpo: 0, bicho: 0, outro: 0 }; const f = (n, k) => { const o = EFEITOS[n]; EFEITOS[n] = function (q) { __v[k]++; if (k === 'ti' && q !== S.player) __v.outro++; return o.apply(this, arguments); }; }; f('explode', 'ex'); f('tiro', 'ti'); window.__vi = setInterval(() => { __v.corpo = Math.max(__v.corpo, TOMBO.n || 0); __v.bicho = Math.max(__v.bicho, NATUREZA.lista().length); }, 60); });
+    await A.evaluate(() => { const p = S.player; let k = 0; for (const z of S.zs) if (z.nid && !z.boss && z.state !== 'dead' && k < 5) { k++; z.state = 'chase'; z.x = p.x + 60 + k * 12; z.y = z.gy = p.y; z.hp = 20; } NATUREZA.agora('rato'); }); await B.evaluate(() => NATUREZA.agora('rato')); for (let i = 0; i < 6; i++) { await A.evaluate(() => { const p = S.player; p.ws[0] = { id: 'rifle', rk: 'blue', mag: 20, res: 50 }; p.cur = 0; p.relT = 0; p.swapT = 0; p.fireT = 0; fire(p); }); await wait(180); } await A.evaluate(() => { const p = S.player; p.nades = Object.assign({}, p.nades, { frag: 3 }); p.nadeSel = 'frag'; p.melT = 0; p.aim = 0.75; GRAN.joga(); }); await wait(4200);
+    const [va, vb] = await Promise.all([A, B].map((p) => p.evaluate(() => { clearInterval(__vi); return Object.assign(__v, { jolt: TOMBO.pronto, erro: PONTE.erro, nivel: LEVE.nivel }); }))); console.log('vida nos dois', JSON.stringify([va, vb]));
+    ok(va.ti > 0 && vb.outro > 0, 'o tiro novo aparece nos dois'); ok(va.ex > 0 && vb.ex > 0, 'a explosão nova aparece nos dois'); ok([va, vb].every((v) => v.corpo > 0 || (!v.jolt && v.nivel > 3)) && va.corpo + vb.corpo > 0, 'o corpo cai com a física nova (aparelho nos dois níveis mais leves usa a queda de antes)'); ok(va.bicho > 0 && vb.bicho > 0, 'os dois têm bichos no cenário'); ok(!va.erro && !vb.erro, 'nenhum quadro com erro nos dois');
+  }
   await wait(4500);
   const pg = await Promise.all([A.evaluate(() => ONL.rttOf(S.bots[0].slot)), B.evaluate(() => [ONL.rttOf(ONL.st.me), ONL.rttOf(S.bots[0].slot)])]);
   console.log('ping', JSON.stringify(pg));

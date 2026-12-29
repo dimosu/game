@@ -34,6 +34,6 @@ window.FISICA = (() => {
       s.passo += Math.abs(vx) * dt; if (s.passo > (p.running ? 46 : 40)) { s.passo = 0; if (window.EFEITOS) EFEITOS.passo(x, y, Math.sign(vx), Math.abs(vx)); } }
     s.x = p.x; s.y = p.y; s.vy = vy;
   };
-  X.quadro = (dt) => { liga(); const T = window.TOMBO; if (T) { const n = LEVE.nivel; T.hz = LEVE.pc && n < 2 ? 118 : 60; T.max = LEVE.pc ? [46, 34, 22, 14, 10, 6][n] : [24, 18, 12, 6, 0, 0][n]; } for (const o of X.ondas) o.t += dt; X.ondas = X.ondas.filter((o) => o.t < .7); };
+  X.quadro = (dt) => { liga(); const T = window.TOMBO; if (T) { const n = LEVE.nivel; T.hz = LEVE.pc && n < 2 ? 118 : 60; T.max = LEVE.pc ? [28, 22, 16, 10, 6, 4][n] : [14, 12, 8, 5, 0, 0][n]; } for (const o of X.ondas) o.t += dt; X.ondas = X.ondas.filter((o) => o.t < .7); };
   return X;
 })();

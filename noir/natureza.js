@@ -162,7 +162,7 @@ window.NATUREZA = (() => {
     if (S.period === "dia") { heli = null; return; } if (!heli) { if (!fora || !passa("heli", 55, 100) || relogio.heliN == null && (relogio.heliN = 1)) return; const l = R() < .5 ? -1 : 1; heli = { d: -l, z: -330, y: rnd(268, 290), t: 0 }; heli.x = cam.x + l * (meia * (cam.d - heli.z) / cam.d + 60); try { SOM.play("longe_heli", { vol: .5, pan: l * .6, max: 1 }); } catch (e) {} }
     const h = heli, lim = meia * (cam.d - h.z) / cam.d + 70; h.t += dt; h.x += h.d * 82 * dt; h.y += S_(h.t * 1.4) * 4 * dt; if ((h.x - cam.x) * h.d > lim) { heli = null; return; }
     fig(PL, "heli", h.x, h.y, h.z, h.d, { e: 1.5, giro: -h.d * .09, cor: [1.1, 1.15, 1.35, 0] }); if (h.t * 1.4 % 1 < .16) linha.push({ x: h.x - h.d * 20, y: h.y + 2, z: h.z + 3, s: 2, c: [7, .5, .3], a: 1 }); linha.push({ x: h.x + h.d * 7, y: h.y - 7, z: h.z + 3, s: 2.2, c: [5, 5.4, 6], a: 1 });
-    if (!fora || ondaViva > 11 && !LEVE.pc) return; const k = cam.d / (cam.d - h.z), sx = cam.x + (h.x - cam.x) * k, ax = sx + S_(h.t * 1.1) * 130 + h.d * 40, x = sx, y = 330, z = 40, v = [ax - x, -y, -40 - z], n = Math.hypot(...v); LZ.push({ x, y, z, r: 560, c: [.8, .9, 1], i: 3.6 * Math.min(1, h.t), dir: v.map((a) => a / n), cone: .93, som: LEVE.pc ? 1 : 0 });
+    if (!fora || ondaViva > 11 && !LEVE.pc) return; const k = cam.d / (cam.d - h.z), sx = cam.x + (h.x - cam.x) * k, ax = sx + S_(h.t * 1.1) * 130 + h.d * 40, x = sx, y = 330, z = 40, v = [ax - x, -y, -40 - z], n = Math.hypot(...v); LZ.push({ x, y, z, r: 560, c: [.8, .9, 1], i: 2.3 * Math.min(1, h.t), dir: v.map((a) => a / n), cone: .93, som: LEVE.pc ? 1 : 0 });
   }
 
   // ---------- pó no ar: só aparece onde há luz ----------

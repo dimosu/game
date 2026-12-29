@@ -41,7 +41,7 @@ window.TOMBO = (() => {
     let f = formas.get(o); if (!f) formas.set(o, f = {}); if (f[d]) return f[d]; const s = new J.ConvexHullShapeSettings(), z = 4 / E; for (const q of o.casco) for (const k of [-z, z]) { v3.Set(q[0] / E, d * q[1] / E, k); s.mPoints.push_back(v3); }
     s.mMaxConvexRadius = .01; let r = s.Create(); if (r.HasError()) { v3.Set(o.L / 2 / E, o.r / E, z); f[d] = new J.BoxShape(v3, .01); } else f[d] = r.Get(); f[d].AddRef(); J.destroy(s); return f[d];
   }
-  const FORCA_ = 140;
+  const FORCA_ = 320;
   const POE = (e) => { e.velho = 1; };
   function faz(Queda) {
     /** b[i] continua sendo a posição de cada osso no espaço da Queda; aqui ela é lida da Jolt depois de cada passo */
@@ -83,7 +83,7 @@ window.TOMBO = (() => {
         if (this.t < .5) { if (bip) this.empurra(dt); this.musculo(this.pose, this.vivo ? this.tom * 30 : Math.max(this.tom * 60, (.5 - this.t) * 50), 5); this.solta_ = 0; }
         else if (!this.solta_) { this.solta_ = 1; this.musculo(this.pose, 0); }
         if (this.deita && this.t >= 3.6) { this.deita = 0; this.musculo(this.pose, 0); }
-        if (bip && this.t > .75 && this.t < 3.6 && (this.deita || this.parada())) this.acomoda(dt);
+        if (bip && this.t > .55 && this.t < 3.6 && (this.deita || this.parada())) this.acomoda(dt);
       }
       /** o corpo tomba para o lado do golpe: tronco vai, pé fica */
       empurra(dt) { const r = this.b[this.e.raiz], id = this.e.id; if (!this.lado) this.lado = r.vx + Math.cos(r.a) * 70 >= 0 ? 1 : -1; const f = this.lado * this.dir * 460 * dt * cl(r.y / (this.e.h * .5) - .25, 0, 1) / E; for (const [k, m] of [["peito", 1], ["cabeca", 1], ["bacia", .5]]) { const c = this.c[id[k]]; if (!c) continue; v1.Set(f * m, 0, 0); bi.AddLinearVelocity(c.GetID(), v1); } }
@@ -92,7 +92,7 @@ window.TOMBO = (() => {
       acomoda(dt) {
         const e = this.e, r = this.b[e.raiz], b = this.b[e.id.bacia], ref = b ? Math.min(b.y, r.y) : 0, up = Math.sin(r.a), em = Math.abs(up) > .3 || r.y > e.h * .2 + ref; if (!em && this.alto() < e.h * .33) { if (this.deita) { this.deita = 0; this.musculo(this.pose, 0); } return; }
         if (!this.deita) { this.deita = Math.cos(r.a) + (this.lado || 1) * .3 >= 0 ? 1 : -1; const A = [], s = this.deita; for (const i of this.inds) { const k = e.os[i].t, w = Math.sin(i * 2.3 + this.x0) * .16; A[i] = s > 0 ? 0 : PI; if (k === "bacia") A[i] += PI; if (k === "coxa" || k === "canela") A[i] += PI + w; if (k === "pe") A[i] = s > 0 ? -PI + .5 : 1.1; if (k === "braco" || k === "ante" || k === "mao") A[i] += w * 2 + (i & 1 ? PI : 0); } this.A1 = A; this.musculo(A, FORCA_, 2.6); }
-        if (!em) return; const w = cl(volta((this.deita > 0 ? 0 : PI) - r.a) * 5, -4.5, 4.5) * this.dir; for (const k of ["peito", "cabeca"]) { const c = this.c[e.id[k]]; if (!c) continue; const id = c.GetID(); bi.ActivateBody(id); v1.Set(0, 0, w); bi.SetAngularVelocity(id, v1); v1.Set(this.deita * this.dir * 260 * dt / E, 0, 0); bi.AddLinearVelocity(id, v1); }
+        if (!em) return; const w = cl(volta((this.deita > 0 ? 0 : PI) - r.a) * 7, -7, 7) * this.dir; for (const k of ["peito", "cabeca"]) { const c = this.c[e.id[k]]; if (!c) continue; const id = c.GetID(); bi.ActivateBody(id); v1.Set(0, 0, w); bi.SetAngularVelocity(id, v1); v1.Set(this.deita * this.dir * 260 * dt / E, 0, 0); bi.AddLinearVelocity(id, v1); }
       }
       le(dt) {
         const d = this.dir, os = this.e.os; let toca = 0, ener = 0; for (const i of this.inds) {
