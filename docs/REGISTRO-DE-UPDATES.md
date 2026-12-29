@@ -27,7 +27,7 @@
 
 ### 2026-12-29 — menu de jogar na página principal: web, Windows, iPhone e Android (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir")
-- Status: NO AR (PR #NUM, 29/12), pedido do dono
+- Status: NO AR (PR #178, 29/12), pedido do dono
 - O que mudou: **nada no jogo.** Os botões JOGAR da página levam para https://quebradaz.github.io/jogar.html, com JOGAR AGORA PELA WEB, o download para Windows e o passo a passo para pôr o jogo na tela do iPhone e do Android. O aparelho de quem abriu vem marcado e, no celular, em primeiro.
 - Arquivos principais: site/jogar.html, site/jogar.css; site/index.html e site/conta.html (botões); QA tools/qa/site.js <saida> --so=jogar; prints production/qa/evidence/site-noir/*-16-jogar-*.jpg e *-17-passos-*.jpg
 - SQL: nenhum
