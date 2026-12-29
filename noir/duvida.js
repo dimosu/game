@@ -5,12 +5,12 @@
 "use strict";
 window.DUVIDA = (() => {
   const CASO = {
-    lava: { 6: ["(no pescoço, um crachá do lava-rápido. na foto, a pessoa ri)", ["JUNINHO", "Duda, eles sabem o que tão fazendo?"], ["DUDA", "Não. Não tem ninguém acordado ali dentro."], ["JUNINHO", "Então a culpa é de quem?"], ["MARCOS", "Olha pra frente."]] },
+    lava: { 6: ["(no pescoço, um crachá do lava-rápido. na foto, a pessoa ri)", ["JUNINHO", "Duda, eles sabem o que tão fazendo?"], ["DUDA", "O Ademir acordava. A mão não obedecia."], ["JUNINHO", "Então a culpa é de quem?"], ["MARCOS", "Olha pra frente."]] },
     quadra: { 9: ["(no bolso, a escalação de domingo, escrita à mão)", ["LUANA", "Ele não sabia que tava mordendo."], ["MARCOS", "E daí?"], ["LUANA", "E daí nada. Tu sabia que tava atirando?"], ["MARCOS", "Sabia."]] },
     laje: { 9: ["(no bolso, uma lista: pão, leite, vela)", ["JUNINHO", "Quem sumiu com o remédio do posto deve ter um motivo bom."], ["DUDA", "Todo mundo tem um motivo bom."]] },
-    cristo: { 8: ["(no pulso, uma pulseira de hospital: ALTA)", ["LUANA", "Zumbi faz sem saber. O capitão faz sabendo. Qual te dá mais medo?"], ["MARCOS", "O capitão."], ["LUANA", "É. E a gente é qual dos dois?"]] },
-    copa: { 6: ["(na mão, uma concha embrulhada em papel de presente)", ["JUNINHO", "Se a cura existe... os de ontem também tinham?"], ["MARCOS", "Recarrega."]], 11: ["(no dedo, uma aliança. por dentro, uma data: mês que vem)", ["DUDA", "Quem apagou o Rio deve dormir bem."], ["MARCOS", "Por quê?"], ["DUDA", "Quem tem certeza dorme."]] },
-    lapa: { 5: ["(no bolso, dois ingressos. um deles sem uso)", ["DUDA", "Do outro lado dessa rua deve ter alguém falando da gente."], ["MARCOS", "Falando o quê?"], ["DUDA", "O mesmo que a gente fala deles."]], 11: ["(na carteira, um retrato de escola. trinta crianças)", ["JUNINHO", "Quando a gente chegar nele, tu vai fazer o quê?"], ["MARCOS", "O que for necessário."], ["DUDA", "Ele deve ter dito a mesma coisa."]] }
+    cristo: { 8: ["(no pulso, uma pulseira de hospital: ALTA)", ["LUANA", "Na Rua dos Ipês, o capitão ainda escolhia. Qual te dá mais medo?"], ["MARCOS", "O capitão."], ["LUANA", "É. E a gente é qual dos dois?"]] },
+    copa: { 6: ["(na mão, uma concha embrulhada em papel de presente)", ["JUNINHO", "Se a cura existe... os de ontem também tinham?"], ["MARCOS", "Recarrega."]], 11: ["(no dedo, uma aliança. por dentro, uma data: mês que vem)"] },
+    lapa: { 5: ["(no bolso, dois ingressos. um deles sem uso)", ["DUDA", "Do outro lado dessa rua deve ter alguém falando da gente."], ["MARCOS", "Falando o quê?"], ["DUDA", "O mesmo que a gente fala deles."]], 11: ["(na carteira, um retrato de escola. trinta crianças)", ["JUNINHO", "Quando a gente chegar nele, tu vai fazer o quê?"], ["MARCOS", "O que for necessário."]] }
   };
   let run = null, feito = {}, onda = 0, base = 0; const fila = [], CONTA = 5;
   const diz = (q, t) => { try { HIST.X.diz(q, t); } catch (e) {} }, online = () => typeof ONL !== "undefined" && ONL.live && ONL.live();

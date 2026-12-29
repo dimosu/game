@@ -33,7 +33,7 @@ window.ESTILO = (() => {
     else if (V.id === "quadra") { // de perto grita no megafone; de longe joga recibo; sem megafone, só foge
       if (V.quebra >= 3) { if (V.cai === undefined) V.cai = 0; q.face = -Math.sign(dx) || 1; const preso = anda(q, ad < 230 ? q.face * 104 : 0, dt); if (preso) { q.agach = .7; q.face = Math.sign(dx) || 1; } else q.agach = 0; if ((e.cd2 = (e.cd2 || 1) - dt) < 0 && !preso) { e.cd2 = 1.7; GOLPES.arco("papel", q.x, CH - 50, p.x, CH - 34, .8, 6, { dono: q }); } q.vx = 0; return true; }
       if (V.lendo > 0) return false; if (!e.st) { if (V.multa > 0) { V.multa--; go(e, "recibo"); } else if (ad < 96) go(e, "grita"); else if (ad < 300) go(e, "recibo"); else return false; }
-      q.anim = "Attack"; if (e.st === "grita") { if (!e.n && e.t > .45) { e.n = 1; som("k_corta", q.x, 1); toca("assobio2"); GOLPES.sopro(q.x + q.face * 14, CH - 52, q.face, 170, 9, .7); diz("TONINHO RECIBO", um(["PRÓXIMO!", "SENHA!", "ATRÁS DA LINHA!"])); } if (e.t > 1.2) fim(rnd(3, 4.5)); }
+      q.anim = "Attack"; if (e.st === "grita") { if (!e.n && e.t > .45) { e.n = 1; som("k_corta", q.x, 1); toca("assobio2"); GOLPES.sopro(q.x + q.face * 14, CH - 52, q.face, 170, 9, .7); } if (e.t > 1.2) fim(rnd(3, 4.5)); }
       else { if (e.n < 3 && e.t > .35 + e.n * .16) { const a = [-.16, .02, .2][e.n++]; som("k_lasca", q.x, .4); GOLPES.joga("papel", q.x + q.face * 14, CH - 48, q.face * 285 * Math.cos(a), 285 * Math.sin(a), 8, { dono: q }); } if (e.t > 1.05) fim(rnd(2.6, 4)); } }
     else if (V.id === "copa") { // jato na maré baixa, onda que rola na maré alta
       if (V.agarra > 0 || q.y < CH - 4) { e.st = ""; return false; } if (!e.st) { if (V.alta && ad > 90) go(e, "onda"); else if (!V.alta && ad > 70 && ad < 330) go(e, "cospe"); else return false; }
