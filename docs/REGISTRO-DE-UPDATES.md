@@ -27,7 +27,7 @@
 
 ### 2026-12-29 — launcher do PC para baixar na página principal, quebradaz.github.io (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir")
-- Status: NO AR (PR #NUM, 29/12), pedido do dono
+- Status: NO AR (PR #175, 29/12), pedido do dono
 - O que mudou: **nada no jogo.** A página ganhou a área BAIXE PARA O PC, com a tela do launcher, o botão do instalador do Windows, a versão para Linux e a explicação do aviso que o Windows mostra. Há atalhos no topo, na barra (No PC) e no rodapé.
 - Arquivos principais: site/index.html (#pc), site/site.css, site/img/launcher.webp; QA tools/qa/site.js; prints production/qa/evidence/site-noir/*-15-pc.jpg
 - SQL: nenhum
