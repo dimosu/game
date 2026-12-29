@@ -105,7 +105,7 @@ window.FURTIVO = (() => {
   const SOL = () => [[-900, 4500, -700, 0], [-900, 60, 0, 420, "fundo"], [1150, 1330, 68, 420, "duto"], [2150, 2174, 128, 420, "verga"], [3050, 3074, 128, 420, "verga2"], [4320, 4500, 0, 420, "fim"]], PASSA = () => [[2330, 2900, 96, 106]];
   const LUGAR = [[560, 680], [1500, 1620], [1800, 1920], [2230, 2350], [2790, 2910], [3170, 3290], [3560, 3680], [3850, 3960]];
   const T_ = [
-    { ate: 1150, cp: 260, o: "Passe pelo homem do telefone", pc: kb("S") + " agacha e não faz barulho. Pelas costas, " + kb("E") + " alcança de longe", toque: "Direcional para baixo agacha. Pelas costas, toque em PEGAR: alcança de longe" },
+    { ate: 1150, cp: 260, o: "Passe pelo homem do telefone", pc: kb("SHIFT") + " corre e faz barulho, " + kb("S") + " agacha. Pelas costas, " + kb("E") + " alcança de longe", toque: "Direcional para baixo agacha. Pelas costas, toque em PEGAR: alcança de longe" },
     { ate: 2160, cp: 1240, o: "Passe pela ronda", pc: "Agachado atrás das caixas ninguém vê você. Espere ele virar", toque: "Agachado atrás das caixas ninguém vê você. Espere ele virar" },
     { ate: 3060, cp: 2190, o: "Passe pelos dois", pc: kb("Q") + " assobia: quem ouve vem ver. Ou suba e passe por cima", toque: "ASSOBIO chama quem ouve. Ou suba e passe por cima" },
     { ate: 9e3, cp: 3090, o: "Chegue até o Dimo", pc: "Um anda, o outro olha para trás de vez em quando", toque: "Um anda, o outro olha para trás de vez em quando" }];
