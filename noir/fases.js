@@ -576,6 +576,8 @@ function FASES({ tex, plano, fogo, lampada, tre, nrm, K, img }) {
     treino: () => ({ nome: "AS LAJES", sub: "São Paulo. A gente anda por cima.", portas: [], salas: [{ nome: "LAJES", emb: "caixote", fora: 1, w: 7100, itens: [], cena() { PARKOUR.pista({ L, ZF, X, tex, parede, chao, bloco, p, luz, face }); } }] }),
     // São Paulo: o depósito do FBP, onde dá para passar sem ser visto (furtivo.js)
     furtivo: () => ({ nome: "O DEPÓSITO", sub: "Gente do FBP. Gente olha.", portas: [], salas: [{ nome: "DEPÓSITO", emb: "caixote", w: 4400, itens: [], cena() { FURTIVO.pista({ L, ZF, X, tex, parede, chao, bloco, p, luz, face }); } }] }),
+    // São Paulo: as fases em 3D liso, para acertar o caminho antes da arte (blocos.js)
+    blocos: () => ({ nome: "SÃO PAULO", sub: "Esqueleto das fases.", portas: [], salas: [{ nome: "BLOCOS", emb: "caixote", fora: 1, w: 8200, itens: [], cena() { BLOCOS.pista({ L, ZF, X, tex, parede, chao, bloco, p, luz, face }); } }] }),
     // São Paulo: a arena da armadura de garra, chefe e depois máquina de quem joga (armadura.js)
     arena: () => ({ nome: "A OFICINA", sub: "Essa tem gente dentro.", portas: [], salas: [{ nome: "OFICINA", emb: "caixote", w: 2000, itens: [], cena() { ARMADURA.pista({ L, ZF, X, tex, parede, chao, bloco, p, luz, face }); } }] }),
     // tudo num plano só: o túnel, o desabamento, a plataforma ao lado do trilho, a cabine de rádio e a escada rolante

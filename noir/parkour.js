@@ -81,7 +81,7 @@ window.PARKOUR = (() => {
   addEventListener("mousemove", (e) => { if (rmb && e.isTrusted && !(e.buttons & 2)) larga(); }, true); // soltou fora da janela: o aviso de soltar nunca chega
   let kx = 0; addEventListener("keydown", (e) => { if (PK.on && e.code === "KeyX") { kx = 1; e.stopImmediatePropagation(); } }, true); addEventListener("keyup", (e) => { if (e.code === "KeyX") kx = 0; }, true);
   const peito = () => [eu.x, eu.y + (eu.cabo ? 78 : eu.rola > 0 ? 30 : eu.baixo ? 58 : 72)], miraEm = (a) => { const o = peito(); return Math.atan2(-(a[1] - o[1]), a[0] - o[0]); };
-  const vivos = () => alvos.filter((a) => a.vivo && !a.preso).map((a) => ({ a, x: a.x, y: a.y })).concat(ETAPA.vivos().map((z) => ({ z, x: (z.x - x0) * K, y: (G0_ - z.y) * K + 74 })));
+  const vivos = () => alvos.filter((a) => a.vivo && !a.preso && !a.peca).map((a) => ({ a, x: a.x, y: a.y })).concat(ETAPA.vivos().map((z) => ({ z, x: (z.x - x0) * K, y: (G0_ - z.y) * K + 74 })));
   const mouse = () => { const I = S.input, q = PONTE.mouse(I.rx || 0, I.ry || 0); return [(q[0] - x0) * K, (G0_ - q[1]) * K]; };
   /** botão direito seguro: a segunda arma fica onde se clicou (no alvo, se havia um debaixo do cursor; senão, naquela direção) e a primeira segue o mouse. Soltou, as duas voltam para o cursor. Só com arma de par */
   function prende() { if (!eu || !akimbo(S.player)) return; const m = mouse(); let b = null, d = 46; for (const v of vivos()) { const q = Math.hypot(v.x - m[0], v.y - m[1]); if (q < d) { d = q; b = v; } } trava = b || { ang: miraEm(m) }; }
@@ -189,9 +189,9 @@ window.PARKOUR = (() => {
     const E = ENTULHO; E.arte("ar-carga", "ar-gancho"); E.abre({ X, Y, so: () => SO, fino: () => FINO, muro: (m) => { const h = m.alto(); if (h <= 36) tira(m.nome); else { SO = SO.map((s) => s[4] === m.nome ? [s[0], s[1], 0, h, s[4]] : s); paredes(); } }, bum: (x, y, r) => { for (const l of LP) if (Math.abs(l.x - x) < r * 2.4) l.w += sg(l.x - x || 1) * rnd(3, 6); if (CG && Math.abs(CG.px - x) < r * 2) CG.w += sg(CG.px - x || 1) * 1.4; for (const a of alvos) if (a.vivo && a.k !== "gas" && a.k !== "placa" && Math.hypot(a.x - x, a.y - y) < r) fere(a, 60, sg(a.x - x) || 1); lentoT = Math.max(lentoT, .28); } });
     E.muro("portao", { x0: 5040, x1: 5062, h: 420, fil: 12, tx: "p_cimento", mat: "pedra", cor: [.5, .5, .54, 0] }); E.muro("mureta", { x0: 5400, x1: 5424, h: 200, fil: 10, z1: 34, tx: "p_tijolo", mat: "tijolo", cor: [.7, .6, .56, 0], hp: 90 });
     GU = { k: 0, t: 0, a: -.84, a0: -.84, w: 0, px: 5040, py: 480, c: 215, corpo: null }; CG = { a: 0, w: 0, px: 5975, py: 300, c: 40, hp: 70, on: 1 }; LP = [5880, 6240, 6600, 6920].map((x) => ({ x, a: 0, w: 0 }));
-    E.poe("vazio", 712); E.poe("tomate", 713, 27); E.poe("limao", 1190); E.pilha(1905); E.poe("vazio", 3690); E.poe("vazio", 3692, 27); E.poe("tambor", 3990); E.poe("tambor", 4020); E.poe("tambor", 4150); E.poe("limao", 4330);
+    /* nada solto no caminho: os tambores ficam atrás de quem corre, só a bala e a explosão pegam */ const tb = (x) => E.poe("tambor", x, 0, { fundo: 1, z0: -40, z1: -16 }); [3990, 4020, 4150].forEach(tb);
     { const g = E.poe("gas", 5470); alvos.find((a) => a.k === "gas").c = g; }
-    E.pilha(5856, 2, 3); E.poe("tambor", 6170); E.poe("tambor", 6380); E.poe("vazio", 6470); E.poe("tomate", 6471, 27); E.poe("tambor", 6720); E.poe("limao", 6780); E.pilha(6880, 3, 3);
+    [6170, 6380, 6720].forEach(tb);
   }
   /** os dois bonecos caíram juntos: a trava abre e a carga desce no arco dela, até o muro */
   function solta_() { GU.k = 1; GU.w = 0; SFX.clang(); FXP.som("k_corta", X(4600), 1); for (let k = 0; k < 8; k++) faisca(X(4596 + rnd(-6, 6)), Y(280)); }

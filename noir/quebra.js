@@ -119,7 +119,7 @@ window.ENTULHO = (() => {
   const corta = (c, ox, oy, dx, dy) => { const x = ox - c.x, y = oy - c.y, a = c.cs * x + c.sn * y, b = -c.sn * x + c.cs * y, u = c.cs * dx + c.sn * dy, v = -c.sn * dx + c.cs * dy; let t0 = 0, t1 = 1e9; for (const [p, d, h] of [[a, u, c.hw], [b, v, c.hh]]) { if (abs(d) < 1e-6) { if (abs(p) > h) return 1e9; continue; } const i = (-h - p) / d, j = (h - p) / d; t0 = Math.max(t0, Math.min(i, j)); t1 = Math.min(t1, Math.max(i, j)); } return t0 <= t1 ? t0 : 1e9; };
   /** raio da bala (o = origem, dy para cima, t = até onde ela já ia). Devolve onde parou */
   E.tiro = (o, dx, dy, t, dano) => {
-    let q = null; for (const c of C) { if (c.z1 < 4 || c.z0 > 30 || c.W * c.H < 300) continue; const r = corta(c, o[0], o[1], dx, dy); if (r > 12 && r < t) { t = r; q = c; } } const x = o[0] + dx * t, y = o[1] + dy * t;
+    let q = null; for (const c of C) { if (!c.fundo && c.z1 < 4 || c.z0 > 30 || c.W * c.H < 300) continue; const r = corta(c, o[0], o[1], dx, dy); if (r > 12 && r < t) { t = r; q = c; } } const x = o[0] + dx * t, y = o[1] + dy * t;
     if (q) { fere(q, dano, sg(dx) || 1, dx * 105, dy * 105 + 34, x, y); cacos(x, y, 4, q.mat, -sg(dx)); grita(q.mat, x, .8); return t; }
     for (const m of E.muros) if (m.n && x > m.x0 - 9 && x < m.x1 + 9 && y > 0 && y < m.alto()) m.fere(y, dano, sg(dx) || 1); return t;
   };
