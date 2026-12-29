@@ -27,7 +27,7 @@
 
 ### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
 - Quem: amigo (Diego / dimosu); conferido e publicado pelo dono (thread "Publicar o novo update do Dimo")
-- Status: ABERTO (PR #NNN, que traz o PR #172 inteiro), pedido do dono
+- Status: ABERTO (PR #174, que traz o PR #172 inteiro), pedido do dono
 - O que mudou, do jeito que o jogador percebe:
   1. **Cenas:** as cutscenes da história foram refeitas no motor do jogo (2.5D em pixel art), com boca animada pela fala, vozes sintéticas, câmera e continuidade. Falas, plantio e motivo de cada vilão foram revistos.
   2. **Chefes:** cada um tem três conjuntos de golpes, trocados conforme a vida, e luta sem horda em volta. O Observador usa câmeras e drones que chamam a horda. Toninho e o agente 000 têm história nova. O clima de cada fase é fixo, e há a missão da Jurema.
