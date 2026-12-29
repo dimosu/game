@@ -31,7 +31,7 @@ window.FURTIVO = (() => {
   function suspeita(g, x, q) { if (g.est === "caido" || g.est === "preso" || g.est === "alerta") return; g.sus = Math.max(g.sus, .5); g.vai = x; g.motivo = q; if (g.est !== "desconfia") { muda(g, "desconfia"); som("k_botao", X(g.x), .35); } }
   function alarma(g) {
     if (g.est === "caido" || g.est === "preso" || g.est === "alerta") return; muda(g, "alerta"); g.sus = 1; g.semVer = 0; g.cd = .75; g.vai = PK.eu.x; g.at.ws = [{ id: g.t.arma, mag: 30, laser: 1 }, null]; g.at.coldre = 0; g.at.swapT = .3; SFX.clang();
-    if (!st.visto) { st.visto = 1; st.vt = 0; PK.pisca(.35); ETAPA.objetivo("ALERTA", "Eles viram você"); diz("NORDUK", "Viram você. Então faz do outro jeito."); } for (const o of depe()) if (o !== g && Math.abs(o.x - g.x) < 420) suspeita(o, PK.eu.x, "grito");
+    if (!st.visto) { st.visto = 1; st.vt = 0; PK.pisca(.35); ETAPA.objetivo("ALERTA", "Eles viram você"); diz("DIMO", "Viram você. Acabou a discrição, se defende."); } for (const o of depe()) if (o !== g && Math.abs(o.x - g.x) < 420) suspeita(o, PK.eu.x, "grito");
   }
   /** barulho: quem está perto vai ver o que foi; tiro levanta todo mundo que ouviu */
   function barulho(x, y, r, tiro) { for (const g of depe()) { const d = Math.hypot(g.x - x, g.y - y); if (d > r) continue; if (tiro) alarma(g); else if (g.est !== "alerta") suspeita(g, x, "som"); } }
@@ -48,7 +48,7 @@ window.FURTIVO = (() => {
   function pega(g) { golpe = { g, t: 0, dur: g.t.luz ? 1.9 : 1.5, x0: PK.eu.x }; PK.preso = 1; g.est = "preso"; g.at.ges = { k: "sufoca" }; g.at.ws = [null, null]; const p = S.player; p.coldre = 1; SFX.whoosh(true); som("k_pulo", p.x, .4); }
   function golpeia(dt) {
     const p = S.player, e = PK.eu, g = golpe.g, d = g.face, t = golpe.t += dt, u = cl(t / .18, 0, 1); e.x = golpe.x0 + (g.x - d * 12 - golpe.x0) * u * u * (3 - 2 * u); e.vx = 0; PK.veste(p, e); p.face = d; p.aim = d > 0 ? 0 : Math.PI; p.ges = { k: "mataleao" }; const f = cl((t - golpe.dur * .55) / (golpe.dur * .45), 0, 1); p.agacha = g.at.agacha = f > .1 ? 1 : 0; if (t % .3 < dt) som("k_pulo", p.x, .18);
-    if (t >= golpe.dur) { golpe = null; PK.preso = 0; p.ges = null; p.agacha = 0; g.at.agacha = 0; st.pegos++; cai(g, 0); PK.marca("CALADO"); if (!st.d1) { st.d1 = 1; diz("NORDUK", "Dorme até amanhã. E não viu a sua cara."); } }
+    if (t >= golpe.dur) { golpe = null; PK.preso = 0; p.ges = null; p.agacha = 0; g.at.agacha = 0; st.pegos++; cai(g, 0); PK.marca("CALADO"); if (!st.d1) { st.d1 = 1; diz("DIMO", "Esse dorme até amanhã. E não viu a sua cara."); } }
   }
   // ---------- cabeça de cada guarda ----------
   const piso = (g, x) => { let a = -800, b = 4300; for (const s of PK.SO) if (s[2] < 88 && s[3] > 10 && s[4]) { if (s[1] <= g.x) a = Math.max(a, s[1] + 14); else if (s[0] >= g.x) b = Math.min(b, s[0] - 14); } return cl(x, a, b); };
@@ -83,17 +83,19 @@ window.FURTIVO = (() => {
     { ate: 1150, cp: 260, o: "Passe pelo homem do telefone", pc: kb("S") + " agacha e não faz barulho. Chegue por trás e aperte " + kb("E"), toque: "Direcional para baixo agacha. Chegue por trás e toque em PEGAR" },
     { ate: 2160, cp: 1240, o: "Passe pela ronda", pc: "Agachado atrás das caixas ninguém vê você. Espere ele virar", toque: "Agachado atrás das caixas ninguém vê você. Espere ele virar" },
     { ate: 3060, cp: 2190, o: "Passe pelos dois", pc: kb("Q") + " assobia: quem ouve vem ver. Ou suba e passe por cima", toque: "ASSOBIO chama quem ouve. Ou suba e passe por cima" },
-    { ate: 9e3, cp: 3090, o: "Chegue até o Norduk", pc: "Um anda, o outro olha para trás de vez em quando", toque: "Um anda, o outro olha para trás de vez em quando" }];
+    { ate: 9e3, cp: 3090, o: "Chegue até o Dimo", pc: "Um anda, o outro olha para trás de vez em quando", toque: "Um anda, o outro olha para trás de vez em quando" }];
   function povo() {
     for (const g of G) ATOR.sai(g.at); G = []; PK.alvos.length = 0; guarda("fbp1", 900, 1, { faz: "fone" }); guarda("tat1", 1980, -1, { rota: [1410, 2060], ir: 0 }); guarda("fbp2", 2560, 1, { faz: "conversa" }); guarda("tat2", 2632, -1, { faz: "conversa" }); guarda("tat3", 3340, 1, { rota: [3230, 3800], ir: 1 }); guarda("fbp3", 4040, -1, { faz: "cigarro", vira: [4.2, 3.4] });
   }
   const zera = () => { st = { visto: 0, vt: 0, pegos: 0, mortos: 0, ref: 0, trecho: -1, d1: 0, corpo: 0, quedas: st ? st.quedas : 0 }; };
   /** quem cai volta para o começo do trecho; só quem estava dali para a frente volta ao posto */
-  function recomeca() { const p = S.player, i = Math.max(0, st.trecho), q = st.quedas + 1; golpe = null; PK.preso = 0; p.ges = null; p.agacha = 0; S.eproj = []; const x = T_[i].cp, fora = G.filter((g) => g.est === "caido" && g.casa < x).map((g) => g.look + g.casa); povo(); for (const g of G) if (fora.includes(g.look + g.casa)) { cai(g, 0); g.at.oculto = 1; g.x = 1e9; } zera(); st.quedas = q; PK.leva(x); p.hp = p.maxHp; ETAPA.preto = 1; diz("NORDUK", q > 1 ? "De novo. Olha primeiro, anda depois." : "Quase. Volta e olha primeiro."); }
+  function recomeca() { const p = S.player, i = Math.max(0, st.trecho), q = st.quedas + 1; golpe = null; PK.preso = 0; p.ges = null; p.agacha = 0; S.eproj = []; const x = T_[i].cp, fora = G.filter((g) => g.est === "caido" && g.casa < x).map((g) => g.look + g.casa); povo(); for (const g of G) if (fora.includes(g.look + g.casa)) { cai(g, 0); g.at.oculto = 1; g.x = 1e9; } zera(); st.quedas = q; PK.leva(x); p.hp = p.maxHp; ETAPA.preto = 1; diz("DIMO", q > 1 ? "De novo. Conta os passos dele antes de andar." : "Quase. Volta e olha primeiro."); }
+  const RV = {}; /** ele dispara na frente e o escuro engole: na tela fica o rastro verde do óculos. Reaparece do outro lado */
+  function some(dt) { const p = N.p; N.foge += dt; p.vx = Math.min(420, N.foge * 2600) / K; p.x += p.vx * dt; if (N.foge > .62) { ETAPA.preto = 1; ETAPA.rosto = null; /* longe, pelo rádio: rosto normal */ N.foge = 0; p.vx = 0; p.x = X(4200); p.face = -1; p.aim = Math.PI; } }
   const CENA = {
     abre() {
-      PK.teto = 1; ETAPA.fase = "furtivo"; PK.monta(SOL(), PASSA(), 260, 0); botoes(); golpe = null; st = null; zera(); ESC = LUGAR; G = []; povo(); saida = 0; const p = S.player; N = { p: ATOR.entra(ATOR.novo("norduk", X(420), { zc: 4, face: -1, aim: Math.PI })), fase: 0 }; ETAPA.ar = Object.assign({}, AR);
-      p.ges = { k: "ouve" }; CINE.trava([["NORDUK", "Aí dentro é gente do FBP. Zumbi só anda. Gente olha."], ["MARCOS", "E se me virem?"], ["NORDUK", "Aí vira tiro. Dá para sair assim também, só dói mais."], ["NORDUK", "Eu espero você do outro lado."]], { x: X(345), mh: 104, fim: () => { p.ges = null; ETAPA.preto = 1; N.p.x = X(4200); N.p.face = -1; } });
+      PK.teto = 1; ETAPA.fase = "furtivo"; PK.monta(SOL(), PASSA(), 260, 0); botoes(); golpe = null; st = null; zera(); ESC = LUGAR; G = []; povo(); saida = 0; ETAPA.rosto = { DIMO: "_missao" }; const p = S.player; N = { p: ATOR.entra(ATOR.novo("dimo2", X(420), { zc: 4, face: -1, aim: Math.PI })), fase: 0 }; ETAPA.ar = Object.assign({}, AR);
+      p.ges = { k: "ouve" }; CINE.trava([["DIMO", "Aí dentro é gente do FBP. A escala deles eu sei de cor."], ["MARCOS", "Sabe como?"], ["DIMO", "Sabendo. Entra calado e sai calado. Se te virem, vira tiro."], ["DIMO", "Eu espero você do outro lado."]], { x: X(345), mh: 104, fim: () => { p.ges = null; N.foge = .001; N.p.ges = null; N.p.face = 1; N.p.aim = 0; } });
     },
     passo(dt) {
       const p = S.player, e = PK.eu; if (!PK.on || !e) return; ETAPA.preto = Math.max(0, (ETAPA.preto || 0) - dt * 2.2); for (const w of p.ws) if (w) w.res = 240; asT -= dt; if (st.visto) st.vt += dt;
@@ -101,13 +103,15 @@ window.FURTIVO = (() => {
       // o que faz barulho: correr, cair de alto, atirar, chutar
       passoT -= dt; if (e.chao && !e.baixo && Math.abs(e.vx) > 200 && passoT <= 0) { passoT = .3; barulho(e.x, e.y, 150); } if (e.ev && e.ev.includes("cai")) barulho(e.x, e.y, 210); if ((p.fireT || 0) > Math.max(0, volta || 0) + .02) barulho(e.x, e.y, V.tiro, 1); volta = p.fireT || 0;
       perto = PK.acabou ? null : podePegar(); if (perto && ke) pega(perto); ke = 0; if (kq && asT <= 0 && !golpe) { asT = 1.4; SFX.assobio(0); if (!e.vx) { p.ges = { k: "traga" }; setTimeout(() => { if (p.ges && p.ges.k === "traga") p.ges = null; }, 500); } let b = null, d = V.assobio; for (const g of depe()) { const q = Math.abs(g.x - e.x); if (g.est !== "alerta" && q < d) { d = q; b = g; } } if (b) suspeita(b, e.x, "som"); } kq = 0;
-      if (golpe) golpeia(dt); for (const g of G) { pensa(g, dt); ATOR.tempo(g.at, dt); } if (N) { ATOR.tempo(N.p, dt); N.p.ges = { k: "cruza" }; } reforco();
+      if (golpe) golpeia(dt); for (const g of G) { pensa(g, dt); ATOR.tempo(g.at, dt); } if (N) { ATOR.tempo(N.p, dt); if (N.foge) some(dt); else N.p.ges = { k: "cruza" }; } reforco();
       let i = 0; while (i < T_.length - 1 && e.x > T_[i].ate) i++; if (i !== st.trecho) { st.trecho = i; ETAPA.objetivo("DEPÓSITO " + (i + 1) + "/" + T_.length, T_[i].o); } PK.dica(CINE.on || PK.acabou || st.visto && alerta() ? "" : S.input.touch ? T_[i].toque : T_[i].pc); PK.botao(); toque(); PK.acompanha(dt);
       if (!PK.acabou && e.x > 4110 && e.chao && !golpe && !alerta()) fecho(p);
     },
     fecha() { for (const g of G) ATOR.sai(g.at); G = []; if (N) ATOR.sai(N.p); N = null; golpe = null; perto = null; PK.teto = 0; const p = S.player; if (p) { p.ges = null; p.agacha = 0; } if (eP) eP.style.display = eA.style.display = "none"; PK.desmonta(); },
     pontos: () => [],
-    desenha(PL, LZ, dt, tempo, ve) {
+    /** o LED da visão noturna: um ponto verde e o rastro quando ele se mexe depressa */
+    led(LZ, dt) { const c = N && N.p.pos && ATOR.naCabeca(N.p, 26, 15); if (!c) return; ATOR.rastro(RV, N.p, c, 1, dt, (k) => [.3 * k, 7 * k + 1, .9 * k]); PONTE.G.linha.push({ x: Math.floor(c[0]) + .5, y: Math.floor(c[1]) + .5, z: 4.4, s: .5, c: [.8, 12, 2], a: 1, dx: 0, dy: .5 }); LZ.push({ x: c[0] + N.p.pos.d * 2, y: c[1], z: 9, r: 15, c: [.2, 1, .3], i: .45 }); },
+    desenha(PL, LZ, dt, tempo, ve) { CENA.led(LZ, dt);
       const B = X(0) * K, T = PONTE.G.tex; PK.comum(PL, LZ, tempo, B);
       for (const g of G) { const q = g.at.pos; if (!q || !ve(B + g.x - 80, 160, -10)) continue; const d = g.at.face, c = q.cab;
         if (g.t.luz && g.est !== "caido" && g.est !== "preso") { LZ.push({ x: c[0] + d * 70, y: c[1] - 26, z: 30, r: 120, c: g.est === "alerta" ? [1, .5, .4] : [1, .95, .8], i: 1.8, limpo: 1 }); LZ.push({ x: c[0] + d * 150, y: 14, z: 30, r: 130, c: [1, .95, .8], i: 1.3, limpo: 1 }); }
@@ -119,9 +123,9 @@ window.FURTIVO = (() => {
       if (N && N.p.pos) { const c = N.p.pos.cab, d = N.p.face; LZ.push({ x: c[0] + d * 30, y: c[1] + 10, z: 26, r: 62, c: [.86, .94, 1], i: .7, limpo: 1 }); LZ.push({ x: c[0] - d * 40, y: c[1] + 20, z: 12, r: 120, c: [.5, .7, 1], i: 1.6, limpo: 1 }); } void T;
     }
   };
-  function fecho(p) {
+  function fecho(p) { ETAPA.rosto = { DIMO: "_missao" };
     PK.acabou = 1; S.eproj = []; const l = sg(X(4200) - p.x) || 1; p.face = l; p.aim = l > 0 ? 0 : Math.PI; p.coldre = 1; N.p.face = -l; N.p.aim = l > 0 ? Math.PI : 0; N.p.ges = null; p.ges = { k: "ouve" }; PK.dica(""); toque(); if (!st.visto) { ETAPA.objetivo("NINGUÉM VIU", st.pegos ? "Passou calado" : "Passou como se não existisse"); try { CINE.som.toca("impacto"); } catch (e) {} }
-    const f = st.visto ? [["NORDUK", "O quarteirão inteiro ouviu você."], ["MARCOS", "Eu saí, não saí?"], ["NORDUK", "Saiu. Da próxima vez eles já vão estar esperando."]] : st.pegos ? [["NORDUK", st.pegos > 1 ? "Eles vão acordar com o pescoço doendo e nenhuma história para contar." : "Ele vai acordar com o pescoço doendo e nenhuma história para contar."], ["MARCOS", "Melhor assim."]] : [["NORDUK", "Eu estava olhando e quase não vi."], ["MARCOS", "Quase."]];
+    const f = st.visto ? [["DIMO", "O quarteirão inteiro ouviu você."], ["MARCOS", "Eu saí, não saí?"], ["DIMO", "Saiu. Amanhã eles dobram a segurança por sua causa."]] : st.pegos ? [["DIMO", st.pegos > 1 ? "Eles vão acordar com o pescoço doendo e nenhuma história para contar." : "Ele vai acordar com o pescoço doendo e nenhuma história para contar."], ["MARCOS", "Melhor assim."]] : [["DIMO", "Eu estava olhando e quase não vi."], ["MARCOS", "Quase."]];
     setTimeout(() => { if (PK.on) CINE.trava(f, { x: (p.x + X(4200)) / 2, mh: 104, fim: () => { p.ges = null; CENA.fecha(); ETAPA.sai(); } }); }, st.visto ? 400 : 1500);
   }
   // ---------- selos em cima da cabeça: feitos em pixel, sem arquivo ----------
@@ -158,5 +162,5 @@ window.FURTIVO = (() => {
   const abre = (fim) => ETAPA.entraEm("furtivo", "furtivo", CENA, fim || (() => { try { toMenu(); } catch (e) {} }));
   // atalho do teste local: abrir o jogo com #furtivo no endereço
   if (typeof location !== "undefined" && /#furtivo\b/.test(location.hash)) { const t = setInterval(() => { if (!(window.PONTE && PONTE.pronto && window.ETAPA && ETAPA.povoPronto && window.CINE)) return; clearInterval(t); setTimeout(() => { const e = document.getElementById("qmEntry"); if (e) e.remove(); abre(); }, 900); }, 300); }
-  return { abre, pista, CENA, V, guarda, barulho, aperta: (k) => { if (k === "E") ke = 1; else kq = 1; }, dbg: () => ({ G, st, golpe, perto, N }) };
+  return { selo, abre, pista, CENA, V, guarda, barulho, aperta: (k) => { if (k === "E") ke = 1; else kq = 1; }, dbg: () => ({ G, st, golpe, perto, N }) };
 })();
