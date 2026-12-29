@@ -256,7 +256,7 @@ Prometeu à esposa que aquela era a última volta. Dois anos sem parar em estaç
 
 ### Novo 6. AGENTE 000, do FBP
 **Vida.** O primeiro de uma série de agentes. Ficou forte demais e parou de obedecer. **Jeito.** Muito pálido, óculos escuros, sempre de terno preto e gravata, maleta prata, voz baixa. Nunca perde a pose.
-**Quem é.** Ele não se apresenta. Na Quadra pergunta quem são eles, acha que não são importantes e luta. Quando some, cai o cartão de acesso: agente 000 do FBP. Ninguém sabe quem ele procura. Em Copacabana ele já descobriu: é o Marcos. No fim, o Rafael confirma por cima que tem gente poderosa metida nisso, e diz que ainda não entendeu até onde vai.
+**Quem é.** Ele não se apresenta. Na Quadra pergunta quem são eles, acha que não são importantes e luta. Quando some, cai o cartão de acesso: agente 000 do FBP, a Federação Brasileira do Poder. É inspirada no FBI: investiga gente grande e não presta conta a ninguém. O Juninho acha que a sigla é outra coisa. Ninguém sabe quem ele procura. Em Copacabana ele volta perguntando pelo Marcos. No fim, o Rafael confirma por cima que tem gente poderosa metida nisso, e diz que ainda não entendeu até onde vai.
 **Onde.** Quadra (primeiro encontro, foge na fumaça) e Copacabana (rico, o mesmo terno preto com um exoesqueleto de ouro por cima do blazer, celular). **Luta.** Facas, revólver, fuzil e granada, tudo da maleta; depois, drone e laser de satélite.
 **Queda.** Ajeita a gravata pela última vez. A maleta abre com três armas: o jogador leva uma e ela se destrói.
 

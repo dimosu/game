@@ -85,7 +85,7 @@ window.CHEFEON = (() => {
   function rede(m, quem) {
     const k = m[1]; if (!S.player || !window.PONTE || !PONTE.on) return;
     if (k === "e") { if (guest()) poe(m[2]); return; }
-    if (k === "x") { if (guest() && m[2] === ONL.st.me) puxado += m[3]; return; } if (k === "cego") { if (m[2] === ONL.st.me) ESTILO.cega(1.9); return; }
+    if (k === "x") { if (guest() && m[2] === ONL.st.me) puxado += m[3]; return; } if (k === "cego") { if (m[2] === ONL.st.me) ESTILO.cega(1.9); return; } if (k === "adr") { ADRENA.liga(clamp(+m[2] || 0, 0, 9)); return; }
     if (!host()) return; const p = (S.bots || []).find((b) => b.slot === quem);
     if (k === "cam") LENTE.tomou(m[2] | 0, clamp(+m[3] || 0, 0, 3), Math.sign(m[4]) || 1); else if (k === "usa") { if (m[2] === "maleta") AGENTE.pegou(m[3] | 0); else if (m[2] === "mecha" && p) MECHA.usa({ i: m[3] | 0 }, "edge", p); }
   }
