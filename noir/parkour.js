@@ -92,6 +92,7 @@ window.PARKOUR = (() => {
     if (!PK.on || !eu) return; const I = S.input, k = p.pk || (p.pk = { t: 0 }), duas = akimbo(p) && !eu.cabo; k.a2 = null; if (trava && morreu(trava)) trava = proximo(trava);
     if (trava && duas) k.a2 = miraEm(segue(trava));
     else if (duas && PK.foco && (I.touch || window.GPAD && GPAD.on)) { /* sem mouse: a segunda arma escolhe sozinha outro alvo */ const c = Math.cos(p.aim); let b = null, d = 620; for (const v of vivos()) { const q = Math.hypot(v.x - eu.x, v.y - eu.y); if ((v.x - eu.x) * c < 0 && q < d && livre(peito(), [v.x, v.y])) { d = q; b = v; } } if (b) k.a2 = miraEm([b.x, b.y]); }
+    p.mira2 = k.a2; // o tiro e o desenho são os mesmos do jogo todo (duas-miras.js)
   };
   PK.segunda = (p) => PK.on && p.pk && p.pk.a2 != null ? p.pk.a2 : null;
   function mexe(p, I, dt) {
