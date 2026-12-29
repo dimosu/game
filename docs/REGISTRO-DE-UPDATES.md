@@ -25,6 +25,26 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
+- Quem: amigo (Diego / dimosu)
+- Status: ABERTO (PR #NUM, branch dimosu:claude/cenas-novas). **Não mesclar sem o ok do dono e do Diego: publica para todos.**
+- O que mudou, do jeito que o jogador percebe:
+  1. **Cenas:** as cutscenes da história foram refeitas no motor do jogo (2.5D em pixel art), com boca animada pela fala, vozes sintéticas, câmera e continuidade. Falas, plantio e motivo de cada vilão foram revistos.
+  2. **Chefes:** cada um tem três conjuntos de golpes, trocados conforme a vida, e luta sem horda em volta. O Observador usa câmeras e drones que chamam a horda. Toninho e o agente 000 têm história nova. O clima de cada fase é fixo, e há a missão da Jurema.
+  3. **Briga de Vilão:** minigame de luta 1x1 no menu, com dez vilões e o personagem do jogador, escudo, três rounds e segunda fase. A história libera os lutadores.
+  4. **Vestiário:** dois espaços novos, POR CIMA e POR FORA, só para peça aberta; cortes, barbas e corte do Jaca novos; vento em roupa larga e cabelo longo.
+  5. **Seringa de adrenalina:** se injeta sozinha no golpe que ia derrubar.
+  6. **Posto da van sem fim:** a balconista aparece no mapa, animada, fumando ao lado do caixa. Entrou infectado na loja, ela pega a 12, atira, bombeia e recarrega; o que ela mata não dá dinheiro ao jogador. A loja foi repintada numa tela só, com produtos na prateleira e luz volumétrica.
+- Arquivos principais: noir/cine/ (cenas), noir/luta.js, noir/rinha*.js, noir/adrenalina.js, noir/arena.js, noir/porte.js, noir/portao.js, noir/duda.js, noir/cabelo.js, noir/gotica.js, noir/paredevan.js, noir/viagem.js; tools/patches/v30.40-camadas.js; noir/docs/ (roteiro, personagens e regras de cutscene: ler antes de mexer em cena)
+- SQL: nenhum
+- Versão: QZ_VERSION 30.40, CACHE qz-v30.40 (a 30.39 é o PR #168; se ele entrar antes ou depois, renumerar QZ_VERSION e QZ_NOTE no index.html e rodar `node tools/noir/monta.js`)
+- Pendências / cuidados:
+  - **O jogo cresceu:** a pasta noir/ passou de uns 175 MB para uns 325 MB, e o download para jogar sem internet cresceu junto (204 MB de base e 141 MB de história).
+  - As roupas e skins dos vilões são liberadas no próprio aparelho, quando a pessoa zera a campanha. O servidor não conhece essas peças: o dono precisa decidir se elas entram no catálogo da conta.
+  - Testado só em navegador no computador, com as telas 1280x720, 2560x1080 e 844x390. **Não testado:** celular de verdade, som de ouvido, e duas pessoas online em aparelhos diferentes.
+  - Os efeitos da Briga de Vilão usam o Super Pixel Effects Gigapack, de Will Tice / unTied Games (crédito obrigatório). O pacote original não pode entrar neste repositório.
+
+
 ### 2026-12-28 — música na página de apresentação, quebradaz.github.io (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir"), que mandou a faixa e disse que tem autorização
 - Status: NO AR (PR #171, 28/12), pedido do dono
