@@ -27,7 +27,7 @@
 
 ### v30.44 — 2026-12-29 — ADIANTAR ONDA em qualquer rodada, com botão também no PC
 - Quem: dono (thread "Liberar adiantar rodada sempre")
-- Status: ABERTO (PR #NNN, branch claude/project-thread-y3pyob)
+- Status: ABERTO (PR #177, branch claude/project-thread-y3pyob)
 - O que mudou: 1) O aviso do PC era "COMEÇA EM 20 · N ADIANTA" (a tecla N) e parecia "não adianta". Agora há um botão ADIANTAR ONDA embaixo do número da onda, com a tecla ao lado; N e o controle continuam valendo. 2) O botão funciona em toda pausa. Antes ficava preso com missão da campanha aberta, e sumia do celular durante o chamado no rádio. 3) Adiantou com missão aberta: ela continua aberta e não para mais o relógio nas pausas seguintes. A parte final, da onda 15, substitui a da onda 14 se ela não tiver sido feita. 4) Sem tocar no botão, tudo como antes: a horda espera a missão. No meio da onda não há o que adiantar.
 - Online: todos precisam estar prontos, como antes. **Corrigido:** o voto do convidado contava também como voto do anfitrião, e ele sozinho começava a onda dos dois. A missão adiada vai pela rede (último campo do estado em HIST e MIS).
 - Arquivos principais: tools/patches/v30.44-adiantar.js (skipPause, HIST.adia); noir/hud.js, rua.js (#nhPula), toque.js, motivos.js (pula), checkpoint.js; QA tools/qa/adiantar.js <saida> [--celular] [--so=inf,adega,lava,...] e tools/qa/multi.js <saida> --so-adiantar; prints production/qa/evidence/adiantar-v30.44/
