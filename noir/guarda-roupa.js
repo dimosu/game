@@ -8,9 +8,9 @@ window.ROUPEIRO = (() => {
   const LS = "noirRoupaConta", K = 90 / 62, I = () => LOOK.ITEMS;
   // tipo da conta -> [lugar, peça do ateliê, quantas cores levar]
   const PECA = {
-    "chest:jaqueta": ["blusa", "cortavento"], "chest:bomber": ["blusa", "colegial"], "chest:camiseta": ["camiseta", "lisa"], "chest:caveira": ["camiseta", "lisa"], "chest:sunset": ["camiseta", "raglan"], "chest:abada": ["camiseta", "regata"], "chest:regata": ["camiseta", "regata"],
-    "chest:basquete": ["camiseta", "basquete"], "chest:moletom": ["blusa", "careca"], "chest:capuz": ["blusa", "moletom"], "chest:time": ["camiseta", "time"], "chest:havaiana": ["camiseta", "social"], "chest:social": ["camiseta", "social"], "chest:xadrez": ["camiseta", "social"],
-    "chest:listrada": ["camiseta", "listrada"], "chest:tatica": ["camiseta", "longa"], "chest:camuflada": ["camiseta", "longa"],
+    "chest:jaqueta": ["blusa", "cortavento"], "chest:bomber": ["blusa", "colegial"], "chest:camiseta": ["camiseta", "lisa"], "chest:caveira": ["camiseta", "nv-caveira-viva"], "chest:sunset": ["camiseta", "raglan"], "chest:abada": ["camiseta", "regata"], "chest:regata": ["camiseta", "regata"],
+    "chest:basquete": ["camiseta", "basquete"], "chest:moletom": ["blusa", "careca"], "chest:capuz": ["blusa", "moletom"], "chest:time": ["camiseta", "time"], "chest:havaiana": ["camiseta", "nv-mata"], "chest:social": ["camiseta", "social"], "chest:xadrez": ["camiseta", "nv-flanela"],
+    "chest:listrada": ["camiseta", "listrada"], "chest:tatica": ["camiseta", "longa"], "chest:camuflada": ["camiseta", "conta-camu"],
     "legs:calca": ["calca", "lisa"], "legs:bermuda": ["calca", "bermuda"], "legs:cargo": ["calca", "cargo"], "feet:sapato": ["pe", "sapato"], "feet:tenis": ["pe", "tenis"], "feet:chuteira": ["pe", "tenis"], "feet:chinelo": ["pe", "chinelo"], "feet:bota": ["pe", "bota"],
     "head:bone": ["chapeu", "h-aba-reta"], "head:bone_virado": ["chapeu", "h-bone-tras"], "head:viseira": ["chapeu", "h-bone"], "head:bandana": ["chapeu", "h-bandana"], "head:touca": ["chapeu", "h-touca"], "head:pescador": ["chapeu", "h-pescador"], "head:panama": ["chapeu", "h-panama"], "head:capacete": ["chapeu", "h-moto"],
     "head:palha": ["chapeu", "h-palha"], "head:boina": ["chapeu", "h-boina"], "head:cangaceiro": ["chapeu", "h-cowboy"], "head:cartola": ["chapeu", "h-cartola"], "head:coroa": ["chapeu", "h-coroa"], "head:durag": ["chapeu", "h-durag"], "head:faixa": ["chapeu", "h-faixa"],
@@ -18,7 +18,16 @@ window.ROUPEIRO = (() => {
     "acc:caveira_m": ["mascara", "m-caveira"], "acc:hoquei": ["mascara", "m-hoquei"], "acc:fone": ["ouvido", "f-dj"]
   };
   // peças com nome próprio pedem outro desenho
-  const UNICA = { jaqueta_jeans: ["blusa", "jaqueta"], jaqueta_couro: ["blusa", "couro"], lv_jaqueta_cobra: ["blusa", "couro"], calca_moletom: ["calca", "jogger"], p1_calca_rasgada: ["calca", "rasgada"], pp_calca_rasgada_preta: ["calca", "rasgada"], coturno: ["pe", "coturno"], s1_coturno_neve: ["pe", "coturno"], chapeu_malandro: ["chapeu", "h-malandro"], lv_panama_velho: ["chapeu", "h-malandro"], lv_capacete_obra: ["chapeu", "h-obra"], lv_oculos_solda: ["oculos", "o-solda"], bx_r10: ["chapeu", "h-boina-militar"] };
+  const UNICA = { jaqueta_jeans: ["blusa", "jaqueta"], jaqueta_marcos: ["blusa", "jaqueta"], jaqueta_couro: ["blusa", "couro"], lv_jaqueta_cobra: ["blusa", "couro"], calca_moletom: ["calca", "jogger"], p1_calca_rasgada: ["calca", "rasgada"], pp_calca_rasgada_preta: ["calca", "rasgada"], coturno: ["pe", "coturno"], s1_coturno_neve: ["pe", "coturno"], chapeu_malandro: ["chapeu", "h-malandro"], lv_panama_velho: ["chapeu", "h-malandro"], lv_capacete_obra: ["chapeu", "h-obra"], lv_oculos_solda: ["oculos", "o-solda"], bx_r10: ["chapeu", "h-boina-militar"],
+    // o nome promete estampa ou rasgo: a peça tem de mostrar
+    cx_l12: ["camiseta", "nv-caveira-viva"], p1_bermuda_camuflada: ["calca", "conta-bermuda-camu"], pp_bermuda_listras: ["calca", "conta-bermuda-listra"], bx_c05: ["calca", "nv-desfiada"], zc_bermuda_rasgada_rosa: ["calca", "nv-desfiada"], bx_r09: ["calca", "listra"], cx_r33: ["pe", "conta-camu"],
+    pp_calca_camo_noite: ["calca", "conta-camu"], pp_cargo_camo: ["calca", "conta-camu"], bx_c04: ["calca", "conta-camu"], zc_calca_camo_neve: ["calca", "conta-camu"], zc_calca_camo_ouro: ["calca", "conta-camu"] };
+  // cada desenho pede as cores numa ordem. a = principal, b = sombra dela, c = luz dela, d = segunda cor
+  const ORDEM = { "calca:conta-bermuda-listra": "ad", "camiseta:nv-mata": "acdb", "camiseta:nv-flanela": "abd", "camiseta:nv-caveira-viva": "adb", "camiseta:conta-camu": "abdb", "calca:conta-camu": "adcb", "calca:conta-bermuda-camu": "adcb", "pe:conta-camu": "abcb" };
+  // peça do tronco que vai por cima de outra (v30.40): só a aberta. eq.top1 = POR CIMA, eq.top2 = POR FORA
+  const TOPO = { top1: "cima", top2: "fora" };
+  /** a peça da conta pode ir por cima de outra? */
+  function abre(id) { const it = I()[id]; if (!it || it.slot !== "chest") return false; if (it.px) return it.px.style === "jacket"; const q = it.nv || UNICA[id] || PECA[it.slot + ":" + it.kind]; return !!(q && ATELIE.porCima(q[0], q[1])); }
   const CABELO = ["c-curto", "c-raspado", "", "c-black-power", "c-tranca", "c-moicano", "c-topete", "c-dread-longo", "c-longo-liso", "c-rabo-alto", "c-coque-alto", "c-cacheado", "c-chanel"];
   const ok = (c) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
   /** cores da peça da conta, já com a tinta spray do jogador */
@@ -27,13 +36,19 @@ window.ROUPEIRO = (() => {
   function converte(look, eq, tint) {
     const r = ATELIE.NOVO(), l = look || {}, e = eq || {}, tom = (t, i) => (t[i] || t[0] || [])[0]; r.blusa = "sem"; r.camiseta = "lisa"; r.meia = "sem"; r.cores = {}; r.ac = []; r.au = 0;
     const pele = tom(LOOK.SKIN_TONES, l.skin | 0), olho = tom(LOOK.EYES, l.eyes | 0), pelo = tom(LOOK.HAIR_COLS, l.hairColor | 0); if (ok(pele)) r.pele = pele; if (ok(olho)) r.olho = olho; if (ok(pelo)) r.corCabelo = r.corBarba = pelo; r.cabelo = CABELO[l.hairStyle | 0] ?? "c-curto"; if (l.body === 1) { r.corpo = "mulher"; r.rosto = "moca"; }
-    for (const s in e) { const id = e[s], it = id && I()[id]; if (!it) { if (/^st_/.test(id) && window.PECAEST) PECAEST.falta(); continue; } const es = it.px && window.PECAEST, q = es ? PECAEST.lugar(it) : it.nv || UNICA[id] || PECA[it.slot + ":" + it.kind]; r.au = Math.max(r.au, it.rar === 4 ? 2 : it.rar === 3 || it.rar === 2 ? 1 : 0); if (!q) { if (r.ac.length < 4) r.ac.push(id); continue; }
+    for (const s of Object.keys(e)) { const id = e[s], it = id && I()[id]; if (!it) { if (/^st_/.test(id) && window.PECAEST) PECAEST.falta(); continue; } const es = it.px && window.PECAEST, q0 = es ? PECAEST.lugar(it) : it.nv || UNICA[id] || PECA[it.slot + ":" + it.kind], q = TOPO[s] ? q0 && ATELIE.porCima(q0[0], q0[1]) ? [TOPO[s], ATELIE.porCima(q0[0], q0[1])] : null : q0; if (TOPO[s] && !q) continue; r.au = Math.max(r.au, it.rar === 4 ? 2 : it.rar === 3 || it.rar === 2 ? 1 : 0); if (!q) { if (r.ac.length < 4) r.ac.push(id); continue; }
       r[q[0]] = q[1]; if (es) { if (tint && ok(tint[id]) && LOOK.tintOk(id, tint[id])) r.cores[ATELIE.SLOTS.includes(q[0]) ? q[0] + ":" + q[1] : q[1]] = [tint[id]]; continue; } const c = cores(id, tint), k = ATELIE.SLOTS.includes(q[0]) ? q[0] + ":" + q[1] : q[1]; if (!c.length) continue; if (it.nv) { if (tint && ok(tint[id]) && LOOK.tintOk(id, tint[id])) r.cores[k] = [c[0]]; continue; } // roupa nova já vem com as cores dela; a tinta muda só a principal
+      if (ORDEM[k] && c.length > 2) { r.cores[k] = [...ORDEM[k]].map((l) => c["abcd".indexOf(l)] || c[0]); continue; }
       const n = Math.max(1, (ATELIE.SLOTS.includes(q[0]) ? ATELIE.padrao(q[0], q[1]) : ATELIE.zonasDe(q[1])).length || 1), det = !/^(moletom|capuz|tatica|social|bermuda|abada|regata)$/.test(it.kind) && ok(it.d) ? it.d : c[1] || c[0]; // nessas a segunda cor do ateliê é a dobra do tecido
       r.cores[k] = Array.from({ length: Math.min(5, n) }, (_, i) => i === 0 ? c[0] : i === 1 ? det : c[1] || c[0]); }
-    r.cabFan = r.fantasia && (r.chapeu || r.oculos || r.mascara || r.ouvido) ? 0 : 1; // com chapéu, óculos ou fone por cima da fantasia aparece o rosto da pessoa
+    if (e.chest === "jaqueta_marcos") { r.cores["camiseta:lisa"] = ["#7e161c"]; if (!r.ouvido && l.body !== 1) r.ouvido = "f-lapis"; }
+    r.cabFan = /^v-/.test(r.fantasia || "") ? ((I()[e.chest] || 0).soRoupa ? 0 : 1) : r.fantasia && (r.chapeu || r.oculos || r.mascara || r.ouvido || (I()[e.chest] || 0).soRoupa) ? 0 : 1; // com chapéu, óculos ou fone por cima da fantasia aparece o rosto da pessoa
+    if (/^v-/.test(r.fantasia || "") && !r.cabFan) Object.assign(r, DOCHEFE[r.fantasia.slice(2)] || {}); // só a roupa do chefe: rosto da pessoa com a coroa, o óculos ou a máscara dele
+    if (/^v-/.test(r.fantasia || "") && r.cabFan) r.chapeu = r.oculos = r.mascara = r.ouvido = ""; // skin inteira do vilão: a cabeça é a dele, sem peça da pessoa por cima
     return r;
   }
+  /** o que cada chefe usa na cabeça. Moacir e Cláudio não usam nada */
+  const DOCHEFE = { ademir: { chapeu: "h-v-obra", oculos: "o-v-ademir" }, toninho: { oculos: "o-v-toninho" }, momo: { chapeu: "h-v-coroa" }, dono: { mascara: "m-v-onca", chapeu: "", oculos: "" }, maquinista: { chapeu: "h-v-quepe" }, observador: { chapeu: "h-v-capuz" }, capitao: { chapeu: "h-v-boina" }, agente: { oculos: "o-v-agente" }, agente2: { oculos: "o-v-agente" } };
   /** chamado por ATELIE.limpa: só passa peça que existe na conta e tem desenho próprio */
   function limpa(o, r) { if (Array.isArray(o.ac) && window.PECAEST && o.ac.some((k) => /^st_/.test(k) && !Object.hasOwn(I(), k))) PECAEST.falta(); r.ac = Array.isArray(o.ac) ? [...new Set(o.ac)].filter((k) => typeof k === "string" && typeof LOOK !== "undefined" && Object.hasOwn(I(), k) && !PECA[I()[k].slot + ":" + I()[k].kind]).slice(0, 4) : []; r.au = o.au === 1 || o.au === 2 ? o.au : 0; }
   // ---------- o que se leva por cima da roupa: desenho de aderecos.js, preso no osso certo ----------
@@ -60,7 +75,7 @@ window.ROUPEIRO = (() => {
   const v0 = ATELIE.vest, a0 = ATELIE.vestAmigo;
   ATELIE.vest = (p, at) => veste(v0(p, at), ATELIE.AP, p); ATELIE.vestAmigo = (p) => veste(a0(p), p.noVisual, p);
   // ---------- corpo de MEU PERSONAGEM ----------
-  const CORPO = ["rosto", "pele", "olho", "corpo", "alt", "cabelo", "corCabelo", "barba", "corBarba"], DO_LOOK = { skin: ["pele"], eyes: ["olho"], hairStyle: ["cabelo"], hairColor: ["corCabelo", "corBarba"], body: ["corpo", "rosto"] };
+  const CORPO = ["rosto", "pele", "olho", "corpo", "alt", "cabelo", "corCabelo", "barba", "corBarba", "sombra", "corSombra"], DO_LOOK = { skin: ["pele"], eyes: ["olho"], hairStyle: ["cabelo"], hairColor: ["corCabelo", "corBarba"], body: ["corpo", "rosto"] };
   /** põe em r o corpo que a pessoa montou. O que mudou na aparência da conta (look) desde `antes` vale mais: é a criação antiga, ou a conta que chegou. Quem criou o personagem em MEU PERSONAGEM (SAVE.d.eu) tem o corpo sempre como montou */
   function corpo(r, look, antes) { const a = ATELIE.AP, muda = new Set(); if (!SAVE.d.eu) for (const k in DO_LOOK) if (((look || {})[k] | 0) !== ((antes || {})[k] | 0)) DO_LOOK[k].forEach((q) => muda.add(q)); for (const q of CORPO) if (!muda.has(q)) r[q] = a[q]; for (const k of ["corpo", "cabeca"]) if (a.des && a.des[k]) r.des[k] = a.des[k]; return r; }
   let ua = null, un = 0; /** muda quando o personagem muda: entra na chave das figuras guardadas */
@@ -73,7 +88,7 @@ window.ROUPEIRO = (() => {
   const V = "2", guardada = () => { try { return localStorage.getItem(LS); } catch (e) { return null; } };
   /** veste a roupa da conta no corpo de MEU PERSONAGEM */
   function usa() {
-    if (typeof SAVE === "undefined" || !SAVE.d || !SAVE.d.look || !SAVE.d.eq) return false; const g = guardada(), r = converte(SAVE.d.look, SAVE.d.eq, SAVE.d.tint); let antes = null; if (g) try { antes = JSON.parse(g[0] === V ? g.slice(1) : g)[0]; } catch (e) {}
+    if (typeof SAVE === "undefined" || !SAVE.d || !SAVE.d.look || !SAVE.d.eq) return false; if (!SAVE.d.eu && !SAVE.d.created && !ATELIE.guardado().ap) return false; /* ninguém montou personagem ainda: fica o Marcos das cenas */ const g = guardada(), r = converte(SAVE.d.look, SAVE.d.eq, SAVE.d.tint); let antes = null; if (g) try { antes = JSON.parse(g[0] === V ? g.slice(1) : g)[0]; } catch (e) {}
     if (antes) corpo(r, SAVE.d.look, antes); ATELIE.AP = r; ATELIE.usa = true; try { localStorage.setItem(LS, V + marca()); } catch (e) {} return true;
   }
   /** a criação terminou: o que está na tela é o corpo da pessoa, e a conta veste a roupa por cima */
@@ -91,5 +106,5 @@ window.ROUPEIRO = (() => {
     const c = r === 2 ? [1, .7, .18] : [.72, .4, 1], i = (r === 2 ? 1.5 : 1) * (menos() ? 1 : .88 + .12 * Math.sin(t * 2.6)); LZ.push({ x, y: y + 52, z: z - 16, r: r === 2 ? 130 : 105, c, i }, { x, y: y + 60, z: z + 24, r: 70, c, i: i * .45 });
   }
   const menos = () => typeof fxReduced === "function" && fxReduced();
-  return { esquece: (id) => { delete ARTE[id]; }, /** chegou peça nova do estúdio: veste de novo */ refaz: () => { try { if (guardada() === V + marca()) usa(); } catch (e) {} }, converte, limpa, CORPO, meu, vez, usa, fixa, look, confere, arte, pedacos, SOBE, raro, aura };
+  return { abre, esquece: (id) => { delete ARTE[id]; }, /** chegou peça nova do estúdio: veste de novo */ refaz: () => { try { if (guardada() === V + marca()) usa(); } catch (e) {} }, converte, limpa, CORPO, meu, vez, usa, fixa, look, confere, arte, pedacos, SOBE, raro, aura };
 })();

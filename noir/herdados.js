@@ -35,7 +35,7 @@ window.HERDA = (() => {
   function cao(o, s, anim, actT, face, PL, LZ, CO, dt, part) {
     if (!ALT[s]) return; const n = pose(o, s, anim, actT, o.x, o.y, dt), t = fig(s, n) || fig(s, "para"); for (const k of ["para", "late", "pula", "senta"]) fig(s, k); if (!t) return;
     const q = DONO.get(o), x = X(o.x), y = Y(o.y), resp = n === "para" || n === "senta" ? 1 + .012 * Math.sin(q.t * 3.1) : 1, pl = plano(t, x - t.w / 2, y, 17, { vira: face < 0, p: { cor: [1.16, 1.13, 1.1, .02] } }); pl.w[1] *= resp; PL.push(pl);
-    const L = LUZ[s]; if (L) { const hx = x + (face < 0 ? -1 : 1) * t.w * .4, hy = y + t.h * (n === "senta" ? .84 : /corre|late/.test(n) ? .72 : .84); LZ.push({ x: hx, y: hy, z: 30, r: s === "robo" ? 74 : 56, c: L, i: (s === "robo" ? .5 : .38) * (.88 + .12 * Math.sin(q.t * 5)), limpo: 1 }); }
+    if (o.boca && o.boca.length && window.PONTE) { const b = x + (face < 0 ? -1 : 1) * t.w * .44, by = y + t.h * (/corre/.test(n) ? .62 : .7), v = o.boca.some((q) => q.kind === "pow") ? [.5, .38, .12] : [.16, .36, .17]; PONTE.G.linha.push({ x: b, y: by, z: 18, s: 4, c: v, a: 1, dx: 8, dy: 0 }); PONTE.G.linha.push({ x: b, y: by, z: 18.2, s: 1, c: [.62, .7, .5], a: 1, dx: 5, dy: 0 }); } /* o que ele traz na boca */ const L = LUZ[s]; if (L) { const hx = x + (face < 0 ? -1 : 1) * t.w * .4, hy = y + t.h * (n === "senta" ? .84 : /corre|late/.test(n) ? .72 : .84); LZ.push({ x: hx, y: hy, z: 30, r: s === "robo" ? 74 : 56, c: L, i: (s === "robo" ? .5 : .38) * (.88 + .12 * Math.sin(q.t * 5)), limpo: 1 }); }
     if (anim === "run" && y < 3 && R() < dt * 9) part.push({ x: x - (face < 0 ? -1 : 1) * 26, y: 2, z: 16, s: rnd(1.2, 2.2), c: [.3, .28, .27], a: .35, vx: rnd(-14, 14), vy: rnd(8, 22), vida: .5, cres: 5, luz: 1 });
   }
 

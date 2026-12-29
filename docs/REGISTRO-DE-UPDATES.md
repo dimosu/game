@@ -25,6 +25,40 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
+- Quem: amigo (Diego / dimosu); conferido e publicado pelo dono (thread "Publicar o novo update do Dimo")
+- Status: ABERTO (PR #174, que traz o PR #172 inteiro), pedido do dono
+- O que mudou, do jeito que o jogador percebe:
+  1. **Cenas:** as cutscenes da história foram refeitas no motor do jogo (2.5D em pixel art), com boca animada pela fala, vozes sintéticas, câmera e continuidade. Falas, plantio e motivo de cada vilão foram revistos.
+  2. **Chefes:** cada um tem três conjuntos de golpes, trocados conforme a vida, e luta sem horda em volta. O Observador usa câmeras e drones que chamam a horda. Toninho e o agente 000 têm história nova. O clima de cada fase é fixo, e há a missão da Jurema.
+  3. **Briga de Vilão:** minigame de luta 1x1 no menu, com dez vilões e o personagem do jogador, escudo, três rounds e segunda fase. A história libera os lutadores.
+  4. **Vestiário:** dois espaços novos, POR CIMA e POR FORA, só para peça aberta; cortes, barbas e corte do Jaca novos; vento em roupa larga e cabelo longo.
+  5. **Seringa de adrenalina:** se injeta sozinha no golpe que ia derrubar.
+  6. **Posto da van sem fim:** a balconista aparece no mapa, animada, fumando ao lado do caixa. Entrou infectado na loja, ela pega a 12, atira, bombeia e recarrega; o que ela mata não dá dinheiro ao jogador. A loja foi repintada numa tela só, com produtos na prateleira e luz volumétrica.
+  7. **Posto da história:** a balconista também está na conveniência do capítulo do posto e ajuda a limpar a loja. O balcão é novo nos dois modos. O tiro dela não machucava ninguém, porque o campo `casa` dela era lido como "dentro de outra casa"; agora se chama `lar`.
+  8. **Cercas ao ar livre:** saiu o buraco escuro atrás das tábuas. Fica só a cerca, com a rua aparecendo entre elas, e os infectados chegam andando por trás. Vale para as ruas, a mata e o Corcovado; dentro de casa o buraco na parede continua.
+  9. **Pneu em chamas na van:** o fogo ilumina a lataria e o asfalto e oscila. Só queima pneu que ainda tem borracha: furado ou no aro, não pega fogo.
+  10. **Duas miras:** com uma arma em cada mão (coldre duplo ou Dobradinha), segurar o botão direito do mouse deixa a segunda arma no alvo clicado, e a primeira segue o cursor: dá para atirar para os dois lados. Se o alvo cai, a arma passa para o próximo zumbi daquele lado. Soltou o botão, as duas voltam ao cursor. Toque curto no botão direito continua sendo o golpe, e sem par de armas nada muda. Só no mouse: celular e controle seguem iguais. Fica em noir/duas-miras.js.
+- Arquivos principais: noir/cine/ (cenas), noir/luta.js, noir/rinha*.js, noir/adrenalina.js, noir/arena.js, noir/porte.js, noir/portao.js, noir/duda.js, noir/cabelo.js, noir/gotica.js, noir/paredevan.js, noir/viagem.js; tools/patches/v30.40-camadas.js; noir/docs/ (roteiro, personagens e regras de cutscene: ler antes de mexer em cena)
+- SQL: nenhum
+- Versão: QZ_VERSION 30.40, CACHE qz-v30.40 (a 30.39 era o PR #168, ainda aberto: quando entrar, vira 30.41 ou mais)
+- Ajustes antes de publicar: 1) arte e som das cenas novas (noir/cine/arte e som, uns 100 MB) saíram do download automático e descem junto com a história, no botão BAIXAR: base 105 MB (era 84 na v30.38; ia a 204) e história 241 MB. 2) As peças da van, do trem e do túnel entravam na memória do celular ao abrir o jogo; no celular agora só entram na primeira etapa: 181 para 113 MB de imagem na partida, igual à v30.38 (111). 3) Sem internet as cenas novas não abriam (os programas delas não iam para o aparelho): corrigido em tools/noir/offline.js e noir/offline-sw.js, com checagem nova em tools/qa/offline.js.
+- Conferido: campanha inteira por robô, cenas, multi.js (só falhas já conhecidas e o limite visual do balanço da roupa, 1,85 para teto de 1,6), Briga de Vilão e van no PC e no celular simulado. Prints em production/qa/evidence/cenas-novas-v30.40/
+- Pendências / cuidados:
+  - **O repositório está em uns 1.023 MB, e o GitHub Pages aceita sites de até 1 GB:** antes de pôr mais arte ou som, tirar arquivo sem uso.
+  - As roupas e skins dos vilões são liberadas no próprio aparelho, quando a pessoa zera a campanha. O servidor não conhece essas peças: o dono precisa decidir se elas entram no catálogo da conta.
+  - Testado só em navegador no computador, com as telas 1280x720, 2560x1080 e 844x390. **Não testado:** celular de verdade, som de ouvido, e duas pessoas online em aparelhos diferentes.
+  - Os efeitos da Briga de Vilão usam o Super Pixel Effects Gigapack, de Will Tice / unTied Games (crédito obrigatório). O pacote original não pode entrar neste repositório.
+
+### 2026-12-29 — regra: consultar as skills antes de construir (sem versão de jogo)
+- Quem: dono (thread "Montar pacote de skills para Dimo")
+- Status: NO AR (PR #173, 29/12), pedido do dono
+- O que mudou: **nada no jogo.** Todo Claude que abrir este repositório passa a carregar uma regra com a tabela de áreas (física, desempenho, personagem, skins, lore, bugs, mapas, som, menus) e a skill de cada uma: abrir a skill antes de construir e dizer no fim quais usou. Entra também a skill `lore-e-personagens`, escrita por nós, porque não havia nenhuma de história.
+- Arquivos principais: .claude/rules/quebrada-z-game-dev-skills.md; .claude/skills/lore-e-personagens/; docs/CONTEXTO-QUEBRADA-Z.md
+- SQL: nenhum
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main)
+- Pendências / cuidados: as nossas regras (registro, contexto, noir/CONTINUACAO.md) valem acima das skills. Skill nova no repositório = linha nova na tabela. jolt-physics, effekseer-vfx e vfx-review já estão na tabela e entram com a física nova (branch claude/project-thread-k9ndj4). O pacote para instalar fora do repositório (Quebrada-Z Game Dev Skills) usa o mesmo nome de arquivo e não sobrescreve esta regra.
+
 ### 2026-12-28 — música na página de apresentação, quebradaz.github.io (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir"), que mandou a faixa e disse que tem autorização
 - Status: NO AR (PR #171, 28/12), pedido do dono

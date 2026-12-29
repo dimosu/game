@@ -33,7 +33,7 @@ window.CHEFEON = (() => {
     if (Array.isArray(v)) { const r = v.map((x) => copia(x, n - 1)); return r.some((x) => x === undefined) ? undefined : r; } if (Object.getPrototypeOf(v) !== Object.prototype) return undefined; const r = {}; for (const k in v) { const x = copia(v[k], n - 1); if (x !== undefined) r[k] = x; } return r; }
   function pega(o, fora) { const r = {}; for (const k in o) { if (k[0] === "_" || fora.has(k)) continue; const v = copia(o[k], 2); if (v !== undefined) r[k] = v; } return r; }
   const N = (...l) => new Set(l), F_V = N("z", "d", "bat", "pn", "alvo"), F_AG = N("z", "at", "fila"), F_AT = N("pos", "dono", "perks", "ator", "alt"), F_ME = N("z", "solta", "fila", "ate", "quem", "ws"), F_G = N("dono", "feriu", "b", "f", "pp", "cd", "bz", "aoCair", "acerta", "guia", "de");
-  const F_X = N(), CORPO = ["agach", "alto", "figT", "inc", "mira", "brilho", "lerdo", "vil", "nome", "sc", "emerge", "bs", "phase"], corpo = (z) => { const r = { i: z.nid }; for (const k of CORPO) if (z[k] !== undefined) r[k] = copia(z[k], 2); if (z.ex) r.ex = pega(z.ex, F_X); return r; };
+  const F_X = N(), CORPO = ["agach", "alto", "figT", "inc", "mira", "brilho", "lerdo", "afunda", "vil", "nome", "sc", "emerge", "bs", "phase"], corpo = (z) => { const r = { i: z.nid }; for (const k of CORPO) if (z[k] !== undefined) r[k] = copia(z[k], 2); if (z.ex) r.ex = pega(z.ex, F_X); return r; };
   // o que voa em linha reta ou em arco vai inteiro uma vez só; depois basta o número
   let ditos = new Map(); const voa = (l, solto) => l.map((o) => { const n = ditos.get(o.i) || 0; ditos.set(o.i, n + 1); return n > 1 && solto(o) ? o.i : pega(o, F_G); });
   function estado() {
@@ -85,9 +85,9 @@ window.CHEFEON = (() => {
   function rede(m, quem) {
     const k = m[1]; if (!S.player || !window.PONTE || !PONTE.on) return;
     if (k === "e") { if (guest()) poe(m[2]); return; }
-    if (k === "x") { if (guest() && m[2] === ONL.st.me) puxado += m[3]; return; } if (k === "cego") { if (m[2] === ONL.st.me) ESTILO.cega(1.9); return; }
+    if (k === "x") { if (guest() && m[2] === ONL.st.me) puxado += m[3]; return; } if (k === "cego") { if (m[2] === ONL.st.me) ESTILO.cega(1.9); return; } if (k === "adr") { ADRENA.liga(clamp(+m[2] || 0, 0, 9)); return; }
     if (!host()) return; const p = (S.bots || []).find((b) => b.slot === quem);
     if (k === "cam") LENTE.tomou(m[2] | 0, clamp(+m[3] || 0, 0, 3), Math.sign(m[4]) || 1); else if (k === "usa") { if (m[2] === "maleta") AGENTE.pegou(m[3] | 0); else if (m[2] === "mecha" && p) MECHA.usa({ i: m[3] | 0 }, "edge", p); }
   }
-  return { guest, host, roda, manda, alvo, eu, com, meu, desvia, chuta, explode, passo, rede, estado };
+  return { ligado, guest, host, roda, manda, alvo, eu, com, meu, desvia, chuta, explode, passo, rede, estado };
 })();

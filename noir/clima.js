@@ -21,8 +21,8 @@ window.CLIMA = (() => {
   function agora() { if (window.ETAPA && ETAPA.on) return ETAPA.seco ? ["clear", 0] : ["rain", 1]; const s = FX(); return s && T[s.wx] ? [s.wx, s.k] : ["clear", 0]; }
   /** o ar da rua com o clima por cima. Dentro de casa quase não muda */
   function ar(a, fora, dt) {
-    C.dentro = mix(C.dentro, fora ? 0 : 1, dt ? 1 - Math.exp(-dt * 3) : 0); const [w, f] = agora(), q = T[w].ar, k = f * (1 - .8 * C.dentro), m = (v) => v == null ? 1 : mix(1, v, k), t = q.tinge || [1, 1, 1], cl = m(q.claro);
-    return { ceu: a.ceu, chao: a.chao, cor: a.cor.map((v, i) => v * m(t[i]) * cl), z0: a.z0 * m(q.z0), z1: a.z1 * m(q.z1), k: a.k * m(q.k), d: a.d * m(q.d), exp: a.exp * m(q.exp), tom: a.tom, sol: m(q.sol) };
+    const at = window.ARENA && ARENA.tom(); C.dentro = mix(C.dentro, fora ? 0 : 1, dt ? 1 - Math.exp(-dt * 3) : 0); const [w, f] = agora(), q = T[w].ar, k = f * (1 - .8 * C.dentro), m = (v) => v == null ? 1 : mix(1, v, k), t = q.tinge || [1, 1, 1], cl = m(q.claro);
+    return { ceu: a.ceu, chao: a.chao, cor: a.cor.map((v, i) => v * m(t[i]) * cl * (at ? at[i] : 1)), z0: a.z0 * m(q.z0), z1: a.z1 * m(q.z1), k: a.k * m(q.k), d: a.d * m(q.d), exp: a.exp * m(q.exp), tom: a.tom, sol: m(q.sol) };
   }
   const solta = (q, cx, hw, novo) => { q.x = cx + (R() * 2 - 1) * hw; q.y = novo ? R() * 330 : 330 + R() * 40; q.z = -64 + R() * 220; q.g = R() * 6.28; q.r = R(); q.c = FOLHA[R() * FOLHA.length | 0]; return q; };
   /** PQ recebe as partículas do quadro; part, os respingos. livre(x, y, z) diz se ali é céu aberto */

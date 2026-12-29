@@ -13,7 +13,7 @@ window.CHECK = (() => {
   const mapaOk = () => !etapa() && !avulsa() && !S.lab && !S.attract && window.HIST && HIST.camp() && !!HIST.h;
   const sala = () => { const m = M(), x = S.player.x, r = m.rooms.find((q) => x >= q.x0 + 26 && x < q.x1 - 26); return r ? m.rooms.indexOf(r) : -1; };
   const nome = (i) => { try { return PONTE.F.DEF[M().id].salas[i].nome || ""; } catch (e) { return ""; } };
-  const ETN = { posto: "O POSTO", metro: "O METRÔ", trem: "O TREM", tunel: "O TÚNEL", prologo: "A FESTA", van: "A AVENIDA" };
+  const ETN = { jurema: "A SAÍDA DA JUREMA", posto: "O POSTO", metro: "O METRÔ", trem: "O TREM", tunel: "O TÚNEL", prologo: "A FESTA", van: "A AVENIDA" };
 
   // ---------- telas ----------
   const st = document.createElement("style"); st.textContent = `
@@ -55,8 +55,8 @@ body.ckCaiu #hiRadio,body.ckCaiu #wt,body.ckCaiu #wt *{visibility:hidden!importa
   }
   setInterval(() => { try { passo(); } catch (e) { console.error("checkpoint", e); } }, 200);
   /** a etapa acabou de abrir: ela inteira é um ambiente */
-  function abriu(id, mapa, cena, fim) { et = { id, mapa, c: cena, fim }; if (refaz || avulsa()) return; marca = "0|"; dono = null; const m = c && c.cap || null; c = { etapa: id, cap: CAP[id] || m, nome: ETN[id] || "" }; grava(); }
-  const CAP = { van: "cristo", posto: "cristo", metro: "lapa", trem: "lapa", tunel: "lapa" };
+  function abriu(id, mapa, cena, fim) { if (ETAPA.curta) id = "jurema"; et = { id, mapa, c: cena, fim }; if (refaz || avulsa()) return; marca = "0|"; dono = null; const m = c && c.cap || null; c = { etapa: id, cap: CAP[id] || m, nome: ETN[id] || "" }; grava(); }
+  const CAP = { jurema: "quadra", van: "cristo", posto: "cristo", metro: "lapa", trem: "lapa", tunel: "lapa" };
   const limpaEtapa = () => { try { if (etapa()) { ETAPA.fim = null; ETAPA.sai(); } } catch (e) { console.error(e); } };
 
   // ---------- voltar ----------

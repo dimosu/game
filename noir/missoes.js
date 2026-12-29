@@ -6,8 +6,8 @@ window.MISSOES = (() => {
   const BATTLE = [
     { k: "adega", m: "adega", n: "ADEMIR DA MAQUITA", f: [["DUDA", "É o seu Ademir. Ele ainda acha que tem serviço pra terminar."], ["MARCOS", "Então a gente limpa a rua primeiro. Depois a gente fala com ele."], ["DUDA", "Ele não vai ouvir, Marcos."]] },
     { k: "lava", m: "lava", n: "MOACIR DESMANCHE", f: [["JUNINHO", "O Moacir tá usando os meus pneus de arma. Os MEUS pneus."], ["MARCOS", "Ele se protege com sucata. Tem que quebrar a proteção antes."], ["JUNINHO", "Quebra tudo. Só não encosta no Opala."]] },
-    { k: "quadra", m: "quadra", n: "TONINHO RECIBO", f: [["DUDA", "O Toninho cobra até de morto. Trouxe a turma inteira que devia pra ele."], ["MARCOS", "Hoje ele recebe. Fica atrás do gol e não para de atirar."]] },
-    { k: "obs", m: "laje", n: "O OBSERVADOR", f: [["DUDA", "Os olhos dele estão costurados. Ele só enxerga pela câmera."], ["MARCOS", "Que câmera?"], ["DUDA", "Todas. Ele espalhou câmera pela laje inteira. Quebra uma por uma e ele fica só com a da mão."]] },
+    { k: "quadra", m: "quadra", n: "TONINHO RECIBO", f: [["DUDA", "O Toninho ainda tá chamando a lista. Trouxe a fila inteira."], ["MARCOS", "Hoje essa fila acaba. Fica atrás do gol e não para de atirar."]] },
+    { k: "obs", m: "laje", n: "O OBSERVADOR", f: [["DUDA", "O olho dele é da Operação. Enxerga no escuro."], ["MARCOS", "E de costas?"], ["DUDA", "De costas ele usa as câmeras. Tem na laje inteira. Quebra uma por uma e ele só vê o que tá na frente."]] },
     { k: "cap", m: "cristo", n: "CAPITÃO BRITO", f: [["LUANA", "Ele trancou a subida inteira. Fuzil, escudo e farda."], ["MARCOS", "Ninguém fica parado na linha dele. Cada um por um lado."], ["LUANA", "E quem cair, a gente levanta. Ninguém fica no Cristo."]] },
     { k: "copa", m: "copa", n: "O AFOGADO", f: [["DUDA", "Quando a maré sobe ele fica forte. Olha a água no pé."], ["MARCOS", "Maré baixa a gente bate. Maré alta a gente corre."]] },
     { k: "lapa", m: "lapa", n: "REI MOMO", f: [["JUNINHO", "São sete antenas mandando naquela armadura. Sete."], ["MARCOS", "Enquanto tiver uma de pé, bala nele é desperdício?"], ["JUNINHO", "É confete. Derruba as antenas, aí sim ele cai."]] },
@@ -18,7 +18,7 @@ window.MISSOES = (() => {
     adega: { o: "def-radio", n: "TRANSMISSÃO DO RÁDIO", f: [["JUNINHO", "O chamado tem que ir inteiro. Se o rádio parar no meio, volta do zero."], ["MARCOS", "Quanto tempo?"], ["JUNINHO", "O tempo de você descobrir quantos deles escutaram também."]] },
     lava: { o: "def-gerador", n: "CARGA DA BATERIA DA VAN", f: [["JUNINHO", "O gerador carrega a bateria da van. Só que ele faz barulho."], ["MARCOS", "Muito barulho?"], ["JUNINHO", "Do tipo que acorda o bairro. Fica perto dele."]] },
     quadra: { o: "def-gerador", n: "LUZ DA QUADRA", f: [["DUDA", "Tem gente escondida no vestiário. Só sai se a luz da quadra acender."], ["MARCOS", "Então a gente segura o gerador até acender."]] },
-    laje: { o: "def-servidor", n: "CÓPIA DAS CÂMERAS", f: [["LUANA", "Tudo que ele filmou tá nesse servidor. Preciso copiar antes que apague."], ["MARCOS", "Copia. Aqui em cima não passa ninguém."]] },
+    laje: { o: "def-servidor", n: "CÓPIA DAS CÂMERAS", f: [["LUANA", "Tudo que ele viu tá nesse servidor. Preciso copiar antes que apague."], ["MARCOS", "Copia. Aqui em cima não passa ninguém."]] },
     cristo: { o: "def-servidor", n: "PROGRAMA DA ANTENA", f: [["JUNINHO", "O programa é do governo. Anda na velocidade do governo."], ["MARCOS", "Eu seguro. Só não deixa travar."], ["JUNINHO", "Se eles baterem na máquina, trava. Aí você conserta e eu choro."]] },
     copa: { o: "def-bomba", n: "BOMBA DE ÁGUA LIMPA", f: [["DUDA", "Essa bomba enche a caixa de trezentas pessoas."], ["MARCOS", "Então ela não para."], ["DUDA", "Não para, Marcos. Nem se a gente parar."]] },
     lapa: { o: "def-vacina", n: "SEPARAÇÃO DA AMOSTRA", f: [["DUDA", "É a amostra do helicóptero. A centrífuga precisa girar sem parar."], ["MARCOS", "E se quebrar?"], ["DUDA", "Não tem outra."]] } };
@@ -26,7 +26,7 @@ window.MISSOES = (() => {
   const VAN = [["JUNINHO", "Eu dirijo. Vocês atiram. Ninguém pergunta quanto falta."], ["DUDA", "Falta pra onde?"], ["JUNINHO", "É isso. Não tem onde. A gente roda enquanto ela rodar."], ["MARCOS", "E quando ela parar?"], ["JUNINHO", "Aí você pergunta quanto falta."]];
   let q = null, A = null; // q: missão escolhida; A: missão em andamento
   const net = () => typeof ONL !== "undefined" && ONL.live(), anf = () => !net() || ONL.isHost(), recs = () => { try { return JSON.parse(localStorage.getItem("noirRecordes") || "{}"); } catch (e) { return {}; } }, rec = (k, v) => { const r = recs(); if (!(r[k] >= v)) { r[k] = v; try { localStorage.setItem("noirRecordes", JSON.stringify(r)); } catch (e) {} return 1; } return 0; };
-  const mapa = (id) => MAPS.findIndex((m) => m.id === id), limpa = (o) => o && /^(horda|battle|defesa)$/.test(o.k) ? { k: o.k, i: o.i | 0, m: String(o.m || "").slice(0, 12) } : null;
+  const mapa = (id) => MAPS.findIndex((m) => m.id === id), limpa = (o) => o && /^(horda|battle|defesa|luta)$/.test(o.k) ? { k: o.k, i: o.i | 0, m: String(o.m || "").slice(0, 12) } : null;
   /** começa sozinho ou com parceiros de bordo */
   function inicia(o, bots = 0) {
     if (window.PONTE && PONTE.falta(() => inicia(o, bots))) return;
@@ -35,7 +35,7 @@ window.MISSOES = (() => {
   }
   /** chamado pelo começo da partida, depois das regras da história */
   function comeca() {
-    A = null; if (!q || M().id !== q.m || window.ETAPA && ETAPA.on) return; A = { ...q, t: 0, p: 0, hp: 1000, fala: 0, run: S.runId }; const p = S.player;
+    A = null; if (!q || M().id !== q.m || window.ETAPA && ETAPA.on) return; A = { ...q, t: 0, p: 0, hp: 1000, fala: 0, run: S.runId }; const p = S.player; if (A.k === "luta") { A = null; RINHA.abre({ rede: 1 }); return; }
     if (A.k === "battle") { A.b = BATTLE[A.i]; S.round = 9; for (const a of S.players && S.players.length ? S.players : [p]) a.cash = Math.max(a.cash || 0, 9000); try { giveWeapon("m4", "white"); } catch (e) {} }
     if (A.k === "defesa") { A.d = DEFESA[A.m]; const r = M().rooms.find((s) => p.x >= s.x0 && p.x < s.x1) || M().rooms[0]; const m = M(), L = (k, a = 0) => (m[k] || []).map((b) => (b && b.x != null ? b.x : b) + a), oc = [...L("buys"), ...L("perks"), ...L("openings", 14), ...L("stallSpots", 40), ...L("dynp"), ...L("doors"), m.mesa && (m.mesa.x != null ? m.mesa.x : m.mesa), m.box && m.box.x + 14, S.box && S.box.x].filter((x) => x > 0); /* nada cobre a máquina e ela não cobre porta nem banca */ let x = p.x + 60, d = -1; for (let i = r.x0 + 70; i < r.x1 - 70; i += 7) { const l = Math.min(95, ...oc.map((a) => Math.abs(a - i))) - Math.abs(i - (r.x0 + r.x1) / 2) * .12; if (l > d) { d = l; x = i; } } A.x = x; A.alvo = { x, y: p.y, gy: p.y, onGround: true, plat: null, dead: false, down: 0, gen: 1, mz: 1, vx: 0, vy: 0 }; p.cash = Math.max(p.cash || 0, 2500); }
   }
@@ -76,8 +76,8 @@ window.MISSOES = (() => {
   let sala = "";
   /** Hordas, Battle e Defense abrem no mapa já vencido na campanha, a mesma regra do infinito. A van é livre */
   const livre = (m) => { try { return HIST.infOk(MAPS.find((x) => x.id === m)); } catch (e) { return false; } }, nomeSala = (v, m) => (doMapa(m, 1).find((x) => x[0] === v) || [])[1] || "";
-  const doMapa = (m, tudo) => { const l = []; if (!tudo && !livre(m)) return l; BATTLE.forEach((b, i) => { if (b.m === m) l.push(["battle:" + i, "BATTLE: " + b.n]); }); if (DEFESA[m]) l.push(["defesa:0", "DEFENSE: " + DEFESA[m].n]); l.push(["horda:0", "HORDAS"]); return l; };
+  const doMapa = (m, tudo) => { const l = []; if (!tudo && !livre(m)) return [["luta:0", "BRIGA DE VILÃO"]]; BATTLE.forEach((b, i) => { if (b.m === m) l.push(["battle:" + i, "BATTLE: " + b.n]); }); if (DEFESA[m]) l.push(["defesa:0", "DEFENSE: " + DEFESA[m].n]); l.push(["horda:0", "HORDAS"]); l.push(["luta:0", "BRIGA DE VILÃO"]); return l; };
   function vaiNaSala(d) { const p = sala.split(":"); if (!p[0] || !doMapa(d.map).some((x) => x[0] === sala)) return; d.qz = { k: p[0], i: +p[1], m: d.map }; d.hm = "inf"; }
-  function salaHtml(m) { if (!livre(m)) { sala = ""; return ""; } if (sala && !doMapa(m).some((x) => x[0] === sala)) sala = ""; return '<div class="lbRow"><span class="mzK">MISSÃO</span><div class="lbChips hiSM">' + [["", "NENHUMA"], ...doMapa(m)].map((x) => '<button class="lbChip' + (sala === x[0] ? " sel" : "") + '" data-qz="' + x[0] + '">' + x[1] + "</button>").join("") + "</div></div>"; }
+  function salaHtml(m) { if (sala && !doMapa(m).some((x) => x[0] === sala)) sala = ""; return '<div class="lbRow"><span class="mzK">MISSÃO</span><div class="lbChips hiSM">' + [["", "NENHUMA"], ...doMapa(m)].map((x) => '<button class="lbChip' + (sala === x[0] ? " sel" : "") + '" data-qz="' + x[0] + '">' + x[1] + "</button>").join("") + "</div></div>"; }
   return { livre, nomeSala, vaiNaSala, salaHtml, get sala() { return sala; }, set sala(v) { sala = v; }, vanTela: (km, ab) => window.QZMENU && QZMENU.fimVan(vanFim(km, ab)), BATTLE, DEFESA, NM, VAN, HORDA, inicia, comeca, passo, nivel, tipo, alvo, hit, perto, info, usa, html, desenha, acabou, resumo, vanFim, recs, rede, limpa, escolhe(o) { q = o ? { ...o } : null; if (q && q.k === "battle") q.m = BATTLE[q.i].m; }, larga() { q = A = null; }, get q() { return q; }, get A() { return A && A.run === S.runId ? A : null; }, get van() { return q && q.k === "van"; } };
 })();

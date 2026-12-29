@@ -25,10 +25,10 @@ window.PROVADOR = (() => {
   // ---------- criação: a primeira vez de quem chega ----------
   const mulher = (p) => /^mulher/.test(p.corpo), CRIA = [["quem", "Quem é você"], ...ABAS, ["roupa", "Roupa"]], abasDe = () => CR ? CRIA.filter((q) => q[0] !== "barba" || !mulher(A.AP)) : ABAS;
   /** os dois começos. Tudo neles pode ser mudado depois */
-  const COMECO = { marcos: { corpo: "normal", rosto: "medio", cabelo: "c-fade", barba: "", pele: "#b87446", corCabelo: "#17120f", corBarba: "#17120f", olho: "#2e1a10", alt: "medio" }, duda: { corpo: "mulher", rosto: "moca", cabelo: "c-rabo-alto", barba: "", pele: "#b87446", corCabelo: "#17120f", corBarba: "#17120f", olho: "#2e1a10", alt: "medio" } };
+  const COMECO = { marcos: A.MARCOS, duda: { corpo: "mulher", rosto: "moca", cabelo: "c-rabo-alto", barba: "", pele: "#b87446", corCabelo: "#17120f", corBarba: "#17120f", olho: "#2e1a10", alt: "medio" } };
   /** visto com a roupa escolhida para começar */
   const comRoupa = (p, r) => { const c = ROUPEIRO.converte(ROUPEIRO.look(p), LOOK.roupa(r || CR.roupa), {}); for (const k of ROUPEIRO.CORPO) c[k] = p[k]; c.des = p.des; return A.limpa(c); };
-  function escolheQuem(k) { if (k === CR.quem) return; CR.ap[CR.quem] = A.AP; CR.quem = k; poeAP(CR.ap[k] || A.limpa({ ...A.AP, ...COMECO[k], des: {} })); }
+  function escolheQuem(k) { if (k === CR.quem) return; CR.ap[CR.quem] = A.AP; CR.quem = k; if (/^(marcos|casual)$/.test(CR.roupa)) CR.roupa = k === "marcos" ? "marcos" : "casual"; poeAP(CR.ap[k] || A.limpa({ ...A.AP, ...COMECO[k], des: {} })); }
   function busto(p) { const c = document.createElement("canvas"); c.width = 384; c.height = 336; c.className = "bu"; A.previa(c, p, .3, [12, 0, 96, 84], 0, "para"); return c; }
   function abaCriar(p) {
     if (aba === "quem") { gr.classList.add("dois"); for (const [k, n, t] of [["marcos", "MARCOS", "Ele segura a adega. A Duda vai com você."], ["duda", "DUDA", "Ela segura a adega. O Marcos vai com você."]]) { const b = bt("", () => { escolheQuem(k); pinta(1); }, CR.quem === k, "it"), e = document.createElement("b"); e.textContent = n; b.append(busto(comRoupa(k === CR.quem ? p : CR.ap[k] || { ...p, ...COMECO[k], des: {} })), e, document.createTextNode(t)); gr.append(b); } cs.append(nota("É você na história, nos minigames e no online. Rosto, corpo e cabelo dá para mudar depois em MEU PERSONAGEM.")); }
@@ -57,8 +57,11 @@ window.PROVADOR = (() => {
     if (aba === "rosto") { A.ROSTOS.forEach(([k, n]) => { const b = bt("", () => { muda("rosto", k); pinta(1); }, p.rosto === k, "it"); b.append(mini("rosto", k), document.createTextNode(n)); gr.append(b); }); cor1("Pele", A.PELES, "pele"); cor1("Olhos", A.OLHOS, "olho"); }
     else if (aba === "corpo") { for (const k in A.CORPO) { if (CR && /^mulher/.test(k) !== mulher(p)) continue; const b = bt("", () => { muda("corpo", k); pinta(1); }, p.corpo === k, "it"); b.append(mini("corpo", k), document.createTextNode(A.CORPO[k][0])); gr.append(b); } cor1("Pele", A.PELES, "pele"); opc("Altura", A.ALT, "alt"); }
     else {
-      for (const k in A.N[aba]) { const b = bt("", () => { muda(aba, k); pinta(1); }, p[aba] === k, "it"); b.append(mini(aba, k), document.createTextNode(A.N[aba][k])); gr.append(b); }
-      if (p[aba]) aba === "cabelo" ? cor1("Cabelo", A.PELOS, "corCabelo") : cor1("Barba", A.PELOS, "corBarba");
+      for (const k in A.N[aba]) { if (/^v-/.test(k) && !(window.RINHA && RINHA.zerou)) continue; const b = bt("", () => { muda(aba, k); pinta(1); }, p[aba] === k, "it"); b.append(mini(aba, k), document.createTextNode(A.N[aba][k])); gr.append(b); }
+      if (p[aba] && p[aba] !== "b-raspada") aba === "cabelo" ? cor1("Cabelo", A.PELOS, "corCabelo") : cor1("Barba", A.PELOS, "corBarba");
+      if (aba === "barba") cs.append(dv("cl", em("Fundo"), bt("Pele limpa", () => { muda("sombra", 0); pinta(1); }, !p.sombra, "or"), bt("Barba raspada", () => { muda("sombra", 1); pinta(1); }, !!p.sombra, "or")));
+      if (aba === "barba" && (p.sombra || p.barba === "b-raspada")) { const d = cores("Raspada", [...A.PELOS.slice(0, 6), "#3a3a3e", "#5a5a60", "#8a8a90"], A.corSombra(p), (v, vivo) => { muda("corSombra", v); if (!vivo) pinta(1); }); d.children[0].after(bt("Automática", () => { muda("corSombra", ""); pinta(1); }, !p.corSombra, "or")); cs.append(d); }
+      if (aba === "cabelo" && A.cor2(p.cabelo)) cs.append(cores("Luzes", [...A.PELOS, "#d8a832", "#8e2a3c"], (p.cores[p.cabelo] || [])[1] || A.cor2(p.cabelo), (v, vivo) => { p.cores[p.cabelo] = [null, v]; poeAP(p); if (!vivo) pinta(1); }));
     }
     { const b = bt(aba === "corpo" ? "Desenhar na pele" : "Desenhar na cabeça", () => abreOf(A.chaveDe(p, aba)), null, "pin"); cs.prepend(dv("cl", b)); }
     gr.scrollTop = sc; if (mantem && fi >= 0) { const q = [...el.querySelectorAll("button,input")][fi]; if (q) q.focus({ preventScroll: true }); }

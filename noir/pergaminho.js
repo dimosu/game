@@ -22,7 +22,7 @@ body.noir #etObj{margin-left:44px}body.noArsenal #qzPer{display:none!important}b
   for (const t of ["pointerdown", "mousedown", "touchstart"]) $("perRolo").addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   /** lugar, número da fase e quanto dela já foi (0 a 1) */
   function onde() {
-    const et = window.ETAPA && ETAPA.on; if (et) { const id = ETAPA.id || ETAPA.nome || "van", v = ETAPA.progresso ? ETAPA.progresso() : null; return { id, pr: v == null ? null : v, tx: "" }; }
+    const et = window.ETAPA && ETAPA.on; if (et) { const id = ETAPA.curta ? "lava" : ETAPA.id || ETAPA.nome || "van", v = ETAPA.progresso ? ETAPA.progresso() : null; return { id, pr: v == null ? null : v, tx: "" }; }
     const camp = window.HIST && HIST.camp(), viv = S.zs.filter((z) => z.state !== "dead" && !z.vil).length, paz = S.buyPhase.active || S.inter > 0, u = paz ? (S.spawned > 0 ? 1 : 0) : Math.max(0, Math.min(1, (S.spawned - viv) / Math.max(1, S.toSpawn))); return { id: M().id, pr: camp ? Math.max(0, Math.min(1, (S.round - 1 + u) / 15)) : u, tx: camp ? "ONDA " + S.round + " DE 15" : "HORDA " + S.round, inf: !camp };
   }
   function pinta() {

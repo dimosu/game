@@ -7,13 +7,13 @@
 "use strict";
 window.HUMANO = (() => {
   const MEDO = {
-    adega: [["DUDA", "Tua respiração tá alta. Tu tá bem?"], ["MARCOS", "Tô de boa."]],
+    adega: [["DUDA", "Sua respiração tá alta. Você tá bem?"], ["MARCOS", "Tô de boa."]],
     lava: [["JUNINHO", "Marcão? Fala alguma coisa!"], ["MARCOS", "Alguma coisa."]],
     quadra: [["LUANA", "Isso é sangue teu?"], ["MARCOS", "É tinta."]],
     laje: [["DONA NENÉM", "Marquinho, tu tá mancando."], ["MARCOS", "É o sapato, Dona Neném."]],
-    cristo: [["DUDA", "De zero a dez, quanto tu aguenta?"], ["MARCOS", "Onze."], ["DUDA", "Mentira."], ["MARCOS", "Dez."]],
+    cristo: [["DUDA", "De zero a dez, quanto você aguenta?"], ["MARCOS", "Onze."], ["DUDA", "Mentira."], ["MARCOS", "Dez."]],
     copa: [["JUNINHO", "Tu tá tremendo?"], ["MARCOS", "É o vento."]],
-    lapa: [["DUDA", "Se tu tiver com medo, tu fala."], ["MARCOS", "Se eu tiver, eu falo."]] };
+    lapa: [["DUDA", "Se você tiver com medo, você fala."], ["MARCOS", "Se eu tiver, eu falo."]] };
   const cl = (v, a, b) => v < a ? a : v > b ? b : v, sen = Math.sin; let run = null, disse = {}, medo = 0, bate = 0, quieto = 0, pior = 1, x0 = 0, n0 = 0, a0 = 0, pos = 0; const fila = [];
   const vale = () => S.player && S.mode === "play" && !S.attract && window.HIST && HIST.camp() && !(window.ETAPA && ETAPA.on);
   function passo(dt) {
