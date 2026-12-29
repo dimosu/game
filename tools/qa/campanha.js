@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const V = process.argv.slice(2), OUT = V.find((a) => !a.startsWith('--')) || 'out', CEL = V.includes('--celular'), op = (k) => (V.find((a) => a.startsWith('--' + k + '=')) || '').split('=')[1];
 const IDS = ['adega', 'lava', 'quadra', 'laje', 'cristo', 'copa', 'lapa'], SO = (op('so') || IDS.join(',')).split(','), VEL = +(op('vel') || 6), ROOT = path.join(__dirname, '../..');
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 fs.mkdirSync(OUT, { recursive: true });
 let bad = 0; const ok = (c, m) => { console.log((c ? 'ok  ' : 'FALHOU ') + m); if (!c) bad++; };
 (async () => {

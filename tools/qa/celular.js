@@ -2,7 +2,7 @@
 // Uso: node tools/qa/celular.js <saida>
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const OUT = process.argv[2] || 'out', ROOT = path.join(__dirname, '../..');
-const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
 fs.mkdirSync(OUT, { recursive: true });
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log((c ? 'ok ' : 'FALHOU ') + m); };
 (async () => {

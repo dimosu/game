@@ -4,7 +4,7 @@
 // Sobe um servidor próprio, na mesma pasta do endereço de verdade (/game/), porque o service worker não passa pelo page.route.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
 const args = process.argv.slice(2), OUT = args.find((a) => !a.startsWith('--')) || 'out', op = (n, d) => (args.find((a) => a.startsWith('--' + n + '=')) || '').split('=')[1] || d, CEL = args.includes('--celular'), FALHA = +op('falha', .04), so = op('so', 'ruim,guarda,sem').split(',');
-const ROOT = path.join(__dirname, '../..'), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+const ROOT = path.join(__dirname, '../..'), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 const PORTA = +op('porta', 8391); let antigo = 0, falha = 0, fora = 0, pedidos = 0, sem = new Set(), semente = 7; const sorte = () => (semente = semente * 16807 % 2147483647) / 2147483647;
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]).replace(/^\/game\//, ''); if (p.endsWith('/') || !p) p += 'index.html'; pedidos++;
