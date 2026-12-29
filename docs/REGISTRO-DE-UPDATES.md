@@ -27,7 +27,7 @@
 
 ### 2026-12-29 — regra: consultar as skills antes de construir (sem versão de jogo)
 - Quem: dono (thread "Montar pacote de skills para Dimo")
-- Status: ABERTO (PR #173, branch claude/project-thread-1duaqi)
+- Status: NO AR (PR #173, 29/12), pedido do dono
 - O que mudou: **nada no jogo.** Todo Claude que abrir este repositório passa a carregar uma regra com a tabela de áreas (física, desempenho, personagem, skins, lore, bugs, mapas, som, menus) e a skill de cada uma: abrir a skill antes de construir e dizer no fim quais usou. Entra também a skill `lore-e-personagens`, escrita por nós, porque não havia nenhuma de história.
 - Arquivos principais: .claude/rules/quebrada-z-game-dev-skills.md; .claude/skills/lore-e-personagens/; docs/CONTEXTO-QUEBRADA-Z.md
 - SQL: nenhum
