@@ -117,7 +117,7 @@ window.DESPEDIDA = (() => {
   }
   /** chefes cuja queda o filme já contou até o fim (o trem que tomba) */
   const VIU = new Set();
-  function comeca(z, k) {
+  function comeca(z, k) { if (window.RINHA) RINHA.libera(k);
     const p = S.player, l = Math.sign(p.x - z.x) || 1, on = window.ETAPA && ETAPA.on; z.alto = 0; z.agach = 0; z.mira = null; z.face = l; if (z.ex) z.ex.pose = null; if (window.GOLPES && GOLPES.limpa) GOLPES.limpa(() => true); S.bwaves = []; S.bspikes = []; S.beam = null;
     c = { z, k, e: E[k], l, t: 0, tt: 0, f: {}, i: -1, u: 0, br: 1, on, pt: 0, falas: falas(k, z), curta: !HIST.camp() }; for (const o of S.zs) if (o !== z) o._cala = 1; if (c.e.cai) c.e.cai();
     const id = window.CINE && CINE.filmeDe && CINE.filmeDe(z, "cai"); if (id) { z.desp = 13; S.cam.shake = 14; som("impacto", 1); const b = () => { if (!c) return; const p = S.player; if (Math.abs(p.x - z.x) < 60) p.x = z.x + c.l * 60; p.face = -c.l; if (window.ARENA) ARENA.solta(); if (id === "metro.cai") VIU.add(z); acaba(); }; if (CINE.cena(id, b, () => { const q = c; c = null; tocaVelha(q); })) return; }

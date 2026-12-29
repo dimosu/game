@@ -42,7 +42,8 @@ window.ROUPEIRO = (() => {
       const n = Math.max(1, (ATELIE.SLOTS.includes(q[0]) ? ATELIE.padrao(q[0], q[1]) : ATELIE.zonasDe(q[1])).length || 1), det = !/^(moletom|capuz|tatica|social|bermuda|abada|regata)$/.test(it.kind) && ok(it.d) ? it.d : c[1] || c[0]; // nessas a segunda cor do ateliê é a dobra do tecido
       r.cores[k] = Array.from({ length: Math.min(5, n) }, (_, i) => i === 0 ? c[0] : i === 1 ? det : c[1] || c[0]); }
     if (e.chest === "jaqueta_marcos") { r.cores["camiseta:lisa"] = ["#7e161c"]; if (!r.ouvido && l.body !== 1) r.ouvido = "f-lapis"; }
-    r.cabFan = r.fantasia && (r.chapeu || r.oculos || r.mascara || r.ouvido) ? 0 : 1; // com chapéu, óculos ou fone por cima da fantasia aparece o rosto da pessoa
+    r.cabFan = /^v-/.test(r.fantasia || "") ? ((I()[e.chest] || 0).soRoupa ? 0 : 1) : r.fantasia && (r.chapeu || r.oculos || r.mascara || r.ouvido || (I()[e.chest] || 0).soRoupa) ? 0 : 1; // com chapéu, óculos ou fone por cima da fantasia aparece o rosto da pessoa
+    if (/^v-/.test(r.fantasia || "") && r.cabFan) r.chapeu = r.oculos = r.mascara = r.ouvido = ""; // skin inteira do vilão: a cabeça é a dele, sem peça da pessoa por cima
     return r;
   }
   /** chamado por ATELIE.limpa: só passa peça que existe na conta e tem desenho próprio */
