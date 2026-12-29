@@ -20,7 +20,7 @@ window.FURTIVO = (() => {
   }
   const depe = () => G.filter((g) => g.est !== "caido"), alerta = () => G.some((g) => g.est === "alerta");
   /** atrás de caixa e agachado: só acha quem chega em cima */
-  const escondido = () => { const e = PK.eu; return e && (e.baixo || golpe) && e.chao && e.y < 4 && ESC.some((q) => e.x > q[0] && e.x < q[1]) ? 1 : 0; };
+  const escondido = () => { const e = PK.eu; return e && (e.baixo || golpe) && e.chao && e.y < 4 && ESC.some((q) => e.x > q[0] - 16 && e.x < q[1] + 16) ? 1 : 0; };
   /** quanto este guarda enxerga quem joga agora: 0 nada, 1 em cheio */
   function enxerga(g) {
     const e = PK.eu, dx = (e.x - g.x) * g.face, d = Math.abs(dx), o = PK.peito(), dy = Math.abs(o[1] - g.y - V.olho); if (escondido() && (d > 40 || g.est === "calmo") && g.semVer > .4) return 0;
@@ -66,7 +66,7 @@ window.FURTIVO = (() => {
       else if (Math.abs(g.x - g.casa) > 6) vaiA(g, g.casa, V.anda, dt); else { g.face = g.face0; if (g.vira) { g.tv += dt; if (g.tv % (g.vira[0] + g.vira[1]) > g.vira[0]) g.face = -g.face0; } }
       at.ges = g.vx ? null : g.faz === "fone" ? { k: "fone", fala: 1 } : g.faz === "cigarro" ? { k: g.et % 5 < 1.4 ? "traga" : "cigarro" } : g.faz === "conversa" ? { k: (S.t + g.casa) % 7 < 3.5 ? "fala" : "cruza", fala: 1 } : null;
     } else if (g.est === "desconfia") { // para, olha, vai ver, procura, volta
-      at.ges = null; if (g.n === 0) { if (Math.abs(g.vai - g.x) > 8) g.face = sg(g.vai - g.x); if (g.et > .9) { g.n = 1; g.et = 0; } } else if (g.n === 1) { if (vaiA(g, g.vai - g.face * (g.motivo === "som" ? 26 : 60), V.anda * 1.15, dt) || g.et > 9) { g.n = 2; g.et = 0; if (g.corpo) { g.corpo = 0; diz("RÁDIO", "Homem caído no depósito. Fecha tudo."); st.corpo = 1; for (const o of depe()) if (o !== g && o.est === "calmo") { o.sus = Math.max(o.sus, .3); } } } }
+      at.ges = null; if (g.n === 0) { if (Math.abs(g.vai - g.x) > 8) g.face = sg(g.vai - g.x); if (g.et > .9) { g.n = 1; g.et = 0; } } else if (g.n === 1) { if (vaiA(g, g.vai - g.face * (g.motivo === "som" ? 74 : 60), V.anda * 1.15, dt) || g.et > 9) { g.n = 2; g.et = 0; if (g.corpo) { g.corpo = 0; diz("RÁDIO", "Homem caído no depósito. Fecha tudo."); st.corpo = 1; for (const o of depe()) if (o !== g && o.est === "calmo") { o.sus = Math.max(o.sus, .3); } } } }
       else { const q = g.et % 2.6; if (q < dt) g.face = -g.face; if (g.et > 4.4) { g.volta = 1; muda(g, "calmo"); } }
     } else { // alerta: mira, avisa, atira, vai atrás
       const o = PK.peito(), d = Math.abs(e.x - g.x); if (v) { g.vai = e.x; g.face = sg(e.x - g.x) || g.face; } const mx = o[0] - g.x, my = o[1] - g.y - 62; at.ang = Math.atan2(-my, mx); if (v) { g.cd -= dt; if (g.cd < 0) { tiro(g, o); g.k = (g.k || 0) + 1; g.cd = g.k % g.t.raj ? .13 : g.t.cad; } else if (d > 250) vaiA(g, e.x, V.anda, dt); } else { g.cd = Math.max(g.cd, .6); if (g.semVer > .8 && vaiA(g, g.vai, V.corre, dt) && g.semVer > 6) { muda(g, "desconfia"); g.vai = g.x; g.n = 2; } }
