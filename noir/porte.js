@@ -21,7 +21,7 @@ window.PORTE = (() => {
   }
   // ---------- coldre ----------
   /** o par soma o pente das duas. Vale para a arma de quem tem o coldre, não para a do ajudante */
-  const par = (w) => { const p = typeof S !== "undefined" && S.player; return !!(p && p.coldre && !p.comFaca && w && !(w.res > 5000) && WEAP[w.id] && um(w.id)); };
+  const par = (w) => { const p = typeof S !== "undefined" && S.player; return !!(p && p.coldre && !p.comFaca && w && !w.so && !(w.res > 5000) && WEAP[w.id] && um(w.id)); };
   const lamina = (p) => p.melee === "faca" || p.melee === "facao";
   function ajusta(p) { for (const w of p.ws) if (w && um(w.id)) { const s = wst(w); if (w.mag > s.mag) { w.res = Math.min(s.res, w.res + w.mag - s.mag); w.mag = s.mag; } } }
   /** apertar de novo o número da arma que já está na mão: duas armas, ou arma e faca */

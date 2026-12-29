@@ -6,7 +6,9 @@ window.PARKOUR = (() => {
   const K = 90 / 62, G0_ = 322, cl = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, R = Math.random, rnd = (a, b) => a + R() * (b - a), TAU = Math.PI * 2, sg = Math.sign;
   /** peso: tudo em pixels por segundo (ao quadrado). arranca forte e cede perto do máximo; frear e virar gastam chão; no ar o embalo fica quase inteiro */
   const V = { corre: 330, agacha: 95, giro: 215, rola: 385, pulo: 566, gx: 325, gy: 552, arranca: 1700, freia: 1300, vira: 2150, joelho: 720, perde: 240, arMais: 980, arVira: 1350, arSolta: 150, g: 1379, topo: .7, desce: 1.4, corta: 2700, alto: 88, baixo: 52, meia: 11, desliza: -125, tRola: .46 };
-  const PK = { rampas: [], dirige: null, on: 0, foco: 0, medida: 1, V };
+  /** missão furtiva: o corpo arranca e para com calma, agachado anda mais depressa e abaixar no meio da corrida desliza para o passo baixo em vez de rolar */
+  const DURO = { ...V }, MACIO = { corre: 300, agacha: 140, arranca: 1050, freia: 880, vira: 1500, joelho: 430 };
+  const PK = { macio: 0, suaviza: (v) => { PK.macio = v; Object.assign(V, DURO, v ? MACIO : null); }, rampas: [], dirige: null, on: 0, foco: 0, medida: 1, V };
   // ---------- pista ----------
   const TOPO = 310, CABO = [[2640, TOPO + 158], [3570, 168]], JANELA = 5750;
   /** [x0, x1, y0, y1, nome]. ow = só segura quem cai de cima */
@@ -33,14 +35,14 @@ window.PARKOUR = (() => {
     if (i.giro && !q.gt && q.gcd <= 0 && !q.rola) { q.gt = .001; q.ev.push("giro"); }
     if (q.gt) { q.gt += dt; q.giro += dt * 16; if (q.gt > (i.giro ? 1.15 : .4) && Math.abs(Math.sin(q.giro)) < .3 || q.gt > 1.4) { q.gt = 0; q.giro = 0; q.gcd = .4; } }
     // rolamento
-    if (i.baixo && q.chao && !q.rola && Math.abs(q.vx) > 130 && i.mv) { q.rola = V.tRola; q.rd = sg(q.vx); q.am = q.amv = 0; q.emenda = 0; q.rv = 999; q.ev.push("rola"); }
-    if (q.rola) { q.rola -= dt; q.rot = (1 - Math.max(0, q.rola) / V.tRola) * TAU; q.rs = q.rd; if (q.rola <= 0) { if (i.baixo && i.mv === q.rd || !cabe(q.x, q.y, V.alto)) { q.rola += V.tRola; q.rot = 0; q.emenda = 1; } else { q.rola = 0; q.rot = 0; } } }
+    if (i.baixo && q.chao && !q.rola && Math.abs(q.vx) > (PK.macio ? 270 : 130) && i.mv && !(PK.macio && q.baixo)) { q.rola = V.tRola; q.rd = sg(q.vx); q.am = q.amv = 0; q.emenda = 0; q.rv = 999; q.ev.push("rola"); }
+    if (q.rola) { q.rola -= dt; q.rot = (1 - Math.max(0, q.rola) / V.tRola) * TAU; q.rs = q.rd; if (q.rola <= 0) { if (i.baixo && i.mv === q.rd && !PK.macio || !cabe(q.x, q.y, V.alto) && !(PK.macio && cabe(q.x, q.y, 64))) { q.rola += V.tRola; q.rot = 0; q.emenda = 1; } else { q.rola = 0; q.rot = 0; } } }
     q.baixo = !q.rola && q.chao && (i.baixo || !cabe(q.x, q.y, V.alto)) ? 1 : 0; q.h = q.rola > 0 || q.rot > .5 ? V.baixo : q.baixo ? 64 : V.alto; if (q.h > V.baixo && !cabe(q.x, q.y, q.h)) q.h = V.baixo;
     { const v = Math.abs(q.vx), d = sg(q.vx), lim = q.baixo ? V.agacha : q.gt ? V.giro : V.corre, junto = i.mv && (!d || sg(i.mv) === d); let alvo = i.mv * lim, ac;
       if (q.rola > 0) { alvo = q.rd * mix(V.corre * (q.emenda ? .9 : 1), q.emenda ? V.corre : V.rola, Math.max(0, q.rola) / V.tRola); if (Math.abs(alvo) > q.rv) alvo = q.rd * q.rv; ac = v > Math.abs(alvo) ? V.perde * 2 : 2600; }
       else if (q.chao) ac = junto ? v > lim ? lim === V.corre ? V.perde : V.freia : V.arranca * (1 - .6 * v / V.corre) : i.mv ? V.vira : i.baixo && v > V.agacha ? V.joelho : V.freia;
       else if (q.trava > 0) ac = 0; else if (junto) { ac = V.arMais; if (v > lim) alvo = q.vx; } else ac = i.mv ? V.arVira : V.arSolta; if (i.foco && !q.chao) ac *= .25;
-      q.vx = rumo(q.vx, alvo, ac * dt); const freando = q.chao && !q.rola && !junto && v > 130; if (freando && q.der < .05) q.ev.push("derrapa"); q.der = rumo(q.der, freando ? 1 : 0, dt * (freando ? 11 : 7)); }
+      q.vx = rumo(q.vx, alvo, ac * dt); const freando = q.chao && !q.rola && !junto && v > (PK.macio ? 210 : 130); if (freando && q.der < .05) q.ev.push("derrapa"); q.der = rumo(q.der, freando ? 1 : 0, dt * (freando ? 11 : 7)); }
     // pulo: do chão, ou da parede
     q.coy = q.chao ? .1 : q.coy - dt; if (q.buf > 0 && q.coy > 0 && cabe(q.x, q.y + 2, V.baixo)) { q.vy = V.pulo; q.chao = 0; q.coy = q.buf = 0; q.rola = 0; q.rot = 0; q.h = V.alto; q.ev.push("pulo"); }
     else if (q.buf > 0 && !q.chao && q.parT > 0 && q.par) { q.vx = -q.par * V.gx; q.vy = V.gy; q.trava = .17; q.buf = 0; q.rot = .01; q.av = 8; q.rs = -q.par; q.ev.push("parede"); q.parT = 0; }
@@ -147,6 +149,8 @@ window.PARKOUR = (() => {
   ];
   /** o Norduk joga com os mesmos comandos de quem joga: aqui só se decide o que ele aperta */
   function ia(q, a) { const o = { mv: 0, pulo: 0, puloE: 0, baixo: 0, giro: 0 }; if (q.cabo) return o; if (q.x > 2146 && q.x < 2302 && q.y < TOPO - 2) { if (q.chao) { o.mv = 1; q.ld = 1; if (q.x > 2262) o.pulo = o.puloE = 1; } else { if (q.parT > 0 && q.vy < 330 && !(q.par > 0 && q.y > TOPO - 52)) { o.puloE = 1; q.ld = -q.par; } o.mv = q.ld || 1; o.pulo = 1; if (q.y > TOPO - 60 && q.vx > 0) o.mv = 1; } return o; } const falta = a - q.x, para = q.vx * q.vx / (2 * V.freia); if (q.chao && Math.abs(falta) > 6 && Math.abs(falta) <= para + 3 && sg(q.vx) === sg(falta)) return o; if (Math.abs(falta) > 6 || !q.chao) { o.mv = sg(falta) || 1; if (q.x > 830 && q.x < 1100) o.baixo = 1; if (q.x > 1372 && q.x < 1396 && q.chao) o.puloE = 1; if (q.x > 1370 && q.x < 1600) o.pulo = 1; } return o; }
+  /** aparência do Norduk na pista de teste: ?norduk=livre (cara limpa) ou, sem nada, máscara com a balaclava aberta por baixo */
+  const NK = { livre: ["norduk2", null] }[new URLSearchParams(location.search).get("norduk")] || ["norduk", "_missao"];
   function norduk(dt) {
     const p = N.p, q = N.q, t = T_[N.i], u = T_[N.i + 1]; N.t += dt; if (N.vai) { if (u && Math.abs(q.x - u.x) < 12 && q.chao) { N.i++; N.vai = 0; N.t = 0; N.dito = 0; } } else if (u && eu.x > t.x - 170 && N.t > .5 && (!t.ok || t.ok())) { N.vai = 1; }
     const a = N.vai && u ? u.x : t.x, o = N.fim ? { mv: 0 } : ia(q, a); if (!N.vai && N.i === 4 && Math.abs(eu.x - q.x) < 420 && !feito.rebate && N.t % 2.6 < .5) o.giro = 1; if (N.vai && N.i === 7) o.mv = 0;
@@ -170,7 +174,7 @@ window.PARKOUR = (() => {
   // ---------- etapa ----------
   const CENA = {
     abre() {
-      monta(base(), [[6060, 6420, 96, 106]], 300, 1); N = { p: ATOR.entra(ATOR.novo("norduk", X(760), { zc: 4 })), q: corpo(640), i: 0, vai: 0, t: 0, dito: 1 }; N.q.x = 520; N.p.x = X(520); ETAPA.rosto = { NORDUK: "_missao" }; T_[0].x = 760; ETAPA.fase = "treino";
+      monta(base(), [[6060, 6420, 96, 106]], 300, 1); N = { p: ATOR.entra(ATOR.novo(NK[0], X(760), { zc: 4 })), q: corpo(640), i: 0, vai: 0, t: 0, dito: 1 }; N.q.x = 520; N.p.x = X(520); ETAPA.rosto = { NORDUK: NK[1] }; T_[0].x = 760; ETAPA.fase = "treino";
       alvos = [alvo("man", 2960, 372, { pau: 520 }), alvo("man", 3230, 316, { pau: 470 }), alvo("drone", 4180, 168), alvo("drone", 4400, 112), alvo("man", 4500, 92, { par: 1, pau: 250 }), alvo("man", 4940, 92, { par: 1, pau: 250 }), alvo("placa", 5505, 300, { w: 23, h: 23, pau: 392 }), alvo("man", 5470, 60, { pau: 170 })]; for (const a of alvos) { a.y0 = a.y; a.xb = a.x; }
       const p = S.player; ETAPA.ar = Object.assign({}, AR); veste(N.p, N.q);
       p.ges = { k: "ouve" }; p.aim = 0; N.p.face = -1; N.p.aim = Math.PI; CINE.trava([["NORDUK", "Marcos. Achei que você fosse mais alto."], ["MARCOS", "Tira a máscara para falar comigo."], ["NORDUK", "Não. Aqui quem anda na rua morre. A gente anda por cima."], ["NORDUK", "Vem. Faz o que eu fizer."]], { x: X(415), mh: 104, fim: () => { p.ges = null; N.t = 1; } });
