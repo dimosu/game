@@ -95,6 +95,8 @@
   /** some com o que fica abaixo da altura y: gente debruçada na janela */
   PT.corta = (pl, y) => { const f = cl((y - pl.o[1]) / pl.w[1], 0, 1), v = pl.uv; pl.o = [pl.o[0], pl.o[1] + pl.w[1] * f, pl.o[2]]; pl.w = [0, pl.w[1] * (1 - f), 0]; pl.uv = [v[0], v[1], v[2], v[3] + (v[1] - v[3]) * f]; };
   PT.gente = (c, p) => { if (!quadro || !p) return false; gente.push(p); return true; };
+  /** corpo desenhado de alguém: esqueleto (J) e estado (P) do último quadro */
+  PT.corpoDe = (p) => donos.get(p) || null;
   /** mão direita e boca, no espaço do desenho */
   PT.maos = (p) => { const q = donos.get(p); if (!q || !q.MAOS) return null; const m = q.MAOS, d = q.P.d, x = p.x * K, y = (G0 - p.y) * K; return { d, mao: [x + d * (m[0] + 3), y + m[1]], boca: [x + d * (m[2] + 8), y + m[3] + 5] }; };
   /** pontos da arma para o tiro, o clarao e os riscos sairem do cano novo. Medidas do jogo. */

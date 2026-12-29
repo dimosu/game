@@ -46,7 +46,7 @@ window.PARKOUR = (() => {
       else if (q.trava > 0) ac = 0; else if (junto) { ac = V.arMais; if (v > lim) alvo = q.vx; } else ac = i.mv ? V.arVira : V.arSolta; if (i.foco && !q.chao) ac *= .25;
       q.vx = rumo(q.vx, alvo, ac * dt); const freando = q.chao && !q.rola && !junto && v > (PK.macio ? 210 : 130); if (freando && q.der < .05) q.ev.push("derrapa"); q.der = rumo(q.der, freando ? 1 : 0, dt * (freando ? 11 : 7)); }
     // pulo: do chão, ou da parede
-    q.coy = q.chao ? .1 : q.coy - dt; if (q.buf > 0 && q.coy > 0 && cabe(q.x, q.y + 2, V.baixo)) { q.vy = V.pulo; q.chao = 0; q.coy = q.buf = 0; q.rola = 0; q.rot = 0; q.h = V.alto; q.ev.push("pulo"); }
+    q.coy = q.chao ? .1 : q.coy - dt; if (q.buf > 0 && q.coy > 0 && cabe(q.x, q.y + 2, V.baixo)) { q.vy = V.pulo; q.chao = 0; q.coy = q.buf = 0; q.rola = 0; q.rot = 0; q.h = cabe(q.x, q.y + 2, V.alto) ? V.alto : V.baixo /* debaixo do duto o pulo é encolhido: em pé ele atravessava o teto */; q.ev.push("pulo"); }
     else if (q.buf > 0 && !q.chao && q.parT > 0 && q.par) { q.vx = -q.par * V.gx; q.vy = V.gy; q.trava = .17; q.buf = 0; q.rot = 0; q.ev.push("parede"); q.parT = 0; }
     // segundo pulo, com embalo de corrida: um impulso para a frente e o corpo se estica no ar. Parado ou andando não faz nada. Uma vez por pulo, e nunca de cara para uma parede
     else if (q.buf > 0 && !q.chao && !q.voo && !q.rot && !q.rola && q.trava <= 0 && q.vy < 520 && Math.abs(q.vx) > V.salta && ateChao(q) > .07 && !perto(q, sg(q.vx), 130)) { q.voo = .001; q.enc = 0; q.rs = sg(q.vx); q.rot = .02; q.buf = 0; q.vx = q.rs * Math.max(Math.abs(q.vx), V.voa); q.vy = Math.max(q.vy, V.voaY); q.ev.push("mortal"); }
