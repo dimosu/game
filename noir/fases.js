@@ -574,6 +574,8 @@ function FASES({ tex, plano, fogo, lampada, tre, nrm, K, img }) {
     trem: () => ({ nome: "O TREM", sub: "Do último vagão ao primeiro.", portas: [], salas: [{ nome: "TREM", emb: "caixote", w: NV * VG + 690, itens: [mez(VU * VG + 540, 5 * VG + 6, VU * VG + 306, VU * VG + 540, 194), mez(5 * VG, VD * VG + 120, VD * VG + 354, VD * VG + 120, 194)], cena() { vagoes(); } }] }),
     // São Paulo: as lajes onde o Norduk ensina a andar por cima da cidade (a pista e a física estão em parkour.js)
     treino: () => ({ nome: "AS LAJES", sub: "São Paulo. A gente anda por cima.", portas: [], salas: [{ nome: "LAJES", emb: "caixote", fora: 1, w: 7100, itens: [], cena() { PARKOUR.pista({ L, ZF, X, tex, parede, chao, bloco, p, luz, face }); } }] }),
+    // São Paulo: o depósito do FBP, onde dá para passar sem ser visto (furtivo.js)
+    furtivo: () => ({ nome: "O DEPÓSITO", sub: "Gente do FBP. Gente olha.", portas: [], salas: [{ nome: "DEPÓSITO", emb: "caixote", w: 4400, itens: [], cena() { FURTIVO.pista({ L, ZF, X, tex, parede, chao, bloco, p, luz, face }); } }] }),
     // tudo num plano só: o túnel, o desabamento, a plataforma ao lado do trilho, a cabine de rádio e a escada rolante
     tunel: () => ({ nome: "O TÚNEL", sub: "Túnel só tem dois lados.", portas: [], salas: [
       { nome: "TÚNEL", emb: "caixote", w: 5200, itens: [mez(3560, 4560, 3420, 3560, 64), mez(4940, 5200, 4680, 4940, 208)], cena() {
@@ -678,5 +680,5 @@ function FASES({ tex, plano, fogo, lampada, tre, nrm, K, img }) {
   }
   Object.assign(pincel, { arcos: () => arcos(), escadona: (...a) => escadona(...a), mar: (...a) => mar(...a), teto });
   let S0 = () => 0; const vao = (m, b) => { if (b._v) return b._v; if (cria(m)) return b._v = CRIA.vao(m, b); const f = DEF[m.id], r = m.rooms[b.room], s = f && r && f.salas[b.room]; if (!s) return b._v = "buraco"; const x = (b.x - r.x0) * K; let v = null, d = 1e9; for (const o of s.itens) if (o.k === "saida" && Math.abs(o.x - x) < d) { d = Math.abs(o.x - x); v = o.look; } v = v || "buraco"; return b._v = v === "buraco" && s.fora ? "cerca" : v; };
-  return { VAOS, carrega, mapa, monta, temParede, tem: (id) => !!DEF[id] || !!window.CRIA && id === CRIA.ID, defDe, pincel, ids: Object.keys(M).filter((k) => !/^(van|vansf|posto|metro|trem|tunel|treino)$/.test(k)), caixa: (l, s, v, x, ...a) => { L = l; S = s; ve = v; X = 0; caixa(a[0], x, ...a.slice(1)); }, abre: (f, g, r) => { S0 = f; if (g) gente = g; if (r) range = r; }, DEF, ZF, ALT: ALT0, vao, AUD, PORTAS, ROLO, estado: F_, lampada_: lampada, VG, VU, VD, NV, etapa: ['van', 'posto', 'metro', 'trem', 'tunel', 'treino'] };
+  return { VAOS, carrega, mapa, monta, temParede, tem: (id) => !!DEF[id] || !!window.CRIA && id === CRIA.ID, defDe, pincel, ids: Object.keys(M).filter((k) => !/^(van|vansf|posto|metro|trem|tunel|treino|furtivo)$/.test(k)), caixa: (l, s, v, x, ...a) => { L = l; S = s; ve = v; X = 0; caixa(a[0], x, ...a.slice(1)); }, abre: (f, g, r) => { S0 = f; if (g) gente = g; if (r) range = r; }, DEF, ZF, ALT: ALT0, vao, AUD, PORTAS, ROLO, estado: F_, lampada_: lampada, VG, VU, VD, NV, etapa: ['van', 'posto', 'metro', 'trem', 'tunel', 'treino'] };
 }

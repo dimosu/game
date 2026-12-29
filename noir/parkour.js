@@ -1,5 +1,5 @@
 // PARKOUR: o jeito de se mexer do capítulo de São Paulo. Corrida, rolamento, mortal, pulo na parede, tirolesa, giro que rebate bala, foco (tempo lento),
-// duas miras ao mesmo tempo e bala que ricocheteia em placa. Vale só na etapa "treino": no resto do jogo nada aqui roda.
+// duas miras ao mesmo tempo e bala que ricocheteia em placa. Vale só nas etapas que ligam (treino, furtivo.js): no resto do jogo nada aqui roda.
 // A física é própria e a mesma para quem joga e para o Norduk, que faz cada movimento antes de cobrar. Tudo em pixels do cenário (y para cima); K converte.
 "use strict";
 window.PARKOUR = (() => {
@@ -10,8 +10,8 @@ window.PARKOUR = (() => {
   const TOPO = 310, CABO = [[2640, TOPO + 158], [3570, 168]], JANELA = 5750;
   /** [x0, x1, y0, y1, nome]. ow = só segura quem cai de cima */
   const base = () => [[-900, 1400, -700, 0], [1610, 2700, -700, 0], [3500, 7100, -700, 0], [900, 1120, 58, 176, "duto"], [2120, 2150, 116, 440, "muro"], [2300, 2700, 0, TOPO, "torre"], [5040, 5062, 0, 420, "portao"], [5400, 5424, 0, 200, "mureta"], [5742, 5766, 128, 420, "galpao"], [5744, 5760, 0, 128, "vidro"], [7000, 7100, 0, 500, "fim"]];
-  const FINO = [[6060, 6420, 96, 106]];
-  let SO = base(), x0 = 0, slabs0 = null;
+  let FINO = [[6060, 6420, 96, 106]];
+  let SO = base(), temCabo = 1, x0 = 0, slabs0 = null;
   const X = (x) => x0 + x / K, Y = (y) => G0_ - y / K;
   /** os sólidos também param bala: entram na lista de paredes do mapa */
   function paredes() { const m = M(); if (!slabs0) slabs0 = m.slabs.slice(); m.slabs = slabs0.concat(SO.filter((s) => s[4]).map((s) => [X(s[0]), Y(s[3]), (s[1] - s[0]) / K, (s[3] - s[2]) / K])); }
@@ -44,7 +44,7 @@ window.PARKOUR = (() => {
     if (q.vy > 0) { for (const s of SO) if (bate(q.x, ny, q.h, s) && !bate(q.x, q.y, q.h, s)) { ny = s[2] - q.h - .01; q.vy = 0; } }
     else { let t = -1e9; for (const s of SO) if (q.x + V.meia > s[0] && q.x - V.meia < s[1] && q.y >= s[3] - 1 && ny <= s[3] + (era ? 3 : 0)) t = Math.max(t, s[3]); for (const s of FINO) if (!(i.baixo && !i.mv) && q.x > s[0] && q.x < s[1] && q.y >= s[3] - 1 && ny <= s[3] + (era ? 3 : 0)) t = Math.max(t, s[3]); if (t > -1e8) { ny = t; q.vy = 0; q.chao = 1; } }
     q.y = ny; if (q.chao && !era) { q.par = 0; if (vy0 < -330) q.ev.push("cai"); if (q.rot > 1.1 && Math.abs(q.vx) > 90) { q.rola = Math.max(.12, V.tRola * (1 - q.rot / TAU)); q.rd = sg(q.vx); } else if (!q.rola) q.rot = 0; }
-    if (!q.chao && q.solta <= 0 && Math.abs(q.x - CABO[0][0]) < 20 && Math.abs(q.y - TOPO) < 60 || q.chao && Math.abs(q.x - CABO[0][0]) < 12 && q.y > TOPO - 4 && i.mv > 0) { q.cabo = 1; q.cv = Math.max(120, Math.abs(q.vx)); q.x = CABO[0][0]; q.rola = q.rot = q.gt = q.giro = 0; q.ev.push("cabo"); }
+    if (!temCabo) return q; if (!q.chao && q.solta <= 0 && Math.abs(q.x - CABO[0][0]) < 20 && Math.abs(q.y - TOPO) < 60 || q.chao && Math.abs(q.x - CABO[0][0]) < 12 && q.y > TOPO - 4 && i.mv > 0) { q.cabo = 1; q.cv = Math.max(120, Math.abs(q.vx)); q.x = CABO[0][0]; q.rola = q.rot = q.gt = q.giro = 0; q.ev.push("cabo"); }
     return q;
   }
   /** passa o corpo da física para quem o desenho e o resto do jogo conhecem */
@@ -73,7 +73,7 @@ window.PARKOUR = (() => {
   function mexe(p, I, dt) {
     if (!eu) return; const cx = (p.x - x0) * K; if (Math.abs(cx - eu.x) > .5) { if (Math.abs(cx - eu.x) < 12) { if (cabe(cx, eu.y + .5, eu.h)) eu.x = cx; } else eu.x = cx; }
     if (rmb) I.melee = false; const giro = kc || I.dodge && 1 || fkT > 0; if (I.dodge) { I.dodge = false; fkT = .3; } if (fkT > 0) fkT -= dt; const mv = Math.abs(I.move) > .25 ? sg(I.move) : 0;
-    passo(eu, { mv: fim ? 0 : mv, pulo: I.jump, puloE: I.jumpEdge, baixo: I.down, giro }, dt); I.jumpEdge = false; veste(p, eu); p.running = 0; p.iT = eu.gt || eu.rola > 0 ? Math.max(p.iT || 0, .05) : p.iT; efeitos(p, eu, 1); p.sta = 100; p.exh = 0;
+    if (PK.preso) { I.fire = I.shoot = I.melee = false; } passo(eu, PK.preso ? { mv: 0 } : { mv: fim ? 0 : mv, pulo: I.jump, puloE: I.jumpEdge, baixo: I.down, giro }, dt); I.jumpEdge = false; veste(p, eu); p.running = 0; p.iT = eu.gt || eu.rola > 0 ? Math.max(p.iT || 0, .05) : p.iT; efeitos(p, eu, 1); p.sta = 100; p.exh = 0;
     if (eu.gt) for (const b of S.eproj) if (!b.reb && !b.dead && Math.abs(b.x - p.x) < 24 && b.y > p.y - 66 && b.y < p.y + 4) { b.reb = 1; const a = alvos.find((q) => q.vivo && q.k === "drone"), dx = a ? X(a.x) - b.x : -b.vx, dy = a ? Y(a.y) - b.y : -90, l = Math.hypot(dx, dy) || 1; b.vx = dx / l * 420; b.vy = dy / l * 420; b.dmg = 0; b.x += b.vx * .04; b.y += b.vy * .04; S.hitStop = .03; faisca(b.x, b.y); SFX.clang(); feito.rebate = (feito.rebate || 0) + 1; ganha("REBATEU"); }
     if (eu.bateu === "vidro" && eu.ev.includes("bateu") && (!eu.chao || eu.rola > 0 || Math.abs(eu.vb) > 200)) quebra(eu.vb);
     if (p.kickT > 0 && !p.pkC && p.kickT < p.kickMax * .6) { p.pkC = 1; for (const a of alvos) if (a.vivo && !a.preso && (a.x - eu.x) * p.face > -8 && (a.x - eu.x) * p.face < 74 && Math.abs(a.y - eu.y - 50) < 60) fere(a, 60, p.face); if (tem("vidro") && Math.abs(eu.x - 5752) < 60) quebra(p.face * 240); } if (!(p.kickT > 0)) p.pkC = 0;
@@ -85,6 +85,7 @@ window.PARKOUR = (() => {
   // ---------- alvos ----------
   const alvo = (k, x, y, o = {}) => Object.assign({ k, x, y, w: k === "drone" ? 24 : 16, h: k === "drone" ? 15 : 32, hp: k === "drone" ? 60 : 1, vivo: 1, bal: 0, bv: 0, t: rnd(0, 3), cd: 1.2 }, o);
   function fere(a, d, dir, x, y) {
+    if (a.g) return a.g.fere(d, dir, a.g);
     a.hp -= d; a.bv += dir * 2.6; a.m = .1; S.hitN = (S.hitN || 0) + 1; if (a.hp > 0) { SFX.clang(); return; } a.vivo = 0; a.quando = S.t; a.cai = 0; a.vy = 60; const q = X(a.x), w = Y(a.y); for (let k = 0; k < 16; k++) S.parts.push({ x: q + rnd(-8, 8), y: w + rnd(-12, 12), vx: dir * rnd(20, 130) + rnd(-50, 50), vy: rnd(-180, 20), life: rnd(.5, 1.1), max: 1.1, col: a.k === "drone" ? ["#3a3b3d", "#a39a86", "#ffb347"][k % 3] : ["#d9c3a0", "#a88f6c", "#7f684c"][k % 3], sz: 2, g: 700, bounce: 1, fy: G0_ }); try { SFX.kill && SFX.kill(); } catch (e) {} FXP.som("g_bate_madeira", q, .8); const j = eu.cabo ? "NA TIROLESA" : eu.gt ? "NO GIRO" : !eu.chao ? "NO AR" : eu.rola > 0 ? "ROLANDO" : a.ric ? "RICOCHETE" : ""; ganha(j);
   }
   /** raio contra caixa [x0, x1, y0, y1], tudo em pixels */
@@ -137,13 +138,26 @@ window.PARKOUR = (() => {
     passo(q, o, dt); if (q.y < -430) Object.assign(q, corpo((u || t).x, N.i === 2 ? TOPO : 0)); if (Math.abs(q.vx) > 20) p.face = sg(q.vx); else p.face = sg(eu.x - q.x) || 1; veste(p, q); efeitos(p, q, 0); ATOR.tempo(p, dt); p.aim = p.face > 0 ? 0 : Math.PI; p.ges = !N.vai && q.chao && !q.gt && Math.abs(q.vx) < 8 ? { k: "cruza" } : null;
     if (!N.dito && !N.vai && Math.abs(eu.x - q.x) < 520 && Math.abs(eu.y - q.y) < 200) { N.dito = 1; diz(T_[N.i].fala); }
   }
-  function trecho() { let i = 0; while (i < T_.length - 1 && (eu.x > T_[i].ate || eu.y > 300 && i < 3 && eu.x > 2300)) i++; if (i !== est) { est = i; ETAPA.objetivo("TREINO " + (i + 1) + "/" + T_.length, ["Passe por baixo do duto", "Salte o vão", "Suba entre as paredes", "Desça pelo cabo", "Atravesse o fogo dos drones", "Acerte os dois ao mesmo tempo", "Acerte o que está atrás do muro", "Limpe o galpão"][i]); } { /* celular: o botão do foco mora em cima do PULAR, onde o jogador tiver posto ele */ const v = S.input.touch && !CINE.on && !fim; if (v !== PK.bv) { PK.bv = v; document.body.classList.toggle("pkToque", !!v); eB.style.display = v ? "block" : "none"; if (v) { const j = document.getElementById("bJump"), q = j && j.getBoundingClientRect(); eB.style.left = (q && q.width ? q.left + q.width / 2 - 28 : 170) + "px"; eB.style.top = (q && q.width ? q.top - 56 : innerHeight - 190) + "px"; } } } const t = T_[i]; if (t.cp && eu.chao && eu.x > t.cp[0] && (i !== 3 || eu.y > 300)) cp = t.cp; dica(CINE.on || fim || feito.horda ? "" : S.input.touch ? t.toque : t.pc); }
+  /** celular: o botão do foco mora em cima do PULAR, onde o jogador tiver posto ele */
+  function botao() { const v = S.input.touch && !CINE.on && !fim; if (v !== PK.bv) { PK.bv = v; document.body.classList.toggle("pkToque", !!v); eB.style.display = v ? "block" : "none"; if (v) { const j = document.getElementById("bJump"), q = j && j.getBoundingClientRect(); eB.style.left = (q && q.width ? q.left + q.width / 2 - 28 : 170) + "px"; eB.style.top = (q && q.width ? q.top - 56 : innerHeight - 190) + "px"; } } }
+  function trecho() { let i = 0; while (i < T_.length - 1 && (eu.x > T_[i].ate || eu.y > 300 && i < 3 && eu.x > 2300)) i++; if (i !== est) { est = i; ETAPA.objetivo("TREINO " + (i + 1) + "/" + T_.length, ["Passe por baixo do duto", "Salte o vão", "Suba entre as paredes", "Desça pelo cabo", "Atravesse o fogo dos drones", "Acerte os dois ao mesmo tempo", "Acerte o que está atrás do muro", "Limpe o galpão"][i]); } botao(); const t = T_[i]; if (t.cp && eu.chao && eu.x > t.cp[0] && (i !== 3 || eu.y > 300)) cp = t.cp; dica(CINE.on || fim || feito.horda ? "" : S.input.touch ? t.toque : t.pc); }
+  /** liga a física numa pista: paredes [x0, x1, y0, y1, nome], passarelas finas, onde quem joga começa. Cabo só existe no treino */
+  function monta(sol, fino, x, cabo) { telas(); x0 = M().rooms[0].x0; slabs0 = null; SO = sol; FINO = fino; temCabo = cabo; paredes(); eu = corpo(x); est = -1; feito = {}; dito = {}; combo = 0; fim = 0; cp = [x, 0]; trava = null; alvos = []; PK.medida = 1; PK.toque = 0; PK.alt = null; PK.nz = 0; PK.bv = null; PK.preso = 0; PK.on = 1; ETAPA.seco = 0; S.torchOff = 1e9; S.period = "noite"; const p = S.player; p.x = X(x); p.y = p.gy = G0_; p.face = 1; p.aim = 0; p.zc = 14; p.coldre = 1; p.comFaca = 0; arma(p); p.hp = p.maxHp; S.cam.x = p.x - VW / 2; ETAPA.camD = 60; veste(p, eu); PONTE.F.estado.posto = 0; }
+  function desmonta() { PK.on = 0; PK.foco = 0; PK.preso = 0; rmb = 0; trava = null; if (slabs0) M().slabs = slabs0; slabs0 = null; const p = S.player; if (p) { p.pk = null; p.pend = p.pendMira = 0; p.duck = 0; } dica(""); vinheta(0); if (eC) eC.style.opacity = 0; if (eB) eB.style.display = "none"; document.body.classList.remove("pkToque"); }
+  /** câmera que acompanha o corpo, medidor do foco e sequência */
+  function acompanha(dt) { const p = S.player; ETAPA.camD = mix(ETAPA.camD || 0, eu.cabo ? 150 : cl(eu.vx * .22, -70, 70) + p.face * 34, 1 - Math.exp(-dt * 2.4)); { const c = PK.alt == null ? eu.y : PK.alt; PK.alt = eu.chao || eu.cabo ? eu.y : cl(c, eu.y - 100, eu.y + 40); ETAPA.camH = Math.max(-60, PK.alt); } ETAPA.barra("FOCO", PK.medida, PK.foco ? "#9fd4ff" : "#5d8fb8"); eC.style.opacity = combo > 1 ? 1 : 0; }
+  function comum(PL, LZ, tempo, B) {
+      // bala lenta: dá para ver chegando
+      for (const b of S.eproj) if (b.pk && !b.dead) { const y = (G0_ - b.y) * K; PONTE.G.linha.push({ x: b.x * K, y, z: 15, s: 2.6, c: b.reb ? [2, 5, 8] : [8, 2.6, .8], a: 1, dx: b.vx * .05, dy: -b.vy * .05 }); LZ.push({ x: b.x * K, y, z: 26, r: 70, c: b.reb ? [.5, .8, 1] : [1, .5, .2], i: 1.6, limpo: 1 }); }
+      // onde a primeira arma está presa
+      if (rmb && trava) { const s = segue(trava), r = 15 + Math.sin(tempo * 9) * 2; for (const [u, v] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { PONTE.G.linha.push({ x: B + s[0] + u * r, y: s[1] + v * r, z: 24, s: 1, c: [5, 3.4, .8], a: .95, dx: -u * 6, dy: 0 }); PONTE.G.linha.push({ x: B + s[0] + u * r, y: s[1] + v * r, z: 24, s: 1, c: [5, 3.4, .8], a: .95, dx: 0, dy: -v * 6 }); } }
+  }
   // ---------- etapa ----------
   const CENA = {
     abre() {
-      telas(); x0 = M().rooms[0].x0; slabs0 = null; SO = base(); paredes(); eu = corpo(300); N = { p: ATOR.entra(ATOR.novo("norduk", X(760), { zc: 4 })), q: corpo(640), i: 0, vai: 0, t: 0, dito: 1 }; N.q.x = 520; N.p.x = X(520); T_[0].x = 760; est = -1; feito = {}; dito = {}; combo = 0; fim = 0; cp = [300, 0]; trava = null; PK.medida = 1; PK.toque = 0; PK.alt = null; PK.nz = 0; PK.bv = null; PK.on = 1; ETAPA.fase = "treino"; ETAPA.seco = 0; S.torchOff = 1e9; S.period = "noite";
+      monta(base(), [[6060, 6420, 96, 106]], 300, 1); N = { p: ATOR.entra(ATOR.novo("norduk", X(760), { zc: 4 })), q: corpo(640), i: 0, vai: 0, t: 0, dito: 1 }; N.q.x = 520; N.p.x = X(520); T_[0].x = 760; ETAPA.fase = "treino";
       alvos = [alvo("man", 2960, 372, { pau: 520 }), alvo("man", 3230, 316, { pau: 470 }), alvo("drone", 4180, 168), alvo("drone", 4400, 112), alvo("man", 4500, 92, { par: 1, pau: 250 }), alvo("man", 4940, 92, { par: 1, pau: 250 }), alvo("placa", 5505, 300, { w: 23, h: 23, pau: 392 }), alvo("man", 5470, 60, { pau: 170 })]; for (const a of alvos) { a.y0 = a.y; a.xb = a.x; }
-      const p = S.player; p.x = X(300); p.y = p.gy = G0_; p.face = 1; p.zc = 14; p.coldre = 1; p.comFaca = 0; arma(p); p.hp = p.maxHp; S.cam.x = p.x - VW / 2; ETAPA.ar = Object.assign({}, AR); ETAPA.camD = 60; veste(p, eu); veste(N.p, N.q); PONTE.F.estado.posto = 0;
+      const p = S.player; ETAPA.ar = Object.assign({}, AR); veste(N.p, N.q);
       p.ges = { k: "ouve" }; p.aim = 0; N.p.face = -1; N.p.aim = Math.PI; CINE.trava([["NORDUK", "Marcos. Achei que você fosse mais alto."], ["MARCOS", "Tira a máscara para falar comigo."], ["NORDUK", "Não. Aqui quem anda na rua morre. A gente anda por cima."], ["NORDUK", "Vem. Faz o que eu fizer."]], { x: X(415), mh: 104, fim: () => { p.ges = null; N.t = 1; } });
     },
     passo(dt) {
@@ -151,23 +165,20 @@ window.PARKOUR = (() => {
       const dois = alvos.filter((a) => a.par); if (dois.every((a) => !a.vivo) && tem("portao")) { if (Math.abs(dois[0].quando - dois[1].quando) < .5) { tira("portao"); SFX.clang(); S.cam.shake = 4; diz("Agora você está me ouvindo."); } else for (const a of dois) if (S.t - a.quando > .9) { a.vivo = 1; a.hp = 1; if (!dito.dois) { dito.dois = 1; diz("Um de cada vez não serve. Os dois juntos."); } } } else if (tem("portao")) for (const a of dois) if (!a.vivo && S.t - a.quando > .9) { a.vivo = 1; a.hp = 1; }
       { /* zumbi abatido também conta na sequência */ const n = ETAPA.vivos().length; if (feito.horda && n < (PK.nz || 0)) ganha(eu.gt ? "NO GIRO" : !eu.chao ? "NO AR" : eu.rola > 0 ? "ROLANDO" : PK.segunda(p) != null ? "DUAS MIRAS" : ""); PK.nz = n; }
       if (tem("mureta") && !alvos[7].vivo) { tira("mureta"); SFX.clang(); S.cam.shake = 4; }
-      ETAPA.camD = mix(ETAPA.camD || 0, eu.cabo ? 150 : cl(eu.vx * .22, -70, 70) + p.face * 34, 1 - Math.exp(-dt * 2.4)); { const c = PK.alt == null ? eu.y : PK.alt; PK.alt = eu.chao || eu.cabo ? eu.y : cl(c, eu.y - 100, eu.y + 40); ETAPA.camH = Math.max(-60, PK.alt); } ETAPA.barra("FOCO", PK.medida, PK.foco ? "#9fd4ff" : "#5d8fb8"); eC.style.opacity = combo > 1 ? 1 : 0;
+      acompanha(dt);
       if (!fim && feito.horda && !ETAPA.vivos().length && eu.x > 5900 && eu.chao) { fim = 1; const q = N.q; Object.assign(q, corpo(eu.x < 6400 ? eu.x + 150 : eu.x - 150)); N.i = 7; N.fim = 1; N.vai = 0; lentoT = .5; setTimeout(() => { if (!PK.on) return; p.face = sg(X(q.x) - p.x) || 1; p.aim = p.face > 0 ? 0 : Math.PI; N.p.face = -p.face; N.p.aim = p.face > 0 ? Math.PI : 0; N.p.ges = null; p.coldre = 1; p.ges = { k: "ouve" }; CINE.trava([["NORDUK", "Caiu " + (caiu ? "" : "menos do que eu apostei. Nem uma vez.") + (caiu ? "e levantou. É só isso que a rua cobra." : "")], ["NORDUK", "Guarda o fôlego. A cidade é maior do que esta laje."]], { x: (p.x + X(q.x)) / 2, mh: 104, fim: () => { p.ges = null; CENA.fecha(); ETAPA.sai(); } }); }, 900); }
     },
-    fecha() { PK.on = 0; PK.foco = 0; rmb = 0; trava = null; if (N) ATOR.sai(N.p); N = null; if (slabs0) M().slabs = slabs0; slabs0 = null; const p = S.player; if (p) { p.pk = null; p.pend = p.pendMira = 0; p.duck = 0; } dica(""); vinheta(0); if (eC) eC.style.opacity = 0; if (eB) eB.style.display = "none"; },
+    fecha() { if (N) ATOR.sai(N.p); N = null; desmonta(); },
     pontos: () => [],
     desenha(PL, LZ, dt, tempo, ve) {
       const T = PONTE.G.tex, B = X(0) * K, P = PONTE.G.plano; const por = (t, x, y, z, a = 0, o = {}) => t && PL.push(ATOR.quad(t, B + x, y, z, a, o)), fio = (x, y, h, z = -20) => PL.push({ tex: T.t_cimento, o: [B + x - .8, y, z], u: [1.6, 0, 0], w: [0, h, 0], n: [0, 0, 1], uv: [0, .1, .01, .4], cheio: 1, cor: [.16, .16, .18, 0], rug: .6 });
       for (const a of alvos) { if (!ve(B + a.x - 60, 120, -10)) continue; const c = a.m > 0 ? [2, 1.8, 1.6, .1] : [1, 1, 1, 0]; if (a.k === "man") { if (a.vivo) { const t = T["e_sp-manequim"]; fio(a.x, a.y + 44, a.pau - a.y - 44, -9); por(t, a.x, a.y + 46, -8, a.bal * .4, { ax: .5, ay: 1, cor: c }); } } else if (a.k === "placa") { fio(a.x - 13, a.y + 36, a.pau - a.y - 36, -9); fio(a.x + 13, a.y + 36, a.pau - a.y - 36, -9); por(T["e_sp-placa"], a.x, a.y + 38, -8, a.bal * .3, { ax: .5, ay: 1, cor: [1.2, 1.2, 1.2, .03] }); LZ.push({ x: B + a.x, y: a.y, z: 40, r: 120, c: [1, .9, .7], i: 1.5, limpo: 1 }); }
         else { const mira = a.vivo && a.cd < .5, t = ATOR.obj("drone-olho-" + (!a.vivo ? "quebrado" : mira ? "tiro" : 1 + (a.t * 16 | 0) % 2), 53, 31, () => {}); por(t, a.x, a.y, 10, a.vivo ? Math.sin(a.t * 2) * .05 : .5, { d: -1, cor: c }); if (a.vivo) LZ.push({ x: B + a.x - 14, y: a.y - 4, z: 34, r: mira ? 130 : 70, c: mira ? [1, .15, .1] : [1, 1, 1], i: mira ? 3 : 1, limpo: 1 }); } }
-      // bala lenta: dá para ver chegando
-      for (const b of S.eproj) if (b.pk && !b.dead) { const y = (G0_ - b.y) * K; PONTE.G.linha.push({ x: b.x * K, y, z: 15, s: 2.6, c: b.reb ? [2, 5, 8] : [8, 2.6, .8], a: 1, dx: b.vx * .05, dy: -b.vy * .05 }); LZ.push({ x: b.x * K, y, z: 26, r: 70, c: b.reb ? [.5, .8, 1] : [1, .5, .2], i: 1.6, limpo: 1 }); }
+      comum(PL, LZ, tempo, B);
       // cabo e roldana
       const [[ax, ay], [bx, by]] = CABO, l = Math.hypot(bx - ax, by - ay); PL.push({ tex: T.t_cimento, o: [B + ax - 40, ay + 3 + 40 * (ay - by) / (bx - ax), 2], u: [bx - ax + 80, (by - ay) * (1 + 80 / (bx - ax)), 0], w: [0, 2, 0], n: [0, 0, 1], uv: [0, .1, 1, .104], cheio: 1, cor: [.3, .3, .34, .01], rug: .4 }); for (const q of [eu, N && N.q]) if (q && q.cabo) por(T["e_sp-roldana"], q.x + 13, q.y + 132, 3, Math.atan2(by - ay, bx - ax), { ax: .5, ay: .87 }); if (!eu.cabo && !(N && N.q.cabo)) por(T["e_sp-roldana"], ax + 10, ay, 3, 0, { ax: .5, ay: .87 }); void l;
       // máscara acesa: os dois olhos deixam luz no que está perto
       if (N && N.p.pos) { const c = N.p.pos.cab, d = N.p.face, a = c[2]; LZ.push({ x: c[0] + d * 30, y: c[1] + 10, z: 26, r: 62, c: [.86, .94, 1], i: .7, limpo: 1 }); LZ.push({ x: c[0] - d * 40, y: c[1] + 20, z: 12, r: 120, c: [.5, .7, 1], i: 1.6, limpo: 1 }); void a; }
-      // onde a primeira arma está presa
-      if (rmb && trava) { const s = segue(trava), r = 15 + Math.sin(tempo * 9) * 2; for (const [u, v] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { PONTE.G.linha.push({ x: B + s[0] + u * r, y: s[1] + v * r, z: 24, s: 1, c: [5, 3.4, .8], a: .95, dx: -u * 6, dy: 0 }); PONTE.G.linha.push({ x: B + s[0] + u * r, y: s[1] + v * r, z: 24, s: 1, c: [5, 3.4, .8], a: .95, dx: 0, dy: -v * 6 }); } }
     }
   };
   function arma(p) { p.ws[0] = { id: "glock", rk: "blue", mag: 20, res: 240 }; p.ws[0].mag = wst(p.ws[0]).mag; p.cur = 0; p.relT = p.swapT = 0; }
@@ -205,8 +216,9 @@ window.PARKOUR = (() => {
     bloco("t_cimento", 6060, 6420, 96, 106, ZF, -2, [.44, .44, .48, 0]); for (const x of [6070, 6240, 6404]) mastro(x, 106, 300, -60); for (const x of [5880, 6240, 6600, 6920]) { bloco("t_cimento", x - 1, x + 1, 230, 300, -32, -30, [.2, .2, .22, 0]); luz(x, 222, -20, 330, [1, .74, .42], 3, { som: x === 6240 ? 1 : 0 }); L.push(PONTE.G.plano(tex.prato, X + x - 11, 222, -30, {})); } poe("colchao", 5960, 0, -62); poe("condensador", 6500, 0); poe("colchao", 6780, 0, -62); bloco("p_cimento", 7000, 7100, 0, 500, ZF, 60, [.4, .4, .43, 0]);
   };
   /** onde a chuva não cai: dentro do galpão e debaixo do duto */
-  PK.coberto = (x, y) => { const q = x - x0 * K; return q > 5742 && y < 430 || q > 900 && q < 1120 && y < 128; };
-  Object.assign(PK, { mexe, passo, corpo, ia, CENA, abre: (fim) => ETAPA.entraEm("treino", "treino", CENA, fim || (() => { try { toMenu(); } catch (e) {} })), dbg: () => ({ eu, N, alvos, SO, feito, est, cp, trava, rmb, T_ }), leva: (x, y = 0) => { Object.assign(eu, corpo(x, y)); veste(S.player, eu); S.cam.x = S.player.x - VW / 2; }, prendeT: (v) => { rmb = v; v ? prende() : trava = null; } });
+  PK.coberto = (x, y) => { if (PK.teto) return true; const q = x - x0 * K; return q > 5742 && y < 430 || q > 900 && q < 1120 && y < 128; };
+  Object.defineProperties(PK, { eu: { get: () => eu }, SO: { get: () => SO }, alvos: { get: () => alvos }, acabou: { get: () => fim, set: (v) => { fim = v; } } });
+  Object.assign(PK, { mexe, passo, corpo, ia, CENA, monta, desmonta, acompanha, botao, comum, veste, livre, peito, marca, dica, alvo, faisca, X, Y, kb, pisca: (t) => { lentoT = t; }, abre: (fim) => ETAPA.entraEm("treino", "treino", CENA, fim || (() => { try { toMenu(); } catch (e) {} })), dbg: () => ({ eu, N, alvos, SO, feito, est, cp, trava, rmb, T_ }), leva: (x, y = 0) => { Object.assign(eu, corpo(x, y)); veste(S.player, eu); S.cam.x = S.player.x - VW / 2; }, prendeT: (v) => { rmb = v; v ? prende() : trava = null; } });
   // atalho do teste local: abrir o jogo com #sp no endereço entra direto no treino
   if (typeof location !== "undefined" && /#sp\b/.test(location.hash)) { const t = setInterval(() => { if (!(window.PONTE && PONTE.pronto && window.ETAPA && ETAPA.povoPronto && window.CINE)) return; clearInterval(t); setTimeout(() => { const e = document.getElementById("qmEntry"); if (e) e.remove(); PK.abre(); }, 900); }, 300); }
   return PK;
