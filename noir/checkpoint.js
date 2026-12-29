@@ -37,7 +37,7 @@ body.ckCaiu #hiRadio,body.ckCaiu #wt,body.ckCaiu #wt *{visibility:hidden!importa
   /** ondas já vencidas e passo da missão. Horda pela metade não conta: ela recomeça */
   function ponto() {
     const x = HIST.h.mx, luta = !S.buyPhase.active && !(S.endT > 0) && !(S.inter > 0); let r = S.round, k = x ? x.k : 0, at = x ? x.at : 0;
-    if (r >= 15) { r = 14; if (k >= 1500) { k = 1499; at = 0; } } else if (luta && !at) r = Math.max(0, r - 1); return { r, k, at };
+    if (r >= 15) { r = 14; if (k >= 1500) { k = 1499; at = 0; } } else if (luta && (!at || r > (k / 100 | 0))) r = Math.max(0, r - 1); return { r, k, at };
   }
   /** partida aberta no servidor e há quantos segundos: quem volta do checkpoint continua nela, e o que já fez conta no fim do capítulo */
   const conta = () => { try { const n = NET.st; return n.run ? { run: n.run, seg: Math.round((performance.now() - n.t0) / 1e3) } : null; } catch (e) { return null; } };

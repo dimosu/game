@@ -103,7 +103,7 @@ fs.mkdirSync(OUT, { recursive: true });
       await p.waitForTimeout(500);
       let e = await est();
       ok(e.at === 1 && e.k === a * 100, 'onda ' + a + ' abre a missão ' + JSON.stringify([e.k, e.obj]));
-      if (a < 15 && e.t !== 'defesa' && e.t !== 'zona') ok(await p.evaluate(() => { const t = S.buyPhase.t; skipPause(); return S.buyPhase.active && t < 0.6; }), 'a pausa espera a missão');
+      if (a < 15 && e.t !== 'defesa' && e.t !== 'zona') ok(await p.evaluate(() => { const t = S.buyPhase.t; skipPause(1); return S.buyPhase.active && t < 0.6; }), 'a pausa espera a missão');
       for (let i = 0; i < 6 && e.at && !e.fim; i++) e = await passo(P + a + '-' + i);
       if (a < 15) { await p.waitForFunction((a) => S.round === a + 1, a, { timeout: 15000 }).catch(() => {}); ok(await p.evaluate(() => S.round) === a + 1, 'missão feita: começa a onda ' + (a + 1)); }
     }
