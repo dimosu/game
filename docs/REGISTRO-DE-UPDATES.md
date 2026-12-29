@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### 2026-12-29 — launcher do PC para baixar na página principal, quebradaz.github.io (sem versão de jogo)
+- Quem: dono (thread "Refazer o site no visual noir")
+- Status: NO AR (PR #175, 29/12), pedido do dono
+- O que mudou: **nada no jogo.** A página ganhou a área BAIXE PARA O PC, com a tela do launcher, o botão do instalador do Windows, a versão para Linux e a explicação do aviso que o Windows mostra. Há atalhos no topo, na barra (No PC) e no rodapé.
+- Arquivos principais: site/index.html (#pc), site/site.css, site/img/launcher.webp; QA tools/qa/site.js; prints production/qa/evidence/site-noir/*-15-pc.jpg
+- SQL: nenhum
+- Versão: não muda
+- Pendências / cuidados: os botões apontam para releases/latest/download/ (Quebrada-Z-Setup.exe e Quebrada-Z.AppImage), então app novo publicado vale sozinho. **Não criar outro tipo de release neste repositório nem mudar o nome dos arquivos**, senão o botão quebra. A release v1.1.0 do launcher já está publicada desde 23/12. Conferido: o app publicado (Linux) baixou e abriu a v30.40; o .exe baixa inteiro e confere com o sha512, mas **não foi instalado num Windows de verdade**. O instalador não tem assinatura digital. Mudou o tamanho do instalador (122 MB) ou a cara do launcher: trocar no index.html e em launcher.webp.
+
 ### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
 - Quem: amigo (Diego / dimosu); conferido e publicado pelo dono (thread "Publicar o novo update do Dimo")
 - Status: ABERTO (PR #174, que traz o PR #172 inteiro), pedido do dono
