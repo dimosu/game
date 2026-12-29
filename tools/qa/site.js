@@ -54,8 +54,11 @@ async function tela(b, T) {
   await ate(p, "#rio"); await p.waitForTimeout(600); await p.focus("#trilho"); for (let i = 0; i < 3; i++) { await p.keyboard.press("ArrowRight"); await p.waitForTimeout(650); }
   const acesas = await p.evaluate(() => document.querySelectorAll("#fio button.on").length); diz(acesas === 4, `${n}: o fio acende conforme anda (${acesas} de 4)`); await foto("8-rio");
   await ate(p, "#modos"); await p.waitForTimeout(500); await foto("9-modos");
+  await ate(p, "#pc"); await p.waitForTimeout(500); await foto("15-pc"); await p.click("#pc summary"); await p.waitForTimeout(200);
+  diz(await p.evaluate(() => { const a = document.querySelector("#pc .baixar"), r = a.getBoundingClientRect(), i = document.querySelector("#pc img"); return a.href === "https://github.com/quebradaz/game/releases/latest/download/Quebrada-Z-Setup.exe" && r.height >= 44 && r.right <= innerWidth && i.naturalWidth > 0; }), n + ": a área do PC baixa o launcher");
+  diz(await p.evaluate(() => { const L = [...document.querySelectorAll("#barra nav a,#barra>button,#barra>a.botao")].map((e) => e.getBoundingClientRect()).filter((r) => r.width); return L.every((r, i) => r.right <= innerWidth && r.height < 60 && (!i || r.left >= L[i - 1].right - 1)); }), n + ": a barra cabe sem encavalar");
   diz(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": nada passa da largura");
-  await p.evaluate(() => { const x = document.querySelectorAll('a.botao'); if ([...x].some((a) => new URL(a.href).pathname !== "/game/")) throw new Error("botão JOGAR não leva ao jogo"); });
+  await p.evaluate(() => { const x = document.querySelectorAll('a.botao:not(.baixar)'); if ([...x].some((a) => new URL(a.href).pathname !== "/game/")) throw new Error("botão JOGAR não leva ao jogo"); });
   await p.reload(); await p.waitForTimeout(300); diz(!(await p.evaluate(() => document.documentElement.classList.contains("abrindo"))), n + ": a abertura não repete na mesma visita");
   diz(erros.length === 0, n + ": sem erro de página " + erros.join(" | ")); await c.close();
 }
