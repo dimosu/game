@@ -205,6 +205,16 @@ html:not(.js) #trailer-toca{display:none}
 .outros p{margin-top:8px;color:var(--cinza);font-size:1.0625rem;line-height:1.5}
 .detalhes{margin-top:56px;padding-top:22px;border-top:1px solid var(--fio);color:var(--cinza)}
 
+/* pc: o launcher para baixar */
+#pc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(30px,5vw,84px);align-items:center;padding:0 var(--lado) clamp(90px,14vh,170px)}
+#pc>img{width:100%;box-shadow:0 0 90px rgba(242,166,64,.14)}
+.pc-texto{margin-top:18px;font-size:1.1875rem;max-width:34em}
+.so-toque{display:none}
+@media(hover:none) and (pointer:coarse){.so-toque{display:block;color:var(--papel)}}
+#pc details{margin-top:14px;color:var(--cinza);font-size:1.0625rem}
+#pc summary{line-height:44px;cursor:pointer;color:var(--papel);text-decoration:underline;text-decoration-color:var(--fio);text-underline-offset:5px}
+#pc details p{max-width:36em}
+
 /* fim */
 #fim{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;overflow:hidden}
 #fim>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
@@ -219,10 +229,12 @@ footer b{color:var(--papel)}
 .rodape-links a:hover{color:var(--papel)}
 
 @media(max-width:1100px){
+  #barra{gap:18px}#barra nav{gap:16px}#barra nav a{font-size:1rem;white-space:nowrap}#musica-botao .rotulo{display:none}
   .outros{grid-template-columns:1fr}
   #gente ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
 }
 @media(max-width:760px){
+  #pc{grid-template-columns:1fr}
   #barra nav{display:none}
   #barra{gap:14px}
   #barra .botao{margin-left:auto}
@@ -264,6 +276,7 @@ footer b{color:var(--papel)}
 @media(max-height:480px) and (orientation:landscape){
   #abertura video{object-fit:contain}
   #topo h1 img{width:min(30vw,230px)}
+  #pc{align-items:start}
   .chamada{margin-top:10px}.acoes{margin-top:14px}.nota{margin-top:8px}
   .topo-texto{padding-top:60px;padding-bottom:18px}
   h2{font-size:clamp(1.8rem,4vw,2.4rem)}

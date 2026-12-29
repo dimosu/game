@@ -27,7 +27,7 @@
 
 ### v30.42 — 2026-12-29 — o cenário ganhou vida: bichos, mato no vento, efeitos refeitos e corpos que caem com física
 - Quem: dono (thread "Instalar Effekseer e Jolt Physics")
-- Status: ABERTO (PR #NUM, branch claude/project-thread-k9ndj4)
+- Status: ABERTO (PR #176, branch claude/project-thread-k9ndj4)
 - O que mudou, do jeito que o jogador percebe:
   1. **Corpos:** zumbi e personagem caem com peso, dobram nas juntas, rolam da escada e param deitados. Explosão joga longe e chute empurra. Usa a biblioteca Jolt Physics.
   2. **Bichos:** rato, barata, pombo, gato, morcego, mariposa, mosca, vaga-lume, urubu e siri, cada um no seu lugar e hora. Fogem de tiro, explosão e de quem corre.
@@ -42,6 +42,15 @@
 - SQL: nenhum
 - Versão: QZ_VERSION 30.42, CACHE qz-v30.42 (a 30.41 é o PR #168, login com e-mail; para renumerar: `node tools/patches/v30.42-vida.js index.html 30.XX` sobre o index da main, e depois monta.js)
 - Pendências / cuidados: **não testado em celular nem em placa de vídeo de verdade.** O jogo não abre arquivo do editor Effekseer: a skill serviu de guia de tempo e camadas. Os bichos são pixel desenhado no código, a pedido do dono, e a regra 32 de noir/docs/REGRAS-DE-ARTE.md pede arte do Codex: dá para trocar depois. A base sem internet subiu de 105 para 108 MB. **O repositório segue perto do limite de 1 GB do GitHub Pages;** production/ sozinha tem 476 MB. tools/qa/multi.js: só as falhas que já existem na main (espinhos e troca de fase do Observador, os 2 "sem erro de página", balanço da roupa). Como mexer: noir/CONTINUACAO.md, seção 3.
+
+### 2026-12-29 — launcher do PC para baixar na página principal, quebradaz.github.io (sem versão de jogo)
+- Quem: dono (thread "Refazer o site no visual noir")
+- Status: NO AR (PR #175, 29/12), pedido do dono
+- O que mudou: **nada no jogo.** A página ganhou a área BAIXE PARA O PC, com a tela do launcher, o botão do instalador do Windows, a versão para Linux e a explicação do aviso que o Windows mostra. Há atalhos no topo, na barra (No PC) e no rodapé.
+- Arquivos principais: site/index.html (#pc), site/site.css, site/img/launcher.webp; QA tools/qa/site.js; prints production/qa/evidence/site-noir/*-15-pc.jpg
+- SQL: nenhum
+- Versão: não muda
+- Pendências / cuidados: os botões apontam para releases/latest/download/ (Quebrada-Z-Setup.exe e Quebrada-Z.AppImage), então app novo publicado vale sozinho. **Não criar outro tipo de release neste repositório nem mudar o nome dos arquivos**, senão o botão quebra. A release v1.1.0 do launcher já está publicada desde 23/12. Conferido: o app publicado (Linux) baixou e abriu a v30.40; o .exe baixa inteiro e confere com o sha512, mas **não foi instalado num Windows de verdade**. O instalador não tem assinatura digital. Mudou o tamanho do instalador (122 MB) ou a cara do launcher: trocar no index.html e em launcher.webp.
 
 ### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
 - Quem: amigo (Diego / dimosu); conferido e publicado pelo dono (thread "Publicar o novo update do Dimo")
