@@ -45,6 +45,8 @@ São guias de terceiros, escritos para qualquer jogo. **Onde contradisserem este
 - **`game-loop`**: usar só o ciclo jogar, achar o pior defeito, corrigir e jogar de novo. Não escolher outro motor, não refazer o jogo, e publicar continua pedindo o ok do dono.
 - **`web-game-playtest`**: complementa `tools/qa/`, não substitui; o teste com dois jogadores continua sendo `tools/qa/multi.js`. A rota começa em `#bOffline` (JOGAR SEM CONTA).
 - As de técnica (`game-feel`, `game-visuals`, `performance-optimization`, `input-systems`, `audio-design` e outras) trazem exemplos em Godot e Unity: aproveitar a ideia e escrever em JavaScript puro, por patch.
+- **`jolt-physics`** (29/12/2026, texto em coreano): guia da biblioteca de física Jolt. O jogo usa a versão para navegador, em `noir/jolt/`; os exemplos em C++ da skill servem de ideia.
+- **`effekseer-vfx`** e **`vfx-review`** (29/12/2026): criar e revisar efeitos visuais no editor Effekseer. **Effekseer faz efeito (fogo, impacto, poeira), não física**, e o jogo não carrega arquivo dele: montar e filmar um efeito pede Windows ou Mac com Godot 4. Aqui vale como guia de tempo e camadas dos efeitos.
 - Origem, versão e licença: `.claude/SKILLS-DE-JOGO.md`.
 
 ## O que existe hoje (v29.44, 19/12/2026)
