@@ -13,12 +13,12 @@ window.GOTICA = (() => {
   const TRAGA = [["f2", .16], ["f3", .9, 1], ["f4", .8, 1], ["f2", .16], ["f5", .5], ["f6", 1.3, 2], ["f0", .3]], VIDA = [["f0", 1.8], ["f1", 1.1], ["f0", .9], ...TRAGA, ["f0", 1.2], ["g1", 1.7], ["f0", .6], ["f7", .3], ["f1", .16], ["f7", .5], ["f0", 1.3], ["g2", 1.9], ...TRAGA, ["g3", 1.4], ["f0", 1.6], ["g7", 2.2], ["f1", .8], ["g4", 1.5], ["f1", .5], ["f0", 1.1], ...TRAGA, ["g6", 2], ["g5", .5], ["g6", .3], ["g5", .5], ["g6", 1], ["f0", 1.2], ["g1", 1.2], ["g2", 1]];
   const E_ = 88 / 124, EP = 88 / 90, TIROS = 6, ALC = 205, som = (n, v = .8) => { try { FXP.som(n, G.x, v, { rev: 0 }); } catch (e) {} }, muda = (st) => { G.st = st; G.t = 0; G.n = 0; };
   /** x0 e x1 = paredes da loja; casa = o lugar dela, em unidades do jogo */
-  function entra(x0, x1, casa) { carrega(); G = { x: casa, y: CH, casa, x0, x1, face: 1, vf: 1, st: "fuma", t: 0, n: 0, i: 0, mun: TIROS, q: "f0", pz: 0, ex: 1, fum: 0, solta: 0, cash: 0, vis: 0 }; }
+  function entra(x0, x1, casa) { carrega(); G = { x: casa, y: CH, lar: casa /* não usar "casa": no resto do jogo esse campo diz em que casa a pessoa entrou, e o tiro não atravessa parede */, x0, x1, face: 1, vf: 1, st: "fuma", t: 0, n: 0, i: 0, mun: TIROS, q: "f0", pz: 0, ex: 1, fum: 0, solta: 0, cash: 0, vis: 0 }; }
   function sai() { G = null; }
   const vira = (l) => { if (l && l !== G.face) { G.face = l; G.vf = 0; } };
   function passo(dt, forca = 1) {
     if (!G) return; const g = G; g.t += dt; g.vf += dt; g.visto = S.player && S.player.x > g.x0 - 40;
-    let b = null, d = 1e9; for (const z of S.zs) { if (z.state === "dead" || z.fora || z.x < g.x0 + 3 || z.x > g.x1) continue; const q = Math.abs(z.x - g.x); if (q < d) { d = q; b = z; } }
+    let b = null, d = 1e9; for (const z of S.zs) { if (z.state === "dead" || z.fora || z.etapa /* dormindo: ela deixa quieto até alguém acordar */ || z.x < g.x0 + 3 || z.x > g.x1) continue; const q = Math.abs(z.x - g.x); if (q < d) { d = q; b = z; } }
     const T = g.t;
     if (g.st === "fuma") { const p = VIDA[g.i % VIDA.length]; g.q = p[0]; g.ar = p[2] || 0; if (T > p[1]) { g.i++; g.t = 0; } if (b) { muda("pega"); som("arma_bomba", .8); vira(Math.sign(b.x - g.x)); } }
     else if (g.st === "pega") { g.q = T < .16 ? "d0" : "d1"; if (T > .34) muda("mira"); }
@@ -27,9 +27,9 @@ window.GOTICA = (() => {
     else if (g.st === "anda") { if (!b || d < ALC * .8) return muda("mira"); vira(Math.sign(b.x - g.x)); anda(g.face, 58, dt); }
     else if (g.st === "recarrega") { const k = T / .46 | 0, u = T % .46; g.q = u < .16 ? "r0" : u < .32 ? "r1" : "r2"; if (k > g.n) { g.n = k; g.mun++; som("arma_pente_entra", .55); } if (g.mun >= TIROS || b && d < 60 && g.mun > 1) { som("arma_bomba", .9); muda("mira"); } }
     else if (g.st === "descansa") { g.q = T < .5 ? "d7" : T < 1.7 ? "r3" : "r4"; if (b) return muda("mira"); if (g.mun < TIROS && T > .5) return muda("recarrega"); if (T > 3) muda("volta"); }
-    else if (g.st === "volta") { if (b) return muda("mira"); const q = g.casa - g.x; if (Math.abs(q) > 3) { vira(Math.sign(q)); anda(g.face, 40, dt); } else { g.x = g.casa; vira(S.player && S.player.x < g.x ? -1 : 1); g.q = "d0"; if (g.n++ > 14) { g.i = 0; muda("fuma"); } } }
+    else if (g.st === "volta") { if (b) return muda("mira"); const q = g.lar - g.x; if (Math.abs(q) > 3) { vira(Math.sign(q)); anda(g.face, 40, dt); } else { g.x = g.lar; vira(S.player && S.player.x < g.x ? -1 : 1); g.q = "d0"; if (g.n++ > 14) { g.i = 0; muda("fuma"); } } }
   }
-  function anda(l, v, dt) { G.x = cl(G.x + l * v * dt, G.x0 + 26, G.casa + 4); G.pz += v * dt / 6.2; const n = G.pz | 0; G.q = "a" + n % 8; if (n !== G.pn) { G.pn = n; if (n % 4 === 0) try { CINE.som.toca("passo"); } catch (e) {} } }
+  function anda(l, v, dt) { G.x = cl(G.x + l * v * dt, G.x0 + 26, G.lar + 4); G.pz += v * dt / 6.2; const n = G.pz | 0; G.q = "a" + n % 8; if (n !== G.pn) { G.pn = n; if (n % 4 === 0) try { CINE.som.toca("passo"); } catch (e) {} } }
   const boca = () => [G.x * K + G.face * 41 * E_, 102 * E_];
   function tiro(b, forca) {
     const g = G, [x, y] = boca(); g.mun--; muda("tiro"); g.q = "d3"; som("tiro_shotgun", 1); S.cam.shake = Math.max(S.cam.shake || 0, 3); g.luz = .12;

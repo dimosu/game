@@ -286,7 +286,7 @@ window.ROTEIRO = {
       ini: [["LUANA", "A bomba tá travada. Preciso da chave dela. Deve tar no caixa."]],
       dentro: [["DUDA", "Alguém arrumou as prateleiras. Depois."], ["MARCOS", "Tem gente que precisa arrumar alguma coisa."]],
       alicate: [["MARCOS", "Alicate de cadeado."], ["DUDA", "Pra quê?"], ["MARCOS", "Não sei. Minha mãe dizia: leva casaco."]],
-      chave: [["MARCOS", "Peguei a chave da bomba."]],
+      chave: [["", "(a moça do caixa aponta o gancho da chave com o cigarro, sem olhar)"], ["MARCOS", "Quanto é?"], ["", "(ela solta a fumaça)"], ["MARCOS", "...Valeu."]],
       bomba: [["LUANA", "Enchendo! O motor da bomba faz barulho, segura eles!"]],
       semAlicate: [["DUDA", "Pegou tudo que servia lá dentro?"]],
       pronto: [["LUANA", "Cheio! Todo mundo dentro!"], ["JUNINHO", "Escolhi o nome. Vai ser Bia."], ["LUANA", "...Dirige, Juninho.", "sorriso"]]

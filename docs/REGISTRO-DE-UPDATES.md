@@ -35,6 +35,9 @@
   4. **Vestiário:** dois espaços novos, POR CIMA e POR FORA, só para peça aberta; cortes, barbas e corte do Jaca novos; vento em roupa larga e cabelo longo.
   5. **Seringa de adrenalina:** se injeta sozinha no golpe que ia derrubar.
   6. **Posto da van sem fim:** a balconista aparece no mapa, animada, fumando ao lado do caixa. Entrou infectado na loja, ela pega a 12, atira, bombeia e recarrega; o que ela mata não dá dinheiro ao jogador. A loja foi repintada numa tela só, com produtos na prateleira e luz volumétrica.
+  7. **Posto da história:** a balconista também está na conveniência do capítulo do posto e ajuda a limpar a loja. O balcão é novo nos dois modos. O tiro dela não machucava ninguém, porque o campo `casa` dela era lido como "dentro de outra casa"; agora se chama `lar`.
+  8. **Cercas ao ar livre:** saiu o buraco escuro atrás das tábuas. Fica só a cerca, com a rua aparecendo entre elas, e os infectados chegam andando por trás. Vale para as ruas, a mata e o Corcovado; dentro de casa o buraco na parede continua.
+  9. **Pneu em chamas na van:** o fogo ilumina a lataria e o asfalto e oscila. Só queima pneu que ainda tem borracha: furado ou no aro, não pega fogo.
 - Arquivos principais: noir/cine/ (cenas), noir/luta.js, noir/rinha*.js, noir/adrenalina.js, noir/arena.js, noir/porte.js, noir/portao.js, noir/duda.js, noir/cabelo.js, noir/gotica.js, noir/paredevan.js, noir/viagem.js; tools/patches/v30.40-camadas.js; noir/docs/ (roteiro, personagens e regras de cutscene: ler antes de mexer em cena)
 - SQL: nenhum
 - Versão: QZ_VERSION 30.40, CACHE qz-v30.40 (a 30.39 é o PR #168; se ele entrar antes ou depois, renumerar QZ_VERSION e QZ_NOTE no index.html e rodar `node tools/noir/monta.js`)
