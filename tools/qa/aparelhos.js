@@ -14,7 +14,7 @@ const AP = {
   ip11: { nome: 'iPhone 11', w: 808, h: 365, d: 2, ua: IOS('18.5'), nu: 4, gpu: 'Apple GPU' },
   ip15: { nome: 'iPhone 15 Pro', w: 734, h: 343, d: 3, ua: IOS('18.5'), nu: 4, gpu: 'Apple GPU' },
   s24: { nome: 'Galaxy S24', w: 780, h: 360, d: 3, ua: AND('SM-S921B'), mem: 8, nu: 8, gpu: 'Xclipse 940' } };
-const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
 fs.mkdirSync(OUT, { recursive: true }); let mal = 0;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

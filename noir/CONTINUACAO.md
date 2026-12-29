@@ -58,6 +58,9 @@ A ordem dos `<script>` no fim do `index.html` importa. Arquivo novo entra lá.
 | Quem protagoniza a história | `papel.js` (nomes e falas para quem joga de Marcos ou de Duda) `eu-cena.js` (o personagem da pessoa no lugar do Marcos pintado) |
 | Miniatura das cenas | `mini.json`, feito por `tools/noir/mini.py`: aparece enquanto a ilustração não chega. Cena nova: rodar de novo |
 | Física do que se leva solto | `balanco.js` (capa, mochila, corrente, asa, barra de casaco) |
+| Queda dos corpos (Jolt) | `tombo.js` (corpos, juntas e chão) `fisica.js` (vento, sopro da explosão, chute; tetos por aparelho) `jolt/` (a biblioteca) |
+| Bichos, mato, vultos e luzes vivas | `natureza.js` (window.NATUREZA) |
+| Tiro, impacto, explosão, fogo, sangue e poeira | `efeitos.js` (window.EFEITOS) |
 | Parceiros e lojas | `ajuda.js` `lojistas.js` `herdados.js` |
 | Modos | `menu.js` `missoes.js` |
 | Controle e som do menu | `controle.js` `menusom.js` |
@@ -85,6 +88,15 @@ Os níveis 2 a 5 de `leve.js`, fora do computador, têm `simples: 1` (desde a v3
 | `versao.js` | gerado pelo `monta.js`: diz à página de que versão são os arquivos no ar. Quem usa é o ARRANQUE, no começo do `index.html`, que só tira a capa com tudo carregado e da mesma versão |
 | `offline.js` `offline-sw.js` | guarda o jogo no aparelho e joga sem internet (lista feita por `tools/noir/offline.js`) |
 | `media/sfx/`, `audio/` | só os sons novos ou trocados. O resto vem da raiz do repositório |
+
+### Corpos, bichos e efeitos (v30.42)
+- **É só desenho.** Nada daqui machuca, bloqueia, vale ponto ou vai pela rede: cada aparelho faz a sua queda e os seus bichos a partir do que o jogo já manda. Regra de jogo continua no `index.html`.
+- **Queda:** `TOMBO` troca a `Queda` de `boneco.js` por corpos da Jolt com a mesma interface. Sem a biblioteca, nos dois níveis mais leves do celular ou acima do teto de corpos (`T.max` em `fisica.js`), vale a queda antiga, que continua no código. Corpo não bate em corpo: batendo, um segurava o outro de joelhos. Mexeu nas juntas ou no peso: `node tools/qa/tombo.mjs`.
+- **Bichos e plantas:** quanto cabe em cada nível está em `TETO` (`natureza.js`). Bicho entra e sai pela beira da tela, pelo céu ou por trás de peça grande. `NATUREZA.agora("heli")` chama um na hora, para testar.
+- **Efeitos:** `ponte.js` avisa o que aconteceu e `EFEITOS` põe luz, partícula e fumaça. Partícula sem `luz` brilha sozinha; com `luz` só aparece onde há luz. Fumaça de explosão tem que ser escura (perto de 0,2), senão vira nuvem branca.
+- **Tiro do parceiro:** `tiroNet` (contado em `shotFx`, no index.html) avisa a ponte para fazer clarão, luz e coice na mão dele.
+- Trocar a versão da Jolt: `node tools/noir/jolt.js`. O servidor precisa entregar `.mjs` como JavaScript e `.wasm` como `application/wasm`.
+- QA: `node tools/qa/vida.js <saida> --mapas=0,1 --so=mapa,bichos,tiro,boom,mortos,video [--celular] [--periodo=dia]`.
 
 ### Rádio e mapa da partida (`radio.js`, `window.RADINHO`, v30.18)
 - Abre com `UI.phoneOpen(aba)` (`mis`, `mapa`, `conv`, `ficha`) e fecha com `UI.phoneClose()`: M, botão RÁDIO do celular, touchpad, VIEW segurado. Substitui o celular antigo; a página `#phone` é a mesma.

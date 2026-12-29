@@ -12,7 +12,7 @@ Antes de construir, mudar ou corrigir qualquer coisa do jogo, consulte as skills
 | Área | Skills |
 |---|---|
 | Física, colisão, roupa e objetos que balançam | physics-tuning |
-| Jolt (corpos, ragdoll, corda) e efeitos do Effekseer | jolt-physics, effekseer-vfx, vfx-review (entram no repositório junto com a física nova; se a pasta ainda não existir, use physics-tuning e game-visuals) |
+| Jolt (corpos, ragdoll, corda) e efeitos do Effekseer | jolt-physics, effekseer-vfx, vfx-review |
 | Movimento, pulo, toque e controle | platformer, input-systems |
 | Impacto, tiro, golpe, tremor | game-feel, fps-shooter |
 | Câmera | camera-systems |

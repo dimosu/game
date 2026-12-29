@@ -17,6 +17,8 @@ window.BALANCO = (() => {
   const SOPRO = { clear: 70, garoa: 85, rain: 130, storm: 330, nevoa: 40, vento: 380, cinza: 80, sand: 400 };
   /** força do vento agora, no sentido de quem olha para o lado d: negativo empurra a roupa para trás */
   function vento(t, d) { const C = window.CLIMA, [w, f] = C ? C.agora() : ["clear", 0], b = SOPRO.clear + ((SOPRO[w] || SOPRO.clear) - SOPRO.clear) * (w === "clear" ? 1 : f), raj = .6 + .4 * Math.sin(t * .8) * Math.sin(t * .27 + 1) + .16 * Math.sin(t * 2.3); return -d * b * raj * (1 - .92 * (C ? C.C.dentro : 0)); }
+  /** sopro de explosão perto da pessoa: capa, saia, corrente e pluma voam para longe dela e voltam. As ondas são as de fisica.js, em pontos do desenho */
+  function sopro(p, d) { const L = window.FISICA && FISICA.ondas; if (!L || !L.length) return 0; const k = 90 / 62, x = p.x * k, y = (322 - p.y) * k + 45; let w = 0; for (const o of L) { const dx = x - o.x, e = Math.abs(dx); if (e < o.r && Math.abs(y - o.y) < o.r && e < o.t * 900) w += (Math.sign(dx) || 1) * o.f * 3.2 * (1 - e / o.r) * Math.exp(-o.t * 4); } return cl(w, -900, 900) * d; }
   // ---------- estado de cada pessoa ----------
   const G_ = new WeakMap();
   const novo = (q, x, y) => ({ x, y, vx: 0, a: 0, va: 0, b: 0, vb: 0, n: elos(q) ? Array.from({ length: elos(q) }, () => ({ a: 0, v: 0 })) : null, fixo: q.fis === "asa", s: fase(q) });
@@ -26,7 +28,7 @@ window.BALANCO = (() => {
     let s = G_.get(p); const t = S.t, d = p.face < 0 ? -1 : 1; if (!s) G_.set(p, s = { t, x: p.x, y: p.y, d, v: 0, vy: 0, ax: 0, ay: 0, f: 0, L: new Map(), dt: 0, w: 0 });
     const dt = t - s.t; if (dt <= 0) { if (dt < 0) s.t = t; s.dt = 0; return s; } const k = Math.min(dt, .05); let vx = (p.x - s.x) / dt * d, vy = -(p.y - s.y) / dt; if (Math.abs(p.x - s.x) > 90 || Math.abs(p.y - s.y) > 120) { vx = vy = 0; } // porta, van e teletransporte não puxam a capa
     vx = cl(vx, -420, 420); vy = cl(vy, -700, 500); if (d !== s.d) { s.v = -s.v; for (const q of s.L.values()) { q.a = -q.a; q.va = -q.va; if (q.n && !q.fixo) for (const o of q.n) { o.a = -o.a; o.v = -o.v; } } }
-    const m = Math.min(1, k * 14), v = s.v + (vx - s.v) * m, w = s.vy + (vy - s.vy) * m; s.ax = cl((v - s.v) / k, -1800, 1800); s.ay = cl((w - s.vy) / k, -2600, 2600); s.v = v; s.vy = w; s.f += Math.abs(v) * k / 17; s.w = vento(t, d); s.t = t; s.x = p.x; s.y = p.y; s.d = d; s.dt = k; return s;
+    const m = Math.min(1, k * 14), v = s.v + (vx - s.v) * m, w = s.vy + (vy - s.vy) * m; s.ax = cl((v - s.v) / k, -1800, 1800); s.ay = cl((w - s.vy) / k, -2600, 2600); s.v = v; s.vy = w; s.f += Math.abs(v) * k / 17; s.w = vento(t, d) + sopro(p, d); s.t = t; s.x = p.x; s.y = p.y; s.d = d; s.dt = k; return s;
   }
   /** um passo da conta de um pedaço. a = ângulo do osso fora do repouso */
   function passo(s, q, o, a) {
@@ -82,5 +84,5 @@ window.BALANCO = (() => {
     const a = ao - (q.em === "pe" ? 0 : OSSO[q.em][1]), c0 = Math.cos(a), s0 = Math.sin(a), Q = q.pai || q; let PX = X + (Q.u * c0 - Q.v * s0) * K, PY = Y - (Q.u * s0 + Q.v * c0) * K; if (q.pai) { const m = menu(q.pai, tipo, t), [u, v] = amarra(q, 0, 0, a + m.a, m.b); PX += u * K; PY -= v * K; }
     retalhos(q, menu(q, tipo, t), 3, a, (y0, h, x0, w, ox, oy, dx, dy, an) => { if (Math.abs(an) < .03) an = 0; const c = Math.cos(an), s = Math.sin(an), mx = PX + dx, my = PY - dy, r = Math.ceil(Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy))) + 1; for (let y = Math.floor(my - r); y <= my + r; y++) for (let x = Math.floor(mx - r); x <= mx + r; x++) { const u = x + .5 - mx, v = y + .5 - my, i = Math.floor(ox + u * c - v * s), j = Math.floor(oy + u * s + v * c); if (i >= 0 && j >= 0 && i < w && j < h) ponto(Math.floor(x0) + i, y0 + j, x, y); } });
   }
-  return { vento, OSSO, pessoa, solto, previa, menu, lim };
+  return { vento, sopro, OSSO, pessoa, solto, previa, menu, lim };
 })();
