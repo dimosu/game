@@ -31,7 +31,7 @@ window.PORTE = (() => {
   }
   /** com a faca na outra mão, quem chega perto leva a faca em vez da coronhada */
   function facada(p) { if (!lamina(p)) { p.comFaca = 0; return; } melee(); p.fireT = Math.max(p.fireT, p.melT); }
-  const IT = { t: "ac", id: "ac_coldre", name: "COLDRE DUPLO", price: 3500, desc: "a arma pequena vira duas: pistola, MAC-10, UZI e Skorpion atiram com as duas mãos. Aperte de novo o número dela para trocar uma das armas pela faca" };
+  const IT = { t: "ac", id: "ac_coldre", name: "COLDRE DUPLO", price: 3500, desc: "a arma pequena vira duas: pistola, MAC-10, UZI e Skorpion atiram com as duas mãos. Segure o botão direito e uma arma fica naquele alvo enquanto a outra segue a mira. Aperte de novo o número dela para trocar uma das armas pela faca" };
   function icone() { const c = document.createElement("canvas"); c.width = c.height = 24; const x = c.getContext("2d"), r = (a, b, w, h, k) => { x.fillStyle = k; x.fillRect(a, b, w, h); }; r(1, 4, 22, 3, "#4a3018"); r(1, 4, 22, 1, "#7a5430"); r(10, 3, 4, 5, "#c9a24a"); for (const a of [3, 14]) { r(a, 7, 7, 11, "#5f3f22"); r(a, 7, 2, 11, "#7d5733"); r(a + 1, 18, 4, 3, "#3b2614"); r(a + 1, 5, 5, 3, "#1c1e23"); r(a + 1, 5, 5, 1, "#59606c"); } return c; }
   ICONS[IT.id] = icone(); IT.icon = IT.id;
   // ---------- loja ----------
