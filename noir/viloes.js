@@ -13,7 +13,7 @@ window.VILOES = (() => {
   const DE = { adega: "adega", lava: "lava", quadra: "quadra", laje: "obs", cristo: "cap", copa: "copa", lapa: "lapa" }, RODA = ["adega", "agente1", "lava", "quadra", "obs", "mecha", "copa", "agente2", "cap", "lapa"], SC = { adega: 1.24, lava: 1.18 };
   /** campanha: o chefe da fase. Sobrevivência: a cada chefe, um diferente, começando pelo da casa */
   function tipo(n) { const mz = window.MISSOES && MISSOES.tipo(); if (mz) return mz; const cz = MAPA_ON && M().criador, q = cz && cz.ondas && cz.ondas.quem; /* mapa do criador: o chefe que o autor escolheu */ if (q && q !== "nenhum") return { capitao: "cap", observador: "obs" }[q] || q; const m = M().id; if (window.HIST && HIST.camp()) return m === "lapa" ? "" : DE[m] || "obs"; const i = Math.max(0, RODA.indexOf(DE[m] || "obs")); return RODA[(i + Math.max(0, Math.round(n / 7) - 1)) % RODA.length]; }
-  function nome(n) { const k = tipo(n); if (!k) return "O DONO DO ESCURO"; if (k === "obs") return "O OBSERVADOR"; if (k === "cap") return "O CAPITÃO BRITO"; if (/^agente/.test(k)) return "AGENTE 000"; if (k === "mecha") return "GUARÁ-01"; return ROTEIRO[k].vilao.nome; }
+  function nome(n) { const k = tipo(n); if (!k) return "O DONO DO ESCURO"; if (k === "obs") return "O OBSERVADOR"; if (k === "cap") return "O CAPITÃO BRITO"; if (/^agente/.test(k)) return k === "agente1" && window.HIST && HIST.camp() ? "HOMEM DE TERNO" : "AGENTE 000"; if (k === "mecha") return "GUARÁ-01"; return ROTEIRO[k].vilao.nome; }
   function chama(k) { if (/^agente/.test(k)) return AGENTE.chama(+k.slice(-1)); if (k === "mecha") return MECHA.chama(); const d = ROTEIRO[k] && ROTEIRO[k].vilao; if (!d) return null; id = S.runId + M().id; comeca(d, M(), k); if (!V) return null; const z = V.z; z.premio = 1; S.boss = z; S.bossSpawned = 1; z.seen = 1; try { UI.bossShow(z); } catch (e) {} return z; }
   /** o salto do Observador: agacha, sobe por cima dos telhados, a luz vermelha procura quem joga e ele cai em cima */
   function salto(q, p, dt) {
@@ -71,10 +71,13 @@ window.VILOES = (() => {
     q.paT = 0; fumaca(q); poeNo(q, lugarPerto(p, Math.sign(q.x - p.x) || 1, 150, 20)); q.vx = 0; q.face = Math.sign(p.x - q.x) || 1; if (!ag) { V.st = "anda"; V.cd = Math.max(V.cd, .9); V.corta = Math.max(V.corta || 0, 4); } fumaca(q); try { SFX.summon(cl((q.x - S.cam.x) / VW * 2 - 1, -1, 1)); } catch (e) {}
   }
   const fumaca = (q) => { for (let i = 0; i < 22; i++) PONTE.G.part.push({ x: q.x * K + rnd(-20, 20), y: (322 - q.y) * K + rnd(4, 96), z: rnd(4, 22), s: rnd(5, 11), c: [.16, .15, .15], a: .6, vx: rnd(-34, 34), vy: rnd(6, 34), vida: rnd(.5, 1.1), cres: 12 }); };
+  /** o chefe está entre um golpe e outro da regra dele? Só aí entra um golpe do repertório (luta.js) */
+  const livre = (q) => { const s = q.ex && q.ex.st || ""; if (V.id === "adega") return V.st === "anda" && V.modo !== "bt"; if (V.id === "lapa") return s === "anda" && !q.ex.falha; if (s) return false; return V.id === "lava" ? V.st === "anda" : V.id === "quadra" ? !(V.lendo > 0) : !(V.agarra > 0); };
   /** corpo do vilão a cada passo. true = eu mando, o jogo não mexe */
-  function z(q, dt) { if (window.ARENA && ARENA.toma(q, dt)) return true; if (q.vil === "mecha") return MECHA.z(q, dt); parede(q, dt); if (q.vil === "agente" || q.vil === "drone") return AGENTE.z(q, dt); if (q.vil === "trem") return ESTILO.trem(q, dt);
+  function z(q, dt) { if (window.ARENA && ARENA.toma(q, dt)) return true; if (q.vil === "mecha") return MECHA.z(q, dt); parede(q, dt); if (q.vil === "agente" || q.vil === "drone") return AGENTE.z(q, dt); if (q.vil === "trem") { if (window.LUTA && !q.etapa && q.state === "in" && LUTA.toma(q, dt, !(q.ex && q.ex.st))) { phys(q, dt); return true; } return ESTILO.trem(q, dt); }
     if (!V) { q.vil = 0; return false; } const p = S.player, dx = p.x - q.x, ad = Math.abs(dx); if (q.vil === "antena") { q.stun = 0; q.anim = "Idle"; q.vx = q.vy = 0; return true; }
-    if (V.id !== "adega" && ESTILO.extra(q, dt, V)) { phys(q, dt); return true; }
+    if (window.LUTA && q === V.z && LUTA.toma(q, dt, livre(q))) { phys(q, dt); return true; }
+    if (V.id !== "adega" && V.id !== "lapa" && ESTILO.extra(q, dt, V)) { phys(q, dt); return true; }
     if (V.id === "adega") return ADEMIR.z(q, dt);
     if (V.id === "lava") {
       const m = M(), furia = V.placa <= 0, anda = (v) => { q.x = cl(q.x + v * dt, m.inner[0] + 16, m.inner[1] - 16); q.anim = Math.abs(v) > 100 ? "Run" : v ? "Walk" : "Idle"; }; V.tq -= dt; q.vx = 0; q.agach = 0; if (V.st !== "tonto") q.face = Math.sign(dx) || 1;

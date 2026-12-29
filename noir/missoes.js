@@ -6,7 +6,7 @@ window.MISSOES = (() => {
   const BATTLE = [
     { k: "adega", m: "adega", n: "ADEMIR DA MAQUITA", f: [["DUDA", "É o seu Ademir. Ele ainda acha que tem serviço pra terminar."], ["MARCOS", "Então a gente limpa a rua primeiro. Depois a gente fala com ele."], ["DUDA", "Ele não vai ouvir, Marcos."]] },
     { k: "lava", m: "lava", n: "MOACIR DESMANCHE", f: [["JUNINHO", "O Moacir tá usando os meus pneus de arma. Os MEUS pneus."], ["MARCOS", "Ele se protege com sucata. Tem que quebrar a proteção antes."], ["JUNINHO", "Quebra tudo. Só não encosta no Opala."]] },
-    { k: "quadra", m: "quadra", n: "TONINHO RECIBO", f: [["DUDA", "O Toninho cobra até de morto. Trouxe a turma inteira que devia pra ele."], ["MARCOS", "Hoje ele recebe. Fica atrás do gol e não para de atirar."]] },
+    { k: "quadra", m: "quadra", n: "TONINHO RECIBO", f: [["DUDA", "O Toninho ainda tá chamando a lista. Trouxe a fila inteira."], ["MARCOS", "Hoje essa fila acaba. Fica atrás do gol e não para de atirar."]] },
     { k: "obs", m: "laje", n: "O OBSERVADOR", f: [["DUDA", "O olho dele é da Operação. Enxerga no escuro."], ["MARCOS", "E de costas?"], ["DUDA", "De costas ele usa as câmeras. Tem na laje inteira. Quebra uma por uma e ele só vê o que tá na frente."]] },
     { k: "cap", m: "cristo", n: "CAPITÃO BRITO", f: [["LUANA", "Ele trancou a subida inteira. Fuzil, escudo e farda."], ["MARCOS", "Ninguém fica parado na linha dele. Cada um por um lado."], ["LUANA", "E quem cair, a gente levanta. Ninguém fica no Cristo."]] },
     { k: "copa", m: "copa", n: "O AFOGADO", f: [["DUDA", "Quando a maré sobe ele fica forte. Olha a água no pé."], ["MARCOS", "Maré baixa a gente bate. Maré alta a gente corre."]] },

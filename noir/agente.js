@@ -7,7 +7,9 @@ window.AGENTE = (() => {
   let A = null, D = null, pj = [], sat = [], premio = null, run = "", num = 0; const diz = (q, t) => { try { HIST.X.diz(q, t); } catch (e) {} }, toca = (n) => { try { CINE.som.toca(n); } catch (e) {} };
   const bang = (id, x) => { try { SFX.shot ? SFX.shot(id, cl((x - S.cam.x) / VW * 2 - 1, -1, 1)) : 0; } catch (e) {} }, som = (n, x, v) => { if (window.GSOM && GSOM.cala(n)) return; try { FXP.som(n, x, v || .8, { rev: 0 }); } catch (e) {} };
   const PRE = [["deus", "gold"], ["ray", "purple"], ["barrett", "gold"]];
-  const NOME = "AGENTE 000", SUB = ["Feito para obedecer. Não obedeceu.", "Ele comprou a empresa que fez ele."];
+  /* na história ele não se apresenta: até o cartão cair, é só um homem de terno */
+  const quemE = (fase) => fase === 1 && window.HIST && HIST.camp() ? "HOMEM DE TERNO" : NOME;
+  const NOME = "AGENTE 000", SUB = ["Ele está procurando alguém.", "Ele comprou a empresa que fez ele."];
   // ---------- objetos ----------
   const oMaleta = () => ATOR.obj("maleta", 32, 22, (r) => { r(12, 0, 8, 1, "#565c63"); r(11, 1, 2, 3, "#565c63"); r(19, 1, 2, 3, "#565c63"); r(1, 4, 30, 17, "#3a3f45"); r(2, 5, 28, 15, "#8f979f"); r(2, 5, 28, 2, "#d3dae0"); r(2, 12, 28, 1, "#4b5158"); r(7, 11, 3, 3, "#e8edf1"); r(22, 11, 3, 3, "#e8edf1"); r(2, 18, 28, 2, "#666d74"); }),
     oAberta = () => ATOR.obj("maleta-aberta", 36, 30, (r) => { r(2, 0, 32, 15, "#8f979f"); r(4, 2, 28, 12, "#14161a"); r(7, 5, 12, 2, "#3b4148"); r(8, 7, 3, 3, "#3b4148"); r(22, 4, 7, 1, "#9aa2a9"); r(22, 7, 7, 1, "#9aa2a9"); r(22, 10, 7, 1, "#9aa2a9"); r(1, 15, 34, 14, "#6b7279"); r(1, 15, 34, 2, "#cbd2d8"); r(8, 20, 3, 3, "#e8edf1"); r(25, 20, 3, 3, "#e8edf1"); }),
@@ -18,13 +20,13 @@ window.AGENTE = (() => {
   // ---------- entrada ----------
   function chama(fase) {
     const p = S.player, m = M(), l = p.x > (m.inner[0] + m.inner[1]) / 2 ? -1 : 1, x = cl(p.x + l * (VW / 2 + 50), m.inner[0] + 24, m.inner[1] - 24), z = spawnZombie({ x, y: CH }, "in", "civil"); if (!z) return null;
-    z.x = x; z.y = z.gy = CH; z.hp = z.maxHp = Math.round(zHP(S.round) * (fase === 1 ? 14 : 24)); z.vil = "agente"; z.capa = 1; z.nome = NOME; z.elite = 0; z.ab = null; z.saiu = null; z.emerge = 0; z.state = "in"; z.bar = null; run = S.runId + m.id;
+    z.x = x; z.y = z.gy = CH; z.hp = z.maxHp = Math.round(zHP(S.round) * (fase === 1 ? 14 : 24)); z.vil = "agente"; z.capa = 1; z.nome = quemE(fase); z.elite = 0; z.ab = null; z.saiu = null; z.emerge = 0; z.state = "in"; z.bar = null; run = S.runId + m.id;
     A = { z, fase, at: ATOR.entra(ATOR.novo(fase === 1 ? "agente" : "agente2", x, { umaMao: 1 })), st: "anda", t: 0, cd: 1.4, mao: 1, cx: 0, fila: [], ult: "", passo: 0, pose: 0, marco: .85, fala: 0 }; A.at.dono = z;
     if (!S.boss || S.boss.state === "dead") S.boss = z; S.bossSpawned = 1; z.seen = 1; try { UI.bossShow(z); } catch (e) {}
-    const d = window.ROTEIRO && ROTEIRO[m.id] && ROTEIRO[m.id].agente; CINE.chefe(z, NOME, SUB[fase - 1], window.HIST && HIST.camp() && d ? d.falas : null); return z;
+    const d = window.ROTEIRO && ROTEIRO[m.id] && ROTEIRO[m.id].agente; CINE.chefe(z, quemE(fase), SUB[fase - 1], window.HIST && HIST.camp() && d ? d.falas : null); return z;
   }
   const tira = (z) => { const i = S.zs.indexOf(z); if (i >= 0) S.zs.splice(i, 1); if (S.boss === z) { S.boss = null; try { UI.bossHide(); } catch (e) {} } };
-  function limpa() { if (A) ATOR.sai(A.at); A = D = null; pj = []; sat = []; premio = null; }
+  function limpa() { if (A) ATOR.sai(A.at); A = D = null; pj = []; sat = []; premio = null; cartao = null; }
   /** começo do update. Entrada da campanha, tiros, satélite, prêmio */
   function passo(dt) {
     if (!S.player || !CHEFEON.roda()) return; const m = M(), k = S.runId + m.id; if (run !== k) { limpa(); run = k; passo.feito = 0; } if (CINE.on) return; const d = window.ROTEIRO && ROTEIRO[m.id] && ROTEIRO[m.id].agente;
@@ -61,13 +63,20 @@ window.AGENTE = (() => {
     if (q.hp - d <= q.maxHp * (A.fase === 1 ? .1 : .01)) { A.at.ws = [null, null]; A.at.umaMao = 1; A.mao = 1; pj = pj.filter((o) => o.k !== "bala"); sat = []; if (D && D.state !== "dead") hurtZ(D, 1e6, false, "melee", 1); muda(A.fase === 1 ? "fuga" : "queda"); q.hp = Math.max(q.hp * .5, 1); return 0; }
     if ((q.hp - d) / q.maxHp < A.marco && A.st !== "fuzil") { A.marco -= .17; A.at.ws = [null, null]; A.fila = []; muda("desvia"); } return d;
   }
+  // ---------- cartão de acesso: cai quando ele some e fica grande na tela enquanto a turma lê ----------
+  let cartao = null, eCart = null;
+  function mostraCartao() {
+    const F = CINE.on && CINE.estado.F, f = F && F.l && F.l[F.i], ver = !!(f && f[4] === "cartao"); if (!ver && !eCart) return;
+    if (!eCart) { eCart = document.createElement("img"); eCart.src = "noir/pecas/etapas/cartao-fbp-grande.png"; eCart.alt = ""; eCart.style.cssText = "position:fixed;left:50%;top:40%;height:min(44vh,52vw);width:auto;transform:translate(-50%,-50%) rotate(-3deg);image-rendering:pixelated;z-index:46;opacity:0;transition:opacity .25s;pointer-events:none;filter:drop-shadow(0 2vh 3vh #000c)"; document.body.append(eCart); }
+    if (ver) cartao = null; /* está na mão do Marcos */ eCart.style.opacity = ver ? 1 : 0;
+  }
   // ---------- saída ----------
   const nuvem = (x, n) => { const P = PONTE.G.part; for (let i = 0; i < n; i++) { const c = rnd(.3, .52); P.push({ x: x * K + rnd(-16, 16), y: rnd(0, 26), z: rnd(-14, 26), s: rnd(6, 11), cres: rnd(9, 20), nuv: .5, freia: 1.4, c: [c, c, c * 1.04], a: 0, vx: rnd(-46, 46), vy: rnd(6, 58), g: -4, vida: rnd(1.6, 3) }); } };
   function despede(dt) {
     const at = A.at, q = A.z, p = S.player, d = window.ROTEIRO && ROTEIRO[M().id] && ROTEIRO[M().id].agente; A.t += dt; at.agacha = 0;
     if (A.st === "fuga") { // ajeita a gravata, solta a bomba aos pés e some
-      at.face = Math.sign(p.x - at.x) || 1; at.ges = { k: A.t < 1 ? "gravata" : "chao" }; if (!A.n) { A.n = 1; S.slow = 1; S.slowT = .2; } if (A.n === 1 && A.t > 1.1) { A.n = 2; som("k_chaves", at.x, 1); toca("assobio2"); } if (A.t > 1.15 && A.t < 2.3) nuvem(at.x, 4); if (A.n === 2 && A.t > 1.95) { A.n = 3; const x = at.x; ATOR.sai(at); tira(q); try { cashBurst(x, CH - 30, 1500, 12); dropPow(x, CH - 20, "max"); } catch (e) {} }
-      if (A.t > 3.3) { const c = d && HIST.camp() ? d.some : null; A = null; if (c) CINE.trava(c, { x: p.x, mh: 100 }); } return; }
+      at.face = Math.sign(p.x - at.x) || 1; at.ges = { k: A.t < 1 ? "gravata" : "chao" }; if (!A.n) { A.n = 1; S.slow = 1; S.slowT = .2; } if (A.n === 1 && A.t > 1.1) { A.n = 2; som("k_chaves", at.x, 1); toca("assobio2"); } if (A.t > 1.15 && A.t < 2.3) nuvem(at.x, 4); if (A.n === 2 && A.t > 1.95) { A.n = 3; const x = at.x; ATOR.sai(at); tira(q); try { cashBurst(x, CH - 30, 1500, 12); dropPow(x, CH - 20, "max"); } catch (e) {} if (d && HIST.camp()) cartao = { x, t: 0 }; }
+      if (A.t > 3.3) { const c = d && HIST.camp() ? d.some : null; A = null; if (c) CINE.trava(c, { x: p.x, mh: 100, fim: () => { cartao = null; } }); else cartao = null; } return; }
     if (A.st === "queda") { if (!A.n) { A.n = 1; S.slow = 1; S.slowT = .3; S.cam.shake = 8; } at.agacha = cl(A.t / .5, 0, 1); at.ges = { k: "gravata" }; if (A.n === 1 && A.t > 1.1) { A.n = 2; if (d && HIST.camp()) CINE.trava(d.cai, { x: at.x, mh: 96 }); } if (A.n === 2 && A.t > 1.5) { A.n = 3; A.mao = 0; at.ges = null; at.dead = true; tira(q); premio = { x: at.x + (at.x > (M().inner[0] + M().inner[1]) / 2 ? -46 : 46), t: 0, st: "abre", pega: -1, bip: 0 }; toca("batida"); try { cashBurst(at.x, CH - 30, 3000, 16); } catch (e) {} diz("DUDA", "A maleta abriu sozinha. São três armas. Acho que ela só deixa levar uma."); muda("fim"); } return; }
     if (A.st === "fim" && A.t > 16) { ATOR.sai(at); A = null; }
   }
@@ -94,6 +103,7 @@ window.AGENTE = (() => {
   // ---------- desenho ----------
   function desenha(PL, LZ, dt, tempo) {
     const G = PONTE.G, tex = G.tex, X = (x) => x * K, Y = (y) => (CH - y) * K, luz = (x, y, z, r, c, i) => LZ.push({ x, y, z, r, c, i }), brilho = (x, y, z, w, h, c, a) => PL.push({ tex: tex.bulbo, o: [x - w / 2, y - h / 2, z], u: [w, 0, 0], w: [0, h, 0], n: [0, 0, 1], uv: [0, 0, 1, 1], cor: [c[0], c[1], c[2], a], rug: 1 });
+    mostraCartao(); if (cartao) { cartao.t += dt; const t = ATOR.obj("cartao-fbp", 26, 18, (r) => { r(1, 1, 24, 16, "#d8d2c8"); r(1, 1, 24, 5, "#1c2947"); }), h = Math.max(0, 40 - cartao.t * cartao.t * 170), x = X(cartao.x); if (t) PL.push(Q(t, x, 2 + h, 20, h > 0 ? cartao.t * 9 : -.12, { ay: 0, e: .62, rug: .15, cor: [1.3, 1.3, 1.3, .12] })); LZ.push({ x, y: 14, z: 34, r: 60, c: [.8, .9, 1], i: 1.6 }); }
     if (A) { const at = A.at, q = A.z; if (CINE.on && A.st === "anda") { at.x = q.x; at.face = q.face || at.face; at.y = at.gy = q.y - (q.alto || 0) * 62 / 90; at.ges = null; } const o = at.pos; if (o && !at.dead && ATOR.lista.has(at)) {
       if (A.mao) { const t = oMaleta(), b = Math.sin(tempo * 3) * .03 + cl(o.maoL[2] + 1.57, -.6, .6) * .1 * o.d; if (t) PL.push(Q(t, o.maoL[0], o.maoL[1] + 1, o.z - 2, b, { ay: .93, d: o.d, rug: .18, cor: [1.15, 1.15, 1.2, 0] })); } else { const t = oAberta(); if (t) { PL.push(Q(t, X(A.cx), Y(CH), 12, 0, { ay: 0, d: at.face, rug: .25 })); luz(X(A.cx), 26, 24, 80, [.7, .88, 1], 1.8); } }
       if (A.fone && o.maoP) { const t = oFone(); if (t) PL.push(Q(t, o.maoP[0] + o.d * 2, o.maoP[1] + 2, o.z + 2, .15 * o.d, { d: o.d, cor: [1.2, 1.3, 1.5, .5] })); luz(o.maoP[0] + o.d * 6, o.maoP[1] + 4, o.z + 14, 60, [.5, .75, 1], 2.4); }

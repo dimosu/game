@@ -223,11 +223,11 @@ Filmou a queda ao vivo e não largou a câmera. Costurou os próprios olhos para
 Prometeu à esposa que aquela era a última volta. Dois anos sem parar em estação nenhuma. **Dublagem:** voz de aviso de estação que perdeu a estação.
 
 ### Novo 1. TONINHO RECIBO, 52 anos, humano
-**Vida.** Despachante. Aprendeu cedo que quem tem a lista não fica na fila. Andava pelas festas perguntando idade e doença: procurava o Paciente Um para a Dra. Helena. Depois da queda vendeu ao Capitão a lista da Rua dos Ipês. Dá recibo de tudo.
-**Quer** nunca mais ser o último da fila. **Mentira.** "Eu só anoto."
+**Vida.** Despachante e viúvo, com uma filha doente, a Manuela, de sete anos. Fazia nas festas uma pesquisa de saúde que achava ser do governo. Depois da queda ofereceram um tratamento para a menina num abrigo com cama, comida e luz. Ele a levou, achou que estava salvando a filha e quis salvar todo mundo: pôs a Rua dos Ipês inteira na lista, um por um, com recibo. Era mentira. A filha e todos os que ele levou foram usados pela Operação. Disseram que ele a veria quando fechasse a cota. Quando fechou, ele voltou lá de camisa passada, e a maca já estava pronta com o nome dele.
+**Quer** que todo mundo caiba na lista. **Mentira em que ele acredita.** "Eles tão no abrigo."
 **Onde.** Prólogo, educado. Volta na quadra (capítulo 3).
-**Luta.** Não atira. Lê nomes num megafone, e cada pessoa que ele cadastrou se levanta e vem. Parar a lista é a mecânica: quebrar o megafone, derrubar a prancheta.
-**Queda.** O Juninho acha o recibo com o nome da irmã. O jogador decide se o Toninho vai para a fila ou vai embora. **Dublagem:** cartório, sem pressa.
+**Luta.** Não luta para ferir: chama, puxa e empurra as pessoas para a fila. Lê nomes num megafone, e cada pessoa que ele cadastrou se levanta e vem. Quanto mais a vida dele cai, mais ele se descontrola, porque a verdade chega perto.
+**Queda.** Os que ele levou aparecem no escuro. O Juninho acha o primeiro recibo, o da Manuela, e escreve "Antônio" ao lado do nome dela. **Dublagem:** gentil, prestativo, sem pressa, até não conseguir mais negar.
 
 ### Novo 2. SHEILA PEDÁGIO, 41 anos, humana
 **Vida.** Dezessete anos numa cabine de pedágio vendo os outros viajarem. No dia da queda deixou a cancela aberta e a primeira caravana roubou a cabine com ela dentro. Nunca mais abriu de graça.
@@ -254,8 +254,9 @@ Prometeu à esposa que aquela era a última volta. Dois anos sem parar em estaç
 **Onde.** Lapa. **Luta.** Controlado: investida, salto de pistão, descarga elétrica e coroa. Enquanto houver antena de pé ele não morre: cada uma derrubada abre um pedaço da vida dele. Sem nenhuma, a armadura trava inteira, ele arranca o ferro e luta solto: garrafas, barrigadas em série e o bloco morto.
 **Queda.** Ele tira a coroa e oferece ao Marcos. **Som:** ferro, pistão, estática de rádio.
 
-### Novo 6. AGENTE 000, "o protótipo"
+### Novo 6. AGENTE 000, do FBP
 **Vida.** O primeiro de uma série de agentes. Ficou forte demais e parou de obedecer. **Jeito.** Muito pálido, óculos escuros, sempre de terno preto e gravata, maleta prata, voz baixa. Nunca perde a pose.
+**Quem é.** Ele não se apresenta. Na Quadra pergunta quem são eles, acha que não são importantes e luta. Quando some, cai o cartão de acesso: agente 000 do FBP. Ninguém sabe quem ele procura. Em Copacabana ele já descobriu: é o Marcos. No fim, o Rafael confirma por cima que tem gente poderosa metida nisso, e diz que ainda não entendeu até onde vai.
 **Onde.** Quadra (primeiro encontro, foge na fumaça) e Copacabana (rico, o mesmo terno preto com um exoesqueleto de ouro por cima do blazer, celular). **Luta.** Facas, revólver, fuzil e granada, tudo da maleta; depois, drone e laser de satélite.
 **Queda.** Ajeita a gravata pela última vez. A maleta abre com três armas: o jogador leva uma e ela se destrói.
 

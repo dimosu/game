@@ -47,7 +47,7 @@ Duas perguntas, nunca respondidas:
 |---|---|---|
 | Infectados e chefes infectados | não | não acham nada |
 | Capitão Brito, enquanto vivo | sabia | obedecia |
-| Toninho | sabe | diz que só anota |
+| Toninho | não sabe, e desconfia | insiste que todo mundo está no abrigo |
 | Duda, com a avó e o remédio | sabe | sim, por amor |
 | Dra. Helena | sabe | sim, um por milhões |
 | Rafael | sabe | sim, milhões por um |
