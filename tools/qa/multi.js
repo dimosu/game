@@ -915,8 +915,8 @@ async function player(b, uid, size, mobile) {
   // o chefe caça o convidado quando ele está mais perto
   // câmeras do Observador (noir/lente.js): iguais nos dois, e a que o convidado quebra some para o anfitrião
   if (await A.evaluate(() => !!(window.CHEFEON && PONTE.on && LENTE.z))) {
-    const cam = () => Promise.all(all.map((p) => p.evaluate(() => JSON.stringify(LENTE.L.map((o) => [Math.round(o.gx), o.by, o.q]))))); await wait(400); const c0 = await cam(); ok(c0[0] === c0[1] && c0[0].length > 20, 'câmeras do Observador iguais nos dois ' + c0[0].slice(0, 80));
-    await B.evaluate(() => { const o = LENTE.L.find((q) => !q.q); for (let i = 0; i < 3; i++) LENTE.tiro(o.gx - 60, o.gy, 1, 0, 400); }); await wait(700); const c1 = await cam(); ok(c1[0] === c1[1] && c1[0] !== c0[0], 'câmera que o convidado quebra some nos dois');
+    const cam = () => Promise.all(all.map((p) => p.evaluate(() => JSON.stringify(LENTE.L.filter((o) => o.tipo !== 'drone').map((o) => [Math.round(o.gx), o.by, o.q]))))); await wait(400); const c0 = await cam(); ok(c0[0] === c0[1] && c0[0].length > 20, 'câmeras do Observador iguais nos dois ' + c0[0].slice(0, 80));
+    await B.evaluate(() => { const o = LENTE.L.find((q) => !q.q && q.tipo !== 'drone'); for (let i = 0; i < 3; i++) LENTE.tiro(o.gx - 60, o.gy, 1, 0, 400); }); await wait(700); const c1 = await cam(); ok(c1[0] === c1[1] && c1[0] !== c0[0], 'câmera que o convidado quebra some nos dois');
   }
   await B.evaluate(() => { const z = S.boss; S.player.x = z.x + 60; }); await wait(400);
   await A.evaluate(() => { const b = S.bots[0], z = S.boss; S.player.x = z.x - 600; z.btgT = -99; });

@@ -6,14 +6,14 @@ window.VILOES = (() => {
   const K = 90 / 62, R = Math.random, rnd = (a, b) => a + R() * (b - a), cl = (v, a, b) => Math.max(a, Math.min(b, v)); let V = null, id = "", num = 0;
   // corpo = o mais perto que já existe; troca quando a folha do Codex chegar
   const CORPO = { adega: "pedreiro", lava: "mutante", quadra: "civil", copa: "torcedor", lapa: "brutao" }, NOMES = ["Marlene, casa quatro.", "Seu Osvaldo, dos fundos.", "Os gêmeos da vinte e dois.", "Cátia do salão. Febre aos seis.", "Edson, cozinheiro.", "Dona Zuleide. Assinou com o dedo."];
-  const diz = (q, t) => { try { HIST.X.diz(q, t); } catch (e) {} }, fora = (l) => { const p = S.player, m = M(), meia = VW / 2 + 40, a = p.x + l * meia; return cl(a, m.inner[0] + 20, m.inner[1] - 20); };
+  const diz = (q, t) => { try { HIST.X.diz(q, t, 1); } catch (e) {} }, fora = (l) => { const p = S.player, m = M(), meia = VW / 2 + 40, a = p.x + l * meia; return cl(a, m.inner[0] + 20, m.inner[1] - 20); };
   const nasce = (x, v, hp) => { const z = spawnZombie({ x, y: 322 }, "in", v); if (!z) return null; z.x = x; z.y = z.gy = 322; z.saiu = null; z.emerge = 0; z.state = "in"; z.bar = null; if (hp) z.hp = z.maxHp = hp; return z; };
   const naVista = (x) => Math.abs(x - (S.cam.x + VW / 2)) < VW / 2 + 14;
   // ---------- quem manda em cada fase ----------
   const DE = { adega: "adega", lava: "lava", quadra: "quadra", laje: "obs", cristo: "cap", copa: "copa", lapa: "lapa" }, RODA = ["adega", "agente1", "lava", "quadra", "obs", "mecha", "copa", "agente2", "cap", "lapa"], SC = { adega: 1.24, lava: 1.18 };
   /** campanha: o chefe da fase. Sobrevivência: a cada chefe, um diferente, começando pelo da casa */
   function tipo(n) { const mz = window.MISSOES && MISSOES.tipo(); if (mz) return mz; const cz = MAPA_ON && M().criador, q = cz && cz.ondas && cz.ondas.quem; /* mapa do criador: o chefe que o autor escolheu */ if (q && q !== "nenhum") return { capitao: "cap", observador: "obs" }[q] || q; const m = M().id; if (window.HIST && HIST.camp()) return m === "lapa" ? "" : DE[m] || "obs"; const i = Math.max(0, RODA.indexOf(DE[m] || "obs")); return RODA[(i + Math.max(0, Math.round(n / 7) - 1)) % RODA.length]; }
-  function nome(n) { const k = tipo(n); if (!k) return "O DONO DO ESCURO"; if (k === "obs") return "O OBSERVADOR"; if (k === "cap") return "O CAPITÃO BRITO"; if (/^agente/.test(k)) return "AGENTE 000"; if (k === "mecha") return "GUARÁ-01"; return ROTEIRO[k].vilao.nome; }
+  function nome(n) { const k = tipo(n); if (!k) return "O DONO DO ESCURO"; if (k === "obs") return "O OBSERVADOR"; if (k === "cap") return "O CAPITÃO BRITO"; if (/^agente/.test(k)) return k === "agente1" && window.HIST && HIST.camp() ? "HOMEM DE TERNO" : "AGENTE 000"; if (k === "mecha") return "GUARÁ-01"; return ROTEIRO[k].vilao.nome; }
   function chama(k) { if (/^agente/.test(k)) return AGENTE.chama(+k.slice(-1)); if (k === "mecha") return MECHA.chama(); const d = ROTEIRO[k] && ROTEIRO[k].vilao; if (!d) return null; id = S.runId + M().id; comeca(d, M(), k); if (!V) return null; const z = V.z; z.premio = 1; S.boss = z; S.bossSpawned = 1; z.seen = 1; try { UI.bossShow(z); } catch (e) {} return z; }
   /** o salto do Observador: agacha, sobe por cima dos telhados, a luz vermelha procura quem joga e ele cai em cima */
   function salto(q, p, dt) {
@@ -38,12 +38,12 @@ window.VILOES = (() => {
   /** a antena viva mais perto de quem joga */
   const antena = () => { const p = S.player; let r = null, d = 1e9; if (V) for (const b of V.bat) if (b.state !== "dead") { const e = Math.abs(b.x - p.x) + Math.abs(b.y - p.y) * 2; if (e < d) { d = e; r = b; } } return r; };
   function comeca(d, m, k = m.id) {
-    const p = S.player, l = p.x > (m.inner[0] + m.inner[1]) / 2 ? -1 : 1, z = nasce(fora(l), CORPO[k], Math.round(zHP(S.round) * (S.round >= 14 ? 30 : 13))); if (!z) return; if (wallBetween(z.x, p.x, p.gy != null ? p.gy : p.y)) { const q = lugarPerto(p, l, VW / 2 + 40, 20); if (Math.abs(q.y - 322) < 4) poeNo(z, q); } z.vil = k; if (SC[k]) z.sc = SC[k]; z.nome = d.nome; z.elite = 0; z.ab = null; z.scale = z.scale || 1; V = { z, d, id: k, esc: 1, st: "anda", tq: 0, pn: [], placa: 3, t: 0, cd: 3, lendo: 0, dor: 0, quebra: 0, mare: 0, mt: 0, agarra: 0, sol: 0, bat: [], tum: 0 };
+    const p = S.player, lr = k === "adega" && window.PORTAO && PORTAO.limite(), l = lr ? (p.x - lr[0] > 260 ? -1 : 1) : p.x > (m.inner[0] + m.inner[1]) / 2 ? -1 : 1, z = nasce(lr ? cl(fora(l), lr[0] + 20, lr[1] - 20) : fora(l), CORPO[k], Math.round(zHP(S.round) * (S.round >= 14 ? 30 : 13))); if (!z) return; if (lr) z._lim = lr; else if (wallBetween(z.x, p.x, p.gy != null ? p.gy : p.y)) { const q = lugarPerto(p, l, VW / 2 + 40, 20); if (Math.abs(q.y - 322) < 4) poeNo(z, q); } z.vil = k; if (SC[k]) z.sc = SC[k]; z.nome = d.nome; z.elite = 0; z.ab = null; z.scale = z.scale || 1; V = { z, d, id: k, esc: 1, st: "anda", tq: 0, pn: [], placa: 3, t: 0, cd: 3, lendo: 0, dor: 0, quebra: 0, mare: 0, mt: 0, agarra: 0, sol: 0, bat: [], tum: 0 };
     if (k === "lapa") antenas(m); if (k === "adega") { if (PONTE.trazChefe) PONTE.trazChefe(z); ADEMIR.arma(V); }
     CINE.chefe(z, d.nome, d.sub, HIST.camp() ? d.falas : null);
   }
   /** no começo do update: decide a entrada e a saída. Nunca para o mundo por conta própria */
-  function passo(dt) { CHEFEON.passo(dt); if (window.DESPEDIDA) { DESPEDIDA.vigia(); if (DESPEDIDA.c) return; } if (window.DUVIDA) DUVIDA.passo(dt); if (window.HUMANO) HUMANO.passo(dt); if (window.RESPEITO) RESPEITO.passo(dt); if (window.GOLPES) GOLPES.passo(dt); if (window.ESTILO) ESTILO.passo(dt); if (window.LENTE) LENTE.passo(dt); if (window.MOTIVO) MOTIVO.passo(dt); if (window.MISSOES) MISSOES.passo(dt); if (window.AGENTE) AGENTE.passo(dt); if (window.MECHA) MECHA.passo(dt); if (window.GSOM) GSOM.passo(dt); if (window.LOJISTAS) LOJISTAS.passo(dt); if (window.FERIDAS) FERIDAS.passo(dt);
+  function passo(dt) { CHEFEON.passo(dt); if (window.DESPEDIDA) { DESPEDIDA.vigia(); if (DESPEDIDA.c) return; } if (window.DUVIDA) DUVIDA.passo(dt); if (window.HUMANO) HUMANO.passo(dt); if (window.RESPEITO) RESPEITO.passo(dt); if (window.GOLPES) GOLPES.passo(dt); if (window.ESTILO) ESTILO.passo(dt); if (window.LENTE) LENTE.passo(dt); if (window.ARENA) ARENA.passo(dt); if (window.MOTIVO) MOTIVO.passo(dt); if (window.MISSOES) MISSOES.passo(dt); if (window.AGENTE) AGENTE.passo(dt); if (window.MECHA) MECHA.passo(dt); if (window.GSOM) GSOM.passo(dt); if (window.LOJISTAS) LOJISTAS.passo(dt); if (window.FERIDAS) FERIDAS.passo(dt);
     if (CHEFEON.guest()) { if (V && CHEFEON.roda() && !CINE.on) { V.t += dt; if (V.id === "lava") pneus(dt); if (V.id === "adega") ADEMIR.discos(dt); } return; }
     if (!CHEFEON.roda() || !window.HIST || window.ETAPA && ETAPA.on || !HIST.camp() && !V) return; const m = M(), d = window.ROTEIRO && ROTEIRO[m.id] && ROTEIRO[m.id].vilao, k = S.runId + m.id; if (id !== k) { id = k; V = null; passo.feito = 0; } if (!d || CINE.on) return;
     if (!V) { if (m.id === "lapa" && HIST.camp() && S.round === d.onda && !passo.feito && !S.buyPhase.active && !S.player.dead && S.spawned > 3) { passo.feito = 1; comeca(d, m); } return; }
@@ -71,22 +71,29 @@ window.VILOES = (() => {
     q.paT = 0; fumaca(q); poeNo(q, lugarPerto(p, Math.sign(q.x - p.x) || 1, 150, 20)); q.vx = 0; q.face = Math.sign(p.x - q.x) || 1; if (!ag) { V.st = "anda"; V.cd = Math.max(V.cd, .9); V.corta = Math.max(V.corta || 0, 4); } fumaca(q); try { SFX.summon(cl((q.x - S.cam.x) / VW * 2 - 1, -1, 1)); } catch (e) {}
   }
   const fumaca = (q) => { for (let i = 0; i < 22; i++) PONTE.G.part.push({ x: q.x * K + rnd(-20, 20), y: (322 - q.y) * K + rnd(4, 96), z: rnd(4, 22), s: rnd(5, 11), c: [.16, .15, .15], a: .6, vx: rnd(-34, 34), vy: rnd(6, 34), vida: rnd(.5, 1.1), cres: 12 }); };
+  /** o chefe está entre um golpe e outro da regra dele? Só aí entra um golpe do repertório (luta.js) */
+  const livre = (q) => { const s = q.ex && q.ex.st || ""; if (V.id === "adega") return V.st === "anda" && V.modo !== "bt"; if (V.id === "lapa") return s === "anda" && !q.ex.falha; if (s) return false; return V.id === "lava" ? V.st === "anda" : V.id === "quadra" ? !(V.lendo > 0) : !(V.agarra > 0); };
   /** corpo do vilão a cada passo. true = eu mando, o jogo não mexe */
-  function z(q, dt) { if (q.vil === "mecha") return MECHA.z(q, dt); parede(q, dt); if (q.vil === "agente" || q.vil === "drone") return AGENTE.z(q, dt); if (q.vil === "trem") return ESTILO.trem(q, dt);
+  function z(q, dt) { if (window.ARENA && ARENA.toma(q, dt)) return true; if (q.vil === "mecha") return MECHA.z(q, dt); parede(q, dt); if (q.vil === "agente" || q.vil === "drone") return AGENTE.z(q, dt); if (q.vil === "trem") { if (window.LUTA && !q.etapa && q.state === "in" && LUTA.toma(q, dt, !(q.ex && q.ex.st))) { phys(q, dt); return true; } return ESTILO.trem(q, dt); }
     if (!V) { q.vil = 0; return false; } const p = S.player, dx = p.x - q.x, ad = Math.abs(dx); if (q.vil === "antena") { q.stun = 0; q.anim = "Idle"; q.vx = q.vy = 0; return true; }
-    if (V.id !== "adega" && ESTILO.extra(q, dt, V)) { phys(q, dt); return true; }
+    if (window.LUTA && q === V.z && LUTA.toma(q, dt, livre(q))) { phys(q, dt); return true; }
+    if (V.id !== "adega" && V.id !== "lapa" && ESTILO.extra(q, dt, V)) { phys(q, dt); return true; }
     if (V.id === "adega") return ADEMIR.z(q, dt);
     if (V.id === "lava") {
       const m = M(), furia = V.placa <= 0, anda = (v) => { q.x = cl(q.x + v * dt, m.inner[0] + 16, m.inner[1] - 16); q.anim = Math.abs(v) > 100 ? "Run" : v ? "Walk" : "Idle"; }; V.tq -= dt; q.vx = 0; q.agach = 0; if (V.st !== "tonto") q.face = Math.sign(dx) || 1;
-      if (V.st === "anda") { V.cd -= dt; if (ad < 46) { V.st = "prepara"; V.tq = .4; } else if (V.cd < 0 && ad > 80) { V.st = "ergue"; V.tq = .7; } else anda(q.face * (furia ? 128 : ad > Math.min(165, PONTE.G.cam.mh * innerWidth / innerHeight / K * .34) ? 58 : ad < 88 ? -46 : 0)); }
-      else if (V.st === "ergue") { anda(0); q.anim = "Attack"; if (V.tq <= 0) { V.pn.push({ x: q.x + q.face * 20, y: 46, vy: 40, v: q.face * (furia ? 270 : 215), a: 0, t: 0 }); CINE.som.toca("arrasta"); V.st = "anda"; V.cd = furia ? 2 : 2.9; if (!V.dica) { V.dica = 1; diz("JUNINHO", "Pneu pegando fogo! Chuta de volta nele!"); } } }
+      if (!V.pl) V.pl = pilhas(m, q); const P_ = V.pl.filter((o) => o.n > 0).sort((a, b) => Math.abs(a.x - q.x) - Math.abs(b.x - q.x))[0]; if (!P_) { for (const o of V.pl) if (Math.abs(o.x - p.x) > VW * .7) o.n = 4; }
+      if (V.st === "anda") { V.cd -= dt; if (ad < 46) { V.st = "prepara"; V.tq = .4; } else if (V.cd < 0 && ad > 80 && P_) { V.st = "busca"; V.tq = 2.6; V.al = P_.x; } else anda(q.face * (furia ? 128 : ad > Math.min(165, PONTE.G.cam.mh * innerWidth / innerHeight / K * .34) ? 58 : ad < 88 ? -46 : 0)); }
+      // vai até a pilha, tira um pneu, põe em pé no chão, encosta o maçarico até a borracha pegar e empurra
+      else if (V.st === "busca") { const l = V.al - q.x; if (ad < 40) { V.st = "prepara"; V.tq = .4; } else if (Math.abs(l) > 14) { q.face = Math.sign(l) || 1; anda(q.face * (furia ? 170 : 125)); if (V.tq <= 0) { V.st = "anda"; V.cd = 1.2; } } else { const o = V.pl.find((o) => o.x === V.al); if (o) o.n--; V.st = "acende"; V.tq = V.tqa = furia ? .7 : .95; CINE.som.toca("arrasta"); } }
+      else if (V.st === "acende") { anda(0); q.agach = .6; if (V.tq <= 0) { V.pn.push({ x: q.x + q.face * 34, y: 0, vy: 0, v: q.face * (furia ? 270 : 215), a: 0, t: 0 }); CINE.som.toca("arrasta"); V.st = "empurra"; V.tq = .3; V.cd = furia ? 1.4 : 2.1; if (!V.dica) { V.dica = 1; diz("JUNINHO", "Ele tacou fogo no pneu! Chuta de volta nele!"); } } }
+      else if (V.st === "empurra") { anda(0); q.anim = "Attack"; if (V.tq <= 0) V.st = "anda"; }
       else if (V.st === "prepara") { anda(0); q.anim = "Attack"; if (V.tq <= 0) { V.st = "bate"; V.tq = .5; if (ad < 56 && Math.abs(p.y - q.y) < 50) hurtPlayer(22, q.face * 280); } }
       else if (V.st === "bate") { anda(0); if (V.tq <= 0) V.st = "anda"; }
       else if (V.st === "tonto") { anda(0); q.agach = .7; if (V.tq <= 0) V.st = "anda"; }
       phys(q, dt); return true; }
     if (V.id === "quadra") { // nunca briga: guarda distância e lê a lista. Machucar durante a leitura quebra o megafone em três vezes
       q.face = Math.sign(dx) || 1; if (V.quebra >= 3) { q.anim = "Idle"; q.vx = 0; phys(q, dt); return true; } V.cd -= dt;
-      if (V.lendo > 0) { V.lendo -= dt; q.anim = "Idle"; q.vx = 0; if (V.lendo <= 0) { V.dor = 0; for (const l of [-1, 1]) { const x = fora(l); if (!naVista(x)) { const n = nasce(x, ["ze", "ze3", "vovo", "gari", "motoboy"][R() * 5 | 0]); if (n) n.run = true; } } } }
+      if (V.lendo > 0) { V.lendo -= dt; q.anim = "Idle"; q.vx = 0; if (V.lendo <= 0) { V.dor = 0; if (HIST.camp()) V.multa = 3; /* na campanha ninguém vem: quem deixou ele terminar a lista leva três cobranças seguidas */ else for (const l of [-1, 1]) { const x = fora(l); if (!naVista(x)) { const n = nasce(x, ["ze", "ze3", "vovo", "gari", "motoboy"][R() * 5 | 0]); if (n) n.run = true; } } } }
       else { if (V.cd < 0) { V.cd = 6.5; V.lendo = 2.4; V.dor = 0; diz("TONINHO RECIBO", NOMES[V.nn = ((V.nn || 0) + 1) % NOMES.length]); } const m = M(), al = ad < 120 ? -q.face : ad > 210 ? q.face : 0, x = q.x + al * 66 * dt; q.anim = al && x > m.inner[0] + 20 && x < m.inner[1] - 20 ? "Walk" : "Idle"; if (q.anim === "Walk") q.x = x; q.vx = 0; }
       phys(q, dt); return true; }
     if (V.id === "copa") { V.sol -= dt; if (V.agarra > 0) { V.agarra -= dt; q.vx = 0; q.anim = "Attack"; q.face = Math.sign(dx) || 1; p.vx = 0; p.x = cl(p.x - q.face * 0 + (V.lado || -1) * 34 * dt, M().inner[0] + 10, M().inner[1] - 10); q.x = cl(p.x - q.face * 17, M().inner[0], M().inner[1]); if ((V.dg = (V.dg || 0) - dt) < 0) { V.dg = .6; hurtPlayer(7); } if (V.agarra <= 0) V.sol = 3; phys(q, dt); return true; }
@@ -99,11 +106,19 @@ window.VILOES = (() => {
   function dano(q, d, src) { if (CHEFEON.guest()) return d; if (q.vil === "mecha") return MECHA.dano(q, d, src); if (q.vil === "agente" || q.vil === "drone") return AGENTE.dano(q, d, src);
     if (!V || q !== V.z) return d;
     if (V.id === "adega") return ADEMIR.dano(q, d, src);
-    if (V.id === "lava") return V.st === "tonto" ? d * 1.5 : V.st === "ergue" ? d : d * [1, .6, .45, .32][V.placa];
+    if (V.id === "lava") return V.st === "tonto" ? d * 1.5 : V.st === "acende" ? d : d * [1, .6, .45, .32][V.placa];
     if (V.id === "quadra" && V.lendo > 0) { V.dor += d; if (V.dor > q.maxHp * .035) { V.lendo = 0; V.quebra++; V.cd = 5; CINE.som.toca("batida"); diz(V.quebra >= 3 ? "JUNINHO" : "TONINHO RECIBO", V.quebra >= 3 ? "Quebrou o megafone! Ele não chama mais ninguém!" : "Ei! Tem fila!"); } return d; }
     if (V.id === "quadra") return V.quebra >= 3 ? d * 1.5 : d * .55;
     if (V.id === "copa") { if (V.agarra > 0) { V.dor += d; if (/melee|kick|soco|chute/.test(src) || V.dor > q.maxHp * .02) { V.agarra = 0; V.sol = 3.4; q.vx = -q.face * 120; CINE.som.toca("assobio2"); } } return V.alta ? d * .35 : d * 1.25; }
     if (V.id === "lapa") if (V.n) { const piso = q.maxHp * (.4 + .55 * V.n / (V.nt || 1)); d *= q.ex && q.ex.st === "falha" ? .9 : .4; if (q.hp - d <= piso) { d = Math.max(0, q.hp - piso); if (R() < .3) GOLPES.estilhaco(q.x, q.y - 46, 4, [8, 5, 1.6]); if ((V.avT || 0) < V.t) { V.avT = V.t + 9; diz("DUDA", "Não entra bala! Enquanto tiver antena, ele não cai!"); } } return d; } if (V.id === "lapa") return q.ex && q.ex.st === "perdido" ? d * 1.8 : d * .9; return d;
+  }
+  /** quatro pilhas de pneu velho espalhadas pela área da luta: é daqui que sai cada pneu que ele joga */
+  const pilhas = (m, q) => { const a = m.inner[0] + 70, b = m.inner[1] - 70, c = cl(S.player.x, a + 260, b - 260); return [-300, -105, 105, 300].map((d) => ({ x: Math.round(cl(c + d, a, b)), n: 4 })); };
+  /** pneu na mão do Moacir, ainda no chão. k = quanto a borracha já pegou fogo, de 0 a 1 */
+  function acendendo(PL, LZ, q, k, dt, tempo) {
+    const f = q.face || 1, x = (q.x + f * 34) * K, b = window.FIGURA && FIGURA.ponto(q, "bico"), bx = b ? b[0] : q.x * K + f * 26, by = b ? b[1] : 40, tx = x - f * 6, ty = 27, a = Math.atan2(ty - by, tx - bx), y0 = -3; pneu(PL, LZ, x, 22, 0, 0, tempo, 1);
+    ESTILO.chama(PL, LZ, bx, by, 14, a, .34, tempo); const t = ATOR.obj("pneu-fogo" + (tempo * 12 & 3), 1, 1, () => {}); if (k > .3) { const e = (k - .3) / .7; if (e > .55 && t && t.w > 9) PL.push(ATOR.quad(t, x, y0, 15, 0, { d: -f, ax: 1 - 25 / t.w, ay: 0, cor: [1, 1, 1, .55], rug: 1 })); else for (let i = 0; i < 2; i++) { const a = -f * (.2 + R() * 1.5 * e * 1.8) + 1.57; PONTE.G.part.push({ x: x + Math.cos(a) * 20, y: 22 + Math.sin(a) * 20, z: 15, s: rnd(1.4, 3.4), cres: 3, c: R() < .5 ? [7, 2.8, .6] : [9, 5, 1.4], a: .95, vx: rnd(-8, 8), vy: rnd(24, 60), g: -40, vida: rnd(.14, .3) }); } LZ.push({ x, y: 40, z: 34, r: 60 + 120 * e, c: [1, .5, .16], i: 2.6 * e }); }
+    if (R() < dt * 26) PONTE.G.part.push({ x: tx, y: ty, z: 16, s: .8, c: [9, 6, 2.4], a: 1, vx: -f * rnd(-40, 90), vy: rnd(20, 110), g: 260, vida: rnd(.2, .5) }); if (R() < dt * 9) PONTE.G.part.push({ x, y: 46, z: 10, s: 4, cres: 14, nuv: .5, c: [.04, .038, .04], a: .5, vx: rnd(-8, 8), vy: 34, g: -10, vida: 1.2 });
   }
   /** pneu pegando fogo: a roda gira, a chama não. O vento da corrida joga o fogo para trás */
   function pneu(PL, LZ, x, y, a, v, tempo, frio) {
@@ -114,10 +129,12 @@ window.VILOES = (() => {
  function desenha(PL, LZ, dt, tempo) {
     if (!V) return; const G = PONTE.G, tex = G.tex, c = (S.cam.x + VW / 2) * K;
     if (V.id === "adega") ADEMIR.desenha(PL, LZ, dt, tempo);
-    if (V.id === "lava") { for (const o of V.pn) pneu(PL, LZ, o.x * K, 22 + o.y * K, o.a, o.v, tempo);
-      const q = V.z, b = q._nr; if (b && q.state !== "dead") for (let i = 0; i < V.placa; i++) { // peças de carro amarradas: caem uma a uma
-        const n = ["coxa", "ombro", "peito"][3 - V.placa + i] || "peito", t = ATOR.obj("moacir-placa-" + n, 24, 30, (r) => { r(0, 0, 24, 30, "#3d5268"); r(0, 10, 24, 3, "#4a3222"); }), d = q.face || 1, y0 = Math.max(0, q.alto || 0), g = q.agach || 0; if (!t) continue;
-        const [x, y, e] = { peito: [2, 62, .8], ombro: [-4, 84, .78], coxa: [3, 30, .95] }[n]; PL.push(ATOR.quad(t, q.x * K + d * x, y0 + y - g * y * .28, 7 + (n === "ombro" ? 2 : n === "peito" ? 1 : 0), 0, { d, ax: .5, ay: .5, ex: e, ey: 1, cor: [1.2, 1.2, 1.2, 0], rug: .4 })); } }
+    if (V.id === "lava") { const t0 = ATOR.obj("pneus-pilha", 46, 58, (r) => { for (let i = 0; i < 5; i++) r(1, i * 11 + 3, 44, 10, "#1b1b1f"); }); if (t0) for (const o of V.pl || []) { const f = (o.n + 1) / 5, h = t0.h * f; PL.push({ tex: t0, o: [o.x * K - t0.w / 2, 0, -14], u: [t0.w, 0, 0], w: [0, h, 0], n: [0, 0, 1], uv: [0, 1 - f, 1, 1], cor: [1, 1, 1, 0], rug: .85 }); } // cada pneu que ele pega some do alto da pilha
+      if (V.z.state !== "dead" && V.st === "acende") acendendo(PL, LZ, V.z, 1 - V.tq / (V.tqa || 1), dt, tempo); if (V.z.state === "dead") while (V.placa > 0 && V.placaV === V.placa) { V.placa--; }
+      for (const o of V.pn) pneu(PL, LZ, o.x * K, 22 + o.y * K, o.a, o.v, tempo);
+      // a lataria faz parte do corpo dele (corpos.js). Aqui só a chapa que acabou de ser arrancada: voa, gira, quica e fica no chão
+      const q = V.z, G0 = 322; if (V.placaV == null) V.placaV = V.placa; if (V.placa < V.placaV) { const k = ["coxa", "ombro", "peito"][2 - V.placa] || "peito"; V.placaV = V.placa; (V.lata = V.lata || []).push({ k, x: q.x * K, y: { coxa: 40, ombro: 96, peito: 78 }[k], vx: -(q.face || 1) * rnd(90, 150), vy: rnd(150, 220), a: 0, w: rnd(6, 10) * (R() < .5 ? -1 : 1), q: 0 }); GOLPES.estilhaco(q.x, q.y - 50, 14, [8, 6, 2.4]); }
+      for (const o of V.lata || []) { if (o.q < 3) { o.vy -= 620 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.a += o.w * dt; if (o.y < 5 && o.vy < 0) { o.y = 5; o.q++; o.vy *= -.36; o.vx *= .5; o.w *= .5; if (o.q === 1) CINE.som.toca("batida"); if (o.q >= 3) o.a = Math.round(o.a / Math.PI) * Math.PI + 1.45; } } const t = ATOR.obj("moacir-placa-" + o.k, 24, 30, (r) => { r(0, 0, 24, 30, "#3d5268"); }); if (t) PL.push(ATOR.quad(t, o.x, o.y, 4, o.a, { ax: .5, ay: .5, rug: .4 })); } }
     for (const b of V.bat) { // antena de rua: manda no exoesqueleto do Rei Momo. Cada pulso vermelho é uma ordem
       const vivo = b.state !== "dead", f = b.hp / b.maxHp, t = ATOR.obj(vivo ? f < .55 ? "antena-exo-dano" : "antena-exo" : "antena-exo-caida", 40, 96, (r) => { r(18, 0, 3, 80, "#59626a"); r(8, 70, 24, 26, "#3a4238"); }), x = b.x * K, alt = (322 - b.gy) * K; if (!t) continue; const tr = b.hitT > 0 || b.flashT > 0 ? rnd(-1.5, 1.5) : 0;
       PL.push({ tex: t, o: [x - t.w / 2 + tr, alt, 5], u: [t.w, 0, 0], w: [0, t.h, 0], n: [0, 0, 1], uv: [0, 0, 1, 1], cor: [1.1, 1.1, 1.08, 0], rug: .45 }); if (!vivo) { if (R() < dt * 5) GOLPES.estilhaco(b.x, b.gy - 10, 3, [7, 4, 1.4]); continue; }

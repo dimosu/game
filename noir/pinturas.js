@@ -21,11 +21,14 @@ window.PINTURA = (() => {
     return (c) => {
       const [o, x] = G().novo(c.width, c.height); x.drawImage(c, 0, 0); const D = x.getImageData(0, 0, o.width, o.height), d = D.data;
       let sm = 0, k = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 40) { sm += luma(d, i); k++; } const meio = Math.max(.06, sm / Math.max(1, k));
+      // claridade do material em volta (madeira clara, aço escuro): a tinta cobre o material, só o volume fica
+      const W1 = o.width + 1, I = new Float64Array(W1 * (o.height + 1)), Q = new Uint32Array(I.length); for (let y = 0; y < o.height; y++) for (let x1 = 0, a = 0, b = 0; x1 < o.width; x1++) { const i = (y * o.width + x1) * 4, t = d[i + 3] > 40; if (t) { a += luma(d, i); b++; } const j = (y + 1) * W1 + x1 + 1; I[j] = I[j - W1] + a; Q[j] = Q[j - W1] + b; }
+      const volta = (x1, y1) => { const a = Math.max(0, x1 - 4), b = Math.min(o.width, x1 + 5), c1 = Math.max(0, y1 - 2) * W1, e = Math.min(o.height, y1 + 3) * W1; return (I[e + b] - I[e + a] - I[c1 + b] + I[c1 + a]) / Math.max(1, Q[e + b] - Q[e + a] - Q[c1 + b] + Q[c1 + a]); };
       for (let py = 0; py < o.height; py++) for (let px = 0; px < o.width; px++) {
         const i = (py * o.width + px) * 4; if (d[i + 3] < 40) continue; const u = (px + .5 - cm[0]) / cm[2], v = (py + .5 - cm[1]) / cm[3];
         const s = perto(S, Math.floor(cs[0] + u * cs[2]), Math.floor(cs[1] + v * cs[3])), a = perto(A, Math.floor(ca[0] + u * ca[2]), Math.floor(ca[1] + v * ca[3])); if (s < 0) continue;
         const dif = a < 0 ? 1 : Math.min(1, (Math.abs(S.data[s] - A.data[a]) + Math.abs(S.data[s + 1] - A.data[a + 1]) + Math.abs(S.data[s + 2] - A.data[a + 2])) / 60); if (dif <= .05) continue;
-        const luz = Math.min(1.7, Math.max(.35, .45 + .55 * luma(d, i) / meio)), piso = Math.max(1, .3 / media) ** .35;
+        const luz = Math.min(1.7, Math.max(.35, .45 + .55 * luma(d, i) / Math.max(meio, volta(px, py)))), piso = Math.max(1, .3 / media) ** .35;
         for (let q = 0; q < 3; q++) d[i + q] = Math.min(255, d[i + q] * (1 - dif) + S.data[s + q] * luz * piso * dif);
       }
       x.putImageData(D, 0, 0); return o;
@@ -88,7 +91,7 @@ window.PINTURA = (() => {
     const o = G().ARMA[id]; return naCache(FOLHA, id + "." + skin + CONFIG.gore, 4, o, () => { const [L, T, D, B] = ARM.pele.FO, P = [...o.quadros, o.movel, o.pente].filter(Boolean), w = o.w + L + D, h = o.h + T + B, [c, x] = G().novo(w * ARM.pele.quadros(), h * P.length); return { de: o, P, w, h, c, x, tem: new Set() }; });
   }
   /** cor viva ou clara acende sozinha: alfa 250 é "pintura de luz" no boneco.js (cor pura, sem a sombra da rua). O escuro da arma continua recebendo a luz do lugar */
-  function acesa(d) { for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 251) continue; const a = Math.max(d[i], d[i + 1], d[i + 2]), b = Math.min(d[i], d[i + 1], d[i + 2]); if (a > 120 && (a - b > a * .4 || a > 195)) d[i + 3] = 250; } }
+  function acesa(d) { for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 251) continue; const a = Math.max(d[i], d[i + 1], d[i + 2]), b = Math.min(d[i], d[i + 1], d[i + 2]); if (a > 120 && (a - b > a * .4 || a > 195)) { const k = .56 + .2 * (a - b) / a; d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; d[i + 3] = 250; } } } // a luz pura ainda passa pela exposição e pelo brilho da câmera: sem baixar aqui, olho, osso e fogo viravam borrão branco
   let RAS = null; /** troca no atlas o quadro da arma que está na mão */
   function anima(v, id, skin) {
     const f = ARM.pele.quadro(), o = v.o; if (v.f === f && v.fo === o) return; v.f = f; v.fo = o; const A = folhaViva(id, skin), O = A.de, a = v.a, B = G().B, ex = (o.dx - ARM.pele.FO[0]) * 3, ey = (o.dy - ARM.pele.FO[1]) * 3, W = o.w * 3, H = o.h * 3;

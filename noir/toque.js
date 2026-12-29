@@ -73,7 +73,7 @@ body.tq.hudEditing #strip,body.tq.hudEditing #topC,body.tq.hudEditing #pauseBar,
   pa.addEventListener("click", () => $("pauseBtn").onclick()); ma.addEventListener("click", () => UI.phoneOpen()); pu.addEventListener("click", () => { if (!$("pauseBar").classList.contains("hidden")) $("bSkip").onclick(); });
   $("nhGran").addEventListener("pointerdown", (e) => { toque(e); GRAN.prox(); });
   // armas: tocar escolhe, puxar para cima larga no chão
-  let puxa = null; $("nhArma").addEventListener("pointerdown", (e) => { const b = e.target.closest(".sl button"); if (!b) return; toque(e); const i = [...b.parentNode.children].indexOf(b); if (i === 2 || S.player.ws[i]) S.input.slot = i; puxa = { id: e.pointerId, y: ROTL.a ? rotPt(e.clientX, e.clientY)[1] : e.clientY, i }; });
+  let puxa = null; $("nhArma").addEventListener("pointerdown", (e) => { const b = e.target.closest(".sl button"); if (!b) return; toque(e); const i = [...b.parentNode.children].indexOf(b); if (i === 3) { if (window.ACESS) ACESS.troca(); return; } if (i === 2 || S.player.ws[i]) S.input.slot = i; puxa = { id: e.pointerId, y: ROTL.a ? rotPt(e.clientX, e.clientY)[1] : e.clientY, i }; });
   addEventListener("pointerup", (e) => { if (!puxa || puxa.id !== e.pointerId) return; const p = puxa; puxa = null; if (p.i < 2 && S.mode === "play" && S.player.ws[p.i] && p.y - rotPt(e.clientX, e.clientY)[1] > 70) dropGun(p.i); }, true);
   addEventListener("pointercancel", () => { puxa = null; }, true);
 

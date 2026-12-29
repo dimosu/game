@@ -114,19 +114,20 @@ uniform vec3 uInC,uInB,uInH; uniform vec3 uAmbC,uAmbB,uHaz; uniform vec4 uNev; u
 void main(){
   vec4 c=texture(uC,s); vec4 nn=texture(uNn,s); float d=texture(uD,s).r; vec3 p=mundo(s,d), n, v; bool px=c.a>.5/255.&&c.a<1.5/255.;
   if(px){ float k=floor(nn.z*255.+.5); vec2 f=(vec2(floor(k/16.),mod(k,16.))+.5)/16.; p.xy+=.5-f; vec2 m=nn.xy*2.-1.; n=normalize(vec3(m,sqrt(max(1.-dot(m,m),.02)))); } else n=normalize(nn.xyz*2.-1.);
-  v=normalize(vec3(uCam.xy,uCam.z)-p); vec3 alb=pow(c.rgb,vec3(2.2)); float em=c.a;
+  v=normalize(vec3(uCam.xy,uCam.z)-p); vec3 alb=pow(c.rgb,vec3(2.2)); if(px) alb=alb*1.18+.011; /* pano preto de verdade ainda devolve um pouco de luz: sem isso a roupa escura vira um buraco recortado */ float em=c.a;
   bool dn=dentro(p); vec3 L=dn?mix(uInB,uInC,n.y*.5+.5):mix(uAmbB,uAmbC,n.y*.5+.5); vec3 esp=vec3(0.), borda=vec3(0.);
   if(!dn && uSolC.r+uSolC.g>.01 && em<1.5/255.){ float sh=recorte(vec3(floor(p.xy)+.5,p.z)); if(sh>.2) sh*=sombra(p+n*1.5,p+uSol.xyz*900.); float nd=clamp((dot(n,uSol.xyz)+.2)/1.2,0.,1.); L+=uSolC*nd*sh;
     if(px) borda+=uSolC*sh*pow(clamp(dot(n.xy,normalize(uSol.xy)),0.,1.),2.)*.55; vec3 h=normalize(uSol.xyz+v); esp+=uSolC*sh*pow(max(dot(n,h),0.),mix(180.,6.,nn.w))*(1.-nn.w)*mix(.2,1.6,1.-nn.w); }
   for(int i=0;i<uNL;i++){ vec3 dl=uLp[i].xyz-p; float D=length(dl), r=uLp[i].w; if(D>r) continue; dl/=D;
-    float f=1.-D/r; f*=f; float w=.35, nd=clamp((dot(n,dl)+w)/(1.+w),0.,1.); float k=f*cone(i,dl); if(k<.002) continue;
+    float f=1.-D/r; f*=f; float w=px?.62:.35, nd=clamp((dot(n,dl)+w)/(1.+w),0.,1.); float k=f*cone(i,dl); if(k<.002) continue;
     float sh=(i<uSomL && uLc[i].w>.5)?sombra(p+n*1.5,uLp[i].xyz):1.;
     L+=uLc[i].rgb*k*nd*sh;
+    if(px && uLc[i].w<=1.5){ vec2 q=dl.xy/max(length(dl.xy),.01); borda+=uLc[i].rgb*k*sh*pow(clamp(dot(n.xy,q),0.,1.),1.5)*.9; } /* poste e lâmpada também desenham a beirada do corpo: cabeça e ombros pegam a cor da luz de cima */
     if(uLc[i].w>1.5 && p.y>1. && p.z>-60.){ vec2 q=dl.xy/max(length(dl.xy),.01); borda+=uLc[i].rgb*f*sh*pow(clamp(dot(n.xy,q),0.,1.),1.5)*1.5; }
     vec3 h=normalize(dl+v); float ex=mix(180.,6.,nn.w); esp+=uLc[i].rgb*k*sh*pow(max(dot(n,h),0.),ex)*(1.-nn.w)*mix(.2,2.4,1.-nn.w); }
   if(p.y<4.){ float ao=1.; for(int i=0;i<uNS;i++){ vec2 q=(p.xz-vec2(uSr[i].x+uSr[i].z*.5,uSz[i]))/vec2(17.,9.); ao*=1.-.72*exp(-dot(q,q)); } L*=ao; esp*=ao; }
   float lm=max(L.r,max(L.g,L.b)); if(lm>1.1) L*=(1.1+(lm-1.1)/(1.+(lm-1.1)*.9))/lm; // luz forte não estoura a cor do pixel
-  if(px){ float h=max(L.r,max(L.g,L.b)); if(h>.7) L*=(.7+(h-.7)*.55)/h; /* clarao mais contido no corpo */ /* luz de pixel art: poucos tons chapados, sem degrade nem brilho liso */
+  if(px){ float h=max(L.r,max(L.g,L.b)); if(h>.9) L*=(.9+(h-.9)*.7)/h; /* clarao mais contido no corpo */ /* luz de pixel art: poucos tons chapados, sem degrade nem brilho liso */
     float y=max(dot(L,vec3(.3,.59,.11)),.004), q=exp2((floor(log2(y)*uDeg+.5))/uDeg); L*=mix(1.,q/y,uForca); esp*=1.-uForca;
     float b=max(borda.r,max(borda.g,borda.b)); borda*=mix(1.,b>.55?min(1.,1.6/b):0.,uForca)*.8; }
   vec3 col=alb*L+esp*.35+(alb*.8+.035)*borda/(1.+.25*max(borda.r,max(borda.g,borda.b)));
@@ -147,7 +148,8 @@ uniform vec4 uNev; uniform float uTime; uniform vec3 uHaz; uniform int uPas; uni
 void main(){ float d=texture(uD,s).r; vec3 p=mundo(s,d), c=vec3(uCam.xy,uCam.z), r=p-c; float T=length(r); r/=T; vec3 S=vec3(0.);
   ivec2 bj=ivec2(gl_FragCoord.xy)&3; int bi=bj.x^bj.y; float j=(float(((bi&1)<<3)|((bj.y&1)<<2)|((bi&2))|((bj.y&2)>>1))+.5)/16.;
   for(int i=0;i<uNL;i++){ float m=uLd[i].w>1.?1.:0.; vec3 q=uLp[i].xyz-c; float b=dot(q,r); vec3 x=q-r*b; float h=max(length(x),14.), R=uLp[i].w; if(h>R) continue; float hw=sqrt(R*R-h*h); float a0=max(b-hw,0.), a1=min(b+hw,T); if(a1<=a0) continue;
-    if(m>.5){ float g=(atan((a1-b)/h)-atan((a0-b)/h))/h*(1.-h/R); vec3 w=c+r*b; float nz=.55+.9*fbm(w.xy*.011+vec2(uTime*.05,-uTime*.03)+float(i)); S+=uLc[i].rgb*g*nz*.55*uNev.w*(fract(uLc[i].w)>.4?.25:fract(uLc[i].w)>.2?.5:1.); }
+    if(m<.5){ /* só o trecho do raio que passa dentro do facho: todas as amostras caem na luz, e quem não cruza o facho sai daqui */ vec3 dd=uLd[i].xyz; float cc=max(uLd[i].w-.02,0.); cc*=cc; float rd=dot(r,dd), od=-dot(q,dd), A2=rd*rd-cc, B2=od*rd+cc*b, C2=od*od-cc*dot(q,q); if(A2<-1e-4){ float De=B2*B2-A2*C2; if(De<=0.) continue; De=sqrt(De); float t0=(-B2+De)/A2, t1=(-B2-De)/A2; if(od+rd*(t0+t1)*.5<0.) continue; a0=max(a0,t0); a1=min(a1,t1); if(a1<=a0) continue; } }
+    if(m>.5){ float g=(atan((a1-b)/h)-atan((a0-b)/h))/h*smoothstep(0.,1.,1.-h/R); vec3 w=c+r*b; float nz=.55+.9*fbm(w.xy*.011+vec2(uTime*.05,-uTime*.03)+float(i)); S+=uLc[i].rgb*g*nz*.55*uNev.w*(fract(uLc[i].w)>.4?.25:fract(uLc[i].w)>.2?.5:1.); }
     else { vec3 A=vec3(0.); float st=(a1-a0)/float(uPas); for(int k=0;k<uPas;k++){ vec3 w=c+r*(a0+st*(float(k)+j)); vec3 l=uLp[i].xyz-w; float D=length(l); l/=D; float f=max(1.-D/R,0.); float e=f*f*cone(i,l); if(e>.004&&k%2==0&&uLc[i].w>.5) e*=sombra(w,uLp[i].xyz); A+=e*(.5+fbm(w.xy*.014+vec2(uTime*.07,0.))); } S+=uLc[i].rgb*A*st*.0011*uNev.w*(fract(uLc[i].w)>.4?.25:fract(uLc[i].w)>.2?.5:1.); } }
   // raios de sol no ar, recortados pelos mesmos prédios
   if(uSolC.r+uSolC.g>.01){ float ta=max(c.z-140.,0.), tb=min(T,c.z+520.); if(tb>ta){ float st=(tb-ta)/float(uPas), A=0.; for(int k=0;k<uPas;k++){ vec3 w=c+r*(ta+st*(float(k)+j)); if(!dentro(w)) A+=recorte(w)*(.45+.8*fbm(w.xy*.009+vec2(uTime*.03,-uTime*.015))); } S+=uSolC*A*st*uRaio; } }
@@ -163,7 +165,7 @@ void main(){ vec3 c=texture(uH,s).rgb; vec4 nn=texture(uNn,s); float d=texture(u
     float fr=mix(.12,1.,pow(clamp(1.-dot(-v,n),0.,1.),2.)); float t=3.+4.*h12(floor(p.xz)), st=9.; vec3 a=vec3(0.); float ok=0.;
     for(int i=0;i<uPasR;i++){ vec3 q=p+r*t; vec3 e=tela(q); if(e.x<0.||e.x>1.||e.y>1.||e.y<0.) break; float w=uCam.z-mundo(e.xy,texture(uD,e.xy).r).z; if(e.z>w+1. && e.z<w+80.+st){ float b=clamp(t*.012*(.4+nn.w*3.),0.,4.); a=textureLod(uH,e.xy,b).rgb; ok=smoothstep(1.,.86,e.y)*smoothstep(0.,.05,e.x)*smoothstep(1.,.95,e.x); break; } t+=st; st*=1.09; }
     c+=min(a,vec3(6.))*ok*fr*(1.-nn.w*1.6)*1.25; }
-  vec2 ez=vec2(textureSize(uAr,0)), e0=floor(s*ez-1.5)+1.; vec4 ar=(textureLod(uAr,e0/ez,0.)+textureLod(uAr,(e0+vec2(2.,0.))/ez,0.)+textureLod(uAr,(e0+vec2(0.,2.))/ez,0.)+textureLod(uAr,(e0+2.)/ez,0.))*.25; /* média de 4x4 pontos em 4 leituras: o filtro da placa já soma de 2 em 2 */ vec3 pw=mundo(s,texture(uD,s).r); ar*=mix(1.,.4,smoothstep(-30.,2.,pw.z)*smoothstep(1.,6.,pw.y)); /* o ar na frente do personagem não lava a cor dele */ c=mix(c,uHaz*1.6+ar.rgb*.5,ar.a*.5)+ar.rgb; if(any(isnan(c))||any(isinf(c))) c=vec3(0.); o=vec4(min(c,vec3(60.)),1.); }`);
+  vec2 ez=vec2(textureSize(uAr,0)), eu=s*ez-1., ei=floor(eu), ef=eu-ei; vec3 px3=vec3(ei.x-.5+1./(2.-ef.x),ei.x+2.,ei.x+3.5)/ez.x, py3=vec3(ei.y-.5+1./(2.-ef.y),ei.y+2.,ei.y+3.5)/ez.y, wx=vec3(2.-ef.x,2.,ef.x)*.25, wy=vec3(2.-ef.y,2.,ef.y)*.25; vec4 ar=vec4(0.); for(int a=0;a<3;a++) for(int b=0;b<3;b++) ar+=textureLod(uAr,vec2(px3[a],py3[b]),0.)*wx[a]*wy[b]; /* média de 4x4 pontos, passando macio de um bloco ao vizinho: 4x4 inteiro apaga o pontilhado, a passagem macia apaga o degrau */ vec3 pw=mundo(s,texture(uD,s).r); ar*=mix(1.,.4,smoothstep(-30.,2.,pw.z)*smoothstep(1.,6.,pw.y)); /* o ar na frente do personagem não lava a cor dele */ c=mix(c,uHaz*1.6+ar.rgb*.5,ar.a*.5)+ar.rgb; if(any(isnan(c))||any(isinf(c))) c=vec3(0.); o=vec4(min(c,vec3(60.)),1.); }`);
   // ---------- 5. partículas: chuva, brasa, poeira, sangue, faísca ----------
   const pPar = prog(`in vec2 a; in vec4 b; in vec4 c; in vec4 e; out vec4 co; out vec2 q; ${PROJ}${LUZ}
 void main(){ q=a*2.-1.; vec3 p=b.xyz; vec2 d=e.xy; float L=length(d); vec2 t=L>.01?d/L:vec2(0,1), n=vec2(t.y,-t.x); p.xy+=n*(a.x-.5)*b.w+t*(a.y-.5)*(b.w+L);
@@ -173,9 +175,9 @@ void main(){ q=a*2.-1.; vec3 p=b.xyz; vec2 d=e.xy; float L=length(d); vec2 t=L>.
   // 5b. fumaça, vapor e spray: nuvem em pixel, com a borda comida por ruído e a luz calculada ponto a ponto (o farol desenha dentro dela)
   const pFum = prog(`in vec2 a; in vec4 b; in vec4 c; in vec4 e; out vec4 co; out vec3 w; out vec3 q; ${PROJ}
 void main(){ vec2 k=a*2.-1.; vec3 p=b.xyz; p.xy+=k*b.w; w=p; q=vec3(k*b.w,e.z); co=vec4(c.rgb,c.a); gl_Position=proj(p); q.z+=step(.5,e.w)*1000.; }`,
-  `in vec4 co; in vec3 w; in vec3 q; out vec4 o; uniform float uTime; ${RUIDO}${LUZ}
+  `in vec4 co; in vec3 w; in vec3 q; out vec4 o; uniform float uTime; ${POS}${RUIDO}${LUZ}
 void main(){ float so=step(900.,q.z), sm=q.z-so*1000.; vec2 g=floor(q.xy/1.35)*1.35; vec2 u=g/max(sm,1.);
-  float n=fbm(u*1.5+vec2(sm*.01+floor(w.z)*3.7,uTime*.16)), d=length(u)+(n-.5)*1.15; float al=smoothstep(.95,.05,d); al=floor(al*7.+.5+(h12(g+3.)-.5)*.35)/7.*co.a; if(al<.01) discard;
+  float n=fbm(u*1.5+vec2(sm*.01+floor(w.z)*3.7,uTime*.16)), d=length(u)+(n-.5)*1.15; float al=smoothstep(.95,.05,d); vec2 st=gl_FragCoord.xy/vec2(textureSize(uD,0)); float dd=texture(uD,st).r; if(dd<gl_FragCoord.z) discard; if(dd<.99999) al*=smoothstep(0.,110.,w.z-mundo(st,dd).z); /* a névoa some aos poucos onde encosta no chão e na parede, sem linha */ al=floor(al*7.+.5+(h12(g+3.)-.5)*.35)/7.*co.a; if(al<.01) discard;
   vec3 l=vec3(.045,.06,.085); vec3 P=vec3(w.xy-q.xy+g,w.z); for(int i=0;i<uNL;i++){ vec3 dl=uLp[i].xyz-P; float D=length(dl); float f=1.-D/uLp[i].w; if(f<=0.) continue; l+=uLc[i].rgb*f*f*cone(i,dl/D)*(.55+n*.7); }
   o=vec4(co.rgb*mix(vec3(1.),l,so)*al,al); }`);
   // ---------- 6. brilho ----------
@@ -185,10 +187,22 @@ void main(){ float so=step(900.,q.z), sm=q.z-so*1000.; vec2 g=floor(q.xy/1.35)*1
   const pFim = prog(TELA, `in vec2 s; out vec4 o; ${POS}${RUIDO}
 uniform sampler2D uH,uB; uniform float uTime; uniform vec4 uF; uniform vec3 uTom; uniform vec3 uFoco; uniform float uSat; uniform int uFo;
 vec3 filme(vec3 x){ x*=uF.x; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-void main(){ float d=texture(uD,s).r; float z=mundo(s,d).z; float zf=z; for(int i=0;i<uFo;i++){ float an=float(i)*.785; vec2 q=s+vec2(cos(an)/uAsp.x,sin(an))*(i%2==0?.004:.009); zf=max(zf,mundo(q,texture(uD,q).r).z); } // o que esta perto da lente borra tambem para fora do contorno
-  float co=max(clamp((zf-uFoco.x)/200.,0.,1.)*4.2*(zf>z+20.?.75:1.),clamp((-z-uFoco.y)/uFoco.z,0.,1.)*2.6);
-  vec3 c=textureLod(uH,s,co).rgb; if(co>.4){ vec2 e=exp2(co)*.7/vec2(textureSize(uH,0)); c=(c+textureLod(uH,s+e,co).rgb+textureLod(uH,s-e,co).rgb+textureLod(uH,s+vec2(e.x,-e.y),co).rgb+textureLod(uH,s+vec2(-e.x,e.y),co).rgb)/5.; }
-  c+=texture(uB,s).rgb*uF.y; c=filme(c); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.06*uSat); c=mix(c*mix(vec3(.93,1.,1.06),vec3(1.05,1.,.93),smoothstep(.05,.6,l)),c,.35)*uTom;
+// a passagem do foco para o desfoque é longa e curva: começa em zero e não desenha linha no chão nem na parede
+float perto(float z){ return smoothstep(0.,1.,(z-uFoco.x)/280.); }
+void main(){ float d=texture(uD,s).r; float z=mundo(s,d).z; float ne=perto(z), co=smoothstep(0.,1.,(-z-uFoco.y)/uFoco.z)*2.6; if(uFo==0) co=max(co,ne*4.2);
+  vec3 c=textureLod(uH,s,co).rgb; if(co>.4){ vec2 e=exp2(co)*.7/vec2(textureSize(uH,0)); 
+    if(ne>.01) c=(c+textureLod(uH,s+e,co).rgb+textureLod(uH,s-e,co).rgb+textureLod(uH,s+vec2(e.x,-e.y),co).rgb+textureLod(uH,s+vec2(-e.x,e.y),co).rgb)/5.;
+    else { /* fundo distante: só junta amostra que também é fundo. Antes a lanterna e o corpo da frente vazavam para o céu num quadrado claro */
+      e=exp2(co)*1.15/vec2(textureSize(uH,0)); float lm=max(co-1.4,0.), wt=.001; vec3 so=vec3(0.); for(int i=0;i<9;i++){ float an=float(i)*2.4, ra=sqrt((float(i)+.1)/9.); vec2 q=s+vec2(cos(an),sin(an))*ra*e; vec3 a=textureLod(uH,q,lm).rgb; float w=1.-smoothstep(40.,120.,mundo(q,texture(uD,q).r).z-z); w/=1.+2.*dot(a,vec3(.3,.59,.11)); so+=a*w; wt+=w; } c=mix(textureLod(uH,s,0.).rgb,so/wt,smoothstep(.02,.3,wt)); } }
+  if(uFo==0&&ne>.01){ float lp=dot(c,vec3(.3,.59,.11)); c*=mix(1.,min(1.,.022/max(lp,.001)),ne); } /* sem o disco, o poste da frente pegava a lâmpada de trás na média */
+  // desfoque de lente do que está perto demais: soma num disco a cor do que está perto, separada da cor do fundo. A borda abre aos poucos até sumir, sem degrau
+  if(uFo>0){ float per=ne; for(int i=0;i<8;i++){ float an=float(i)*.785, ra=i%2==0?.034:.017; vec2 q=s+vec2(cos(an)/uAsp.x,sin(an))*ra; per=max(per,perto(mundo(q,texture(uD,q).r).z)); }
+    if(per>.02){ int n=uFo*5; vec3 cp=vec3(0.), cf=vec3(0.); float wp=0., wf=0., to=0.; for(int i=0;i<n;i++){ float k=(float(i)+.5)/float(n), ra=.036*sqrt(k), an=float(i)*2.39996, w=1.-k*.5; vec2 q=s+vec2(cos(an)/uAsp.x,sin(an))*ra; float p=perto(mundo(q,texture(uD,q).r).z); vec3 a=textureLod(uH,q,2.6).rgb; w/=1.+4.*max(0.,dot(a,vec3(.3,.59,.11))-.35); /* lâmpada estourada atrás não pinta de branco o poste da frente */ cp+=a*w*p; wp+=w*p; cf+=a*w*(1.-p); wf+=w*(1.-p); to+=w; }
+      float al=smoothstep(0.,1.,wp/to); vec3 tr=ne>.01&&wf>.01?mix(c,cf/wf,ne):c; if(wp>.001) c=mix(tr,cp/wp,al); } }
+  { float ca=texture(uC,s).a; if(ca>.5/255.&&ca<1.5/255.){ // corpo: recebe a cor do ar e do fundo onde está. A luz de trás dobra na borda, o preto da roupa pega o tom do lugar
+    vec3 en=textureLod(uH,s,5.).rgb*.6+textureLod(uH,s+vec2(0.,.03),6.).rgb*.4; float fo=0.; vec3 tr=vec3(0.); vec2 e=vec2(1.)/uAsp.x*.0035; e.y=.0035; for(int i=0;i<8;i++){ float an=float(i)*.785; vec2 q=s+vec2(cos(an),sin(an))*e*(i%2==0?1.:1.9); float k=texture(uC,q).a; if(k<.5/255.||k>1.5/255.){ fo+=1.; tr+=min(textureLod(uH,q,2.).rgb,vec3(1.4)); } }
+    float le=max(dot(en,vec3(.3,.59,.11)),.003); vec3 tom=clamp(en/le,vec3(.45),vec3(1.8)); float lc=dot(c,vec3(.3,.59,.11)); c=mix(c,lc*tom,.34)+min(en,vec3(.5))*.085; if(fo>0.) c=mix(c,tr/fo,min(.2,fo*.03)); } }
+  c+=texture(uB,s).rgb*uF.y*(1.-.85*ne); c=filme(c); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.06*uSat); c=mix(c*mix(vec3(.93,1.,1.06),vec3(1.05,1.,.93),smoothstep(.05,.6,l)),c,.35)*uTom;
   c=pow(c,vec3(1./2.2)); vec2 q=s-.5; c*=1.-smoothstep(.28,.95,length(q*vec2(1.,.92)))*uF.z; c+=(h12(gl_FragCoord.xy+fract(uTime*7.)*91.)-.5)*.028; o=vec4(c*uF.w,1.); }`);
   // ---------- desenho leve: todo celular no automático (níveis 2 a 5 de leve.js, fora do computador) e placa que não pinta em ponto flutuante ----------
   // O mesmo cenário em menos trabalho: as peças vão agrupadas por imagem, da frente para o fundo (o que fica tapado não é pintado), a luz é calculada
@@ -362,10 +376,11 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
     // 5
     const [n, nf] = graos(c);
     if (n) {
+      if (nf) { gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); base(pFum); f1(pFum, "uTime", c.t || 0); luz(pFum); pontosDe(vf, 0, nf); }
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, F.g.t[2], 0);
       gl.useProgram(pPar.p); v4(pPar, "uCam", cam); v2(pPar, "uAsp", asp); luz(pPar); for (let i = 0; i < 6; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
       gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
-      if (nf) { gl.useProgram(pFum.p); v4(pFum, "uCam", cam); v2(pFum, "uAsp", asp); f1(pFum, "uTime", c.t || 0); luz(pFum); pontosDe(vf, 0, nf); gl.useProgram(pPar.p); }
+      
       if (n > nf) pontosDe(vp, nf, n - nf); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(vq);
     }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, F.r.t[0]); gl.generateMipmap(gl.TEXTURE_2D);

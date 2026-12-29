@@ -2,7 +2,7 @@
 // Quem entra em outro aparelho encontra tudo igual; quem troca de conta não leva o de outra pessoa. A nuvem é a de sempre (SAVE.d), num campo só: noir.
 "use strict";
 window.CONTA_NOIR = (() => {
-  const K = ["noirAparencia", "noirRoupaConta", "noirRecordes", "noirRalph", "noirAlicate", "noirMecha", "noirMascote", "noirPrologo"], TS = "noirConta", MAX = 60000;
+  const K = ["noirAparencia", "noirRoupaConta", "noirRecordes", "noirRalph", "noirArsenal", "noir_jurema", "noirAlicate", "noirMecha", "noirMascote", "noirPrologo"], TS = "noirConta", MAX = 60000;
   const le = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, poe = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
   const junta = () => { const o = {}; for (const k of K) { const v = le(k); if (v != null && v.length <= MAX) o[k] = v; } return o; };
   /** recorde nunca anda para trás: fica o maior de cada missão */
