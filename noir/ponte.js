@@ -254,7 +254,7 @@
     dia: { rua: { ceu: [.27, .34, .44], chao: [.17, .14, .11], cor: [.3, .42, .52], z0: 240, z1: 1900, k: .9, d: .4, exp: .98, tom: [1.02, 1, .97], mh: 160 }, dentro: { ceu: [.12, .115, .11], chao: [.07, .06, .05], cor: [.09, .08, .07], z0: 200, z1: 900, k: .6, d: .5, exp: 1.3, tom: [1.02, 1, .97], mh: 114 }, sol: { dir: nrm([-.42, .74, .5]), c: [2.5, 2.12, 1.55], h: 470, raio: .00005 } },
     tarde: { rua: { ceu: [.24, .19, .24], chao: [.11, .075, .07], cor: [.4, .2, .115], z0: 160, z1: 1700, k: 1.15, d: .7, exp: 1.04, tom: [1.05, 1, .95], mh: 160 }, dentro: { ceu: [.075, .06, .062], chao: [.045, .032, .027], cor: [.075, .042, .026], z0: 200, z1: 900, k: .6, d: .5, exp: 1.4, tom: [1.04, 1, .95], mh: 114 }, sol: { dir: nrm([.74, .36, .5]), c: [1.95, 1.02, .46], h: 250, raio: .00016 } }
   };
-  const per = () => window.ETAPA && ETAPA.on ? null : PER[S.period] || null;
+  const per = () => window.ETAPA && ETAPA.on ? PER[ETAPA.per] || null : PER[S.period] || null;
   const leva = (a, b, k) => { for (const q in b) if (Array.isArray(b[q])) a[q] = a[q].map((v, i) => mix(v, b[q][i], k)); else a[q] = mix(a[q], b[q], k); };
   const cores = {}, cor = (h) => { if (cores[h]) return cores[h]; let s = String(h || "#fff"); if (s[0] !== "#") return cores[h] = [1, .8, .5]; if (s.length === 4) s = "#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]; const n = parseInt(s.slice(1, 7), 16); return cores[h] = [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.pow(v / 255, 1.5)); };
   const sala = (m, x) => m.rooms.find((r) => x >= r.x0 - 6 && x < r.x1 + 6), LM = { rodada: [1, .4, .75], corre: [1, .5, .2], pedreiro: [.7, .9, .3], speed: [.35, .6, 1], caldo: [.7, .9, .4], jug: [1, .25, .2], tap: [.6, .4, 1], dupla: [1, .55, .2], acai: [.8, .35, 1] };
