@@ -27,7 +27,7 @@
 
 ### v30.47 — 2026-12-29 — missão primeiro: começou a missão, a onda vem na hora; sem missão, ADIANTAR em qualquer rodada
 - Quem: dono (thread "Liberar adiantar rodada sempre")
-- Status: ABERTO (PR #NNN, branch claude/project-thread-y3pyob), publicação pedida pelo dono
+- Status: NO AR (PR #181, 29/12), publicado a pedido do dono
 - O que mudou: corrige a regra da v30.44. 1) Com missão da campanha esperando, ou alguém chamando no rádio, o botão ADIANTAR some, e a tecla N e o controle dizem o que falta fazer. 2) Começou a missão (pegou a peça, segurou AÇÃO no primeiro ponto, ligou o gerador, chegou em quem chamou), a onda vem na hora e a missão segue durante a horda. 3) Fora isso, ADIANTAR vale em toda pausa, também na seguinte com a missão já começada. 4) Terminar a missão numa pausa seguinte não come mais o tempo da loja.
 - Exceções da onda 14, porque a onda 15 abre a parte final: a horda que vem ao começar é a RODADA EXTRA; na Adega, a chave e a bateria seguram até ligar o gerador e entregar no rádio. Parte da onda 7 ainda aberta na 14 volta a segurar.
 - Online: o botão some para os dois, e qualquer um que comece a missão solta a onda dos dois. Sem missão, todos precisam estar prontos, como antes. O estado da missão ganhou mais um campo no fim (rodada extra).
