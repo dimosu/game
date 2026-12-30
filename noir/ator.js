@@ -28,6 +28,9 @@ window.ATOR = (() => {
     tat1: { alt: 1.05, cab: "tat-oculos", reserva: "homem", cabE: PX, rig: 1, ap: tatico() },
     tat2: { alt: 1.04, cab: "tat-barba", reserva: "homem", cabE: PX, rig: 1, ap: tatico({ cotovelo: "sem" }) },
     tat3: { alt: 1.07, cab: "tat-viseira", reserva: "homem", cabE: PX, rig: 1, ap: tatico({ calca: "cargo" }) },
+    // os mesmos, infectados: cabeça própria e mão cinzenta
+    "fbp1-inf": { alt: 1.02, cab: "fbp-homem-inf", reserva: "homem", cabE: PX, rig: 1, ap: terno("normal", "#7f8672") }, "fbp2-inf": { alt: .97, cab: "fbp-mulher-inf", reserva: "luana", cabE: PX, rig: 1, ap: terno("mulher", "#8d9480") }, "fbp3-inf": { alt: 1.01, cab: "fbp-chefe-inf", reserva: "homem", cabE: PX, rig: 1, ap: terno("forte", "#8d9480") },
+    "tat1-inf": { alt: 1.05, cab: "tat-oculos-inf", reserva: "homem", cabE: PX, rig: 1, ap: tatico({ pele: "#7f8672" }) }, "tat2-inf": { alt: 1.04, cab: "tat-barba-inf", reserva: "homem", cabE: PX, rig: 1, ap: tatico({ cotovelo: "sem", pele: "#7f8672" }) }, "tat3-inf": { alt: 1.07, cab: "tat-viseira-inf", reserva: "homem", cabE: PX, rig: 1, ap: tatico({ calca: "cargo", pele: "#7f8672" }) },
     nerd: { blusa: "#2a1d2a #4d3844 #664854 #b99695", camisa: "#2a1d2a #4d3844 #664854 #b99695", calca: "#1d1824 #352c3c #423b50 #74525c", pe: "#6a2444 #a43e6c #dc6c9c #f6aac8", pele: "#7a4c44 #b98478 #e6b9aa #fadfd4", alt: .72, largo: { peito: .82, braco: .8, ante: .84, coxa: .84, canela: .84 }, cab: "nerd", reserva: "luana", cabE: 1.22 }
   };
   const PRONTA = {}, TEX = {}; let G, B, PO, tex; const lig = () => { if (G) return true; if (!window.PONTE || !PONTE.pronto) return false; G = PONTE.G; B = G.B; PO = G.PO; tex = G.tex; return true; };
