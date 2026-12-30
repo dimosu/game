@@ -31,7 +31,7 @@ body.ckCaiu #hiRadio,body.ckCaiu #wt,body.ckCaiu #wt *{visibility:hidden!importa
   addEventListener("keydown", (e) => { if (!tela) return; if (/^(Tab|F\d+)$/.test(e.key)) return; e.stopImmediatePropagation(); if (e.repeat) return e.preventDefault(); if (/^(Enter| )$/.test(e.key) && document.activeElement === bM) return; e.preventDefault(); if (/^(e|E|Enter| )$/.test(e.key)) bV.onclick(); }, true);
 
   // ---------- guardar ----------
-  const grava = () => { try { if (c && (c.etapa ? c.etapa !== "prologo" : c.r > 0 || c.salas.length > 1)) localStorage.setItem(CH, JSON.stringify(Object.assign({ v: 1 }, c))); } catch (e) {} botao(); };
+  const grava = () => { try { if (c && (c.etapa ? c.etapa !== "prologo" && ETN[c.etapa] /* fase de São Paulo não é da campanha: gravar aqui apagava o CONTINUAR de quem jogava o Rio */ : c.r > 0 || c.salas.length > 1)) localStorage.setItem(CH, JSON.stringify(Object.assign({ v: 1 }, c))); } catch (e) {} botao(); };
   const apaga = () => { c = null; try { localStorage.removeItem(CH); } catch (e) {} botao(); };
   const le = () => { try { const q = JSON.parse(localStorage.getItem(CH) || "null"); return q && q.v === 1 && (q.etapa ? ETN[q.etapa] : MAPS.some((m) => m.id === q.m)) ? q : null; } catch (e) { return null; } };
   /** ondas já vencidas e passo da missão. Horda pela metade não conta: ela recomeça */
