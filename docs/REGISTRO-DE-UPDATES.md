@@ -46,10 +46,12 @@
   2. Chefe não conversa durante a luta. Fica só o aviso do Cláudio, "A água tá subindo."
   3. Metrô: a fala das peças que faltam no painel voltou (outra fala com a mesma chave apagava ela).
   4. Lapa: a Sheila Pedágio volta para ajudar quem recebeu o capacete de volta na avenida.
+  5. Vozes novas de Marcos, Duda, Rafael, Juninho e Toninho: 1.419 falas do jogo e dos filmes, com a boca e o som dos 41 filmes refeitos no tempo delas.
+  6. Lapa, final: confronto novo entre Marcos e Rafael, e o chamado de São Paulo toca também no final triste (`lapa.gancho`).
 - Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
 - SQL: nenhum
 - Versão: QZ_VERSION 30.45, CACHE qz-v30.45
-- Pendências / cuidados: NÃO MESCLAR ainda. As falas reescritas estão sem gravação, porque a voz é ligada ao texto exato. As vozes novas (Marcos, Duda, Rafael, Juninho e Toninho) entram neste mesmo PR quando a gravação terminar. `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
+- Pendências / cuidados: NÃO MESCLAR sem ok do dono e do Diego. As vozes dos outros personagens continuam as antigas, e as falas reescritas deles estão sem gravação, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
 
 ### 2026-12-29 — menu de jogar na página principal: web, Windows, iPhone e Android (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir")
