@@ -25,6 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.45 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
+- Quem: amigo (Diego / dimosu)
+- Status: ABERTO (rascunho, PR #NUM, branch claude/primeiro-arco-revisao)
+- O que mudou:
+  1. Falas da campanha mais diretas, sem repetir o que a cena já mostra.
+  2. Chefe não conversa durante a luta. Fica só o aviso do Cláudio, "A água tá subindo."
+  3. Metrô: a fala das peças que faltam no painel voltou (outra fala com a mesma chave apagava ela).
+  4. Lapa: a Sheila Pedágio volta para ajudar quem recebeu o capacete de volta na avenida.
+- Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
+- SQL: nenhum
+- Versão: QZ_VERSION 30.45, CACHE qz-v30.45
+- Pendências / cuidados: NÃO MESCLAR ainda. As falas reescritas estão sem gravação, porque a voz é ligada ao texto exato. As vozes novas (Marcos, Duda, Rafael, Juninho e Toninho) entram neste mesmo PR quando a gravação terminar. `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
+
 ### 2026-12-29 — menu de jogar na página principal: web, Windows, iPhone e Android (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir")
 - Status: NO AR (PR #178, 29/12), pedido do dono
