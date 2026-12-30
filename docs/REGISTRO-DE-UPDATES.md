@@ -27,7 +27,7 @@
 
 ### v30.46 — 2026-12-29 — capítulo São Paulo jogável em teste, pelo endereço #fases
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (rascunho, PR #NNN, branch claude/capitulo-sp). Contém também a v30.45 (PR #179)
+- Status: ABERTO (rascunho, PR #180, branch claude/capitulo-sp). Contém também a v30.45 (PR #179)
 - O que mudou:
   1. Fases de São Paulo com parkour, furtividade opcional e cenário que quebra. Abrem só por `#fases`; o treino com o Norduk abre por `#sp`. O menu e a campanha do Rio não mudam.
   2. Cidade em pixel art: fachada que some ao entrar, janela com a cidade ao fundo, neons com defeito, outdoors, e luz de dia, tarde e noite.
