@@ -135,7 +135,9 @@ window.BLOCOS = (() => {
     const g = Math.round(px / 320); for (let i = g - 2; i <= g + 2; i++) luz(i * 320, y + 116, 60, 400, D.ar ? [.86, .92, 1] : [1, .86, .66], 1.7, { limpo: 1 }); luz(px, y + 260, 90, 620, [.6, .72, 1], 1.1, { limpo: 1 }); luz(px, y - 60, 90, 420, [.6, .72, 1], .8, { limpo: 1 });
   };
   // ---------- escolher a fase ----------
-  let menu = null; const volta = () => { const i = prox; prox = -1; try { toMenu(); } catch (e) {} setTimeout(() => i >= 0 ? vai(i) : mostra(), 250); };
+  let menu = null; const /** troca de fase: a tela fica preta com o nome da próxima, para o menu do jogo não piscar no meio da história */
+    cortina = (i) => { const c = document.createElement("div"); c.id = "spCortina"; c.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#050506;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;transition:opacity .5s;color:#e9e1cf;font:600 15px Jost,sans-serif;letter-spacing:.22em;text-align:center"; const n = document.createElement("div"), t = document.createElement("div"); n.textContent = "FASE " + FASES[i].n; n.style.color = "#c9402f"; t.textContent = FASES[i].nome; t.style.fontSize = "34px"; c.append(n, t); document.body.append(c); setTimeout(() => { c.style.opacity = 0; }, 1300); setTimeout(() => c.remove(), 1900); },
+    volta = () => { const i = prox; prox = -1; if (i >= 0) cortina(i); try { toMenu(); } catch (e) {} setTimeout(() => i >= 0 ? vai(i) : mostra(), 250); };
   // a história segue sozinha de uma fase para a outra; a lista guarda onde o jogador parou
   let prox = -1; const segue = (i) => { for (let k = i + 1; k < FASES.length; k++) if (FASES[k].n !== "4B") return k; return -1; }, guarda = (i) => { try { localStorage.setItem("qz_sp_fase", FASES[i].n); } catch (e) {} }, parou = () => { try { return FASES.findIndex((q) => q.n === localStorage.getItem("qz_sp_fase")); } catch (e) { return -1; } };
   function vai(i) { if (!SAMPA.livre) return SAMPA.aviso(); idx = i; if (menu) menu.style.display = "none"; const q = FASES[i]; if (q.vai) return q.vai(); ETAPA.entraEm("blocos", "blocos", CENA, volta); }
