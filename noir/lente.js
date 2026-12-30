@@ -91,13 +91,8 @@ window.LENTE = (() => {
   const olhoFalha = (t) => { const b = Math.floor(t * 1.6), r = Math.abs(Math.sin(b * 91.7) * 43758.5) % 1, u = t * 1.6 % 1; return r < .3 && u < .55 ? .04 : Math.sin(t * 47 + Math.sin(t * 13) * 5) > (r > .6 ? -.2 : -.8) ? 1 : .12; };
   /** um pixel de arte, e só. O brilho em volta vem da luz, não de mais pixels */
   const G_olho = (c, f, k) => PONTE.G.linha.push({ x: Math.floor(c[0]) + .5, y: Math.floor(c[1]) + .5, z: 4.4, s: .5, c: [13, .9, .5], a: k, dx: 0, dy: .5 });
-  // rastro dos olhos: por onde o vermelho passou no último quarto de segundo. Parado não há rastro; o salto entre dois lugares também não deixa um
-  let RAS = [], rasZ = null; const VIDA = .19;
-  function rastro(c, on, dt) {
-    if (rasZ !== z) { RAS = []; rasZ = z; } const u = RAS[RAS.length - 1]; if (u) { const dx = c[0] - u.x, dy = c[1] - u.y; if (Math.hypot(dx, dy) > 60) RAS = []; else if (Math.abs(dy) > 2) for (const q of RAS) q.y += dy * .8; } // a cabeça sobe e desce ao trocar de pose: o rastro acompanha em vez de fazer degrau
-    for (const q of RAS) q.t += dt; RAS = RAS.filter((q) => q.t < VIDA); const v = RAS[RAS.length - 1]; if (!v || Math.hypot(c[0] - v.x, c[1] - v.y) > 1.2) RAS.push({ x: c[0], y: c[1], t: 0, on });
-    const P = RAS.concat({ x: c[0], y: c[1], t: 0, on }); for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], dx = b.x - a.x, dy = b.y - a.y; if (Math.hypot(dx, dy) < .6) continue; const k = 1 - a.t / VIDA, g = Math.min(a.on, b.on); PONTE.G.linha.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: 4.2, s: .5, c: [7 * k + 1, .4 * k, .24 * k], a: .62 * k * k * g, dx, dy }); }
-  }
+  // rastro vermelho dos olhos: a conta mora em ATOR.rastro, a mesma da visão noturna do Dimo
+  const RAS = {}, rastro = (c, on, dt) => ATOR.rastro(RAS, z, c, on, dt, (k) => [7 * k + 1, .4 * k, .24 * k]);
   function desenha(PL, LZ, dt, tempo, cam) {
     olhoCam = cam; const G = PONTE.G, p = S.player; if (!p) return; for (const o of L.concat(H)) {
       if (Math.abs(p.x - o.gx) > 440) continue; const t = arte(o), T = TIPO[o.tipo], voo = o.tipo === "drone", mur = o.tipo === "parede", fz = mur ? ZP : -12; if (!t) continue;

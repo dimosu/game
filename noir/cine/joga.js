@@ -30,7 +30,7 @@
   const erro = (e) => { acabou = 1; if (som) som.pause(); diz({ erro: String(e && e.message || e) }); }; addEventListener("error", (e) => erro(e.message)); cv.addEventListener("webglcontextlost", () => erro("placa"));
   addEventListener("message", (e) => { const m = e.data; if (e.origin !== location.origin || !m || !m.cmd || !som) return;
     if (m.cmd === "vai" && solta) { const p = gat0.p; solta = 0; passou = 1; T = p.t0 + p.d - .05; som.currentTime = T; som.volume = vol; som.play().catch(() => 0); }
-    if (m.cmd === "pula") { const g = gatilho(); if (g && !solta) { T = g.p.t0; som.currentTime = T; } else if (!solta) { const j = ids.findIndex((x, i) => i > n && GAT[x]); if (j > 0) { n = j - 1; abreFilme().catch(erro); } else { acabou = 1; som.pause(); diz({ fim: 1 }); } } }
+    if (m.cmd === "pula") { const g = gatilho(); if (g && !solta) { T = T < g.p.t0 ? g.p.t0 : Math.max(T, g.t); /* pular de novo adianta até a hora de segurar, em vez de voltar ao começo do plano */ som.currentTime = T; } else if (!solta) { const j = ids.findIndex((x, i) => i > n && GAT[x]); if (j > 0) { n = j - 1; abreFilme().catch(erro); } else { acabou = 1; som.pause(); diz({ fim: 1 }); } } }
     if (m.cmd === "para") parado = m.v ? 1 : 0; if (m.cmd === "vol") { vol = m.v; som.volume = vol; } if (m.cmd === "toca" && som.paused && !solta) { som.currentTime = T; som.play().catch(() => 0); }
     if (m.cmd === "vaiPara") { T = m.v; som.currentTime = T; } });
   window.JOGA = { get estado() { return { id: ids[n], T, nv, solta, som: som && som.currentTime, mudo: som && som.paused }; } };

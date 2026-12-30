@@ -29,7 +29,7 @@ window.NMENU = (() => {
   function arruma() {
     // em cima, o que se usa sempre; embaixo da linha, o resto. Botão que outro módulo criar depois entra sozinho na linha de baixo
     const cima = ["bPlay", "bOnline", "bMissoes", "bPersona", "bChar", "bMShop", "bEco"]; let ant = null; for (const id of cima) { const b = $(id); if (!b) continue; if (b.parentNode !== M || ant && ant.nextElementSibling !== b) { if (ant) ant.after(b); else M.prepend(b); } ant = b; }
-    for (const id of ["mzOpen", "stuOpen"]) { const b = $(id); if (b && b.parentNode !== R) R.append(b); }
+    for (const id of ["mzOpen", "stuOpen", "spOpen"]) { const b = $(id); if (b && b.parentNode !== R) R.append(b); }
     const d = pe.lastChild; for (const id of ["dyPlaca", "dsPlaca"]) { const b = $(id); if (b && b.parentNode !== d) d.append(b); }
   }
   txt($("bOnline"), "SALA ONLINE"); if ($("bPersona")) { $("bPersona").textContent = "PERSONAGEM"; $("bPersona").style.marginTop = ""; } txt($("bChar"), "VESTIÁRIO"); if ($("bMissoes")) $("bMissoes").textContent = "MINIGAMES"; arruma();
