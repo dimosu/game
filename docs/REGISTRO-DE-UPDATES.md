@@ -37,6 +37,7 @@
      Em 30/12 entraram também Luana, Dona Lúcia, Dr. Otávio, Seu Tião, Seu Ademir, Seu Moacir, Elias, Capitão, Cláudio, Seu Nilton, Maquinista e Dona Neném (mais 556 falas, aprovadas de ouvido pelo Diego).
      Todas as gravações passaram por limpeza de ruído. Nos filmes, cada fala ganhou o som do lugar (van, cabine do metrô, estação, quarto, adega, galpão, quadra, rua, morro aberto) e a distância da câmera. Trilha e ambiência dos filmes são as mesmas.
   6. Lapa, final: confronto novo entre Marcos e Rafael, e o chamado de São Paulo toca também no final triste (`lapa.gancho`).
+  7. Metrô: quem chega sem registro do posto naquele aparelho consegue soltar o Ralph. Só fica sem alicate quem saiu do posto sem ele.
 - Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
 - SQL: nenhum
 - Versão: QZ_VERSION 30.48, CACHE qz-v30.48 (era 30.45 antes de juntar a v30.47)
