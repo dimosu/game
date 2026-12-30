@@ -43,7 +43,8 @@ Todas saíram de correções do Diego. Ler antes de criar ou mexer em qualquer p
 ## História que não pode errar
 27. Quem abre a porta do hospital é a falta de energia, não de luz.
 28. O Dono do Escuro fica preso com corrente e cadeado, por causa da armadura pneumática. Nunca corda.
-29. Os dois homens da TV são só silhueta: cabelo bem curto, pardos, camiseta; um de touca preta e óculos escuros, outro com piercings na orelha e tatuagem.
+29. Os dois homens da TV são só silhueta: cabelo bem curto, pardos, camiseta; um de touca preta e óculos escuros, outro com piercings na orelha e tatuagem. No capítulo de São Paulo eles aparecem: o da touca é o Dimo (tem muita informação de dentro do FBP, mas não é um deles; nunca de terno; guia as missões de invasão) e o dos piercings é o Norduk (contatos na rua, guia parkour, tiroteio e ação). Rosto de cada um conforme o lugar: só pelo rádio ou em lugar seguro, o Dimo de touca enrolada e óculos escuros e o Norduk sem máscara; presentes em missão, o Dimo já equipado (balaclava, visão noturna, manga comprida, luva, coturno, joelheira, cotoveleira, ombreira) e o Norduk de máscara por cima da balaclava de rosto aberto (nunca com o gorro da blusa na cabeça). Sempre de preto e com mochila tática preta, cada um com seu equipamento. O LED do Dimo deixa rastro verde quando ele corre. Em toda missão de invasão o Dimo entrega ao Marcos, no começo, uma pistola com silenciador (uma só, pouca bala).
+30. Proporção de gente se mede ao lado do Marcos da última versão (ATELIE.MARCOS), nunca do modelo antigo. Personagem novo leva `rig: 1` em ATOR.LOOK, que usa o mesmo esqueleto dele.
 30. O Juninho fica com a van na parte do metrô.
 31. Ordem do jogo: prólogo, adega, lava a jato, quadra, laje, van e posto, Cristo, Copacabana, metrô, Lapa.
 32. Chefe: entrada, conversa, cutscene, luta, cutscene, corpo com prêmio, respeito com cigarro.

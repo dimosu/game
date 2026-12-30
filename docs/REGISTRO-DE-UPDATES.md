@@ -25,9 +25,27 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.49 — 2026-12-29 — capítulo São Paulo em beta, só para as contas do David e do Diego
+- Quem: amigo (Diego / dimosu)
+- Status: NO AR (PR #182, 30/12, traz os PRs #179 e #180 inteiros), pedido do dono, que escolheu publicar os dois
+- O que mudou:
+  1. Fases de São Paulo com parkour, furtividade opcional e cenário que quebra. Botijão de gás em cozinha, bar e depósito: tiro explode, fere quem está perto e quebra porta e vidro. Kit médico encostado na parede antes de cada chefe e nos prédios. Telhados da fase 3 em alturas, com vãos. Gente da Galeria e a família do Butantan em cena (`f.povo`). Carro da frente do monotrilho e barra de vida da Vanda. Minhocão com gente fugindo na frente do Marcos e postes que caem junto com o trecho; estação do monotrilho com bilheteria e catraca. Fase 6 (Dimo) passou para a arte nova, no escuro. Falas do Marcos, da Duda e do Juninho dentro das fases com voz (22). Vagão 4 do monotrilho com os voluntários, que vão embora junto quando o engate solta. Troca de fase com tela preta e o nome da próxima (antes o menu do jogo piscava). Botão FOCO do celular no mesmo papel dos outros. No controle, LB segura o Foco nas fases de SP. Boteco e posto entráveis na Marginal; a fuga do Minhocão atravessa um apartamento. Chefes do meio com luta própria (`noir/blocos-meio.js`): Wesley, Dona Creuza, Gérson, Meireles, Agente 001 e Seu Anésio, com aviso antes do golpe e segunda forma na metade da vida; **o corpo deles é provisório**, usa zumbi e soldado que o jogo já tem. Terminar uma fase abre a próxima e a lista ganha CONTINUAR (`localStorage` `qz_sp_fase`). **Fase beta: só as contas do David e do Diego entram** (o servidor decide, `sampa_livre`). Elas veem o botão SÃO PAULO (BETA) no menu, ou usam `#fases` e `#sp`. Jogador comum e quem está sem conta não veem o botão e recebem um aviso se tentarem o endereço. O menu e a campanha do Rio não mudam.
+  2. Cidade em pixel art: fachada que some ao entrar, janela com a cidade ao fundo, neons com defeito, outdoors, e luz de dia, tarde e noite.
+  3. Zumbi sai de porta só em ambiente interno; na rua, do bueiro, do beco ou da lateral. Do Minhocão em diante há gente do FBP infectada.
+  4. Luta final contra o JUÍZO em cinco tempos. O corredor de metal amassa, a parede do apartamento afunda e o chão racha.
+  5. Acessórios da cabeça (noir/atelie.js): chapéu acompanha o volume do cabelo, e cabelo muito grande vai prensado no tamanho da cabeça. Máscaras cabem entre o nariz e o queixo. Fone de arco deita para trás. As quatro toucas viraram sailor, no corte da do Dimo. Joelheira subiu para o joelho.
+  6. O CÉU (11C): Marcos e a metralhadora ficam dentro do helicóptero. Os dois rotores giram. Tiro inimigo marca a lataria, quebra os vidros e o motor solta fumaça e pega fogo. Helicópteros e caças ganharam tamanho real, também na fuga (11B) e na luta final (12).
+  7. A queda (11C): cena nova dos paraquedas. Os resgatados pulam, Dimo e Norduk ficam, e o Dimo chuta o Marcos para fora. As falas novas ainda não têm voz.
+- Arquivos principais: noir/blocos.js, blocos-sp.js, blocos-arte.js, blocos-chefe.js, blocos-neon.js, parkour.js, ator.js; noir/pecas/etapas/sp-*.png; regras em noir/docs/REGRAS-DE-ARTE.md
+- SQL: supabase/migrations/v30_49_sampa_beta.sql — APLICADO em 2026-12-30, antes de mesclar (conferido: três contas na lista, as duas do dono e a do Diego; outros jogadores e admins fora da lista não entram; jogador não lê nem escreve na lista)
+- Ajustes na conferência: 1) os endereços `#arena` e `#furtivo` abriam duas fases do beta para qualquer jogador; agora passam pela mesma porta (SAMPA.entra). 2) `#fases1`, `#fases2`... com número não abria; agora abre. 3) Os 776 prints em PNG de production/ foram recomprimidos sem mudar um pixel (142 MB a menos), porque o site estava no limite de 1 GB: agora tem uns 890 MB.
+- Conferido: porta do beta (sem conta, jogador, admin fora da lista, conta da lista, saiu da conta), 6 fases no PC e 2 no celular simulado abrindo sem erro, acessórios antes e depois, capítulo 1 por robô, sem internet, memória do celular igual à da v30.47 e tools/qa/multi.js --rapido --sem-chefes com dois jogadores (só as 5 falhas que já existem na main). Prints em production/qa/evidence/sampa-beta-v30.49/
+- Versão: QZ_VERSION 30.49, CACHE qz-v30.49 (era 30.46 antes de juntar a v30.47)
+- Pendências / cuidados: Nas fases, só Marcos, Duda e Juninho têm voz. As vozes do Dimo serão gravadas pelo próprio Diego. Falta o ok do amigo que inspirou o Norduk antes de abrir para todos. O beta só existe jogando sozinho. Falta ligar as fases ao menu da campanha. Para incluir conta, o comando está no topo da migração; não há lista de contas no código. A trava é da tela: os arquivos das fases são públicos como o resto do jogo. Em localhost a porta fica aberta para montar e testar. Não testado em celular.
+
 ### v30.48 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (PR #179; conferido pelo dono na thread "Publicar o novo update do Dimo", num PR que traz o #179 inteiro). Esperando a escolha do dono
+- Status: NO AR (PR #182, 30/12, junto com a v30.49), pedido do dono
 - O que mudou:
   1. Falas da campanha mais diretas, sem repetir o que a cena já mostra.
   2. Chefe não conversa durante a luta. Fica só o aviso do Cláudio, "A água tá subindo."
@@ -43,7 +61,7 @@
 - Conferido: os 41 filmes desenhados sem erro, os 7 capítulos por robô, cenas no PC e no celular simulado, van no celular simulado, sem internet, troca de versão, e tools/qa/multi.js --rapido --sem-chefes com dois jogadores (as 5 falhas que já existem na main e o balanço da roupa, que falha às vezes). Vozes não foram ouvidas; não testado em celular de verdade.
 - SQL: nenhum
 - Versão: QZ_VERSION 30.48, CACHE qz-v30.48 (era 30.45 antes de juntar a v30.47)
-- Pendências / cuidados: NÃO MESCLAR sem ok do dono e do Diego. O narrador e os personagens de participação curta continuam com a voz antiga, só limpa. Fala reescrita sem gravação nova fica muda, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
+- Pendências / cuidados: O narrador e os personagens de participação curta continuam com a voz antiga, só limpa. Fala reescrita sem gravação nova fica muda, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
 
 ### v30.47 — 2026-12-29 — missão primeiro: começou a missão, a onda vem na hora; sem missão, ADIANTAR em qualquer rodada
 - Quem: dono (thread "Liberar adiantar rodada sempre")
