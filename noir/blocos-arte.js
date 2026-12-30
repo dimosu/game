@@ -206,7 +206,7 @@ window.SPARTE = (() => {
     // janela de dia: a claridade entra por trás de quem está dentro
     if (!N) luz(px, y + 150, 120, 620, A.per === "dia" ? [.95, .97, 1] : [1, .66, .4], cena.den > .5 ? .35 : .6, { limpo: 1 }); else luz(px, y + 170, 110, 460, [.55, .68, 1], .75, { limpo: 1 });
     // o sol entra pelas janelas da fachada aberta (o recorte é feito no motor, ver uCasa)
-    const nr = (v) => { const l = Math.hypot(...v); return v.map((k) => k / l); }; ETAPA.jan = A.per === "dia" ? nr([-.44, .27, .86]) : nr([.64, .1, .76]); ETAPA.janAr = A.per === "dia" ? 60 : 16; ETAPA.casas = N ? null : F.fundo.filter((b) => vis(...b)).sort((a, b) => (pers[b.join()] || 0) - (pers[a.join()] || 0)).slice(0, 4).map((b) => [X0 + b[0], X0 + b[1], b[2], b[3]]);
+    const nr = (v) => { const l = Math.hypot(...v); return v.map((k) => k / l); }; ETAPA.jan = A.per === "dia" ? nr([-.44, .27, .86]) : nr([.64, .1, .76]); ETAPA.janAr = A.per === "dia" ? 60 : 16; ETAPA.casas = N ? null : F.fundo.filter((b) => vis(...b)).sort((a, b) => (pers[b.join()] || 0) - (pers[a.join()] || 0)).slice(0, 4).map((b) => [X0 + b[0], X0 + b[1], b[2], b[3]]); if (F.breu && ETAPA.casas) ETAPA.casas.k = F.breu(px) ** 2;
     // a fachada na frente: fecha quando ele sai, desmancha quando ele entra
     for (const b of F.fundo) if (vis(...b)) { const k = pers[b.join()] || 0, n = Math.min(4, Math.floor(k * 4.99)); if (n < 4) cel(t[1], b[0], b[1], b[2], b[3], Z1 + 2, n, F.fundo.indexOf(b) + 1, b[2] < 20); }
   };
