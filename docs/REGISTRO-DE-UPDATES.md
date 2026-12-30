@@ -34,11 +34,13 @@
   3. Metrô: a fala das peças que faltam no painel voltou (outra fala com a mesma chave apagava ela).
   4. Lapa: a Sheila Pedágio volta para ajudar quem recebeu o capacete de volta na avenida.
   5. Vozes novas de Marcos, Duda, Rafael, Juninho e Toninho: 1.419 falas do jogo e dos filmes, com a boca e o som dos 41 filmes refeitos no tempo delas.
+     Em 30/12 entraram também Luana, Dona Lúcia, Dr. Otávio, Seu Tião, Seu Ademir, Seu Moacir, Elias, Capitão, Cláudio, Seu Nilton, Maquinista e Dona Neném (mais 556 falas, aprovadas de ouvido pelo Diego).
+     Todas as gravações passaram por limpeza de ruído. Nos filmes, cada fala ganhou o som do lugar (van, cabine do metrô, estação, quarto, adega, galpão, quadra, rua, morro aberto) e a distância da câmera. Trilha e ambiência dos filmes são as mesmas.
   6. Lapa, final: confronto novo entre Marcos e Rafael, e o chamado de São Paulo toca também no final triste (`lapa.gancho`).
 - Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
 - SQL: nenhum
 - Versão: QZ_VERSION 30.48, CACHE qz-v30.48 (era 30.45 antes de juntar a v30.47)
-- Pendências / cuidados: NÃO MESCLAR sem ok do dono e do Diego. As vozes dos outros personagens continuam as antigas, e as falas reescritas deles estão sem gravação, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
+- Pendências / cuidados: NÃO MESCLAR sem ok do dono e do Diego. O narrador e os personagens de participação curta continuam com a voz antiga, só limpa. Fala reescrita sem gravação nova fica muda, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
 
 ### v30.47 — 2026-12-29 — missão primeiro: começou a missão, a onda vem na hora; sem missão, ADIANTAR em qualquer rodada
 - Quem: dono (thread "Liberar adiantar rodada sempre")
