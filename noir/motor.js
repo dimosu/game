@@ -105,6 +105,9 @@ float sombra(vec3 p,vec3 l){ float s=1.;
   // sol: direção até ele, cor, altura média dos prédios do outro lado da rua (recortam a luz) e os cômodos onde ele não entra
   const SOL = `
 uniform vec4 uSol; uniform vec3 uSolC; uniform vec2 uInt[4]; uniform int uNI;
+uniform vec4 uCasa[4]; uniform vec3 uJan; uniform int uNC; /* prédio aberto: o sol entra pelas janelas da fachada que some. uCasa = x0,x1,y0,y1; uJan = direção até o sol de dentro */
+int casaEm(vec3 p){ if(p.z>74.5||p.z<-92.) return -1; for(int i=0;i<uNC;i++) if(p.x>uCasa[i].x&&p.x<uCasa[i].y&&p.y>uCasa[i].z-3.&&p.y<uCasa[i].w) return i; return -1; }
+float janela(vec3 p,int i){ vec4 c=uCasa[i]; float k=(75.-p.z)/uJan.z; vec2 h=p.xy+uJan.xy*k-c.xz; if(h.x<0.||h.x>c.y-c.x||floor(h.y/170.)!=floor(max(p.y-c.z,0.)/170.)) return 0.; float vao=floor(h.x/190.); if(h12(vec2(vao,floor(h.y/170.)+c.x*.01))<.18) return 0.; vec2 g=vec2(mod(h.x,190.),mod(h.y,170.)); if(g.x<30.||g.x>160.||g.y<40.||g.y>136.) return 0.; vec2 q=vec2(mod(g.x-30.,32.5),g.y); if((q.x<2.5||q.x>30.)||abs(q.y-104.)<2.5) return 0.; return 1.; }
 bool dentro(vec3 p){ if(p.z<-91.) return false; for(int i=0;i<uNI;i++) if(p.x>uInt[i].x&&p.x<uInt[i].y) return true; return false; }
 float recorte(vec3 p){ if(uSol.w<=0.) return 1.; float k=(330.-p.z)/max(uSol.z,.05); float y=p.y+uSol.y*k, x=p.x+uSol.x*k; float b=floor(x/150.), h=uSol.w+(h12(vec2(b,3.))-.5)*uSol.w*.45; h+=(h12(vec2(floor(x/37.),9.))>.72?26.:0.); return mix(.16,1.,smoothstep(-5.,7.,y-h)); }
 `;
@@ -116,7 +119,7 @@ void main(){
   if(px){ float k=floor(nn.z*255.+.5); vec2 f=(vec2(floor(k/16.),mod(k,16.))+.5)/16.; p.xy+=.5-f; vec2 m=nn.xy*2.-1.; n=normalize(vec3(m,sqrt(max(1.-dot(m,m),.02)))); } else n=normalize(nn.xyz*2.-1.);
   v=normalize(vec3(uCam.xy,uCam.z)-p); vec3 alb=pow(c.rgb,vec3(2.2)); if(px) alb=alb*1.18+.011; /* pano preto de verdade ainda devolve um pouco de luz: sem isso a roupa escura vira um buraco recortado */ float em=c.a;
   bool dn=dentro(p); vec3 L=dn?mix(uInB,uInC,n.y*.5+.5):mix(uAmbB,uAmbC,n.y*.5+.5); vec3 esp=vec3(0.), borda=vec3(0.);
-  if(!dn && uSolC.r+uSolC.g>.01 && em<1.5/255.){ float sh=recorte(vec3(floor(p.xy)+.5,p.z)); if(sh>.2) sh*=sombra(p+n*1.5,p+uSol.xyz*900.); float nd=clamp((dot(n,uSol.xyz)+.2)/1.2,0.,1.); L+=uSolC*nd*sh;
+  if(!dn && uSolC.r+uSolC.g>.01 && em<1.5/255.){ int ca=casaEm(p); vec3 sd=ca>=0?uJan:uSol.xyz; vec3 pp=vec3(floor(p.xy)+.5,p.z); float sh=ca>=0?janela(pp,ca):recorte(pp); if(sh>.2) sh*=sombra(p+n*1.5,p+sd*900.); float nd=clamp((dot(n,sd)+.2)/1.2,0.,1.); if(ca>=0) nd=max(nd,.5); L+=uSolC*nd*sh;
     if(px) borda+=uSolC*sh*pow(clamp(dot(n.xy,normalize(uSol.xy)),0.,1.),2.)*.55; vec3 h=normalize(uSol.xyz+v); esp+=uSolC*sh*pow(max(dot(n,h),0.),mix(180.,6.,nn.w))*(1.-nn.w)*mix(.2,1.6,1.-nn.w); }
   for(int i=0;i<uNL;i++){ vec3 dl=uLp[i].xyz-p; float D=length(dl), r=uLp[i].w; if(D>r) continue; dl/=D;
     float f=1.-D/r; f*=f; float w=px?.62:.35, nd=clamp((dot(n,dl)+w)/(1.+w),0.,1.); float k=f*cone(i,dl); if(k<.002) continue;
@@ -144,7 +147,7 @@ void main(){
   if(any(isnan(col))||any(isinf(col))) col=vec3(0.); o=vec4(min(col,vec3(60.)),1.); }`);
   // ---------- 3. ar iluminado: soma exata da luz ao longo do raio da câmera + névoa rasteira ----------
   const pAr = prog(TELA, `in vec2 s; out vec4 o; ${POS}${LUZ}${SOM}${RUIDO}${SOL}
-uniform vec4 uNev; uniform float uTime; uniform vec3 uHaz; uniform int uPas; uniform float uRaio;
+uniform vec4 uNev; uniform float uTime; uniform vec3 uHaz; uniform int uPas; uniform float uRaio,uCasaAr;
 void main(){ float d=texture(uD,s).r; vec3 p=mundo(s,d), c=vec3(uCam.xy,uCam.z), r=p-c; float T=length(r); r/=T; vec3 S=vec3(0.);
   ivec2 bj=ivec2(gl_FragCoord.xy)&3; int bi=bj.x^bj.y; float j=(float(((bi&1)<<3)|((bj.y&1)<<2)|((bi&2))|((bj.y&2)>>1))+.5)/16.;
   for(int i=0;i<uNL;i++){ float m=uLd[i].w>1.?1.:0.; vec3 q=uLp[i].xyz-c; float b=dot(q,r); vec3 x=q-r*b; float h=max(length(x),14.), R=uLp[i].w; if(h>R) continue; float hw=sqrt(R*R-h*h); float a0=max(b-hw,0.), a1=min(b+hw,T); if(a1<=a0) continue;
@@ -152,7 +155,7 @@ void main(){ float d=texture(uD,s).r; vec3 p=mundo(s,d), c=vec3(uCam.xy,uCam.z),
     if(m>.5){ float g=(atan((a1-b)/h)-atan((a0-b)/h))/h*smoothstep(0.,1.,1.-h/R); vec3 w=c+r*b; float nz=.55+.9*fbm(w.xy*.011+vec2(uTime*.05,-uTime*.03)+float(i)); S+=uLc[i].rgb*g*nz*.55*uNev.w*(fract(uLc[i].w)>.4?.25:fract(uLc[i].w)>.2?.5:1.); }
     else { vec3 A=vec3(0.); float st=(a1-a0)/float(uPas); for(int k=0;k<uPas;k++){ vec3 w=c+r*(a0+st*(float(k)+j)); vec3 l=uLp[i].xyz-w; float D=length(l); l/=D; float f=max(1.-D/R,0.); float e=f*f*cone(i,l); if(e>.004&&k%2==0&&uLc[i].w>.5) e*=sombra(w,uLp[i].xyz); A+=e*(.5+fbm(w.xy*.014+vec2(uTime*.07,0.))); } S+=uLc[i].rgb*A*st*.0011*uNev.w*(fract(uLc[i].w)>.4?.25:fract(uLc[i].w)>.2?.5:1.); } }
   // raios de sol no ar, recortados pelos mesmos prédios
-  if(uSolC.r+uSolC.g>.01){ float ta=max(c.z-140.,0.), tb=min(T,c.z+520.); if(tb>ta){ float st=(tb-ta)/float(uPas), A=0.; for(int k=0;k<uPas;k++){ vec3 w=c+r*(ta+st*(float(k)+j)); if(!dentro(w)) A+=recorte(w)*(.45+.8*fbm(w.xy*.009+vec2(uTime*.03,-uTime*.015))); } S+=uSolC*A*st*uRaio; } }
+  if(uSolC.r+uSolC.g>.01){ float ta=max(c.z-140.,0.), tb=min(T,c.z+520.); if(tb>ta){ float st=(tb-ta)/float(uPas), A=0.; for(int k=0;k<uPas;k++){ vec3 w=c+r*(ta+st*(float(k)+j)); int cw=casaEm(w); if(cw>=0||!dentro(w)) A+=(cw>=0?janela(w,cw)*uCasaAr:recorte(w))*(.45+.8*fbm(w.xy*.009+vec2(uTime*.03,-uTime*.015))); } S+=uSolC*A*st*uRaio; } }
   // névoa que rasteja no chão
   float g=exp(-max(p.y,0.)*.03)*fbm(vec2(p.x*.008+uTime*.035,p.z*.01-uTime*.02));
   if(any(isnan(S))||any(isinf(S))) S=vec3(0.); o=vec4(min(S,vec3(20.)),clamp(g*.5*uNev.w,0.,.6)); o=GU(o); }`);
@@ -351,7 +354,7 @@ void main(){ if(texelFetch(uD,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z) discar
     ls.forEach((l, i) => { Lp.set([l.x, l.y, l.z, l.r], i * 4); Lc.set([l.c[0] * l.i, l.c[1] * l.i, l.c[2] * l.i, (l.flash ? 2 : l.som ? 1 : 0) + (l.limpo ? .5 : l.meio ? .25 : 0)], i * 4); Ld.set(l.dir ? [...l.dir, l.cone] : [0, 0, 0, 2], i * 4); });
     const cs = c.corpos.slice(0, NS); cs.forEach((s, i) => { Sr.set(s.r, i * 4); Su.set(s.uv, i * 4); Sz[i] = s.z; });
     const sl = c.sol, dn = (c.dentro || []).slice(0, 4), In = new Float32Array(8); dn.forEach((d, i) => In.set(d, i * 2)); const din = c.arDentro || c.ar;
-    const solar = (p) => { v4(p, "uSol", sl ? [...sl.dir, sl.h] : [0, 1, 0, 0]); v3(p, "uSolC", sl ? sl.c : [0, 0, 0]); i1(p, "uNI", dn.length); v2(p, "uInt", In); v3(p, "uInC", din.ceu); v3(p, "uInB", din.chao); v3(p, "uInH", din.cor); f1(p, "uRaio", sl ? sl.raio : 0); };
+    const solar = (p) => { v4(p, "uSol", sl ? [...sl.dir, sl.h] : [0, 1, 0, 0]); v3(p, "uSolC", sl ? sl.c : [0, 0, 0]); i1(p, "uNI", dn.length); v2(p, "uInt", In); v3(p, "uInC", din.ceu); v3(p, "uInB", din.chao); v3(p, "uInH", din.cor); f1(p, "uRaio", sl ? sl.raio : 0); const Cz = sl && window.ETAPA && ETAPA.on && ETAPA.casas || []; i1(p, "uNC", Math.min(4, Cz.length)); if (Cz.length) { const q = new Float32Array(16); Cz.slice(0, 4).forEach((d, i) => q.set(d, i * 4)); v4(p, "uCasa", q); v3(p, "uJan", ETAPA.jan); f1(p, "uCasaAr", ETAPA.janAr || 6); } };
     const luz = (p) => { i1(p, "uNL", ls.length); v4(p, "uLp", Lp); v4(p, "uLc", Lc); v4(p, "uLd", Ld); if (p.u.uNS !== undefined) { i1(p, "uNS", Q.som ? cs.length : 0); v4(p, "uSr", Sr); v4(p, "uSu", Su); gl.uniform1fv(p.u.uSz, Sz); liga(p, "uAt", c.atlas.t, 5); } };
     if (Q.simples) return desenhaLeve(c, { cam, asp, q, base, solar, luz, cs });
     // 1

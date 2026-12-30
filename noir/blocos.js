@@ -83,7 +83,7 @@ window.BLOCOS = (() => {
       if (F.tick) { const x = e.x, y = e.y; F.tick(dt, e, p); if (PK.eu && (e.x !== x || e.y !== y)) PK.veste(p, e); } PK.dica(""); PK.botao(); PK.acompanha(dt);
       if (!fim && !F.preso && Math.abs(e.x - F.fimX) < 60 && Math.abs(e.y - F.fimY) < 60) { fim = 1; ETAPA.objetivo("FASE " + D.n + " COMPLETA", "Escolha a próxima"); setTimeout(() => { if (PK.on) { CENA.fecha(); ETAPA.sai(); } }, 900); }
     },
-    fecha() { ETAPA.per = null; if (F && F.larga) F.larga(); PK.dirige = null; ETAPA.olho = 0; for (const g of G) ATOR.sai(g.at); G = []; Q = []; PK.teto = 0; PK.suaviza(0); PK.desmonta(); },
+    fecha() { ETAPA.per = null; ETAPA.casas = null; if (F && F.larga) F.larga(); PK.dirige = null; ETAPA.olho = 0; for (const g of G) ATOR.sai(g.at); G = []; Q = []; PK.teto = 0; PK.suaviza(0); PK.desmonta(); },
     pontos: () => [],
     desenha(PL, LZ, dt, tempo) { PK.comum(PL, LZ, tempo, X(0) * K); }
   };
