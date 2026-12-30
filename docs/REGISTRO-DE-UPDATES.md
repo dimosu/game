@@ -33,6 +33,9 @@
   2. Cidade em pixel art: fachada que some ao entrar, janela com a cidade ao fundo, neons com defeito, outdoors, e luz de dia, tarde e noite.
   3. Zumbi sai de porta só em ambiente interno; na rua, do bueiro, do beco ou da lateral. Do Minhocão em diante há gente do FBP infectada.
   4. Luta final contra o JUÍZO em cinco tempos. O corredor de metal amassa, a parede do apartamento afunda e o chão racha.
+  5. Acessórios da cabeça (noir/atelie.js): chapéu acompanha o volume do cabelo, e cabelo muito grande vai prensado no tamanho da cabeça. Máscaras cabem entre o nariz e o queixo. Fone de arco deita para trás. As quatro toucas viraram sailor, no corte da do Dimo. Joelheira subiu para o joelho.
+  6. O CÉU (11C): Marcos e a metralhadora ficam dentro do helicóptero. Os dois rotores giram. Tiro inimigo marca a lataria, quebra os vidros e o motor solta fumaça e pega fogo. Helicópteros e caças ganharam tamanho real, também na fuga (11B) e na luta final (12).
+  7. A queda (11C): cena nova dos paraquedas. Os resgatados pulam, Dimo e Norduk ficam, e o Dimo chuta o Marcos para fora. As falas novas ainda não têm voz.
 - Arquivos principais: noir/blocos.js, blocos-sp.js, blocos-arte.js, blocos-chefe.js, blocos-neon.js, parkour.js, ator.js; noir/pecas/etapas/sp-*.png; regras em noir/docs/REGRAS-DE-ARTE.md
 - SQL: supabase/migrations/v30_49_sampa_beta.sql — PENDENTE (quem aplica: dono, antes de mesclar)
 - Versão: QZ_VERSION 30.49, CACHE qz-v30.49 (era 30.46 antes de juntar a v30.47)
