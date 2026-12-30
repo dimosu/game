@@ -106,7 +106,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:auto;font-s
 #title.nm :is(#bHelp,#bFeed,#ntBell).hidden{display:none!important}#title.nm :is(#bHelp,#bFeed,#ntBell):is(:hover,:focus-visible){color:#fff!important}
 #title.nm #ntBell>svg{display:none}#title.nm #ntBell::before{content:"Avisos";display:inline!important;position:static!important;background:none!important}
 #title.nm #ntBell>:is(b,i,span){position:static!important;background:none!important;border:0!important;box-shadow:none!important;color:#e6896f!important;font:400 1em/1 var(--nmF)!important;padding:0!important;min-width:0!important;height:auto!important;width:auto!important}
-#title.nm :is(#stuOpen,#mzOpen){position:relative!important;inset:auto!important}
+#title.nm :is(#stuOpen,#mzOpen,#spOpen){position:relative!important;inset:auto!important}
 #qzVer{font-family:var(--nmF)!important;color:#a39c8c80!important;background:none!important}
 @media(max-height:480px){#title.nm>.nmMarca{font-size:2.9em}#title.nm :is(.tMenu>button){font-size:1.32em!important;min-height:36px}#title.nm #bPlay{font-size:1.6em!important}#title.nm .tMenu{display:grid!important;grid-template-columns:auto auto;gap:0 3em!important}#title.nm .tRow{grid-column:1/-1;margin-top:.3em!important;padding-top:.2em!important}}
 @media(max-aspect-ratio:1/1){#title.nm{grid-template-columns:1fr}#title.nm .nmLado{grid-area:auto;justify-items:start;text-align:left;margin-top:2em}#title.nm .tmTx,#title.nm .tChips,#title.nm .qmTopR{justify-content:start}#title.nm .tMenu,#title.nm .nmPe{grid-area:auto}#title.nm .nmPe{flex-direction:column;align-items:flex-start}}

@@ -2,6 +2,21 @@
 // Cada fase é uma lista de peças (f.chao, f.predio, f.vidro...). A física é a de parkour.js. Abre só pelo endereço #fases: no resto do jogo nada aqui roda.
 // Medidas em pixels do cenário (y para cima). Um andar tem H. Regra do Diego: nada solto no meio do caminho.
 "use strict";
+/* Arco de São Paulo em fase beta: só conta admin entra. Quem decide é o servidor (studio_is_admin, tabela crm_admins); aqui não há lista de contas.
+   Na cópia local do jogo (localhost), que serve para montar e testar as fases, a porta fica aberta. */
+window.SAMPA = (() => {
+  const local = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); let ok = local, conta = null, pedido = null;
+  const logado = () => { try { return !!NET.logged; } catch (e) { return false; } };
+  /** pergunta ao servidor uma vez por entrada na conta; sem resposta ou sem conta, fica fechado */
+  const confere = () => { if (local) return Promise.resolve(true); if (!logado()) { ok = false; conta = null; pedido = null; return Promise.resolve(false); } if (!pedido) pedido = NET.rpc("studio_is_admin", {}).then((v) => (ok = v === true), () => { pedido = null; return (ok = false); }); return pedido; };
+  const aviso = () => { try { UI.toast("O arco de São Paulo está em fase beta. Só contas de administrador entram."); } catch (e) {} };
+  const pronto = () => window.PONTE && PONTE.pronto && window.ETAPA && ETAPA.povoPronto && window.CINE;
+  /** entrada pelo endereço: espera o jogo e a conta (até 25 s) e só então abre */
+  const entra = (abre) => { let n = 0; const t = setInterval(() => { if (!pronto() || (!local && !logado() && ++n < 84)) return; clearInterval(t); setTimeout(() => confere().then((v) => { if (!v) return aviso(); const e = document.getElementById("qmEntry"); if (e) e.remove(); abre(); }), 900); }, 300); };
+  const botao = () => { const b = document.getElementById("spOpen"), t = document.getElementById("title"); if (!ok || local) { if (b) b.remove(); return; } if (b || !t) return; const x = document.createElement("button"); x.id = "spOpen"; x.type = "button"; x.textContent = "SÃO PAULO (BETA)"; x.title = "Fases do arco de São Paulo, em teste (admin)"; x.onclick = () => confere().then((v) => (v && pronto() ? BLOCOS.mostra() : aviso())); t.append(x); };
+  if (!local && typeof document !== "undefined") setInterval(() => { const l = logado(); if (l !== conta) { conta = l; pedido = null; ok = false; confere().then(botao); } else if (ok) botao(); }, 1500);
+  return { get livre() { return ok; }, confere, entra, aviso };
+})();
 window.BLOCOS = (() => {
   const PK = PARKOUR, { X, Y } = PK, K = 90 / 62, H = 170, LJ = 18, R = Math.random, rnd = (a, b) => a + R() * (b - a), sg = Math.sign;
   const COR = { chao: [1.5, 1.5, 1.6, .16], par: [1.15, 1.2, 1.35, .13], fundo: [.75, .82, 1, .1], vidro: [.6, 1.5, 1.9, .4], porta: [2, 1, .3, .25], fino: [2, 1.55, .5, .22], esc: [1.6, 1.65, 1.8, .2], chefe: [2, .3, .2, .3], fim: [.4, 2, .9, .5] };
@@ -120,13 +135,14 @@ window.BLOCOS = (() => {
   };
   // ---------- escolher a fase ----------
   let menu = null; const volta = () => { try { toMenu(); } catch (e) {} setTimeout(mostra, 250); };
-  function vai(i) { idx = i; if (menu) menu.style.display = "none"; const q = FASES[i]; if (q.vai) return q.vai(); ETAPA.entraEm("blocos", "blocos", CENA, volta); }
+  function vai(i) { if (!SAMPA.livre) return SAMPA.aviso(); idx = i; if (menu) menu.style.display = "none"; const q = FASES[i]; if (q.vai) return q.vai(); ETAPA.entraEm("blocos", "blocos", CENA, volta); }
   addEventListener("keydown", (e) => { if (e.code === "KeyM" && PK.on && ETAPA.on && (ETAPA.id === "blocos" || ETAPA.id === "treino" && menu) && !e.repeat) { e.stopImmediatePropagation(); if (ETAPA.id === "blocos") CENA.fecha(); else PK.CENA.fecha(); ETAPA.sai(); } }, true);
   function mostra() {
+    if (!SAMPA.livre) return SAMPA.aviso();
     if (!menu) { menu = document.createElement("div"); menu.id = "blMenu"; const s = document.createElement("style"); s.textContent = "#blMenu{position:fixed;inset:0;z-index:9999;background:#0b0d12;color:#efe2c2;font-family:Jost,'Century Gothic','Segoe UI',sans-serif;overflow:auto;padding:5vh 6vw}#blMenu h1{font-size:clamp(20px,3.6vh,34px);font-weight:600;margin:0 0 .3em}#blMenu p{margin:0 0 1.4em;color:#b9b4a6;font-size:clamp(13px,2vh,17px);max-width:70ch}#blMenu div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}#blMenu button{text-align:left;background:#171b24;border:1px solid #38404f;border-radius:4px;color:inherit;font:inherit;padding:14px 16px;cursor:pointer}#blMenu button:hover,#blMenu button:focus-visible{border-color:#d9bd7c;background:#1f2531;outline:0}#blMenu b{display:block;font-size:17px;letter-spacing:.04em}#blMenu small{color:#b9b4a6;font-size:13px;line-height:1.4;display:block;margin-top:4px}"; document.head.append(s);
-      menu.innerHTML = "<h1>São Paulo: as fases</h1><p>Vidro quebra, porta de madeira se arromba correndo ou no chute, lâmpada se apaga a tiro. A tecla L troca o horário: dia, fim de tarde e noite. A tecla M volta para esta lista.</p><div></div>"; FASES.forEach((q, i) => { const b = document.createElement("button"); b.innerHTML = "<b>" + q.n + ". " + q.nome + "</b><small>" + q.sub + "</small>"; b.onclick = () => vai(i); menu.lastChild.append(b); }); document.body.append(menu); }
+      menu.innerHTML = "<h1>São Paulo: as fases</h1><p>Vidro quebra, porta de madeira se arromba correndo ou no chute, lâmpada se apaga a tiro. A tecla L troca o horário: dia, fim de tarde e noite. A tecla M volta para esta lista.</p><div></div>"; FASES.forEach((q, i) => { const b = document.createElement("button"); b.innerHTML = "<b>" + q.n + ". " + q.nome + "</b><small>" + q.sub + "</small>"; b.onclick = () => vai(i); menu.lastChild.append(b); }); { const v = document.createElement("button"); v.innerHTML = "<b>VOLTAR AO JOGO</b><small>Sai do arco em teste e recarrega o menu.</small>"; v.onclick = () => { location.href = location.pathname; }; menu.lastChild.append(v); } document.body.append(menu); }
     menu.style.display = "block";
   }
-  if (typeof location !== "undefined" && /#fases\b/.test(location.hash)) { const t = setInterval(() => { if (!(window.PONTE && PONTE.pronto && window.ETAPA && ETAPA.povoPronto && window.CINE)) return; clearInterval(t); setTimeout(() => { const e = document.getElementById("qmEntry"); if (e) e.remove(); const n = +(location.hash.match(/fases(\d+)/) || [])[1]; n ? vai(n - 1) : mostra(); }, 900); }, 300); }
+  if (typeof location !== "undefined" && /#fases\b/.test(location.hash)) SAMPA.entra(() => { const n = +(location.hash.match(/fases(\d+)/) || [])[1]; n ? vai(n - 1) : mostra(); });
   return { FASES, assenta, kit: { nova, divide, H, LJ, COR, PK, X, Y, K, sg, rnd, diz, solidos, pessoa, parte, volta, mix: (a, b, t) => a + (b - a) * t, conta: () => ({ F, G, Q, D }) }, CENA, pista, vai, mostra, dbg: () => ({ F, G, Q, cp, fim, varX, sobY }), livraQuebra: () => { for (const q of Q) q.fim = 1; solidos(); } };
 })();

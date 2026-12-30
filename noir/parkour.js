@@ -230,7 +230,7 @@ window.PARKOUR = (() => {
   }
   // ---------- etapa ----------
   const CENA = {
-    abre() {
+    abre() { if (window.SAMPA && !SAMPA.livre) return SAMPA.aviso();
       monta(base(), [[6060, 6420, 96, 106]], 300, 1); N = { p: ATOR.entra(ATOR.novo(NK[0], X(760), { zc: 4 })), q: corpo(640), i: 0, vai: 0, t: 0, dito: 1 }; N.q.x = 520; N.p.x = X(520); ETAPA.rosto = { NORDUK: NK[1] }; T_[0].x = 760; ETAPA.fase = "treino";
       alvos = [alvo("man", 2960, 372, { pau: 520 }), alvo("man", 3230, 316, { pau: 470 }), alvo("drone", 4180, 168), alvo("drone", 4400, 112), alvo("man", 4500, 92, { par: 1, pau: 250 }), alvo("man", 4940, 92, { par: 1, pau: 250 }), alvo("placa", 5505, 300, { w: 23, h: 23, pau: 392 }), alvo("gas", 5470, 22)]; entulha(); for (const a of alvos) { a.y0 = a.y; a.xb = a.x; }
       const p = S.player; ETAPA.ar = Object.assign({}, AR); veste(N.p, N.q);
@@ -303,6 +303,6 @@ window.PARKOUR = (() => {
   Object.defineProperties(PK, { eu: { get: () => eu }, SO: { get: () => SO }, alvos: { get: () => alvos }, acabou: { get: () => fim, set: (v) => { fim = v; } } });
   Object.assign(PK, { solidos: (sol, fino) => { SO = sol; FINO = FT = fino; paredes(); }, mexe, passo, corpo, ia, CENA, monta, desmonta, acompanha, botao, comum, veste, livre, peito, marca, dica, alvo, faisca, X, Y, kb, pisca: (t) => { lentoT = t; }, abre: (fim) => ETAPA.entraEm("treino", "treino", CENA, fim || (() => { try { toMenu(); } catch (e) {} })), dbg: () => ({ eu, N, alvos, SO, feito, est, cp, trava, rmb, T_ }), leva: (x, y = 0) => { Object.assign(eu, corpo(x, y)); veste(S.player, eu); S.cam.x = S.player.x - VW / 2; }, prendeT: (v) => { rmb = v; v ? prende() : trava = null; } });
   // atalho do teste local: abrir o jogo com #sp no endereço entra direto no treino
-  if (typeof location !== "undefined" && /#sp\b/.test(location.hash)) { const t = setInterval(() => { if (!(window.PONTE && PONTE.pronto && window.ETAPA && ETAPA.povoPronto && window.CINE)) return; clearInterval(t); setTimeout(() => { const e = document.getElementById("qmEntry"); if (e) e.remove(); PK.abre(); }, 900); }, 300); }
+  if (typeof location !== "undefined" && /#sp\b/.test(location.hash)) addEventListener("load", () => SAMPA.entra(() => PK.abre()));
   return PK;
 })();
