@@ -25,7 +25,7 @@
 
 ## Entradas (mais nova primeiro)
 
-### v30.45 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
+### v30.48 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
 - Quem: amigo (Diego / dimosu)
 - Status: ABERTO (rascunho, PR #179, branch claude/primeiro-arco-revisao)
 - O que mudou:
@@ -37,8 +37,19 @@
   6. Lapa, final: confronto novo entre Marcos e Rafael, e o chamado de São Paulo toca também no final triste (`lapa.gancho`).
 - Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
 - SQL: nenhum
-- Versão: QZ_VERSION 30.45, CACHE qz-v30.45
+- Versão: QZ_VERSION 30.48, CACHE qz-v30.48 (era 30.45 antes de juntar a v30.47)
 - Pendências / cuidados: NÃO MESCLAR sem ok do dono e do Diego. As vozes dos outros personagens continuam as antigas, e as falas reescritas deles estão sem gravação, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
+
+### v30.47 — 2026-12-29 — missão primeiro: começou a missão, a onda vem na hora; sem missão, ADIANTAR em qualquer rodada
+- Quem: dono (thread "Liberar adiantar rodada sempre")
+- Status: NO AR (PR #181, 29/12), publicado a pedido do dono
+- O que mudou: corrige a regra da v30.44. 1) Com missão da campanha esperando, ou alguém chamando no rádio, o botão ADIANTAR some, e a tecla N e o controle dizem o que falta fazer. 2) Começou a missão (pegou a peça, segurou AÇÃO no primeiro ponto, ligou o gerador, chegou em quem chamou), a onda vem na hora e a missão segue durante a horda. 3) Fora isso, ADIANTAR vale em toda pausa, também na seguinte com a missão já começada. 4) Terminar a missão numa pausa seguinte não come mais o tempo da loja.
+- Exceções da onda 14, porque a onda 15 abre a parte final: a horda que vem ao começar é a RODADA EXTRA; na Adega, a chave e a bateria seguram até ligar o gerador e entregar no rádio. Parte da onda 7 ainda aberta na 14 volta a segurar.
+- Online: o botão some para os dois, e qualquer um que comece a missão solta a onda dos dois. Sem missão, todos precisam estar prontos, como antes. O estado da missão ganhou mais um campo no fim (rodada extra).
+- Arquivos principais: tools/patches/v30.47-missao-primeiro.js (pausaPresa, HIST.X.comecou, comecou no MIS); noir/hud.js, toque.js, radio.js, motivos.js; QA tools/qa/adiantar.js e tools/qa/multi.js --so-adiantar [--cap=copa]; prints production/qa/evidence/missao-primeiro-v30.47/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.47, CACHE qz-v30.47 (30.45 e 30.46 são os PRs #179 e #180, do Diego, ainda em rascunho: quando entrarem, precisam de número maior e de rodar monta.js)
+- Pendências / cuidados: botão novo que comece a onda deve olhar `pausaPresa()`. Missão nova que segura a pausa precisa chamar `comecou` na primeira ação. Não testado em celular nem com controle de verdade. tools/qa/multi.js --rapido --sem-chefes: as 5 falhas que já existem na main; o balanço da roupa falha às vezes nas duas, e o tiro da DRAGUNOV falhou em 1 de 2 rodadas desta versão.
 
 ### 2026-12-29 — menu de jogar na página principal: web, Windows, iPhone e Android (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir")

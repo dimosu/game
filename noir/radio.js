@@ -214,7 +214,7 @@ body.tq #nh #nhObj.curto .hiDica:not(.hiVai){display:none}@media(prefers-reduced
   }
   function some() { E.classList.add("hidden"); B.classList.remove("rdOn"); cancelAnimationFrame(raf); raf = 0; dedos.clear(); gesto = null; img = null; imgDe = ""; tela.width = tela.height = 1; W = H = 1; z = 0; C.replaceChildren(); /* o iPhone tem pouca memória para imagem: fechado, o mapa não ocupa nada */ }
   function fecha() { if (!aberto()) return; some(); if (S.mode === "pause") { S.mode = "play"; last = performance.now(); } UI.last = {}; }
-  function topo() { const pz = S.buyPhase.active && !S.wait, b = $("rdPula"), t = pz ? "ADIANTAR " + mmss(S.buyPhase.duration - S.buyPhase.t) : ""; b.style.display = pz ? "" : "none"; if (b.textContent !== t) b.textContent = t; const v = vivo() ? "O JOGO CONTINUA · VIDA " + Math.max(0, Math.ceil(S.player.hp)) : ""; if ($("rdVida").textContent !== v) $("rdVida").textContent = v; }
+  function topo() { const pz = S.buyPhase.active && !S.wait && !pausaPresa(), b = $("rdPula"), t = pz ? "ADIANTAR " + mmss(S.buyPhase.duration - S.buyPhase.t) : ""; b.style.display = pz ? "" : "none"; if (b.textContent !== t) b.textContent = t; const v = vivo() ? "O JOGO CONTINUA · VIDA " + Math.max(0, Math.ceil(S.player.hp)) : ""; if ($("rdVida").textContent !== v) $("rdVida").textContent = v; }
   let chave = "";
   function laco(t) {
     if (!aberto()) return; if (S.mode !== "pause" || !S.player || S.player.dead || S.player.down > 0) return S.mode === "pause" ? fecha() : some(); raf = requestAnimationFrame(laco); // no online a partida segue: se ela tirou a pessoa daqui, o rádio fecha
@@ -225,7 +225,7 @@ body.tq #nh #nhObj.curto .hiDica:not(.hiVai){display:none}@media(prefers-reduced
   let tecla = 0;
   addEventListener("keydown", (e) => { if (!aberto() || e.key === "F5" || e.key === "F12" || e.ctrlKey || e.metaKey) return; const k = e.code, A = ["mis", "mapa", "conv", "ficha"], i = A.indexOf(aba); if (k === "Enter" || k === "Space" || k === "Tab") { e.stopImmediatePropagation(); return; } e.preventDefault(); e.stopImmediatePropagation(); if (k === "Escape" || k === "KeyM") return fecha(); if (/^Digit[1-4]$/.test(k)) abaVai(A[k[5] - 1]); else if (k === "KeyE") abaVai(A[(i + 1) % 4]); else if (k === "KeyQ") abaVai(A[(i + 3) % 4]); else if (k === "KeyN") $("rdPula").click(); else if (aba === "mapa" && !etapa()) { if (k === "ArrowLeft" || k === "KeyA") tecla = -1; else if (k === "ArrowRight" || k === "KeyD") tecla = 1; else if (/^(Equal|NumpadAdd|ArrowUp|KeyW)$/.test(k)) zoom(1.2); else if (/^(Minus|NumpadSubtract|ArrowDown|KeyS)$/.test(k)) zoom(1 / 1.2); } }, true);
   addEventListener("keyup", (e) => { if (/^(ArrowLeft|KeyA|ArrowRight|KeyD)$/.test(e.code)) tecla = 0; }, true); addEventListener("blur", () => { tecla = 0; });
-  $("rdX").onclick = fecha; $("rdPula").onclick = () => { if (!S.buyPhase.active) return; fecha(); SFX.round(); skipPause(); }; $("rdAbas").onclick = (e) => { const b = e.target.closest("[data-a]"); if (b) abaVai(b.dataset.a); };
+  $("rdX").onclick = fecha; $("rdPula").onclick = () => { if (!S.buyPhase.active || pausaPresa()) return; fecha(); SFX.round(); skipPause(); }; $("rdAbas").onclick = (e) => { const b = e.target.closest("[data-a]"); if (b) abaVai(b.dataset.a); };
 
   // ---------- canto da tela: avisa quando a missão muda. No celular o papel encolhe depois de lido; o texto inteiro fica no rádio ----------
   { const col = $("ruCol") || $("nh"), d = document.createElement("div"); d.id = "rdDica"; d.className = "off"; if (col) col.append(d); let tt = "", ate = 0, curto = 0;
