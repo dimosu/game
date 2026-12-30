@@ -27,7 +27,7 @@
 
 ### v30.50 — 2026-12-30 — corrigido: depois de São Paulo, o personagem caía sem parar nos outros mapas
 - Quem: dono (thread "Publicar o novo update do Dimo"), que mandou o print
-- Status: NO AR (PR #NNN, 30/12), correção urgente
+- Status: NO AR (PR #183, 30/12), correção urgente
 - O que mudou: 1) Sair de uma fase de São Paulo pela pausa (ou pelo MENU de quem caiu) deixava a física de lá ligada. No mapa seguinte o personagem afundava no chão, andava devagar ou ficava parado, até recarregar a página. Agora a fase fecha direito em qualquer saída. 2) Abrir uma fase de São Paulo apagava o ponto guardado do CONTINUAR da campanha do Rio; não apaga mais. Só atingia as contas do beta.
 - Online: nada vai pela rede. São Paulo só existe jogando sozinho.
 - Arquivos principais: noir/etapas.js (sai), noir/checkpoint.js (grava); tools/patches/v30.50-sai-sampa.js (só a versão); QA tools/qa/sai-sampa.js [--so=1,2,arena] (sai de cada fase pela pausa e joga outro mapa)
