@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const A = process.argv.slice(2), OUT = A.find((a) => !a.startsWith('--')) || 'out', arg = (n, d) => (A.find((a) => a.startsWith('--' + n + '=')) || '=' + d).split('=')[1];
 const ROOT = path.resolve(arg('raiz', path.join(__dirname, '../..'))), MAPAS = arg('mapas', '0').split(',').map(Number), QU = arg('qual', 'auto'), NV = arg('nivel', ''), NZ = +arg('zumbis', 14);
-const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.woff2': 'font/woff2' };
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

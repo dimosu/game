@@ -1,6 +1,6 @@
 // Confere a página de apresentação (site/): abertura, bestiário inteiro, trilho, trailer e largura, em 4 telas.
 // A página é servida como no ar: site/ na raiz do endereço e o repositório em /game/. Conta e ranking usam um servidor de mentira.
-// Uso: node tools/qa/site.js <pasta das fotos> [--so=celular | --so=conta | --so=musica]
+// Uso: node tools/qa/site.js <pasta das fotos> [--so=celular | --so=conta | --so=musica | --so=jogar]
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const RAIZ = path.resolve(__dirname, "../.."), SAIDA = process.argv[2] || "/tmp/site";
 fs.mkdirSync(SAIDA, { recursive: true });
@@ -54,8 +54,11 @@ async function tela(b, T) {
   await ate(p, "#rio"); await p.waitForTimeout(600); await p.focus("#trilho"); for (let i = 0; i < 3; i++) { await p.keyboard.press("ArrowRight"); await p.waitForTimeout(650); }
   const acesas = await p.evaluate(() => document.querySelectorAll("#fio button.on").length); diz(acesas === 4, `${n}: o fio acende conforme anda (${acesas} de 4)`); await foto("8-rio");
   await ate(p, "#modos"); await p.waitForTimeout(500); await foto("9-modos");
+  await ate(p, "#pc"); await p.waitForTimeout(500); await foto("15-pc"); await p.click("#pc summary"); await p.waitForTimeout(200);
+  diz(await p.evaluate(() => { const a = document.querySelector("#pc .baixar"), r = a.getBoundingClientRect(), i = document.querySelector("#pc img"); return a.href === "https://github.com/quebradaz/game/releases/latest/download/Quebrada-Z-Setup.exe" && r.height >= 44 && r.right <= innerWidth && i.naturalWidth > 0; }), n + ": a área do PC baixa o launcher");
+  diz(await p.evaluate(() => { const L = [...document.querySelectorAll("#barra nav a,#barra>button,#barra>a.botao")].map((e) => e.getBoundingClientRect()).filter((r) => r.width); return L.every((r, i) => r.right <= innerWidth && r.height < 60 && (!i || r.left >= L[i - 1].right - 1)); }), n + ": a barra cabe sem encavalar");
   diz(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": nada passa da largura");
-  await p.evaluate(() => { const x = document.querySelectorAll('a.botao'); if ([...x].some((a) => new URL(a.href).pathname !== "/game/")) throw new Error("botão JOGAR não leva ao jogo"); });
+  await p.evaluate(() => { const x = document.querySelectorAll('a.botao:not(.baixar)'); if ([...x].some((a) => new URL(a.href).pathname !== "/jogar.html")) throw new Error("botão JOGAR não leva ao menu"); });
   await p.reload(); await p.waitForTimeout(300); diz(!(await p.evaluate(() => document.documentElement.classList.contains("abrindo"))), n + ": a abertura não repete na mesma visita");
   diz(erros.length === 0, n + ": sem erro de página " + erros.join(" | ")); await c.close();
 }
@@ -92,11 +95,24 @@ async function musica(b, T) {
   await p.evaluate(() => { document.querySelector("#musica").currentTime = 175.5; }); await p.waitForTimeout(2500); diz(await p.evaluate(() => document.querySelector("#musica").currentTime < 60) && await toca(), n + ": a música recomeça no fim");
   diz(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": nada passa da largura com o botão"); diz(!erros.length, n + ": música sem erro de página " + erros.join(" | ")); await c.close();
 }
+// o menu de jogar: chega pelo botão, tem a web e os três aparelhos, e o de quem abriu vem marcado (em tela estreita, em primeiro)
+const UA = { windows: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143 Safari/537.36", ios: "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 Version/26.1 Mobile/15E148 Safari/604.1", android: "Mozilla/5.0 (Linux; Android 16; SM-A546E) AppleWebKit/537.36 Chrome/143 Mobile Safari/537.36" };
+async function jogar(b, T) {
+  for (const ap of T[3] ? ["ios", "android"] : ["windows"]) {
+    const n = T[0] + " " + ap, { c, p, erros, foto } = await abre(b, T, { userAgent: UA[ap] });
+    await p.goto("http://localhost/conta.html"); await p.click("#barra a.botao"); await p.waitForURL("**/jogar.html"); await p.waitForTimeout(400); await foto("16-jogar-" + ap);
+    const r = await p.evaluate((ap) => { const y = (s) => document.querySelector(s).getBoundingClientRect(), w = document.querySelector("#web a.botao"), L = ["windows", "ios", "android"].map((x) => [x, y("#" + x).top]).sort((a, z) => a[1] - z[1]);
+      return { web: new URL(w.href).pathname === "/game/" && y("#web a.botao").bottom <= innerHeight, primeiro: innerWidth > 980 ? y("#windows").top === y("#android").top : L[0][0] === ap, marca: [...document.querySelectorAll(".seu")].filter((e) => e.offsetWidth).map((e) => e.parentNode.id).join() === ap, baixa: document.querySelector("#windows .baixar").href.endsWith("/latest/download/Quebrada-Z-Setup.exe"), logos: [...document.querySelectorAll(".logo")].every((e) => e.getBBox().width > 15), passos: document.querySelectorAll("#ios li").length === 4 && document.querySelectorAll("#android li").length === 4, largura: document.documentElement.scrollWidth <= innerWidth }; }, ap);
+    for (const k in r) diz(r[k], `${n}: menu de jogar, ${k}`);
+    await p.evaluate((s) => window.scrollTo({ top: document.querySelector(s).getBoundingClientRect().top + scrollY - 76, behavior: "instant" }), "#" + ap); await p.waitForTimeout(200); await foto("17-passos-" + ap);
+    diz(!erros.length, n + ": menu sem erro de página " + erros.join(" | ")); await c.close();
+  }
+}
 (async () => {
   const b = await chromium.launch();
   const so = (process.argv.find((a) => a.startsWith("--so=")) || "").slice(5);
-  if (so === "conta" || so === "musica") { for (const T of so === "conta" ? TELAS.slice(0, 3) : TELAS) await (so === "conta" ? conta : musica)(b, T).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200))); await b.close(); console.log(falhas ? falhas + " falhas" : "tudo certo"); process.exit(falhas ? 1 : 0); }
-  await Promise.all(TELAS.filter((T) => !so || T[0] === so).map((T) => tela(b, T).then(() => conta(b, T)).then(() => musica(b, T)).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200)))));
+  if (so === "conta" || so === "musica" || so === "jogar") { for (const T of so === "conta" ? TELAS.slice(0, 3) : TELAS) await ({ conta, musica, jogar })[so](b, T).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200))); await b.close(); console.log(falhas ? falhas + " falhas" : "tudo certo"); process.exit(falhas ? 1 : 0); }
+  await Promise.all(TELAS.filter((T) => !so || T[0] === so).map((T) => tela(b, T).then(() => conta(b, T)).then(() => musica(b, T)).then(() => jogar(b, T)).catch((e) => diz(false, T[0] + ": " + e.message.slice(0, 200)))));
   const { c, p } = await abre(b, TELAS[0], { reducedMotion: "reduce" }); await p.goto("http://localhost/"); await p.waitForTimeout(500);
   diz(await p.evaluate(() => !document.documentElement.classList.contains("abrindo") && !document.querySelector("#topo-video").src), "menos movimento: sem abertura e sem vídeo de fundo"); await c.close();
   await b.close(); console.log(falhas ? falhas + " falhas" : "tudo certo"); process.exit(falhas ? 1 : 0);

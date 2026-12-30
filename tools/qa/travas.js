@@ -5,7 +5,7 @@
 // As partes não dependem uma da outra: dá para rodar duas ou três ao mesmo tempo.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const args = process.argv.slice(2), OUT = args.find((a) => !a.startsWith('--')) || 'out', op = (n, d) => (args.find((a) => a.startsWith('--' + n + '=')) || '').split('=')[1] || d, so = op('so', 'partida,etapa,cena,laco,memoria').split(','), MAPA = +op('mapa', 0);
-const ROOT = path.join(__dirname, '../..'), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
+const ROOT = path.join(__dirname, '../..'), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 fs.mkdirSync(OUT, { recursive: true }); let ruins = 0; const ok = (c, m) => { console.log((c ? 'ok     ' : 'FALHOU ') + m); if (!c) ruins++; };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--js-flags=--expose-gc'] });

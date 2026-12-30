@@ -25,9 +25,69 @@
 
 ## Entradas (mais nova primeiro)
 
-### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
+### v30.45 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (PR #172, branch dimosu:claude/cenas-novas). **Não mesclar sem o ok do dono e do Diego: publica para todos.**
+- Status: ABERTO (rascunho, PR #179, branch claude/primeiro-arco-revisao)
+- O que mudou:
+  1. Falas da campanha mais diretas, sem repetir o que a cena já mostra.
+  2. Chefe não conversa durante a luta. Fica só o aviso do Cláudio, "A água tá subindo."
+  3. Metrô: a fala das peças que faltam no painel voltou (outra fala com a mesma chave apagava ela).
+  4. Lapa: a Sheila Pedágio volta para ajudar quem recebeu o capacete de volta na avenida.
+- Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
+- SQL: nenhum
+- Versão: QZ_VERSION 30.45, CACHE qz-v30.45
+- Pendências / cuidados: NÃO MESCLAR ainda. As falas reescritas estão sem gravação, porque a voz é ligada ao texto exato. As vozes novas (Marcos, Duda, Rafael, Juninho e Toninho) entram neste mesmo PR quando a gravação terminar. `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
+
+### 2026-12-29 — menu de jogar na página principal: web, Windows, iPhone e Android (sem versão de jogo)
+- Quem: dono (thread "Refazer o site no visual noir")
+- Status: NO AR (PR #178, 29/12), pedido do dono
+- O que mudou: **nada no jogo.** Os botões JOGAR da página levam para https://quebradaz.github.io/jogar.html, com JOGAR AGORA PELA WEB, o download para Windows e o passo a passo para pôr o jogo na tela do iPhone e do Android. O aparelho de quem abriu vem marcado e, no celular, em primeiro.
+- Arquivos principais: site/jogar.html, site/jogar.css; site/index.html e site/conta.html (botões); QA tools/qa/site.js <saida> --so=jogar; prints production/qa/evidence/site-noir/*-16-jogar-*.jpg e *-17-passos-*.jpg
+- SQL: nenhum
+- Versão: não muda
+- Pendências / cuidados: botão JOGAR novo na página aponta para jogar.html (o teste confere). O instalador aparece em dois lugares, #pc e jogar.html: mudou tamanho ou nome, trocar nos dois. Saiu app na Play Store: trocar o passo a passo do Android pelo link. Passos não testados em iPhone nem Android de verdade.
+
+### v30.44 — 2026-12-29 — ADIANTAR ONDA em qualquer rodada, com botão também no PC
+- Quem: dono (thread "Liberar adiantar rodada sempre")
+- Status: NO AR (PR #177, 29/12), publicado com ok do dono
+- O que mudou: 1) O aviso do PC era "COMEÇA EM 20 · N ADIANTA" (a tecla N) e parecia "não adianta". Agora há um botão ADIANTAR ONDA embaixo do número da onda, com a tecla ao lado; N e o controle continuam valendo. 2) O botão funciona em toda pausa. Antes ficava preso com missão da campanha aberta, e sumia do celular durante o chamado no rádio. 3) Adiantou com missão aberta: ela continua aberta e não para mais o relógio nas pausas seguintes. A parte final, da onda 15, substitui a da onda 14 se ela não tiver sido feita. 4) Sem tocar no botão, tudo como antes: a horda espera a missão. No meio da onda não há o que adiantar.
+- Online: todos precisam estar prontos, como antes. **Corrigido:** o voto do convidado contava também como voto do anfitrião, e ele sozinho começava a onda dos dois. A missão adiada vai pela rede (último campo do estado em HIST e MIS).
+- Arquivos principais: tools/patches/v30.44-adiantar.js (skipPause, HIST.adia); noir/hud.js, rua.js (#nhPula), toque.js, motivos.js (pula), checkpoint.js; QA tools/qa/adiantar.js <saida> [--celular] [--so=inf,adega,lava,...] e tools/qa/multi.js <saida> --so-adiantar; prints production/qa/evidence/adiantar-v30.44/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.44, CACHE qz-v30.44 (a 30.43 é o PR #168; para renumerar: `node tools/patches/v30.44-adiantar.js index.html 30.XX` sobre o index da main, e depois monta.js)
+- Pendências / cuidados: `skipPause(1)` é o fim do relógio e respeita a missão; `skipPause()` é a pessoa adiantando e passa sempre. Não testado em celular nem com controle de verdade. tools/qa/multi.js --rapido --sem-chefes: as mesmas 5 falhas da main (tiro novo nos dois, troca de fase e espinhos do Observador, 2 "sem erro de página"). tools/qa/historia.js e capitulos.js foram ajustados à regra nova, mas capitulos.js já não passa do quadrinho antigo, que não existe mais.
+
+### v30.42 — 2026-12-29 — o cenário ganhou vida: bichos, mato no vento, efeitos refeitos e corpos que caem com física
+- Quem: dono (thread "Instalar Effekseer e Jolt Physics")
+- Status: NO AR (PR #176, merge ef81d2c, 29/12)
+- O que mudou, do jeito que o jogador percebe:
+  1. **Corpos:** zumbi e personagem caem com peso, dobram nas juntas, rolam da escada e param deitados. Explosão joga longe e chute empurra. Usa a biblioteca Jolt Physics.
+  2. **Bichos:** rato, barata, pombo, gato, morcego, mariposa, mosca, vaga-lume, urubu e siri, cada um no seu lugar e hora. Fogem de tiro, explosão e de quem corre.
+  3. **Roupa:** capa, saia, casaco, corrente e pluma, que já balançavam com o andar e o vento, agora também voam com a explosão (noir/balanco.js).
+  4. **Mato e panos:** capim novo, planta, árvore e varal balançam com o vento do clima e com quem passa.
+  5. **Clima de medo:** vultos de zumbi com olho vermelho nos telhados, helicóptero com holofote, curto na fiação e pó no facho das lâmpadas.
+  6. **Efeitos refeitos:** tiro, bala na parede, explosão, fogo, sangue, morte, poeira e passo, com luz própria.
+  7. **Online:** o clarão do tiro do parceiro, que não aparecia na mão dele, agora aparece.
+- Dano, vida, preço, ondas e física do jogador não mudam. Os vultos e os bichos são só cenário: ninguém ataca nem leva tiro.
+- Online: nada novo vai pela rede. Cada aparelho mostra os seus bichos e a sua queda; tiro, granada e morte já chegavam e agora usam os efeitos novos (checagem nova em tools/qa/multi.js).
+- Peso: sem morte na tela, igual à v30.40 no teste. Com 8 corpos caindo juntos, a conta por quadro foi de 0,9 para 3,1 ms neste computador; depois disso os tetos por aparelho baixaram. Nos dois níveis mais leves do celular vale a queda antiga.
+- Arquivos principais: noir/tombo.js, noir/fisica.js, noir/natureza.js, noir/efeitos.js, noir/jolt/, noir/ponte.js; tools/patches/v30.42-vida.js; .claude/skills/jolt-physics, effekseer-vfx e vfx-review; QA tools/qa/tombo.mjs e tools/qa/vida.js; prints production/qa/evidence/vida-v30.42/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.42, CACHE qz-v30.42 (a 30.41 é o PR #168, login com e-mail; para renumerar: `node tools/patches/v30.42-vida.js index.html 30.XX` sobre o index da main, e depois monta.js)
+- Pendências / cuidados: **não testado em celular nem em placa de vídeo de verdade.** O jogo não abre arquivo do editor Effekseer: a skill serviu de guia de tempo e camadas. Os bichos são pixel desenhado no código, a pedido do dono, e a regra 32 de noir/docs/REGRAS-DE-ARTE.md pede arte do Codex: dá para trocar depois. A base sem internet subiu de 105 para 108 MB. **O repositório segue perto do limite de 1 GB do GitHub Pages;** production/ sozinha tem 476 MB. tools/qa/multi.js: só as falhas que já existem na main (espinhos e troca de fase do Observador, os 2 "sem erro de página", balanço da roupa). Como mexer: noir/CONTINUACAO.md, seção 3.
+
+### 2026-12-29 — launcher do PC para baixar na página principal, quebradaz.github.io (sem versão de jogo)
+- Quem: dono (thread "Refazer o site no visual noir")
+- Status: NO AR (PR #175, 29/12), pedido do dono
+- O que mudou: **nada no jogo.** A página ganhou a área BAIXE PARA O PC, com a tela do launcher, o botão do instalador do Windows, a versão para Linux e a explicação do aviso que o Windows mostra. Há atalhos no topo, na barra (No PC) e no rodapé.
+- Arquivos principais: site/index.html (#pc), site/site.css, site/img/launcher.webp; QA tools/qa/site.js; prints production/qa/evidence/site-noir/*-15-pc.jpg
+- SQL: nenhum
+- Versão: não muda
+- Pendências / cuidados: os botões apontam para releases/latest/download/ (Quebrada-Z-Setup.exe e Quebrada-Z.AppImage), então app novo publicado vale sozinho. **Não criar outro tipo de release neste repositório nem mudar o nome dos arquivos**, senão o botão quebra. A release v1.1.0 do launcher já está publicada desde 23/12. Conferido: o app publicado (Linux) baixou e abriu a v30.40; o .exe baixa inteiro e confere com o sha512, mas **não foi instalado num Windows de verdade**. O instalador não tem assinatura digital. Mudou o tamanho do instalador (122 MB) ou a cara do launcher: trocar no index.html e em launcher.webp.
+
+### v30.40 — 2026-12-29 — história refeita com cenas dentro do jogo, chefes com golpes próprios, Briga de Vilão, roupa em camadas e a balconista do posto
+- Quem: amigo (Diego / dimosu); conferido e publicado pelo dono (thread "Publicar o novo update do Dimo")
+- Status: NO AR (PR #174, merge 5b2c7b7, 29/12, traz o PR #172 inteiro), pedido do dono
 - O que mudou, do jeito que o jogador percebe:
   1. **Cenas:** as cutscenes da história foram refeitas no motor do jogo (2.5D em pixel art), com boca animada pela fala, vozes sintéticas, câmera e continuidade. Falas, plantio e motivo de cada vilão foram revistos.
   2. **Chefes:** cada um tem três conjuntos de golpes, trocados conforme a vida, e luta sem horda em volta. O Observador usa câmeras e drones que chamam a horda. Toninho e o agente 000 têm história nova. O clima de cada fase é fixo, e há a missão da Jurema.
@@ -41,13 +101,23 @@
   10. **Duas miras:** com uma arma em cada mão (coldre duplo ou Dobradinha), segurar o botão direito do mouse deixa a segunda arma no alvo clicado, e a primeira segue o cursor: dá para atirar para os dois lados. Se o alvo cai, a arma passa para o próximo zumbi daquele lado. Soltou o botão, as duas voltam ao cursor. Toque curto no botão direito continua sendo o golpe, e sem par de armas nada muda. Só no mouse: celular e controle seguem iguais. Fica em noir/duas-miras.js.
 - Arquivos principais: noir/cine/ (cenas), noir/luta.js, noir/rinha*.js, noir/adrenalina.js, noir/arena.js, noir/porte.js, noir/portao.js, noir/duda.js, noir/cabelo.js, noir/gotica.js, noir/paredevan.js, noir/viagem.js; tools/patches/v30.40-camadas.js; noir/docs/ (roteiro, personagens e regras de cutscene: ler antes de mexer em cena)
 - SQL: nenhum
-- Versão: QZ_VERSION 30.40, CACHE qz-v30.40 (a 30.39 é o PR #168; se ele entrar antes ou depois, renumerar QZ_VERSION e QZ_NOTE no index.html e rodar `node tools/noir/monta.js`)
+- Versão: QZ_VERSION 30.40, CACHE qz-v30.40 (a 30.39 era o PR #168, ainda aberto: quando entrar, vira 30.41 ou mais)
+- Ajustes antes de publicar: 1) arte e som das cenas novas (noir/cine/arte e som, uns 100 MB) saíram do download automático e descem junto com a história, no botão BAIXAR: base 105 MB (era 84 na v30.38; ia a 204) e história 241 MB. 2) As peças da van, do trem e do túnel entravam na memória do celular ao abrir o jogo; no celular agora só entram na primeira etapa: 181 para 113 MB de imagem na partida, igual à v30.38 (111). 3) Sem internet as cenas novas não abriam (os programas delas não iam para o aparelho): corrigido em tools/noir/offline.js e noir/offline-sw.js, com checagem nova em tools/qa/offline.js.
+- Conferido: campanha inteira por robô, cenas, multi.js (só falhas já conhecidas e o limite visual do balanço da roupa, 1,85 para teto de 1,6), Briga de Vilão e van no PC e no celular simulado. Prints em production/qa/evidence/cenas-novas-v30.40/
 - Pendências / cuidados:
-  - **O jogo cresceu:** a pasta noir/ passou de uns 175 MB para uns 325 MB, e o download para jogar sem internet cresceu junto (204 MB de base e 141 MB de história).
+  - **O repositório está em uns 1.023 MB, e o GitHub Pages aceita sites de até 1 GB:** antes de pôr mais arte ou som, tirar arquivo sem uso.
   - As roupas e skins dos vilões são liberadas no próprio aparelho, quando a pessoa zera a campanha. O servidor não conhece essas peças: o dono precisa decidir se elas entram no catálogo da conta.
   - Testado só em navegador no computador, com as telas 1280x720, 2560x1080 e 844x390. **Não testado:** celular de verdade, som de ouvido, e duas pessoas online em aparelhos diferentes.
   - Os efeitos da Briga de Vilão usam o Super Pixel Effects Gigapack, de Will Tice / unTied Games (crédito obrigatório). O pacote original não pode entrar neste repositório.
 
+### 2026-12-29 — regra: consultar as skills antes de construir (sem versão de jogo)
+- Quem: dono (thread "Montar pacote de skills para Dimo")
+- Status: NO AR (PR #173, 29/12), pedido do dono
+- O que mudou: **nada no jogo.** Todo Claude que abrir este repositório passa a carregar uma regra com a tabela de áreas (física, desempenho, personagem, skins, lore, bugs, mapas, som, menus) e a skill de cada uma: abrir a skill antes de construir e dizer no fim quais usou. Entra também a skill `lore-e-personagens`, escrita por nós, porque não havia nenhuma de história.
+- Arquivos principais: .claude/rules/quebrada-z-game-dev-skills.md; .claude/skills/lore-e-personagens/; docs/CONTEXTO-QUEBRADA-Z.md
+- SQL: nenhum
+- Versão: não muda (QZ_VERSION e CACHE iguais aos da main)
+- Pendências / cuidados: as nossas regras (registro, contexto, noir/CONTINUACAO.md) valem acima das skills. Skill nova no repositório = linha nova na tabela. jolt-physics, effekseer-vfx e vfx-review já estão na tabela e entram com a física nova (branch claude/project-thread-k9ndj4). O pacote para instalar fora do repositório (Quebrada-Z Game Dev Skills) usa o mesmo nome de arquivo e não sobrescreve esta regra.
 
 ### 2026-12-28 — música na página de apresentação, quebradaz.github.io (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir"), que mandou a faixa e disse que tem autorização

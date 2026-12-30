@@ -1,1 +1,1 @@
-/* montado por tools/noir/monta.js */ARRANQUE.versao("30.40-051275d",108);
+/* montado por tools/noir/monta.js */ARRANQUE.versao("30.45-e81b4f7",112);
