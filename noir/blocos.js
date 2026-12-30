@@ -103,7 +103,7 @@ window.BLOCOS = (() => {
     if (vis(F.fimX - 60, F.fimX + 60, F.fimY, F.fimY + 200)) { if (AT) luz(F.fimX, F.fimY + 110, 20, 250, [1, .86, .55], 2.2 + Math.sin(S.t * 2) * .3, { limpo: 1 }); else { bloco(n, F.fimX - 40, F.fimX + 40, F.fimY, F.fimY + 3, -60, 40, COR.fim); luz(F.fimX, F.fimY + 60, 20, 260, [.2, 1, .45], 2.6, { limpo: 1 }); } }
     if (F.varre && varX > px - 1300) { bloco(n, varX - 260, varX, 0, 420, ZF, 60, COR.chefe); luz(varX + 40, 260, 60, 420, [1, .5, .2], 3, { limpo: 1 }); } if (F.sobe && sobY > y - 700) { bloco(n, F.sobe.x0 + 16, F.sobe.x1 - 16, Math.max(0, sobY - 300), Math.max(4, sobY), ZF, 60, COR.chefe); luz((F.sobe.x0 + F.sobe.x1) / 2, sobY + 60, 40, 520, [1, .4, .15], 2.6, { limpo: 1 }); }
     if (F.breu && ETAPA.ar) { const a = F.ar0 || (F.ar0 = ETAPA.ar), v = (q) => q.map((z) => z * bk); ETAPA.ar = Object.assign({}, a, { ceu: v(a.ceu), chao: v(a.chao), cor: v(a.cor), k: a.k * bk }); }
-    if (F.pinta) F.pinta(Object.assign({}, f, AT ? { bloco: (m, a, b, c, d, z0, z1, c0) => SPARTE.painel(f, a, b, c, d, z1, SPARTE.fosco(c0)), parede } : { parede, bloco }), e, y, px); if (AT) return;
+    if (F.pinta) F.pinta(Object.assign({}, f, AT ? { bloco: (m, a, b, c, d, z0, z1, c0) => SPARTE.painel(f, a, b, c, d, z1, SPARTE.fosco(c0)), peca: (...r) => SPARTE.peca(f, ...r), parede } : { parede, bloco }), e, y, px); if (AT) return;
     // luz: uma poça a cada 320, na altura em que o jogador está
     const g = Math.round(px / 320); for (let i = g - 2; i <= g + 2; i++) luz(i * 320, y + 116, 60, 400, D.ar ? [.86, .92, 1] : [1, .86, .66], 1.7, { limpo: 1 }); luz(px, y + 260, 90, 620, [.6, .72, 1], 1.1, { limpo: 1 }); luz(px, y - 60, 90, 420, [.6, .72, 1], .8, { limpo: 1 });
   };

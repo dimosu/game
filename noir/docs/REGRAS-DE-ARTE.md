@@ -143,3 +143,7 @@
 133. Dentro só interage com dentro, fora só com fora: zumbi, parceiro, tiro e dano (`CASAS.junto`, `CASAS.pega`). Só entra junto o parceiro que estava do lado na porta.
 134. Nome de parceiro é letra da HUD (`NHUD.aliados`), pequena; vida só quando ferido, dinheiro só na pausa.
 135. Quem dá a mão tem braço articulado: a Duda usa `troncoLivre` e `pecaDuda` (cores da peça dela), nunca o tronco de braços cruzados.
+136. **Divisória, laje, escada e porta são desenhos de frente**, nunca caixa com lateral à mostra. O volume vem da pintura e da luz. Peças em `noir/pecas/etapas/sp-p-*`, `sp-l-*`, `sp-e-*`.
+137. **Prédio afastado do vizinho mostra a lateral no vão, em perspectiva**, abrindo e fechando conforme a câmera anda (`lado()` em `noir/blocos-arte.js`). Vão com céu chapado entre dois recortes não serve.
+138. **De dia o sol entra pela janela**: recorta luz e sombra na parede, no móvel e no personagem, com facho no ar (`janela()` em `noir/motor.js`).
+139. **Cidade densa**: atrás da rua há mais duas camadas de prédio com caixa-d'água, antena e varal; céu vazio só no alto.
