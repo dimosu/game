@@ -25,20 +25,20 @@
 
 ## Entradas (mais nova primeiro)
 
-### v30.46 — 2026-12-29 — capítulo São Paulo em beta, só para conta admin
+### v30.49 — 2026-12-29 — capítulo São Paulo em beta, só para conta admin
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (rascunho, PR #180, branch claude/capitulo-sp). Contém também a v30.45 (PR #179)
+- Status: ABERTO (rascunho, PR #180, branch claude/capitulo-sp). Contém também a v30.48 (PR #179)
 - O que mudou:
-  1. Fases de São Paulo com parkour, furtividade opcional e cenário que quebra. Botijão de gás em cozinha, bar e depósito: tiro explode, fere quem está perto e quebra porta e vidro. Boteco e posto entráveis na Marginal; a fuga do Minhocão atravessa um apartamento. Chefes do meio com luta própria (`noir/blocos-meio.js`): Wesley, Dona Creuza, Gérson, Meireles, Agente 001 e Seu Anésio, com aviso antes do golpe e segunda forma na metade da vida; **o corpo deles é provisório**, usa zumbi e soldado que o jogo já tem. Terminar uma fase abre a próxima e a lista ganha CONTINUAR (`localStorage` `qz_sp_fase`). **Fase beta: só conta admin entra** (o servidor decide, `studio_is_admin`). O admin vê o botão SÃO PAULO (BETA) no menu, ou usa `#fases` e `#sp`. Jogador comum e quem está sem conta não veem o botão e recebem um aviso se tentarem o endereço. O menu e a campanha do Rio não mudam.
+  1. Fases de São Paulo com parkour, furtividade opcional e cenário que quebra. Botijão de gás em cozinha, bar e depósito: tiro explode, fere quem está perto e quebra porta e vidro. Kit médico encostado na parede antes de cada chefe e nos prédios. Boteco e posto entráveis na Marginal; a fuga do Minhocão atravessa um apartamento. Chefes do meio com luta própria (`noir/blocos-meio.js`): Wesley, Dona Creuza, Gérson, Meireles, Agente 001 e Seu Anésio, com aviso antes do golpe e segunda forma na metade da vida; **o corpo deles é provisório**, usa zumbi e soldado que o jogo já tem. Terminar uma fase abre a próxima e a lista ganha CONTINUAR (`localStorage` `qz_sp_fase`). **Fase beta: só conta admin entra** (o servidor decide, `studio_is_admin`). O admin vê o botão SÃO PAULO (BETA) no menu, ou usa `#fases` e `#sp`. Jogador comum e quem está sem conta não veem o botão e recebem um aviso se tentarem o endereço. O menu e a campanha do Rio não mudam.
   2. Cidade em pixel art: fachada que some ao entrar, janela com a cidade ao fundo, neons com defeito, outdoors, e luz de dia, tarde e noite.
   3. Zumbi sai de porta só em ambiente interno; na rua, do bueiro, do beco ou da lateral. Do Minhocão em diante há gente do FBP infectada.
   4. Luta final contra o JUÍZO em cinco tempos. O corredor de metal amassa, a parede do apartamento afunda e o chão racha.
 - Arquivos principais: noir/blocos.js, blocos-sp.js, blocos-arte.js, blocos-chefe.js, blocos-neon.js, parkour.js, ator.js; noir/pecas/etapas/sp-*.png; regras em noir/docs/REGRAS-DE-ARTE.md
 - SQL: nenhum
-- Versão: QZ_VERSION 30.46, CACHE qz-v30.46
+- Versão: QZ_VERSION 30.49, CACHE qz-v30.49 (era 30.46 antes de juntar a v30.47)
 - Pendências / cuidados: NÃO MESCLAR ainda. Capítulo sem vozes. As vozes do Dimo serão gravadas pelo próprio Diego. Falta o ok do amigo que inspirou o Norduk antes de publicar. Falta ligar as fases ao menu da campanha. A conta do Dimo precisa estar em `crm_admins`: quem confere e inclui é o dono; não há lista de contas no código. A trava é da tela: os arquivos das fases são públicos como o resto do jogo. Em localhost a porta fica aberta para montar e testar. Não testado em celular. Os voluntários do vagão 4 do monotrilho aparecem só como bancos.
 
-### v30.45 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
+### v30.48 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
 - Quem: amigo (Diego / dimosu)
 - Status: ABERTO (rascunho, PR #179, branch claude/primeiro-arco-revisao)
 - O que mudou:
@@ -50,8 +50,19 @@
   6. Lapa, final: confronto novo entre Marcos e Rafael, e o chamado de São Paulo toca também no final triste (`lapa.gancho`).
 - Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
 - SQL: nenhum
-- Versão: QZ_VERSION 30.45, CACHE qz-v30.45
+- Versão: QZ_VERSION 30.48, CACHE qz-v30.48 (era 30.45 antes de juntar a v30.47)
 - Pendências / cuidados: NÃO MESCLAR sem ok do dono e do Diego. As vozes dos outros personagens continuam as antigas, e as falas reescritas deles estão sem gravação, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
+
+### v30.47 — 2026-12-29 — missão primeiro: começou a missão, a onda vem na hora; sem missão, ADIANTAR em qualquer rodada
+- Quem: dono (thread "Liberar adiantar rodada sempre")
+- Status: NO AR (PR #181, 29/12), publicado a pedido do dono
+- O que mudou: corrige a regra da v30.44. 1) Com missão da campanha esperando, ou alguém chamando no rádio, o botão ADIANTAR some, e a tecla N e o controle dizem o que falta fazer. 2) Começou a missão (pegou a peça, segurou AÇÃO no primeiro ponto, ligou o gerador, chegou em quem chamou), a onda vem na hora e a missão segue durante a horda. 3) Fora isso, ADIANTAR vale em toda pausa, também na seguinte com a missão já começada. 4) Terminar a missão numa pausa seguinte não come mais o tempo da loja.
+- Exceções da onda 14, porque a onda 15 abre a parte final: a horda que vem ao começar é a RODADA EXTRA; na Adega, a chave e a bateria seguram até ligar o gerador e entregar no rádio. Parte da onda 7 ainda aberta na 14 volta a segurar.
+- Online: o botão some para os dois, e qualquer um que comece a missão solta a onda dos dois. Sem missão, todos precisam estar prontos, como antes. O estado da missão ganhou mais um campo no fim (rodada extra).
+- Arquivos principais: tools/patches/v30.47-missao-primeiro.js (pausaPresa, HIST.X.comecou, comecou no MIS); noir/hud.js, toque.js, radio.js, motivos.js; QA tools/qa/adiantar.js e tools/qa/multi.js --so-adiantar [--cap=copa]; prints production/qa/evidence/missao-primeiro-v30.47/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.47, CACHE qz-v30.47 (30.45 e 30.46 são os PRs #179 e #180, do Diego, ainda em rascunho: quando entrarem, precisam de número maior e de rodar monta.js)
+- Pendências / cuidados: botão novo que comece a onda deve olhar `pausaPresa()`. Missão nova que segura a pausa precisa chamar `comecou` na primeira ação. Não testado em celular nem com controle de verdade. tools/qa/multi.js --rapido --sem-chefes: as 5 falhas que já existem na main; o balanço da roupa falha às vezes nas duas, e o tiro da DRAGUNOV falhou em 1 de 2 rodadas desta versão.
 
 ### 2026-12-29 — menu de jogar na página principal: web, Windows, iPhone e Android (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir")

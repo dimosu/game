@@ -1,4 +1,4 @@
-// QA da v30.44: ADIANTAR ONDA funciona em toda pausa, com missão aberta e com alguém chamando no rádio, e o capítulo continua dando para terminar.
+// QA da v30.47: ADIANTAR ONDA vale em toda pausa sem missão. Com missão ou chamado no rádio ele some, e começar a missão solta a horda na hora.
 // Uso: node tools/qa/adiantar.js <saida> [--celular] [--so=inf,adega,lava,quadra,laje,cristo,copa,lapa]
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const a = process.argv.slice(2), OUT = a.find((x) => !x.startsWith('--')) || 'out', CEL = a.includes('--celular'), ROOT = path.join(__dirname, '../..'), nome = CEL ? 'celular' : 'pc';
@@ -31,22 +31,37 @@ let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log((c ? 'ok ' : 'FAL
   if (!CEL) { await pausa(4); const tiros = await p.evaluate(() => S.shotN); await aperta(); ok(await p.evaluate((t) => S.shotN === t, tiros), 'clicar no botão não atira'); await pausa(5); await p.keyboard.press('n'); await esp(400); ok((await est()).r === 6, 'a tecla N continua valendo'); }
 
   }
+  /** com missão esperando: sem botão na tela, e tecla, botão antigo e relógio não passam */
+  const travado = async (m) => { await livre(); await esp(200); const e = await est(), vis = await p.isVisible(BT); await p.evaluate(() => { skipPause(); document.getElementById('bSkip').onclick(); S.buyPhase.t = S.buyPhase.duration + 1; skipPause(1); }); if (!CEL) await p.keyboard.press('n'); await esp(300); const d = await est(); ok(!vis && d.pausa && d.r === e.r, m + ': com missão não adianta ' + JSON.stringify([vis, d])); };
+  /** leva a pessoa até um ponto do mapa, como se tivesse andado */
+  const ir = (q) => p.evaluate((q) => { const P = S.player; P.x = q.x; P.y = P.gy = q.y; P.vx = P.vy = 0; P.plat = null; P.onGround = true; }, q);
+  /** primeira ação da missão aberta (MIS): pega a peça ou segura AÇÃO no ponto. Devolve true se a horda veio junto */
+  const comeca = async (q) => { await livre(); const s = await p.evaluate(() => { const s = MIS.passo(), x = HIST.h.mx; if (s.t === 'leva') { const o = x.its.find((o) => !o.ok); return { t: s.t, x: o.x, y: o.y }; } return { t: s.t }; });
+    if (s.t === 'leva') await ir(s); else await p.evaluate(() => { let n = 0; const f = setInterval(() => { HIST.h.mx.hold['0:p0'] = S.t; if (++n > 12) clearInterval(f); }, 50); });
+    await p.waitForFunction(() => !S.buyPhase.active, null, { timeout: 6000 }).catch(() => {}); await esp(200); return !(await est()).pausa; };
   if (vai('adega')) { await ini(0); mal = [];
-  for (let n = 0; n <= 16; n++) { await pausa(n); const e = await est(); if (n === 7) { ok(e.segura && e.fase === 'antena', 'cap 1: a missão da onda 7 segura o relógio ' + JSON.stringify(e)); await p.evaluate(() => { S.buyPhase.t = S.buyPhase.duration + 1; }); await esp(400); ok((await est()).pausa, 'cap 1: o relógio sozinho não passa por cima da missão'); await p.screenshot({ path: `${OUT}/${nome}-missao.png` }); }
-    if (!await aperta()) { mal.push(n); console.log(JSON.stringify(await est())); await p.evaluate((n) => { S.buyPhase.active = false; startRound(n + 1); }, n); }
-    const d = await est(); if (n === 7) ok(d.fase === 'antena' && !d.segura, 'cap 1: a missão adiada continua aberta e solta o relógio'); if (n === 14) ok(d.fase === 'tecnico', 'cap 1: a onda 15 começa a perseguição ' + d.fase); }
-  ok(!mal.length, 'cap 1: o botão adianta nas pausas 0 a 16 ' + mal);
-  // chamado do rádio: espera a pessoa ser chamada e adianta sem ir até lá
-  await ini(0); await pausa(2); await p.evaluate(() => { for (let i = 0; i < 40; i++) MOTIVO.passo(.1); }); e = await est(); ok(e.vou, 'cap 1: chamaram no rádio'); await esp(300); await p.screenshot({ path: `${OUT}/${nome}-chamado.png` }); ok(await aperta(), 'cap 1: adianta sem ir até quem chamou'); ok(!(await est()).vou, 'cap 1: o chamado não volta');
-  await pausa(13); await p.evaluate(() => { const r = M().rooms[1]; S.player.x = (r.x0 + r.x1) / 2; for (let i = 0; i < 40; i++) MOTIVO.passo(.1); }); ok(await aperta(), 'cap 1: adianta a do Ademir de dentro da adega'); ok(await p.evaluate(() => S.player.x < M().rooms[0].x1), 'cap 1: a pessoa está na rua para a luta'); await esp(2500); await p.screenshot({ path: `${OUT}/${nome}-ademir.png` });
+  for (const n of [0, 1, 3, 4, 5, 6, 8, 9, 11, 12, 15, 16]) { await pausa(n); await p.evaluate(() => { for (let i = 0; i < 40; i++) MOTIVO.passo(.1); }); if (!await aperta()) { mal.push(n); console.log(JSON.stringify(await est())); await p.evaluate((n) => { S.buyPhase.active = false; startRound(n + 1); }, n); } }
+  ok(!mal.length, 'cap 1: sem missão o botão adianta ' + mal);
+  await ini(0); await pausa(7); await travado('cap 1, antena'); await p.screenshot({ path: `${OUT}/${nome}-missao.png` });
+  await ir(await p.evaluate(() => HIST.h.itens[0])); await p.waitForFunction(() => S.round === 8 && !S.buyPhase.active, null, { timeout: 6000 }).catch(() => {}); let d = await est(); ok(d.r === 8 && !d.pausa && d.fase === 'entregaA', 'cap 1: pegou a antena, a onda 8 veio na hora ' + JSON.stringify(d)); await esp(600); await p.screenshot({ path: `${OUT}/${nome}-comecou.png` });
+  await pausa(8); ok(!(await est()).segura, 'cap 1: missão começada não segura a pausa seguinte'); await ir(await p.evaluate(() => HIST.h.L.radio)); await esp(1600); d = await est(); ok(d.pausa && d.fase === 'ondas', 'cap 1: entregar na pausa seguinte não come o tempo da loja ' + JSON.stringify(d)); ok(await aperta(), 'cap 1: e aí adianta');
+  await pausa(14); await p.evaluate(() => { HIST.h.fase = 'chave'; HIST.h.itens = [{ k: 'chave', x: S.player.x + 200, y: G0, t: 0 }]; }); await travado('cap 1, chave'); await ir(await p.evaluate(() => HIST.h.itens[0])); await esp(400); await travado('cap 1, gerador'); await p.evaluate(() => HIST.usa({ o: 'gerador' }, 'edge', 0)); await esp(300); ok(!(await est()).pausa, 'cap 1: ligou o gerador, a horda veio na hora');
+  await pausa(14); await travado('cap 1, bateria'); await ir(await p.evaluate(() => HIST.h.itens[0])); await esp(400); await ir(await p.evaluate(() => HIST.h.L.radio)); await p.waitForFunction(() => S.round === 15, null, { timeout: 6000 }).catch(() => {}); d = await est(); ok(d.r === 15 && d.fase === 'tecnico', 'cap 1: entregou a bateria, vem a onda 15 ' + JSON.stringify(d));
+  // chamado do rádio: também é missão. Chegou, a horda vem
+  await ini(0); await pausa(2); await travado('cap 1, antes do chamado'); await livre(); await p.evaluate(() => { for (let i = 0; i < 40; i++) MOTIVO.passo(.1); }); ok((await est()).vou, 'cap 1: chamaram no rádio'); await travado('cap 1, chamado'); await p.screenshot({ path: `${OUT}/${nome}-chamado.png` });
+  await ir(await p.evaluate(() => { const r = M().rooms[1]; return { x: (r.x0 + r.x1) / 2, y: G0 }; })); await p.waitForFunction(() => S.round === 3 && !S.buyPhase.active, null, { timeout: 6000 }).catch(() => {}); d = await est(); ok(d.r === 3 && !d.pausa && !d.vou, 'cap 1: chegou, a horda veio na hora ' + JSON.stringify(d));
 
   }
   for (const [i, id] of [[1, 'lava'], [2, 'quadra'], [3, 'laje'], [4, 'cristo'], [5, 'copa'], [6, 'lapa']]) { if (!vai(id)) continue;
-    await ini(i); await pausa(7); const a = await est(); ok(a.at && a.k === 700, id + ': missão da onda 7 abriu'); if (a.pausa) ok(await aperta(), id + ': adianta com a missão da onda 7 aberta'); e = await est(); ok(e.at && e.k === a.k, id + ': a missão continua aberta na horda');
-    await pausa(8); const t0 = (await est()).t; await esp(700); ok((await est()).t > t0 && !(await est()).segura || (await est()).vou, id + ': na pausa seguinte o relógio anda'); ok(await aperta(), id + ': adianta de novo');
-    // termina a parte da onda 7 só na pausa da 14: a da 14 tem que vir
-    await pausa(14); await p.evaluate(() => { const x = HIST.h.mx, L = x.d.atos[7]; x.k = 700 + L.length - 1; x.at = 1; const s = L[L.length - 1]; if (s.t === 'segs') x.pts = s.pts.map(() => 1); else if (s.t === 'leva' || s.t === 'trilha') x.its = (s.itens || []).map((o) => ({ k: o[0], x: 0, y: 0, c: -1, ok: 1 })); else x.pr = 1; }); await esp(500); e = await est(); ok(e.k >= 1400 && e.k < 1500 && e.at, id + ': a missão da onda 14 vem depois da atrasada ' + e.k);
-    if (e.pausa) ok(await aperta(), id + ': adianta a da onda 14'); else await p.evaluate(() => startRound(15)); e = await est(); ok(e.r === 15 && e.k === 1500 && e.at, id + ': a onda 15 abre a parte final ' + e.k);
+    await ini(i); await pausa(1); ok(await aperta(), id + ': sem missão adianta');
+    if (id === 'lava') { await pausa(3); await travado(id + ', onda 3'); ok(await comeca(), id + ': começou a missão da onda 3, a horda veio'); await p.evaluate(() => { HIST.h.mx.pts = [1]; }); await esp(300); ok((await est()).at === 0, id + ': a missão da onda 3 termina na horda'); }
+    await pausa(7); const a = await est(); ok(a.at && a.k === 700, id + ': missão da onda 7 abriu'); await travado(id + ', onda 7'); ok(await comeca(), id + ': começou a missão, a horda veio na hora'); e = await est(); ok(e.r === 8 && e.at && e.k === 700 && !e.vou, id + ': a missão continua na onda 8 ' + JSON.stringify(e));
+    await pausa(8); ok(!(await est()).segura && await aperta(), id + ': na pausa seguinte adianta');
+    // a parte da onda 7 ficou para trás: na 14 ela segura de novo, e depois dela vem a da 14
+    await pausa(14); await travado(id + ', atrasada na 14'); await p.evaluate(() => { const x = HIST.h.mx, s = MIS.passo(); if (s.t === 'segs') x.pts = s.pts.map(() => 1); else x.its = s.itens.map((o) => ({ k: o[0], x: 0, y: 0, c: -1, ok: 1 })); }); await esp(500); e = await est(); ok(e.k >= 1400 && e.k < 1500 && e.at, id + ': a missão da onda 14 vem depois da atrasada ' + e.k);
+    if (e.pausa) { await travado(id + ', onda 14'); if (id === 'copa') { ok(await comeca() && (await est()).r === 14, id + ': pegou a caixa, a rodada extra veio na hora'); const c = await p.evaluate(() => HIST.h.mx.cor); ok(c === 1, id + ': o convidado é avisado da rodada extra'); await pausa(14); await travado(id + ', caixa na mão na pausa'); } else { await p.evaluate(() => { const f = setInterval(() => { if (!S.buyPhase.active || !HIST.h.mx) return clearInterval(f); HIST.h.mx.hold['0:p0'] = S.t; }, 50); }); await p.waitForFunction(() => !S.buyPhase.active, null, { timeout: 9000 }).catch(() => {}); ok(!(await est()).pausa, id + ': ligou o rádio, a horda veio'); } }
+    else ok(true, id + ': a da onda 14 já abre com horda');
+    await p.evaluate(() => { S.buyPhase.active = false; startRound(15); }); e = await est(); ok(e.r === 15 && e.k === 1500 && e.at, id + ': a onda 15 abre a parte final ' + e.k);
   }
   const er = await p.evaluate(() => TT.err); ok(!er.length, 'sem erro no jogo ' + er.slice(0, 3).join(' | '));
   await b.close(); console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); process.exit(bad ? 1 : 0);

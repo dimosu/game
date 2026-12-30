@@ -92,15 +92,14 @@ window.MOTIVO = (() => {
   const ocupado = () => HIST.segura() || window.CINE && CINE.on || window.DESPEDIDA && DESPEDIDA.c;
   /** alguém chama pelo rádio, a porta do caminho se abre e a próxima horda espera a pessoa chegar */
   function caminho(dt) {
-    const m = missao(); if (!so() || !m || !m.i && !vou) { vou = null; return; } if (vou) { if (vou.i !== m.i) { vou = null; return; } if (dentro(vou.p.s)) { const p = vou.p; vou = null; dito["c" + m.i] = 1; folga(); if (p.vai) { p.vai(); return; } diz(p.chega); try { SFX.perk(); } catch (e) {} } return; }
+    const m = missao(); if (!so() || !m || !m.i && !vou) { vou = null; return; } if (vou) { if (vou.i !== m.i) { vou = null; return; } if (dentro(vou.p.s)) { const p = vou.p; vou = null; dito["c" + m.i] = 1; S.buyPhase.t = S.buyPhase.duration; /* chegou = começou a missão: a horda vem na hora */ if (p.vai) { p.vai(); return; } diz(p.chega); try { SFX.perk(); } catch (e) {} } return; }
     if (!S.buyPhase.active || S.round !== m.q[0] - 1 || dito["c" + m.i] || ocupado()) { tChama = 0; return; } if ((tChama += dt) < 2.4) return;
     if (dentro(m.p.s)) { dito["c" + m.i] = 1; folga(); if (m.p.vai) m.p.vai(); else diz(m.p.chega); return; }
     let n = 0; const r = M().rooms[m.p.s]; for (const d of M().doors) if (d.x < r.x0 + 20 && !S.opened[d.id]) { S.opened[d.id] = 1; n++; } if (n) try { SFX.porta ? SFX.porta() : SFX.clang(); } catch (e) {} vou = { i: m.i, p: m.p }; tVou = 0; diz(m.p.chama);
   }
-  /** a pessoa apertou ADIANTAR sem ir até quem chamou: o caminho fica aberto e a horda vem do mesmo jeito. No Ademir a luta é na rua, então ela vai para lá */
+  /** a missão da vez começou e soltou a horda antes de esta pessoa chamar: ela chama com a horda na rua, e o caminho fica aberto */
   function pula() {
-    const m = missao(); vou = null; tChama = 0; if (!m) return; dito["c" + m.i] = 1; const r = M().rooms[m.p.s]; for (const d of M().doors) if (d.x < r.x0 + 20) S.opened[d.id] = 1;
-    if (m.p.vai) { const l = window.PORTAO && PORTAO.limite(), p = S.player; if (l && !dentro(m.p.s)) { p.x = l[1] - 40; p.y = p.gy = G0; p.vx = p.vy = 0; p.plat = null; p.onGround = true; } m.p.vai(); }
+    const m = missao(); vou = null; tChama = 0; if (!m) return; dito["c" + m.i] = 1; const r = M().rooms[m.p.s]; for (const d of M().doors) if (d.x < r.x0 + 20) S.opened[d.id] = 1; diz(m.p.chama);
   }
   /* no online só o anfitrião fala: a fala dele já chega no convidado */
   const mando = () => { try { return !ONL.live() || ONL.isHost(); } catch (e) { return true; } }, diz = (f) => { try { if (f && mando()) for (const q of Array.isArray(f[0]) ? f : [f]) HIST.X.diz(q[0], q[1]); } catch (e) {} };
@@ -120,7 +119,7 @@ window.MOTIVO = (() => {
   /** texto do canto da tela quando a missão não tem outra tarefa */
   function html() { if (window.LENTE && LENTE.z) return LENTE.html(); if (!vale()) return ""; const V = window.VILOES && VILOES.V; if (V && V.id === "lapa" && V.z.state !== "dead") { const c = V.bat.filter((b) => b.state === "dead").length; return "<small>REI MOMO</small>" + (c < V.nt ? "DERRUBE AS ANTENAS <i>" + c + "/" + V.nt + '</i><em class="hiDica">' + seta(VILOES.antena()) + "</em>" : 'DERRUBE O REI MOMO<em class="hiDica">Sem sinal, a armadura não protege mais.</em>'); } const z = V && V.z && V.z.state !== "dead" && V.z.nome ? V.z : S.boss && S.boss.state !== "dead" && S.boss.nome ? S.boss : null; if (z && !vou && S.zs.includes(z)) return "<small>CHEFE</small>DERRUBE " + String(z.nome).toUpperCase() + '<em class="hiDica">' + (V && CHEFE[V.id] || CHEFE.padrao) + "</em>";
     const m = missao(); if (!m) return ""; const n = m.q[1] - m.q[0] + 1, feitas = S.round - m.q[0] + (m.pz ? 1 : 0), desc = m.p.d.replace("{n}", n);
-    if (vou) return "<small>NOVA MISSÃO</small>" + vou.p.ir + '<em class="hiDica">' + (ferro() ? "Aperte " + (S.input.touch ? "AÇÃO" : "E") + " na porta verde da adega." : "A porta está aberta.") + ' A próxima horda espera você chegar ou ADIANTAR.</em><em class="hiDica hiVai">' + seta({ x: (ferro() || alvo()).x, y: S.player.y }) + "</em>";
+    if (vou) return "<small>NOVA MISSÃO</small>" + vou.p.ir + '<em class="hiDica">' + (ferro() ? "Aperte " + (S.input.touch ? "AÇÃO" : "E") + " na porta verde da adega." : "A porta está aberta.") + ' A próxima horda vem assim que você chegar.</em><em class="hiDica hiVai">' + seta({ x: (ferro() || alvo()).x, y: S.player.y }) + "</em>";
     if (m.i && S.buyPhase.active && S.round === m.q[0] - 1 && !dito["c" + m.i]) return ""; let k = ""; for (let i = 0; i < n; i++) k += '<b class="' + (i < feitas ? "ok" : i === feitas && !m.pz ? "ja" : "") + '"></b>';
     return "<small>" + nome(m.p.s) + "</small>" + m.p.t + '<em class="hiDica">' + desc + '</em><span class="hiHordas">' + k + "<i>" + (m.pz ? feitas ? (n === feitas ? "ÁREA LIMPA" : n - feitas === 1 ? "FALTA 1 HORDA" : "FALTAM " + (n - feitas) + " HORDAS") : "PREPARE-SE" : "HORDA " + (feitas + 1) + " DE " + n) + "</i></span>"; }
   return { T, P, passo, missao, alvo, pula, get vou() { return vou; }, segura: () => !!vou && S.buyPhase.t > 2.5, trava: () => !!vou || so() && vale() && S.buyPhase.active && (() => { const m = missao(); return !!m && m.i > 0 && S.round === m.q[0] - 1 && !dito["c" + m.i]; })(), html, seta, atual, get pr() { return pr; } };
