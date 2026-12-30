@@ -150,5 +150,7 @@ window.BLOCOS = (() => {
     menu.style.display = "block";
   }
   if (typeof location !== "undefined" && /#fases\b/.test(location.hash)) SAMPA.entra(() => { const n = +(location.hash.match(/fases(\d+)/) || [])[1]; n ? vai(n - 1) : mostra(); });
-  return { FASES, assenta, kit: { nova, divide, H, LJ, COR, PK, X, Y, K, sg, rnd, diz, solidos, pessoa, parte, volta, mix: (a, b, t) => a + (b - a) * t, conta: () => ({ F, G, Q, D }) }, CENA, pista, vai, mostra, dbg: () => ({ F, G, Q, cp, fim, varX, sobY }), livraQuebra: () => { for (const q of Q) q.fim = 1; solidos(); } };
+  /** onde o jogador está, para o eco da voz dele: dentro do trem, no esgoto, num cômodo ou na rua */
+  function lugar() { const e = PK.eu, n = F && F.n || FASES[idx] && FASES[idx].n; if (!F || !e) return "rua"; const c = F.fundo.some((b) => e.x > b[0] && e.x < b[1] && e.y > b[2] - 20 && e.y < b[3]); return n === "10" && e.y < 400 ? "tunel" : n === "8" && c ? "carro" : c ? "sala" : "rua"; }
+  return { lugar, FASES, assenta, kit: { nova, divide, H, LJ, COR, PK, X, Y, K, sg, rnd, diz, solidos, pessoa, parte, volta, mix: (a, b, t) => a + (b - a) * t, conta: () => ({ F, G, Q, D }) }, CENA, pista, vai, mostra, dbg: () => ({ F, G, Q, cp, fim, varX, sobY }), livraQuebra: () => { for (const q of Q) q.fim = 1; solidos(); } };
 })();
