@@ -27,7 +27,7 @@
 
 ### v30.48 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (rascunho, PR #179, branch claude/primeiro-arco-revisao)
+- Status: ABERTO (PR #179; conferido pelo dono na thread "Publicar o novo update do Dimo", num PR que traz o #179 inteiro). Esperando a escolha do dono
 - O que mudou:
   1. Falas da campanha mais diretas, sem repetir o que a cena já mostra.
   2. Chefe não conversa durante a luta. Fica só o aviso do Cláudio, "A água tá subindo."
@@ -39,6 +39,8 @@
   6. Lapa, final: confronto novo entre Marcos e Rafael, e o chamado de São Paulo toca também no final triste (`lapa.gancho`).
   7. Metrô: quem chega sem registro do posto naquele aparelho consegue soltar o Ralph. Só fica sem alicate quem saiu do posto sem ele.
 - Arquivos principais: tools/patches/v30.45-primeiro-arco.js; noir/roteiro.js, duvida.js, luta.js, estilos.js, etapas.js, viagem.js, conta.js
+- Ajuste na conferência: na cena final da Lapa, apertar PULAR mais de uma vez voltava ao começo do plano e a cena não andava; agora adianta até a hora de segurar a mão (noir/cine/joga.js).
+- Conferido: os 41 filmes desenhados sem erro, os 7 capítulos por robô, cenas no PC e no celular simulado, van no celular simulado, sem internet, troca de versão, e tools/qa/multi.js --rapido --sem-chefes com dois jogadores (as 5 falhas que já existem na main e o balanço da roupa, que falha às vezes). Vozes não foram ouvidas; não testado em celular de verdade.
 - SQL: nenhum
 - Versão: QZ_VERSION 30.48, CACHE qz-v30.48 (era 30.45 antes de juntar a v30.47)
 - Pendências / cuidados: NÃO MESCLAR sem ok do dono e do Diego. O narrador e os personagens de participação curta continuam com a voz antiga, só limpa. Fala reescrita sem gravação nova fica muda, porque a voz é ligada ao texto exato. As vozes do Dimo serão gravadas pelo Diego. `cine.js` estica o plano quando a voz é mais longa que ele (`estica`). `noirSheila` é campo novo guardado na conta (noir/conta.js). O item `meio` de uma missão agora aceita função.
