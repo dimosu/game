@@ -81,5 +81,5 @@ window.MEIO = (() => {
   }
   /** liga a luta numa fase que tem chefe marcado */
   const abre = (F) => { B = null; fl = []; ft = 0; if (el) { barra(null); el.f.classList.remove("on"); } if (!F.chefes.some((c) => L[c.nome])) return; const t0 = F.tick, p0 = F.pinta; F.tick = (dt, e, p) => { if (t0) t0(dt, e, p); passo(F, dt); }; F.pinta = (f, ...r) => { if (p0) p0(f, ...r); pinta(F, f); }; };
-  return { abre, limpa: () => limpa(), fecha: () => { limpa(); fl = []; if (el) { barra(null); el.f.classList.remove("on"); } }, LISTA: L, dbg: () => B, leva };
+  return { abre, barra, limpa: () => limpa(), fecha: () => { limpa(); fl = []; if (el) { barra(null); el.f.classList.remove("on"); } }, LISTA: L, dbg: () => B, leva };
 })();
