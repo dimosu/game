@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.47 — 2026-12-29 — missão primeiro: começou a missão, a onda vem na hora; sem missão, ADIANTAR em qualquer rodada
+- Quem: dono (thread "Liberar adiantar rodada sempre")
+- Status: ABERTO (PR #NNN, branch claude/project-thread-y3pyob), publicação pedida pelo dono
+- O que mudou: corrige a regra da v30.44. 1) Com missão da campanha esperando, ou alguém chamando no rádio, o botão ADIANTAR some, e a tecla N e o controle dizem o que falta fazer. 2) Começou a missão (pegou a peça, segurou AÇÃO no primeiro ponto, ligou o gerador, chegou em quem chamou), a onda vem na hora e a missão segue durante a horda. 3) Fora isso, ADIANTAR vale em toda pausa, também na seguinte com a missão já começada. 4) Terminar a missão numa pausa seguinte não come mais o tempo da loja.
+- Exceções da onda 14, porque a onda 15 abre a parte final: a horda que vem ao começar é a RODADA EXTRA; na Adega, a chave e a bateria seguram até ligar o gerador e entregar no rádio. Parte da onda 7 ainda aberta na 14 volta a segurar.
+- Online: o botão some para os dois, e qualquer um que comece a missão solta a onda dos dois. Sem missão, todos precisam estar prontos, como antes. O estado da missão ganhou mais um campo no fim (rodada extra).
+- Arquivos principais: tools/patches/v30.47-missao-primeiro.js (pausaPresa, HIST.X.comecou, comecou no MIS); noir/hud.js, toque.js, radio.js, motivos.js; QA tools/qa/adiantar.js e tools/qa/multi.js --so-adiantar [--cap=copa]; prints production/qa/evidence/missao-primeiro-v30.47/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.47, CACHE qz-v30.47 (30.45 e 30.46 são os PRs #179 e #180, do Diego, ainda em rascunho: quando entrarem, precisam de número maior e de rodar monta.js)
+- Pendências / cuidados: botão novo que comece a onda deve olhar `pausaPresa()`. Missão nova que segura a pausa precisa chamar `comecou` na primeira ação. Não testado em celular nem com controle de verdade. tools/qa/multi.js --rapido --sem-chefes: as 5 falhas que já existem na main; o balanço da roupa falha às vezes nas duas, e o tiro da DRAGUNOV falhou em 1 de 2 rodadas desta versão.
+
 ### 2026-12-29 — menu de jogar na página principal: web, Windows, iPhone e Android (sem versão de jogo)
 - Quem: dono (thread "Refazer o site no visual noir")
 - Status: NO AR (PR #178, 29/12), pedido do dono

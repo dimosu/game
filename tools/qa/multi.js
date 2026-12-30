@@ -7,7 +7,7 @@
 // --so-armas: para depois da parte das armas novas do estúdio de armas (v29.68).
 // --so-sala: para depois do PERSONAGEM na sala, do ARMÁRIO na pausa e de uma segunda partida com a roupa trocada (v29.94).
 // --so-mapa: para depois do rádio e da marca no mapa (v30.18).
-// --so-adiantar: para depois do ADIANTAR com missão aberta (v30.44).
+// --so-adiantar: para depois do ADIANTAR e das missões que soltam a horda (v30.47).
 // --criador: a sala usa um mapa do criador de mapas (v29.54) escolhido pelo anfitrião em MEUS MAPAS, e o convidado recebe o mapa pela rede.
 // --longe: só a parte da horda dividida (v29.92): jogadores em pontas opostas do mapa. Com --three entra um terceiro jogador, junto do convidado.
 // --so-chefes ou --chefes=adega,lava: só os chefes da história no online (noir/rede.js). --rapido: não desenha o WebGL (sem placa de vídeo a partida fica a 2 quadros por segundo).
@@ -328,6 +328,7 @@ async function player(b, uid, size, mobile) {
     await A.click('#lkOk');
     ok(hab && (await naSala(A)).sala, 'tocar no próprio boneco abre o personagem, e PRONTO em HABILIDADES volta para a sala');
   }
+  const CAPQ = (flags.find((q) => q.startsWith('--cap=')) || '').slice(6); if (CAPQ) { await A.evaluate((id) => ONL.setMap(MAPS.findIndex((m) => m.id === id), 0), CAPQ); await wait(1500); } // --cap=copa: com --so-adiantar, joga outro capítulo
   await B.click('#lbGo');
   if (C) await C.click('#lbGo');
   await A.waitForFunction(() => !$('lbGo').disabled, null, { timeout: 10000 });
@@ -360,7 +361,7 @@ async function player(b, uid, size, mobile) {
   for (const p of all) ok(await p.evaluate(() => !LOOK.eqItems(SAVE.d.eq || {}, SAVE.d.look).belt && ONL.st.L.members.every((m) => !LOOK.eqItems(m.eq || {}, SAVE.d.look).belt)), 'sem cinto no corpo do jogador e do parceiro');
   // v30.07: a agenda do clima sai da semente da sala: todos com o mesmo clima em cada onda, e o desenho novo usa o que a agenda diz
   if (all[0] && await A.evaluate(() => !!window.CLIMA)) { const c = await Promise.all(all.map((p) => p.evaluate(() => JSON.stringify([FXV.st.plan.slice(1, 30), FXV.st.wx, CLIMA.agora()[0]])))); ok(c.every((v) => v === c[0]) && JSON.parse(c[0])[1] === JSON.parse(c[0])[2], 'mesmo clima para todos, onda a onda: ' + c[0].slice(0, 110)); }
-  // v30.44: ADIANTAR com a missão da campanha aberta. Precisa de todos prontos, o botão aparece para os dois e a missão adiada solta o relógio dos dois
+  // v30.47: ADIANTAR precisa de todos prontos e some para os dois com missão aberta. O convidado começa a missão e a onda vem para os dois
   if (flags.includes('--so-adiantar')) {
     const est = (p) => p.evaluate(() => ({ r: S.round, pausa: S.buyPhase.active, fase: HIST.h && HIST.h.fase, segura: HIST.segura() }));
     for (const p of all) await p.evaluate(() => { setInterval(() => { try { if (window.CINE && CINE.on) { CINE.toque(); CINE.pula && CINE.pula(); } } catch (e) {} }, 200); });
@@ -368,16 +369,26 @@ async function player(b, uid, size, mobile) {
     const toca = async (p) => { const s = await p.evaluate(() => S.input.touch ? '#tqPula' : '#nhPula'); await p.waitForSelector(s, { state: 'visible', timeout: 15000 }); await p.evaluate((s) => document.querySelector(s).click(), s); return s; };
     ok(await A.evaluate(() => HIST.camp()) && await B.evaluate(() => HIST.camp()), 'os dois estão na campanha');
     await toca(A); await toca(B); await B.waitForFunction(() => S.round === 1 && !S.buyPhase.active, null, { timeout: 15000 });
-    for (const n of [7, 8, 14]) {
-      await B.evaluate((n) => { S.round = n; }, n); await pausa(n); await B.waitForFunction(() => S.buyPhase.active, null, { timeout: 15000 }); await wait(800);
-      if (n === 7) { const a = await est(A), c = await est(B); ok(a.segura && c.segura && c.fase === 'antena', 'onda 7: a missão segura a horda nos dois ' + JSON.stringify([a, c])); }
-      if (n === 8) ok(!(await est(A)).segura && !(await est(B)).segura, 'onda 8: a missão adiada não para mais o relógio de ninguém');
-      await toca(B); await wait(700); ok((await est(A)).pausa, 'pausa ' + n + ': só o convidado pronto ainda não começa');
-      if (n === 7) for (const [p, q] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'adiantar-' + q + '.png') });
-      await toca(A); await B.waitForFunction((n) => S.round === n + 1 && !S.buyPhase.active, n, { timeout: 15000 }).catch(() => {}); await wait(500);
-      const a = await est(A), c = await est(B); ok(a.r === n + 1 && !a.pausa && c.r === n + 1 && !c.pausa, 'pausa ' + n + ': os dois prontos, a onda começa para os dois ' + JSON.stringify([a, c]));
+    const abre = async (n) => { await B.evaluate((n) => { S.round = n; }, n); await pausa(n); await B.waitForFunction(() => S.buyPhase.active, null, { timeout: 15000 }); await wait(1000); };
+    const veio = async (n, m) => { await B.waitForFunction((n) => S.round === n && !S.buyPhase.active, n, { timeout: 15000 }).catch(() => {}); await wait(500); const a = await est(A), c = await est(B); ok(a.r === n && !a.pausa && c.r === n && !c.pausa, m + ' ' + JSON.stringify([a, c])); };
+    const ir = (p, q) => p.evaluate((q) => { const P = S.player; P.x = q.x; P.y = P.gy = q.y; P.vx = P.vy = 0; P.plat = null; P.onGround = true; }, q);
+    const juntos = async (n) => { await toca(B); await wait(700); ok((await est(A)).pausa, 'pausa ' + n + ': só o convidado pronto ainda não começa'); await toca(A); await veio(n + 1, 'pausa ' + n + ': os dois prontos, a onda começa para os dois'); };
+    const travado = async (m) => { for (const [p, q] of [[A, 'anfitriao'], [B, 'convidado']]) { const v = await p.evaluate(() => ['#tqPula', '#nhPula'].some((s) => { const e = document.querySelector(s); return e && e.offsetParent && getComputedStyle(e).visibility !== 'hidden'; })); await p.evaluate(() => skipPause()); await wait(300); ok(!v && (await est(A)).pausa && (await est(p)).segura, m + ': ' + q + ' não adianta'); } };
+    await abre(5); await juntos(5);
+    if (CAPQ) {
+      await abre(7); await travado(CAPQ + ', onda 7');
+      const s7 = await B.evaluate(() => { const s = MIS.passo(), x = HIST.h.mx; return s.t === 'leva' ? { t: s.t, x: x.its[0].x, y: x.its[0].y } : { t: s.t, x: M().rooms[s.pts[0][0]].x0 + s.pts[0][1], y: s.pts[0][2] == null ? G0 : s.pts[0][2] }; });
+      await ir(B, s7); if (s7.t !== 'leva') await B.evaluate(() => { let n = 0; const f = setInterval(() => { HIST.X.manda(['u', 'p0'], 1); if (++n > 80) clearInterval(f); }, 100); });
+      await veio(8, CAPQ + ': o convidado começou a missão, a onda 8 vem para os dois'); await abre(8); await juntos(8);
+      if (CAPQ === 'copa') { await A.evaluate(() => { const x = HIST.h.mx; x.k = 799; x.at = 0; HIST.h.adiou = 0; }); await abre(14); await travado('copa, onda 14'); await ir(B, await B.evaluate(() => { const o = HIST.h.mx.its[0]; return { x: o.x, y: o.y }; })); await veio(14, 'copa: o convidado pegou a caixa, a rodada extra vem para os dois');
+        await abre(14); await wait(1200); ok((await est(A)).pausa && (await est(B)).pausa, 'copa: com a caixa na mão a pausa seguinte não vira outra rodada extra'); }
+      console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0);
     }
-    ok((await est(B)).fase === 'tecnico', 'onda 15: a perseguição abre nos dois');
+    await abre(7); await travado('onda 7, antena'); for (const [p, q] of [[A, 'anfitriao'], [B, 'convidado']]) await p.screenshot({ path: path.join(OUT, 'adiantar-' + q + '.png') });
+    await ir(B, await B.evaluate(() => HIST.h.itens[0])); await veio(8, 'o convidado pegou a antena, a onda 8 vem para os dois'); ok((await est(B)).fase === 'entregaA', 'a missão segue aberta no convidado');
+    await abre(8); ok(!(await est(A)).segura && !(await est(B)).segura, 'onda 8: a missão começada não segura mais ninguém'); await juntos(8);
+    await abre(14); await A.evaluate(() => { HIST.h.fase = 'chave'; HIST.h.itens = [{ k: 'chave', x: S.player.x + 250, y: G0, t: 0 }]; }); await wait(700); await travado('onda 14, chave');
+    await ir(A, await A.evaluate(() => HIST.h.itens[0])); await wait(700); await ir(B, await B.evaluate(() => HIST.h.L.gerador)); await wait(900); await B.evaluate(() => HIST.usa({ o: 'gerador' }, 'edge', 0)); await veio(14, 'o convidado ligou o gerador, a rodada extra vem para os dois');
     console.log(bad ? bad + ' FALHAS' : 'TUDO OK'); await b.close(); process.exit(bad ? 1 : 0);
   }
   for (const p of all) await p.evaluate(() => skipPause());
