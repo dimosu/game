@@ -147,3 +147,12 @@
 137. **Prédio afastado do vizinho mostra a lateral no vão, em perspectiva**, abrindo e fechando conforme a câmera anda (`lado()` em `noir/blocos-arte.js`). Vão com céu chapado entre dois recortes não serve.
 138. **De dia o sol entra pela janela**: recorta luz e sombra na parede, no móvel e no personagem, com facho no ar (`janela()` em `noir/motor.js`).
 139. **Cidade densa**: atrás da rua há mais duas camadas de prédio com caixa-d'água, antena e varal; céu vazio só no alto.
+
+## São Paulo: letreiro, janela, saída de zumbi e chefe (29/12/2026)
+
+140. Topo de prédio de SP tem letreiro neon ou outdoor. A maioria dos neons falha: pisca, acende pela metade ou forma outra palavra. O outdoor é engraçado; alguns escondem pista do próximo arco, sem nunca confirmar.
+141. Janela da parede de fundo é buraco de verdade: mostra a cidade, com a luz do horário.
+142. Porta de onde sai zumbi só existe em ambiente interno. Na rua ele sai do bueiro ou do beco; sem os dois, entra pela lateral, fora da câmera.
+143. Mão de robô nunca voa: mão, antebraço, cotovelo, braço e ombro sempre ligados (`CHEFAO.robo` e `CHEFAO.braco`).
+144. O cenário reage à força. Metal agarrado amassa, parede cede, vidro e chapa caem, a luz falha, e a marca fica até o fim da luta (`aperta` e `topo` no corredor, `afunda` no apartamento, `SPARTE.amassa` em lataria, `SPARTE.rachas` no chão).
+145. O que foi destruído continua destruído no tempo seguinte: cabeça que estourou não reaparece.

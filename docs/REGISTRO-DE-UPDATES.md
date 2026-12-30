@@ -25,6 +25,19 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.46 — 2026-12-29 — capítulo São Paulo jogável em teste, pelo endereço #fases
+- Quem: amigo (Diego / dimosu)
+- Status: ABERTO (rascunho, PR #NNN, branch claude/capitulo-sp). Contém também a v30.45 (PR #179)
+- O que mudou:
+  1. Fases de São Paulo com parkour, furtividade opcional e cenário que quebra. Abrem só por `#fases`; o treino com o Norduk abre por `#sp`. O menu e a campanha do Rio não mudam.
+  2. Cidade em pixel art: fachada que some ao entrar, janela com a cidade ao fundo, neons com defeito, outdoors, e luz de dia, tarde e noite.
+  3. Zumbi sai de porta só em ambiente interno; na rua, do bueiro, do beco ou da lateral. Do Minhocão em diante há gente do FBP infectada.
+  4. Luta final contra o JUÍZO em cinco tempos. O corredor de metal amassa, a parede do apartamento afunda e o chão racha.
+- Arquivos principais: noir/blocos.js, blocos-sp.js, blocos-arte.js, blocos-chefe.js, blocos-neon.js, parkour.js, ator.js; noir/pecas/etapas/sp-*.png; regras em noir/docs/REGRAS-DE-ARTE.md
+- SQL: nenhum
+- Versão: QZ_VERSION 30.46, CACHE qz-v30.46
+- Pendências / cuidados: NÃO MESCLAR ainda. Capítulo sem vozes. As vozes do Dimo serão gravadas pelo próprio Diego. Falta o ok do amigo que inspirou o Norduk antes de publicar. Falta ligar as fases ao menu da campanha. Não testado em celular. Os voluntários do vagão 4 do monotrilho aparecem só como bancos.
+
 ### v30.45 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
 - Quem: amigo (Diego / dimosu)
 - Status: ABERTO (rascunho, PR #179, branch claude/primeiro-arco-revisao)
