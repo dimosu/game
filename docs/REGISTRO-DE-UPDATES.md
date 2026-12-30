@@ -27,7 +27,7 @@
 
 ### v30.45 — 2026-12-29 — primeiro arco da campanha revisado (falas, chefes calados na luta, volta da Sheila)
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (rascunho, PR #NUM, branch claude/primeiro-arco-revisao)
+- Status: ABERTO (rascunho, PR #179, branch claude/primeiro-arco-revisao)
 - O que mudou:
   1. Falas da campanha mais diretas, sem repetir o que a cena já mostra.
   2. Chefe não conversa durante a luta. Fica só o aviso do Cláudio, "A água tá subindo."
