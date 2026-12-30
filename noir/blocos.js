@@ -7,13 +7,14 @@
 window.SAMPA = (() => {
   const local = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); let ok = local, conta = null, pedido = null;
   const logado = () => { try { return !!NET.logged; } catch (e) { return false; } };
-  /** pergunta ao servidor uma vez por entrada na conta; sem resposta ou sem conta, fica fechado */
-  const confere = () => { if (local) return Promise.resolve(true); if (!logado()) { ok = false; conta = null; pedido = null; return Promise.resolve(false); } if (!pedido) pedido = NET.rpc("studio_is_admin", {}).then((v) => (ok = v === true), () => { pedido = null; return (ok = false); }); return pedido; };
-  const aviso = () => { try { UI.toast("O arco de São Paulo está em fase beta. Só contas de administrador entram."); } catch (e) {} };
+  /** a lista (sampa_beta) mora no servidor: só David e Diego. Enquanto o SQL v30_49 não for aplicado, a função não existe (404) e vale a de admin.
+   Pergunta uma vez por entrada na conta; sem resposta ou sem conta, fica fechado */
+  const confere = () => { if (local) return Promise.resolve(true); if (!logado()) { ok = false; conta = null; pedido = null; return Promise.resolve(false); } if (!pedido) pedido = NET.rpc("sampa_livre", {}).catch((e) => { if (e && e.status === 404) return NET.rpc("studio_is_admin", {}); throw e; }).then((v) => (ok = v === true), () => { pedido = null; return (ok = false); }); return pedido; };
+  const aviso = () => { try { UI.toast("O arco de São Paulo está em fase beta. Só as contas de teste entram."); } catch (e) {} };
   const pronto = () => window.PONTE && PONTE.pronto && window.ETAPA && ETAPA.povoPronto && window.CINE;
   /** entrada pelo endereço: espera o jogo e a conta (até 25 s) e só então abre */
   const entra = (abre) => { let n = 0; const t = setInterval(() => { if (!pronto() || (!local && !logado() && ++n < 84)) return; clearInterval(t); setTimeout(() => confere().then((v) => { if (!v) return aviso(); const e = document.getElementById("qmEntry"); if (e) e.remove(); abre(); }), 900); }, 300); };
-  const botao = () => { const b = document.getElementById("spOpen"), t = document.getElementById("title"); if (!ok || local) { if (b) b.remove(); return; } if (b || !t) return; const x = document.createElement("button"); x.id = "spOpen"; x.type = "button"; x.textContent = "SÃO PAULO (BETA)"; x.title = "Fases do arco de São Paulo, em teste (admin)"; x.onclick = () => confere().then((v) => (v && pronto() ? BLOCOS.mostra() : aviso())); t.append(x); };
+  const botao = () => { const b = document.getElementById("spOpen"), t = document.getElementById("title"); if (!ok || local) { if (b) b.remove(); return; } if (b || !t) return; const x = document.createElement("button"); x.id = "spOpen"; x.type = "button"; x.textContent = "SÃO PAULO (BETA)"; x.title = "Fases do arco de São Paulo, em teste"; x.onclick = () => confere().then((v) => (v && pronto() ? BLOCOS.mostra() : aviso())); t.append(x); };
   if (!local && typeof document !== "undefined") setInterval(() => { const l = logado(); if (l !== conta) { conta = l; pedido = null; ok = false; confere().then(botao); } else if (ok) botao(); }, 1500);
   return { get livre() { return ok; }, confere, entra, aviso };
 })();
