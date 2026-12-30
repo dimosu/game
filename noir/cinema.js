@@ -251,7 +251,7 @@ void main(){
   // Quem joga com a Duda no lugar do Marcos, aparelho fraco ou cena que falhar ao abrir: toca a versão ilustrada do roteiro, como antes.
   const COMNOVA = { prologo: ["abre", "leva", "fim"], adega: ["abre", "fim"], lava: ["abre", "fim"], quadra: ["abre", "fim"], laje: ["abre", "fim"], van: ["abre", "fim"], cristo: ["abre", "fim"], copa: ["abre", "fim"], metro: ["abre", "fim"], lapa: ["abre", "fim", "salva"] }; let quebrou = 0;
   const temNova = () => !quebrou && solo() && PAPEL.eu() === "MARCOS" && DEVP.kind !== "fraco" && !/velhas/.test(location.search);
-  const acheNova = (L) => { if (!L || !temNova()) return null; const l = R.lapa; if (l.ralphMorto && L[0] === l.ralphMorto[0]) return ["lapa.ralphMorto", "lapa.fim"]; for (const k in COMNOVA) for (const q of COMNOVA[k]) if (R[k] && R[k][q] === L) return [k + "." + q]; return null; };
+  const acheNova = (L) => { if (!L || !temNova()) return null; const l = R.lapa; if (l.ralphMorto && L[0] === l.ralphMorto[0]) return ["lapa.ralphMorto", "lapa.fim", "lapa.gancho"]; for (const k in COMNOVA) for (const q of COMNOVA[k]) if (R[k] && R[k][q] === L) return k + q === "lapafim" ? ["lapa.fim", "lapa.gancho"] : [k + "." + q]; return null; };
   const VERSAO = ((document.currentScript && document.currentScript.src.split("?v=")[1]) || ""), volCena = () => { const m = SAVE.d.mix || {}, g = (m.g == null ? 100 : m.g) / 100, v = (m.v == null ? 100 : m.v) / 100; return typeof SFX !== "undefined" && SFX.muted ? 0 : Math.min(1, g * v); };
   /** nenhuma cena começa por cima de quem está falando. O mundo segue, ninguém se machuca, e a cena entra quando a pessoa acaba a frase */
   let ESP = null;
