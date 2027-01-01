@@ -34,12 +34,15 @@
   3. Metrô: o maquinista quebra o painel com animação (arma, bate, o painel abre no terceiro soco), dentro da cabine e sem o quepe voltar. O texto agora diz que o trem freia, como na cena.
   4. Metrô: ligar os relés virou puzzle em primeira pessoa, com a Duda explicando. Sair no meio não perde o painel.
   5. Final bom: a maleta do helicóptero aparece ao lado do Rafael, e a Duda abre na van. É assim que eles sabem da dose.
+  6. Chefes (só na história, sem outras pessoas na sala): caiu o último zumbi, cai munição no chão e a loja abre sem relógio. Sair dela ou ENFRENTAR O CHEFE começa a entrada (noir/prechefe.js).
+  7. Capitão aos pés do Cristo, Rei Momo nos Arcos, Dono do Escuro na escadaria, Moacir, Toninho e Cláudio nos lugares deles, também para quem pula a conversa. A arena fecha até acabar (noir/arena.js).
+  8. Rei Momo só entra depois da horda inteira, e as antenas dele ficam dentro dos Arcos.
 - O que mudou em São Paulo (beta):
   1. Cada andar declara que lugar é (tabela `T` em noir/blocos-arte.js). Acabou o bar dentro do FBP e a janela no subsolo.
   2. Ginásio de ginástica olímpica, Marginal com rio e ponte estaiada, oficina de costura do Brás, monotrilho com trem, viga, pilares e estação, Minhocão de concreto, quatro subsolos diferentes na Sede.
   3. Horário fixo por fase (campo `per`) e sorteio de prédio e letreiro próprio de cada fase.
   4. Dimo só some atrás de pilar ou quando a luz cai. No helicóptero, o Marcos fica sentado na beira.
-- Arquivos principais: tools/patches/v30.51-dois-arcos.js; noir/puzzle.js (novo), blocos-arte.js, blocos-sp.js, blocos.js, historia.js, viagem.js, parkour.js, cine/filmes3.js, cine/filmes5.js; noir/pecas/etapas/ (sp-i-*, sp-x-mono-*, gin-*, ct-*, fb-*, lb-*, mg-*, vd-*, pz-*)
+- Arquivos principais: tools/patches/v30.51-dois-arcos.js; noir/puzzle.js e prechefe.js (novos), arena.js, viloes.js, cinema.js, blocos-arte.js, blocos-sp.js, blocos.js, historia.js, viagem.js, parkour.js, cine/filmes3.js, cine/filmes5.js; noir/pecas/etapas/ (sp-i-*, sp-x-mono-*, gin-*, ct-*, fb-*, lb-*, mg-*, vd-*, pz-*)
 - SQL: nenhum
 - Versão: QZ_VERSION 30.51, CACHE qz-v30.51
 - Conferido: node tools/qa/puzzle.js (2.000 painéis por caso, todos com solução), 14 fases de São Paulo abrindo, andando e fechando sem erro, painel do metrô até a horda, filmes em 16:9. Só o filme do maquinista foi visto também em 21:9.

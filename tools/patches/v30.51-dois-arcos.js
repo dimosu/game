@@ -19,5 +19,15 @@ rep("if (Math.abs(z.x - bx) < 60 && z.y > G0 - 70", "if (Math.abs(z.x - bx) < 84
 rep("    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar,", "    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar, bonde,");
 // painéis e terminais em primeira pessoa
 { const m = /<script (?:defer )?src="noir\/viagem\.js\?v=[^"]*"><\/script>/.exec(s); if (!m) throw Error('sem a tag de viagem.js'); rep(m[0], m[0].replace('viagem.js', 'puzzle.js') + m[0]); }
+// última parada antes do chefe: loja sem relógio, e sair dela chama o chefe (noir/prechefe.js)
+{ const m = /<script (?:defer )?src="noir\/arena\.js\?v=[^"]*"><\/script>/.exec(s); if (!m) throw Error('sem a tag de arena.js'); rep(m[0], m[0].replace('arena.js', 'prechefe.js') + m[0]); }
+rep("  S.bossT = 2.5;", "  S.bossT = 2.5; S.preOk = 0; if (window.PRECHEFE) PRECHEFE.zera();");
+rep("(!S.player.dead || ONL.anyUp())) {\n    S.bossT -= dt;", "(!S.player.dead || ONL.anyUp())) {\n    if (window.PRECHEFE && PRECHEFE.segura(dt)) return;\n    S.bossT -= dt;");
+rep("  if (S.buyPhase.active) {\n    if (!(window.ARM && ARM.segura", "  if (S.buyPhase.active) {\n    if (window.PRECHEFE && PRECHEFE.on) return;\n    if (!(window.ARM && ARM.segura");
+rep("function skipPause(relogio) {\n  if (!S.buyPhase.active || S.wait) return;", "function skipPause(relogio) {\n  if (!S.buyPhase.active || S.wait) return;\n  if (window.PRECHEFE && PRECHEFE.on) { if (relogio !== 1) PRECHEFE.adianta(); return; }");
+rep("  UI.shopExit();\n}", "  UI.shopExit();\n  if (window.PRECHEFE && PRECHEFE.on) PRECHEFE.fim();\n}");
+rep('$("bSkip").innerHTML = `ADIANTAR', '$("bSkip").innerHTML = window.PRECHEFE && PRECHEFE.on ? "ENFRENTAR O CHEFE \\u25B6" : `ADIANTAR');
+rep('$("shGo").innerHTML = pausaPresa()', '$("shGo").innerHTML = window.PRECHEFE && PRECHEFE.on ? "ENFRENTAR O CHEFE \\u25B6" : pausaPresa()');
+rep("  } else if (alive === 0 && (!S.bossLvl || S.bossSpawned)) {", "  } else if (alive === 0 && (!S.bossLvl || S.bossSpawned) && !(window.VILOES && VILOES.vem && VILOES.vem())) {");
 // FIM
 fs.writeFileSync(F, s); console.log('v30.51 ok');
