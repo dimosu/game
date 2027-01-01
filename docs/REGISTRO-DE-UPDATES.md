@@ -25,6 +25,26 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.51 — 2027-01-01 — revisão dos dois arcos, primeira parte
+- Quem: amigo (Diego / dimosu)
+- Status: ABERTO (rascunho, branch `claude/revisao-dois-arcos` do fork dimosu). Não mesclar sem o ok do Diego
+- O que mudou no Rio:
+  1. Lapa: o bonde não atravessa mais o boteco nem a casa de show. Ele sai do ponto, recua até uma ponta, varre a rua, freia no para-choque e volta devagar.
+  2. Van: no salto, o Marcos se segura por dentro. A lataria passa na frente dele.
+  3. Metrô: o maquinista quebra o painel com animação (arma, bate, o painel abre no terceiro soco), dentro da cabine e sem o quepe voltar. O texto agora diz que o trem freia, como na cena.
+  4. Metrô: ligar os relés virou puzzle em primeira pessoa, com a Duda explicando. Sair no meio não perde o painel.
+  5. Final bom: a maleta do helicóptero aparece ao lado do Rafael, e a Duda abre na van. É assim que eles sabem da dose.
+- O que mudou em São Paulo (beta):
+  1. Cada andar declara que lugar é (tabela `T` em noir/blocos-arte.js). Acabou o bar dentro do FBP e a janela no subsolo.
+  2. Ginásio de ginástica olímpica, Marginal com rio e ponte estaiada, oficina de costura do Brás, monotrilho com trem, viga, pilares e estação, Minhocão de concreto, quatro subsolos diferentes na Sede.
+  3. Horário fixo por fase (campo `per`) e sorteio de prédio e letreiro próprio de cada fase.
+  4. Dimo só some atrás de pilar ou quando a luz cai. No helicóptero, o Marcos fica sentado na beira.
+- Arquivos principais: tools/patches/v30.51-dois-arcos.js; noir/puzzle.js (novo), blocos-arte.js, blocos-sp.js, blocos.js, historia.js, viagem.js, parkour.js, cine/filmes3.js, cine/filmes5.js; noir/pecas/etapas/ (sp-i-*, sp-x-mono-*, gin-*, ct-*, fb-*, lb-*, mg-*, vd-*, pz-*)
+- SQL: nenhum
+- Versão: QZ_VERSION 30.51, CACHE qz-v30.51
+- Conferido: node tools/qa/puzzle.js (2.000 painéis por caso, todos com solução), 14 fases de São Paulo abrindo, andando e fechando sem erro, painel do metrô até a horda, filmes em 16:9. Só o filme do maquinista foi visto também em 21:9.
+- Pendências / cuidados: nada testado em celular de verdade, controle ou online. As dicas dos puzzles são só texto, sem voz. A posição do bonde mudou também para quem joga junto: a conta é igual nos dois lados, mas não foi testada com duas pessoas. Chefes, fases mais longas e cenas novas de São Paulo ainda não entraram.
+
 ### v30.50 — 2026-12-30 — corrigido: depois de São Paulo, o personagem caía sem parar nos outros mapas
 - Quem: dono (thread "Publicar o novo update do Dimo"), que mandou o print
 - Status: NO AR (PR #183, 30/12), correção urgente
