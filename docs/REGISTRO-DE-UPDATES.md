@@ -37,6 +37,7 @@
   6. Chefes (só na história, sem outras pessoas na sala): caiu o último zumbi, cai munição no chão e a loja abre sem relógio. Sair dela ou ENFRENTAR O CHEFE começa a entrada (noir/prechefe.js).
   7. Capitão aos pés do Cristo, Rei Momo nos Arcos, Dono do Escuro na escadaria, Moacir, Toninho e Cláudio nos lugares deles, também para quem pula a conversa. A arena fecha até acabar (noir/arena.js).
   8. Rei Momo só entra depois da horda inteira, e as antenas dele ficam dentro dos Arcos.
+  9. Trem: plano da frente com corrimão e alças, sanfona entre os vagões, luz do túnel entrando pela janela. O teto do segundo vagão rasga e cai sem pilar embaixo. No túnel, o vagão descarrilado é desenho, e não mais uma caixa lisa (noir/fases.js).
 - O que mudou em São Paulo (beta):
   1. Cada andar declara que lugar é (tabela `T` em noir/blocos-arte.js). Acabou o bar dentro do FBP e a janela no subsolo.
   2. Ginásio de ginástica olímpica, Marginal com rio e ponte estaiada, oficina de costura do Brás, monotrilho com trem, viga, pilares e estação, Minhocão de concreto, quatro subsolos diferentes na Sede.
