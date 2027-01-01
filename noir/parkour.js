@@ -68,7 +68,7 @@ window.PARKOUR = (() => {
   }
   /** passa o corpo da física para quem o desenho e o resto do jogo conhecem */
   function veste(p, q) {
-    p.x = X(q.x); p.y = Y(q.y); p.vx = q.vx / K; p.vy = -q.vy / K; p.onGround = !!q.chao; let t = q.y - 90; if (!q.chao) for (const s of SO) if (q.x > s[0] && q.x < s[1] && s[3] <= q.y + 1) t = Math.max(t, s[3]); p.gy = q.chao ? p.y : Y(Math.min(t, q.y - 4)); p.duck = q.baixo ? 1 : 0; p.pend = q.cabo ? 1 : 0; p.pendMira = q.cabo && p.ws[p.cur] && p.cur !== 2 ? 1 : 0;
+    p.x = X(q.x); p.y = Y(q.y - (q.beira || 0)); p.vx = q.vx / K; p.vy = -q.vy / K; p.onGround = !!q.chao; let t = q.y - 90; if (!q.chao) for (const s of SO) if (q.x > s[0] && q.x < s[1] && s[3] <= q.y + 1) t = Math.max(t, s[3]); p.gy = q.chao ? p.y : Y(Math.min(t, q.y - 4)); p.duck = q.baixo ? 1 : 0; p.pend = q.cabo ? 1 : 0; p.pendMira = q.cabo && p.ws[p.cur] && p.cur !== 2 ? 1 : 0;
     const d = p.face || 1, k = p.pk || (p.pk = { t: 0 }); k.rot = q.cabo ? -d * .16 : -d * q.rs * q.rot; k.voo = q.voo ? 1 - q.enc : 0; k.t = q.voo ? q.enc : q.rot > .02 ? Math.min(1, Math.sin(Math.min(1, q.rot / TAU) * Math.PI) * 1.9) : 0; k.h = q.rola > 0 || q.enc > .3 ? 27 : 0; k.par = q.parT > 0 && !q.chao ? q.par * d : 0; k.n = q.cabo ? "z" : q.voo ? "v" : q.rot > .02 ? "m" : k.par ? "w" + k.par : ""; k.sx = q.gt ? Math.cos(q.giro) : null; k.inc = q.rola > 0 ? 0 : cl(q.ax / 1500, -1, 1) * d * 13; k.der = q.der; k.vd = (sg(q.vx) || 1) * d; k.am = q.am; k.sobe = q.vy / 566;
   }
   /** giro em pé: o corpo afina de lado e abre de costas, em passos inteiros de pixel */

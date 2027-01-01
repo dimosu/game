@@ -549,7 +549,7 @@
   E.fimVan = () => { if (!VS || !E.on || E.fase === "acabou") return false; E.fase = "acabou"; const km = VS.km, ab = S.stats && S.stats.kills || 0; window.setTimeout(() => { E.sai(); MISSOES.vanTela(km, ab); }, 0); return true; };
   E.dbgVS = () => VS;
   // =================================================================== O METRÔ
-  const METRO = (() => {
+  let sem_ = 0; const METRO = (() => {
     // só fica sem alicate quem saiu do posto sem ele ("0"). Sem registro nenhum (outro aparelho, etapa aberta direto), a pessoa não perde o Ralph por isso
     const temAli = () => sv("noirAlicate") !== "0";
     let tem, dito, prox, onda, dog, solto; const rt = () => T_("metro"), f = (k) => rt().falas[k], PECAS = [[0, 425, "PEGAR O FUSÍVEL", "BILHETERIA"], [1, 930, "PEGAR O CABO", "LIXEIRA"], [1, 2075, "PEGAR O RELÉ", "QUADRO DE FORÇA"]];
@@ -560,7 +560,7 @@
         const l = []; if (E.fase === "painel") l.push({ x: X(2, 675), nome: "OLHAR O PAINEL", top: "SALA DE COMANDO", usa: () => falaLivre(f("painel"), () => { E.fase = "pecas"; E.objetivo("O METRÔ", "Ache as três peças do painel"); horda(3); }) });
         if (E.fase === "pecas") PECAS.forEach(([s, u, n, top], i) => { if (!tem.includes(i)) l.push({ x: X(s, u), nome: n, top, usa: () => { tem.push(i); som("arma"); falaLivre(f("peca" + tem.length), () => { if (tem.length === 3) { E.fase = "conserta"; E.objetivo("O METRÔ", "Volte e conserte o painel"); } horda(4 + tem.length); }); } }); });
         if (!solto && !(dito.dog && !temAli()) && E.fase !== "painel") l.push({ x: X(0, 1160), nome: "VER A GRADE", top: "LATIDO", alto: 136, usa: () => { dito.dog = 1; if (temAli()) falaLivre(rt().ralph.comAlicate, () => { solto = 1; F_().solto = 1; sv("noirRalph", "1"); diz(rt().ralph.ajuda); }); else { sv("noirRalph", "0"); falaLivre(rt().ralph.semAlicate); } } });
-        if (E.fase === "conserta") l.push({ x: X(2, 675), nome: "CONSERTAR O PAINEL", top: "PAINEL", usa: () => { E.fase = "helena"; F_().vidro = 1; som("titulo"); CINE.trava(rt().vilao.falas, { x: X(2, 390), mh: 110, fim: () => { F_().luz = 1; som("motor"); falaLivre(f("conserto"), () => { E.fase = "horda"; onda = 0; E.objetivo("O METRÔ", "Segure a sala de comando"); horda(6, 140); }); } }); } });
+        if (E.fase === "conserta") l.push({ x: X(2, 675), nome: "CONSERTAR O PAINEL", top: "PAINEL", usa: () => PUZZLE.abre({ tipo: "reles", nivel: 2, quem: "DUDA", retrato: "ret_duda", titulo: "PAINEL DO METRÔ", sub: "Feche todos os relés", semente: sem_ = sem_ || 1 + (R() * 1e6 | 0), fim: () => { if (cena !== METRO || E.fase !== "conserta") return; E.fase = "helena"; F_().vidro = 1; som("titulo"); CINE.trava(rt().vilao.falas, { x: X(2, 390), mh: 110, fim: () => { F_().luz = 1; som("motor"); falaLivre(f("conserto"), () => { E.fase = "horda"; onda = 0; E.objetivo("O METRÔ", "Segure a sala de comando"); horda(6, 140); }); } }); } }) });
         if (E.fase === "comando") l.push({ x: X(2, 675), nome: "MANDAR O TREM ANDAR", top: "COMANDO", usa: () => falaLivre(f("comando"), () => { E.fase = "embarca"; prox = 1; E.objetivo("O METRÔ", "Corra para o último vagão"); }) });
         if (E.fase === "embarca") l.push({ x: X(1, 120 + 700 * .52 + 33), nome: "EMBARCAR", top: "ÚLTIMO VAGÃO", alto: 140, usa: () => { E.fase = "fala"; E.alvo = null; E.objetivo(); falaLivre(f("embarca").concat(solto ? rt().ralph.fica : []), () => { E.fase = "sai"; }); } }); return l;
       },

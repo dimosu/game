@@ -17,5 +17,7 @@ rep(`  const bondeX = () => { const a = x.d.arma, r = sala(a.salas[0]); return r
   const bondeX = () => { const a = x.d.arma; return bonde(sala(a.salas[0]), x, a).x; };`);
 rep("if (Math.abs(z.x - bx) < 60 && z.y > G0 - 70", "if (Math.abs(z.x - bx) < 84 && z.y > G0 - 70");
 rep("    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar,", "    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar, bonde,");
+// painéis e terminais em primeira pessoa
+{ const m = /<script (?:defer )?src="noir\/viagem\.js\?v=[^"]*"><\/script>/.exec(s); if (!m) throw Error('sem a tag de viagem.js'); rep(m[0], m[0].replace('viagem.js', 'puzzle.js') + m[0]); }
 // FIM
 fs.writeFileSync(F, s); console.log('v30.51 ok');
