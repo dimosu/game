@@ -1,0 +1,21 @@
+// v30.51: revisão dos dois arcos. Aqui só o que mora no index.html; o resto está em noir/.
+// Uso: node tools/patches/v30.51-dois-arcos.js index.html && node tools/noir/monta.js
+const fs = require('fs'), F = process.argv[2] || 'index.html'; let s = fs.readFileSync(F, 'utf8');
+const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw Error(n + ' ocorrências: ' + a); s = s.replace(a, () => b); };
+rep("const QZ_VERSION='30.50';", "const QZ_VERSION='30.51';");
+rep('const QZ_NOTE="Corrigido: depois de sair de São Paulo pela pausa, o personagem caía sem parar nos outros mapas.";', 'const QZ_NOTE="Revisão da história: o bonde da Lapa, a van, o metrô e o final ficaram mais certos.";');
+// o bonde não atravessa mais as casas vizinhas: sai do ponto, recua até uma ponta da linha, varre a rua até a outra, freia e volta devagar
+rep(`  const bondeX = () => { const a = x.d.arma, r = sala(a.salas[0]); return r.x0 - 90 + (r.x1 - r.x0 + 180) * (1 - x.tr / a.dur); };`,
+`  const BONDE_M = 107, BONDE_P = 311, suaveB = (u) => u * u * (3 - 2 * u), limB = (u) => Math.max(0, Math.min(1, u));
+  /** x do centro em px do jogo, v = sentido, z = 1 no meio da rua e 0 encostado no ponto, freia = força da freada */
+  const bonde = (r, x, a) => {
+    const e0 = r.x0 + BONDE_M, e1 = r.x1 - BONDE_M, po = r.x0 + BONDE_P;
+    if (x && x.tr > 0) { const f = 1 - x.tr / a.dur; if (f < .2) { const u = suaveB(f / .2); return { x: po + (e0 - po) * u, v: -1, z: u, freia: 0 }; } const u = (f - .2) / .8; return { x: e0 + (e1 - e0) * suaveB(u), v: 1, z: 1, freia: limB((u - .72) / .2) }; }
+    if (x && x.cd > 0) { const u = suaveB(limB((a.cd - x.cd - a.dur - 1.5) / 9)); return { x: e1 + (po - e1) * u, v: u > 0 && u < 1 ? -1 : 0, z: 1 - limB((u - .8) / .2), freia: 0 }; }
+    return { x: po, v: 0, z: 0, freia: 0 };
+  };
+  const bondeX = () => { const a = x.d.arma; return bonde(sala(a.salas[0]), x, a).x; };`);
+rep("if (Math.abs(z.x - bx) < 60 && z.y > G0 - 70", "if (Math.abs(z.x - bx) < 84 && z.y > G0 - 70");
+rep("    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar,", "    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar, bonde,");
+// FIM
+fs.writeFileSync(F, s); console.log('v30.51 ok');

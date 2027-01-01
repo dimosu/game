@@ -88,7 +88,10 @@ function HISTORIA({ tex, plano, pint, K, G0, F, tre }) {
     }
     if (m.id === "lapa") {
       CAPS.lapa.atos[7][0].pts.forEach((p, i) => { const l = lug(m, p); if (ve(l.x)) ponto("chave", l.x, l.y, feito(700, i) ? 1 : 0); }); const c = lug(m, CAPS.lapa.atos[14][0].alvo); if (ve(c.x)) { por(T.controle, c.x + 40, 0, -30); luz(c.x + 26, 40, -6, 60, k > 799 ? [.4, 1, .5] : [1, .3, .18], 1 * tre(3, .2), { limpo: 1 }); }
-      const r = m.rooms[2], a = CAPS.lapa.arma, q = tex["e_bonde"] || tex.onibus, anda = x && x.tr > 0, bx = anda ? (r.x0 - 90 + (r.x1 - r.x0 + 180) * (1 - x.tr / a.dur)) * K : (r.x0 + 4) * K + q.w / 2 + 330; if (ve(bx, q.w)) { L.push(plano(q, bx - q.w / 2, 0, anda ? 2 : ZF + 24 + 30)); if (anda) { luz(bx + q.w / 2, 60, 10, 320, [1, .9, .6], 4, { dir: [.97, -.2, .1], cone: .85, som: 1 }); if (part_) for (let i = 0; i < 3; i++) part_({ x: bx - q.w / 2 + Math.random() * q.w, y: 3, z: 10, s: 1.2, c: [8, 4, 1], a: 1, vx: -120 * Math.random(), vy: 60 * Math.random(), g: 300, vida: .4 }); } }
+      const r = m.rooms[2], a = CAPS.lapa.arma, q = tex["e_bonde"] || tex.onibus, anda = x && x.tr > 0, B_ = MIS.bonde(r, x, a), bx = B_.x * K, sb = B_.v < 0 ? -1 : 1;
+      // fim da linha: para-choque de trilho nas duas pontas. O bonde não sai da rua e não entra em casa
+      for (const px of [r.x0 * K + 16, r.x1 * K - 34]) if (ve(px, 20)) { L.push(plano(tex.t_cimento, px + 4, 0, 4, { w: 5, h: 34, p: { cor: [.5, .42, .36, 0] } })); L.push(plano(tex.t_cimento, px - 3, 22, 5, { w: 20, h: 9, p: { cor: [1, .42, .16, 0] } })); }
+      if (ve(bx, q.w)) { L.push(plano(q, bx - q.w / 2, 0, (ZF + 54) + (2 - ZF - 54) * B_.z)); if (anda) { luz(bx + sb * q.w / 2, 60, 10, 320, [1, .9, .6], 4, { dir: [.97 * sb, -.2, .1], cone: .85, som: 1 }); if (part_) for (let i = 0; i < 3; i++) part_({ x: bx - q.w / 2 + Math.random() * q.w, y: 3, z: 10, s: 1.2, c: [8, 4, 1], a: 1, vx: -sb * 120 * Math.random() * (1 + B_.freia * 3), vy: 60 * Math.random() * (1 + B_.freia), g: 300, vida: .4 }); } }
     }
   }
   function missao(m, x, ve) {

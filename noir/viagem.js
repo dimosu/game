@@ -177,9 +177,9 @@
       const noAr_ = v.ar > .06 || EV.some((e) => (e.t === "precipicio" && e.voou || e.t === "quebra" && e.foi) && !e.ok); alca.no = noAr_ ? .42 : Math.max(0, alca.no - dt); const quer = lugar === "porta" && (noAr_ || alca.no > 0) ? 1 : 0;
       alca.k = cl(alca.k + (quer ? 7 : -2.6) * dt, 0, 1); if (dt > 0) { const ac = (v.vy - alca.vy0) / dt; alca.vy0 = v.vy; alca.g = mix(alca.g, cl(1 + ac / GR, -.5, 3.4), 1 - Math.exp(-dt * 20)); }
       if (alca.k <= 0) { alca.a.fill(0); alca.va.fill(0); p.alca = null; return; }
-      const dx = -(.34 + cl(v.v / 1500, 0, .4)), dy = -alca.g + (noAr_ ? cl(-v.vy / 520, -.25, .75) : 0), alvo = cl(Math.atan2(-dx, -dy) * 57.3, 8, 84), Q = [alvo * .72, alvo * 1.02, alvo * 1.1 + 16, alvo * .8 - 8, alvo * .98 + 26], KM_ = [70, 44, 34, 52, 38], CM = [7.5, 4.6, 3.6, 5.2, 3.8];
+      const dx = -(.34 + cl(v.v / 1500, 0, .4)), dy = -alca.g + (noAr_ ? cl(-v.vy / 520, -.25, .75) : 0), alvo = cl(Math.atan2(-dx, -dy) * 57.3, 4, 30) /* dentro da van não tem vento para deitar o corpo: ele balança no vão da porta */, Q = [alvo * .72, alvo * 1.02, alvo * 1.1 + 16, alvo * .8 - 8, alvo * .98 + 26], KM_ = [70, 44, 34, 52, 38], CM = [7.5, 4.6, 3.6, 5.2, 3.8];
       for (let i = 0; i < 5; i++) { const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let s = 0; s < n; s++) { alca.va[i] += (KM_[i] * (Q[i] - alca.a[i]) - CM[i] * alca.va[i]) * h; alca.a[i] = cl(alca.a[i] + alca.va[i] * h, -16, 122); } }
-      const H = PV(ALCA[0], ALCA[1], v.z + 19); const ap = p.alca && p.alca.dx || 0; p.alca = { k: alca.k, a: alca.a, x: H[0], y: H[1], dx: ap, ap }; p.x += ap / K; p.zc += 9 * Math.min(1, alca.k * 2); /* o corpo sai pelo vão e balança por fora da lataria e da folha da porta */ p.face = 1; p.ges = null;
+      const H = PV(ALCA[0], ALCA[1], v.z + 19); const ap = p.alca && p.alca.dx || 0; p.alca = { k: alca.k, a: alca.a, x: H[0], y: H[1], dx: ap, ap }; p.x += ap / K; p.zc = v.z + 19 - 3.4 * Math.min(1, alca.k * 4); /* o corpo fica do lado de dentro: a lataria e a folha da porta passam na frente dele, e só o que está no vão aparece */ p.face = 1; p.ges = null;
     }
     function voo(e, x) {
       const t = v.ar / e.T; susto.k = cl(t / .08, 0, 1); susto.cara = t < .52 ? 2 : 3; susto.mao = 1; susto.sobe = 7 * Math.sin(cl(t / .95, 0, 1) * Math.PI) ** .7;
