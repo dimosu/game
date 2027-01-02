@@ -670,6 +670,16 @@ async function player(b, uid, size, mobile) {
     await B.click('#lbPers');
     await wait(500);
     await veste(B, 7, 'jaqueta_jeans', 2);
+    // v30.52: o convidado põe um traje em TRAJES, o anfitrião vê na sala; tirou, volta a roupa
+    {
+      const abre = (t) => B.evaluate((t) => [...document.querySelectorAll('#vstScr .vsSlot')].find((q) => q.querySelector('.lb').textContent === t).click(), t), peca = (n) => B.evaluate((n) => [...document.querySelectorAll('#vstScr .vsItem')].find((q) => q.querySelector('.nm').textContent === n).click(), n);
+      await B.evaluate(() => { if (!SAVE.d.inv.includes('at_fantasia_dino')) SAVE.d.inv.push('at_fantasia_dino'); });
+      await abre('TRAJES'); await peca(await B.evaluate(() => LOOK.ITEMS.at_fantasia_dino.name)); await pronto(B); await wait(900);
+      const v1 = JSON.parse(await visto(A, 1))[1]; await A.screenshot({ path: path.join(OUT, 'traje-sala-anfitriao.png') });
+      await B.click('#lbPers'); await wait(900); await abre('TRAJES'); await peca('Nada'); await pronto(B); await wait(900);
+      const v2 = JSON.parse(await visto(A, 1))[1]; ok(v1 === 'at_fantasia_dino' && v2 === 'jaqueta_jeans', 'anfitrião vê o traje do convidado, e a roupa de volta quando ele tira (' + v1 + ', ' + v2 + ')');
+      await B.click('#lbPers'); await wait(500);
+    }
     await B.evaluate(() => { if (LOOK.ITEMS.nv_chapeu_natal) { if (!SAVE.d.inv.includes('nv_chapeu_natal')) SAVE.d.inv.push('nv_chapeu_natal'); VST.ui.eq.head = 'nv_chapeu_natal'; } });
     lobbies[await A.evaluate(() => ONL.st.id)].members.forEach((m) => m.ready = true); // força o caso raro: começou com ele no vestiário
     await A.waitForFunction(() => !$('lbGo').disabled, null, { timeout: 5000 });

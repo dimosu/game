@@ -25,6 +25,17 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.52 — 2027-01-02 — VESTIÁRIO: TRAJES ganhou um lugar só dele, separado do TRONCO
+- Quem: dono (thread "Criar área de trajes no vestiário")
+- Status: ABERTO (PR #NNN, branch claude/project-thread-ca8zmu), esperando ok do dono
+- O que mudou: 1) O VESTIÁRIO tem o lugar TRAJES, com uniformes, fantasias, armaduras e as skins de corpo inteiro (vilões e São Paulo). Eles saíram da lista do TRONCO. 2) "Nada" em TRAJES tira o traje e devolve a roupa de antes: tronco, camadas, chapéu, óculos e fone. Antes voltava sempre a jaqueta preta, sem chapéu nem óculos. 3) De traje, o TRONCO aparece como "Coberto"; escolher tronco, calça, tênis ou luva tira o traje. 4) O DADO sorteia traje só de vez em quando.
+- Preços e quem tem cada traje não mudam. Na LOJA eles continuam na aba PEITO.
+- Online: nada novo vai pela rede. O traje continua guardado em eq.chest e o outro jogador vê como antes (checagem nova em tools/qa/multi.js --so-sala).
+- Arquivos principais: tools/patches/v30.52-trajes.js; QA tools/qa/trajes.js <saida> [--celular] [--pequeno]; prints production/qa/evidence/trajes-v30.52/
+- SQL: nenhum
+- Versão: QZ_VERSION 30.52, CACHE qz-v30.52 (a 30.51 é o PR #184, do Diego, em rascunho: se ele entrar depois, precisa de número maior. Para renumerar: `node tools/patches/v30.52-trajes.js index.html 30.XX` sobre o index da main, e depois monta.js)
+- Pendências / cuidados: a roupa de baixo fica em `SAVE.d.baixo`, refeita pelo sanitize sempre que a pessoa está sem traje. O lugar "traje" só existe na tela (SL, em VST): não está em LOOK.SLOTS. Traje é quem passa em LOOK.isFan. A checagem do balanço da roupa no multi.js falha às vezes, como na main. Não testado em celular de verdade.
+
 ### v30.50 — 2026-12-30 — corrigido: depois de São Paulo, o personagem caía sem parar nos outros mapas
 - Quem: dono (thread "Publicar o novo update do Dimo"), que mandou o print
 - Status: NO AR (PR #183, 30/12), correção urgente
