@@ -13472,7 +13472,7 @@ function startRound(n2) {
   S.bossLvl = attractMode() ? 0 : bossLevel(n2);
   S.bossSpawned = 0;
   S.boss = null;
-  S.bossT = 2.5;
+  S.bossT = 2.5; S.preOk = 0; if (window.PRECHEFE) PRECHEFE.zera();
   S.special = !S.bossLvl && (n2 >= CONFIG.waves.specialFrom && n2 % CONFIG.waves.specialEvery === 0) ? "wild" : null;
   S.toSpawn = window.PORTAO && PORTAO.semHorda(n2) ? 0 : Math.round(zCount(n2) * (S.bossLvl ? CONFIG.boss.waveFrac : 1));
   if (!S.toSpawn) S.bossT = 0.5;
@@ -13507,6 +13507,7 @@ function updateRounds(dt) {
     return;
   }
   if (S.buyPhase.active) {
+    if (window.PRECHEFE && PRECHEFE.on) return;
     if (!(window.ARM && ARM.segura && ARM.segura()) && !(window.HIST && HIST.segura()) && !(window.MOTIVO && MOTIVO.segura())) S.buyPhase.t += dt;
     if (S.buyPhase.t >= S.buyPhase.duration) skipPause(1);
     return;
@@ -13521,6 +13522,7 @@ function updateRounds(dt) {
   const n2 = S.round, maxA = maxAliveNow();
   // chefe só entra com a rua limpa: primeiro a horda inteira cai, vem o silêncio, e a luta é só com ele
   if (S.bossLvl && !S.bossSpawned && S.spawned >= S.toSpawn && alive === 0 && S.player && (!S.player.dead || ONL.anyUp())) {
+    if (window.PRECHEFE && PRECHEFE.segura(dt)) return;
     S.bossT -= dt;
     if (S.bossT <= 0) {
       spawnBoss();
@@ -13554,7 +13556,7 @@ function updateRounds(dt) {
       S.spawned++;
       S.spawnT = Math.max(CONFIG.waves.spawnGap.min, CONFIG.waves.spawnGap.base - n2 * CONFIG.waves.spawnGap.perWave) * tierOf(n2).gap * rnd(0.7, 1.2) / COOP.mul("gap");
     }
-  } else if (alive === 0 && (!S.bossLvl || S.bossSpawned)) {
+  } else if (alive === 0 && (!S.bossLvl || S.bossSpawned) && !(window.VILOES && VILOES.vem && VILOES.vem())) {
     if (S.special) dropPow(S.player.x, S.player.y - 30, "max");
     roundCleared();
   }
@@ -13677,6 +13679,7 @@ function exitShop() {
   equipLastBought();
   FXP.som("k_fecha", S.player.x, 0.8, { rev: 0 });
   UI.shopExit();
+  if (window.PRECHEFE && PRECHEFE.on) PRECHEFE.fim();
 }
 /** a horda está esperando uma missão ou a chegada até quem chamou no rádio: aí não existe ADIANTAR */
 function pausaPresa() {
@@ -13685,6 +13688,7 @@ function pausaPresa() {
 /** começa a próxima onda. relogio = 1: foi o tempo que acabou. Com missão esperando ninguém passa; quem solta a horda é o começo dela (HIST.libera) */
 function skipPause(relogio) {
   if (!S.buyPhase.active || S.wait) return;
+  if (window.PRECHEFE && PRECHEFE.on) { if (relogio !== 1) PRECHEFE.adianta(); return; }
   const livre = window.HIST && HIST.libera;
   if (!livre && pausaPresa()) { if (relogio !== 1) HIST.avisa(); return; }
   if (!ONL.skipOk()) return;
@@ -23516,7 +23520,7 @@ const UI = {
     const pb = S.buyPhase.active && !S.shopOpen && !S.wait && !UI.shutterBusy, left = Math.max(0, Math.ceil(S.buyPhase.duration - S.buyPhase.t)), pk = pb + ":" + left + pausaPresa();
     if (L.pb !== pk) {
       $("pauseBar").classList.toggle("hidden", !pb);
-      $("bSkip").innerHTML = `ADIANTAR \u25B6 <b>${mmss(left)}</b>`;
+      $("bSkip").innerHTML = window.PRECHEFE && PRECHEFE.on ? "ENFRENTAR O CHEFE \u25B6" : `ADIANTAR \u25B6 <b>${mmss(left)}</b>`;
       L.pb = pk;
     }
     UI.compass(pb && !!S.stall && (S.round >= CONFIG.shop.firstWave || !(window.LOJISTAS && LOJISTAS.on())));
@@ -23731,7 +23735,7 @@ const UI = {
       t.textContent = mmss(left);
       t.classList.toggle("mid", left <= 10 && left > 5);
       t.classList.toggle("low", left <= 5);
-      $("shGo").innerHTML = pausaPresa() ? "A HORDA ESPERA A MISSÃO" : `ADIANTAR ONDA \u25B6 ${mmss(left)}`;
+      $("shGo").innerHTML = window.PRECHEFE && PRECHEFE.on ? "ENFRENTAR O CHEFE \u25B6" : pausaPresa() ? "A HORDA ESPERA A MISSÃO" : `ADIANTAR ONDA \u25B6 ${mmss(left)}`;
       UI.last.tl = left;
     }
     const it = UI.shopSel, gun = it && it.t === "gun" ? it.id : curW().id, arm = p.armor > 0 || it && it.id === "colete";
@@ -43389,7 +43393,15 @@ var MIS = (() => {
     } catch (e) {}
   }
   /** posição do bonde enquanto ele passa (da esquerda para a direita do cômodo) */
-  const bondeX = () => { const a = x.d.arma, r = sala(a.salas[0]); return r.x0 - 90 + (r.x1 - r.x0 + 180) * (1 - x.tr / a.dur); };
+  const BONDE_M = 107, BONDE_P = 311, suaveB = (u) => u * u * (3 - 2 * u), limB = (u) => Math.max(0, Math.min(1, u));
+  /** x do centro em px do jogo, v = sentido, z = 1 no meio da rua e 0 encostado no ponto, freia = força da freada */
+  const bonde = (r, x, a) => {
+    const e0 = r.x0 + BONDE_M, e1 = r.x1 - BONDE_M, po = r.x0 + BONDE_P;
+    if (x && x.tr > 0) { const f = 1 - x.tr / a.dur; if (f < .2) { const u = suaveB(f / .2); return { x: po + (e0 - po) * u, v: -1, z: u, freia: 0 }; } const u = (f - .2) / .8; return { x: e0 + (e1 - e0) * suaveB(u), v: 1, z: 1, freia: limB((u - .72) / .2) }; }
+    if (x && x.cd > 0) { const u = suaveB(limB((a.cd - x.cd - a.dur - 1.5) / 9)); return { x: e1 + (po - e1) * u, v: u > 0 && u < 1 ? -1 : 0, z: 1 - limB((u - .8) / .2), freia: 0 }; }
+    return { x: po, v: 0, z: 0, freia: 0 };
+  };
+  const bondeX = () => { const a = x.d.arma; return bonde(sala(a.salas[0]), x, a).x; };
   function zumbis(dt) {
     const a = x.d.arma, on = a && x.tr > 0, bx = on && a.tipo === "bonde" ? bondeX() : 0;
     for (const z of S.zs) {
@@ -43398,7 +43410,7 @@ var MIS = (() => {
       if (!on || z.tec || !naSala(z, a.salas)) continue;
       const p = lugar(a.p), dir = Math.sign(z.x - p.x) || 1;
       if (a.tipo === "bonde") {
-        if (Math.abs(z.x - bx) < 60 && z.y > G0 - 70 && z.bonde !== x.cdN) { z.bonde = x.cdN; hurtZ(z, Math.max(z.maxHp * 0.85, 60), false, "nuke", 1); if (z.state !== "dead") kickKnock(z, 1); }
+        if (Math.abs(z.x - bx) < 84 && z.y > G0 - 70 && z.bonde !== x.cdN) { z.bonde = x.cdN; hurtZ(z, Math.max(z.maxHp * 0.85, 60), false, "nuke", 1); if (z.state !== "dead") kickKnock(z, 1); }
       } else if (a.tipo === "empurra") { z.hurtT = Math.max(z.hurtT || 0, 0.12); z.kbv = dir * 150; if (z.anim !== "Hurt") { z.anim = "Hurt"; z.at = 0; } }
       else { z.hurtT = Math.max(z.hurtT || 0, 0.12); z.kbv = 0; if (z.anim !== "Hurt") { z.anim = "Hurt"; z.at = 0; } }
     }
@@ -43575,7 +43587,7 @@ var MIS = (() => {
     x.its = (Array.isArray(s[3]) ? s[3] : []).slice(0, 9).map((o, i) => { const v = x.its[i]; if (v && o[4] && !v.ok) try { SFX.buy(); } catch (e) {} return { k: String(o[0]), x: n(o[1]), y: n(o[2]), c: n(o[3]), ok: o[4] ? 1 : 0 }; });
     if (n(s[4]) < x.hp && x.k === k0) x.hitT = 0.15;
     x.hp = n(s[4]); x.hpM = n(s[5]); x.pr = n(s[6]);
-    if (s[7] && !(x.tr > 0) && x.d.arma) { x.tr = x.d.arma.dur; som(x.d.arma); }
+    if (s[7] && !(x.tr > 0) && x.d.arma) { x.tr = x.d.arma.dur; x.cd = x.d.arma.cd; som(x.d.arma); }
     if (!s[7]) x.tr = 0;
     x.cd = s[8] ? Math.max(x.cd, 0.5) : 0;
     x.cx = n(s[9]); h.tecN = n(s[10]); if (!h.tecN) h.tec = null;
@@ -43621,7 +43633,7 @@ var MIS = (() => {
 
 
   return {
-    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar, perto, prompt, info, usa, usaRem, estado, aplica, objetivo, passo, abre,
+    cria, pausa, ronda, segura, alvo, hit, morte, chefe, update, frente, usar, bonde, perto, prompt, info, usa, usaRem, estado, aplica, objetivo, passo, abre,
     cena, fecha: () => HQ.fecha(), get cenaOn() { return HQ.on; }, get x() { return x; }, mare: () => x ? mare() : 0,
     solta: () => { x = null; },
     /** "obs", "cap", null (sem chefe) ou undefined (o de sempre) */
@@ -43798,15 +43810,15 @@ window.NATAL = (() => {
   return { sync, aberto, abre, fecha, naLoja, GORRO, get info() { return info; } };
 })();
 </script>
-<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.52-47fa88b"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.52-47fa88b"></script><script src="noir/pacote.js?v=30.52-47fa88b"></script><script src="noir/motor.js?v=30.52-47fa88b"></script><script src="noir/boneco.js?v=30.52-47fa88b"></script><script src="noir/armas.js?v=30.52-47fa88b"></script><script src="noir/molejo.js?v=30.52-47fa88b"></script><script src="noir/duas-miras.js?v=30.52-47fa88b"></script><script src="noir/poses.js?v=30.52-47fa88b"></script><script src="noir/roupas.js?v=30.52-47fa88b"></script><script src="noir/combate.js?v=30.52-47fa88b"></script><script src="noir/mecanicas.js?v=30.52-47fa88b"></script><script src="noir/espelhos.js?v=30.52-47fa88b"></script><script src="noir/fases.js?v=30.52-47fa88b"></script><script src="noir/historia.js?v=30.52-47fa88b"></script><script src="noir/ponte.js?v=30.52-47fa88b"></script>
-<script src="noir/criador-pecas.js?v=30.52-47fa88b"></script>
-<script src="noir/criador-texto.js?v=30.52-47fa88b"></script>
-<script src="noir/criador.js?v=30.52-47fa88b"></script>
-<script src="noir/criador-copia.js?v=30.52-47fa88b"></script><script src="noir/casas.js?v=30.52-47fa88b"></script><script src="noir/ajuda.js?v=30.52-47fa88b"></script><script src="noir/pinturas.js?v=30.52-47fa88b"></script><script src="noir/hud.js?v=30.52-47fa88b"></script><script src="noir/roteiro.js?v=30.52-47fa88b"></script><script src="noir/particulas.js?v=30.52-47fa88b"></script>
-<script src="noir/papel.js?v=30.52-47fa88b"></script><script src="noir/eu-cena.js?v=30.52-47fa88b"></script><script src="noir/cinema.js?v=30.52-47fa88b"></script><script src="noir/cabelo.js?v=30.52-47fa88b"></script><script src="noir/duda.js?v=30.52-47fa88b"></script><script src="noir/etapas.js?v=30.52-47fa88b"></script><script src="noir/portao.js?v=30.52-47fa88b"></script>
-<script src="noir/palco.js?v=30.52-47fa88b"></script><script src="noir/momentos.js?v=30.52-47fa88b"></script><script src="noir/viagem.js?v=30.52-47fa88b"></script><script src="noir/final.js?v=30.52-47fa88b"></script><script src="noir/controle.js?v=30.52-47fa88b"></script><script src="noir/telas.js?v=30.52-47fa88b"></script><script src="noir/ator.js?v=30.52-47fa88b"></script><script src="noir/quebra.js?v=30.52-47fa88b"></script><script src="noir/parkour.js?v=30.52-47fa88b"></script><script src="noir/furtivo.js?v=30.52-47fa88b"></script><script src="noir/armadura.js?v=30.52-47fa88b"></script><script src="noir/blocos.js?v=30.52-47fa88b"></script><script src="noir/blocos-sp.js?v=30.52-47fa88b"></script><script src="noir/blocos-arte.js?v=30.52-47fa88b"></script><script src="noir/blocos-neon.js?v=30.52-47fa88b"></script><script src="noir/blocos-chefe.js?v=30.52-47fa88b"></script><script src="noir/blocos-meio.js?v=30.52-47fa88b"></script><script src="noir/rede.js?v=30.52-47fa88b"></script><script src="noir/golpes.js?v=30.52-47fa88b"></script><script src="noir/mecha.js?v=30.52-47fa88b"></script><script src="noir/luta.js?v=30.52-47fa88b"></script><script src="noir/estilos.js?v=30.52-47fa88b"></script><script src="noir/missoes.js?v=30.52-47fa88b"></script>
-<script src="noir/roupas-novas.js?v=30.52-47fa88b"></script><script src="noir/balanco.js?v=30.52-47fa88b"></script><script src="noir/pecas-estudio.js?v=30.52-47fa88b"></script><script src="noir/atelie.js?v=30.52-47fa88b"></script><script src="noir/provador.js?v=30.52-47fa88b"></script><script src="noir/aderecos.js?v=30.52-47fa88b"></script><script src="noir/guarda-roupa.js?v=30.52-47fa88b"></script><script src="noir/conta.js?v=30.52-47fa88b"></script><script src="noir/menu.js?v=30.52-47fa88b"></script><script src="noir/menusom.js?v=30.52-47fa88b"></script><script src="noir/manequim.js?v=30.52-47fa88b"></script><link rel="stylesheet" href="noir/menus.css?v=30.52-47fa88b"><script src="noir/menus.js?v=30.52-47fa88b"></script><script src="noir/acessorios.js?v=30.52-47fa88b"></script><script src="noir/porte.js?v=30.52-47fa88b"></script><script src="noir/estudio-roupa.js?v=30.52-47fa88b"></script>
-<script src="noir/rinha-golpes.js?v=30.52-47fa88b"></script><script src="noir/rinha-jogo.js?v=30.52-47fa88b"></script><script src="noir/rinha-poder.js?v=30.52-47fa88b"></script><script src="noir/rinha.js?v=30.52-47fa88b"></script><script src="noir/lente.js?v=30.52-47fa88b"></script><script src="noir/adrenalina.js?v=30.52-47fa88b"></script><script src="noir/arena.js?v=30.52-47fa88b"></script><script src="noir/gotica.js?v=30.52-47fa88b" defer></script><script src="noir/paredevan.js?v=30.52-47fa88b" defer></script><script src="noir/motivos.js?v=30.52-47fa88b"></script><script defer src="noir/pergaminho.js?v=30.52-47fa88b"></script><script defer src="noir/toque.js?v=30.52-47fa88b"></script><script defer src="noir/rua.js?v=30.52-47fa88b"></script><script defer src="noir/camarim.js?v=30.52-47fa88b"></script>
-<script defer src="noir/leve.js?v=30.52-47fa88b"></script><script defer src="noir/radio.js?v=30.52-47fa88b"></script><script defer src="noir/clima.js?v=30.52-47fa88b"></script><script defer src="noir/caixa.js?v=30.52-47fa88b"></script><script defer src="noir/saida.js?v=30.52-47fa88b"></script><script defer src="noir/tombo.js?v=30.52-47fa88b"></script><script defer src="noir/fisica.js?v=30.52-47fa88b"></script><script defer src="noir/natureza.js?v=30.52-47fa88b"></script><script defer src="noir/efeitos.js?v=30.52-47fa88b"></script><script defer src="noir/offline-lista.js?v=15c9a1ed"></script><script defer src="noir/offline.js?v=30.52-47fa88b"></script><script src="noir/corpos.js?v=30.52-47fa88b"></script><script src="noir/figura.js?v=30.52-47fa88b"></script><script src="noir/feridas.js?v=30.52-47fa88b"></script><script src="noir/agente.js?v=30.52-47fa88b"></script><script src="noir/lojistas.js?v=30.52-47fa88b"></script><script src="noir/viloes.js?v=30.52-47fa88b"></script><script src="noir/herdados.js?v=30.52-47fa88b"></script><script src="noir/guia.js?v=30.52-47fa88b"></script><script src="noir/ademir.js?v=30.52-47fa88b"></script><script src="noir/entradas.js?v=30.52-47fa88b"></script><script src="noir/duvida.js?v=30.52-47fa88b"></script><script src="noir/humano.js?v=30.52-47fa88b"></script><script src="noir/respeito.js?v=30.52-47fa88b"></script><script src="noir/dano.js?v=30.52-47fa88b"></script><script src="noir/socorro.js?v=30.52-47fa88b"></script><script src="noir/checkpoint.js?v=30.52-47fa88b"></script><script src="noir/continua.js?v=30.52-47fa88b"></script><script src="noir/golpesom.js?v=30.52-47fa88b"></script><script src="noir/despedidas.js?v=30.52-47fa88b"></script>
+<canvas id="tela" style="display:none"></canvas><script src="noir/versao.js?v=30.52-09d4cfa"></script><script>window.NOIR_BASE="noir/pecas/"</script><script src="noir/pacote-lista.js?v=30.52-09d4cfa"></script><script src="noir/pacote.js?v=30.52-09d4cfa"></script><script src="noir/motor.js?v=30.52-09d4cfa"></script><script src="noir/boneco.js?v=30.52-09d4cfa"></script><script src="noir/armas.js?v=30.52-09d4cfa"></script><script src="noir/molejo.js?v=30.52-09d4cfa"></script><script src="noir/duas-miras.js?v=30.52-09d4cfa"></script><script src="noir/poses.js?v=30.52-09d4cfa"></script><script src="noir/roupas.js?v=30.52-09d4cfa"></script><script src="noir/combate.js?v=30.52-09d4cfa"></script><script src="noir/mecanicas.js?v=30.52-09d4cfa"></script><script src="noir/espelhos.js?v=30.52-09d4cfa"></script><script src="noir/fases.js?v=30.52-09d4cfa"></script><script src="noir/historia.js?v=30.52-09d4cfa"></script><script src="noir/ponte.js?v=30.52-09d4cfa"></script>
+<script src="noir/criador-pecas.js?v=30.52-09d4cfa"></script>
+<script src="noir/criador-texto.js?v=30.52-09d4cfa"></script>
+<script src="noir/criador.js?v=30.52-09d4cfa"></script>
+<script src="noir/criador-copia.js?v=30.52-09d4cfa"></script><script src="noir/casas.js?v=30.52-09d4cfa"></script><script src="noir/ajuda.js?v=30.52-09d4cfa"></script><script src="noir/pinturas.js?v=30.52-09d4cfa"></script><script src="noir/hud.js?v=30.52-09d4cfa"></script><script src="noir/roteiro.js?v=30.52-09d4cfa"></script><script src="noir/particulas.js?v=30.52-09d4cfa"></script>
+<script src="noir/papel.js?v=30.52-09d4cfa"></script><script src="noir/eu-cena.js?v=30.52-09d4cfa"></script><script src="noir/cinema.js?v=30.52-09d4cfa"></script><script src="noir/cabelo.js?v=30.52-09d4cfa"></script><script src="noir/duda.js?v=30.52-09d4cfa"></script><script src="noir/etapas.js?v=30.52-09d4cfa"></script><script src="noir/portao.js?v=30.52-09d4cfa"></script>
+<script src="noir/palco.js?v=30.52-09d4cfa"></script><script src="noir/momentos.js?v=30.52-09d4cfa"></script><script src="noir/puzzle.js?v=30.52-09d4cfa"></script><script src="noir/viagem.js?v=30.52-09d4cfa"></script><script src="noir/final.js?v=30.52-09d4cfa"></script><script src="noir/controle.js?v=30.52-09d4cfa"></script><script src="noir/telas.js?v=30.52-09d4cfa"></script><script src="noir/ator.js?v=30.52-09d4cfa"></script><script src="noir/quebra.js?v=30.52-09d4cfa"></script><script src="noir/parkour.js?v=30.52-09d4cfa"></script><script src="noir/furtivo.js?v=30.52-09d4cfa"></script><script src="noir/armadura.js?v=30.52-09d4cfa"></script><script src="noir/blocos.js?v=30.52-09d4cfa"></script><script src="noir/blocos-sp.js?v=30.52-09d4cfa"></script><script src="noir/blocos-arte.js?v=30.52-09d4cfa"></script><script src="noir/blocos-neon.js?v=30.52-09d4cfa"></script><script src="noir/blocos-chefe.js?v=30.52-09d4cfa"></script><script src="noir/blocos-meio.js?v=30.52-09d4cfa"></script><script src="noir/rede.js?v=30.52-09d4cfa"></script><script src="noir/golpes.js?v=30.52-09d4cfa"></script><script src="noir/mecha.js?v=30.52-09d4cfa"></script><script src="noir/luta.js?v=30.52-09d4cfa"></script><script src="noir/estilos.js?v=30.52-09d4cfa"></script><script src="noir/missoes.js?v=30.52-09d4cfa"></script>
+<script src="noir/roupas-novas.js?v=30.52-09d4cfa"></script><script src="noir/balanco.js?v=30.52-09d4cfa"></script><script src="noir/pecas-estudio.js?v=30.52-09d4cfa"></script><script src="noir/atelie.js?v=30.52-09d4cfa"></script><script src="noir/provador.js?v=30.52-09d4cfa"></script><script src="noir/aderecos.js?v=30.52-09d4cfa"></script><script src="noir/guarda-roupa.js?v=30.52-09d4cfa"></script><script src="noir/conta.js?v=30.52-09d4cfa"></script><script src="noir/menu.js?v=30.52-09d4cfa"></script><script src="noir/menusom.js?v=30.52-09d4cfa"></script><script src="noir/manequim.js?v=30.52-09d4cfa"></script><link rel="stylesheet" href="noir/menus.css?v=30.52-09d4cfa"><script src="noir/menus.js?v=30.52-09d4cfa"></script><script src="noir/acessorios.js?v=30.52-09d4cfa"></script><script src="noir/porte.js?v=30.52-09d4cfa"></script><script src="noir/estudio-roupa.js?v=30.52-09d4cfa"></script>
+<script src="noir/rinha-golpes.js?v=30.52-09d4cfa"></script><script src="noir/rinha-jogo.js?v=30.52-09d4cfa"></script><script src="noir/rinha-poder.js?v=30.52-09d4cfa"></script><script src="noir/rinha.js?v=30.52-09d4cfa"></script><script src="noir/lente.js?v=30.52-09d4cfa"></script><script src="noir/adrenalina.js?v=30.52-09d4cfa"></script><script src="noir/prechefe.js?v=30.52-09d4cfa"></script><script src="noir/arena.js?v=30.52-09d4cfa"></script><script src="noir/gotica.js?v=30.52-09d4cfa" defer></script><script src="noir/paredevan.js?v=30.52-09d4cfa" defer></script><script src="noir/motivos.js?v=30.52-09d4cfa"></script><script defer src="noir/pergaminho.js?v=30.52-09d4cfa"></script><script defer src="noir/toque.js?v=30.52-09d4cfa"></script><script defer src="noir/rua.js?v=30.52-09d4cfa"></script><script defer src="noir/camarim.js?v=30.52-09d4cfa"></script>
+<script defer src="noir/leve.js?v=30.52-09d4cfa"></script><script defer src="noir/radio.js?v=30.52-09d4cfa"></script><script defer src="noir/clima.js?v=30.52-09d4cfa"></script><script defer src="noir/caixa.js?v=30.52-09d4cfa"></script><script defer src="noir/saida.js?v=30.52-09d4cfa"></script><script defer src="noir/tombo.js?v=30.52-09d4cfa"></script><script defer src="noir/fisica.js?v=30.52-09d4cfa"></script><script defer src="noir/natureza.js?v=30.52-09d4cfa"></script><script defer src="noir/efeitos.js?v=30.52-09d4cfa"></script><script defer src="noir/offline-lista.js?v=1cc80501"></script><script defer src="noir/offline.js?v=30.52-09d4cfa"></script><script src="noir/corpos.js?v=30.52-09d4cfa"></script><script src="noir/figura.js?v=30.52-09d4cfa"></script><script src="noir/feridas.js?v=30.52-09d4cfa"></script><script src="noir/agente.js?v=30.52-09d4cfa"></script><script src="noir/lojistas.js?v=30.52-09d4cfa"></script><script src="noir/viloes.js?v=30.52-09d4cfa"></script><script src="noir/herdados.js?v=30.52-09d4cfa"></script><script src="noir/guia.js?v=30.52-09d4cfa"></script><script src="noir/ademir.js?v=30.52-09d4cfa"></script><script src="noir/entradas.js?v=30.52-09d4cfa"></script><script src="noir/duvida.js?v=30.52-09d4cfa"></script><script src="noir/humano.js?v=30.52-09d4cfa"></script><script src="noir/respeito.js?v=30.52-09d4cfa"></script><script src="noir/dano.js?v=30.52-09d4cfa"></script><script src="noir/socorro.js?v=30.52-09d4cfa"></script><script src="noir/checkpoint.js?v=30.52-09d4cfa"></script><script src="noir/continua.js?v=30.52-09d4cfa"></script><script src="noir/golpesom.js?v=30.52-09d4cfa"></script><script src="noir/despedidas.js?v=30.52-09d4cfa"></script>
 </body>
 </html>

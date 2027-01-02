@@ -27,7 +27,7 @@ window.VILOES = (() => {
   }
   /** antenas do Rei Momo: uma por trecho do mapa e uma em cada andar de cima. Nenhuma nasce na frente de quem joga */
   function antenas(m) {
-    const [a, b] = m.inner, L = b - a, r = m.rooms || [], pts = r.length > 2 ? r.map((q) => [(q.x0 + q.x1) / 2 + (q.i % 2 ? 90 : -90), 322]) : [.07, .24, .42, .6, .78, .94].map((u) => [a + L * u, 322]);
+    const [a, b] = m.inner, L = b - a, r = m.rooms || [], AR_ = HIST.camp() && m.id === "lapa" && r[2], pts = AR_ ? [.1, .36, .64, .9].map((u) => [AR_.x0 + (AR_.x1 - AR_.x0) * u, 322]) : r.length > 2 ? r.map((q) => [(q.x0 + q.x1) / 2 + (q.i % 2 ? 90 : -90), 322]) : [.07, .24, .42, .6, .78, .94].map((u) => [a + L * u, 322]);
     for (const p of m.plats) if (p.andar && !p.st) pts.push([(p.x1 + p.x2) / 2, p.y]);
     for (let [x, y] of pts) {
       const cheio = [].concat(m.buys || [], m.perks || [], m.perksFull || [], m.stallSpots || [], m.box ? [m.box] : [], m.mesa ? [m.mesa] : [], (m.doors || []).map((d) => ({ x: d.x, y: d.y }))).filter((o) => o && Math.abs(o.y - y) < 50), pl = m.plats.find((p) => p.andar && !p.st && p.y === y), livre = (v) => (!pl || v > pl.x1 + 16 && v < pl.x2 - 16) && !cheio.some((o) => Math.abs(o.x - v) < 62); for (let k = 0; k < 40; k++) { const v = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 14; if (livre(v)) { x = v; break; } }
@@ -43,14 +43,15 @@ window.VILOES = (() => {
     CINE.chefe(z, d.nome, d.sub, HIST.camp() ? d.falas : null);
   }
   /** no começo do update: decide a entrada e a saída. Nunca para o mundo por conta própria */
+  const vem = () => { const d = window.ROTEIRO && ROTEIRO.lapa && ROTEIRO.lapa.vilao; return !!(d && M().id === "lapa" && window.HIST && HIST.camp() && S.round === d.onda && !passo.feito && !V); };
   function passo(dt) { CHEFEON.passo(dt); if (window.DESPEDIDA) { DESPEDIDA.vigia(); if (DESPEDIDA.c) return; } if (window.DUVIDA) DUVIDA.passo(dt); if (window.HUMANO) HUMANO.passo(dt); if (window.RESPEITO) RESPEITO.passo(dt); if (window.GOLPES) GOLPES.passo(dt); if (window.ESTILO) ESTILO.passo(dt); if (window.LENTE) LENTE.passo(dt); if (window.ARENA) ARENA.passo(dt); if (window.MOTIVO) MOTIVO.passo(dt); if (window.MISSOES) MISSOES.passo(dt); if (window.AGENTE) AGENTE.passo(dt); if (window.MECHA) MECHA.passo(dt); if (window.GSOM) GSOM.passo(dt); if (window.LOJISTAS) LOJISTAS.passo(dt); if (window.FERIDAS) FERIDAS.passo(dt);
     if (CHEFEON.guest()) { if (V && CHEFEON.roda() && !CINE.on) { V.t += dt; if (V.id === "lava") pneus(dt); if (V.id === "adega") ADEMIR.discos(dt); } return; }
     if (!CHEFEON.roda() || !window.HIST || window.ETAPA && ETAPA.on || !HIST.camp() && !V) return; const m = M(), d = window.ROTEIRO && ROTEIRO[m.id] && ROTEIRO[m.id].vilao, k = S.runId + m.id; if (id !== k) { id = k; V = null; passo.feito = 0; } if (!d || CINE.on) return;
-    if (!V) { if (m.id === "lapa" && HIST.camp() && S.round === d.onda && !passo.feito && !S.buyPhase.active && !S.player.dead && S.spawned > 3) { passo.feito = 1; comeca(d, m); } return; }
+    if (!V) { /* só depois da horda inteira e da última parada */ if (vem() && !S.buyPhase.active && !S.player.dead && S.round === d.onda && S.spawned >= S.toSpawn && !S.zs.some((q) => q.state !== "dead") && !(window.PRECHEFE && PRECHEFE.segura(dt))) { passo.feito = 1; comeca(d, m); } return; }
     const z = V.z; V.t += dt; if (V.caiu) { if (V.caiu > 0 && (V.caiu -= dt) <= 0) { V.caiu = -1; } V.mare = Math.max(0, V.mare - dt * .5); return; }
     if (z.state === "dead" || !S.zs.includes(z)) { V.caiu = 1.3; V.agarra = 0; V.pn = []; if (z.premio) { z.premio = 0; try { bossDefeated(z); } catch (e) { console.error("chefe", e); } } for (const b of V.bat) if (b.state !== "dead") hurtZ(b, 1e9, false, "boom", 1); return; }
     if (V.id === "lava") pneus(dt); if (V.id === "copa") { V.mt += dt; const alta = V.mt % 17 < 8.5; if (alta !== V.alta) { V.alta = alta; CINE.som.toca(alta ? "assobio2" : "arrasta"); if (!V.disse && alta) { V.disse = 1; diz("DUDA", "Na água ele é forte! Espera a maré baixar!"); } } V.mare = cl(V.mare + (alta ? dt * .7 : -dt * .7), 0, 1); }
-    if (V.id === "lapa") { const n = V.bat.filter((b) => b.state !== "dead").length; if (n !== V.n) { const antes = V.n; V.n = n; if (antes && n < antes) CINE.som.grava("antena", .95); if (!antes) diz("JUNINHO", "Bala não segura ele! Tem antena espalhada pela Lapa inteira! Derruba todas!"); else if (n) diz(n % 2 ? "JUNINHO" : "LUANA", n === 1 ? "Só falta uma!" : n === V.nt - 1 ? "Uma caiu! A armadura dele travou!" : "Faltam " + n + "!"); else diz("JUNINHO", "Acabou o sinal! A armadura travou! Agora!"); if (antes && z.ex) { z.ex.falha = 1; S.cam.shake = 8; GOLPES.toca("batida"); } } }
+    if (V.id === "lapa") { const n = V.bat.filter((b) => b.state !== "dead").length; if (n !== V.n) { const antes = V.n; V.n = n; if (antes && n < antes) CINE.som.grava("antena", .95); if (!antes) diz("JUNINHO", "Bala não segura ele! Tem antena em volta dele! Derruba todas!"); else if (n) diz(n % 2 ? "JUNINHO" : "LUANA", n === 1 ? "Só falta uma!" : n === V.nt - 1 ? "Uma caiu! A armadura dele travou!" : "Faltam " + n + "!"); else diz("JUNINHO", "Acabou o sinal! A armadura travou! Agora!"); if (antes && z.ex) { z.ex.falha = 1; S.cam.shake = 8; GOLPES.toca("batida"); } } }
   }
   // ---------- Moacir Desmanche: pneu em chamas rolando. Chute devolve; cada pneu devolvido arranca uma placa ----------
   function pneus(dt) {
@@ -145,5 +146,5 @@ window.VILOES = (() => {
     if (V.id === "quadra" && V.lendo > 0 && V.z.state !== "dead") LZ.push({ x: V.z.x * K, y: 84, z: 30, r: 130, c: [1, .25, .15], i: 2 + Math.sin(tempo * 14) });
     if (V.mare > .02) { const y = V.mare * 11, w = 1500; PL.push({ tex: tex.t_cimento, o: [c - w / 2, y, -86], u: [w, 0, 0], w: [0, 0, 506], n: [Math.sin(tempo * 1.3) * .05, 1, 0], uv: [c / 900 + tempo * .012, 0, c / 900 + tempo * .012 + 1.6, .6], cheio: 1, cor: [.16, .27, .33, 0], rug: .08 }); for (let i = 0; i < 14; i++) { const x = c - w / 2 + (i * 113 + tempo * 26 * (i % 2 ? 1 : -1) + 9e3) % w; PL.push({ tex: tex.t_cimento, o: [x, y + .3, -60 + i * 53 % 230], u: [16 + i * 7 % 18, 0, 0], w: [0, 0, 1.6], n: [0, 1, 0], uv: [0, 0, .05, .02], cheio: 1, cor: [.6, .72, .75, 0], rug: .4 }); } }
   }
-  return { pneu, antena, passo, z, dano, desenha, salto, tipo, nome, chama, get V() { return V; }, /** convidado: o chefe vem pronto do anfitrião (rede.js) */ set V(v) { V = v; } };
+  return { vem, pneu, antena, passo, z, dano, desenha, salto, tipo, nome, chama, get V() { return V; }, /** convidado: o chefe vem pronto do anfitrião (rede.js) */ set V(v) { V = v; } };
 })();

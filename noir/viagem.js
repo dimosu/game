@@ -177,9 +177,9 @@
       const noAr_ = v.ar > .06 || EV.some((e) => (e.t === "precipicio" && e.voou || e.t === "quebra" && e.foi) && !e.ok); alca.no = noAr_ ? .42 : Math.max(0, alca.no - dt); const quer = lugar === "porta" && (noAr_ || alca.no > 0) ? 1 : 0;
       alca.k = cl(alca.k + (quer ? 7 : -2.6) * dt, 0, 1); if (dt > 0) { const ac = (v.vy - alca.vy0) / dt; alca.vy0 = v.vy; alca.g = mix(alca.g, cl(1 + ac / GR, -.5, 3.4), 1 - Math.exp(-dt * 20)); }
       if (alca.k <= 0) { alca.a.fill(0); alca.va.fill(0); p.alca = null; return; }
-      const dx = -(.34 + cl(v.v / 1500, 0, .4)), dy = -alca.g + (noAr_ ? cl(-v.vy / 520, -.25, .75) : 0), alvo = cl(Math.atan2(-dx, -dy) * 57.3, 8, 84), Q = [alvo * .72, alvo * 1.02, alvo * 1.1 + 16, alvo * .8 - 8, alvo * .98 + 26], KM_ = [70, 44, 34, 52, 38], CM = [7.5, 4.6, 3.6, 5.2, 3.8];
+      const dx = -(.34 + cl(v.v / 1500, 0, .4)), dy = -alca.g + (noAr_ ? cl(-v.vy / 520, -.25, .75) : 0), alvo = cl(Math.atan2(-dx, -dy) * 57.3, 4, 30) /* dentro da van não tem vento para deitar o corpo: ele balança no vão da porta */, Q = [alvo * .72, alvo * 1.02, alvo * 1.1 + 16, alvo * .8 - 8, alvo * .98 + 26], KM_ = [70, 44, 34, 52, 38], CM = [7.5, 4.6, 3.6, 5.2, 3.8];
       for (let i = 0; i < 5; i++) { const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let s = 0; s < n; s++) { alca.va[i] += (KM_[i] * (Q[i] - alca.a[i]) - CM[i] * alca.va[i]) * h; alca.a[i] = cl(alca.a[i] + alca.va[i] * h, -16, 122); } }
-      const H = PV(ALCA[0], ALCA[1], v.z + 19); const ap = p.alca && p.alca.dx || 0; p.alca = { k: alca.k, a: alca.a, x: H[0], y: H[1], dx: ap, ap }; p.x += ap / K; p.zc += 9 * Math.min(1, alca.k * 2); /* o corpo sai pelo vão e balança por fora da lataria e da folha da porta */ p.face = 1; p.ges = null;
+      const H = PV(ALCA[0], ALCA[1], v.z + 19); const ap = p.alca && p.alca.dx || 0; p.alca = { k: alca.k, a: alca.a, x: H[0], y: H[1], dx: ap, ap }; p.x += ap / K; p.zc = v.z + 19 - 3.4 * Math.min(1, alca.k * 4); /* o corpo fica do lado de dentro: a lataria e a folha da porta passam na frente dele, e só o que está no vão aparece */ p.face = 1; p.ges = null;
     }
     function voo(e, x) {
       const t = v.ar / e.T; susto.k = cl(t / .08, 0, 1); susto.cara = t < .52 ? 2 : 3; susto.mao = 1; susto.sobe = 7 * Math.sin(cl(t / .95, 0, 1) * Math.PI) ** .7;
@@ -549,7 +549,7 @@
   E.fimVan = () => { if (!VS || !E.on || E.fase === "acabou") return false; E.fase = "acabou"; const km = VS.km, ab = S.stats && S.stats.kills || 0; window.setTimeout(() => { E.sai(); MISSOES.vanTela(km, ab); }, 0); return true; };
   E.dbgVS = () => VS;
   // =================================================================== O METRÔ
-  const METRO = (() => {
+  let sem_ = 0; const METRO = (() => {
     // só fica sem alicate quem saiu do posto sem ele ("0"). Sem registro nenhum (outro aparelho, etapa aberta direto), a pessoa não perde o Ralph por isso
     const temAli = () => sv("noirAlicate") !== "0";
     let tem, dito, prox, onda, dog, solto; const rt = () => T_("metro"), f = (k) => rt().falas[k], PECAS = [[0, 425, "PEGAR O FUSÍVEL", "BILHETERIA"], [1, 930, "PEGAR O CABO", "LIXEIRA"], [1, 2075, "PEGAR O RELÉ", "QUADRO DE FORÇA"]];
@@ -560,7 +560,7 @@
         const l = []; if (E.fase === "painel") l.push({ x: X(2, 675), nome: "OLHAR O PAINEL", top: "SALA DE COMANDO", usa: () => falaLivre(f("painel"), () => { E.fase = "pecas"; E.objetivo("O METRÔ", "Ache as três peças do painel"); horda(3); }) });
         if (E.fase === "pecas") PECAS.forEach(([s, u, n, top], i) => { if (!tem.includes(i)) l.push({ x: X(s, u), nome: n, top, usa: () => { tem.push(i); som("arma"); falaLivre(f("peca" + tem.length), () => { if (tem.length === 3) { E.fase = "conserta"; E.objetivo("O METRÔ", "Volte e conserte o painel"); } horda(4 + tem.length); }); } }); });
         if (!solto && !(dito.dog && !temAli()) && E.fase !== "painel") l.push({ x: X(0, 1160), nome: "VER A GRADE", top: "LATIDO", alto: 136, usa: () => { dito.dog = 1; if (temAli()) falaLivre(rt().ralph.comAlicate, () => { solto = 1; F_().solto = 1; sv("noirRalph", "1"); diz(rt().ralph.ajuda); }); else { sv("noirRalph", "0"); falaLivre(rt().ralph.semAlicate); } } });
-        if (E.fase === "conserta") l.push({ x: X(2, 675), nome: "CONSERTAR O PAINEL", top: "PAINEL", usa: () => { E.fase = "helena"; F_().vidro = 1; som("titulo"); CINE.trava(rt().vilao.falas, { x: X(2, 390), mh: 110, fim: () => { F_().luz = 1; som("motor"); falaLivre(f("conserto"), () => { E.fase = "horda"; onda = 0; E.objetivo("O METRÔ", "Segure a sala de comando"); horda(6, 140); }); } }); } });
+        if (E.fase === "conserta") l.push({ x: X(2, 675), nome: "CONSERTAR O PAINEL", top: "PAINEL", usa: () => PUZZLE.abre({ tipo: "reles", nivel: 2, quem: "DUDA", retrato: "ret_duda", titulo: "PAINEL DO METRÔ", sub: "Feche todos os relés", semente: sem_ = sem_ || 1 + (R() * 1e6 | 0), fim: () => { if (cena !== METRO || E.fase !== "conserta") return; E.fase = "helena"; F_().vidro = 1; som("titulo"); CINE.trava(rt().vilao.falas, { x: X(2, 390), mh: 110, fim: () => { F_().luz = 1; som("motor"); falaLivre(f("conserto"), () => { E.fase = "horda"; onda = 0; E.objetivo("O METRÔ", "Segure a sala de comando"); horda(6, 140); }); } }); } }) });
         if (E.fase === "comando") l.push({ x: X(2, 675), nome: "MANDAR O TREM ANDAR", top: "COMANDO", usa: () => falaLivre(f("comando"), () => { E.fase = "embarca"; prox = 1; E.objetivo("O METRÔ", "Corra para o último vagão"); }) });
         if (E.fase === "embarca") l.push({ x: X(1, 120 + 700 * .52 + 33), nome: "EMBARCAR", top: "ÚLTIMO VAGÃO", alto: 140, usa: () => { E.fase = "fala"; E.alvo = null; E.objetivo(); falaLivre(f("embarca").concat(solto ? rt().ralph.fica : []), () => { E.fase = "sai"; }); } }); return l;
       },
