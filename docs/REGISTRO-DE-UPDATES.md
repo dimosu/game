@@ -27,7 +27,7 @@
 
 ### v30.52 — 2027-01-02 — VESTIÁRIO: TRAJES ganhou um lugar só dele, separado do TRONCO
 - Quem: dono (thread "Criar área de trajes no vestiário")
-- Status: ABERTO (PR #NNN, branch claude/project-thread-ca8zmu), esperando ok do dono
+- Status: ABERTO (PR #185, branch claude/project-thread-ca8zmu), esperando ok do dono
 - O que mudou: 1) O VESTIÁRIO tem o lugar TRAJES, com uniformes, fantasias, armaduras e as skins de corpo inteiro (vilões e São Paulo). Eles saíram da lista do TRONCO. 2) "Nada" em TRAJES tira o traje e devolve a roupa de antes: tronco, camadas, chapéu, óculos e fone. Antes voltava sempre a jaqueta preta, sem chapéu nem óculos. 3) De traje, o TRONCO aparece como "Coberto"; escolher tronco, calça, tênis ou luva tira o traje. 4) O DADO sorteia traje só de vez em quando.
 - Preços e quem tem cada traje não mudam. Na LOJA eles continuam na aba PEITO.
 - Online: nada novo vai pela rede. O traje continua guardado em eq.chest e o outro jogador vê como antes (checagem nova em tools/qa/multi.js --so-sala).
