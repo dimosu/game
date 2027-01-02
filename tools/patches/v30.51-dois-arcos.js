@@ -3,7 +3,7 @@
 const fs = require('fs'), F = process.argv[2] || 'index.html'; let s = fs.readFileSync(F, 'utf8');
 const rep = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw Error(n + ' ocorrências: ' + a); s = s.replace(a, () => b); };
 rep("const QZ_VERSION='30.50';", "const QZ_VERSION='30.51';");
-rep('const QZ_NOTE="Corrigido: depois de sair de São Paulo pela pausa, o personagem caía sem parar nos outros mapas.";', 'const QZ_NOTE="Revisão da história: o bonde da Lapa, a van, o metrô e o final ficaram mais certos.";');
+rep('const QZ_NOTE="Corrigido: depois de sair de São Paulo pela pausa, o personagem caía sem parar nos outros mapas.";', 'const QZ_NOTE="Parada com loja antes de cada chefe, chefes no lugar deles, painel do metrô para resolver e São Paulo refeito (beta).";');
 // o bonde não atravessa mais as casas vizinhas: sai do ponto, recua até uma ponta da linha, varre a rua até a outra, freia e volta devagar
 rep(`  const bondeX = () => { const a = x.d.arma, r = sala(a.salas[0]); return r.x0 - 90 + (r.x1 - r.x0 + 180) * (1 - x.tr / a.dur); };`,
 `  const BONDE_M = 107, BONDE_P = 311, suaveB = (u) => u * u * (3 - 2 * u), limB = (u) => Math.max(0, Math.min(1, u));
@@ -29,5 +29,7 @@ rep("  UI.shopExit();\n}", "  UI.shopExit();\n  if (window.PRECHEFE && PRECHEFE.
 rep('$("bSkip").innerHTML = `ADIANTAR', '$("bSkip").innerHTML = window.PRECHEFE && PRECHEFE.on ? "ENFRENTAR O CHEFE \\u25B6" : `ADIANTAR');
 rep('$("shGo").innerHTML = pausaPresa()', '$("shGo").innerHTML = window.PRECHEFE && PRECHEFE.on ? "ENFRENTAR O CHEFE \\u25B6" : pausaPresa()');
 rep("  } else if (alive === 0 && (!S.bossLvl || S.bossSpawned)) {", "  } else if (alive === 0 && (!S.bossLvl || S.bossSpawned) && !(window.VILOES && VILOES.vem && VILOES.vem())) {");
+// convidado: o tempo de volta do bonde começa junto com a varrida, senão ele pulava da ponta para o ponto
+rep('{ x.tr = x.d.arma.dur; som(x.d.arma); }', '{ x.tr = x.d.arma.dur; x.cd = x.d.arma.cd; som(x.d.arma); }');
 // FIM
 fs.writeFileSync(F, s); console.log('v30.51 ok');

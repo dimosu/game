@@ -27,7 +27,7 @@
 
 ### v30.51 — 2027-01-01 — revisão dos dois arcos, primeira parte
 - Quem: amigo (Diego / dimosu)
-- Status: ABERTO (rascunho, branch `claude/revisao-dois-arcos` do fork dimosu). Não mesclar sem o ok do Diego
+- Status: NO AR (PR #NUM, 01/01, traz o PR #184 inteiro), publicado a pedido do dono, que leu o aviso de rascunho do PR antes de pedir
 - O que mudou no Rio:
   1. Lapa: o bonde não atravessa mais o boteco nem a casa de show. Ele sai do ponto, recua até uma ponta, varre a rua, freia no para-choque e volta devagar.
   2. Van: no salto, o Marcos se segura por dentro. A lataria passa na frente dele.
@@ -47,7 +47,9 @@
 - SQL: nenhum
 - Versão: QZ_VERSION 30.51, CACHE qz-v30.51
 - Conferido: node tools/qa/puzzle.js (2.000 painéis por caso, todos com solução), 14 fases de São Paulo abrindo, andando e fechando sem erro, painel do metrô até a horda, filmes em 16:9. Só o filme do maquinista foi visto também em 21:9.
-- Pendências / cuidados: nada testado em celular de verdade, controle ou online. As dicas dos puzzles são só texto, sem voz. A posição do bonde mudou também para quem joga junto: a conta é igual nos dois lados, mas não foi testada com duas pessoas. Chefes, fases mais longas e cenas novas de São Paulo ainda não entraram.
+- Ajustes na conferência: 1) sair da partida pelo menu na parada antes do chefe deixava a parada ligada, e na partida seguinte o relógio não andava e nenhuma onda vinha (noir/prechefe.js: a parada agora é da partida em que abriu). 2) Nessa parada a HUD dizia "ONDA 15, COMEÇA EM 32, ADIANTAR ONDA"; agora diz O CHEFE ESPERA VOCÊ e ENFRENTAR O CHEFE, no PC, no celular e no rádio (noir/hud.js, toque.js, radio.js). 3) Online, para o convidado o bonde pulava da ponta da rua para o ponto; agora volta devagar, como no anfitrião.
+- Conferido também: seis capítulos do Rio do começo ao fim por robô e a Lapa até a cena de segurar a mão; a parada e a arena dos oito chefes (tools/qa/prechefe.js, novo); sair de cada fase de São Paulo e jogar outro mapa (tools/qa/sai-sampa.js); tools/qa/multi.js --rapido --sem-chefes com dois jogadores (só as 5 falhas que já existem na main e o balanço da roupa, que falha às vezes). Prints em production/qa/evidence/dois-arcos-v30.51/
+- Pendências / cuidados: estado novo que pausa a partida precisa valer só para o S.runId em que abriu. Nada testado em celular de verdade nem com controle. O bonde do convidado foi conferido por simulação da rede, não com dois aparelhos. As dicas dos puzzles são só texto, sem voz. Chefes, fases mais longas e cenas novas de São Paulo ainda não entraram.
 
 ### v30.50 — 2026-12-30 — corrigido: depois de São Paulo, o personagem caía sem parar nos outros mapas
 - Quem: dono (thread "Publicar o novo update do Dimo"), que mandou o print
