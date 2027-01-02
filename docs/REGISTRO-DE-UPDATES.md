@@ -27,7 +27,7 @@
 
 ### v30.51 — 2027-01-01 — revisão dos dois arcos, primeira parte
 - Quem: amigo (Diego / dimosu)
-- Status: NO AR (PR #NUM, 01/01, traz o PR #184 inteiro), publicado a pedido do dono, que leu o aviso de rascunho do PR antes de pedir
+- Status: NO AR (PR #186, 01/01, traz o PR #184 inteiro), publicado a pedido do dono, que leu o aviso de rascunho do PR antes de pedir
 - O que mudou no Rio:
   1. Lapa: o bonde não atravessa mais o boteco nem a casa de show. Ele sai do ponto, recua até uma ponta, varre a rua, freia no para-choque e volta devagar.
   2. Van: no salto, o Marcos se segura por dentro. A lataria passa na frente dele.
