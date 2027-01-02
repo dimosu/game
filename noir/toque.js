@@ -92,7 +92,7 @@ body.tq.hudEditing #strip,body.tq.hudEditing #topC,body.tq.hudEditing #pauseBar,
   function tick() {
     if (!on) return; const p = S.player, it = S.near, ai = p && !p.dead && !S.shopOpen && it && it.k !== "revive" ? actInfo(it) : null; poe(ac, "hidden", !ai); if (!ai) { if (dedo !== null && ac.classList.contains("on") && !S.near) solta(); }
     else { const caro = typeof ai.price === "number" && p.cash < ai.price, tx = ai.hold ? "SEGURE" : it.k === "box" && S.box && S.box.state === "ready" ? "PEGAR" : VERBO[it.k] || "USAR", c = tx + caro; if (c !== ch) { ch = c; ac.querySelector(".tqL").textContent = tx; } poe(ac, "nao", caro); }
-    poe(pu, "hidden", $("pauseBar").classList.contains("hidden") || pausaPresa()); poe($("nhGran"), "tqN", Object.keys(p && p.nades || {}).filter((k) => p.nades[k] > 0).length > 1);
+    { const t = window.PRECHEFE && PRECHEFE.on ? "ENFRENTAR ▸" : "ADIANTAR ▸"; if (pu.textContent !== t) pu.textContent = t; } poe(pu, "hidden", $("pauseBar").classList.contains("hidden") || pausaPresa()); poe($("nhGran"), "tqN", Object.keys(p && p.nades || {}).filter((k) => p.nades[k] > 0).length > 1);
   }
   const t0 = H.tick; H.tick = function () { t0.apply(this, arguments); try { tick(); } catch (e) { if (!H._tq) { H._tq = 1; console.warn("toque", e); } } };
   setInterval(ajusta, 250); addEventListener("resize", () => setTimeout(ajusta, 30)); ajusta(); window.TOQUE = { ajusta, get on() { return on; } };

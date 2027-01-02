@@ -16,16 +16,18 @@
 window.ARENA = (() => {
   const K = 90 / 62, CH = 322, R = Math.random, rnd = (a, b) => a + R() * (b - a), cl = (v, a, b) => v < a ? a : v > b ? b : v;
   let A = null; const diz = (q, t) => { try { HIST.X.diz(q, t, 1); } catch (e) {} }, som = (n, v = .8, x) => { try { CINE.som.grava(n, v, x); } catch (e) {} }, pt = (o) => PONTE.G.part.push(o);
-  const LUGAR = { adega: "adega", lava: "lava", quadra: "quadra", obs: "laje", cap: "cristo", copa: "copa", lapa: "lapa", trem: "metro" };
+  const LUGAR = { adega: "adega", lava: "lava", quadra: "quadra", obs: "laje", cap: "cristo", copa: "copa", lapa: "lapa", trem: "metro", dono: "escada" };
   // art: [antes, depois]. alvo: altura do ponto que leva o tiro. raio: até onde pega no chefe. dura: segundos que ele fica aberto
   const T = {
     adega: { sala: 0, pts: [84, [545, "ar-chapa-peca", 130]], q: "cai", art: ["ar-chapa", "ar-chapa-chao"], alto: 95, dx: 9.5, alvo: 104, pega: 46, dura: 2.6, n: 4, som: "lata", dica: ["JUNINHO", "Tem chapa pendurada na rua! Atira na corda!"], ar: { tom: [.94, .98, 1.12], solto: "faisca" } },
     lava: { q: "cai", art: ["ar-motor", "ar-motor-chao"], sala: 2, pts: [204], enf: [["ar-carcaca", 536, 0], ["ar-pecas", 290, 8], ["ar-portas", 62, 0]], alto: 82, dx: 0, alvo: 86, pega: 40, dura: 4.2, dor: .09, n: 1, som: "lata", dica: ["JUNINHO", "O motor tá pendurado no canto da oficina! Atrai ele e atira na corrente!"], ar: { tom: [1.1, .95, .86], solto: "brasa" } },
     quadra: { sala: 1, pts: [134, 460, 800], q: "cai", art: ["ar-refletor", "ar-refletor-chao"], alto: 168, dx: 0, alvo: 130, pega: 44, dura: 2.4, n: 4, som: "vidro", luz: [[.95, 1, .92], 3.4], dica: ["JUNINHO", "Ele só lê na luz! Derruba o refletor!"], ar: { tom: [.96, 1.02, 1], solto: "papel" } },
     laje: { q: "isca", art: ["ar-tambor"], alvo: 24, dura: 3.4, volta: 15, n: 4, som: "fogo", fogo: 1, dica: ["DUDA", "Ele só enxerga o que tá quente. Acende o tambor!"], ar: { tom: [1.06, .92, .96], solto: "cinza" } },
-    cristo: { q: "cobre", art: ["ar-saco", "ar-saco-chao"], alvo: 16, vida: 7, n: 4, dica: ["DUDA", "Fica atrás do saco de areia quando ele atirar!"], ar: { tom: [.95, .97, 1.1], solto: "poeira" } },
+    // o Capitão luta aos pés do Cristo, o Rei Momo na frente dos Arcos e o Dono do Escuro na escadaria: o fundo de cada um é o lugar dele
+    cristo: { sala: 3, q: "cobre", art: ["ar-saco", "ar-saco-chao"], alvo: 16, vida: 7, n: 4, dica: ["DUDA", "Fica atrás do saco de areia quando ele atirar!"], ar: { tom: [.95, .97, 1.1], solto: "poeira" } },
     copa: { sala: 2, pts: [96, 560, 784], q: "isca", art: ["ar-apito"], alvo: 46, toca: 1, dura: 3, volta: 14, n: 4, som: "ca_apito", dica: ["DUDA", "O apito do posto! Ele larga tudo quando escuta!"], ar: { tom: [.88, 1, 1.12], solto: "gota" } },
-    lapa: { q: "isca", art: ["ar-surdo"], alvo: 26, toca: 0, dura: 2.8, volta: 14, n: 5, som: "batidao", samba: 1, dica: ["LUANA", "Bate no surdo! O pé dele obedece!"], ar: { tom: [1.06, .98, 1.04], solto: "confete" } },
+    escada: { sala: 4, q: "", art: [], n: 0, som: "impacto", alvo: 0, dica: ["DUDA", "Ele não vai sair dessa escada. Nem você."], ar: { tom: [.94, .98, 1.1], solto: "confete" } },
+    lapa: { sala: 2, q: "isca", art: ["ar-surdo"], alvo: 26, toca: 0, dura: 2.8, volta: 14, n: 5, som: "batidao", samba: 1, dica: ["LUANA", "Bate no surdo! O pé dele obedece!"], ar: { tom: [1.06, .98, 1.04], solto: "confete" } },
     metro: { q: "isca", art: ["ar-luz", "ar-luz-acesa"], sobe: 62, alvo: 58, toca: 1, dura: 2.6, volta: 16, n: 3, som: "lampada", pasmo: 1, dica: ["DUDA", "Acende a luz de emergência! Ele não tá acostumado!"], ar: { tom: [.92, 1.02, .98], solto: "" } }
   };
   const arte = (n) => ATOR.obj(n, 34, 60, (r) => { r(2, 30, 30, 30, "#4a4640"); r(0, 28, 34, 3, "#7b7468"); });
@@ -41,7 +43,7 @@ window.ARENA = (() => {
   /** enquanto o filme passa, a luta muda para o lugar que tem a ver com ele. As portas até lá ficam abertas */
   function leva(z, sl) {
     if (!sl || z._lim || !HIST.camp()) return; const p = S.player, l = Math.sign(z.x - p.x) || 1; for (const d of M().doors || []) S.opened[d.id] = 1; if (p.x < sl.x0 + 30 || p.x > sl.x1 - 30) { const c = cl((sl.x0 + sl.x1) / 2, sl.x0 + 160, sl.x1 - 160); p.x = c - l * 80; } z.x = cl(p.x + l * 150, sl.x0 + 40, sl.x1 - 40); if (Math.abs(z.x - p.x) < 80) p.x = z.x - l * 150;
-    for (const q of [p, z]) { q.y = q.gy = CH; q.vx = q.vy = 0; q.plat = null; q.onGround = true; } p.face = l; z.face = -l; S.cam.x = p.x - VW / 2; const V = window.VILOES && VILOES.V; if (V && V.z === z) { V.pl = null; V.pn = []; }
+    for (const q of [p, z]) { q.y = q.gy = CH; q.vx = q.vy = 0; q.plat = null; q.onGround = true; } p.face = l; z.face = -l; S.cam.x = p.x - VW / 2; z._lim = [sl.x0 + 24, sl.x1 - 24]; z.sala_ = [sl.x0, sl.x1]; /* arena fechada: nem ele nem quem joga sai da sala até acabar */ const V = window.VILOES && VILOES.V; if (V && V.z === z) { V.pl = null; V.pn = []; }
   }
   /** monta o lugar. Chamado quando o filme do chefe começa; sem filme, quando a luta começa */
   function prepara(z, filme) {
@@ -90,7 +92,7 @@ window.ARENA = (() => {
   function passo(dt) {
     const k = S.runId + "|" + S.mi; if (k !== run) { run = k; A = null; } if (!S.player || S.mode !== "play" || !so()) return;
     if (!A || A.fim && !vivo(A.z)) { const z = !CINE.on && S.zs.find((q) => (q.boss || q.vil) && q.state !== "dead" && window.DESPEDIDA && LUGAR[DESPEDIDA.tipo(q)]); if (z && !(A && A.z === z)) prepara(z); if (!A) return; }
-    if (!vivo(A.z)) solta(); if (CINE.on) return; A.t += dt; A.ar = cl(A.ar + (A.fim ? -dt * .6 : dt * .8), 0, 1); const p = S.player, d = A.d, bate = p.melT > 0 || p.kickT > 0 || p.butT > 0, novo = bate && !bt; bt = bate;
+    if (!vivo(A.z)) solta(); if (!A.fim && A.z.sala_ && S.player) { const [a, b] = A.z.sala_; for (const q of [S.player, A.z]) { const x = cl(q.x, a + 22, b - 22); if (x !== q.x) { q.x = x; if (q.vx) q.vx = 0; } } } if (CINE.on) return; A.t += dt; A.ar = cl(A.ar + (A.fim ? -dt * .6 : dt * .8), 0, 1); const p = S.player, d = A.d, bate = p.melT > 0 || p.kickT > 0 || p.butT > 0, novo = bate && !bt; bt = bate;
     if (!A.dica && !A.fim && A.t > 7) { A.dica = 1; diz(d.dica[0], d.dica[1]); }
     for (const o of A.L) { if (o.hit > 0) o.hit -= dt; if (o.cd > 0) { o.cd -= dt; o.t += dt; } if (o.st === "cai") { o.vy -= 900 * dt; o.y += o.vy * dt; if (o.y <= 0) caiu(o); }
       if (!A.fim && o.st === "pe" && !(o.cd > 0) && Math.abs(p.y - CH) < 30 && (d.toca && Math.abs(p.x - o.x) < 12 || novo && d.q !== "cobre" && Math.abs(o.x - p.x) < 44 && (o.x - p.x) * p.face > -12)) usa(o); }
@@ -108,6 +110,7 @@ window.ARENA = (() => {
   const V_pneu = () => { const v = window.VILOES && VILOES.V, o = v && v.pn && v.pn[0]; return o ? o.x : 0; };
   function desenha(PL, LZ, dt, tempo) {
     if (!A) return; const d = A.d, c = S.cam.x + VW / 2;
+    if (!A.fim && A.z.sala_) { /* as duas saídas estão fechadas com a grade da Operação Limpeza */ const g = PONTE.G.tex["e_grade-corrente"] || PONTE.G.tex["e_grade-tubular"]; if (g) for (const [x, l] of [[A.z.sala_[0], 1], [A.z.sala_[1], -1]]) if (Math.abs(x - c) < VW) { PL.push({ tex: g, o: [x * K + l * 8, 0, -84], u: [l * 10, 0, 118], w: [0, 112, 0], n: [l, 0, .1], uv: [0, 0, 1, 1], cor: [1, 1, 1, 0], rug: .7 }); LZ.push({ x: x * K + l * 30, y: 120, z: 10, r: 190, c: [1, .22, .12], i: 1.2 + .5 * Math.sin(tempo * 3), limpo: 1 }); } }
     for (const e of A.E) if (Math.abs(e.x - c) < VW) { const t = arte(e.n); if (t) PL.push(ATOR.quad(t, e.x * K, 0, e.z, 0, { ax: .5, ay: 0, cor: [1, 1, 1, 0], rug: .55 })); }
     for (const o of A.L) { if (Math.abs(o.x - c) > VW) continue; const x = o.x * K, tr = o.hit > 0 ? rnd(-1.4, 1.4) : 0, COR = [1.08, 1.08, 1.08, 0], poe = (n, px, y, z, a = 0, cor = COR) => { const q = arte(n); if (q) PL.push(ATOR.quad(q, px, y, z, a, { ax: .5, ay: 0, cor, rug: .6 })); return q; }, on = o.cd > 0, bal = o.so && o.st === "pe" ? Math.sin(tempo * .9 + o.x) * .035 : 0; let t;
       if (o.so) { if (o.st === "pe") t = poe(o.so, x + tr, o.alto, -20, bal); else t = o.st === "cai" ? poe(o.so, x, o.y * K, 8, o.y * .0012 * o.g) : poe(d.art[1], x, 0, 9); }
@@ -124,5 +127,7 @@ window.ARENA = (() => {
   const tom = () => A && A.ar > 0 ? A.d.ar.tom.map((v) => 1 + (v - 1) * A.ar) : null;
   // o golpe do chefe passa por aqui antes de doer
   { const h0 = window.hurtPlayer; if (typeof h0 === "function") { const h = function (d, ...r) { return h0.call(this, cobre(d), ...r); }; hurtPlayer = window.hurtPlayer = h; } }
-  return { zera: () => { A = null; }, prepara, solta, preso: (q) => !!(A && q === A.z && A.preso > 0), passo, desenha, tiro, boom, toma, dano, tom, T, get A() { return A; } };
+  /** Capitão, Rei Momo e Dono do Escuro: antes da entrada, um piscar de olhos leva os dois para o lugar dele. Entrada, conversa e luta acontecem no mesmo fundo */
+  let veu = null; function chama(z) { const k = window.DESPEDIDA && DESPEDIDA.tipo(z), d = T[LUGAR[k]]; if (!d || d.sala == null || z.sala_ || !so() || !HIST.camp()) return; const sl = M().rooms[d.sala], p = S.player; if (p.x > sl.x0 + 60 && p.x < sl.x1 - 60 && z.x > sl.x0 && z.x < sl.x1) return prepara(z, 1); if (!veu) { veu = document.createElement("div"); veu.style.cssText = "position:fixed;inset:0;background:#000;z-index:21;pointer-events:none"; document.body.append(veu); } veu.style.transition = "none"; veu.style.opacity = 1; prepara(z, 1); setTimeout(() => { veu.style.transition = "opacity .55s"; veu.style.opacity = 0; }, 260); }
+  return { zera: () => { A = null; }, prepara, chama, solta, preso: (q) => !!(A && q === A.z && A.preso > 0), passo, desenha, tiro, boom, toma, dano, tom, T, get A() { return A; } };
 })();
