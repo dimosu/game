@@ -25,6 +25,15 @@
 
 ## Entradas (mais nova primeiro)
 
+### v30.53 — 2027-01-02 — Rei Momo da história volta a poder ser vencido
+- Quem: amigo (Diego / dimosu)
+- Status: ABERTO (rascunho, branch claude/corrige-rei-momo)
+- O que mudou: na campanha, a luta do Rei Momo fecha a sala dos Arcos desde a v30.51, mas 2 das 6 antenas nasciam nos andares das salas vizinhas. Com antena de pé ele não perde vida, então a luta não tinha fim. Agora antenas e pilhas de pneu só nascem dentro da sala fechada (4 antenas). Na sobrevivência e no online, onde a sala não fecha, nada muda.
+- Arquivos principais: noir/arena.js (ARENA.area: limites do que é obrigatório na luta), noir/viloes.js, tools/patches/v30.53-rei-momo.js, tools/qa/vence-chefes.js (novo: o robô anda, mira e atira até vencer)
+- SQL: nenhum
+- Versão: QZ_VERSION 30.53, CACHE qz-v30.53 (para renumerar: `node tools/patches/v30.53-rei-momo.js index.html 30.XX` e depois monta.js)
+- Pendências / cuidados: todo objeto obrigatório de chefe deve usar ARENA.area(z), nunca M().inner. Testado por robô no PC; não testado em celular, controle nem no online.
+
 ### v30.52 — 2027-01-02 — VESTIÁRIO: TRAJES ganhou um lugar só dele, separado do TRONCO
 - Quem: dono (thread "Criar área de trajes no vestiário")
 - Status: NO AR (PR #185, 02/01), publicado com ok do dono

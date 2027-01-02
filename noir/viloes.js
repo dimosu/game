@@ -27,13 +27,13 @@ window.VILOES = (() => {
   }
   /** antenas do Rei Momo: uma por trecho do mapa e uma em cada andar de cima. Nenhuma nasce na frente de quem joga */
   function antenas(m) {
-    const [a, b] = m.inner, L = b - a, r = m.rooms || [], AR_ = HIST.camp() && m.id === "lapa" && r[2], pts = AR_ ? [.1, .36, .64, .9].map((u) => [AR_.x0 + (AR_.x1 - AR_.x0) * u, 322]) : r.length > 2 ? r.map((q) => [(q.x0 + q.x1) / 2 + (q.i % 2 ? 90 : -90), 322]) : [.07, .24, .42, .6, .78, .94].map((u) => [a + L * u, 322]);
-    for (const p of m.plats) if (p.andar && !p.st) pts.push([(p.x1 + p.x2) / 2, p.y]);
+    const { a, b, fecha } = ARENA.area(V.z), L = b - a, r = m.rooms || [], AR_ = fecha && { x0: a, x1: b }, pts = AR_ ? [.1, .36, .64, .9].map((u) => [AR_.x0 + (AR_.x1 - AR_.x0) * u, 322]) : r.length > 2 ? r.map((q) => [(q.x0 + q.x1) / 2 + (q.i % 2 ? 90 : -90), 322]) : [.07, .24, .42, .6, .78, .94].map((u) => [a + L * u, 322]);
+    for (const p of m.plats) if (p.andar && !p.st && (p.x1 + p.x2) / 2 > a + 24 && (p.x1 + p.x2) / 2 < b - 24) pts.push([(p.x1 + p.x2) / 2, p.y]); /* só no andar que fica dentro da arena: antena fora dela segurava a vida do chefe para sempre */
     for (let [x, y] of pts) {
       const cheio = [].concat(m.buys || [], m.perks || [], m.perksFull || [], m.stallSpots || [], m.box ? [m.box] : [], m.mesa ? [m.mesa] : [], (m.doors || []).map((d) => ({ x: d.x, y: d.y }))).filter((o) => o && Math.abs(o.y - y) < 50), pl = m.plats.find((p) => p.andar && !p.st && p.y === y), livre = (v) => (!pl || v > pl.x1 + 16 && v < pl.x2 - 16) && !cheio.some((o) => Math.abs(o.x - v) < 62); for (let k = 0; k < 40; k++) { const v = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 14; if (livre(v)) { x = v; break; } }
-      if (naVista(x) && y > 300) { const c = S.cam.x + VW / 2, l = x < c ? -1 : 1, d = VW / 2 + 44; x = c + l * d; if (x < a + 24 || x > b - 24) x = c - l * d; } x = cl(x, a + 24, b - 24);
+      if (!fecha && naVista(x) && y > 300) { const c = S.cam.x + VW / 2, l = x < c ? -1 : 1, d = VW / 2 + 44; x = c + l * d; if (x < a + 24 || x > b - 24) x = c - l * d; } x = cl(x, a + 24, b - 24);
       const q = nasce(x, "ze2", Math.round(zHP(S.round) * 2.2)); if (!q) continue; q.y = q.gy = y; q.vil = "antena"; q.capa = 1; q.w = 26; q.h = 62; q.nome = "ANTENA"; q.state = "in"; q.emerge = 0; V.bat.push(q);
-    } V.nt = V.bat.length; let ab = 0; for (const d of m.doors || []) if (!S.opened[d.id]) { S.opened[d.id] = 1; ab = 1; } if (ab) try { SFX.porta ? SFX.porta() : SFX.clang(); } catch (e) {}
+    } V.nt = V.bat.length; let ab = 0; if (!fecha) for (const d of m.doors || []) if (!S.opened[d.id]) { S.opened[d.id] = 1; ab = 1; } if (ab) try { SFX.porta ? SFX.porta() : SFX.clang(); } catch (e) {}
   }
   /** a antena viva mais perto de quem joga */
   const antena = () => { const p = S.player; let r = null, d = 1e9; if (V) for (const b of V.bat) if (b.state !== "dead") { const e = Math.abs(b.x - p.x) + Math.abs(b.y - p.y) * 2; if (e < d) { d = e; r = b; } } return r; };
@@ -114,7 +114,7 @@ window.VILOES = (() => {
     if (V.id === "lapa") if (V.n) { const piso = q.maxHp * (.4 + .55 * V.n / (V.nt || 1)); d *= q.ex && q.ex.st === "falha" ? .9 : .4; if (q.hp - d <= piso) { d = Math.max(0, q.hp - piso); if (R() < .3) GOLPES.estilhaco(q.x, q.y - 46, 4, [8, 5, 1.6]); if ((V.avT || 0) < V.t) { V.avT = V.t + 9; diz("DUDA", "Não entra bala! Enquanto tiver antena, ele não cai!"); } } return d; } if (V.id === "lapa") return q.ex && q.ex.st === "perdido" ? d * 1.8 : d * .9; return d;
   }
   /** quatro pilhas de pneu velho espalhadas pela área da luta: é daqui que sai cada pneu que ele joga */
-  const pilhas = (m, q) => { const a = m.inner[0] + 70, b = m.inner[1] - 70, c = cl(S.player.x, a + 260, b - 260); return [-300, -105, 105, 300].map((d) => ({ x: Math.round(cl(c + d, a, b)), n: 4 })); };
+  const pilhas = (m, q) => { const l = ARENA.area(q), a = l.a + 70, b = l.b - 70, c = cl(S.player.x, a + 260, b - 260); return [-300, -105, 105, 300].map((d) => ({ x: Math.round(cl(c + d, a, b)), n: 4 })); };
   /** pneu na mão do Moacir, ainda no chão. k = quanto a borracha já pegou fogo, de 0 a 1 */
   function acendendo(PL, LZ, q, k, dt, tempo) {
     const f = q.face || 1, x = (q.x + f * 34) * K, b = window.FIGURA && FIGURA.ponto(q, "bico"), bx = b ? b[0] : q.x * K + f * 26, by = b ? b[1] : 40, tx = x - f * 6, ty = 27, a = Math.atan2(ty - by, tx - bx), y0 = -3; pneu(PL, LZ, x, 22, 0, 0, tempo, 1);

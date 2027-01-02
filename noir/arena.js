@@ -45,6 +45,9 @@ window.ARENA = (() => {
     if (!sl || z._lim || !HIST.camp()) return; const p = S.player, l = Math.sign(z.x - p.x) || 1; for (const d of M().doors || []) S.opened[d.id] = 1; if (p.x < sl.x0 + 30 || p.x > sl.x1 - 30) { const c = cl((sl.x0 + sl.x1) / 2, sl.x0 + 160, sl.x1 - 160); p.x = c - l * 80; } z.x = cl(p.x + l * 150, sl.x0 + 40, sl.x1 - 40); if (Math.abs(z.x - p.x) < 80) p.x = z.x - l * 150;
     for (const q of [p, z]) { q.y = q.gy = CH; q.vx = q.vy = 0; q.plat = null; q.onGround = true; } p.face = l; z.face = -l; S.cam.x = p.x - VW / 2; z._lim = [sl.x0 + 24, sl.x1 - 24]; z.sala_ = [sl.x0, sl.x1]; /* arena fechada: nem ele nem quem joga sai da sala até acabar */ const V = window.VILOES && VILOES.V; if (V && V.z === z) { V.pl = null; V.pn = []; }
   }
+  const sala = (z) => { const k = z && window.DESPEDIDA && DESPEDIDA.tipo(z), d = T[LUGAR[k]]; return d && d.sala != null && so() && window.HIST && HIST.camp() && M().rooms[d.sala] || null; };
+  /** limites de tudo que é OBRIGATÓRIO na luta (câmera, antena, peça): a sala fechada ou, sem arena, o mapa inteiro. Quem espalha objeto de chefe pergunta aqui, nunca a M().inner */
+  const area = (z) => { const s = z && z.sala_, r = s ? { x0: s[0], x1: s[1] } : sala(z), m = M(); return r ? { a: r.x0, b: r.x1, fecha: 1 } : { a: m.inner[0], b: m.inner[1], fecha: 0 }; };
   /** monta o lugar. Chamado quando o filme do chefe começa; sem filme, quando a luta começa */
   function prepara(z, filme) {
     const k = window.DESPEDIDA && DESPEDIDA.tipo(z), l = LUGAR[k], d = T[l]; if (!d || !so() || !z || A && A.z === z) return;
@@ -129,5 +132,5 @@ window.ARENA = (() => {
   { const h0 = window.hurtPlayer; if (typeof h0 === "function") { const h = function (d, ...r) { return h0.call(this, cobre(d), ...r); }; hurtPlayer = window.hurtPlayer = h; } }
   /** Capitão, Rei Momo e Dono do Escuro: antes da entrada, um piscar de olhos leva os dois para o lugar dele. Entrada, conversa e luta acontecem no mesmo fundo */
   let veu = null; function chama(z) { const k = window.DESPEDIDA && DESPEDIDA.tipo(z), d = T[LUGAR[k]]; if (!d || d.sala == null || z.sala_ || !so() || !HIST.camp()) return; const sl = M().rooms[d.sala], p = S.player; if (p.x > sl.x0 + 60 && p.x < sl.x1 - 60 && z.x > sl.x0 && z.x < sl.x1) return prepara(z, 1); if (!veu) { veu = document.createElement("div"); veu.style.cssText = "position:fixed;inset:0;background:#000;z-index:21;pointer-events:none"; document.body.append(veu); } veu.style.transition = "none"; veu.style.opacity = 1; prepara(z, 1); setTimeout(() => { veu.style.transition = "opacity .55s"; veu.style.opacity = 0; }, 260); }
-  return { zera: () => { A = null; }, prepara, chama, solta, preso: (q) => !!(A && q === A.z && A.preso > 0), passo, desenha, tiro, boom, toma, dano, tom, T, get A() { return A; } };
+  return { zera: () => { A = null; }, prepara, chama, area, solta, preso: (q) => !!(A && q === A.z && A.preso > 0), passo, desenha, tiro, boom, toma, dano, tom, T, get A() { return A; } };
 })();
